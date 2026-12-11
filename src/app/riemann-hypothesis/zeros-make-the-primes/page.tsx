@@ -79,6 +79,17 @@ export default function ZerosMakeThePrimes() {
         </div>
       </Section>
 
+      <Section label="Research context" title="Why Riemann matters to Shadow Theory">
+        <div className="rhm-prose">
+          <p>
+            This exhibit shows how the explicit formula connects prime powers and zeta zeros. It also explains why Riemann has been central to my work: if one geometry can produce both readings and make the critical line a consequence, it may tell us something about the aperture that shapes the readout in Shadow Theory.
+          </p>
+          <p>
+            <Link href="/atlas?focus=rh-face">Explore the Riemann spectral face in the Reality Atlas</Link>.
+          </p>
+        </div>
+      </Section>
+
       <ExhibitFooter slug={slug} />
     </>
   );

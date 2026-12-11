@@ -632,7 +632,13 @@ const atlasNodeDefinitions: AtlasNodeDefinition[] = [
     section: "§22 · Spectral-determinant face",
     summary: "A determinant/zero constraint that becomes a full carrier only with a selfadjoint Hilbert–Pólya realization.",
     description:
-      "The Riemann-like structure controls spectral determinant admissibility. Zero symmetry alone does not manufacture a selfadjoint operator. Without the operator, domain and trace package, the face correctly remains a residue route.",
+      "The Riemann zeta function may reveal the geometry of the aperture: the stage in Shadow Theory that determines which source structure reaches the physical readout. This is why the Riemann Hypothesis has been central to my work from the original Everything Equation onward. What interests me is the geometry that could make the critical line a necessary feature of the spectrum.\n\nThe explicit formula gives a concrete starting point. Prime powers mark discrete scales at the logarithms of those powers, while the imaginary parts of the zeta zeros set the frequencies of oscillations in the same logarithmic coordinate. The question is whether the aperture can produce both readings from one geometry, with the critical line following from that construction rather than being imposed.\n\nThat would identify a Riemann face of the aperture. To call it a window onto the spectral spine, the same geometry would also have to constrain other readouts. If the Riemann face reveals part of the aperture's spectral spine, the next question is whether that same structure helps determine the phase and decay responses carried by the Canonical Spectral-Curvature Field (CSCF). That connection has not been established.",
+    readingLinks: [
+      { label: "RH Museum: hear the primes in the explicit formula", href: "/riemann-hypothesis/zeros-make-the-primes" },
+      { label: "The original Everything Equation and its fixed-point question", href: "/source-readout/origins" },
+      { label: "Explore the weighted spectral spine", href: "/atlas?focus=spectral-spine" },
+      { label: "CSCF: one carrier, two responses", href: "/source-readout/cscf/01-common-carrier" },
+    ],
     mathematicalType: "Spectral-determinant obstruction face",
     domain: "Completed spectral determinant and candidate operator data",
     codomain: "Critical-line consequence or exact missing-operator residue",
