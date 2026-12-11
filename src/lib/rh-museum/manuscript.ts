@@ -55,11 +55,11 @@ export function hasPaperRef(label: string) {
 }
 
 const cache = new Map<string, string>();
-export function renderTex(tex: string, display = false): string {
-  const key = (display ? "D" : "I") + tex;
+export function renderTex(tex: string, display = false, output: "htmlAndMathml" | "mathml" = "htmlAndMathml"): string {
+  const key = output + (display ? "D" : "I") + tex;
   const hit = cache.get(key);
   if (hit !== undefined) return hit;
-  const html = katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: "ignore", trust: false, macros: { ...macros } });
+  const html = katex.renderToString(tex, { output, displayMode: display, throwOnError: false, strict: "ignore", trust: false, macros: { ...macros } });
   cache.set(key, html);
   return html;
 }
@@ -68,10 +68,10 @@ const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"'
 const decode = (text: string) => text.replace(/&(amp|lt|gt|quot);/g, (_, key: string) => entities[key]);
 
 /** Replace the stored TeX placeholders with rendered mathematics. */
-export function renderMath(html: string): string {
+export function renderMath(html: string, output: "htmlAndMathml" | "mathml" = "htmlAndMathml"): string {
   return html
-    .replace(/<rh-d>([\s\S]*?)<\/rh-d>/g, (_, tex: string) => '<span class="rhm-display">' + renderTex(decode(tex), true) + "</span>")
-    .replace(/<rh-m>([\s\S]*?)<\/rh-m>/g, (_, tex: string) => renderTex(decode(tex), false));
+    .replace(/<rh-d>([\s\S]*?)<\/rh-d>/g, (_, tex: string) => '<span class="rhm-display">' + renderTex(decode(tex), true, output) + "</span>")
+    .replace(/<rh-m>([\s\S]*?)<\/rh-m>/g, (_, tex: string) => renderTex(decode(tex), false, output));
 }
 
 /** The statement of a labelled theorem, proposition, lemma, definition or library input, as rendered HTML. */
@@ -83,7 +83,17 @@ export function statementHtml(label: string): string {
 
 export async function readReaderHtml(slug: string): Promise<string> {
   const html = await readFile(join(process.cwd(), "content", "rh-museum", "reader", slug + ".html"), "utf8");
-  return renderMath(html);
+  const rendered = renderMath(html);
+  // Next serializes this body into the page and its hydration payload.
+  // Keep headroom below Vercel's 20 MB prerender fallback limit without
+  // changing the chapter, its anchors, or the mathematical content.
+  const maxReaderBodyBytes = 8 * 1024 * 1024;
+  if (Buffer.byteLength(rendered) <= maxReaderBodyBytes) return rendered;
+  const compact = renderMath(html, "mathml");
+  if (Buffer.byteLength(compact) > maxReaderBodyBytes) {
+    throw new Error("RH museum: reader chapter exceeds its compact render budget: " + slug);
+  }
+  return compact;
 }
 
 export function readerChapterUrl(slug: string) {
