@@ -1,0 +1,131 @@
+<p><strong class="rhm-run-in">Shapes, real unitary groups, and the Bessel graph.</strong> 
+A <em>shape</em> <rh-m>\mathfrak{s}=(\varrho,\kappa,k_0)</rh-m> consists of <rh-m>\varrho\in\N</rh-m>, finite <rh-m>\kappa</rh-m>
+(<rh-m>k=|\kappa|</rh-m>), and <rh-m>k_0\in\kappa</rh-m>; set <rh-m>n=\varrho+1</rh-m> and <rh-m>r=2\varrho+k+1</rh-m>. Let
+<rh-m>I_{\mathfrak{s}}=\{0,\dots,\varrho-1\}\sqcup(\kappa\sqcup\{\star\})\sqcup\{0,\dots,\varrho-1\}</rh-m>
+index the basis <rh-m>(e_0,\dots,e_{\varrho-1};(x_j)_{j\in\kappa},z;e_0^*,\dots,e_{\varrho-1}^*)</rh-m> of
+<rh-m>\C^{I_{\mathfrak{s}}}</rh-m>, with <em>level</em> <rh-m>\ell=\mathrm{lev}</rh-m> given by <rh-m>\ell(e_a)=a</rh-m>,
+<rh-m>\ell(x_j)=\ell(z)=\varrho</rh-m>, <rh-m>\ell(e_a^*)=2\varrho-a</rh-m>, and <em>frame</em>
+<rh-m>f=(f_0,\dots,f_\varrho)=(e_0,\dots,e_{\varrho-1},z)</rh-m>. Let <rh-m>J_1</rh-m> pair <rh-m>e_a</rh-m> with <rh-m>e_a^*</rh-m> and act
+as <rh-m>+1</rh-m> on <rh-m>X_0=\C^\kappa</rh-m> and <rh-m>-1</rh-m> on <rh-m>\C z</rh-m>, and put <rh-m>G_1=\U(J_1)</rh-m>. Define the closed subgroups
+<rh-m>\sU=\{u\in G_1:u_{ij}=\delta_{ij}\text{ if }\ell(j)\le\ell(i)\}</rh-m>,
+<rh-m>H=\{\iota_H(h):h\in\U(\kappa)\}</rh-m>, and <rh-m>\mathsf{S}=\sU H=\{s\in G_1:\text{unitriangular on }f\}</rh-m>
+(normalising <rh-m>\sU</rh-m>), where <rh-m>\iota_H(h)\in G_1</rh-m> acts as <rh-m>h</rh-m> on <rh-m>X_0</rh-m> and <rh-m>1</rh-m> on
+<rh-m>e_a,e_a^*,z</rh-m>. Put <rh-m>\sigma(s)=\sum_{a=0}^{\varrho-1}s_{f_a,f_{a+1}}</rh-m> (additive on <rh-m>\mathsf{S}</rh-m>,
+<rh-m>0</rh-m> on <rh-m>H</rh-m>), <rh-m>\mathrm{wave}(c)=e^{c-\bar c}</rh-m> (<rh-m>|\mathrm{wave}(c)|=1</rh-m>), and
+<rh-m>R(y):=\inf_{s\in\mathsf{S}}(\|sy\|_{\mathrm{op}}+1)</rh-m>.</p>
+<p>A <em>unitary frame</em> for <rh-m>(\mathfrak{s},\varepsilon)</rh-m> is <rh-m>p\in\U(r)</rh-m> with <rh-m>p^*J_1p=\diag(\varepsilon)</rh-m>.
+Give <rh-m>\sU,G_1,\sU\backslash G_1,\U(\kappa)</rh-m> Haar/quotient measures <rh-m>\mu_{\sU},dg,\bar\mu,dh</rh-m>
+(<rh-m>\int dh=1</rh-m>) <a class="rhm-lib" data-ref="lib:B17.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-2" title="(B17.2): Classical">(B17.2)</a>. The <em>Bessel graph</em>
+<rh-m>S_0=S_{\mathrm{gr}}:=\{(g,h)\in G_1\times\U(\kappa):\iota_H(h)^{-1}g\in\sU\}</rh-m> is homeomorphic to
+<rh-m>\sU\times\U(\kappa)</rh-m> via <rh-m>\chi_0(u,h)=(\iota_H(h)u,h)</rh-m>, with measure
+<rh-m>\nu_S:=(\chi_0)_*(\mu_{\sU}\otimes dh)</rh-m>. Right multiplication by <rh-m>(\iota_H(h_0)u_0,h_0)</rh-m> reads
+<rh-m>(u,h)\mapsto(\iota_H(h_0)^{-1}u\,\iota_H(h_0)u_0,hh_0)</rh-m>; since <rh-m>\iota_H(h_0)^{-1}\in\mathsf{S}</rh-m>
+conjugation and right <rh-m>u_0</rh-m>-translation preserve <rh-m>\mu_{\sU}</rh-m> <a class="rhm-lib" data-ref="lib:B17.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-2" title="(B17.2): Classical">(B17.2)</a>, <rh-m>\nu_S</rh-m> is
+open-positive, finite on compacts, and right-invariant. For <rh-m>x\in G_1</rh-m> and measurable
+<rh-m>f\colon G_1\to[0,\infty]</rh-m>, left-invariance of <rh-m>dg=d\mu_{\sU}\,d\bar\mu</rh-m> and <rh-m>\int dh=1</rh-m> give
+<span class="rhm-anchor" id="eq-ds-unfold"></span><rh-d>\tag{8.3}
+\int_{G_1}f(g)\,dg=\int_{\sU\backslash G_1}\int_{S_0}f(xs_1y)\,d\nu_S(s)\,d\bar\mu(y).</rh-d>
+If <rh-m>M</rh-m> is <rh-m>\ell</rh-m>-block upper triangular (<rh-m>M_{ij}=0</rh-m> for <rh-m>\ell(j)&lt;\ell(i)</rh-m>) and <rh-m>(g,h)\in S_0</rh-m>, then
+<rh-m>M(g-\iota_H(h))=(M\iota_H(h))(\iota_H(h)^{-1}g-1)</rh-m> (block upper times strictly block upper
+triangular) yields
+<span class="rhm-anchor" id="eq-ds-trace0"></span><rh-d>\tag{8.4}
+\tr\big(M(g-\iota_H(h))\big)=0.</rh-d>
+For <rh-m>x\in G_1</rh-m>, <rh-m>j_x\colon S_0\to\U(\diag\varepsilon)\times\U(\kappa)</rh-m>,
+<rh-m>j_x(g,h)=(\pi_p(x^{-1}gx),h)</rh-m> has proper first factor (<rh-m>\U(\kappa)</rh-m> compact, <rh-m>S_0</rh-m> closed).</p>
+<p>For a continuous unitary representation <rh-m>\Pi=\mathrm{rep}\colon\U(\kappa)\to\U(I)</rh-m>, a <em>Bessel
+function</em> is a bounded strongly measurable <rh-m>W\colon G_1\to\C^I</rh-m> with
+<rh-m>W(uy)=e^{\sigma(u)-\overline{\sigma(u)}}W(y)</rh-m> (<rh-m>u\in\sU</rh-m>) and <rh-m>W(\iota_H(h)y)=\Pi(h)W(y)</rh-m>
+(<rh-m>h\in\U(\kappa)</rh-m>). Write <rh-m>(W*\phi)(y)=\int_{G_1}\phi(a^{-1})W(ya)\,da</rh-m>.</p><div class="rhm-statement rhm-definition" id="def-ds-peak" data-label="def:ds-peak"><p class="rhm-statement-head"><strong>Definition 8.7</strong> <span class="rhm-statement-title">(Peaked Bessel function and Bessel type)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be a unitary frame for <rh-m>(\mathfrak{s},\varepsilon)</rh-m>, <rh-m>l\in\Z^{I_{\mathfrak{s}}}</rh-m>, <rh-m>x\in G_1</rh-m>,
+and <rh-m>P\in\R</rh-m>.</p>
+<p>(a) A Bessel function <rh-m>W\colon G_1\to\C^I</rh-m> for <rh-m>\Pi</rh-m> <em>has a peak of ratio <rh-m>P</rh-m> at <rh-m>x</rh-m></em>
+if <rh-m>W*(d_l\psi_l^p)=W</rh-m>, <rh-m>W(x)\ne0</rh-m>, and for every <rh-m>y\in G_1</rh-m>,
+<rh-d>\|W(y)\|\le\int_{S_0}|\psi_l^p(x^{-1}s_1y)|\,d\nu_S(s),\qquad
+\int_{S_0}\Big(\frac{2}{\|\pi_p(x^{-1}s_1y)\|_{\mathrm{op}}}\Big)^{8r^2+1}\,d\nu_S(s)
+\le P\,\|W(x)\|.</rh-d></p>
+<p>(b) A Bessel system <rh-m>B</rh-m> (§<a class="rhm-ref" data-ref="sub:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian" title="Frame norms, open-cell double-coset section, and Jacobian">9.1</a>) <em>has type <rh-m>(l,kw)</rh-m></em> if
+<rh-m>\deg(B)=\deg_{\mathrm{Weyl}}(l)</rh-m>, <rh-m>W_B^{\mathrm{full}}</rh-m> is intertwined with the transpose
+Schur module of weight <rh-m>kw</rh-m> on <rh-m>\U(\kappa)</rh-m> by an invertible matrix <rh-m>A</rh-m>, and
+<rh-m>\int_{\U(\diag\varepsilon)}e_l(x)W_B^{\mathrm{full}}(y\pi_p^{-1}(x))_i\,dx=W_B^{\mathrm{full}}(y)_i</rh-m>
+(<rh-m>\forall y\in G_1,i</rh-m>, equivalently <rh-m>W_B^{\mathrm{full}}*(d_l\psi_l^p)=W_B^{\mathrm{full}}</rh-m> by (F1)(f)).</p></div></div><div class="rhm-statement rhm-proposition" id="prop-ds-lagrange" data-label="prop:ds-lagrange"><p class="rhm-statement-head"><strong>Proposition 8.8</strong> <span class="rhm-statement-title">(Lagrange Bessel point)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be a unitary frame for <rh-m>(\mathfrak{s},\varepsilon)</rh-m>, <rh-m>B\ge1</rh-m>, <rh-m>a\in\N</rh-m>, <rh-m>b\in\R</rh-m>,
+<rh-m>l\in\Z^{I_{\mathfrak{s}}}</rh-m>, <rh-m>u\in\Z^\kappa</rh-m>, and
+<rh-m>e\colon X\sqcup\{0,\dots,2\varrho+1\}\xrightarrow{\sim}I_{\mathfrak{s}}</rh-m>,
+<rh-m>\tau\colon X\sqcup\{\star\}\xrightarrow{\sim}\kappa</rh-m> satisfy that <rh-m>(l,B,e)</rh-m> is steep,
+<rh-m>\Lambda'(u)_i=a\delta_{i,\tau(\star)}</rh-m> on <rh-m>\kappa</rh-m> (signs <rh-m>1</rh-m>), <rh-m>3B+a\le2b^2</rh-m>, and
+<rh-m>8(\varrho+1)\le b</rh-m>. Then some <rh-m>g\in G_1</rh-m> has <rh-m>R(g)\le b^{5n}</rh-m> and makes
+<rh-m>(l,u,j_g,\tau|_X,B,e,\varphi)</rh-m> a two-factor setting on <rh-m>S_0</rh-m> with
+<rh-m>\varphi(s)=\sigma(s_1)-\overline{\sigma(s_1)}</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:ds-lagrange"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>t_{-1}=0&gt;t_0&gt;\dots&gt;t_{2\varrho+1}</rh-m> with <rh-m>t_i=\Lambda_{e(i)}-a</rh-m> (<rh-m>0\le i\le2\varrho+1</rh-m>;
+<rh-m>t_0\le-B\le-1</rh-m>). As <rh-m>|t_i|\le3B+a\le2b^2</rh-m> and <rh-m>b\ge8</rh-m>, <rh-m>t_i^2\le4b^4\le b^5</rh-m>. Let
+<rh-m>c_{-1},c_0,\dots,c_{2\varrho+1}\ge1</rh-m> be the Lagrange weights of <rh-m>(t_{-1},\dots,t_{2\varrho+1})</rh-m>
+(<rh-m>[T^{2\varrho+2}]P=\sum_{m=-1}^{2\varrho+1}(-1)^{m+1}P(t_m)/c_m^2</rh-m> for <rh-m>\deg P\le2\varrho+2</rh-m>).
+Setting <rh-m>\gamma_0=c_{-1}</rh-m> and <rh-m>\gamma_\alpha=1</rh-m> (<rh-m>\alpha\ge1</rh-m>), <rh-m>P(T)=T^{\alpha+\beta}</rh-m>
+for <rh-m>\alpha,\beta\ge0</rh-m> with <rh-m>\max(\alpha-1,0)+\max(\beta-1,0)\le2\varrho</rh-m> (so <rh-m>\alpha+\beta\le2\varrho+2</rh-m>,
+with <rh-m>\alpha+\beta=2\varrho+2</rh-m> only when <rh-m>\alpha,\beta\ge1</rh-m>) gives
+<span class="rhm-anchor" id="eq-ds-laggram"></span><rh-d>\tag{8.5}
+\sum_{i=0}^{2\varrho+1}(-1)^i\frac{\gamma_\alpha t_i^\alpha}{c_i}\cdot\frac{\gamma_\beta t_i^\beta}{c_i}
+=\begin{cases}1,&amp;\alpha=\beta=0,\\-1,&amp;\alpha,\beta\ge1\text{ and }\alpha+\beta=2\varrho+2,\\0,&amp;\text{else }(\max(\alpha-1,0)+\max(\beta-1,0)\le2\varrho).\end{cases}</rh-d>
+Define <rh-m>C</rh-m> (columns <rh-m>X\sqcup\N</rh-m>) by <rh-m>C_{e(x),x}=1</rh-m> (<rh-m>x\in X</rh-m>),
+<rh-m>C_{e(i),\alpha}=\gamma_\alpha t_i^\alpha/c_i</rh-m> (<rh-m>0\le i\le2\varrho+1</rh-m>), <rh-m>0</rh-m> else, and set <rh-m>V=pC</rh-m>.
+Since <rh-m>p^*J_1p=\diag(\varepsilon)</rh-m> with <rh-m>\varepsilon_{e(x)}=1,\varepsilon_{e(i)}=(-1)^i</rh-m>,
+<a class="rhm-ref" data-ref="eq:ds-laggram" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-laggram" title="(8.5)">(8.5)</a> shows the <rh-m>k+\varrho+1</rh-m> columns <rh-m>V_f</rh-m> indexed by
+<rh-m>X\sqcup\{0\}\sqcup\{1,\dots,\varrho+1\}</rh-m> have <rh-m>J_1</rh-m>-Gram matrix <rh-m>\diag(I_{X\sqcup\{0\}},0_\varrho,-1)</rh-m>;
+they are linearly independent because pairing <rh-m>V_f</rh-m> via <rh-m>J_1</rh-m> against columns
+<rh-m>X\sqcup\{0\}\sqcup\{2\varrho+1,2\varrho,\dots,\varrho+1\}</rh-m> (sign <rh-m>-1</rh-m> on the second block) is
+upper unitriangular (determinant <rh-m>1</rh-m>). The standard columns <rh-m>Y=(x_{\tau(x)},x_{\tau(\star)},f_0,\dots,f_\varrho)</rh-m>
+have the same Gram matrix, so Witt’s extension theorem <a class="rhm-lib" data-ref="lib:B13.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B13-3" title="(B13.3): Classical">(B13.3)</a> gives <rh-m>g\in G_1</rh-m> with <rh-m>gV_f=Y</rh-m>.</p>
+<p><em>Size bound.</em> Put <rh-m>W_j=V_{\cdot,j+1}</rh-m> (<rh-m>0\le j\le2\varrho</rh-m>). Then <rh-m>W_j=g^{-1}f_j</rh-m>
+(<rh-m>0\le j\le\varrho</rh-m>), <rh-m>\langle W_j,J_1W_{j'}\rangle=-\delta_{j+j',2\varrho}</rh-m> (<rh-m>j+j'\le2\varrho</rh-m>)
+by <a class="rhm-ref" data-ref="eq:ds-laggram" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-laggram" title="(8.5)">(8.5)</a>, and since <rh-m>p</rh-m> is unitary, <rh-m>c_i\ge1,2\varrho+2\le b,t_i^2\le b^5</rh-m>,
+<rh-m>\|W_j\|_2^2=\sum_{i=0}^{2\varrho+1}t_i^{2(j+1)}/c_i^2\le(2\varrho+2)(b^5)^{2\varrho+1}\le b^{10\varrho+6}\le(b^{5n-1})^2</rh-m>.
+By Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(d) (proved independently via Gram–Schmidt),
+<rh-m>R(g)\le8(\varrho+1)b^{5n-1}\le b^{5n}</rh-m>.</p>
+<p><em>Two-factor verification.</em> Set <rh-m>q=gp</rh-m> (<rh-m>q^*J_1q=\diag(\varepsilon)</rh-m>, <rh-m>j_g(s)=(q^{-1}s_1q,s_2)</rh-m>)
+and <rh-m>D=q\diag(\Lambda)q^{-1}</rh-m> (<rh-m>J_1D=D^*J_1</rh-m> as <rh-m>\Lambda</rh-m> is real). From <rh-m>\Lambda_{e(x)}=0</rh-m> and
+<rh-m>\Lambda_{e(i)}=a+t_i</rh-m> on <rh-m>Y=qC_f</rh-m>: <rh-m>Dx_{\tau(x)}=0</rh-m> (<rh-m>x\in X</rh-m>),
+<rh-m>Dx_{\tau(\star)}=ax_{\tau(\star)}+c_{-1}f_0</rh-m>, and <rh-m>De_j=ae_j+f_{j+1}</rh-m> (<rh-m>0\le j&lt;\varrho</rh-m>). Define
+<rh-m>(C_1)_{y,x}=\sum_{j=0}^{\varrho-1}(\delta_{x,e_j}\delta_{y,f_{j+1}}+\delta_{y,e_j^*}(J_1)_{f_{j+1},x})</rh-m>,
+which satisfies <rh-m>\tr(C_1u)=\sigma(u)+\overline{\sigma(u^{-1})}</rh-m> (<rh-m>u\in G_1</rh-m>), so
+<rh-m>\tr(C_1s_1)=\varphi(s)</rh-m> (<rh-m>s_1\in\mathsf{S}</rh-m>) and <rh-m>\tr(C_1\iota_H(s_2))=0=\tr(C_1)</rh-m>. Moreover
+<rh-m>M:=D-C_1</rh-m> is <rh-m>\ell</rh-m>-block upper triangular: for <rh-m>y=e_j^*</rh-m> (<rh-m>\ell(y)&gt;\varrho</rh-m>), <rh-m>J_1D=D^*J_1</rh-m> gives
+<rh-m>D_{e_j^*,x}=(D^*J_1)_{e_j,x}=a(J_1)_{e_j,x}+(J_1)_{f_{j+1},x}</rh-m>, so <rh-m>(D-C_1)_{e_j^*,x}=a\delta_{x,e_j^*}</rh-m>
+(vanishing for <rh-m>\ell(x)&lt;\ell(y)</rh-m>); for <rh-m>\ell(x)&lt;\ell(y)\le\varrho</rh-m>, <rh-m>x=e_j</rh-m> (<rh-m>j&lt;\varrho</rh-m>) and
+<rh-m>C_1e_j=f_{j+1}</rh-m> give <rh-m>(D-C_1)e_j=ae_j</rh-m>, vanishing at <rh-m>y\ne e_j</rh-m>. Thus <a class="rhm-ref" data-ref="eq:ds-trace0" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-trace0" title="(8.4)">(8.4)</a> yields
+<rh-m>\tr((D-C_1)(s_1-\iota_H(s_2)))=0</rh-m>. Since the <rh-m>X_0\times X_0</rh-m> block of <rh-m>D</rh-m> is <rh-m>\diag(\Lambda')</rh-m>
+(<rh-m>f_0\notin X_0</rh-m>), <rh-m>\tr(D(\iota_H(s_2)-1))=\tr(\diag(\Lambda')(s_2-1))</rh-m>, hence
+<rh-m>\tr(\diag(\Lambda)(q^{-1}s_1q-1))-\tr(\diag(\Lambda')(s_2-1))=\tr(D(s_1-\iota_H(s_2)))=\tr(C_1(s_1-\iota_H(s_2)))=\varphi(s)</rh-m>,
+giving (T1). Taking <rh-m>M=1</rh-m> in <a class="rhm-ref" data-ref="eq:ds-trace0" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-trace0" title="(8.4)">(8.4)</a> gives (T2); (T3)–(T6) are immediate from
+additivity of <rh-m>\sigma</rh-m> on <rh-m>\mathsf{S}</rh-m> and <rh-m>\Lambda'_i=a\delta_{i,\tau(\star)}\ge0</rh-m>. For (T7),
+given <rh-m>v\in\U(X)</rh-m>, set <rh-m>k=1+I_{\tau|_X}(v-1)I_{\tau|_X}^*\in\U(\kappa)</rh-m> and
+<rh-m>s=(\iota_H(k),k)\in S_0</rh-m>; as <rh-m>q</rh-m> sends <rh-m>e(X)</rh-m>-columns to <rh-m>\tau(X)\subset X_0</rh-m> and
+<rh-m>q^*J_1q=\diag(\varepsilon)</rh-m>, <rh-m>(\iota_H(k)-1)q=qI_{e|_X}(v-1)I_{e|_X}^*</rh-m>, giving
+<rh-m>q^{-1}\iota_H(k)q-1=I_{e|_X}(v-1)I_{e|_X}^*</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-ds-bessel" data-label="thm:ds-bessel"><p class="rhm-statement-head"><strong>Theorem 8.9</strong> <span class="rhm-statement-title">(Existence of peaked Bessel functions)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be a unitary frame for <rh-m>(\mathfrak{s},\varepsilon)</rh-m>, <rh-m>x\in G_1</rh-m>, <rh-m>v\in\C^I</rh-m>,
+<rh-m>A,n_0\in\N</rh-m>, <rh-m>b\ge16</rh-m>, <rh-m>l\in\Z^{I_{\mathfrak{s}}}</rh-m> of large gap <rh-m>A</rh-m>, <rh-m>u\in\Z^\kappa</rh-m>, and
+<rh-m>\Pi\colon\U(\kappa)\to\U(I)</rh-m> a continuous unitary representation with
+<rh-m>\langle v,\Pi(k)v\rangle=\psi_u(k)</rh-m> (<rh-m>\forall k\in\U(\kappa)</rh-m>). Suppose that for
+<rh-m>\varphi(s)=\sigma(s_1)-\overline{\sigma(s_1)}</rh-m>,
+<rh-d>\nu_S\big\{s\in S_0:\|(j_x(s))_1-1\|_{\mathrm{op}}\le1\big\}
+\le b^{n_0}\Big|\int_{S_0}\theta_{l,u,j_x,\varphi}(s)\,d\nu_S(s)\Big|.</rh-d>
+Then there exists a Bessel function <rh-m>W\colon G_1\to\C^I</rh-m> for <rh-m>\Pi</rh-m> with a peak of ratio
+<rh-m>b^{8r^2+1+n_0}</rh-m> at <rh-m>x</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> Whenever the two-factor Laplace lower bound holds at <rh-m>x\in G_1</rh-m> for a continuous unitary representation <rh-m>\Pi</rh-m>, there exists a nonzero Bessel function <rh-m>W</rh-m> for <rh-m>\Pi</rh-m> whose tail is controlled by a sharp peak of ratio <rh-m>b^{8r^2+1+n_0}</rh-m> at <rh-m>x</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>.</p><div class="rhm-proof" data-proves="thm:ds-bessel"><p class="rhm-proof-head"><em>Proof.</em></p><p>At <rh-m>k=1</rh-m>, <rh-m>\|v\|^2=\psi_u(1)=1</rh-m>. For <rh-m>y\in G_1</rh-m> and <rh-m>s=(s_1,s_2)\in S_0</rh-m>, set
+<rh-m>f_y(s)=\psi_l^p(x^{-1}s_1y)\,e^{-\varphi(s)}\Pi(s_2^{-1})v</rh-m> (jointly continuous,
+<rh-m>\|f_y(s)\|=|\psi_l^p(x^{-1}s_1y)|</rh-m>). Put <rh-m>N_0=8r^2+1</rh-m> and
+<rh-m>M_0=\nu_S\{s:\|(j_x(s))_1-1\|_{\mathrm{op}}\le1\}</rh-m>; properness of <rh-m>(j_x)_1</rh-m> and open-positivity
+and local finiteness of <rh-m>\nu_S</rh-m> give <rh-m>0&lt;M_0&lt;\infty</rh-m>. Since <rh-m>l</rh-m> has gap <rh-m>500r^3+A\ge N_0</rh-m> (<rh-m>r\ge1</rh-m>),
+(F1)(h) and (F3)(b) (on <rh-m>(j_x)_1</rh-m> with shift <rh-m>\pi_p(x^{-1}y)</rh-m>) give for every <rh-m>y\in G_1</rh-m>:
+<span class="rhm-anchor" id="eq-ds-peakdom"></span><rh-d>\tag{8.6}
+\int_{S_0}\|f_y(s)\|\,d\nu_S(s)
+\le\int_{S_0}\Big(\frac{2}{\|\pi_p(x^{-1}s_1y)\|_{\mathrm{op}}}\Big)^{N_0}\,d\nu_S(s)
+\le16^{N_0}M_0&lt;\infty.</rh-d>
+Thus <rh-m>W(y):=\int_{S_0}f_y(s)\,d\nu_S(s)</rh-m> is well defined, strongly measurable, bounded by
+<rh-m>16^{N_0}M_0</rh-m>, and has <rh-m>\|W(y)\|\le\int_{S_0}|\psi_l^p(x^{-1}s_1y)|\,d\nu_S(s)</rh-m>. For
+<rh-m>s_0=(g_0,h_0)\in S_0</rh-m>, substituting <rh-m>s\mapsto ss_0^{-1}</rh-m> (right-invariance of <rh-m>\nu_S</rh-m>, additivity
+of <rh-m>\sigma</rh-m> on <rh-m>\mathsf{S}</rh-m>) gives <rh-m>W(g_0y)=e^{\sigma(g_0)-\overline{\sigma(g_0)}}\Pi(h_0)W(y)</rh-m>, so
+<rh-m>W</rh-m> is a Bessel function for <rh-m>\Pi</rh-m> (taking <rh-m>s_0=(u_0,1)</rh-m> and <rh-m>(\iota_H(h_0),h_0)</rh-m>).</p>
+<p>By (F4), <rh-m>d_l\psi_l^p\in L^1(G_1)</rh-m> and <rh-m>\int_{G_1}d_l\psi_l^p(a^{-1})\psi_l^p(ga)\,da=\psi_l^p(g)</rh-m>;
+by <a class="rhm-ref" data-ref="eq:ds-peakdom" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-peakdom" title="(8.6)">(8.6)</a>, <rh-m>\int_{G_1}\int_{S_0}|d_l\psi_l^p(a^{-1})|\,\|f_{ya}(s)\|\,d\nu_S(s)\,da&lt;\infty</rh-m>,
+so Fubini gives <rh-m>W*(d_l\psi_l^p)=W</rh-m>. At <rh-m>y=x</rh-m>, unitarity of <rh-m>\Pi(s_2)</rh-m>
+(<rh-m>\langle v,\Pi(s_2^{-1})v\rangle=\overline{\psi_u(s_2)}</rh-m>) gives
+<rh-m>\langle v,W(x)\rangle=\int_{S_0}\theta_{l,u,j_x,\varphi}(s)\,d\nu_S(s)</rh-m>. By Cauchy–Schwarz and
+<rh-m>\|v\|=1</rh-m>, <rh-m>M_0\le b^{n_0}|\langle v,W(x)\rangle|\le b^{n_0}\|W(x)\|</rh-m>, so <rh-m>W(x)\ne0</rh-m> (<rh-m>M_0&gt;0</rh-m>),
+and <a class="rhm-ref" data-ref="eq:ds-peakdom" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-peakdom" title="(8.6)">(8.6)</a> with <rh-m>16\le b</rh-m> gives
+<rh-m>\int_{S_0}(2/\|\pi_p(x^{-1}s_1y)\|_{\mathrm{op}})^{8r^2+1}\,d\nu_S(s)\le16^{N_0}M_0\le b^{8r^2+1+n_0}\|W(x)\|</rh-m>
+for all <rh-m>y\in G_1</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

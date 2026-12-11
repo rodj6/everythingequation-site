@@ -1,0 +1,76 @@
+<p>Let <rh-m>O</rh-m> be a commutative ring and <rh-m>U,V</rh-m> be <rh-m>O</rh-m>-modules.</p><div class="rhm-statement rhm-definition" id="def-indexdvd" data-label="def:indexdvd"><p class="rhm-statement-head"><strong>Definition 4.1</strong> <span class="rhm-statement-title">(Submodule index and operator type)</span></p><div class="rhm-statement-body"><p>(a) For <rh-m>O</rh-m>-submodules <rh-m>M,N\subset V</rh-m> and <rh-m>z\in O</rh-m>, write <rh-m>[M:N]\mid z</rh-m> (also denoted
+<rh-m>\mathrm{Ind}(M,N;z)</rh-m>, read <em>index of <rh-m>N</rh-m> in <rh-m>M</rh-m> divides <rh-m>z</rh-m></em>) if for all <rh-m>n\in\N</rh-m> and
+<rh-m>\Phi_1,\dots,\Phi_n\in M</rh-m>, some <rh-m>m\in M_n(O)</rh-m> satisfies <rh-m>\det m\mid z</rh-m> and
+<rh-m>\sum_{k=1}^n m_{ik}\Phi_k\in N</rh-m> for all <rh-m>i</rh-m> (<rh-m>N\subset M</rh-m> is not required).</p>
+<p>(b) For <rh-m>p\in O</rh-m>, <rh-m>M\subset V</rh-m>, <rh-m>n\in\N</rh-m>, <rh-m>y\in\End_O(V)</rh-m>, and <rh-m>c\in\R</rh-m>, we say <rh-m>y</rh-m>
+<em>has type <rh-m>c</rh-m> at <rh-m>n</rh-m> on <rh-m>M</rh-m></em>, written <rh-m>\mathrm{Type}(p,M,n;y,c)</rh-m>, if <rh-m>y(M)\subset M</rh-m> and
+<rh-m>[M:y(M)+p^nM]\mid p^l</rh-m> for some <rh-m>l\in\N</rh-m> with <rh-m>l\le c</rh-m>.</p></div></div><div class="rhm-statement rhm-lemma" id="lem-indexcalc" data-label="lem:indexcalc"><p class="rhm-statement-head"><strong>Lemma 4.2</strong> <span class="rhm-statement-title">(Index calculus and determinant criterion)</span></p><div class="rhm-statement-body"><p>For <rh-m>O</rh-m>-submodules <rh-m>M,N,P\subset V</rh-m>, <rh-m>M',N'\subset U</rh-m>, <rh-m>z,z',a\in O</rh-m>, and <rh-m>O</rh-m>-linear maps below:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>M\subset N\implies[M:N]\mid z</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>[M:N]\mid z</rh-m> and <rh-m>[N:P]\mid a\implies[M:P]\mid za</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>If <rh-m>f\colon U\to V</rh-m> has <rh-m>f(M')\subset M</rh-m> and <rh-m>(x\in M',\,f(x)\in N\implies x\in N')</rh-m>,
+  then <rh-m>[M:N]\mid z\implies[M':N']\mid z</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>If <rh-m>f\colon V\to U</rh-m> has <rh-m>M'\subset f(M)+N'</rh-m> and <rh-m>f(N)\subset N'</rh-m>, then
+  <rh-m>[M:N]\mid z\implies[M':N']\mid z</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p>If <rh-m>f_i\colon V\to U</rh-m> (<rh-m>i\in\iota</rh-m>) satisfy <rh-m>[M:f_i^{-1}(N')]\mid z</rh-m> and <rh-m>s\subset\iota</rh-m>
+  is finite, then <rh-m>[N'+\sum_{i\in s}f_i(M):N']\mid z^{|s|}</rh-m>.</p></div></li><li><span class="rhm-item-label">(f)</span> <div class="rhm-item-body"><p>If <rh-m>f\in\End_O(V)</rh-m> preserves <rh-m>M</rh-m>, then <rh-m>[M:f(M)+aM]\mid z</rh-m> and <rh-m>[M:N+aM]\mid z'</rh-m> imply
+  <rh-m>[M:f(N)+aM]\mid zz'</rh-m>.</p></div></li><li><span class="rhm-item-label">(g)</span> <div class="rhm-item-body"><p><rh-m>\mathrm{Type}(p,M,n;T_i,t_i)</rh-m> (<rh-m>1\le i\le j</rh-m>) implies
+  <rh-m>\mathrm{Type}(p,M,n;T_1\cdots T_j,\sum_{i=1}^j t_i)</rh-m>.</p></div></li><li><span class="rhm-item-label">(h)</span> <div class="rhm-item-body"><p>If <rh-m>O</rh-m> is a valuation domain, <rh-m>\iota</rh-m> is finite, <rh-m>A\in M_\iota(O)</rh-m> has <rh-m>\det A\mid z</rh-m>,
+  and <rh-m>\im A\subset N\subset O^\iota</rh-m>, then <rh-m>[O^\iota:N]\mid z</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:indexcalc"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <rh-m>m=I_n</rh-m>. (b) Multiply transition matrices <rh-m>m'm</rh-m>. (c) Apply the hypothesis to <rh-m>(f(\Phi_k))</rh-m>.
+(d) Write <rh-m>\Phi_k=f(x_k)+y_k</rh-m> (<rh-m>x_k\in M,y_k\in N'</rh-m>) and use the matrix for <rh-m>(x_k)</rh-m>.
+(e) Induct on <rh-m>|s|</rh-m>: for <rh-m>Q_s=N'+\sum_{i\in s}f_i(M)</rh-m>, apply (d) to
+<rh-m>f_i\colon(M,f_i^{-1}(N'))\to(Q_{s\cup\{i\}},Q_s)</rh-m> and compose via (b).
+(f) Apply (d) to <rh-m>f</rh-m> (<rh-m>f(N+aM)\subset f(N)+aM</rh-m>) for <rh-m>[f(M)+aM:f(N)+aM]\mid z'</rh-m>, then (b).
+(g) Induct on <rh-m>j</rh-m> via (a) and (f) (<rh-m>a=p^n</rh-m>).</p>
+<p>(h) Over a valuation ring, row Hermite elimination applies to any matrix. Stack
+<rh-m>\Phi_1,\dots,\Phi_n\in O^\iota</rh-m> as rows of <rh-m>\Phi\in M_{n\times\iota}(O)</rh-m> and choose
+<rh-m>\sU=\bigl(\begin{smallmatrix}m&amp;v\\m_2&amp;v_2\end{smallmatrix}\bigr)\in\GL_{n+|\iota|}(O)</rh-m>
+(<rh-m>m\in M_n(O)</rh-m>) whose top <rh-m>n</rh-m> rows kill <rh-m>\binom{\Phi}{A^{\top}}</rh-m>. Then <rh-m>m\Phi=-vA^{\top}</rh-m>, so
+every row <rh-m>\sum_k m_{ik}\Phi_k\in\im A\subset N</rh-m>. Moreover
+<rh-m>\sU\bigl(\begin{smallmatrix}I_n&amp;\Phi\\0&amp;A^{\top}\end{smallmatrix}\bigr)=
+\bigl(\begin{smallmatrix}m&amp;0\\m_2&amp;m_2\Phi+v_2A^{\top}\end{smallmatrix}\bigr)</rh-m>, whence
+<rh-m>\det m\mid\det\sU\cdot\det A</rh-m>, so <rh-m>\det m\mid\det A\mid z</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Polynomial and matrix conventions.</strong> 
+Throughout §<a class="rhm-ref" data-ref="sec:twistedhecke" href="/riemann-hypothesis/reader/4-twisted-hecke-operators-and-elementary-divisors" title="Twisted Hecke operators and elementary divisors">4</a>, indices <rh-m>b\in[k]:=\{0,\dots,k-1\}</rh-m> are <rh-m>0</rh-m>-based. For finite
+<rh-m>\sigma</rh-m> and <rh-m>a\in\N</rh-m>, put <rh-m>\mathrm{Mon}_a(\sigma)=\{\alpha\colon\sigma\to\N:\sum_v\alpha(v)=a\}</rh-m>.
+Write <rh-m>[X^\alpha]f</rh-m> for the <rh-m>X^\alpha</rh-m>-coefficient of <rh-m>f\in R[X_\sigma]</rh-m> and
+<rh-m>\omega\cdot\alpha=\sum_v\alpha(v)\omega(v)</rh-m> for <rh-m>\omega\colon\sigma\to\R</rh-m>. For <rh-m>A\in M_\sigma(R)</rh-m>,
+let <rh-m>\ell_A\in\End_{R\text{-alg}}(R[X_\sigma])</rh-m> send <rh-m>X_c\mapsto\sum_b A_{bc}X_b</rh-m>
+(<rh-m>\ell_{AB}=\ell_A\circ\ell_B</rh-m>), with degree-<rh-m>a</rh-m> monomial matrix
+<rh-m>\mathrm{Sym}^a(A)_{\beta,\alpha}=[X^\beta]\ell_A(X^\alpha)</rh-m> (multiplicative, commuting with base
+change). The Kronecker product <rh-m>\bigotimes_{s\in S}A_s</rh-m> has <rh-m>(\beta,\alpha)</rh-m>-entry
+<rh-m>\prod_s(A_s)_{\beta_s,\alpha_s}</rh-m>. We identify <rh-m>\beta\colon S\to\mathrm{Mon}_a(\sigma)</rh-m> with
+<rh-m>(b,s)\mapsto\beta_s(b)</rh-m> on <rh-m>\sigma\times S</rh-m> and set <rh-m>\mathrm{pol}(F)=\sum_\beta F(\beta)X^\beta\in R[X_{bs}]</rh-m>.</p>
+<p>For a commutative local ring <rh-m>W</rh-m> with maximal ideal <rh-m>\fm_W</rh-m>, residue field <rh-m>k_W=W/\fm_W</rh-m>, and
+labelling <rh-m>\tau\colon[k]\to\N</rh-m>, the <em>Levi</em> and <em>parahoric</em> subgroups are
+<rh-m>G_\tau=\{g\in\GL_k(W):g_{ij}=0\text{ if }\tau_i\ne\tau_j\}</rh-m> and
+<rh-m>\sP_\tau=\{g\in\GL_k(W):g_{ij}\in\fm_W\text{ if }\tau_i&lt;\tau_j\}</rh-m> (preimage of a block
+lower-triangular subgroup of <rh-m>\GL_k(k_W)</rh-m>, hence of finite index when <rh-m>k_W</rh-m> is finite). For
+<rh-m>r\in\N</rh-m>, <rh-m>\tau_r(b)=1_{b\ge r}</rh-m> gives <rh-m>L_r=G_{\tau_r}</rh-m> and <rh-m>\sP_r=\sP_{\tau_r}</rh-m>;
+<rh-m>\mathcal{I}=\sP_{\mathrm{id}}</rh-m> is the lower Iwahori (<rh-m>g_{ij}\in\fm_W</rh-m> for <rh-m>i&lt;j</rh-m>).</p><div class="rhm-statement rhm-definition" id="def-td" data-label="def:td"><p class="rhm-statement-head"><strong>Definition 4.3</strong> <span class="rhm-statement-title">(Twisting data and Frobenius action)</span></p><div class="rhm-statement-body"><p>Fix <rh-m>N\ge1</rh-m>, a local ring <rh-m>W</rh-m>, and a commutative ring <rh-m>R</rh-m>. <em>Twisting data</em>
+<rh-m>T=(p,o_0,(\iota_s),\mathrm{even},w)</rh-m> for <rh-m>(N,W,R)</rh-m> consist of <rh-m>p,o_0\in\N</rh-m>, ring maps
+<rh-m>\iota_s\colon W\to R</rh-m> (<rh-m>s\in\Z/N\Z</rh-m>), parity <rh-m>\mathrm{even}\colon\Z/N\Z\to\{\mathrm{true},\mathrm{false}\}</rh-m>,
+and <rh-m>w\in R</rh-m> with:
+(T1) <rh-m>p</rh-m> prime and <rh-m>P:=p^{o_0}\ge5</rh-m>;
+(T2) <rh-m>w^2=p</rh-m> in <rh-m>R</rh-m>;
+(T3) <rh-m>p\mid\iota_{s+1}(x)-\iota_s(x)^P</rh-m> (<rh-m>\forall s,x\in W</rh-m>);
+(T4) <rh-m>\mathrm{even}(s+1)=\neg\,\mathrm{even}(s)</rh-m>;
+(T5) <rh-m>|k_W|=q:=P^N</rh-m> (<rh-m>k_W</rh-m> finite).
+Any ring map <rh-m>\phi\colon R\to R'</rh-m> yields pushforward twisting data <rh-m>\phi_*T</rh-m> for <rh-m>(N,W,R')</rh-m>. Write
+<rh-m>\langle c\rangle\in[N]</rh-m> for the least non-negative representative of <rh-m>c\in\Z/N\Z</rh-m>.</p>
+<p>Given <rh-m>k,n,r\in\N</rh-m> and <rh-m>a,a'\in[k]</rh-m>, put <rh-m>\cF=\mathrm{Fam}:=\{\beta\colon\Z/N\Z\to\mathrm{Mon}_n([k])\}</rh-m>.
+For <rh-m>g\in\GL_k(W)</rh-m>, set <rh-m>g_s=\iota_s(g)</rh-m> (<rh-m>s</rh-m> even) and <rh-m>\iota_s((g^{-1})^{\top})</rh-m> (<rh-m>s</rh-m> odd); <rh-m>g</rh-m>
+acts on <rh-m>R[X_{bs}]</rh-m> via <rh-m>X_{cs}\mapsto\sum_b(g_s)_{bc}X_{bs}</rh-m> and on <rh-m>\cF</rh-m> via
+<rh-m>\rho_n(g)=\bigotimes_s\mathrm{Sym}^n(g_s)</rh-m>. Define the <em>deep indicator</em>
+<rh-m>\delta_r(b,s)=1_{(s\text{ even},\,b\ge r)\text{ or }(s\text{ odd},\,b&lt;r)}</rh-m>, <em>depth</em>
+<rh-m>d_r(\beta)=\mathrm{dp}_r(\beta):=\sum_{b,s}\delta_r(b,s)\beta_s(b)</rh-m>, <em>root variable</em>
+<rh-m>u_s(a,a')=(a',s)</rh-m> (<rh-m>s</rh-m> even) or <rh-m>(a,s)</rh-m> (<rh-m>s</rh-m> odd), and <em>excess weight</em> at <rh-m>i\in\Z/N\Z</rh-m>:
+<rh-d>\mathrm{ex}_{i,a,a'}(b,s):=q^{-1}\big(1_{(b,s)=u_s(a,a')}P^{1+\langle s-1-i\rangle}
+-1_{(b,s)=u_s(a',a)}P^{\langle s-i\rangle}\big),</rh-d>
+where <rh-m>1+\langle s-1-i\rangle=N</rh-m> if <rh-m>s=i</rh-m> and <rh-m>\langle s-i\rangle</rh-m> otherwise. For a labelling <rh-m>\tau</rh-m>,
+ideal <rh-m>I\subset R</rh-m>, and <rh-m>B\subset\cF</rh-m>, set
+<rh-m>\mathrm{Tr}_n(\tau,I,B)=\{F\in R^{\cF}:\forall g\in G_\tau,\forall\beta\in B,\,(\rho_n(g)F)_\beta\in I\}</rh-m>,
+the <em>deep forms</em> <rh-m>V_d(k,n,r):=\mathrm{Tr}_n(0,0,\{\beta:d_r(\beta)&lt;d\})</rh-m> (<rh-m>G_0=\GL_k(W)</rh-m>), and
+the <em>excess space</em> <rh-m>\mathrm{Ex}_{n,a,a'}(I,h):=\mathrm{Tr}_n(\tau_{a'},I,\{\beta:\exists i,\,\mathrm{ex}_{i,a,a'}\cdot\beta&gt;h\})</rh-m>
+(<rh-m>h\in\R</rh-m>).</p></div></div><p><strong class="rhm-run-in">Immediate consequences.</strong> 
+By (T1)–(T5): (i) <rh-m>N</rh-m> is even, so <rh-m>\sum_s\delta_r(b,s)=N/2</rh-m>; (ii) <rh-m>P\ge5</rh-m>, <rh-m>q&gt;1</rh-m>,
+<rh-m>5P^{\langle s\rangle}\le q</rh-m>; (iii) by induction on <rh-m>m\in\N</rh-m>, <rh-m>p\mid\iota_{s+m}(x)-\iota_s(x)^{P^m}</rh-m>;
+(iv) <rh-m>\mathrm{char}(R)=0\implies w\ne0</rh-m>; (v) if <rh-m>g\in\sP_\tau</rh-m> and <rh-m>\tau_i&lt;\tau_j</rh-m> (<rh-m>s</rh-m> even) or
+<rh-m>\tau_j&lt;\tau_i</rh-m> (<rh-m>s</rh-m> odd), then <rh-m>p\mid(g_s)_{ij}</rh-m> (the corresponding entry <rh-m>y\in\fm_W</rh-m> has
+<rh-m>1-y^{q-1}\in W^\times</rh-m> and <rh-m>p\mid\iota_s(y)\iota_s(1-y^{q-1})</rh-m> by (iii) at <rh-m>m=N</rh-m>);
+(vi) <rh-m>\diag(x^{d_r(\beta)})=\bigotimes_s\mathrm{Sym}^n(\diag_b(x^{\delta_r(b,s)}))</rh-m>,
+<rh-m>g\cdot\mathrm{pol}(F)=\mathrm{pol}(\rho_n(g)F)</rh-m>, and <rh-m>\rho_n(g)</rh-m> commutes with <rh-m>\phi_*T</rh-m>;
+(vii) <rh-m>-\frac15\le\mathrm{ex}_{i,a,a'}(x)\le1</rh-m> by (ii).</p>

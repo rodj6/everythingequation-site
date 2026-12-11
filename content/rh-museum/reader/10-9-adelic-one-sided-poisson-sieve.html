@@ -1,0 +1,88 @@
+<p>Fix a filling datum <rh-m>S</rh-m> over <rh-m>E</rh-m> and a finite set <rh-m>T</rh-m> of finite places of <rh-m>E</rh-m>. Write
+<rh-m>E_T:=\prod_{w\in T}E_w</rh-m>, <rh-m>O_T:=\prod_{w\in T}\cO_{E,w}</rh-m> (Haar volume <rh-m>1</rh-m>),
+<rh-m>\cO^T:=\{x\in\Af:\forall w\notin T,\,|x_w|_w\le1\}</rh-m>, and <rh-m>\cO_{E,T}:=E\cap\cO^T</rh-m> (<rh-m>T</rh-m>-integers).
+Denote by <rh-m>x_T\in E_T</rh-m> the <rh-m>T</rh-m>-projection of <rh-m>x\in\Af</rh-m> or <rh-m>x\in E</rh-m>, and by
+<rh-m>\mathrm{ext}_T\colon E_T\to\Af</rh-m> zero-extension off <rh-m>T</rh-m>. Set <rh-m>\psi_T:=\psi_0\circ\mathrm{ext}_T\colon E_T\to\C^\times</rh-m>
+(so <rh-m>\psi_T(x_T)=\psi_0(x)</rh-m> for <rh-m>x\in\cO^T</rh-m>), <rh-m>\mathrm{den}_T(\xi):=[O_T:O_T\cap\xi^{-1}O_T]\in\Z_{\ge1}</rh-m>,
+<rh-m>\beta_T^{\mathrm{fin}}(\xi):=\mathrm{ind}(\xi)^{(k-n^7)/2}\mathrm{den}_T(\xi)^{-6}b^{n^9f}</rh-m>, and
+for <rh-m>l\colon\mathrm{Inf}(E)\to\C</rh-m>, <rh-m>t\in E</rh-m>, <rh-m>\rho_T(l,t):=((l_v\Phi_v(t))_v,t_T)\in\C^f\times E_T</rh-m>.
+When <rh-m>T</rh-m> is conjugation-stable, <rh-m>E_T</rh-m> inherits a continuous involution compatible with <rh-m>(\cdot)_T</rh-m>
+and <rh-m>\mathrm{ext}_T</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-fill-freqsum" data-label="lem:fill-freqsum"><p class="rhm-statement-head"><strong>Lemma 10.26</strong> <span class="rhm-statement-title">(Frequency sum over <rh-m>T</rh-m>-integers)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> have Weil data, <rh-m>T</rh-m> be conjugation-stable, <rh-m>B\ge1</rh-m>, <rh-m>k_0\in\N</rh-m>, <rh-m>c\colon\mathrm{Inf}(E)\to\C</rh-m>,
+and <rh-m>x\colon\mathrm{Inf}(E)\to\R</rh-m> satisfy <rh-m>|c_v|^{-1}\le|x_v|\le B</rh-m> for all <rh-m>v</rh-m>. For every finite
+<rh-m>X\subset\cO_{E,T}\smallsetminus\{0\}</rh-m>,
+<rh-d>\sum_{y\in X}\Big(\prod_v\ell_{k_0}(|c_v\Phi_v(y)|^{-1})\Big)
+  \frac{\mathrm{ind}(y_T)^{k_0/2}}{\mathrm{den}_T(y_T)^6}
+\le\Big(\prod_v|x_v|^{k_0}(bB^2)^3\Big)(b\,\mathrm{rd}_E)^{3f}.</rh-d></p></div></div><div class="rhm-proof" data-proves="lem:fill-freqsum"><p class="rhm-proof-head"><em>Proof.</em></p><p>Map <rh-m>y\in X</rh-m> injectively to <rh-m>V_y:=\Span_{\mathrm c}\binom{1}{y}\le E^2</rh-m>. Primitive factorisation
+<a class="rhm-lib" data-ref="lib:B20.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-1" title="(B20.1): Classical">(B20.1)</a> gives <rh-m>a_y\in\GL_1(\Af)</rh-m> with <rh-m>a_y\Ohat_E=\{z\in\Ohat_E:zy\in\Ohat_E\}</rh-m>, so
+<rh-m>y\in\cO_{E,T}</rh-m> implies <rh-m>1\le\mathrm{ind}(a_y)\mid\mathrm{den}_T(y_T)</rh-m>, and
+Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(b) (<rh-m>H=1,K=\top</rh-m>) gives
+<rh-m>d_1(V_y)\le(\prod_v(1+|\Phi_v(y)|^2))\mathrm{ind}(a_y)</rh-m>. By the <rh-m>T</rh-m>-integer product formula
+<rh-m>\mathrm{ind}(y_T)^{1/2}\le\prod_v|\Phi_v(y)|</rh-m> <a class="rhm-lib" data-ref="lib:B22.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-1" title="(B22.1): Classical">(B22.1)</a>, <rh-m>|\Phi_v(y)|^{-k_0}</rh-m> cancels
+<rh-m>\mathrm{ind}(y_T)^{k_0/2}</rh-m>, leaving <rh-m>\prod_v|x_v|^{k_0}</rh-m>; meanwhile
+<rh-m>\min(1,|x_v|/|\Phi_v(y)|)^2\le 1000B^2/(1+|\Phi_v(y)|^2)</rh-m> (checked for <rh-m>|\Phi_v(y)|\le B</rh-m> and <rh-m>&gt;B</rh-m>),
+so cubing and using <rh-m>\mathrm{den}_T(y_T)^{-6}\le\mathrm{ind}(a_y)^{-3}</rh-m> bounds each summand by
+<rh-m>(\prod_v|x_v|^{k_0}(1000B^2)^3)d_1(V_y)^{-3}</rh-m>. Summing via Proposition <a class="rhm-ref" data-ref="prop:fill-siegel" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-siegel" title="Proposition 10.7: Hermitian Siegel lemma and subspace height zeta sum">10.7</a>(b)
+(rank <rh-m>2</rh-m>, codimension <rh-m>1</rh-m>) gives <rh-m>\le(400f\,\mathrm{rd}_E)^{3f}\le(b\,\mathrm{rd}_E)^{3f}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-fill-sieve" data-label="thm:fill-sieve"><p class="rhm-statement-head"><strong>Theorem 10.27</strong> <span class="rhm-statement-title">(Iterated one-sided Poisson summation and global sieve)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S</rh-m> be admissible over <rh-m>E</rh-m>, <rh-m>T</rh-m> finite, <rh-m>A\subset E^\times</rh-m> a finite set of <rh-m>T</rh-m>-units
+(<rh-m>A,A^{-1}\subset\cO_{E,T}</rh-m>) with <rh-m>g^{-1}\in\cO_{E,T}</rh-m>, and <rh-m>c_a:=\Vol(\Ohat_E)/\prod_v l_{v,a}^2&gt;0</rh-m>.
+For <rh-m>p\in A^i,t\in A</rh-m>, write <rh-m>(p,t)</rh-m> for the sequence <rh-m>(p_0,\dots,p_{i-1},t,1,1,\dots)</rh-m> and let
+<rh-m>\mathbf{h}_i(p,t)\colon\N\to(\C^\times)^f\times E_T^\times</rh-m> have <rh-m>a</rh-m>-th entry
+<rh-m>\rho_T(l_{\cdot,a},(p,t)_a)</rh-m> (taking <rh-m>1</rh-m> on non-units).</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>One-sided Poisson summation:</em> Let <rh-m>K=(J_i)_{0\le i\le n_0+1}</rh-m> be a sieve system on
+  <rh-m>\C^f\times E_T</rh-m> with <rh-m>u=u_1</rh-m>, <rh-m>\iota((z_v),w)=((z_v^{-1}),(g^{-1})_Tw^{-1})</rh-m>,
+  character <rh-m>(\prod_v\mathrm{wave})\otimes\psi_T</rh-m>, bottom bound <rh-m>\mathrm{En}</rh-m>, head weight
+  <rh-m>\Lambda\ge0</rh-m>, and frequency bound <rh-m>\beta</rh-m>. Let <rh-m>\Gamma,\varepsilon\ge0</rh-m> satisfy:
+  (i) <rh-m>\sum_{y\in X}\beta(\rho_T(c_\cdot/l_{\cdot,a},y))\le\varepsilon</rh-m> for every <rh-m>a\in\N</rh-m>,
+  <rh-m>|c_v|^{-1}\le|\kappa_v|/g</rh-m>, and finite <rh-m>X\subset\cO_{E,T}\smallsetminus\{0\}</rh-m>;
+  (ii) <rh-m>(\sum_{p\in A^i}\Lambda_i(\mathbf{h}_i(p,1)))^2\le\Gamma\prod_{a&lt;i}c_a</rh-m> for all <rh-m>i\le n_0</rh-m>.
+  Then for all <rh-m>i\le n_0</rh-m> and <rh-m>V\subset A</rh-m>,
+  <rh-d>\re\sum_{t\in V}\sum_{p,q\in A^i}J_{i+1}\big(\mathbf{h}_i(p,t),\mathbf{h}_i(q,t)\big)
+  \le\Big(\prod_{a=0}^i c_a\Big)\big(\mathrm{En}+(2i+1)\Gamma\varepsilon\big).</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Global sieve:</em> Assume in addition <rh-m>E</rh-m> has Weil data, <rh-m>T</rh-m> is conjugation-stable,
+  and <rh-m>J'</rh-m> is a sieve system on <rh-m>E_T</rh-m> with <rh-m>u=u_1</rh-m>, <rh-m>\iota(w)=(g^{-1})_Tw^{-1}</rh-m>,
+  length <rh-m>\varrho</rh-m>, character <rh-m>\psi_T</rh-m>, bottom bound <rh-m>e</rh-m>, head weight <rh-m>\mathsf{h}_{n^6}^{\mathrm{fin}}</rh-m>,
+  and frequency bound <rh-m>\beta_T^{\mathrm{fin}}</rh-m>. For every <rh-m>U\subset A</rh-m>, putting
+  <rh-m>x_v(p,t)_a=l_{v,a}\Phi_v((p,t)_a)</rh-m> and <rh-m>y(p,t)_a=(p,t)_{a,T}</rh-m>,
+  <rh-d>\begin{aligned}\re\sum_{t\in U}\sum_{p,q\in A^\varrho}
+    \Big(\prod_v(\mathcal{J}_{B_v})_n(x_v(p,t),x_v(q,t))\Big)&amp;J'_n(y(p,t),y(q,t))\\
+  \le\Big(\prod_{a=0}^\varrho c_a\Big)&amp;\Bigg(\Big(\prod_v\frac{1+b^{-10}}{\deg(B_v)}\Big)e
+    +\frac{1}{\deg_{\mathrm{B}}\,b^{6kf+10}}\Bigg).\end{aligned}</rh-d></p></div></li></ul></div></div><p class="rhm-inwords"><em>In words.</em> Iterated one-sided adelic Poisson summation bounds the real part of the multi-variable sieve sum over <rh-m>T</rh-m>-units by the main diagonal energy term plus an explicit frequency-error multiple, yielding the global sieve inequality in (b).</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:fill-moments" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#prop-fill-moments" title="Proposition 10.37: Bessel trace bound, sharp fixing-set energy, and positive-type induction">10.37</a>.</p><div class="rhm-proof" data-proves="thm:fill-sieve"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Induct strongly on <rh-m>i\le n_0</rh-m>. Put
+<rh-m>F(x):=\sum_{p,q\in A^i}J_{i+1}(\mathbf{h}_i(p,1)[i\mapsto u(x)],\mathbf{h}_i(q,1)[i\mapsto u(x)])</rh-m>
+on <rh-m>\C^f\times E_T</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:fill-eichler" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-eichler" title="Proposition 10.2: Sieve-system operations and Eichler unipotent lifts">10.2</a>(b), <rh-m>F\ge0</rh-m> is integrable with
+<rh-m>\int F=\sum_{p,q}J_i(\mathbf{h}_i(p,1),\mathbf{h}_i(q,1))</rh-m>, Fourier transform bounded by
+<rh-m>\beta(\xi)(\sum_p\Lambda_i(\mathbf{h}_i(p,1)))^2</rh-m> for <rh-m>\xi\in(\C^f\times E_T)^\times</rh-m>, and lower
+semicontinuous on <rh-m>(\C^\times)^f\times E_T^\times</rh-m>. For <rh-m>U:=\C^f\times\cO^T\subset\A_E</rh-m> and
+<rh-m>m(z_\infty,z_f):=((l_{v,i}z_v)_v,(z_f)_T)</rh-m>, <rh-m>(\cdot)_T</rh-m> pushes <rh-m>\mathrm{vol}|_{\cO^T}</rh-m> to
+<rh-m>\Vol(\Ohat_E)\mathrm{vol}_{E_T}</rh-m> <a class="rhm-lib" data-ref="lib:B22.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-1" title="(B22.1): Classical">(B22.1)</a>, so <rh-m>m_*(\mathrm{vol}|_U)=c_i\mathrm{vol}_{\C^f\times E_T}</rh-m>.
+Thus <rh-m>\tilde F:=\mathbf{1}_U(\re F\circ m)\ge0</rh-m> is integrable on <rh-m>\A_E</rh-m> and lower semicontinuous
+on <rh-m>V</rh-m>. Apply one-sided adelic Poisson summation <a class="rhm-lib" data-ref="lib:B22.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-2" title="(B22.2): New">(B22.2)</a> to <rh-m>\tilde F</rh-m> and <rh-m>V</rh-m>, indexing
+frequencies as <rh-m>\varpi^{-1}y</rh-m> (<rh-m>y\in E</rh-m>):
+if <rh-m>y\notin\cO_{E,T}</rh-m>, some <rh-m>r\in\Ohat_E</rh-m> has <rh-m>\psi_0(r(y_f-\mathrm{ext}_T(y_T)))\ne1</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c)), so translating by <rh-m>(0,r-\mathrm{ext}_T(r_T))</rh-m> forces the
+Fourier integral to vanish; <rh-m>y=0</rh-m> contributes <rh-m>c_i\int F</rh-m>; for <rh-m>y\in\cO_{E,T}\smallsetminus\{0\}</rh-m>,
+substituting <rh-m>x=m(z)</rh-m> yields frequency <rh-m>\rho_T((2\pi i/(\Phi_v(\varpi)l_{v,i}))_v,y)</rh-m> with
+<rh-m>|2\pi i/\Phi_v(\varpi)|^{-1}=|\kappa_v|/g</rh-m>, so (i)–(ii) bound any finite nonzero frequency sum by
+<rh-m>c_i\Gamma\varepsilon\prod_{a&lt;i}c_a</rh-m>. Hence
+<rh-d>\re\sum_{t\in V}\sum_{p,q\in A^i}J_{i+1}(\mathbf{h}_i(p,t),\mathbf{h}_i(q,t))
+\le c_i\Big(\re\sum_{p,q\in A^i}J_i(\mathbf{h}_i(p,1),\mathbf{h}_i(q,1))+\Gamma\varepsilon\prod_{a&lt;i}c_a\Big).</rh-d>
+At <rh-m>i=0</rh-m>, (S5) gives <rh-m>c_0(\mathrm{En}+\Gamma\varepsilon)</rh-m>. For <rh-m>i=i'+1</rh-m>, split <rh-m>p_{i'}=q_{i'}</rh-m>
+(bounded by induction at <rh-m>i'</rh-m> with <rh-m>V=A</rh-m>) and <rh-m>p_{i'}\ne q_{i'}</rh-m>: setting
+<rh-m>y:=g^{-1}(p_{i'}^{-1}-q_{i'}^{-1})\in\cO_{E,T}\smallsetminus\{0\}</rh-m> gives
+<rh-m>\iota(\mathbf{h}_i(p,1)_{i'})-\iota(\mathbf{h}_i(q,1)_{i'})=\rho_T(g/l_{\cdot,i'},y)</rh-m> with
+<rh-m>|g|^{-1}\le|\kappa_v|/g</rh-m> (A2), so (S6) and (i)–(ii) bound the off-diagonal sum by
+<rh-m>\Gamma\varepsilon\prod_{a&lt;i}c_a</rh-m>, completing the induction.</p>
+<p>(b) Form the product sieve system <rh-m>K=J'\otimes\bigotimes_v \mathcal{J}_{B_v}</rh-m> via
+Proposition <a class="rhm-ref" data-ref="prop:fill-eichler" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-eichler" title="Proposition 10.2: Sieve-system operations and Eichler unipotent lifts">10.2</a>(a), with bottom bound <rh-m>e\prod_v(1+b^{-10})/\deg(B_v)</rh-m>, head
+weight <rh-m>\mathsf{h}_{n^6}^{\mathrm{fin}}\prod_v\mathsf{h}_{n^6}</rh-m>, and frequency bound
+<rh-m>\beta=\beta_T^{\mathrm{fin}}\prod_v\Theta b^{2000n^9}\ell_{k-n^7}(|\cdot|^{-1})</rh-m>. Verify (i)–(ii)
+of (a) via Lemma <a class="rhm-ref" data-ref="lem:fill-freqsum" href="/riemann-hypothesis/reader/10-9-adelic-one-sided-poisson-sieve#lem-fill-freqsum" title="Lemma 10.26: Frequency sum over T-integers">10.26</a>:
+for (i), <rh-m>|c_v/l_{v,a}|^{-1}\le|\kappa_v|^{2\varrho+1}/(gN)\le b^{23(2\varrho+1)}=:B</rh-m> gives
+<rh-m>\varepsilon=(\prod_v\Theta b^{2000n^9}(|\kappa_v|^{2\varrho+1}/(gN))^{k-n^7}(bB^2)^3)(b\,\mathrm{rd}_E)^{3f}b^{n^9f}</rh-m>;
+for (ii), mapping <rh-m>p\in A^i</rh-m> (<rh-m>i\le\varrho</rh-m>) to cumulative products <rh-m>m(p)_j=\prod_{a&lt;j}p_a</rh-m> factors
+the sum over <rh-m>j=1,\dots,i</rh-m>: because the finite head weight <rh-m>\mathsf{h}_{n^6}^{\mathrm{fin}}</rh-m>
+vanishes unless every partial product <rh-m>m(p)_{j,T}</rh-m> lies in <rh-m>O_T</rh-m>, every nonzero summand has
+<rh-m>\mathrm{den}_T(m(p)_{j,T})=1</rh-m>, so Lemma <a class="rhm-ref" data-ref="lem:fill-freqsum" href="/riemann-hypothesis/reader/10-9-adelic-one-sided-poisson-sieve#lem-fill-freqsum" title="Lemma 10.26: Frequency sum over T-integers">10.26</a> at <rh-m>k_0=n^6</rh-m> with <rh-m>x_v=B=N^j</rh-m>
+(<rh-m>\prod_{a&lt;j}l_{v,a}^{-1}\le N^j</rh-m>, <rh-m>\Vol(\Ohat_E)=(2/\mathrm{rd}_E)^f</rh-m>,
+<rh-m>\prod_{a&lt;i}c_a^{-1}\le\mathrm{rd}_E^{if}b^{92\varrho if}</rh-m>, and <rh-m>N\le b^{60n}</rh-m>) gives
+<rh-m>(\sum_{p\in A^i}\Lambda_i(\mathbf{h}_i(p,1)))^2\prod_{a&lt;i}c_a^{-1}
+\le N^{i(i+1)f(n^6+6)}(b^{12}\mathrm{rd}_E^6)^{if}\mathrm{rd}_E^{if}b^{92\varrho if}
+\le b^{61n^9f}=:\Gamma</rh-m> (since <rh-m>i(i+1)\le(n-1)n</rh-m> and <rh-m>n\ge 10^5</rh-m>). All non-leading factors in
+<rh-m>(2\varrho+1)\Gamma\varepsilon</rh-m> have total <rh-m>b</rh-m>-exponent <rh-m>\le 2100n^9f\le 10^5n^9f\le kf-10</rh-m>, so
+(A3) yields <rh-m>(2\varrho+1)\Gamma\varepsilon\le\deg_{\mathrm{B}}^{-1}b^{-6kf-10}</rh-m>, and (a) gives (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

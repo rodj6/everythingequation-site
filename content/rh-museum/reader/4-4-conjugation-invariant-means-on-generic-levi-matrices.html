@@ -1,0 +1,61 @@
+<p>Fix a local ring <rh-m>W</rh-m> with finite residue field <rh-m>k_W</rh-m>, a characteristic-<rh-m>0</rh-m> valuation domain <rh-m>O</rh-m>, a
+prime <rh-m>p\in\fm_O</rh-m> (integers coprime to <rh-m>p</rh-m> lie in <rh-m>O^\times</rh-m>), a ring map <rh-m>\iota\colon W\to O</rh-m>, and
+a labelling <rh-m>\tau\colon[k]\to\N</rh-m>. Write <rh-m>\binom{\gamma}{}=(\deg\gamma)!/\prod_v\gamma(v)!</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-zariski" data-label="lem:zariski"><p class="rhm-statement-head"><strong>Lemma 4.11</strong> <span class="rhm-statement-title">(Zariski density and invariant diagonal form)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\sigma</rh-m> be a finite set.</p>
+<p>(a) If <rh-m>n,e\in\N</rh-m> satisfy <rh-m>n+e\le|k_W|</rh-m>, <rh-m>d_0\in W[X_\sigma]</rh-m> is homogeneous of degree <rh-m>e</rh-m>
+with <rh-m>d_0(b_0)\in W^\times</rh-m> for some <rh-m>b_0\in W^\sigma</rh-m>, and an <rh-m>O</rh-m>-submodule
+<rh-m>\mathfrak{p}\subset O^{\mathrm{Mon}_n(\sigma)}</rh-m> contains <rh-m>(\iota(b^\gamma))_\gamma</rh-m> for all
+<rh-m>b\in W^\sigma</rh-m> with <rh-m>d_0(b)\in W^\times</rh-m>, then <rh-m>\mathfrak{p}=O^{\mathrm{Mon}_n(\sigma)}</rh-m>.</p>
+<p>(b) For any <rh-m>f\in\N</rh-m>, there exist <rh-m>q_\gamma\in O</rh-m> (<rh-m>\gamma\colon\sigma\to\N</rh-m>) with
+<rh-m>\binom{\gamma}{}q_\gamma=p^{|\sigma|f}</rh-m> for <rh-m>\deg\gamma&lt;p^f</rh-m> and
+<rh-m>([X^\alpha]\ell_A(X^\beta))q_\alpha=q_\beta([X^\beta]\ell_{A^{\top}}(X^\alpha))</rh-m> for all
+<rh-m>A\in M_\sigma(O)</rh-m> and <rh-m>\alpha,\beta</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:zariski"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Pull back to <rh-m>\mathfrak{q}=\{c\in W^{\mathrm{Mon}_n(\sigma)}:\iota\circ c\in\mathfrak{p}\}</rh-m>. By
+Nakayama, it suffices that every <rh-m>W</rh-m>-linear <rh-m>\varepsilon\colon W^{\mathrm{Mon}_n(\sigma)}\to k_W</rh-m>
+killing <rh-m>\mathfrak{q}</rh-m> vanishes. Then <rh-m>h=\sum_\gamma\varepsilon(e_\gamma)X^\gamma\in k_W[X_\sigma]</rh-m>
+(homogeneous of degree <rh-m>n</rh-m>) has <rh-m>h\bar d_0</rh-m> homogeneous of degree <rh-m>n+e\le Q:=|k_W|</rh-m> vanishing on
+<rh-m>k_W^\sigma</rh-m>; reducing <rh-m>X_v^Q\mapsto X_v</rh-m> when <rh-m>n+e=Q</rh-m> leaves distinct monomials of individual
+degree <rh-m>&lt;Q</rh-m>, forcing <rh-m>h\bar d_0=0</rh-m>. As <rh-m>\bar d_0(\bar b_0)\ne0</rh-m>, <rh-m>h=0</rh-m> and <rh-m>\varepsilon=0</rh-m>.</p>
+<p>(b) For <rh-m>j\le M&lt;p^f</rh-m>, we have <rh-m>\binom{M}{j}\mid p^f</rh-m> in <rh-m>O</rh-m>: if <rh-m>M=0</rh-m> this is immediate since
+<rh-m>\binom{0}{0}=1\mid p^f</rh-m>, while if <rh-m>1\le M&lt;p^f</rh-m> (so <rh-m>f\ge1</rh-m>), Kummer’s theorem gives
+<rh-m>v_p\binom{M}{j}\le\lfloor\log_p M\rfloor&lt;f</rh-m> and integers coprime to <rh-m>p</rh-m> lie in <rh-m>O^\times</rh-m>. Any multinomial <rh-m>\binom{\gamma}{}</rh-m> (<rh-m>\deg\gamma&lt;p^f</rh-m>) is a product
+of <rh-m>\le|\sigma|</rh-m> such binomials, hence divides <rh-m>p^{|\sigma|f}</rh-m>; set
+<rh-m>q_\gamma=p^{|\sigma|f}/\binom{\gamma}{}</rh-m> (<rh-m>\deg\gamma&lt;p^f</rh-m>) and <rh-m>0</rh-m> else. For adjointness (both
+sides vanish unless <rh-m>\deg\alpha=\deg\beta=n&lt;p^f</rh-m>), compare <rh-m>[X^\alpha t^\beta]</rh-m> in
+<rh-m>(\sum_{b,c}X_bA_{bc}t_c)^n=\sum_{|\beta|=n}\binom{\beta}{}t^\beta\ell_A(X^\beta)=\sum_{|\alpha|=n}\binom{\alpha}{}X^\alpha\ell_{A^{\top}}(t^\alpha)</rh-m>,
+multiply by <rh-m>q_\alpha q_\beta</rh-m>, and cancel <rh-m>p^{|\sigma|f}\ne0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Let <rh-m>\mathcal{A}=O[X_{(i,j)}:i,j\in[k]]</rh-m>, <rh-m>X=(X_{(i,j)})</rh-m>, and for <rh-m>a\in\GL_k(W)</rh-m> let
+<rh-m>c_a\in\End_{O\text{-alg}}(\mathcal{A})</rh-m> send <rh-m>X\mapsto\iota(a)^{-1}X\iota(a)</rh-m> (<rh-m>c_a=\ell_Z</rh-m>,
+<rh-m>Z_{(r,c),(i,j)}=\iota((a^{-1})_{ir})\iota(a_{cj})</rh-m>). For <rh-m>x\colon[k]\to\R</rh-m>, set
+<rh-m>w_1(\alpha)=\sum_{i,j}\alpha(i,j)x(i)</rh-m> and <rh-m>w_2(\alpha)=\sum_{i,j}\alpha(i,j)x(j)</rh-m>. Note
+<rh-m>X^\alpha(I_k)=1</rh-m> if <rh-m>\alpha</rh-m> is supported on diagonal pairs <rh-m>(i,i)</rh-m> and <rh-m>0</rh-m> else.</p><div class="rhm-statement rhm-proposition" id="prop-mean" data-label="prop:mean"><p class="rhm-statement-head"><strong>Proposition 4.12</strong> <span class="rhm-statement-title">(Conjugation-invariant means)</span></p><div class="rhm-statement-body"><p>If <rh-m>f,D\in\N</rh-m> satisfy <rh-m>D&lt;p^f</rh-m> and <rh-m>D+k&lt;|k_W|</rh-m>, then for any <rh-m>x\colon[k]\to\R</rh-m> and <rh-m>U\subset\R</rh-m>
+there exists an <rh-m>O</rh-m>-linear <rh-m>\kappa\colon\mathcal{A}\to O</rh-m> such that:
+(i) <rh-m>\kappa\circ c_a=\kappa</rh-m> (<rh-m>\forall a\in G_\tau</rh-m>);
+(ii) <rh-m>\kappa(X^\alpha)=0</rh-m> when <rh-m>w_1(\alpha)\ne w_2(\alpha)</rh-m>;
+(iii) if <rh-m>w_1(\alpha)\in U</rh-m>, then <rh-m>\kappa(X^\alpha)=1_{\deg\alpha\le D}\,p^{k^2f}X^\alpha(I_k)</rh-m>;
+(iv) <rh-m>\kappa</rh-m> is an <rh-m>O</rh-m>-linear combination of forms <rh-m>l\circ c_u</rh-m> (<rh-m>u\in G_\tau</rh-m>,
+<rh-m>l\in\mathcal{A}^*</rh-m> killing <rh-m>X^\alpha</rh-m> when <rh-m>w_1(\alpha)\notin U</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:mean"><p class="rhm-proof-head"><em>Proof.</em></p><p>Construct <rh-m>\kappa_d</rh-m> (<rh-m>0\le d\le D</rh-m>) satisfying (i), (ii), (iv) and
+<rh-m>\kappa_d(X^\alpha)=1_{\deg\alpha=d}\,p^{k^2f}X^\alpha(I_k)</rh-m> for <rh-m>w_1(\alpha)\in U</rh-m>, and sum
+<rh-m>\kappa=\sum_{d=0}^D\kappa_d</rh-m>. Fix <rh-m>d\le D</rh-m> and take <rh-m>q_\gamma</rh-m> from Lemma <a class="rhm-ref" data-ref="lem:zariski" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#lem-zariski" title="Lemma 4.11: Zariski density and invariant diagonal form">4.11</a>(b)
+for the <rh-m>k^2</rh-m> variables. Put <rh-m>Y_{ij}=1_{\tau_i=\tau_j}X_{(j,i)}</rh-m> (Levi part of <rh-m>X^{\top}</rh-m>),
+<rh-m>\mathcal{V}=O^{[k]^d}</rh-m> with basis <rh-m>(e_t)</rh-m>, and <rh-m>g=Y^{\otimes d}</rh-m> with entries
+<rh-m>g_{mt}=\prod_{l=1}^d Y_{m_l,t_l}\in\{0,X^{\gamma(m,t)}\}</rh-m>, where
+<rh-m>w_1(\gamma(m,t))=w(t):=\sum_l x(t_l)</rh-m> and <rh-m>w_2(\gamma(m,t))=w(m)</rh-m>. Set
+<rh-m>l(g)=(l(g_{mt}))\in\End_O(\mathcal{V})</rh-m> (<rh-m>l\in\mathcal{A}^*</rh-m>) and <rh-m>T_F=l_F(g)</rh-m> where
+<rh-m>l_F(X^\gamma)=1_{\deg\gamma=d}\,q_\gamma[X^\gamma]F</rh-m>.</p>
+<p>By Lemma <a class="rhm-ref" data-ref="lem:zariski" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#lem-zariski" title="Lemma 4.11: Zariski density and invariant diagonal form">4.11</a>(a) (<rh-m>n=d</rh-m>, <rh-m>d_0=\det Y</rh-m> of degree <rh-m>k</rh-m>, <rh-m>d+k\le|k_W|</rh-m>, <rh-m>\det Y(I_k)=1</rh-m>),
+<rh-m>\mathcal{S}=\{l(g):l\in\mathcal{A}^*\}</rh-m> is <rh-m>O</rh-m>-spanned by <rh-m>\iota(a)^{\otimes d}</rh-m> (<rh-m>a\in G_\tau</rh-m>),
+hence an algebra. For <rh-m>a\in G_\tau</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:zariski" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#lem-zariski" title="Lemma 4.11: Zariski density and invariant diagonal form">4.11</a>(b) with
+<rh-m>\langle F,H\rangle_q=\sum_{|\gamma|=d}q_\gamma([X^\gamma]F)([X^\gamma]H)</rh-m> shows <rh-m>\ell_{Z^{\top}}</rh-m>
+sends <rh-m>Y\mapsto\iota(a)Y\iota(a)^{-1}</rh-m> and <rh-m>g\mapsto\iota(a)^{\otimes d}g\,\iota(a^{-1})^{\otimes d}</rh-m>,
+so <rh-m>T_{c_aF}=\iota(a)^{\otimes d}T_F\iota(a^{-1})^{\otimes d}</rh-m>.</p>
+<p>The finitely generated torsion-free <rh-m>O</rh-m>-module <rh-m>N=\sum_{w(t)\in U}\mathcal{S}e_t\subset\mathcal{V}</rh-m>
+is free of finite rank; set <rh-m>\kappa_d(F)=\tr(T_F|_N)</rh-m>. Then: (i) holds by trace cyclicity; (ii) if
+<rh-m>w_1(\alpha)\ne w_2(\alpha)</rh-m>, every nonzero entry <rh-m>(m,t)</rh-m> of <rh-m>T_{X^\alpha}</rh-m> has
+<rh-m>\gamma(m,t)=\alpha</rh-m> and hence satisfies the fixed-weight equalities <rh-m>w(m)=w_2(\alpha)</rh-m> and
+<rh-m>w(t)=w_1(\alpha)</rh-m>, so no intermediate index <rh-m>u</rh-m> can have both <rh-m>(T_{X^\alpha})_{mu}\ne0</rh-m> and
+<rh-m>(T_{X^\alpha})_{ut}\ne0</rh-m>; thus <rh-m>T_{X^\alpha}^2=0</rh-m>, whence <rh-m>T_{X^\alpha}|_N</rh-m> is nilpotent and
+<rh-m>\tr(T_{X^\alpha}|_N)=0</rh-m>; (iii) if <rh-m>w_1(\alpha)\in U</rh-m> and <rh-m>\deg\alpha=d</rh-m>,
+every nonzero column <rh-m>t</rh-m> of <rh-m>T_{X^\alpha}</rh-m> has <rh-m>w(t)\in U</rh-m>, so <rh-m>T_{X^\alpha}(\mathcal{V})\subset N</rh-m>
+and <rh-m>\kappa_d(X^\alpha)=\tr(T_{X^\alpha})=\binom{\alpha}{}q_\alpha X^\alpha(I_k)=p^{k^2f}X^\alpha(I_k)</rh-m>
+by Lemma <a class="rhm-ref" data-ref="lem:zariski" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#lem-zariski" title="Lemma 4.11: Zariski density and invariant diagonal form">4.11</a>(b) (<rh-m>0</rh-m> for <rh-m>\deg\alpha\ne d</rh-m>); (iv) for a basis <rh-m>(b_j)</rh-m> of <rh-m>N</rh-m> with
+dual <rh-m>(b_j^*)</rh-m>, on spanning vectors <rh-m>\iota(a)^{\otimes d}e_t</rh-m> (<rh-m>a\in G_\tau,w(t)\in U</rh-m>) we have
+<rh-m>b_j^*(T_F\iota(a)^{\otimes d}e_t)=b_j^*(\iota(a)^{\otimes d}T_{c_{a^{-1}}F}e_t)=(l\circ c_{a^{-1}})(F)</rh-m>
+with <rh-m>l(X^\alpha)=0</rh-m> for <rh-m>w_1(\alpha)\notin U</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

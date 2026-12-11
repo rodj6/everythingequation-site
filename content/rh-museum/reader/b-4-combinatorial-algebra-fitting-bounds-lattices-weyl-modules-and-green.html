@@ -1,0 +1,901 @@
+<p>We establish the algebraic, lattice, representation-theoretic, and finite-<rh-m>\GL_n</rh-m>
+results for (B5)–(B7), (B10), (B14),
+(B20), (B25), (B27), (B28), (B30),
+(B36), (B41), and (B46).</p><div class="rhm-statement rhm-proposition" id="prop-appB-zeros-cost-degree" data-label="prop:appB-zeros-cost-degree"><p class="rhm-statement-head"><strong>Proposition B.3</strong> <span class="rhm-statement-title">(Weighted Combinatorial Nullstellensatz with multiplicity)</span></p><div class="rhm-statement-body"><p>Let <rh-m>k</rh-m> be a field, <rh-m>U,S</rh-m> finite sets, and <rh-m>\kappa\colon U\to\N_{\ge1}</rh-m> satisfy
+<rh-m>|S|\ge\prod_{u\in U}\kappa_u</rh-m>; put <rh-m>w(\alpha):=\sum_{u\in U}\alpha_u/\kappa_u</rh-m>
+(<rh-m>\alpha\in\N^U</rh-m>) and <rh-m>\fm_a:=(X_v-a_v:v\in U)\subset k[X_v:v\in U]</rh-m> (<rh-m>a\in k^U</rh-m>).
+Suppose <rh-m>z\colon S\to k^U</rh-m> is injective and each <rh-m>u\in U</rh-m> has <rh-m>g_u\in k[X_v:v\in U]</rh-m>
+supported in weight <rh-m>&lt;1</rh-m> with <rh-m>g_u(z(t))=z(t)_u^{\kappa_u}</rh-m> (<rh-m>\forall t\in S</rh-m>).
+Then for all <rh-m>d\in\N</rh-m> and nonzero <rh-m>f\in\bigcap_{t\in S}\fm_{z(t)}^d</rh-m>, some
+<rh-m>\alpha\in\mathrm{supp}(f)</rh-m> has <rh-m>w(\alpha)\ge d</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:appB-zeros-cost-degree"><p class="rhm-proof-head"><em>Proof.</em></p><p>For <rh-m>d=0</rh-m>, <rh-m>w\ge0</rh-m> on <rh-m>\N^U</rh-m>; assume <rh-m>d\ge1</rh-m>. Put <rh-m>A:=k[X_v:v\in U]</rh-m>,
+<rh-m>h_u:=X_u^{\kappa_u}-g_u</rh-m>, <rh-m>B:=\{\beta\in\N^U:\beta_u&lt;\kappa_u\ \forall u\}</rh-m>
+(<rh-m>|B|=\prod_u\kappa_u\le|S|</rh-m>), <rh-m>\Gamma:=\{\gamma\in\N^U:\sum_u\gamma_u&lt;d\}</rh-m>,
+and <rh-m>J\colon A\to\prod_{t\in S}A/\fm_{z(t)}^d</rh-m>. For <rh-m>t\neq t'</rh-m>, some
+<rh-m>z(t')_v-z(t)_v\in(\fm_{z(t)}+\fm_{z(t')})\cap k^\times</rh-m> makes <rh-m>\fm_{z(t)}^d</rh-m>
+pairwise comaximal; by CRT, <rh-m>J</rh-m> is surjective with <rh-m>\ker J=\bigcap_{t\in S}\fm_{z(t)}^d</rh-m>.
+Shifting <rh-m>X_v\mapsto X_v+z(t)_v</rh-m> gives <rh-m>A/\fm_{z(t)}^d\cong A/\fm_0^d</rh-m> with basis
+<rh-m>\{X^\gamma:\gamma\in\Gamma\}</rh-m> (also if <rh-m>U=\emptyset</rh-m>), so <rh-m>\dim_k(A/\ker J)=|S|\,|\Gamma|</rh-m>.</p>
+<p>Euclidean division makes <rh-m>\phi\colon B\times\N^U\xrightarrow{\sim}\N^U</rh-m>,
+<rh-m>\phi(\beta,\gamma)_u:=\beta_u+\kappa_u\gamma_u</rh-m>, bijective. For
+<rh-m>b_{\beta,\gamma}:=X^\beta\prod_u h_u^{\gamma_u}</rh-m>, additivity of <rh-m>w</rh-m> and <rh-m>w&lt;1</rh-m> on
+<rh-m>\mathrm{supp}(g_u)</rh-m> give <rh-m>b_{\beta,\gamma}-X^{\phi(\beta,\gamma)}</rh-m> supported in
+weight <rh-m>&lt;w(\phi(\beta,\gamma))=w(\beta)+\sum_u\gamma_u</rh-m>. In any finite sum
+<rh-m>p=\sum c_{\beta,\gamma}b_{\beta,\gamma}</rh-m> with some <rh-m>c_{\beta,\gamma}\neq0</rh-m>, any
+<rh-m>(\beta_0,\gamma_0)</rh-m> (<rh-m>c_0:=c_{\beta_0,\gamma_0}\neq0</rh-m>) maximising <rh-m>w(\phi_0)</rh-m>
+(<rh-m>\phi_0:=\phi(\beta_0,\gamma_0)</rh-m>) gives <rh-m>[X^{\phi_0}]p=c_0\neq0</rh-m> (other pairs
+have smaller weight or distinct top monomial <rh-m>X^{\phi(\beta,\gamma)}</rh-m> by injectivity).
+Thus <rh-m>\{b_{\beta,\gamma}\}</rh-m> is linearly independent, and spans <rh-m>A</rh-m> by strong
+induction on <rh-m>|B|\,w(\alpha)\in\N</rh-m>. Hence <rh-m>A=W\oplus V</rh-m> for
+<rh-m>W:=\Span_k\{b_{\beta,\gamma}:\gamma\in\Gamma\}</rh-m> and
+<rh-m>V:=\Span_k\{b_{\beta,\gamma}:\gamma\notin\Gamma\}</rh-m>. As <rh-m>h_u(z(t))=0</rh-m> gives
+<rh-m>h_u\in\fm_{z(t)}</rh-m>, <rh-m>V\subseteq\ker J</rh-m>, so <rh-m>A=W+\ker J</rh-m> and
+<rh-m>|S|\,|\Gamma|=\dim_k(A/\ker J)=|B|\,|\Gamma|-\dim_k(W\cap\ker J)\le|B|\,|\Gamma|\le|S|\,|\Gamma|</rh-m>.
+Thus <rh-m>W\cap\ker J=\{0\}</rh-m> and <rh-m>\ker J=V</rh-m>: every <rh-m>f\in\ker J\setminus\{0\}</rh-m> expands
+in <rh-m>\{b_{\beta,\gamma}:\gamma\notin\Gamma\}</rh-m>, so its maximising <rh-m>\phi_0</rh-m> has
+<rh-m>w(\phi_0)\ge d</rh-m> and <rh-m>[X^{\phi_0}]f\neq0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appB-fitting" data-label="prop:appB-fitting"><p class="rhm-statement-head"><strong>Proposition B.4</strong> <span class="rhm-statement-title">(Relative-length calculus, Fitting ideals, and block-determinant bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>O</rh-m> be a DVR with normalised valuation <rh-m>v_O\colon O\to\N\cup\{\infty\}</rh-m>
+(<rh-m>v_O(0)=\infty</rh-m>, <rh-m>\ell_O:=\operatorname{length}_O</rh-m>, <rh-m>\ell_O(O/aO)=v_O(a)</rh-m> for
+<rh-m>a\neq0</rh-m>), maximal ideal <rh-m>\fm_O=\varpi O</rh-m>, and residue field <rh-m>k_O:=O/\fm_O</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Matrix kernels, canonical dual submodules, and matrix-relation bounds.</em>
+  For any finite set <rh-m>n</rh-m>, <rh-m>M\in M_n(O)</rh-m>, and <rh-m>a\in O</rh-m>,
+  <rh-m>\ell_O(\ker(M\text{ on }(O/aO)^n))\le v_O(\det M)</rh-m>. Conversely, for
+  <rh-m>a\in O\smallsetminus\{0\}</rh-m> and any <rh-m>O</rh-m>-submodule <rh-m>aO^n\le L\le O^n</rh-m>, put
+  <rh-m>L^\perp:=\{w\in(O/aO)^n:\forall v\in L,\,\sum_j v_jw_j=0\}</rh-m>; then
+  <rh-m>L=\{v\in O^n:\forall w\in L^\perp,\,\sum_j v_jw_j=0\}</rh-m> and some
+  <rh-m>M\in M_n(O)</rh-m> with rows in <rh-m>L</rh-m> satisfies
+  <rh-m>v_O(\det M)=\ell_O(L^\perp)=\ell_O(O^n/L)</rh-m>. For any set <rh-m>\Gamma</rh-m>,
+  finite-length <rh-m>O</rh-m>-module <rh-m>B</rh-m>, and finitely generated <rh-m>O</rh-m>-submodule
+  <rh-m>Z\le(O^n)^\Gamma</rh-m>, the <rh-m>O</rh-m>-submodule of <rh-m>c\colon\Gamma\to B^n</rh-m> obeying
+  every finitely supported <rh-m>M_n(O)</rh-m>-linear relation
+  <rh-m>\sum_\gamma M_\gamma z(\gamma)=0</rh-m> satisfied by all <rh-m>z\in Z</rh-m> has length
+  <rh-m>\le\operatorname{rank}_O(Z)\ell_O(B)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Relative lengths and Fitting ideals.</em>
+  For submodules <rh-m>S,T</rh-m> of an <rh-m>A</rh-m>-module <rh-m>M</rh-m>, put
+  <rh-m>\ell_{\mathrm{rel}}(S,T)=\ell(S,T):=\operatorname{length}_A(S/(S\cap T))\in\N\cup\{\infty\}</rh-m>.
+  Then <rh-m>\ell(L,L'')\le\ell(L,L')+\ell(L',L'')</rh-m>,
+  <rh-m>\ell(L,\bigcap_{i\in F}L_i)\le\sum_{i\in F}\ell(L,L_i)</rh-m> (<rh-m>F</rh-m> finite), and
+  <rh-m>A</rh-m>-linear <rh-m>f</rh-m> gives <rh-m>\ell(f(S),f(T))\le\ell(S,T)</rh-m> and
+  <rh-m>\ell(S,f^{-1}(T'))=\ell(f(S),T')</rh-m>. If <rh-m>k_O</rh-m> is finite, every finite-length
+  (or finite) <rh-m>O</rh-m>-module <rh-m>Q</rh-m> obeys <rh-m>|Q|=|k_O|^{\ell_O(Q)}</rh-m>. For <rh-m>O</rh-m>-submodules
+  <rh-m>L,L'</rh-m> of an <rh-m>O</rh-m>-module and <rh-m>t,m\in\N</rh-m>, if <rh-m>\varpi^tL\subseteq L'</rh-m> and every
+  <rh-m>m+1</rh-m> elements of <rh-m>T:=\{x\in L:\varpi x\in L'\}</rh-m> satisfy
+  <rh-m>\sum_{j=0}^m b_jx_j\in L'</rh-m> (<rh-m>b_j\in O</rh-m>, some <rh-m>b_{j_0}\in O^\times</rh-m>), then
+  <rh-m>\ell(L,L')\le tm</rh-m> (in particular <rh-m>O=\Z_p</rh-m>, <rh-m>\varpi=p</rh-m>).</p>
+<p>For commutative <rh-m>R</rh-m> and <rh-m>N\le R^\iota</rh-m> (<rh-m>\iota</rh-m> finite), let
+  <rh-m>\operatorname{Fitt}(N):=\operatorname{Fitt}_R(R^\iota/N)\triangleleft R</rh-m>
+  be the ideal generated by <rh-m>\det B</rh-m> (<rh-m>B\in M_\iota(R)</rh-m> with rows in <rh-m>N</rh-m>).
+  Then:
+  (i) <rh-m>\operatorname{Fitt}(N+IR^\iota)\subseteq\operatorname{Fitt}(N)+I</rh-m>
+  (<rh-m>I\triangleleft R</rh-m>), and <rh-m>rv\in N</rh-m> (<rh-m>r\in R,v\in R^\iota</rh-m>) implies
+  <rh-m>r\operatorname{Fitt}(N+Rv)\subseteq\operatorname{Fitt}(N)</rh-m>;
+  (ii) <em>(triangular bound)</em> if <rh-m>I</rh-m> is finite totally ordered and
+  <rh-m>(r_j)_{j\in I}\subset R</rh-m>, <rh-m>(v_j)_{j\in I}\subset R^\iota</rh-m> obey
+  <rh-m>r_jv_j\in N+\sum_{i&lt;j}Rv_i</rh-m> (<rh-m>\forall j\in I</rh-m>), then
+  <rh-m>(\prod_{j\in I}r_j)\operatorname{Fitt}(N+\sum_{j\in I}Rv_j)
+  \subseteq\operatorname{Fitt}(N)</rh-m>;
+  (iii) if <rh-m>R</rh-m> is an <rh-m>O</rh-m>-algebra, <rh-m>n</rh-m> is finite,
+  <rh-m>\Phi\colon O^n\to R^\iota</rh-m> is <rh-m>O</rh-m>-linear, and <rh-m>p\in O\smallsetminus\{0\}</rh-m>
+  has <rh-m>p\Phi(O^n)\subseteq N</rh-m>, then <rh-m>v\in O^n</rh-m> has <rh-m>\Phi(v)\in N</rh-m> if every
+  <rh-m>O</rh-m>-linear <rh-m>\Psi\colon O^n\to O/pO</rh-m> killing <rh-m>\Phi^{-1}(N)</rh-m> kills <rh-m>v</rh-m>;
+  (iv) under (iii), given <rh-m>z\colon G\to O^n</rh-m> and
+  <rh-m>V\le(O/pO)^G</rh-m>, set
+  <rh-m>\cF_p(\Phi,z,N)=F_N:=\{\Psi\circ z:\Psi\in\Hom_O(O^n,O/pO),\,\Psi(\Phi^{-1}(N))=0\}</rh-m>;
+  then some <rh-m>c\in O\smallsetminus\{0\}</rh-m> and <rh-m>R</rh-m>-submodule <rh-m>K\ge N</rh-m> satisfy
+  <rh-m>v_O(c)\le\ell(F_N,V)&lt;\infty</rh-m>, <rh-m>\Phi(v)\in K</rh-m> for all <rh-m>v\in O^n</rh-m> killed by
+  every <rh-m>\Psi</rh-m> annihilating <rh-m>\Phi^{-1}(N)</rh-m> with <rh-m>\Psi\circ z\in V</rh-m>, and
+  <rh-m>c\operatorname{Fitt}(K)\subseteq\operatorname{Fitt}(N)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Block Fitting bound.</em>
+  Let <rh-m>A</rh-m> be a (not necessarily commutative) <rh-m>O</rh-m>-algebra, <rh-m>d,\iota</rh-m> finite
+  sets, <rh-m>\psi\colon A\twoheadrightarrow M_d(O)</rh-m> a surjective <rh-m>O</rh-m>-algebra map,
+  <rh-m>p\in O\smallsetminus\{0\}</rh-m>, and <rh-m>N\le A^\iota</rh-m> a left <rh-m>A</rh-m>-submodule.
+  Suppose every <rh-m>w\in((O/pO)^d)^\iota</rh-m> killed by <rh-m>N</rh-m> via <rh-m>\psi</rh-m>
+  (<rh-m>\sum_j\psi(t_j)w_j=0</rh-m> for all <rh-m>t\in N</rh-m>) lies in <rh-m>Z\le((O/pO)^d)^\iota</rh-m>
+  with <rh-m>\ell_O(Z)\le b&lt;v_O(p)</rh-m> (<rh-m>b\in\N</rh-m>). Then some <rh-m>B\in M_\iota(A)</rh-m> with
+  rows in <rh-m>N</rh-m> satisfies <rh-m>v_O(\det\mathrm{comp}(\psi(B)))\le b</rh-m>, where
+  <rh-m>\mathrm{comp}(\psi(B))=\psi(B)^\flat\in M_{\iota\times d}(O)</rh-m> has
+  <rh-m>((i,c),(j,l))</rh-m>-entry <rh-m>\psi(B_{ij})_{cl}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appB-fitting"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) If <rh-m>\det M=0</rh-m> then <rh-m>v_O(\det M)=\infty</rh-m>; if <rh-m>a=0\neq\det M</rh-m> then <rh-m>M</rh-m> is
+injective on <rh-m>O^n</rh-m>. If <rh-m>a\neq0</rh-m>, Smith normal form <rh-m>M=UDV</rh-m> (<rh-m>U,V\in\GL_n(O)</rh-m>,
+<rh-m>D=\diag(d_j)</rh-m>) gives <rh-m>\ker(M\bmod a)\cong\bigoplus_j\ker(d_j\text{ on }O/aO)</rh-m>
+of length <rh-m>\sum_j\min(v_O(d_j),v_O(a))\le\sum_j v_O(d_j)=v_O(\det M)</rh-m> (also
+for <rh-m>n=\emptyset</rh-m>). For <rh-m>aO^n\le L\le O^n</rh-m> (<rh-m>a\neq0</rh-m>), <rh-m>L</rh-m> is free of rank
+<rh-m>|n|</rh-m> over the PID <rh-m>O</rh-m>; take a basis as rows of <rh-m>M\in M_n(O)</rh-m> (<rh-m>L=O^nM</rh-m>) with
+SNF <rh-m>M=UDV</rh-m>. Setting <rh-m>v':=vV^{-1}</rh-m>, <rh-m>w':=Vw</rh-m> preserves <rh-m>\sum_j v_jw_j</rh-m>, sends
+<rh-m>L</rh-m> to <rh-m>\bigoplus_j d_jO</rh-m> (so <rh-m>d_j\mid a</rh-m>), gives
+<rh-m>\ell_O(O^n/L)=\sum_j v_O(d_j)=v_O(\det M)</rh-m>, and identifies
+<rh-m>L^\perp=\{w:Mw=0\}</rh-m> with <rh-m>\bigoplus_j(a/d_j)(O/aO)\cong\bigoplus_j O/d_jO</rh-m>
+of length <rh-m>v_O(\det M)</rh-m>; further, <rh-m>v'</rh-m> kills <rh-m>L^\perp</rh-m> iff
+<rh-m>v'_j(a/d_j)\in aO</rh-m> (<rh-m>\forall j</rh-m>), iff <rh-m>d_j\mid v'_j</rh-m>, iff <rh-m>v\in L</rh-m>. For the
+relation bound, let <rh-m>\mathcal{M}\le(B^n)^\Gamma</rh-m> be the obeying submodule;
+<rh-m>n=\emptyset</rh-m> gives <rh-m>\mathcal{M}=0</rh-m>. If <rh-m>n\neq\emptyset</rh-m>, fix <rh-m>i\in n</rh-m> and put
+<rh-m>\varphi\colon\bigoplus_\Gamma M_n(O)\to\Hom_O(Z,O)</rh-m>,
+<rh-m>\varphi((M_\gamma))(z):=(\sum_\gamma M_\gamma z(\gamma))_i</rh-m>. Each
+<rh-m>c\in\mathcal{M}</rh-m> induces <rh-m>\psi_c\in\Hom_O(\im\varphi,B)</rh-m> via
+<rh-m>\varphi((M_\gamma))\mapsto(\sum_\gamma M_\gamma c(\gamma))_i</rh-m>: well-defined
+since <rh-m>\varphi((M_\gamma))=0</rh-m> makes <rh-m>(E_{i,i}M_\gamma)</rh-m> kill <rh-m>Z</rh-m> and hence
+<rh-m>c</rh-m>, forcing <rh-m>(\sum_\gamma M_\gamma c(\gamma))_i=0</rh-m>; injective since <rh-m>E_{i,j}</rh-m>
+at <rh-m>\gamma</rh-m> recovers <rh-m>c(\gamma)_j</rh-m>. As <rh-m>Z</rh-m> is finitely generated and
+torsion-free over the PID <rh-m>O</rh-m>, <rh-m>\Hom_O(Z,O)\cong O^{\operatorname{rank}_O(Z)}</rh-m>,
+so <rh-m>\im\varphi</rh-m> is free of rank <rh-m>r'\le\operatorname{rank}_O(Z)</rh-m> and
+<rh-m>\mathcal{M}\hookrightarrow\Hom_O(\im\varphi,B)\cong B^{r'}</rh-m> has length
+<rh-m>\le r'\ell_O(B)\le\operatorname{rank}_O(Z)\ell_O(B)</rh-m>.</p>
+<p>(b) Put <rh-m>K_0:=L\cap L'\cap L''</rh-m>; <rh-m>L/(L\cap L'')</rh-m> is a quotient of <rh-m>L/K_0</rh-m>,
+while <rh-m>0\to(L\cap L')/K_0\to L/K_0\to L/(L\cap L')\to0</rh-m> and
+<rh-m>(L\cap L')/K_0\hookrightarrow L'/(L'\cap L'')</rh-m> yield chain subadditivity. For
+finite <rh-m>F</rh-m>, <rh-m>L/(L\cap\bigcap_{i\in F}L_i)\hookrightarrow\bigoplus_{i\in F}L/(L\cap L_i)</rh-m>
+gives intersection subadditivity; <rh-m>f</rh-m> induces
+<rh-m>S/(S\cap T)\twoheadrightarrow f(S)/(f(S)\cap f(T))</rh-m> and
+<rh-m>S/(S\cap f^{-1}(T'))\cong f(S)/(f(S)\cap T')</rh-m>. Since <rh-m>O</rh-m> is local, every
+simple <rh-m>O</rh-m>-module is <rh-m>k_O</rh-m>, so finite <rh-m>k_O</rh-m> gives <rh-m>|Q|=|k_O|^{\ell_O(Q)}</rh-m> on
+composition series (and finite <rh-m>Q</rh-m> has finite length). For the <rh-m>\varpi^t</rh-m>-bound,
+induct on <rh-m>t</rh-m>: <rh-m>t=0</rh-m> is trivial; for <rh-m>t\ge1</rh-m>, <rh-m>T/(L\cap L')</rh-m> is a <rh-m>k_O</rh-m>-space
+of dimension <rh-m>\le m</rh-m> (relations mod <rh-m>\fm_O</rh-m>), multiplication by <rh-m>\varpi</rh-m> gives
+<rh-m>L/T\cong\varpi L/(\varpi L\cap L')</rh-m> so <rh-m>\ell(L,L')=\ell(T,L')+\ell(\varpi L,L')</rh-m>,
+and <rh-m>(\varpi L,L')</rh-m> inherits the hypothesis at <rh-m>t-1</rh-m> since
+<rh-m>\{y\in\varpi L:\varpi y\in L'\}\subseteq T</rh-m>.</p>
+<p>Write <rh-m>\mathfrak{f}(U):=\operatorname{Fitt}(U)</rh-m>. For (i), reducing
+<rh-m>B</rh-m> mod <rh-m>I</rh-m> yields <rh-m>\mathfrak{f}(N+IR^\iota)\subseteq\mathfrak{f}(N)+I</rh-m>; if
+<rh-m>rv\in N</rh-m> and <rh-m>B</rh-m> has rows <rh-m>n_i+c_iv</rh-m> (<rh-m>n_i\in N</rh-m>), multilinearity of <rh-m>\det</rh-m>
+kills terms using <rh-m>v</rh-m> twice (alternation) and multiplying a single <rh-m>c_iv</rh-m> row
+by <rh-m>r</rh-m> puts it in <rh-m>N</rh-m>, giving <rh-m>r\det B\in\mathfrak{f}(N)</rh-m>. Clause (ii)
+inducts on <rh-m>|I|</rh-m>: <rh-m>I=\emptyset</rh-m> is trivial; for <rh-m>|I|\ge1</rh-m> let <rh-m>m:=\max I</rh-m>,
+<rh-m>I':=I\smallsetminus\{m\}</rh-m>, <rh-m>N':=N+\sum_{i\in I'}Rv_i</rh-m>, so <rh-m>r_mv_m\in N'</rh-m>
+and (i) gives <rh-m>r_m\mathfrak{f}(N'+Rv_m)\subseteq\mathfrak{f}(N')</rh-m>,
+then induct on <rh-m>I'</rh-m>. Clause (iii) applies (a) to
+<rh-m>pO^n\le L:=\Phi^{-1}(N)\le O^n</rh-m>: each <rh-m>w\in L^\perp</rh-m> gives
+<rh-m>\Psi_w(u):=\sum_j u_jw_j</rh-m> killing <rh-m>L</rh-m>, so <rh-m>\Psi_w(v)=0</rh-m> (<rh-m>\forall w\in L^\perp</rh-m>)
+forces <rh-m>v\in L</rh-m>. For (iv), fix <rh-m>N_0:=N</rh-m> and
+<rh-m>D:=\{v\in O^n:\forall\Psi,\,(\Psi(\Phi^{-1}(N_0))=0\wedge\Psi\circ z\in V)\Rightarrow\Psi(v)=0\}</rh-m>.
+Since <rh-m>F_{N'}</rh-m> is a subquotient of <rh-m>\Hom_O(O^n,O/pO)\cong(O/pO)^n</rh-m>,
+<rh-m>\ell(F_{N'},V)\le|n|v_O(p)&lt;\infty</rh-m>. Induct on <rh-m>\ell(F_{N'},V)\in\N</rh-m> over
+<rh-m>N'\ge N_0</rh-m>: if <rh-m>\Phi(D)\subseteq N'</rh-m> (automatic at <rh-m>\ell(F_{N'},V)=0</rh-m>, where
+<rh-m>F_{N'}\subseteq V</rh-m>, by (iii)), take <rh-m>c=1,K=N'</rh-m>. Else pick <rh-m>v\in D</rh-m>
+with <rh-m>\Phi(v)\notin N'</rh-m>, let <rh-m>k\ge1</rh-m> be least with <rh-m>\varpi^k\Phi(v)\in N'</rh-m> (as
+<rh-m>p\Phi(v)\in N'</rh-m>), put <rh-m>a:=\varpi^{k-1}</rh-m>, <rh-m>w:=\Phi(av)\notin N'</rh-m> (<rh-m>\varpi w\in N'</rh-m>),
+and <rh-m>N'':=N'+Rw</rh-m>. Then <rh-m>F_{N''}\subseteq F_{N'}</rh-m>; by (iii) some
+<rh-m>\Psi</rh-m> killing <rh-m>\Phi^{-1}(N')</rh-m> has <rh-m>\Psi(av)\neq0</rh-m>. If
+<rh-m>\Psi\circ z=\Psi'\circ z+u</rh-m> (<rh-m>\Psi'</rh-m> killing <rh-m>\Phi^{-1}(N'')</rh-m>, <rh-m>u\in V</rh-m>),
+then <rh-m>\Delta:=\Psi-\Psi'</rh-m> kills <rh-m>\Phi^{-1}(N_0)</rh-m> with <rh-m>\Delta\circ z=u\in V</rh-m>,
+forcing <rh-m>\Delta(av)=a\Delta(v)=0</rh-m> and <rh-m>\Psi(av)=\Psi'(av)=0</rh-m>, contradiction.
+Hence <rh-m>F_{N''}+V&lt;F_{N'}+V</rh-m>, so <rh-m>\ell(F_{N''},V)+1\le\ell(F_{N'},V)</rh-m>. Induction
+on <rh-m>N''</rh-m> gives <rh-m>c'\in O\smallsetminus\{0\}</rh-m> and <rh-m>K\ge N''</rh-m> with
+<rh-m>v_O(\varpi c')\le\ell(F_{N'},V)</rh-m>, <rh-m>\Phi(D)\subseteq K</rh-m>, and
+<rh-m>\varpi c'\mathfrak{f}(K)\subseteq\varpi\mathfrak{f}(N'')\subseteq\mathfrak{f}(N')</rh-m>
+by (i).</p>
+<p>(c) Put <rh-m>\sigma\colon N\to O^{\iota\times d}</rh-m>,
+<rh-m>\sigma(t)_{j,l}:=\sum_{c\in d}\psi(t_j)_{c,l}</rh-m>, and
+<rh-m>L:=pO^{\iota\times d}+\sigma(N)</rh-m>. By (a), some
+<rh-m>M\in M_{\iota\times d}(O)</rh-m> with rows in <rh-m>L</rh-m> has <rh-m>v_O(\det M)=\ell_O(L^\perp)</rh-m>.
+Lifting <rh-m>E_{c_0,c_0}\in M_d(O)</rh-m> to <rh-m>e_{c_0}\in A</rh-m> gives <rh-m>e_{c_0}t\in N</rh-m>
+(<rh-m>t\in N</rh-m>) with <rh-m>\sigma(e_{c_0}t)_{j,l}=\psi(t_j)_{c_0,l}</rh-m>; thus every
+<rh-m>w\in L^\perp</rh-m> satisfies
+<rh-m>(\sum_j\psi(t_j)w_j)_{c_0}=\sum_{j,l}\sigma(e_{c_0}t)_{j,l}w_{j,l}=0</rh-m> in
+<rh-m>O/pO</rh-m>, so <rh-m>L^\perp\subseteq Z</rh-m> and <rh-m>v_O(\det M)\le b</rh-m>. Each row <rh-m>(i,c)</rh-m> of
+<rh-m>M</rh-m> agrees mod <rh-m>pO</rh-m> with <rh-m>\sigma(t_{i,c})</rh-m> for some <rh-m>t_{i,c}\in N</rh-m>; lift
+<rh-m>R_c:=\sum_{r\in d}E_{c,r}</rh-m> (so <rh-m>(R_cX)_{c',l}=\delta_{c',c}\sum_r X_{r,l}</rh-m>)
+to <rh-m>a_c\in A</rh-m>, and define <rh-m>B\in M_\iota(A)</rh-m> with row <rh-m>i</rh-m> equal to
+<rh-m>\sum_{c\in d}a_ct_{i,c}\in N</rh-m>. Putting <rh-m>C:=\mathrm{comp}(\psi(B))</rh-m>, we have
+<rh-m>C_{(i,c'),(j,l)}=\sum_c(R_c\psi((t_{i,c})_j))_{c',l}=\sigma(t_{i,c'})_{j,l}
+\equiv M_{(i,c'),(j,l)}\pmod{pO}</rh-m>, so <rh-m>\det C\equiv\det M\pmod{pO}</rh-m>; since
+<rh-m>v_O(\det M)\le b&lt;v_O(p)</rh-m>, the ultrametric inequality yields
+<rh-m>v_O(\det C)=v_O(\det M)\le b</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appB-lattices" data-label="prop:appB-lattices"><p class="rhm-statement-head"><strong>Proposition B.5</strong> <span class="rhm-statement-title">(Power-series depth, DVR-product SNF and partners, Jacobi perpendicular discriminants, adelic Minkowski II, and short bases)</span></p><div class="rhm-statement-body"><p>The following bounds and structural identities hold:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Power-series monomial supremum and linear-series substitution.</em>
+  Over a non-archimedean valued field <rh-m>K</rh-m> with valuation ring <rh-m>\cO_K</rh-m>, let
+  <rh-m>f_1,\dots,f_m\in K[[X_1,\dots,X_r]]</rh-m> satisfy <rh-m>f_i(0)=0</rh-m> and
+  <rh-m>s\in K[[X_1,\dots,X_r]]</rh-m>. For every <rh-m>\alpha_0\in\N^r</rh-m>, there exists
+  <rh-m>e\in\N^m</rh-m> with <rh-m>|e|\le|\alpha_0|</rh-m> such that
+  <rh-m>|[X^{\alpha_0}](g(f_1,\dots,f_m)\,s)|\le|[X^{\alpha_0}]((\prod_{i=1}^m f_i^{e_i})\,s)|</rh-m>
+  for all <rh-m>g\in\cO_K[[u_1,\dots,u_m]]</rh-m>. Substituting <rh-m>T=\sum_{x=1}^r c_x X_x</rh-m>
+  (<rh-m>c_x\in K</rh-m>) into <rh-m>g(T)=\sum_{k\ge0}g_k T^k\in K[[T]]</rh-m> gives <rh-m>X^D</rh-m>-coefficient
+  <rh-m>(\prod_x c_x^{D_x})\binom{|D|}{D}g_{|D|}</rh-m> (with <rh-m>\binom{|D|}{D}=\frac{|D|!}{\prod_x D_x!}</rh-m>
+  in characteristic <rh-m>0</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>DVR-product SNF, primitive preimages, partner Schwartz–Bruhat membership, and complementary minors.</em>
+  (i) Let <rh-m>\cO\subset F</rh-m> be either <rh-m>\Ohat_E\subset\A_{E,f}</rh-m> or a finite nonempty
+  product of DVRs <rh-m>\prod_i\cO_i\subset\prod_i F_i</rh-m> (<rh-m>F_i=\mathrm{Frac}(\cO_i)</rh-m>). Every
+  <rh-m>y\in M_b(F)</rh-m> admits a Smith normal form <rh-m>y=k_1 D k_2</rh-m> (<rh-m>k_1,k_2\in\GL_b(\cO)</rh-m>, <rh-m>D</rh-m>
+  diagonal), so every <rh-m>g\in\GL_b(F)</rh-m> admits <rh-m>k\in\GL_b(\cO)</rh-m> with <rh-m>(gk)^{\mathsf T}=gk</rh-m>.
+  For every left-invertible <rh-m>F_0\in M_{\pi\times\sigma}(F)</rh-m>, some <rh-m>a\in\GL_\sigma(F)</rh-m>
+  makes <rh-m>F_0a</rh-m> primitive over <rh-m>\cO</rh-m> (integral with an <rh-m>\cO</rh-m>-integral left inverse) with
+  <rh-m>L_{F_0}:=\{v\in F^\sigma:F_0v\in\cO^\pi\}=a\cO^\sigma</rh-m>; for every left-invertible
+  <rh-m>m=(m_1\mid m_2)\in M_{\pi\times(\sigma\oplus\tau)}(F)</rh-m>, an upper block-triangular
+  <rh-m>\bigl(\begin{smallmatrix}a&amp;z\\0&amp;d\end{smallmatrix}\bigr)\in\GL_{\sigma\oplus\tau}(F)</rh-m>
+  makes <rh-m>m\bigl(\begin{smallmatrix}a&amp;z\\0&amp;d\end{smallmatrix}\bigr)</rh-m> primitive.
+  For any bijection <rh-m>e\colon b\oplus a\simeq n</rh-m>, the primitive locus
+  <rh-m>\sP_{\cO}\subset M_{n\times b}(\cO)</rh-m> equals <rh-m>\{y_k:k\in\GL_n(\cO)\}</rh-m>
+  (<rh-m>y_k:=k_{\cdot,e\circ\mathrm{inl}}</rh-m>). In the finite-product case with non-archimedean local
+  fields <rh-m>F_i</rh-m> (<rh-m>\cO,\cO^\times</rh-m> compact open) and tame <rh-m>\chi</rh-m>
+  (<rh-m>\chi^\circ=\chi^{-1}\mathbf{1}_{\cO^\times}</rh-m> locally constant on <rh-m>F</rh-m>),
+  <rh-m>\sP_{\cO}\subset M^L</rh-m> is compact and open, and for every <rh-m>s\in M_{b\times n}(\cO)</rh-m>
+  the standard pair <rh-m>(\Phi_s,\Psi_s)</rh-m> are <rh-m>\cO</rh-m>-partners in <rh-m>\cS(M^R)\times\cS(M^L)</rh-m>.
+  (ii) Over any commutative ring <rh-m>R</rh-m>, for any bijection <rh-m>e\colon b\oplus a\simeq n</rh-m>,
+  <rh-m>k\in\GL_n(R)</rh-m> with <rh-m>x_k:=(k^{-1})_{e\circ\mathrm{inr},\cdot}\in M_{a\times n}(R)</rh-m> and
+  <rh-m>y_k:=k_{\cdot,e\circ\mathrm{inl}}\in M_{n\times b}(R)</rh-m>, and any <rh-m>s\in M_{b\times n}(R)</rh-m>,
+  <rh-d>\det\!\Bigl(\binom{s}{x_k}_{\!e^{-1}}\Bigr)\det k=\det(s\,y_k).</rh-d>
+  In particular, splitting <rh-m>x_k=(x_1\mid x_2)</rh-m> and <rh-m>y_k=\binom{y_1}{y_2}</rh-m> along <rh-m>e</rh-m> and
+  taking <rh-m>s=(I_b\mid 0)_{e^{-1}}</rh-m> yields <rh-m>\det(x_2)\det k=\det(y_1)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Jacobi perpendicular sublattice discriminant identity.</em>
+  Over <rh-m>\Ohat_E\subset\A_{E,f}</rh-m>, define <rh-m>\mathfrak{N}\colon\A_{E,f}\to\Q_{\ge0}</rh-m> by
+  <rh-m>\mathfrak{N}(x):=\mathrm{ind}(x):=|x|_f^{-1}</rh-m> on <rh-m>\A_{E,f}^\times</rh-m> and <rh-m>0</rh-m> else.
+  Suppose <rh-m>|\pi|=|\sigma|+|\tau|</rh-m>, <rh-m>J=J^*\in\GL_\pi(\Ohat_E)</rh-m> is unimodular Hermitian,
+  <rh-m>F\in M_{\pi\times\sigma}(\Ohat_E)</rh-m> is integral, <rh-m>n\in M_{\pi\times\tau}(\Ohat_E)</rh-m> is
+  primitive over <rh-m>\Ohat_E</rh-m> with <rh-m>F^*Jn=0</rh-m>, <rh-m>p\in M_{\pi\times\rho}(\A_{E,f})</rh-m>,
+  <rh-m>c\in\A_{E,f}^\times</rh-m>, <rh-m>N:=(F\mid p)^*J(F\mid p)+\diag(0,cI_\rho)</rh-m>, and either <rh-m>F</rh-m> is
+  left-invertible over <rh-m>\A_{E,f}</rh-m> or <rh-m>\mathfrak{N}(\det N)\neq0</rh-m>. Then
+  <rh-m>\ker(n^*J)\subseteq\im(F)</rh-m> and
+  <rh-d>\mathfrak{N}\bigl(\det(n^*(J+c^{-1}Jpp^*J)n)\bigr)\cdot
+  [L_F:\Ohat_E^\sigma]^2\cdot\mathfrak{N}(c)^{|\rho|}=\mathfrak{N}(\det N).</rh-d></p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Adelic Minkowski’s first and second theorems.</em>
+  Let <rh-m>E</rh-m> be a CM field of degree <rh-m>2f</rh-m> with <rh-m>\mathrm{rd}_E:=|D_E|^{1/(2f)}</rh-m>,
+  and <rh-m>y\in\GL_n(\A_E)</rh-m> (<rh-m>n\ge1</rh-m>; (ii) also holds trivially at <rh-m>n=0</rh-m> with <rh-m>0^0:=1</rh-m>).
+  (i) If <rh-m>|\det y|_\A&gt;(2\,\mathrm{rd}_E)^{fn}</rh-m>, there exists nonzero
+  <rh-m>c\in E^n</rh-m> with <rh-m>(y^{-1}c)_f\in\Ohat_E^n</rh-m> and <rh-m>\|(y^{-1}c)_w\|_\infty&lt;1</rh-m>
+  (<rh-m>\forall w\in\infty_E</rh-m>).
+  (ii) There exist <rh-m>Y\in\GL_n(E)</rh-m> and <rh-m>x\in\Z^n</rh-m> such that each row
+  <rh-m>Y_j</rh-m> satisfies <rh-m>(y^{-1}Y_j)_f\in\Ohat_E^n</rh-m>,
+  <rh-m>(\sum_{w\in\infty_E}\|y_w^{-1}Y_j\|_2^2)^{1/2}\le 2^{x_j}</rh-m>, and
+  <rh-m>|\det y|_\A\cdot 4^{f\sum_{j=1}^n x_j}\le (8fn\,\mathrm{rd}_E)^{fn}</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Covering radius and explicit short-basis constant <rh-m>C_{\mathrm{sb}}</rh-m>.</em>
+  Let <rh-m>E</rh-m> be a CM field of degree <rh-m>2f</rh-m> (<rh-m>\infty_E\simeq\Phi</rh-m>, different
+  <rh-m>\mathfrak{d}_E=\mathfrak{D}_{E/\Q}</rh-m>), and <rh-m>V</rh-m> a nondegenerate Hermitian <rh-m>E</rh-m>-space of
+  rank <rh-m>n'\ge1</rh-m> (<rh-m>n'=0</rh-m> trivial) with full self-dual <rh-m>\cO_E</rh-m>-lattice <rh-m>L=L^\#\subset V</rh-m>
+  and majorant norm <rh-m>\|u\|=(\sum_{w\in\Phi}\|u_w\|_w^2)^{1/2}</rh-m> on <rh-m>V_\infty</rh-m> whose
+  ambient form is <rh-m>\langle S_w u_w,v_w\rangle_w</rh-m> for a Hermitian involution <rh-m>S_w</rh-m>
+  (<rh-m>S_w^2=I</rh-m>, e.g. <rh-m>L_x</rh-m> or <rh-m>U^\perp/U</rh-m>). Put <rh-m>\lambda_1(V):=\min_{0\neq v\in L}\|v\|&gt;0</rh-m>
+  (replaceable below by any positive lower bound).
+  (i) For every nonzero <rh-m>d\in\mathfrak{d}_E</rh-m>, every <rh-m>z\in V_\infty</rh-m> lies within
+  Euclidean distance <rh-m>(2fn')^2/\lambda_1(V)</rh-m> of <rh-m>2d^{-1}L</rh-m>. In particular (<rh-m>n'=1</rh-m>,
+  <rh-m>L=\cO_E</rh-m>), for every <rh-m>y\in\A_{E,f}</rh-m> and <rh-m>z\in\C^f</rh-m> some <rh-m>a\in E</rh-m> obeys
+  <rh-m>y-a\in\Ohat_E</rh-m> and <rh-m>|z_w-\Phi_w(a)|\le(2f)^2|\Phi_w(d)|</rh-m> (<rh-m>\forall w\in\infty_E</rh-m>).
+  (ii) For every integer <rh-m>N'\ge1</rh-m> in <rh-m>\mathfrak{d}_E</rh-m> (e.g. <rh-m>|D_E|</rh-m>), <rh-m>L</rh-m>
+  contains an <rh-m>E</rh-m>-basis of <rh-m>V</rh-m> with norms <rh-m>\le C_{\mathrm{sb}}/\lambda_1(V)</rh-m>, where
+  <rh-m>C_{\mathrm{sb}}:=6N'(fn')^2</rh-m>. In particular, for <rh-m>G:=\U(I_{n'})</rh-m>, <rh-m>K_0:=G(\Ohat_E)</rh-m>,
+  and <rh-m>g\in G(\A_{E,f})</rh-m> (<rh-m>L_g:=E^{n'}\cap g\Ohat_E^{n'}</rh-m>, <rh-m>\lambda_1(L_g)\ge\sqrt{f}\ge1</rh-m>), some <rh-m>Y\in\GL_{n'}(E)</rh-m> obeys
+  <rh-m>g^{-1}Y\in M_{n'}(\Ohat_E)</rh-m> and <rh-m>|\eta(Y_{ij})|\le C_{\mathrm{sb}}</rh-m> for all
+  <rh-m>\eta\colon E\hookrightarrow\C</rh-m> and <rh-m>i,j</rh-m>, and
+  <rh-m>\mathrm{Cl}(K_0)=G(E)\backslash G(\A_{E,f})/K_0</rh-m> satisfies
+  <rh-m>\#\mathrm{Cl}(K_0)\le(1+2C_{\mathrm{sb}}^3)^{4f(n')^2}</rh-m> (so <rh-m>\mathrm{Cl}(U)</rh-m> is
+  finite for every finite-index <rh-m>U\le K_0</rh-m>).</p></div></li></ul></div></div><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:sizebook" href="/riemann-hypothesis/reader/7-1-column-levels-size-bookkeeping-and-allowed-losses#prop-sizebook" title="Proposition 7.2: Size bookkeeping, class counts, and sum of allowed losses">7.2</a>, Prop. <a class="rhm-ref" data-ref="prop:shortspan" href="/riemann-hypothesis/reader/7-2-determinant-periods-short-spanning-columns-and-chain-valuations#prop-shortspan" title="Proposition 7.4: Short spanning forms and codimension of ramified columns">7.4</a>, Prop. <a class="rhm-ref" data-ref="prop:fill-siegel" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-siegel" title="Proposition 10.7: Hermitian Siegel lemma and subspace height zeta sum">10.7</a>, Prop. <a class="rhm-ref" data-ref="prop:exch-partners" href="/riemann-hypothesis/reader/11-1-partner-algebra-matched-pairs-and-gl-stable-spaces#prop-exch-partners" title="Proposition 11.2: Coset sections, matched pairs, and linear factorisation">11.2</a>, Prop. <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>, and 4 further results.</p><div class="rhm-proof" data-proves="prop:appB-lattices"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Since <rh-m>f_i(0)=0</rh-m>, any <rh-m>\prod_i f_i^{e_i}</rh-m> with <rh-m>|e|&gt;|\alpha_0|</rh-m> is supported on
+<rh-m>X</rh-m>-monomials of total degree <rh-m>\ge|e|&gt;|\alpha_0|</rh-m> and contributes <rh-m>0</rh-m> to
+<rh-m>[X^{\alpha_0}](\cdot\,s)</rh-m>. For <rh-m>g=\sum_e g_e u^e\in\cO_K[[u_1,\dots,u_m]]</rh-m>,
+<rh-m>[X^{\alpha_0}](g(f_1,\dots,f_m)\,s)=\sum_{|e|\le|\alpha_0|}g_e[X^{\alpha_0}]((\prod_i f_i^{e_i})s)</rh-m>
+with <rh-m>|g_e|\le1</rh-m>, so ultrametricity bounds its norm by
+<rh-m>\max_{|e|\le|\alpha_0|}|[X^{\alpha_0}]((\prod_i f_i^{e_i})s)|</rh-m>, attained at some <rh-m>e</rh-m>
+with <rh-m>|e|\le|\alpha_0|</rh-m> independent of <rh-m>g</rh-m> (finiteness and nonemptiness). The
+substitution formula is immediate from the multinomial expansion of <rh-m>(\sum_x c_x X_x)^{|D|}</rh-m>.</p>
+<p>(b) (i) At each DVR place <rh-m>w</rh-m> of <rh-m>(\cO,F)</rh-m> with additive valuation
+<rh-m>\ord_w\colon F_w\to\Z\cup\{\infty\}</rh-m>, clearing denominators by a uniformiser power
+and applying PID Smith normal form over <rh-m>\cO_w</rh-m> (minimal-<rh-m>\ord_w</rh-m> pivots) writes
+<rh-m>y_w=k_{1,w}D_wk_{2,w}</rh-m> (<rh-m>k_{1,w},k_{2,w}\in\GL_b(\cO_w)</rh-m>, <rh-m>D_w</rh-m> diagonal); for
+<rh-m>F=\A_{E,f}</rh-m>, <rh-m>y_w\in M_b(\cO_w)</rh-m> forces <rh-m>D_w\in M_b(\cO_w)</rh-m> for almost all <rh-m>w</rh-m>, giving
+<rh-m>y=k_1Dk_2</rh-m> over <rh-m>(\cO,F)</rh-m>. For <rh-m>g=k_1Dk_2\in\GL_b(F)</rh-m>, <rh-m>k:=k_2^{-1}k_1^{\mathsf T}\in\GL_b(\cO)</rh-m>
+gives <rh-m>gk=k_1Dk_1^{\mathsf T}=(gk)^{\mathsf T}</rh-m>. Also <rh-m>(F,\cO)</rh-m> is a valuation pair:
+setting <rh-m>\epsilon_w:=0</rh-m> if <rh-m>\ord_w(u_w)\le\ord_w(v_w)</rh-m> and <rh-m>1</rh-m> else gives idempotent
+<rh-m>\epsilon\in\cO</rh-m> with <rh-m>\cO u+\cO v=\cO((1-\epsilon)u+\epsilon v)</rh-m>. Given
+left-invertible <rh-m>F_0\in M_{\pi\times\sigma}(F)</rh-m> (<rh-m>LF_0=I_\sigma</rh-m>), reducing at a
+place gives <rh-m>|\sigma|\le|\pi|</rh-m>; fix <rh-m>\iota\colon\sigma\hookrightarrow\pi</rh-m>.
+Proposition <a class="rhm-ref" data-ref="prop:appA-witt" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-witt" title="Proposition A.11: Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1">A.11</a>(c) yields <rh-m>U\in\GL_\pi(\cO)</rh-m> and
+<rh-m>D=(U^{-1})_\iota F_0\in M_\sigma(F)</rh-m> with <rh-m>F_0=U_\iota D</rh-m>. Then <rh-m>(LU_\iota)D=I_\sigma</rh-m>
+puts <rh-m>D\in\GL_\sigma(F)</rh-m> (for <rh-m>m=(m_1\mid m_2)</rh-m> with weights <rh-m>0,1</rh-m> on <rh-m>\sigma,\tau</rh-m>,
+upper block-triangular <rh-m>D</rh-m> has upper block-triangular <rh-m>D^{-1}</rh-m>). Putting <rh-m>a:=D^{-1}</rh-m>
+and <rh-m>r:=(U^{-1})_\iota</rh-m> makes <rh-m>F_0a=U_\iota</rh-m> primitive (<rh-m>rF_0a=I_\sigma</rh-m>), with
+<rh-m>v\in a\cO^\sigma\iff a^{-1}v\in\cO^\sigma\iff F_0v\in\cO^\pi</rh-m> (as <rh-m>F_0a,r</rh-m> are
+integral and <rh-m>rF_0a=I_\sigma</rh-m>), so <rh-m>L_{F_0}=a\cO^\sigma</rh-m>. If
+<rh-m>F_0\in\sP_{\cO}</rh-m> is already primitive (<rh-m>L</rh-m> integral) and <rh-m>\iota:=e\circ\mathrm{inl}</rh-m>,
+then <rh-m>D</rh-m> and <rh-m>LU_\iota</rh-m> are integral, so <rh-m>D\in\GL_b(\cO)</rh-m> and
+<rh-m>k:=U\diag_e(D,I_a)\in\GL_n(\cO)</rh-m> obeys <rh-m>y_k=F_0</rh-m> (conversely <rh-m>(k^{-1})_{\iota,\cdot}</rh-m>
+left-inverts <rh-m>y_k</rh-m>, so <rh-m>\sP_{\cO}=\{y_k:k\in\GL_n(\cO)\}</rh-m>). In the finite-product case
+(local fields <rh-m>F_i</rh-m>), <rh-m>\cO^\times=\prod_i\cO_i^\times</rh-m> is compact open, so
+<rh-m>\GL_n(\cO)=\{k\in M_n(\cO):\det k\in\cO^\times\}</rh-m> is compact and <rh-m>\sP_{\cO}\subset M^L</rh-m>
+is compact (continuous image in Hausdorff <rh-m>M_{n\times b}(F)</rh-m>) and open (for <rh-m>y\in\sP_{\cO}</rh-m>
+with integral <rh-m>sy=I_b</rh-m>, <rh-m>\{y'\in M_{n\times b}(\cO):\det(sy')\in\cO^\times\}\subseteq\sP_{\cO}</rh-m>);
+symmetrically <rh-m>X_{\cO}:=\{x_k:k\in\GL_n(\cO)\}\subset M^R</rh-m> is compact and open. For
+integral <rh-m>s</rh-m>, <rh-m>\Psi_s(y)=\mathbf{1}_{\cO}(y)\chi^\circ(\det(sy))</rh-m> and
+<rh-m>\Phi_s(x)=\Psi_{I_n}\!\bigl(\binom{s}{x}_{e^{-1}}\bigr)</rh-m> are locally constant with
+supports in <rh-m>\sP_{\cO}</rh-m> and <rh-m>X_{\cO}</rh-m> (if <rh-m>\Phi_s(x)\neq0</rh-m> then
+<rh-m>A:=\binom{s}{x}_{e^{-1}}\in\GL_n(\cO)</rh-m> gives <rh-m>x=x_{A^{-1}}</rh-m>), so
+<rh-m>(\Phi_s,\Psi_s)\in\cS(M^R)\times\cS(M^L)</rh-m>; for <rh-m>k\in\GL_n(\cO)</rh-m>, (ii) gives
+<rh-m>\det\binom{s}{x_k}_{e^{-1}}\det k=\det(sy_k)</rh-m> (<rh-m>\det k\in\cO^\times</rh-m>), hence
+<rh-m>\Phi_s(x_k)=\chi(\det k)\Psi_s(y_k)</rh-m>.</p>
+<p>(ii) Since <rh-m>x_k k=(k^{-1}k)_{e\circ\mathrm{inr},\cdot}=(0\mid I_a)_{e^{-1}}</rh-m>,
+reindexing rows and columns by <rh-m>e^{-1}</rh-m> gives
+<rh-d>\binom{s}{x_k}_{\!e^{-1}}k
+=\begin{pmatrix}s y_k &amp; s k_{\cdot,e\circ\mathrm{inr}}\\ 0 &amp; I_a\end{pmatrix}_{\!e^{-1},e^{-1}},</rh-d>
+conjugate (via the permutation matrix of <rh-m>e</rh-m>) to a block upper-triangular matrix of
+determinant <rh-m>\det(sy_k)</rh-m>; taking determinants yields the first identity. Setting <rh-m>s=(I_b\mid 0)_{e^{-1}}</rh-m> gives
+<rh-m>\binom{s}{x_k}_{e^{-1}}=\bigl(\begin{smallmatrix}I_b&amp;0\\ x_1&amp;x_2\end{smallmatrix}\bigr)_{e^{-1},e^{-1}}</rh-m>
+and <rh-m>sy_k=y_1</rh-m>, yielding <rh-m>\det(x_2)\det k=\det(y_1)</rh-m>.</p>
+<p>(c) Since <rh-m>uv\in\A_{E,f}^\times\iff u,v\in\A_{E,f}^\times</rh-m>, <rh-m>\mathfrak{N}</rh-m> is
+multiplicative on <rh-m>\A_{E,f}</rh-m> with <rh-m>\mathfrak{N}(\bar u)=\mathfrak{N}(u)</rh-m> and
+<rh-m>\mathfrak{N}(\Ohat_E^\times)=\{1\}</rh-m>. If <rh-m>\mathfrak{N}(\det N)\neq0</rh-m>, then <rh-m>N</rh-m> is
+invertible over <rh-m>\A_{E,f}</rh-m> and <rh-m>(F\mid p)^*JF=N\binom{I_\sigma}{0}</rh-m>, so the top
+<rh-m>\sigma</rh-m>-row block of <rh-m>N^{-1}(F\mid p)^*J</rh-m> left-inverts <rh-m>F</rh-m>; thus <rh-m>F</rh-m> is
+left-invertible in either case. Choose <rh-m>a\in\GL_\sigma(\A_{E,f})</rh-m> and integral <rh-m>r</rh-m>
+by (b)(i) with <rh-m>Fa</rh-m> integral, <rh-m>rFa=I_\sigma</rh-m>, and <rh-m>L_F=a\Ohat_E^\sigma</rh-m>. Integrality
+of <rh-m>F</rh-m> gives <rh-m>\Ohat_E^\sigma\subseteq a\Ohat_E^\sigma</rh-m>, so <rh-m>a^{-1}</rh-m> is integral and
+SNF (b)(i) yields <rh-m>[L_F:\Ohat_E^\sigma]=[\Ohat_E^\sigma:a^{-1}\Ohat_E^\sigma]=\mathfrak{N}(\det a)^{-1}</rh-m>.
+Let integral <rh-m>l</rh-m> obey <rh-m>ln=I_\tau</rh-m>, and put integral <rh-m>P:=(Fa)^*J</rh-m>, <rh-m>Q:=J^{-1}r^*</rh-m>. Then
+<rh-m>PQ=(rFa)^*=I_\sigma</rh-m> and <rh-m>Pn=a^*F^*Jn=0</rh-m>, so
+<rh-m>A_1:=\bigl(\begin{smallmatrix}P\\l-lQP\end{smallmatrix}\bigr)</rh-m> and <rh-m>A_2:=(Q\mid n)</rh-m>
+(square via <rh-m>\sigma\oplus\tau\simeq\pi</rh-m>) obey <rh-m>A_1A_2=I</rh-m>, hence <rh-m>A_2A_1=I_\pi</rh-m> and
+<rh-m>A_1,A_2\in\GL_\pi(\Ohat_E)</rh-m>. Taking <rh-m>*</rh-m> in <rh-m>A_2A_1=I_\pi</rh-m> and conjugating by <rh-m>J=J^*</rh-m>
+gives <rh-m>Fa\,Q^*J+J^{-1}(l-lQP)^*n^*J=I_\pi</rh-m> (<rh-m>J^{-1}P^*=Fa</rh-m>), so
+<rh-m>n^*Ju=0\implies u=F(aQ^*Ju)\in\im(F)</rh-m>. Set
+<rh-m>H:=J\bigl(I_\pi+(Fa-Q\mid c^{-1}p)\bigl(\begin{smallmatrix}P\\p^*J(I_\pi-QP)\end{smallmatrix}\bigr)\bigr)</rh-m>.
+From <rh-m>PQ=I_\sigma</rh-m> and <rh-m>Pn=0</rh-m>, we get <rh-m>HQ=JFa=P^*</rh-m> and <rh-m>Hn=(J+c^{-1}Jpp^*J)n</rh-m>, so
+<rh-m>A_2^*HA_2=\bigl(\begin{smallmatrix}I_\sigma&amp;Q^*Hn\\0&amp;n^*(J+c^{-1}Jpp^*J)n\end{smallmatrix}\bigr)</rh-m>
+and <rh-m>\mathfrak{N}(\det H)=\mathfrak{N}(\det(A_2^*HA_2))=\mathfrak{N}(\det(n^*(J+c^{-1}Jpp^*J)n))</rh-m>.
+By <rh-m>\det(I+UV)=\det(I+VU)</rh-m> and <rh-m>JQ=r^*</rh-m>,
+<rh-d>I_{\sigma\oplus\rho}+\begin{pmatrix}P\\p^*J(I_\pi-QP)\end{pmatrix}(Fa-Q\mid c^{-1}p)
+=\begin{pmatrix}a^*&amp;0\\-p^*r^*a^*&amp;I_\rho\end{pmatrix}N\begin{pmatrix}a&amp;0\\0&amp;c^{-1}I_\rho\end{pmatrix},</rh-d>
+so <rh-m>\mathfrak{N}(\det H)=\mathfrak{N}(\det a)^2\mathfrak{N}(\det N)\mathfrak{N}(c)^{-|\rho|}=[L_F:\Ohat_E^\sigma]^{-2}\mathfrak{N}(\det N)\mathfrak{N}(c)^{-|\rho|}</rh-m>
+(<rh-m>\mathfrak{N}(\det J)=1</rh-m>). Clearing the positive factors yields the identity.</p>
+<p>(d) For (i), scaling <rh-m>(y,c)</rh-m> by <rh-m>N\in\Z_{\ge1}</rh-m> (<rh-m>|N|_\infty=|N|_f^{-1}=N^{2f}</rh-m>)
+reduces to <rh-m>y_f\in M_n(\Ohat_E)</rh-m>, where <rh-m>L:=E^n\cap y_f\Ohat_E^n\subseteq\cO_E^n</rh-m> has
+index <rh-m>[\cO_E^n:L]=[\Ohat_E^n:y_f\Ohat_E^n]=|\det y_f|_f^{-1}</rh-m> by density (open
+subgroup) and SNF (b)(i). In <rh-m>E_\infty\cong\C^f\cong\R^{2f}</rh-m>, <rh-m>\cO_E</rh-m> has
+Lebesgue covolume <rh-m>|D_E|^{1/2}/2^f=(\mathrm{rd}_E/2)^f</rh-m> and <rh-m>y_\infty^{-1}</rh-m> scales
+<rh-m>2fn</rh-m>-volume by <rh-m>|\det y_\infty|_\infty^{-1}</rh-m> (<rh-m>|z|_w=|z|_\C^2</rh-m>), so
+<rh-m>\Lambda:=y_\infty^{-1}L</rh-m> has covolume <rh-m>(\mathrm{rd}_E/2)^{fn}|\det y|_\A^{-1}</rh-m>, while
+<rh-m>U:=\prod_{w\in\infty_E}\{\|z_w\|_\infty&lt;1\}</rh-m> has volume <rh-m>\pi^{fn}&gt;1</rh-m>. When
+<rh-m>|\det y|_\A&gt;(2\,\mathrm{rd}_E)^{fn}</rh-m>,
+<rh-m>2^{2fn}\mathrm{covol}(\Lambda)=(2\,\mathrm{rd}_E)^{fn}|\det y|_\A^{-1}&lt;1&lt;\Vol(U)</rh-m>,
+so Minkowski’s convex body theorem gives nonzero <rh-m>y_\infty^{-1}c\in\Lambda\cap U</rh-m>.</p>
+<p>For (ii) (<rh-m>n\ge1</rh-m>), <rh-m>Y=MI_n</rh-m> (<rh-m>M\in\Z_{\ge1}</rh-m> clearing denominators of <rh-m>y_f^{-1}</rh-m>) and
+large <rh-m>x_j</rh-m> form an admissible pair. If every admissible <rh-m>(Y,x)</rh-m> violates the bound,
+then <rh-m>4^{f\sum x_j}&gt;(8fn\,\mathrm{rd}_E)^{fn}/|\det y|_\A</rh-m> bounds <rh-m>\sum x_j</rh-m> below in
+<rh-m>\Z</rh-m>; choose <rh-m>(Y,x)</rh-m> minimising <rh-m>\sum x_j</rh-m>. Put <rh-m>g:=(Y^{\mathsf T})^{-1}y</rh-m> (<rh-m>A_w:=g_w</rh-m>,
+<rh-m>B:=g_f</rh-m>) and (sorting <rh-m>x</rh-m> nondecreasingly) QR-factorise
+<rh-m>2\sqrt{fn}\,A_w^{-1}=Q_w b_w^{-1}</rh-m> (<rh-m>Q_w</rh-m> unitary, <rh-m>(b_w^{-1})_{l,k}=0</rh-m> for <rh-m>x_l&gt;x_k</rh-m>).
+Set <rh-m>z\in\GL_n(\A_E)</rh-m> with <rh-m>z_f=B</rh-m>, <rh-m>z_w=b_w\diag(2^{x_j})</rh-m>; then
+<rh-m>|\det z|_\A=(4fn)^{-fn}|\det y|_\A\cdot 4^{f\sum x_j}&gt;(2\,\mathrm{rd}_E)^{fn}</rh-m>
+(<rh-m>|\det Y|_\A=1</rh-m>). By (i), some nonzero <rh-m>c\in E^n</rh-m> has <rh-m>B^{-1}c\in\Ohat_E^n</rh-m> and
+<rh-m>|(b_w^{-1}c)_l|&lt;2^{x_l}</rh-m>. Pick <rh-m>j\in\operatorname{supp}(c)</rh-m> maximising <rh-m>x_j</rh-m>;
+triangularity kills <rh-m>(b_w^{-1}c)_l</rh-m> for <rh-m>x_l&gt;x_j</rh-m> while <rh-m>|(b_w^{-1}c)_l|&lt;2^{x_j}</rh-m> for
+<rh-m>x_l\le x_j</rh-m>, so unitarity of <rh-m>Q_w</rh-m> gives
+<rh-m>4fn\sum_w\|A_w^{-1}c\|_2^2=\sum_w\|b_w^{-1}c\|_2^2&lt;fn\cdot 4^{x_j}</rh-m>. Thus
+<rh-m>v:=Y^{\mathsf T}c</rh-m> obeys <rh-m>(y^{-1}v)_f\in\Ohat_E^n</rh-m> and
+<rh-m>(\sum_w\|y_w^{-1}v\|_2^2)^{1/2}\le 2^{x_j-1}</rh-m>; replacing row <rh-m>j</rh-m> of <rh-m>Y</rh-m> by <rh-m>v</rh-m>
+multiplies <rh-m>\det Y</rh-m> by <rh-m>c_j\neq0</rh-m> and lowers <rh-m>\sum x_i</rh-m> by <rh-m>1</rh-m>, contradiction.</p>
+<p>(e) For (i), equip <rh-m>V_\infty\cong\R^{2fn'}</rh-m> with
+<rh-m>\langle u,v\rangle_\R:=\re\sum_w\langle u_w,v_w\rangle_w</rh-m> and the isometric
+involution <rh-m>\tilde S((u_w)):=(S_w u_w)</rh-m>. Then
+<rh-m>B_V(u,v):=\re\sum_w\langle u_w,v_w\rangle_{V_w}=\langle\tilde S u,v\rangle_\R</rh-m>
+equals <rh-m>\frac12\tr_{E/\Q}(\langle u,v\rangle_V)</rh-m> on <rh-m>V\times V</rh-m> (<rh-m>\Q</rh-m>-valued,
+<rh-m>\Q</rh-m>-nondegenerate). For <rh-m>\Lambda:=2d^{-1}L</rh-m> (a full <rh-m>\Z</rh-m>-lattice in <rh-m>V</rh-m>) and
+<rh-m>x\in\Lambda^\vee</rh-m>, <rh-m>B_V(\tilde S x,2d^{-1}v)=\langle x,2d^{-1}v\rangle_\R\in\Z</rh-m>
+(<rh-m>\forall v\in L</rh-m>) forces <rh-m>w:=\tilde S x\in V</rh-m> (as <rh-m>2d^{-1}L</rh-m> spans <rh-m>V</rh-m> over <rh-m>\Q</rh-m>).
+Since <rh-m>cv\in L</rh-m> (<rh-m>\forall c\in\cO_E</rh-m>), <rh-m>\tr_{E/\Q}(c\,d^{-1}\langle w,v\rangle_V)\in\Z</rh-m>,
+so <rh-m>d^{-1}\langle w,v\rangle_V\in\mathfrak{D}_{E/\Q}^{-1}</rh-m>; multiplying by
+<rh-m>d\in\mathfrak{d}_E=\mathfrak{D}_{E/\Q}</rh-m> gives <rh-m>\langle w,v\rangle_V\in\cO_E</rh-m> (<rh-m>\forall v\in L</rh-m>),
+hence <rh-m>w\in L^\#=L</rh-m>. For <rh-m>x\neq0</rh-m>, <rh-m>\|x\|=\|\tilde S x\|=\|w\|\ge\lambda_1(V)</rh-m>, so
+<rh-m>\lambda_1(\Lambda^\vee)\ge\lambda_1(V)</rh-m> and Proposition <a class="rhm-ref" data-ref="prop:appA-banaszczyk" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-banaszczyk" title="Proposition A.12: Banaszczyk’s covering-radius transference theorem and reduction-theory background">A.12</a>
+gives <rh-m>\mu(\Lambda)\le(2fn')^2/\lambda_1(V)</rh-m>. For <rh-m>n'=1</rh-m> (<rh-m>V=E</rh-m>, <rh-m>\langle u,v\rangle_V=\bar uv</rh-m>,
+<rh-m>L=\cO_E</rh-m>), AM–GM gives <rh-m>\|u\|^2=\sum_w|\Phi_w(u)|^2\ge f|\Nm_{E/\Q}(u)|^{1/f}\ge f</rh-m>
+for <rh-m>u\in\cO_E\setminus\{0\}</rh-m> (equality at <rh-m>u=1</rh-m>), so <rh-m>\lambda_1(\cO_E)=\sqrt{f}\ge1</rh-m>.
+Given <rh-m>y\in\A_{E,f}</rh-m>, pick <rh-m>M\in\Z_{\ge1}</rh-m> with <rh-m>My\in\Ohat_E</rh-m>, lift <rh-m>My\bmod M\Ohat_E</rh-m>
+to <rh-m>s\in\cO_E</rh-m> (<rh-m>\cO_E/M\cO_E\cong\Ohat_E/M\Ohat_E</rh-m>), and put <rh-m>r:=M^{-1}s\in E</rh-m>
+(<rh-m>y-r\in\Ohat_E</rh-m>). Applying the covering bound for <rh-m>2d^{-1}\cO_E</rh-m> to <rh-m>u\in\C^f</rh-m> with
+<rh-m>u_w:=\Phi_w(d)^{-1}(z_w-\Phi_w(r))</rh-m> gives <rh-m>a_0\in\cO_E</rh-m> with
+<rh-m>\|u-\Phi(2d^{-1}a_0)\|_2\le(2f)^2/\sqrt{f}\le(2f)^2</rh-m>. Then <rh-m>a:=r+2a_0\in E</rh-m> obeys
+<rh-m>y-a=(y-r)-2a_0\in\Ohat_E</rh-m> and
+<rh-m>|\Phi_w(d)^{-1}(z_w-\Phi_w(a))|=|u_w-\Phi_w(2d^{-1}a_0)|\le(2f)^2</rh-m>, i.e. <rh-m>|z_w-\Phi_w(a)|\le(2f)^2|\Phi_w(d)|</rh-m> (<rh-m>\forall w</rh-m>).</p>
+<p>For (ii), set <rh-m>r:=N'(fn')^2/\lambda_1(V)</rh-m> and <rh-m>R:=6r</rh-m>. By induction on
+<rh-m>\max(0,\lceil(\|y\|-R)/r\rceil)\in\N</rh-m>, every <rh-m>y\in L</rh-m> lies in the <rh-m>\Z</rh-m>-span of
+<rh-m>L\cap\overline{B}(0,R)</rh-m> (hence <rh-m>L\cap\overline{B}(0,R)</rh-m> spans <rh-m>V</rh-m> and contains a basis):
+if <rh-m>\|y\|&gt;6r</rh-m>, apply (i) to <rh-m>(N')^{-1}y</rh-m> with <rh-m>d=N'\in\mathfrak{d}_E</rh-m> to get <rh-m>a\in L</rh-m>
+with <rh-m>\|y-2a\|\le 4r&lt;\|y\|-r</rh-m> and
+<rh-m>\|a\|\le\frac12(\|y\|+\|y-2a\|)\le\frac12\|y\|+2r&lt;\|y\|-r</rh-m> (<rh-m>\frac12\|y\|&gt;3r</rh-m>), so
+induction covers <rh-m>a,y-2a</rh-m> and <rh-m>y=(y-2a)+2a</rh-m>.
+For <rh-m>G=\U(I_{n'})</rh-m> and <rh-m>g\in G(\A_{E,f})</rh-m>, <rh-m>L_g</rh-m> is self-dual (<rh-m>g^*g=I_{n'}</rh-m>, density
+of <rh-m>g^{-1}L_g</rh-m> in <rh-m>\Ohat_E^{n'}</rh-m>), and any nonzero <rh-m>v\in L_g</rh-m> has totally positive
+<rh-m>v^*v=(g^{-1}v)^*(g^{-1}v)\in\cO_E\cap E^+</rh-m> (<rh-m>\Nm_{E^+/\Q}(v^*v)\ge1</rh-m>), so AM–GM gives
+<rh-m>\|v\|^2=\sum_w\Phi_w(v^*v)\ge f\ge1</rh-m>, i.e. <rh-m>\lambda_1(L_g)\ge\sqrt{f}\ge1</rh-m>. Thus each
+<rh-m>[g]\in\mathrm{Cl}(K_0)</rh-m> admits <rh-m>Y_g\in\GL_{n'}(E)</rh-m> with <rh-m>A_g:=g^{-1}Y_g\in M_{n'}(\Ohat_E)</rh-m>
+and column norms <rh-m>\le C_{\mathrm{sb}}</rh-m>, so <rh-m>|\eta((Y_g)_{ij})|\le C_{\mathrm{sb}}</rh-m>
+(<rh-m>\eta\in\{\Phi_w,\overline{\Phi_w}\}</rh-m>). Put <rh-m>G_g:=Y_g^*Y_g=A_g^*A_g\in M_{n'}(\cO_E)</rh-m>,
+and apply (i) (<rh-m>n'=1,z=0,d=N'</rh-m>) entrywise to <rh-m>A_g^{-1}</rh-m> to get <rh-m>X_g\in M_{n'}(E)</rh-m> with
+<rh-m>A_g^{-1}-X_g\in M_{n'}(\Ohat_E)</rh-m> and <rh-m>|\Phi_w((X_g)_{ij})|\le 4f^2N'</rh-m>. Then
+<rh-m>G_gX_g=A_g^*(I_{n'}-A_g(A_g^{-1}-X_g))\in M_{n'}(\cO_E)</rh-m>, and Cauchy–Schwarz bounds
+all archimedean entries of <rh-m>G_g</rh-m> by <rh-m>C_{\mathrm{sb}}^2</rh-m> and of <rh-m>G_gX_g</rh-m> by
+<rh-m>4N'f^2n'C_{\mathrm{sb}}^2\le C_{\mathrm{sb}}^3</rh-m>. The map
+<rh-m>[g]\mapsto(G_g,G_gX_g)\in M_{n'}(\cO_E)^2</rh-m> is injective: equality gives <rh-m>X_g=X_{g'}</rh-m>
+(<rh-m>G_g\in\GL_{n'}(E)</rh-m>), <rh-m>\gamma:=Y_{g'}Y_g^{-1}\in G(E)</rh-m>
+(<rh-m>\gamma^*\gamma=(Y_g^{-1})^*G_{g'}Y_g^{-1}=I_{n'}</rh-m>), and
+<rh-m>g'^{-1}\gamma g=A_{g'}A_g^{-1}=I_{n'}+A_{g'}(A_g^{-1}-X_g)-A_{g'}(A_{g'}^{-1}-X_{g'})\in M_{n'}(\Ohat_E)\cap G(\A_{E,f})=K_0</rh-m>
+(<rh-m>u^{-1}=u^*</rh-m>), so <rh-m>[g]=[g']</rh-m>. Finally, every nonzero <rh-m>\alpha\in\cO_E</rh-m> obeys
+<rh-m>\prod_w|\Phi_w(\alpha)|^2=|\Nm_{E/\Q}(\alpha)|\ge1</rh-m>, hence <rh-m>\max_w|\Phi_w(\alpha)|\ge1</rh-m>;
+thus the open polydiscs <rh-m>\prod_w B_\C(\Phi_w(\alpha),\tfrac12)\subset\C^f</rh-m>
+(<rh-m>\max_w|\Phi_w(\alpha)|\le R</rh-m>) are pairwise disjoint inside <rh-m>\prod_w B_\C(0,R+\tfrac12)</rh-m>.
+Volume comparison gives <rh-m>\le(1+2R)^{2f}</rh-m> values per entry; across <rh-m>2(n')^2</rh-m> entries at
+<rh-m>R=C_{\mathrm{sb}}^3</rh-m>, <rh-m>\#\mathrm{Cl}(K_0)\le(1+2C_{\mathrm{sb}}^3)^{4f(n')^2}</rh-m> (and
+<rh-m>N'=|D_E|\in\mathfrak{d}_E</rh-m> gives <rh-m>\#\mathrm{Cl}(U)\le[K_0:U]\,\#\mathrm{Cl}(K_0)&lt;\infty</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appB-weyl-green" data-label="prop:appB-weyl-green"><p class="rhm-statement-head"><strong>Proposition B.6</strong> <span class="rhm-statement-title">(Weyl/Schur integral calculus, branching, delta forms, and Green character bounds)</span></p><div class="rhm-statement-body"><p>The following Weyl/Schur, delta-form, and Green-character bounds hold:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Row-by-row minor basis, rank compatibility, integral Weyl Gram matrix, and hook bound.</em>
+  Let <rh-m>\kappa\colon\Phi\times\N\to\N</rh-m> be a column-multiplicity weight on <rh-m>n=(n_\tau)_{\tau\in\Phi}</rh-m>
+  (only heights <rh-m>1\le h&lt;|n_\tau|</rh-m> enter <rh-m>\nabla(\kappa)</rh-m>), with
+  <rh-m>\mathrm{boxes}(\kappa_\tau,|n_\tau|):=\sum_{1\le h&lt;|n_\tau|}h\kappa_\tau(h)</rh-m>,
+  <rh-m>\mathrm{hp}_\kappa(X):=\prod_{\tau\in\Phi}\prod_{1\le h&lt;|n_\tau|}(\det X_{\tau,&lt;h})^{\kappa_\tau(h)}</rh-m>,
+  <rh-m>\mathrm{ev}_\kappa(y):=(b_i(y))_i</rh-m>, and hook number
+  <rh-m>H_\kappa:=(\mathrm{hp}_\kappa,\mathrm{hp}_\kappa)_{\mathrm{Fock}}\in\Z_{&gt;0}</rh-m> for the
+  <rh-m>\C</rh-m>-bilinear pairing <rh-m>(f,g)_{\mathrm{Fock}}:=\partial_f(g)|_0</rh-m> (equals <rh-m>\prod_\tau d_\tau!</rh-m>
+  for single-row weights of <rh-m>d_\tau</rh-m> height-<rh-m>1</rh-m> columns when <rh-m>|n_\tau|\ge2</rh-m>).
+  (i) The standard minor-product basis <rh-m>\{b_i\}</rh-m> of <rh-m>\nabla_\Z(\kappa)</rh-m>
+  (Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(a)) is built row-by-row via interlacing and
+  bordering minors with distinct <rh-m>+1</rh-m>-leading monomials; over any ring <rh-m>R</rh-m> and additive subgroup
+  <rh-m>A\subseteq R</rh-m>, <rh-m>f=\sum_i c_i b_i\in\nabla_R(\kappa)</rh-m> (or <rh-m>f\prod_\tau\det(Y_\tau)^{d_\tau}</rh-m>)
+  has all <rh-m>c_i\in A</rh-m> iff its monomial coefficients lie in <rh-m>A</rh-m> (for <rh-m>A=\Z,\cO_p\subset\Cp</rh-m>, giving
+  Gauss-norm unimodularity). Moreover, <rh-m>S_\kappa(z)</rh-m> is <rh-m>\cO_p</rh-m>-integral (hence
+  <rh-m>\|\cdot\|_\infty</rh-m>-norm <rh-m>\le1</rh-m>) whenever <rh-m>z</rh-m> is <rh-m>\cO_p</rh-m>-integral.
+  (ii) For rank-compatible <rh-m>(n_\tau,n'_\tau)</rh-m> (<rh-m>|n_\tau|\le|n'_\tau|</rh-m>,
+  <rh-m>\kappa_\tau(h)=0</rh-m> for <rh-m>|n_\tau|&lt;h&lt;|n'_\tau|</rh-m>), the Schur determinant exponent is
+  <rh-m>d_\tau:=\kappa_\tau(|n_\tau|)</rh-m> if <rh-m>|n_\tau|&lt;|n'_\tau|</rh-m> and <rh-m>0</rh-m> otherwise.
+  (iii) On <rh-m>V_\kappa</rh-m> (left Schur action <rh-m>\xi\mapsto S_\kappa(g)\xi</rh-m>), the symmetric
+  matrix <rh-m>G_{\mathrm{Weyl}}</rh-m> defined by
+  <rh-m>\mathrm{hp}_\kappa(y^{\mathsf T}X)=\sum_{i,j}(G_{\mathrm{Weyl}})_{ij}b_i(y)b_j(X)</rh-m> is
+  <rh-m>\Z</rh-m>-integral and positive definite, satisfies
+  <rh-m>G_{\mathrm{Weyl}}\,P_{\mathrm{Fock}}=H_\kappa\cdot I</rh-m> for the <rh-m>\Z</rh-m>-integral Fock Gram matrix
+  <rh-m>P_{\mathrm{Fock}}=((b_i,b_j)_{\mathrm{Fock}})=(\langle b_i,b_j\rangle_{\mathrm{Fock}})</rh-m>, and
+  obeys <rh-m>G_{\mathrm{Weyl}}S_\kappa(g)=S_\kappa(g^{\mathsf T})^{\mathsf T}G_{\mathrm{Weyl}}</rh-m>
+  (<rh-m>\forall g\in\GL_n</rh-m>), so <rh-m>S_\kappa(g)^*G_{\mathrm{Weyl}}S_\kappa(g)=G_{\mathrm{Weyl}}</rh-m> for
+  <rh-m>g\in\U(n)</rh-m> (completing Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(b)–(c) (B5)).
+  Writing <rh-m>\mathrm{pol}_\kappa(\xi):=\sum_i(G_{\mathrm{Weyl}}\xi)_ib_i\in\nabla(\kappa)</rh-m>,
+  <rh-m>\langle\mathrm{pol}_\kappa(\xi),\mathrm{pol}_\kappa(\eta)\rangle_{\mathrm{Fock}}=H_\kappa\,\xi^*G_{\mathrm{Weyl}}\eta</rh-m>.
+  For rank-compatible <rh-m>z=(z_\tau)_{\tau\in\Phi}</rh-m> (<rh-m>z_\tau\in M_{|n'_\tau|\times|n_\tau|}(\C)</rh-m>)
+  with eigenvalues <rh-m>\rho_{\tau,0}\ge\dots\ge\rho_{\tau,|n_\tau|-1}\ge0</rh-m> of <rh-m>z_\tau^*z_\tau</rh-m>
+  (<rh-m>\sum_{i=0}^{|n_\tau|-1}\rho_{\tau,i}=\|z_\tau\|_{\mathrm{HS}}^2</rh-m>),
+  <rh-d>\|S_\kappa(z)\xi\|_{\mathrm{Weyl}}^2
+  \le\Bigl(\prod_{\tau\in\Phi}\prod_{i=0}^{|n_\tau|-1}\rho_{\tau,i}^{\mathrm{dg}_\kappa(\tau,i)}\Bigr)
+  \|\xi\|_{\mathrm{Weyl}}^2
+  \qquad(\forall\xi\in V_\kappa),</rh-d>
+  where <rh-m>\mathrm{dg}_\kappa(\tau,i):=\sum_{i&lt;h&lt;|n'_\tau|}\kappa_\tau(h)</rh-m> (<rh-m>0^0:=1</rh-m>); for <rh-m>n=n'</rh-m>,
+  <rh-m>\|\mathrm{ev}_\kappa(z)\|_{\mathrm{Weyl}}^2=\|S_\kappa(z)\mathrm{ev}_\kappa(I)\|_{\mathrm{Weyl}}^2\le\prod_{\tau\in\Phi}\|z_\tau\|_{\mathrm{HS}}^{2\,\mathrm{boxes}(\kappa_\tau,|n_\tau|)}</rh-m>.
+  (iv) For any <rh-m>L\in\N</rh-m> with <rh-m>L\ge\sum_{\tau\in\Phi}\mathrm{boxes}(\kappa_\tau,|n_\tau|)</rh-m>,
+  <rh-m>1\le H_\kappa\le L^{3L}</rh-m> (<rh-m>0^0:=1</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Comultiplication, dual isometries, integral branching, and mixed Cartan.</em>
+  Equip <rh-m>V_\kappa</rh-m> with the <rh-m>\U(n)</rh-m>-invariant Weyl norm
+  <rh-m>\|\xi\|_{\mathrm{Weyl}}^2:=\xi^*G_{\mathrm{Weyl}}\xi</rh-m>.
+  (i) For <rh-m>\kappa_1,\kappa_2</rh-m> on <rh-m>n</rh-m>, the integer comultiplication matrix
+  <rh-m>C=C_{\kappa_1,\kappa_2}</rh-m> (<rh-m>b_p^{(\kappa_1)}b_q^{(\kappa_2)}=\sum_k C_{(p,q),k}b_k^{(\kappa_1+\kappa_2)}</rh-m>)
+  obeys <rh-m>C\,\mathrm{ev}_y^{(\kappa_1+\kappa_2)}=\mathrm{ev}_y^{(\kappa_1)}\otimes\mathrm{ev}_y^{(\kappa_2)}</rh-m>,
+  <rh-m>C^{\mathsf T}(G_{\kappa_1}\otimes G_{\kappa_2})C=G_{\kappa_1+\kappa_2}</rh-m>,
+  <rh-m>(S_{\kappa_1}(g)\otimes S_{\kappa_2}(g))C=CS_{\kappa_1+\kappa_2}(g)</rh-m> over any ring, and
+  admits an integer left inverse <rh-m>L_C</rh-m> (<rh-m>L_C C=I</rh-m> over <rh-m>\Z</rh-m>). Moreover,
+  <rh-m>\mathrm{pol}_{\kappa_1+\kappa_2}(\zeta)=\mathrm{pol}_{\kappa_1}(\xi_1)\,\mathrm{pol}_{\kappa_2}(\xi_2)</rh-m>
+  implies <rh-m>\|\zeta\|_{\mathrm{Weyl}}^2\le\|\xi_1\|_{\mathrm{Weyl}}^2\|\xi_2\|_{\mathrm{Weyl}}^2</rh-m>
+  (equality when <rh-m>C\zeta=\xi_1\otimes\xi_2</rh-m>, e.g. on Cartan products).
+  (ii) For dual weights <rh-m>\kappa,\kappa'</rh-m> on <rh-m>n</rh-m>
+  (<rh-m>\kappa'_\tau(h)=\kappa_\tau(|n_\tau|-h)</rh-m>, <rh-m>1\le h&lt;|n_\tau|</rh-m>) and reversed row numberings
+  <rh-m>p'_\tau=w_0\circ p_\tau</rh-m>, mutually inverse <rh-m>J,K\in\GL(\Z)</rh-m> (<rh-m>JK=KJ=I</rh-m>) satisfy
+  <rh-m>J^{\mathsf T}G_{\kappa'}J=G_\kappa</rh-m> (<rh-m>K^{\mathsf T}G_\kappa K=G_{\kappa'}</rh-m>),
+  <rh-m>J\,\mathrm{ev}_{P_p}=\mathrm{ev}_{P_{p'}}</rh-m>,
+  <rh-m>S_{\kappa'}(g^{-\mathsf T})J=J\,\rho_{\kappa,e^{\mathrm{du}}}(g)</rh-m>
+  (<rh-m>e^{\mathrm{du}}_\tau:=-\sum_{1\le h&lt;|n_\tau|}\kappa_\tau(h)</rh-m>) over any characteristic-<rh-m>0</rh-m>
+  field <rh-m>R</rh-m> (<rh-m>g\in\prod_\tau\GL_{n_\tau}(R)</rh-m>), and
+  <rh-m>(K P_{\mathrm{Fock},\kappa'}^{\mathsf T} K^{\mathsf T})G_\kappa=H_{\kappa'}\cdot I</rh-m>
+  (equivalently <rh-m>(J_1 P_{\mathrm{Fock},\kappa'}^{\mathsf T} J_1^{\mathsf T})G_\kappa=H_{\kappa'}\cdot I</rh-m>
+  for <rh-m>(J_1,K_1):=(K,J)</rh-m> with <rh-m>J_1^{\mathsf T}G_\kappa J_1=G_{\kappa'}</rh-m>). For opposite
+  Harish-Chandra parameters <rh-m>(\kappa,e,l)</rh-m> and <rh-m>(\kappa',e',-l)</rh-m> (<rh-m>n_\tau\neq\emptyset</rh-m>,
+  <rh-m>p_\tau=\mathrm{decrPos}(l_\tau)</rh-m>), <rh-m>A:=G_{\kappa'}J</rh-m> and <rh-m>C:=KP_{\mathrm{Fock},\kappa'}</rh-m>
+  obey <rh-m>(\rho_{\kappa',e'}(g)v')\cdot A(\rho_{\kappa,e}(g)v)=v'\cdot Av</rh-m>,
+  <rh-m>\mathrm{alg}_{-l}(\xi)(x,g)=\xi(g)\cdot A\rho^*_{\kappa,e}(x)v^+</rh-m>,
+  <rh-m>CA=H_{\kappa'}\cdot I</rh-m> (transposed:
+  <rh-m>J^{\mathsf T}G_{\kappa'}P_{\mathrm{Fock},\kappa'}K^{\mathsf T}=H_{\kappa'}\cdot I</rh-m>;
+  symmetrically <rh-m>K^{\mathsf T}G_\kappa P_{\mathrm{Fock},\kappa}J^{\mathsf T}=H_\kappa\cdot I</rh-m>),
+  and <rh-m>w:=\overline{Jv}\in V_{\kappa'}</rh-m> obeys <rh-m>\|w\|_{\mathrm{Weyl}}=\|v\|_{\mathrm{Weyl}}</rh-m> and
+  <rh-m>u\cdot Av=\langle w,u\rangle_{\mathrm{Weyl}}</rh-m> (<rh-m>\forall v\in V_\kappa,u\in V_{\kappa'}</rh-m>).
+  (iii) For adjacent ranks <rh-m>N_\tau=n_\tau\sqcup\{\star\}</rh-m> (<rh-m>|N_\tau|=|n_\tau|+1</rh-m>),
+  <rh-m>\kappa=\gamma+\kappa'</rh-m> on <rh-m>N</rh-m>, any <rh-m>q\in\N</rh-m> with <rh-m>\kappa'_\tau(i)=0</rh-m> (<rh-m>i&lt;q</rh-m>), and
+  <rh-m>(\kappa_0,e_0)</rh-m> on <rh-m>n</rh-m> with <rh-m>\kappa_{0,\tau}(h)=\kappa'_\tau(h)+\gamma_\tau(h+1)</rh-m>
+  (<rh-m>1\le h&lt;|n_\tau|</rh-m>) and <rh-m>e_0(\tau)=e(\tau)+\kappa'_\tau(|n_\tau|)</rh-m>, a nonzero integer matrix
+  <rh-m>B=B_{\kappa,\kappa_0}\in M_{W_{\kappa_0}(n)\times W_\kappa(N)}(\Z)</rh-m> spans
+  <rh-m>\Hom_{\U(n)}(\rho_{\kappa,e}|_{\U(n)},\rho_{\kappa_0,e_0})</rh-m>, intertwines <rh-m>\GL_n\times\GL_1</rh-m> over
+  any characteristic-<rh-m>0</rh-m> field via
+  <rh-m>B\,\rho_{\kappa,e}(\diag(g,s))=\bigl(\prod_\tau s_\tau^{e_\tau+\sum_{1\le h\le|n_\tau|}\gamma_\tau(h)}\bigr)\rho_{\kappa_0,e_0}(g)B</rh-m>,
+  and obeys <rh-m>\|B\xi\|_{\mathrm{Weyl}}^2\le L^{6L}\|\xi\|_{\mathrm{Weyl}}^2</rh-m> whenever <rh-m>L\in\N</rh-m>
+  satisfies <rh-m>L\ge\sum_\tau\sum_{q\le h&lt;|n_\tau|}h\kappa_{0,\tau}(h)</rh-m> (<rh-m>0^0:=1</rh-m>).
+  (iv) <em>(Mixed Cartan embedding and Cartan product)</em>
+  For <rh-m>k^+,k^-\colon\Phi\times\N\to\N</rh-m> on <rh-m>n</rh-m>, put
+  <rh-m>k^{-,\vee}_\tau(i):=k^-_\tau(|n_\tau|-i)</rh-m> (<rh-m>1\le i&lt;|n_\tau|</rh-m>, else <rh-m>0</rh-m>),
+  <rh-m>\kappa:=k^++k^{-,\vee}</rh-m>, and <rh-m>e(\tau):=-\sum_{1\le i&lt;|n_\tau|}k^-_\tau(i)</rh-m>. Let
+  <rh-m>J_0\in\GL(\Z)</rh-m> be the dual isometry of (b)(ii) from <rh-m>k^{-,\vee}</rh-m> to <rh-m>k^-</rh-m>
+  (<rh-m>p_\tau=\mathrm{id},p'_\tau=w_0</rh-m>), and let <rh-m>C,L_C</rh-m> be from (b)(i) for
+  <rh-m>\kappa=k^++k^{-,\vee}</rh-m>. Then
+  <rh-m>\iota_{\mathrm{mix}}:=(I\otimes J_0)C\in M_{(W_{k^+}(n)\times W_{k^-}(n))\times W_\kappa(n)}(\Z)</rh-m>
+  and <rh-m>L_{\mathrm{mix}}:=L_C(I\otimes J_0^{-1})</rh-m> satisfy:
+  (1) <rh-m>\iota_{\mathrm{mix}}^{\mathsf T}(G_{k^+}\otimes G_{k^-})\iota_{\mathrm{mix}}=G_\kappa</rh-m>;
+  (2) <rh-m>L_{\mathrm{mix}}\iota_{\mathrm{mix}}=I</rh-m> over <rh-m>\Z</rh-m>;
+  (3) <rh-m>\iota_{\mathrm{mix}}\mathrm{ev}_1=\mathrm{ev}_1\otimes\mathrm{ev}_{w_0}</rh-m>
+  (column-major <rh-m>\mathrm{vec}(\mathrm{ev}_{w_0}\mathrm{ev}_1^{\mathsf T})</rh-m>);
+  (4) <rh-m>\iota_{\mathrm{mix}}\rho_{\kappa,e}(g)=(S_{k^+}(g)\otimes S_{k^-}(g^{-\mathsf T}))\iota_{\mathrm{mix}}</rh-m>
+  over any characteristic-<rh-m>0</rh-m> field <rh-m>R</rh-m> (<rh-m>g\in\prod_\tau\GL_{n_\tau}(R)</rh-m>).
+  For any bijection <rh-m>\varepsilon\colon N\oplus m\xrightarrow{\sim}n</rh-m> with <rh-m>k^+_\tau(h)=0</rh-m>
+  (<rh-m>|N_\tau|\le h&lt;|n_\tau|</rh-m>) and <rh-m>k^-_\tau(h)=0</rh-m> (<rh-m>|m_\tau|\le h&lt;|n_\tau|</rh-m>), define the bilinear
+  <em>Cartan product</em>
+  <rh-d>(y\odot_\varepsilon\eta)_g
+  :=L_{\mathrm{mix}}\Bigl(\bigl(S_{k^+}(g_{\cdot,\varepsilon\circ\iota_1})y\bigr)
+    \otimes\bigl(S_{k^-}(g^{-\mathsf T}_{\cdot,\varepsilon\circ\iota_2})\eta\bigr)\Bigr)
+  \in R^{W_\kappa(n)}</rh-d>
+  (<rh-m>y\in R^{W_{k^+}(N)}</rh-m>, <rh-m>\eta\in R^{W_{k^-}(m)}</rh-m>), with <rh-m>y\odot_\varepsilon\eta:=(y\odot_\varepsilon\eta)_1</rh-m>
+  (commuting with ring homomorphisms <rh-m>f\colon\C\to K</rh-m> by integrality). Then:
+  (5) <rh-m>\iota_{\mathrm{mix}}(y\odot_\varepsilon\eta)=(S_{k^+}(1_{\varepsilon\circ\iota_1})y)\otimes(S_{k^-}(1_{\varepsilon\circ\iota_2})\eta)</rh-m>,
+  so for any auxiliary pair <rh-m>O</rh-m> with <rh-m>\varepsilon</rh-m>-reindexed <rh-m>\mathcal{L}_{\pm1}</rh-m>,
+  <rh-m>\mathcal{H}_O(\xi):=\mathcal{P}_O^\otimes(\iota_{\mathrm{mix}}\xi)</rh-m> satisfies
+  <rh-m>\mathcal{H}_O(\overline{y\odot_\varepsilon\eta})=\mathcal{L}_{+1}(\bar y)\,\mathcal{L}_{-1}(\bar\eta)</rh-m>;
+  (6) <rh-m>\rho_{\kappa,e}(g)(y\odot_\varepsilon\eta)=(y\odot_\varepsilon\eta)_g</rh-m>
+  (in particular
+  <rh-m>\rho_{\kappa,e}(\diag_\varepsilon(g_1,g_2))(y\odot_\varepsilon\eta)=(S_{k^+}(g_1)y)\odot_\varepsilon(S_{k^-}(g_2^{-\mathsf T})\eta)</rh-m>);
+  (7) <rh-m>\|y\odot_\varepsilon\eta\|_{\mathrm{Weyl}}^2=\|y\|_{\mathrm{Weyl}}^2\|\eta\|_{\mathrm{Weyl}}^2</rh-m>
+  (<rh-m>y\in\C^{W_{k^+}(N)}</rh-m>, <rh-m>\eta\in\C^{W_{k^-}(m)}</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Delta-form gauges, norms, and class-sum bounds.</em>
+  On definite <rh-m>V=I_n</rh-m> over CM <rh-m>E</rh-m> with compact open <rh-m>K\le K_f</rh-m>, finite-order
+  <rh-m>\chi\colon K\to\C^\times</rh-m>, and <rh-m>\iota\colon\C\to\Cp</rh-m> with valuation ring
+  <rh-m>\C_\iota:=\{z\in\C:|\iota(z)|_p\le1\}</rh-m> (§<a class="rhm-ref" data-ref="sub:deduction" href="/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh" title="Proof of Theorem C and deduction of GRH">1.4</a>,
+  Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(e)), the Weyl gauge
+  <rh-m>\|v\|_{\mathrm{gauge},g,\iota}:=\mathrm{wg}_{\kappa,e,\iota}(g,v)</rh-m> obeys
+  <rh-m>\|v\|_{\mathrm{gauge},g,\iota}\le1</rh-m> iff <rh-m>v</rh-m> lies in the integral Weyl lattice at <rh-m>g</rh-m> (iff
+  <rh-m>v\in\C_\iota^{\dim}</rh-m> when <rh-m>g</rh-m> is integral above <rh-m>p</rh-m>). A delta form <rh-m>\delta_{g,v}</rh-m> supported on
+  <rh-m>\Gamma gK</rh-m> obeys pointwise
+  <rh-m>\|\delta_{g,v}(y)\|_{\mathrm{gauge},y,\iota}\le\|v\|_{\mathrm{gauge},g,\iota}</rh-m> and
+  <rh-m>\|\sigma(\delta_{g,v}(y))\|_{\mathrm{Weyl}}^2\le|\Gamma\cap gKg^{-1}|^2\|\sigma(v)\|_{\mathrm{Weyl}}^2</rh-m>
+  (<rh-m>\forall y\in G_f,\sigma\in\Aut(\C)</rh-m>). If <rh-m>\|u\|_{\mathrm{gauge},g,\iota\circ\mathrm{conj}}\le1</rh-m>
+  and <rh-m>\|v\|_{\mathrm{gauge},g,\iota}\le1</rh-m> at <rh-m>g\in G_f</rh-m>, then
+  <rh-m>\langle u,v\rangle_G:=u^*G_{\mathrm{Weyl}}v\in\C_\iota</rh-m>. Hence for definite algebraic forms
+  <rh-m>f_1,f_2</rh-m> of level <rh-m>(K,\chi)</rh-m> (<rh-m>\chi\colon K\to S^1</rh-m> finite order) with
+  <rh-m>\|f_1(g)\|_{\mathrm{gauge},g,\iota\circ\mathrm{conj}}\le1</rh-m>,
+  <rh-m>\|f_2(g)\|_{\mathrm{gauge},g,\iota}\le1</rh-m> (<rh-m>\forall g\in G_f</rh-m>) and any <rh-m>A\in\Z_{&gt;0}</rh-m> divisible by
+  every <rh-m>|\Gamma\cap gKg^{-1}|</rh-m>, <rh-m>A\langle f_1,f_2\rangle\in\C_\iota</rh-m> (at trivial stabilisers,
+  <rh-m>\langle f_1,f_2\rangle\in\C_\iota</rh-m> and
+  <rh-m>\langle\mathcal{M}^{\mathrm{int}}(\iota\circ\mathrm{conj}),\mathcal{M}^{\mathrm{int}}(\iota)\rangle\subset\C_\iota</rh-m>).
+  For a finite class sum
+  <rh-m>\Sigma(f)=\sum_{c\in\Gamma\backslash G_f/K}|\mathrm{Aut}(c)|^{-1}f(r_c)</rh-m>, if
+  <rh-m>|\Gamma\cap r_c K r_c^{-1}|\mid A\in\Z_{&gt;0}</rh-m>, <rh-m>\|f(r_c)\|_{\mathrm{gauge},g_0,\iota}\le B_1</rh-m>,
+  and <rh-m>\|\sigma(f(r_c))\|_{\mathrm{Weyl}}\le B_2</rh-m> (<rh-m>B_1,B_2\ge0</rh-m>), then
+  <rh-m>\|A\,\Sigma(f)\|_{\mathrm{gauge},g_0,\iota}\le B_1</rh-m> and
+  <rh-m>\|\sigma(\Sigma(f))\|_{\mathrm{Weyl}}\le|\Gamma\backslash G_f/K|\,B_2</rh-m>.
+  Finally, for <rh-m>\sigma\in\Aut(\C)</rh-m>, level forms <rh-m>\varphi\in\mathcal{A}(K_H,\chi;\kappa,e)</rh-m> and
+  <rh-m>B\in\mathcal{A}(K_H,\chi';\kappa\circ p^{-1},l)</rh-m> at the same <rh-m>(S,H)</rh-m>, <rh-m>p\in\mathrm{Sym}(\Phi)</rh-m>
+  (<rh-m>(p_*i)_{\tau'}:=i_{p^{-1}(\tau')}</rh-m>), <rh-m>c,c'\in\C</rh-m>, and <rh-m>a,a'\colon G_f(n)\to\C</rh-m> obeying
+  <rh-m>\sigma(\varphi(g)_i)=c\,a(g)\,B(g)_{p_*i}</rh-m>,
+  <rh-m>\overline{\sigma(\overline{\varphi(g)_i})}=c'\,a'(g)\,B(g)_{p_*i}</rh-m>, and <rh-m>a(g)\overline{a'(g)}=1</rh-m>
+  (<rh-m>\forall g,i</rh-m>), we have <rh-m>\sigma(\|\varphi\|^2)=\bar c'c\,\|B\|^2</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Green characters, central idempotents, Frobenius injectivity, and reflection sums.</em>
+  Let <rh-m>q</rh-m> be a prime power and <rh-m>r\ge0</rh-m>.
+  (i) For squarefree monic <rh-m>c\in\F_q[X]</rh-m> of degree <rh-m>r</rh-m> (<rh-m>c(0)\neq0</rh-m>),
+  <rh-m>\Xi_c</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appA-green-tadic" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-green-tadic" title="Proposition A.16: Green’s characters of GL_n(F_q) and Tadić’s unitary-dual chain background">A.16</a>(a)) obeys
+  <rh-d>\Xi_c(1)=\frac{\prod_{j=1}^r(q^j-1)}{\prod_{P\mid c}(q^{\deg P}-1)}\ge1,
+  \qquad
+  \frac{|\Xi_c(1)|^2}{|\GL_r(\F_q)|}\ge\Bigl(1-\frac{r}{q}\Bigr)q^{-r},</rh-d>
+  and <rh-m>\Xi_c(g)\chi(\det g)=\Xi_{c^{[\eta_T(\chi)]}}(g)</rh-m> (<rh-m>c^{[a]}(X):=a^{\deg c}c(a^{-1}X)</rh-m>)
+  for <rh-m>\chi\colon\F_q^\times\to\C^\times</rh-m>. Any cuspidal class function <rh-m>F</rh-m> on <rh-m>\GL_r(\F_q)</rh-m>
+  (vanishing average over every proper parabolic unipotent radical; e.g. <rh-m>\Xi_c</rh-m> for irreducible
+  <rh-m>c</rh-m>) obeys: <rh-m>F(g)\neq0\implies\mathrm{charpoly}(g)=Q^j</rh-m> (<rh-m>Q\in\F_q[X]</rh-m> monic irreducible,
+  <rh-m>j\in\N</rh-m>).
+  (ii) <rh-m>e_c:=|\GL_r(\F_q)|^{-1}\Xi_c(1)\sum_g\overline{\Xi_c(g)}[g]</rh-m> (and split-place
+  products) are pairwise orthogonal central projections in <rh-m>\C[\GL_r(\F_q)]</rh-m> with
+  <rh-m>e_c(1)=|\Xi_c(1)|^2/|\GL_r(\F_q)|\in\R_{&gt;0}</rh-m> and <rh-m>|\GL_r(\F_q)|e_c(g)</rh-m> an algebraic integer
+  (<rh-m>\forall g</rh-m>).
+  (iii) For nonzero <rh-m>l\in\F_q^r</rh-m> (<rh-m>r\ge1</rh-m>), let
+  <rh-m>N_l:=\{I+ul^{\mathsf T}:u\in\ker l^{\mathsf T}\}\le\GL_r(\F_q)</rh-m>,
+  <rh-m>R_H:=\sum_{n\in N_l}[n]</rh-m>, <rh-m>H_l:=\{h=I+ul^{\mathsf T}\in\GL_r(\F_q)\}</rh-m>, and
+  <rh-m>R(\chi,l):=\sum_{h\in H_l}\chi(\det h)^{-1}[h]</rh-m> (<rh-m>\chi\colon\F_q^\times\to\C^\times</rh-m>). If <rh-m>c</rh-m>
+  has no root in <rh-m>\F_q^\times</rh-m>, then <rh-m>R_H\cdot e_c=0</rh-m>; more generally, <rh-m>c(\eta_T(\chi))\neq0</rh-m>
+  implies <rh-m>R(\chi,l)\cdot e_c=0</rh-m>.
+  (iv) If <rh-m>q\equiv1\pmod9</rh-m>, <rh-m>r=3^{e+1}</rh-m> (<rh-m>e\ge0</rh-m>), <rh-m>\xi\in\overline{\F}_q^\times</rh-m> is a
+  primitive <rh-m>(q^r-1)</rh-m>-th root of unity, <rh-m>\ell</rh-m> is prime, and <rh-m>a\in\N</rh-m>, then
+  <rh-m>\alpha:=\xi^{\ell^a}</rh-m> has pairwise distinct conjugates <rh-m>\alpha^{q^i}</rh-m> (<rh-m>0\le i&lt;r</rh-m>).</p></div></li></ul></div></div><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:schurjet" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#thm-schurjet" title="Theorem 5.13: Schur-jet divisibility at non-split primes">5.13</a>, Prop. <a class="rhm-ref" data-ref="prop:good-idem" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-good-idem" title="Proposition 11.18: Spaces Y_j, cusp-kernel finite-dimensionality, and properties of e_0">11.18</a>, Prop. <a class="rhm-ref" data-ref="prop:crude" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude" title="Proposition 12.15: Crude rows">12.15</a>, Thm. <a class="rhm-ref" data-ref="thm:rows-comp" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#thm-rows-comp" title="Theorem 15.11: Comparison forms">15.11</a>, Prop. <a class="rhm-ref" data-ref="prop:stddata" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-stddata" title="Proposition 5.10: Standard data, transfer from theta products, and kernel gauges">5.10</a>, and 22 further results.</p><div class="rhm-proof" data-proves="prop:appB-weyl-green"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) (i)–(ii) Induct on rows via interlacing and bordering minors
+(Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(a)): ordering row variables by column index gives
+each basis minor product <rh-m>b_i</rh-m> a distinct <rh-m>+1</rh-m>-leading monomial (and
+<rh-m>\prod_\tau\det(Y_\tau)^{d_\tau}</rh-m> is <rh-m>+1</rh-m>-leading), making the basis-to-monomial transition
+unitriangular over <rh-m>\Z</rh-m>. Thus each coordinate <rh-m>c_i</rh-m> of <rh-m>f=\sum_i c_i b_i</rh-m> (or
+<rh-m>f\prod_\tau\det(Y_\tau)^{d_\tau}</rh-m>) is a <rh-m>\Z</rh-m>-linear combination of monomial coefficients of <rh-m>f</rh-m>,
+so <rh-m>c_i\in A</rh-m> (<rh-m>\forall i</rh-m>) iff all monomial coefficients lie in <rh-m>A</rh-m> (for <rh-m>A=\cO_p</rh-m>,
+<rh-m>\max_i|c_i|_p=\max_\alpha|[X^\alpha]f|_p</rh-m>). Since <rh-m>S_\kappa(z)</rh-m> has <rh-m>\Z</rh-m>-polynomial entries in
+<rh-m>z</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(a)), <rh-m>\cO_p</rh-m>-integral <rh-m>z</rh-m> gives
+<rh-m>S_\kappa(z)\in M(\cO_p)</rh-m> and <rh-m>\|S_\kappa(z)v\|_\infty\le\|v\|_\infty</rh-m>. Under rank compatibility,
+<rh-m>\kappa_\tau(h)=0</rh-m> (<rh-m>|n_\tau|&lt;h&lt;|n'_\tau|</rh-m>) means height-<rh-m>|n_\tau|</rh-m> columns enter on <rh-m>n'</rh-m> iff
+<rh-m>|n_\tau|&lt;|n'_\tau|</rh-m>, contributing <rh-m>\det(Y_\tau)^{\kappa_\tau(|n_\tau|)}</rh-m> (<rh-m>1</rh-m> if
+<rh-m>|n_\tau|=|n'_\tau|</rh-m> or <rh-m>0</rh-m>).</p>
+<p>(iii) Symmetry of <rh-m>\mathrm{hp}_\kappa(y^{\mathsf T}X)</rh-m> in <rh-m>\nabla_\Z(\kappa)^{\otimes2}</rh-m>
+defines symmetric <rh-m>\Z</rh-m>-integral <rh-m>G_{\mathrm{Weyl}}</rh-m> with
+<rh-m>\mathrm{pol}_\kappa(\mathrm{ev}_\kappa(y))(X)=\mathrm{hp}_\kappa(y^{\mathsf T}X)</rh-m>. The
+symmetric <rh-m>\C</rh-m>-bilinear pairing <rh-m>(f,g)_{\mathrm{Fock}}:=\partial_f(g)|_0</rh-m> is <rh-m>\Z</rh-m>-integral on
+<rh-m>\{b_i\}</rh-m> (defining symmetric <rh-m>P_{\mathrm{Fock}}</rh-m>), obeys
+<rh-m>(f(g^{\mathsf T}\cdot),h)_{\mathrm{Fock}}=(f,h(g\cdot))_{\mathrm{Fock}}</rh-m> (<rh-m>\forall g\in M_n(\C)</rh-m>,
+by the chain rule), and gives
+<rh-m>H_\kappa:=(\mathrm{hp}_\kappa,\mathrm{hp}_\kappa)_{\mathrm{Fock}}\in\Z_{&gt;0}</rh-m> (real integer
+<rh-m>\mathrm{hp}_\kappa\not\equiv0</rh-m>, <rh-m>(X^\alpha,X^\beta)_{\mathrm{Fock}}=\delta_{\alpha,\beta}\alpha!</rh-m>;
+<rh-m>\mathrm{hp}_\kappa=\prod_\tau X_{\tau,0,0}^{d_\tau}</rh-m> gives <rh-m>\prod_\tau d_\tau!</rh-m> for single-row
+weights with <rh-m>|n_\tau|\ge2</rh-m>). Testing against diagonal <rh-m>D=\diag(d_{\tau,a})</rh-m> via
+Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(a) forces <rh-m>(\mathrm{hp}_\kappa,b_j)_{\mathrm{Fock}}=0</rh-m>
+unless <rh-m>w_j(\tau,a)=\sum_{a&lt;h&lt;|n_\tau|}\kappa_\tau(h)</rh-m> (<rh-m>\forall\tau,a</rh-m>). Inducting on
+<rh-m>a=0,\dots,|n_\tau|-1</rh-m> forces every height-<rh-m>h</rh-m> column of <rh-m>j</rh-m> to use <rh-m>\{0,\dots,h-1\}</rh-m>, leaving the
+unique <rh-m>j_0</rh-m> with <rh-m>b_{j_0}=\mathrm{hp}_\kappa</rh-m> (<rh-m>b_j(I)=\delta_{j,j_0}</rh-m>); thus
+<rh-m>(\mathrm{hp}_\kappa,b_j)_{\mathrm{Fock}}=H_\kappa b_j(I)</rh-m>. Transpose-equivariance and
+<rh-m>b_k(yX)=\sum_j S_\kappa(y)_{k,j}b_j(X)</rh-m> give
+<rh-m>(\mathrm{pol}_\kappa(\mathrm{ev}_\kappa(y)),b_k)_{\mathrm{Fock}}=(\mathrm{hp}_\kappa,b_k(y\cdot))_{\mathrm{Fock}}=H_\kappa b_k(y)</rh-m>,
+so spanning of <rh-m>\{\mathrm{ev}_\kappa(y)\}</rh-m> gives <rh-m>P_{\mathrm{Fock}}G_{\mathrm{Weyl}}=H_\kappa I</rh-m>
+and (by symmetry) <rh-m>G_{\mathrm{Weyl}}P_{\mathrm{Fock}}=H_\kappa I</rh-m>. Positive-definite Hermitian
+<rh-m>\langle f,g\rangle_{\mathrm{Fock}}:=(\bar f,g)_{\mathrm{Fock}}</rh-m> agrees with
+<rh-m>(\cdot,\cdot)_{\mathrm{Fock}}</rh-m> on real <rh-m>\{b_i\}</rh-m>, giving
+<rh-m>\langle\mathrm{pol}_\kappa(\xi),\mathrm{pol}_\kappa(\eta)\rangle_{\mathrm{Fock}}=H_\kappa\,\xi^*G_{\mathrm{Weyl}}\eta</rh-m>,
+so injectivity of <rh-m>\mathrm{pol}_\kappa</rh-m> makes <rh-m>G_{\mathrm{Weyl}}\succ0</rh-m>. Comparing
+<rh-m>\mathrm{pol}_\kappa(S_\kappa(g)\mathrm{ev}_\kappa(y))(X)=\mathrm{pol}_\kappa(\mathrm{ev}_\kappa(y))(g^{\mathsf T}X)</rh-m>
+with <rh-m>c\mapsto S_\kappa(g^{\mathsf T})^{\mathsf T}c</rh-m> gives
+<rh-m>G_{\mathrm{Weyl}}S_\kappa(g)=S_\kappa(g^{\mathsf T})^{\mathsf T}G_{\mathrm{Weyl}}</rh-m>, hence
+<rh-m>S_\kappa(g)^*G_{\mathrm{Weyl}}S_\kappa(g)=G_{\mathrm{Weyl}}</rh-m> for <rh-m>g\in\U(n)</rh-m>.</p>
+<p>For the singular-value bound (<rh-m>d_\tau</rh-m> from (a)(ii)), let
+<rh-m>w_\tau,z_\tau\in M_{|n'_\tau|\times|n_\tau|}(\C)</rh-m> and <rh-m>Y_1,Y_2\in\prod_\tau\GL_{|n_\tau|}(\C)</rh-m>.
+By rank compatibility, each <rh-m>b'_{i'}</rh-m> uses only the first <rh-m>|n_\tau|</rh-m> columns, so
+<rh-m>\mathrm{ev}_{n'}(zY_2)=(\prod_\tau\det(Y_{2,\tau})^{d_\tau})\,S_\kappa(z)\mathrm{ev}_n(Y_2)</rh-m> and
+<rh-m>\mathrm{ev}_{n'}(A)^*G_{n',\kappa}\mathrm{ev}_{n'}(B)=\mathrm{hp}_{\kappa,n'}(A^*B)</rh-m>. Since
+<rh-d>\mathrm{hp}_{\kappa,n'}(Y_1^*w^*zY_2)
+=\Bigl(\prod_\tau\overline{\det(Y_{1,\tau})}^{d_\tau}\det(w_\tau^*z_\tau)^{d_\tau}\det(Y_{2,\tau})^{d_\tau}\Bigr)
+\mathrm{hp}_{\kappa,n}(Y_1^*w^*zY_2),</rh-d>
+cancelling the nonzero <rh-m>\det(Y_{1,\tau}),\det(Y_{2,\tau})</rh-m> factors and spanning via
+Zariski-dense <rh-m>\GL_{|n_\tau|}</rh-m> give the Gram identity
+<rh-m>S_\kappa(w)^*G_{n',\kappa}S_\kappa(z)=(\prod_\tau\det(w_\tau^*z_\tau)^{d_\tau})\,G_{n,\kappa}S_\kappa(w^*z)</rh-m>.
+At <rh-m>w=z</rh-m>, diagonalising <rh-m>z_\tau^*z_\tau=U_\tau\Lambda_\tau U_\tau^*</rh-m>
+(<rh-m>U_\tau\in\U(|n_\tau|)</rh-m>, <rh-m>\Lambda_\tau=\diag(\rho_{\tau,0},\dots,\rho_{\tau,|n_\tau|-1})</rh-m>) with
+<rh-m>\eta:=S_\kappa(U^*)\xi</rh-m> (<rh-m>\|\eta\|_{\mathrm{Weyl}}=\|\xi\|_{\mathrm{Weyl}}</rh-m>) yields
+<rh-m>\|S_\kappa(z)\xi\|_{\mathrm{Weyl}}^2=(\prod_\tau\det(\Lambda_\tau)^{d_\tau})\,\eta^*G_{n,\kappa}S_\kappa(\Lambda)\eta</rh-m>.
+By Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(a), diagonal <rh-m>S_\kappa(\Lambda)</rh-m> multiplies
+height-<rh-m>h</rh-m> columns (<rh-m>1\le h&lt;|n_\tau|</rh-m>) by <rh-m>h</rh-m>-products of distinct <rh-m>\rho_{\tau,j}</rh-m>’s, bounded by
+<rh-m>\prod_{i=0}^{h-1}\rho_{\tau,i}</rh-m> (including <rh-m>\rho_{\tau,i}=0</rh-m>); multiplying by
+<rh-m>\prod_\tau\det(\Lambda_\tau)^{d_\tau}</rh-m> bounds every diagonal entry by
+<rh-m>M:=\prod_{\tau,i}\rho_{\tau,i}^{\mathrm{dg}_\kappa(\tau,i)}</rh-m>. Thus real diagonal
+<rh-m>D:=M\cdot I-(\prod_\tau\det(\Lambda_\tau)^{d_\tau})S_\kappa(\Lambda)\succeq0</rh-m> commutes with
+<rh-m>G_{n,\kappa}</rh-m>, so <rh-m>G_{n,\kappa}D=G_{n,\kappa}^{1/2}DG_{n,\kappa}^{1/2}\succeq0</rh-m> and
+<rh-m>\|S_\kappa(z)\xi\|_{\mathrm{Weyl}}^2\le M\|\xi\|_{\mathrm{Weyl}}^2</rh-m>. At <rh-m>n=n'</rh-m>,
+<rh-m>\|\mathrm{ev}_\kappa(I)\|_{\mathrm{Weyl}}^2=1</rh-m>, <rh-m>\rho_{\tau,i}\le\|z_\tau\|_{\mathrm{HS}}^2</rh-m>,
+and <rh-m>\sum_i\mathrm{dg}_\kappa(\tau,i)=\mathrm{boxes}(\kappa_\tau,|n_\tau|)</rh-m> give the evaluation bound.</p>
+<p>(iv) Put <rh-m>M:=\sum_\tau\mathrm{boxes}(\kappa_\tau,|n_\tau|)\le L</rh-m>. Expanding each
+leading <rh-m>h\times h</rh-m> minor into <rh-m>h!</rh-m> signed monomials writes
+<rh-m>\mathrm{hp}_\kappa=\sum_{a=1}^P\varepsilon_a X^{\alpha_a}</rh-m> (<rh-m>\varepsilon_a=\pm1</rh-m>, <rh-m>|\alpha_a|=M</rh-m>)
+with <rh-m>P:=\prod_{\tau,1\le h&lt;|n_\tau|}(h!)^{\kappa_\tau(h)}\le M!</rh-m> (<rh-m>\prod k_i!\le(\sum k_i)!</rh-m>).
+As <rh-m>\alpha_a!\le M!</rh-m>, bilinearity yields <rh-m>1\le H_\kappa\le P^2 M!\le(M!)^3\le M^{3M}\le L^{3L}</rh-m>
+(<rh-m>0^0:=1</rh-m>).</p>
+<p>(b) (i) Defining <rh-m>C</rh-m> by
+<rh-m>b_p^{(\kappa_1)}b_q^{(\kappa_2)}=\sum_k C_{(p,q),k}b_k^{(\kappa_1+\kappa_2)}</rh-m> yields
+<rh-m>C\,\mathrm{ev}_y^{(\kappa_1+\kappa_2)}=\mathrm{ev}_y^{(\kappa_1)}\otimes\mathrm{ev}_y^{(\kappa_2)}</rh-m>;
+<rh-m>\mathrm{hp}_{\kappa_1+\kappa_2}=\mathrm{hp}_{\kappa_1}\mathrm{hp}_{\kappa_2}</rh-m> gives
+<rh-m>C^{\mathsf T}(G_{\kappa_1}\otimes G_{\kappa_2})C=G_{\kappa_1+\kappa_2}</rh-m>, and
+<rh-m>S_\kappa(g)\mathrm{ev}_y=\mathrm{ev}_{gy}</rh-m> gives
+<rh-m>(S_{\kappa_1}(g)\otimes S_{\kappa_2}(g))C=CS_{\kappa_1+\kappa_2}(g)</rh-m> over <rh-m>\Z</rh-m> (hence any ring).
+Splitting the columns of each basis minor product <rh-m>b_k^{(\kappa_1+\kappa_2)}</rh-m> into shape
+<rh-m>\kappa_1</rh-m> and shape <rh-m>\kappa_2</rh-m> writes <rh-m>b_k^{(\kappa_1+\kappa_2)}=f_k g_k</rh-m> with
+<rh-m>f_k=\sum_p u_{k,p}b_p^{(\kappa_1)}\in\nabla_\Z(\kappa_1)</rh-m> and
+<rh-m>g_k=\sum_q v_{k,q}b_q^{(\kappa_2)}\in\nabla_\Z(\kappa_2)</rh-m>; setting
+<rh-m>(L_C)_{k,(p,q)}:=u_{k,p}v_{k,q}\in\Z</rh-m> gives
+<rh-m>\sum_l(L_C C)_{k,l}b_l^{(\kappa_1+\kappa_2)}=f_k g_k=b_k^{(\kappa_1+\kappa_2)}</rh-m>, so <rh-m>L_C C=I</rh-m>
+over <rh-m>\Z</rh-m> by linear independence. If
+<rh-m>\mathrm{pol}_{\kappa_1+\kappa_2}(\zeta)=\mathrm{pol}_{\kappa_1}(\xi_1)\mathrm{pol}_{\kappa_2}(\xi_2)</rh-m>,
+comparing <rh-m>b_k^{(\kappa_1+\kappa_2)}</rh-m>-coefficients gives
+<rh-m>C^{\mathsf T}(G_{\kappa_1}\otimes G_{\kappa_2})(\xi_1\otimes\xi_2)=G_{\kappa_1+\kappa_2}\zeta</rh-m>;
+Cauchy–Schwarz for <rh-m>G_{\kappa_1}\otimes G_{\kappa_2}</rh-m> yields
+<rh-m>\|\zeta\|_{\mathrm{Weyl}}^2=(C\zeta)^*(G_{\kappa_1}\otimes G_{\kappa_2})(\xi_1\otimes\xi_2)\le\|\zeta\|_{\mathrm{Weyl}}\|\xi_1\|_{\mathrm{Weyl}}\|\xi_2\|_{\mathrm{Weyl}}</rh-m>,
+so <rh-m>\|\zeta\|_{\mathrm{Weyl}}^2\le\|\xi_1\|_{\mathrm{Weyl}}^2\|\xi_2\|_{\mathrm{Weyl}}^2</rh-m>
+(equality when <rh-m>C\zeta=\xi_1\otimes\xi_2</rh-m>).</p>
+<p>(ii) Put <rh-m>Y_\tau:=g_\tau P_{p_\tau}</rh-m> and <rh-m>Z_\tau:=g_\tau^{-\mathsf T}P_{p'_\tau}</rh-m>
+(<rh-m>Y_\tau^{\mathsf T}Z_\tau=W_{|n_\tau|}</rh-m>, anti-diagonal reversal). For any <rh-m>h</rh-m>-row subset
+<rh-m>I\subset\{0,\dots,|n_\tau|-1\}</rh-m> (<rh-m>1\le h&lt;|n_\tau|</rh-m>) with complement <rh-m>I^c</rh-m>, forming <rh-m>Q</rh-m> from
+columns <rh-m>\{0,\dots,h-1\}</rh-m> of <rh-m>Z_\tau</rh-m> and <rh-m>\{e_c:c\in I^c\}</rh-m> makes <rh-m>Y_\tau^{\mathsf T}Q</rh-m> block
+anti-triangular, giving Jacobi’s identity
+<rh-m>\det(Y_\tau)\det((Z_\tau)_{I,&lt;h})=\pm\det((Y_\tau)_{I^c,&lt;(|n_\tau|-h)})</rh-m>. Multiplying over all
+columns of <rh-m>b_i^{(\kappa')}(Z)</rh-m> expresses
+<rh-m>(\prod_\tau(\det g_\tau)^{-e^{\mathrm{du}}_\tau})b_i^{(\kappa')}(g^{-\mathsf T}P_{p'})</rh-m> as
+<rh-m>\sum_j J_{i,j}b_j^{(\kappa)}(gP_p)</rh-m> (<rh-m>J\in M(\Z)</rh-m>, <rh-m>\det P_{p_\tau}=\pm1</rh-m>), so
+<rh-m>J\,S_\kappa(g)\mathrm{ev}_{P_p}=(\prod_\tau(\det g_\tau)^{-e^{\mathrm{du}}_\tau})S_{\kappa'}(g^{-\mathsf T})\mathrm{ev}_{P_{p'}}</rh-m>.
+Setting <rh-m>g=I</rh-m> gives <rh-m>J\mathrm{ev}_{P_p}=\mathrm{ev}_{P_{p'}}</rh-m>, and <rh-m>\GL_n</rh-m>-cyclicity of
+<rh-m>\mathrm{ev}_{P_p}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(b)) gives
+<rh-m>S_{\kappa'}(g^{-\mathsf T})J=J\rho_{\kappa,e^{\mathrm{du}}}(g)</rh-m>. Swapping
+<rh-m>(\kappa,p)\leftrightarrow(\kappa',p')</rh-m> gives <rh-m>K\in M(\Z)</rh-m> with <rh-m>K\mathrm{ev}_{P_{p'}}=\mathrm{ev}_{P_p}</rh-m>
+and symmetric intertwining, forcing <rh-m>JK=KJ=I</rh-m> on cyclic <rh-m>\mathrm{ev}_{P_p},\mathrm{ev}_{P_{p'}}</rh-m>.
+For <rh-m>g\in\U(n)</rh-m> (<rh-m>g^{-\mathsf T}=\bar g</rh-m>), <rh-m>G_\kappa^{-1}J^{\mathsf T}G_{\kappa'}J</rh-m> commutes with
+<rh-m>S_\kappa(\U(n))</rh-m>; irreducibility (Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(b)) gives
+<rh-m>J^{\mathsf T}G_{\kappa'}J=\lambda G_\kappa</rh-m>, and evaluating on <rh-m>\mathrm{ev}_{P_p}</rh-m>
+(<rh-m>\|\mathrm{ev}_{P_p}\|_{G_\kappa}^2=1=\|\mathrm{ev}_{P_{p'}}\|_{G_{\kappa'}}^2</rh-m>) forces
+<rh-m>\lambda=1</rh-m>, so <rh-m>J^{\mathsf T}G_{\kappa'}J=G_\kappa</rh-m> (<rh-m>K^{\mathsf T}G_\kappa K=G_{\kappa'}</rh-m>).
+Substituting <rh-m>G_{\kappa'}=K^{\mathsf T}G_\kappa K</rh-m> into
+<rh-m>G_{\kappa'}P_{\mathrm{Fock},\kappa'}=H_{\kappa'}I</rh-m>, multiplying by <rh-m>J^{\mathsf T}</rh-m> on the left
+and <rh-m>K^{\mathsf T}</rh-m> on the right, and transposing gives
+<rh-m>(KP_{\mathrm{Fock},\kappa'}^{\mathsf T}K^{\mathsf T})G_\kappa=H_{\kappa'}I</rh-m>. For opposite
+Harish-Chandra parameters <rh-m>(\kappa,e,l)</rh-m> and <rh-m>(\kappa',e',-l)</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:aux-pair-alg" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#def-aux-pair-alg" title="Definition 11.19: Class sums, algebraic level forms, mixed Cartan map, auxiliary pairs, and algebraic parts">11.19</a>(i)), reversing <rh-m>l_\tau</rh-m> yields
+<rh-m>\kappa'_\tau(h)=\kappa_\tau(|n_\tau|-h)</rh-m> (<rh-m>1\le h&lt;|n_\tau|</rh-m>) and
+<rh-m>e_\tau+e'_\tau=e^{\mathrm{du}}_\tau</rh-m>, so <rh-m>J\rho_{\kappa,e}(g)=\rho_{\kappa',e'}(g^{-\mathsf T})J</rh-m>.
+By (a)(iii) at <rh-m>h=g^{-\mathsf T}</rh-m>, <rh-m>A:=G_{\kappa'}J</rh-m> obeys
+<rh-m>\rho_{\kappa',e'}(g)^{\mathsf T}A\rho_{\kappa,e}(g)=\rho_{\kappa',e'}(g)^{\mathsf T}\rho_{\kappa',e'}(g^{-1})^{\mathsf T}G_{\kappa'}J=A</rh-m>.
+Since <rh-m>v^+=\mathrm{ev}_{P_l}</rh-m> and <rh-m>v^+_{-l}=\mathrm{ev}_{P_{-l}}=Jv^+</rh-m> are real, invariance at
+<rh-m>g=\bar x^{-1}</rh-m> yields
+<rh-m>\mathrm{alg}_{-l}(\xi)(x,g)=\langle v^+_{-l},\rho^*_{\kappa',e'}(x^{-1})\xi(g)\rangle_W=(\rho^*_{\kappa',e'}(x^{-1})\xi(g))\cdot Av^+=\xi(g)\cdot A\rho^*_{\kappa,e}(x)v^+</rh-m>.
+By <rh-m>P_{\mathrm{Fock},\kappa'}G_{\kappa'}=H_{\kappa'}I</rh-m> and <rh-m>KJ=I</rh-m>, <rh-m>C:=KP_{\mathrm{Fock},\kappa'}</rh-m>
+obeys <rh-m>CA=H_{\kappa'}I</rh-m> (transposing/swapping gives the dual identities). Finally,
+<rh-m>w:=\overline{Jv}</rh-m> has <rh-m>\|w\|_{G_{\kappa'}}^2=v^{\mathsf T}G_\kappa\bar v=\|v\|_{G_\kappa}^2</rh-m>
+and <rh-m>u\cdot Av=u^{\mathsf T}G_{\kappa'}Jv=\langle w,u\rangle_{\mathrm{Weyl}}</rh-m>.</p>
+<p>(iii) <em>Step 1 (Denominator reduction to <rh-m>c:=H_\alpha</rh-m>):</em>
+Write <rh-m>\kappa_0=\beta+\alpha</rh-m> on <rh-m>1\le h&lt;|n_\tau|</rh-m> with <rh-m>\beta_\tau(h):=\gamma_\tau(h+1)</rh-m> for
+<rh-m>1\le h&lt;\min(q,|n_\tau|)</rh-m> (else <rh-m>0</rh-m>), so <rh-m>\alpha</rh-m> is supported on <rh-m>q\le h&lt;|n_\tau|</rh-m> (<rh-m>h\ge1</rh-m>) and
+<rh-m>c:=H_\alpha\in\Z_{&gt;0}</rh-m> obeys <rh-m>c\le L^{3L}</rh-m> by (a)(iv). On each place with <rh-m>|n_\tau|\ge1</rh-m>
+(trivial factor <rh-m>1</rh-m> at <rh-m>|n_\tau|=0</rh-m>), let <rh-m>(\pi_{\mathrm{cyc}})_{a,b}=\delta_{b,\,a-1\bmod|n_\tau|}</rh-m>
+(<rh-m>\pi_{\mathrm{cyc}}(a):=a-1\bmod|n_\tau|</rh-m>, so row <rh-m>r</rh-m> of <rh-m>\pi_{\mathrm{cyc}}^{\mathsf T}X</rh-m> is
+row <rh-m>r+1\bmod|n_\tau|</rh-m> of <rh-m>X</rh-m>), and put
+<rh-m>P(X):=K_{\gamma(\cdot+1)}(\pi_{\mathrm{cyc}},X)K_{\kappa'}(I,X)=K_\beta(\pi_{\mathrm{cyc}},X)F(X)</rh-m>
+(<rh-m>F\in\nabla_\Z(\alpha)</rh-m>). By (a)(iii), <rh-m>H_{\kappa_0}P=\mathrm{pol}_{\kappa_0}(\zeta)</rh-m>
+(<rh-m>\zeta\in\Z^{W_{\kappa_0}}</rh-m>); with <rh-m>C,L_C</rh-m> from (b)(i) for <rh-m>\kappa_0=\beta+\alpha</rh-m>,
+set <rh-m>v:=C\zeta\in\Z^{W_\beta\times W_\alpha}</rh-m>. By torus equivariance of <rh-m>C</rh-m>, <rh-m>v_{i,i'}\neq0</rh-m>
+implies <rh-m>w_i(\tau,a)+w_{i'}(\tau,a)=\lambda_{\gamma(\cdot+1)}(\tau,\pi_{\mathrm{cyc}}(a))+\lambda_{\kappa'}(\tau,a)</rh-m>
+(<rh-m>\forall\tau,a</rh-m>). At <rh-m>a=0</rh-m>, <rh-m>\pi_{\mathrm{cyc}}(0)=|n_\tau|-1</rh-m> gives
+<rh-m>\lambda_\beta(\tau,\pi_{\mathrm{cyc}}(0))=0\le w_i(\tau,0)</rh-m> unconditionally; for
+<rh-m>a\ge\min(q,|n_\tau|)</rh-m> (<rh-m>a&gt;0</rh-m>), either <rh-m>q=0</rh-m> (<rh-m>\beta\equiv0</rh-m>) or <rh-m>\pi_{\mathrm{cyc}}(a)=a-1\ge q-1</rh-m>,
+again giving <rh-m>\lambda_\beta(\tau,\pi_{\mathrm{cyc}}(a))=0\le w_i(\tau,a)</rh-m>; for
+<rh-m>0&lt;a&lt;\min(q,|n_\tau|)</rh-m>, <rh-m>\kappa'_\tau(h)=0</rh-m> (<rh-m>h&lt;q</rh-m>) gives
+<rh-m>\lambda_{\gamma(\cdot+1)}(\tau,a-1)+\lambda_{\kappa'}(\tau,a)-\lambda_\beta(\tau,a-1)=\sum_{q\le h&lt;|n_\tau|}(\gamma_\tau(h+1)+\kappa'_\tau(h))=\sum_{1\le h&lt;|n_\tau|}\alpha_\tau(h)\ge w_{i'}(\tau,a)</rh-m>
+(at most one <rh-m>a</rh-m> per column of <rh-m>i'</rh-m>), forcing <rh-m>w_i(\tau,a)\ge\lambda_\beta(\tau,\pi_{\mathrm{cyc}}(a))</rh-m>.
+Summing over <rh-m>a</rh-m> forces equality everywhere: <rh-m>w_i(\tau,0)=0</rh-m> and
+<rh-m>w_i(\tau,a)=\sum_{a\le h&lt;|n_\tau|}\beta_\tau(h)</rh-m> (<rh-m>a\ge1</rh-m>). Inducting on <rh-m>a=1,\dots,|n_\tau|-1</rh-m>
+forces every height-<rh-m>h</rh-m> column of <rh-m>i</rh-m> to use <rh-m>\{1,\dots,h\}</rh-m>, giving a unique index <rh-m>i_0</rh-m>. As
+columns <rh-m>0,\dots,h-1</rh-m> of <rh-m>\pi_{\mathrm{cyc}}</rh-m> are <rh-m>e_1,\dots,e_h</rh-m>,
+<rh-m>(\pi_{\mathrm{cyc}})_{\{1,\dots,h\},\{0,\dots,h-1\}}=I_h</rh-m> (determinant <rh-m>+1</rh-m>) while any other
+<rh-m>h</rh-m>-row subset gives a zero row, so <rh-m>b_i^{(\beta)}(\pi_{\mathrm{cyc}})=\delta_{i,i_0}</rh-m> (strictly <rh-m>+1</rh-m>
+at <rh-m>i_0</rh-m>). Setting <rh-m>a_{i'}:=v_{i_0,i'}\in\Z</rh-m> gives <rh-m>C\zeta=\mathrm{ev}_\beta(\pi_{\mathrm{cyc}})\otimes a</rh-m>.
+By (b)(i),
+<rh-m>H_{\kappa_0}K_\beta(\pi_{\mathrm{cyc}},X)F(X)=\mathrm{pol}_{\kappa_0}(\zeta)=K_\beta(\pi_{\mathrm{cyc}},X)\mathrm{pol}_\alpha(a)</rh-m>;
+cancelling <rh-m>K_\beta(\pi_{\mathrm{cyc}},X)\not\equiv0</rh-m> yields <rh-m>\mathrm{pol}_\alpha(a)=H_{\kappa_0}F</rh-m>.
+By (a)(iii), some <rh-m>a'\in\Z^{W_\alpha}</rh-m> obeys <rh-m>\mathrm{pol}_\alpha(a')=H_\alpha F</rh-m>, so
+<rh-m>H_{\kappa_0}a'=H_\alpha a</rh-m>; putting
+<rh-m>\eta:=L_C(\mathrm{ev}_\beta(\pi_{\mathrm{cyc}})\otimes a')\in\Z^{W_{\kappa_0}}</rh-m> yields
+<rh-m>H_{\kappa_0}\eta=H_\alpha L_C C\zeta=H_\alpha\zeta</rh-m>, hence <rh-m>\mathrm{pol}_{\kappa_0}(\eta)=c\,P(X)</rh-m>.</p>
+<p><em>Step 2 (Construction, equivariance, and spanning of <rh-m>B</rh-m>):</em>
+On <rh-m>(x,y)\in M_n\times M_N</rh-m> (<rh-m>N_\tau=n_\tau\sqcup\{\star\}</rh-m>), set
+<rh-d>K(x,y):=\mathrm{hp}_\gamma\bigl(\pi_0^{\mathsf T}\diag(x^{\mathsf T},1)\,y\bigr)\,
+\mathrm{hp}_{\kappa'}\bigl(\pi_{\mathrm{last}}^{\mathsf T}\diag(x^{\mathsf T},1)\,y\bigr),</rh-d>
+where <rh-m>\pi_0,\pi_{\mathrm{last}}</rh-m> place <rh-m>\star</rh-m> first (row <rh-m>0</rh-m>) and last (row <rh-m>|n_\tau|</rh-m>); put
+<rh-m>m_\tau:=\sum_{1\le h\le|n_\tau|}\gamma_\tau(h)</rh-m> and <rh-m>d'_\tau:=\kappa'_\tau(|n_\tau|)</rh-m>. When
+<rh-m>y_{\tau,\star,j}=0</rh-m> (<rh-m>\forall j\ge1</rh-m>), letting <rh-m>Y_\tau\in M_{|n_\tau|}</rh-m> be the block on rows
+<rh-m>n_\tau</rh-m> and columns <rh-m>\{0,\dots,|n_\tau|-1\}</rh-m>, Laplace expansion along row <rh-m>0</rh-m> pulls out
+<rh-m>y_{\tau,\star,0}</rh-m> times the leading <rh-m>(h-1)\times(h-1)</rh-m> minor of
+<rh-m>\pi_{\mathrm{cyc}}^{\mathsf T}Y_\tau^{\mathsf T}x_\tau</rh-m> (<rh-m>\det A=\det A^{\mathsf T}</rh-m>), while
+<rh-m>\mathrm{hp}_{\kappa'}</rh-m> avoids <rh-m>\star</rh-m> (pulling out
+<rh-m>\det(x_\tau)^{d'_\tau}\det(Y_\tau)^{d'_\tau}K_{\kappa'}(I,Y_\tau^{\mathsf T}x_\tau)</rh-m>). By
+Step 1 and (a)(iii),
+<rh-d>c\,K(x,y)=\Bigl(\prod_\tau y_{\tau,\star,0}^{m_\tau}\det(Y_\tau)^{d'_\tau}\Bigr)
+\Bigl(\prod_\tau\det(x_\tau)^{d'_\tau}\Bigr)\mathrm{pol}_{\kappa_0}(S_{\kappa_0}(Y)\eta)(x),</rh-d>
+lying in <rh-m>A:=(\prod_\tau\det(x_\tau)^{d'_\tau})\mathrm{pol}_{\kappa_0}(\Z^{W_{\kappa_0}})</rh-m> as a
+polynomial in <rh-m>y</rh-m>. In <rh-m>\Z[x,y]</rh-m>, right-multiplying <rh-m>y_\tau</rh-m> by upper-triangular <rh-m>b_\tau</rh-m>
+(diagonal <rh-m>y_{\tau,\star,0}</rh-m>, <rh-m>(0,j)</rh-m>-entry <rh-m>-y_{\tau,\star,j}</rh-m> for <rh-m>j\ge1</rh-m>) kills
+<rh-m>(y_\tau b_\tau)_{\star,j}</rh-m> (<rh-m>j\ge1</rh-m>); Borel semi-invariance gives
+<rh-m>c\,K(x,yb)=(\prod_\tau y_{\tau,\star,0}^{\mathrm{boxes}(\kappa_\tau,|N_\tau|)})c\,K(x,y)</rh-m>, so
+every <rh-m>y</rh-m>-monomial coefficient of <rh-m>c\,K(x,y)</rh-m> lies in <rh-m>A</rh-m>. Expanding <rh-m>c\,K(x,y)\in\nabla_\Z(\kappa)</rh-m>
+in <rh-m>\{b_j^{(\kappa)}(y)\}</rh-m> via (a)(i) gives an integer matrix
+<rh-m>B=B_{\kappa,\kappa_0}\in M_{W_{\kappa_0}(n)\times W_\kappa(N)}(\Z)</rh-m> with
+<rh-m>c\,K(x,y)=(\prod_\tau\det(x_\tau)^{d'_\tau})\,\mathrm{pol}_{\kappa_0}(B\,\mathrm{ev}_\kappa(y))(x)</rh-m>.
+Replacing <rh-m>y\mapsto\diag(g,s)y</rh-m> shifts <rh-m>x\mapsto g^{\mathsf T}x</rh-m> and scales row <rh-m>\star</rh-m> of
+<rh-m>\pi_0^{\mathsf T}\diag(I_n,s)</rh-m> by <rh-m>s_\tau</rh-m> (leaving <rh-m>\mathrm{hp}_{\kappa'}</rh-m> fixed), giving
+<rh-m>B\,S_\kappa(\diag(g,s))=(\prod_\tau s_\tau^{m_\tau}\det(g_\tau)^{d'_\tau})\,S_{\kappa_0}(g)B</rh-m>,
+hence <rh-m>\GL_n\times\GL_1</rh-m>-intertwining with <rh-m>e_0(\tau)=e(\tau)+d'_\tau</rh-m>. At <rh-m>x=I_n</rh-m>,
+<rh-m>\mathrm{pol}_\kappa(G_\kappa^{-1}B^{\mathsf T}G_{\kappa_0}\mathrm{ev}_I)(y)=c\,\mathrm{hp}_\gamma(\pi_0^{\mathsf T}y)\mathrm{hp}_{\kappa'}(\pi_{\mathrm{last}}^{\mathsf T}y)\not\equiv0</rh-m>
+(whose two factors evaluate to <rh-m>1</rh-m> at <rh-m>y=\pi_0</rh-m> and <rh-m>y=\pi_{\mathrm{last}}</rh-m> respectively in the polynomial domain, <rh-m>c&gt;0</rh-m>), so <rh-m>B\neq0</rh-m>;
+Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(b) gives
+<rh-m>\dim_\C\Hom_{\U(n)}(\rho_{\kappa,e}|_{\U(n)},\rho_{\kappa_0,e_0})\le1</rh-m>, so <rh-m>B</rh-m> spans it.</p>
+<p><em>Step 3 (Weyl-norm bound):</em>
+Put <rh-m>B^\dagger:=G_\kappa^{-1}B^{\mathsf T}G_{\kappa_0}</rh-m>. By <rh-m>\U(n)</rh-m>-equivariance and
+Proposition <a class="rhm-ref" data-ref="prop:appA-weyl" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-weyl" title="Proposition A.14: Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality">A.14</a>(b), <rh-m>B B^\dagger=m\cdot I</rh-m> (<rh-m>m\ge0</rh-m>). At
+<rh-m>v_0:=\mathrm{ev}_I</rh-m> (<rh-m>\|v_0\|_{G_{\kappa_0}}^2=1</rh-m>), <rh-m>m=\|B^\dagger v_0\|_{G_\kappa}^2</rh-m>, and
+Cauchy–Schwarz gives <rh-m>\|B\xi\|_{\mathrm{Weyl}}^2\le\|B^\dagger v_0\|_{G_\kappa}^2\|\xi\|_{\mathrm{Weyl}}^2</rh-m>.
+Since <rh-m>\mathrm{pol}_\kappa(B^\dagger v_0)=c\,\mathrm{pol}_\gamma(\mathrm{ev}_{\pi_0})\mathrm{pol}_{\kappa'}(\mathrm{ev}_{\pi_{\mathrm{last}}})</rh-m>
+and <rh-m>\|\mathrm{ev}_{\pi_0}\|_{G_\gamma}=\|\mathrm{ev}_{\pi_{\mathrm{last}}}\|_{G_{\kappa'}}=1</rh-m>,
+(b)(i) gives <rh-m>\|B^\dagger v_0\|_{G_\kappa}^2\le c^2\le L^{6L}</rh-m>.</p>
+<p>(iv) Properties (1)–(4) follow immediately by composing (b)(i)–(ii):
+<rh-m>\iota_{\mathrm{mix}}^{\mathsf T}(G_{k^+}\otimes G_{k^-})\iota_{\mathrm{mix}}=C^{\mathsf T}(G_{k^+}\otimes G_{k^{-,\vee}})C=G_\kappa</rh-m>,
+<rh-m>L_{\mathrm{mix}}\iota_{\mathrm{mix}}=L_C C=I</rh-m>,
+<rh-m>\iota_{\mathrm{mix}}\mathrm{ev}_1=\mathrm{ev}_1\otimes\mathrm{ev}_{w_0}</rh-m>, and
+<rh-m>(S_{k^+}(g)\otimes S_{k^-}(g^{-\mathsf T}))\iota_{\mathrm{mix}}=(S_{k^+}(g)\otimes J_0\rho_{k^{-,\vee},e}(g))C=\iota_{\mathrm{mix}}\rho_{\kappa,e}(g)</rh-m>.
+For (5), let <rh-m>p_1\in\prod_\tau\GL_{n_\tau}(R)</rh-m> be the permutation sending
+<rh-m>e_a\mapsto e_{\varepsilon(\iota_1(a))}</rh-m> (<rh-m>0\le a&lt;|N_\tau|</rh-m>) and
+<rh-m>e_{|n_\tau|-1-c}\mapsto e_{\varepsilon(\iota_2(c))}</rh-m> (<rh-m>0\le c&lt;|m_\tau|</rh-m>), so <rh-m>p_1^{-\mathsf T}=p_1</rh-m>,
+the first <rh-m>|N_\tau|</rh-m> columns of <rh-m>p_1</rh-m> form <rh-m>1_{\varepsilon\circ\iota_1}</rh-m>, and the first <rh-m>|m_\tau|</rh-m>
+columns of <rh-m>p_1 P_{w_0}</rh-m> form <rh-m>1_{\varepsilon\circ\iota_2}</rh-m>. For
+<rh-m>u\in\prod_\tau\GL_{N_\tau}(R)</rh-m>, <rh-m>w\in\prod_\tau\GL_{m_\tau}(R)</rh-m>, and
+<rh-m>g_{u,w}:=\diag_\varepsilon(u,w^{-\mathsf T})p_1</rh-m>, the first <rh-m>|N_\tau|</rh-m> columns of <rh-m>g_{u,w}</rh-m> equal
+<rh-m>1_{\varepsilon\circ\iota_1}u</rh-m> and the first <rh-m>|m_\tau|</rh-m> columns of <rh-m>g_{u,w}^{-\mathsf T}P_{w_0}</rh-m>
+equal <rh-m>1_{\varepsilon\circ\iota_2}w</rh-m>; by (3)–(4) and vanishing of <rh-m>k^+</rh-m>
+(<rh-m>|N_\tau|\le h&lt;|n_\tau|</rh-m>) and <rh-m>k^-</rh-m> (<rh-m>|m_\tau|\le h&lt;|n_\tau|</rh-m>),
+<rh-d>\iota_{\mathrm{mix}}\rho_{\kappa,e}(g_{u,w})\mathrm{ev}_1
+=\bigl(S_{k^+}(g_{u,w})\mathrm{ev}_1\bigr)\otimes\bigl(S_{k^-}(g_{u,w}^{-\mathsf T})\mathrm{ev}_{w_0}\bigr)
+=\bigl(S_{k^+}(1_{\varepsilon\circ\iota_1})\mathrm{ev}_u\bigr)\otimes\bigl(S_{k^-}(1_{\varepsilon\circ\iota_2})\mathrm{ev}_w\bigr).</rh-d>
+By spanning of <rh-m>\{\mathrm{ev}_u\},\{\mathrm{ev}_w\}</rh-m>,
+<rh-m>(S_{k^+}(1_{\varepsilon\circ\iota_1})y)\otimes(S_{k^-}(1_{\varepsilon\circ\iota_2})\eta)\in\im(\iota_{\mathrm{mix}})</rh-m>,
+where <rh-m>\iota_{\mathrm{mix}}L_{\mathrm{mix}}=\mathrm{id}</rh-m>, yielding
+<rh-m>\iota_{\mathrm{mix}}(y\odot_\varepsilon\eta)=(S_{k^+}(1_{\varepsilon\circ\iota_1})y)\otimes(S_{k^-}(1_{\varepsilon\circ\iota_2})\eta)</rh-m>;
+since <rh-m>\overline{y\odot_\varepsilon\eta}=\bar y\odot_\varepsilon\bar\eta</rh-m> and
+<rh-m>1_{\varepsilon\circ\iota_{1,2}}</rh-m> reindexes <rh-m>\ell_{\pm1}</rh-m> to <rh-m>\mathcal{L}_{\pm1}</rh-m>,
+<rh-m>\mathcal{H}_O(\overline{y\odot_\varepsilon\eta})=\mathcal{L}_{+1}(\bar y)\mathcal{L}_{-1}(\bar\eta)</rh-m>.
+For (6), (2), (4), and (5) give
+<rh-m>\rho_{\kappa,e}(g)(y\odot_\varepsilon\eta)=L_{\mathrm{mix}}(S_{k^+}(g)\otimes S_{k^-}(g^{-\mathsf T}))\iota_{\mathrm{mix}}(y\odot_\varepsilon\eta)=(y\odot_\varepsilon\eta)_g</rh-m>.
+For (7), (1) and (5) give
+<rh-m>\|y\odot_\varepsilon\eta\|_{G_\kappa}^2=\|S_{k^+}(1_{\varepsilon\circ\iota_1})y\|_{G_{k^+}}^2\|S_{k^-}(1_{\varepsilon\circ\iota_2})\eta\|_{G_{k^-}}^2</rh-m>;
+<rh-m>1_{\varepsilon\circ\iota_1}^*1_{\varepsilon\circ\iota_1}=I_N</rh-m>, determinant exponent <rh-m>0</rh-m>, and
+the Gram identity of (a)(iii) give
+<rh-m>S_{k^+}(1_{\varepsilon\circ\iota_1})^*G_{n,k^+}S_{k^+}(1_{\varepsilon\circ\iota_1})=G_{N,k^+}</rh-m>
+(similarly for <rh-m>k^-,m</rh-m>), proving (7).</p>
+<p>(c) By Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(e),
+<rh-m>\mathrm{wg}_{\kappa,e,\iota}(g,v)=\|\rho_{\kappa,e}((\iota\circ\overline{\Phi_\tau})(g^{-1})_\tau)(\iota\circ v)\|_\infty</rh-m>.
+For <rh-m>\gamma\in\Gamma=\U(I_n)(E)</rh-m>,
+<rh-m>\iota(\rho^*_{\kappa,e}(\gamma)v)=\rho_{\kappa,e}((\iota\circ\overline{\Phi_\tau})(\gamma)_\tau)(\iota\circ v)</rh-m>
+cancels <rh-m>(\iota\circ\overline{\Phi_\tau})(\gamma^{-1})</rh-m>, giving
+<rh-m>\mathrm{wg}_{\kappa,e,\iota}(\gamma g,\rho^*_{\kappa,e}(\gamma)v)=\mathrm{wg}_{\kappa,e,\iota}(g,v)</rh-m>;
+for <rh-m>k\in K_f</rh-m> (or integral above <rh-m>p</rh-m>),
+<rh-m>\rho_{\kappa,e}((\iota\circ\overline{\Phi_\tau})(k^{-1})_\tau)\in\GL(\cO_p)</rh-m> is an
+<rh-m>\|\cdot\|_\infty</rh-m>-isometry by (a)(i), giving
+<rh-m>\mathrm{wg}_{\kappa,e,\iota}(gk,v)=\mathrm{wg}_{\kappa,e,\iota}(g,v)</rh-m> (so for <rh-m>g</rh-m> integral above
+<rh-m>p</rh-m>, <rh-m>\mathrm{wg}_{\kappa,e,\iota}(g,v)=\|\iota\circ v\|_\infty\le1\iff v\in\C_\iota^{\dim}</rh-m>).
+A delta form <rh-m>\delta_{g,v}</rh-m> vanishes off <rh-m>\Gamma gK</rh-m>, and at <rh-m>y\in\Gamma gK</rh-m> sums
+<rh-m>|\Gamma\cap gKg^{-1}|</rh-m> terms <rh-m>\chi(k')\rho^*_{\kappa,e}(\gamma')v</rh-m> over <rh-m>\gamma'\in\Gamma</rh-m> with
+<rh-m>k':=g^{-1}\gamma'^{-1}y\in K\le K_f</rh-m> (<rh-m>y=\gamma'gk'</rh-m>). Finite order of <rh-m>\chi</rh-m> gives
+<rh-m>|\iota(\chi(k'))|_p=|\sigma(\chi(k'))|=1</rh-m>, so ultrametricity and <rh-m>(\Gamma,K_f)</rh-m>-invariance give
+<rh-m>\|\delta_{g,v}(y)\|_{\mathrm{gauge},y,\iota}\le\|v\|_{\mathrm{gauge},g,\iota}</rh-m>. For
+<rh-m>\sigma\in\Aut(\C)</rh-m>, <rh-m>\eta_\tau:=\sigma\circ\overline{\Phi_\tau}\colon E\hookrightarrow\C</rh-m> commutes
+with CM conjugation on <rh-m>E</rh-m>, so <rh-m>\gamma'^{\mathsf H}\gamma'=I_n</rh-m> implies
+<rh-m>\eta_\tau(\gamma')\in\U(|n_\tau|)</rh-m>; by <rh-m>\Z</rh-m>-integrality of <rh-m>S_\kappa</rh-m>,
+<rh-m>\sigma(\rho^*_{\kappa,e}(\gamma')v)=\rho_{\kappa,e}((\eta_\tau(\gamma'))_\tau)\sigma(v)</rh-m> has
+Weyl norm <rh-m>\|\sigma(v)\|_{\mathrm{Weyl}}</rh-m> by (a)(iii), whence the triangle inequality
+gives <rh-m>\|\sigma(\delta_{g,v}(y))\|_{\mathrm{Weyl}}\le|\Gamma\cap gKg^{-1}|\,\|\sigma(v)\|_{\mathrm{Weyl}}</rh-m>.</p>
+<p>For <rh-m>\langle u,v\rangle_G</rh-m> at <rh-m>g\in G_f</rh-m>, weak approximation
+(Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(c)) gives <rh-m>\gamma\in\Gamma</rh-m> with <rh-m>\gamma g</rh-m>
+integral above <rh-m>p</rh-m>; replacing <rh-m>(u,v)</rh-m> by <rh-m>(\rho^*_{\kappa,e}(\gamma)u,\rho^*_{\kappa,e}(\gamma)v)</rh-m>
+preserves <rh-m>\langle u,v\rangle_G</rh-m> and both gauges, putting
+<rh-m>\overline{\rho^*_{\kappa,e}(\gamma)u},\rho^*_{\kappa,e}(\gamma)v\in\C_\iota^{\dim}</rh-m>, whence
+<rh-m>\langle u,v\rangle_G\in\C_\iota</rh-m>. For level forms <rh-m>f_1,f_2</rh-m> (<rh-m>\chi</rh-m> unitary),
+<rh-m>\langle f_1,f_2\rangle=\sum_c|\Gamma\cap r_cKr_c^{-1}|^{-1}\langle f_1(r_c),f_2(r_c)\rangle_G</rh-m>
+(representative-independent by <rh-m>\overline{\chi}\chi=1</rh-m> and <rh-m>\U(n)</rh-m>-invariance), so
+<rh-m>A|\Gamma\cap r_cKr_c^{-1}|^{-1}\in\Z</rh-m> yields <rh-m>A\langle f_1,f_2\rangle\in\C_\iota</rh-m> (<rh-m>A=1</rh-m> at
+trivial stabilisers). For <rh-m>\Sigma(f)</rh-m>, <rh-m>A|\mathrm{Aut}(c)|^{-1}\in\Z</rh-m> and ultrametricity give
+<rh-m>\|A\,\Sigma(f)\|_{\mathrm{gauge},g_0,\iota}\le B_1</rh-m>, while <rh-m>|\mathrm{Aut}(c)|^{-1}\le1</rh-m> and the
+triangle inequality give <rh-m>\|\sigma(\Sigma(f))\|_{\mathrm{Weyl}}\le|\Gamma\backslash G_f/K|\,B_2</rh-m>.
+For Galois conjugation, <rh-m>Y_{\tau'}:=X_{p^{-1}(\tau')}</rh-m> gives
+<rh-m>\mathrm{hp}_{\kappa\circ p^{-1}}(Y^{\mathsf T}Z)=\mathrm{hp}_\kappa(X^{\mathsf T}W)</rh-m> and
+<rh-m>b_{p_*i}^{(\kappa\circ p^{-1})}(Y)=b_i^{(\kappa)}(X)</rh-m>, so
+<rh-m>(G_\kappa)_{ij}=(G_{\kappa\circ p^{-1}})_{p_*i,\,p_*j}</rh-m>. Applying <rh-m>\sigma</rh-m> to
+<rh-m>\|\varphi\|^2=\sum_{[g]}|\Gamma\cap gK_Hg^{-1}|^{-1}\sum_{i,j}\overline{\varphi(g)_i}(G_\kappa)_{ij}\varphi(g)_j</rh-m>,
+substituting <rh-m>\sigma(\overline{\varphi(g)_i})=\bar c'\overline{a'(g)}\overline{B(g)_{p_*i}}</rh-m> and
+<rh-m>\sigma(\varphi(g)_j)=ca(g)B(g)_{p_*j}</rh-m>, reindexing <rh-m>(i,j)\mapsto(p_*i,p_*j)</rh-m>, and cancelling
+<rh-m>a(g)\overline{a'(g)}=1</rh-m> yields <rh-m>\sigma(\|\varphi\|^2)=\bar c'c\,\|B\|^2</rh-m>.</p>
+<p>(d) At <rh-m>r=0</rh-m>, <rh-m>\GL_0(\F_q)=\{1\}</rh-m>, <rh-m>c=1</rh-m>, <rh-m>\Xi_1=1</rh-m>, <rh-m>e_1=[1]</rh-m>, and (i)–(ii)
+are trivial; assume <rh-m>r\ge1</rh-m>.
+(i) For <rh-m>c=\prod_{i=1}^k P_i</rh-m> (<rh-m>d_i:=\deg P_i</rh-m>, <rh-m>\sum d_i=r</rh-m>), parabolic induction from
+Levi <rh-m>\prod_i\GL_{d_i}(\F_q)</rh-m> of index
+<rh-m>|\GL_r(\F_q)|/(q^{\binom{r}{2}-\sum\binom{d_i}{2}}\prod_i|\GL_{d_i}(\F_q)|)</rh-m> and
+<rh-m>\tau_{P_i}(1)=\prod_{j=1}^{d_i-1}(q^j-1)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appA-green-tadic" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-green-tadic" title="Proposition A.16: Green’s characters of GL_n(F_q) and Tadić’s unitary-dual chain background">A.16</a>(a))
+cancel <rh-m>q^{\binom{r}{2}}</rh-m> to give
+<rh-m>\Xi_c(1)=\prod_{j=1}^r(q^j-1)/\prod_{P\mid c}(q^{\deg P}-1)\in\Z_{\ge1}</rh-m>. Since
+<rh-m>\prod_{P\mid c}(q^{\deg P}-1)\le q^r</rh-m> and <rh-m>|\GL_r(\F_q)|=q^{\binom{r}{2}}\prod_{j=1}^r(q^j-1)</rh-m>,
+Weierstrass’s inequality gives
+<rh-d>\frac{|\Xi_c(1)|^2}{|\GL_r(\F_q)|}
+=\frac{\prod_{j=1}^r(q^j-1)}{q^{\binom{r}{2}}\prod_{P\mid c}(q^{\deg P}-1)^2}
+\ge q^{-r}\prod_{j=1}^r(1-q^{-j})\ge\Bigl(1-\frac{r}{q}\Bigr)q^{-r}.</rh-d>
+Twisting <rh-m>\tau_P</rh-m> by <rh-m>\chi\circ\det</rh-m> replaces <rh-m>\theta_P</rh-m> on <rh-m>T_{\mathrm{Cox}}\cong\F_{q^{\deg P}}^\times</rh-m>
+by <rh-m>\theta_P\cdot(\chi\circ\Nm_{\F_{q^{\deg P}}/\F_q})=\theta_{P^{[\eta_T(\chi)]}}</rh-m>, and
+parabolic induction commutes with <rh-m>\chi\circ\det</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appA-green-tadic" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-green-tadic" title="Proposition A.16: Green’s characters of GL_n(F_q) and Tadić’s unitary-dual chain background">A.16</a>(a)), giving
+<rh-m>\Xi_c(g)\chi(\det g)=\Xi_{c^{[\eta_T(\chi)]}}(g)</rh-m>. If cuspidal <rh-m>F</rh-m> obeys <rh-m>F(g)\neq0</rh-m>
+(<rh-m>V:=\F_q^r</rh-m>), pick monic irreducible <rh-m>Q\mid\mathrm{charpoly}(g)</rh-m> and by Fitting’s lemma choose
+<rh-m>N\ge1</rh-m> with <rh-m>V=C\oplus R</rh-m> for <rh-m>g</rh-m>-invariant <rh-m>C:=\ker(Q(g)^N)\neq0</rh-m>, <rh-m>R:=\im(Q(g)^N)</rh-m>. On
+<rh-m>\Hom_{\F_q}(V/C,C)</rh-m>, <rh-m>\Psi(y):=g|_C\circ y-y\circ g|_{V/C}</rh-m> is injective: <rh-m>\Psi(y)=0</rh-m> makes
+<rh-m>\tilde y\colon V\twoheadrightarrow V/C\xrightarrow{y}C\hookrightarrow V</rh-m> commute with <rh-m>Q(g)^N</rh-m>,
+killing <rh-m>R</rh-m> and <rh-m>C</rh-m>, so <rh-m>y=0</rh-m>. Thus <rh-m>\Psi</rh-m> is surjective: for every
+<rh-m>u=\bigl(\begin{smallmatrix}I&amp;z\\0&amp;I\end{smallmatrix}\bigr)</rh-m> in the unipotent radical <rh-m>U_C</rh-m> of
+<rh-m>P_C=\mathrm{Stab}(C)</rh-m> (in a <rh-m>C\oplus R</rh-m> basis), choosing <rh-m>\Psi(y)=z\,g|_{V/C}</rh-m> gives
+<rh-m>\bigl(\begin{smallmatrix}I&amp;-y\\0&amp;I\end{smallmatrix}\bigr)g\bigl(\begin{smallmatrix}I&amp;y\\0&amp;I\end{smallmatrix}\bigr)=ug</rh-m>,
+so the <rh-m>U_C</rh-m>-average of <rh-m>F</rh-m> at <rh-m>g</rh-m> is <rh-m>F(g)\neq0</rh-m>. By cuspidality and <rh-m>C\neq0</rh-m>, <rh-m>P_C</rh-m> is not
+proper, so <rh-m>C=V</rh-m>, <rh-m>Q(g)^N=0</rh-m>, and <rh-m>\mathrm{charpoly}(g)=Q^j</rh-m> (<rh-m>j=r/\deg Q</rh-m>).</p>
+<p>(ii) Schur orthogonality for the distinct irreducibles <rh-m>\Xi_c</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appA-green-tadic" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-green-tadic" title="Proposition A.16: Green’s characters of GL_n(F_q) and Tadić’s unitary-dual chain background">A.16</a>(a)) yields <rh-m>e_c e_{c'}=\delta_{c,c'}e_c</rh-m> and
+<rh-m>e_c(1)=|\Xi_c(1)|^2/|\GL_r(\F_q)|&gt;0</rh-m>, while <rh-m>|\GL_r(\F_q)|e_c(g)=\Xi_c(1)\overline{\Xi_c(g)}</rh-m> is
+an algebraic integer (<rh-m>\Xi_c(1)\in\Z_{&gt;0}</rh-m> and <rh-m>\Xi_c(g)</rh-m> is a sum of roots of unity).</p>
+<p>(iii) Pick <rh-m>v_0\in\F_q^r</rh-m> with <rh-m>l^{\mathsf T}v_0=1</rh-m> and set
+<rh-m>D_l:=\{I+\lambda v_0 l^{\mathsf T}:\lambda\in\F_q\setminus\{-1\}\}\cong\F_q^\times</rh-m>. In a basis
+of <rh-m>\ker l^{\mathsf T}</rh-m> followed by <rh-m>v_0</rh-m>, <rh-m>N_l</rh-m> is the unipotent radical of the <rh-m>(r-1,1)</rh-m>
+parabolic <rh-m>P_l=(\GL_{r-1}\times\GL_1)\ltimes N_l</rh-m> stabilising <rh-m>\ker l^{\mathsf T}</rh-m>
+(<rh-m>P_l=D_l=\GL_1(\F_q)</rh-m> when <rh-m>r=1</rh-m>). As <rh-m>(v_0 l^{\mathsf T})(ul^{\mathsf T})=0</rh-m> (<rh-m>u\in\ker l^{\mathsf T}</rh-m>),
+<rh-m>H_l=D_l\cdot N_l</rh-m> uniquely with <rh-m>\det(dn)=\det d</rh-m>, giving
+<rh-m>R(\chi,l)=(\sum_{d\in D_l}\chi(\det d)^{-1}[d])\cdot R_H</rh-m>. On the irreducible module <rh-m>V_c</rh-m> of
+character <rh-m>\Xi_c=\tau_{P_1}\circ\cdots\circ\tau_{P_k}</rh-m> (Levi <rh-m>L=\prod_j\GL_{\deg P_j}(\F_q)</rh-m>),
+<rh-m>e_c</rh-m> acts as <rh-m>\mathrm{id}</rh-m> (and <rh-m>0</rh-m> on all other irreducibles), so <rh-m>R_H\cdot e_c=0\iff V_c^{N_l}=0</rh-m>
+and <rh-m>R(\chi,l)\cdot e_c=0\iff(V_c^{N_l})^{D_l,\chi\circ\det}=0</rh-m>. By Mackey’s formula and
+cuspidality of every <rh-m>\tau_{P_j}</rh-m>, only conjugates <rh-m>wLw^{-1}\le\GL_{r-1}\times\GL_1</rh-m> contribute
+to <rh-m>V_c^{N_l}</rh-m>, corresponding to degree-<rh-m>1</rh-m> factors <rh-m>P_j(X)=X-a_j</rh-m> of <rh-m>c</rh-m>, on which
+<rh-m>D_l\cong\{1\}\times\GL_1(\F_q)</rh-m> acts via <rh-m>\tau_{P_j}\circ\det</rh-m> (<rh-m>\eta_T(\tau_{P_j})=a_j</rh-m>). Thus
+no <rh-m>\F_q^\times</rh-m>-root gives <rh-m>V_c^{N_l}=0</rh-m> (<rh-m>R_H\cdot e_c=0</rh-m>), and <rh-m>c(\eta_T(\chi))\neq0</rh-m> forces
+<rh-m>\tau_{P_j}\neq\chi</rh-m> for all linear <rh-m>P_j\mid c</rh-m>, so character orthogonality on <rh-m>D_l</rh-m> gives
+<rh-m>R(\chi,l)\cdot e_c=0</rh-m>.</p>
+<p>(iv) Since <rh-m>9\mid(q-1)</rh-m> and <rh-m>(q-1)\mid(q^{3^e}-1)</rh-m>, write <rh-m>q^{3^e}=1+9s</rh-m>
+(<rh-m>s\in\Z_{\ge1}</rh-m>); then <rh-m>(q^r-1)/(q^{3^e}-1)=(q^{3^e})^2+q^{3^e}+1=3(1+9s+27s^2)</rh-m>. As
+<rh-m>1+9s+27s^2&gt;1</rh-m> is coprime to <rh-m>3</rh-m>, this quotient has two distinct prime factors and cannot divide
+<rh-m>\ell^a</rh-m>, so <rh-m>(q^r-1)\nmid\ell^a(q^{3^e}-1)</rh-m> and <rh-m>\alpha^{q^{3^e}}\neq\alpha</rh-m>. Since
+<rh-m>\alpha^{q^r}=\alpha</rh-m> and every proper divisor of <rh-m>r=3^{e+1}</rh-m> divides <rh-m>3^e</rh-m>, the minimal period of
+<rh-m>\alpha</rh-m> under <rh-m>x\mapsto x^q</rh-m> is <rh-m>r</rh-m>, so <rh-m>\alpha^{q^i}</rh-m> (<rh-m>0\le i&lt;r</rh-m>) are pairwise distinct.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

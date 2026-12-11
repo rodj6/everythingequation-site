@@ -1,0 +1,202 @@
+<p><strong class="rhm-run-in">Marked sets, jet exponents, and low-column bounds.</strong> 
+Fix a prime <rh-m>p</rh-m> and <rh-m>\iota\colon\C\to\Cp</rh-m>, recalling small non-split, short, served, <rh-m>\mathrm{loss}(p)</rh-m>,
+<rh-m>\mathrm{gain}(p)</rh-m>, <rh-m>\mathfrak{r}=\lceil\log_p m\rceil</rh-m>, <rh-m>\delta_p=\mathfrak{r}f(n_m+\mathfrak{r})</rh-m>,
+<rh-m>j_p=\lceil 2mfa/p\rceil</rh-m>, <rh-m>o_0(p)</rh-m>, <rh-m>\Sigma_p(S)</rh-m>, and <rh-m>\mathrm{cc}_p</rh-m> (§<a class="rhm-ref" data-ref="sub:schurjet" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility" title="Non-split prime weights and Schur-jet divisibility">5.4</a>). A finite set
+<rh-m>\Lambda\subset\Omega_{E,f}</rh-m> is <em>marked</em> at <rh-m>p</rh-m> if: (i) <rh-m>p\in\mathcal{P}_{\mathrm{ns}}</rh-m>;
+(ii) <rh-m>\Lambda\cap\bar\Lambda=\emptyset</rh-m>; (iii) <rh-m>\Lambda\ne\emptyset\implies p</rh-m> is served;
+(iv) <rh-m>\Lambda\subset\mathfrak{p}(\Phi_0)</rh-m>. It is <em>full</em> if every <rh-m>\tau\in\Phi_0</rh-m> has
+<rh-m>\mathfrak{p}(\tau)\in\Lambda\cup\bar\Lambda</rh-m>. Put <rh-m>\Phi_\Lambda:=\{\sigma\in\Phi:\mathfrak{p}(\sigma)\in\Lambda\}</rh-m>
+and <rh-m>A_l:=a\cdot\#\{\tau\in\Phi_0:\mathfrak{p}(\tau)=l\}</rh-m>. For <rh-m>j\in\N,\tau\in\Phi</rh-m>, set
+<rh-m>c_j^{\mathrm{lo}}(\tau):=\sum_{h&lt;n_{j+1},h\ne1}\kappa_\tau(h)</rh-m> and
+<rh-m>B_j^{\mathrm{lo}}(\tau):=\sum_{h&lt;n_{j+1},h\ne1}h\kappa_\tau(h)</rh-m>, and for <rh-m>\mathrm{ev}\subset\Phi</rh-m> define the
+<em>jet exponent</em> (<rh-m>L=\mathrm{boxes}(\kappa,n_{j+1})</rh-m>, matching Theorem <a class="rhm-ref" data-ref="thm:schurjet" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#thm-schurjet" title="Theorem 5.13: Schur-jet divisibility at non-split primes">5.13</a>):
+<rh-d>\eta_{p,j}(\mathrm{ev})
+:=\Big(\frac{1}{p-1}-\rho_p\Big)L
+  +\frac{\chi_K(p)-1}{2}\sum_{\substack{e\le\lfloor\log_p L\rfloor\\2\nmid e\text{ or }p=d}}
+  \sum_{\sigma\in\Phi}\mathrm{cc}_p(\kappa,n_{j+1},\mathrm{ev};\sigma,\mathrm{pl}(-p^e)\sigma,e)
+  -fn_{j+1}^3(\lfloor\log_p L\rfloor+1).</rh-d>
+Set <rh-m>\mathcal{C}^{\mathrm{int}}:=\mathcal{M}_{\mathrm{col}}^{\mathrm{int}}(D):=\mathcal{C}_{\iota,1}</rh-m>. For
+marked <rh-m>\Lambda</rh-m> and <rh-m>l\in\Lambda</rh-m> (<rh-m>l\ne\bar l</rh-m>, <rh-m>p\nmid g_0g_1N</rh-m>, so <rh-m>K_l(X_0)\le K_{c,0}</rh-m>), define the
+<rh-m>\C_\iota</rh-m>-linear <em>scaled Hecke operator</em> <rh-m>Y_l:=p^{A_l}T_{l,\mathfrak{r}}\in\End_{\C_\iota}(\mathcal{C})</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-jetexp" data-label="prop:jetexp"><p class="rhm-statement-head"><strong>Proposition 7.6</strong> <span class="rhm-statement-title">(Served primes, marked sets, and jet-exponent lower bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be prime and <rh-m>\iota\colon\C\to\Cp</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Served orders and full marks:</em> if <rh-m>p</rh-m> is served, then <rh-m>m\mid\ord_\Phi(\mathrm{pl}(-p))</rh-m>;
+  if also <rh-m>p&lt;x_1</rh-m>, a full marked set <rh-m>\Lambda</rh-m> exists at <rh-m>p</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Thick avoidance and conjugation balance:</em> if <rh-m>\Lambda</rh-m> is marked at <rh-m>p</rh-m>, then
+  <rh-m>|\Lambda|\le f</rh-m>, <rh-m>p\nmid g_0g_1N</rh-m>, no <rh-m>\sigma\in\Phi</rh-m> with <rh-m>\mathfrak{p}(\sigma)\in\Lambda\cup\bar\Lambda</rh-m>
+  lies in <rh-m>\mathrm{thick}</rh-m>, and for every <rh-m>j\in\N</rh-m> and <rh-m>G\colon\N\times\Omega_{E,f}\to\R</rh-m>,
+  <rh-d>\sum_{\tau:\,\mathfrak{p}(\tau)\in\Lambda}G(w_j(\tau),\mathfrak{p}(\tau))
+  =\sum_{\tau:\,\overline{\mathfrak{p}(\tau)}\in\Lambda}G(w_j(\tau),\overline{\mathfrak{p}(\tau)}).</rh-d></p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Collision bounds:</em> if every collision <rh-m>(\tau,e)</rh-m> outside <rh-m>S</rh-m> has <rh-m>e\ge o</rh-m>, then
+  <rh-m>\Sigma_p(S)\le 2fa/p^o</rh-m>. If <rh-m>p\in\mathcal{P}_{\mathrm{ns}}</rh-m> is not served, <rh-m>m\Sigma_p(\emptyset)\le\mathrm{loss}(p)</rh-m>.
+  If <rh-m>\Lambda</rh-m> is full, <rh-m>\Sigma_p(\Phi_\Lambda)=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Jet-exponent and low-column bounds:</em> for <rh-m>p\in\mathcal{P}_{\mathrm{ns}}</rh-m>, <rh-m>j&lt;m</rh-m>, and
+  <rh-m>\mathrm{ev}\subset\Phi</rh-m>,
+  <rh-d>\eta_{p,j}(\mathrm{ev})\ge\frac{\mathrm{gain}(p)}{m}-\Sigma_p(\mathrm{ev})
+  +\omega_p\,\#(\Phi_0\cap\mathrm{ev})\frac{a}{x_1}-\frac{f(\log b)^2a}{pm}.</rh-d>
+  Moreover, for every marked <rh-m>\Lambda</rh-m> at <rh-m>p</rh-m> and <rh-m>j&lt;m</rh-m>,
+  <rh-d>|\Lambda|\delta_p+\mathfrak{r}\sum_{\sigma\in\Phi_\Lambda}c_j^{\mathrm{lo}}(\sigma)
+  \le\frac{\mathrm{loss}(p)}{m}+\#(\Phi_0\cap\Phi_\Lambda)\frac{a}{x_1}.</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:jetexp"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Write <rh-m>m=2^{e_0+1},s=22(e_0+1)</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), so <rh-m>2^{s+1}\mid N_1</rh-m> and
+<rh-m>o:=\ord_\Phi(\mathrm{pl}(-p))&gt;0</rh-m> satisfies <rh-m>(-p)^{2o}\equiv1\pmod{2^{s+1}}</rh-m>. Since <rh-m>p</rh-m> is odd,
+<rh-m>4\mid p\pm1</rh-m>, so lifting gives <rh-m>2^s\mid(p-1)o</rh-m> or <rh-m>2^s\mid(p+1)o</rh-m>. Since <rh-m>p</rh-m> is served (not short),
+<rh-m>v_2(p\pm1)\le e_0</rh-m>, so <rh-m>v_2(o)\ge s-e_0=21e_0+22\ge e_0+1</rh-m>, giving <rh-m>m\mid o</rh-m>. For <rh-m>p&lt;x_1</rh-m> served, fix a
+total order <rh-m>&lt;</rh-m> on finite places and put <rh-m>\Lambda:=\{l\in\mathfrak{p}(\Phi_0):l&lt;\bar l\}</rh-m>. Since
+<rh-m>\chi_K(p)=-1</rh-m>, <rh-m>o_0(p)</rh-m> is odd, and <rh-m>2\mid m\mid o</rh-m> (making the Frobenius order on <rh-m>\F_l</rh-m> even),
+<rh-m>\mathrm{pl}(-p)^r\tau</rh-m> induces <rh-m>\bar l</rh-m> iff <rh-m>r</rh-m> is odd; hence <rh-m>l\ne\bar l</rh-m> for all <rh-m>l\in\mathfrak{p}(\Phi_0)</rh-m>
+and <rh-m>\Lambda</rh-m> is full.</p>
+<p>(b) <rh-m>|\Lambda|\le|\Phi|=f</rh-m> and <rh-m>p&lt;x_1\le g_0,g_1,N</rh-m> give <rh-m>p\nmid g_0g_1N</rh-m>. If <rh-m>\Lambda=\emptyset</rh-m>, the remaining
+claims are vacuous; otherwise <rh-m>p</rh-m> is served, so <rh-m>\chi_K(p)=-1</rh-m> and <rh-m>o_0(p)=\ord_{(\Z/N_0\Z)^\times}(-p)</rh-m> is odd.
+Thus <rh-m>\mathfrak{p}(\sigma)\in\{l,\bar l\}</rh-m> (<rh-m>l\in\Lambda</rh-m>, <rh-m>\tau\in\Phi_0</rh-m> inducing <rh-m>l</rh-m>) iff
+<rh-m>\sigma=\mathrm{pl}(-p)^i\tau</rh-m> (<rh-m>i\in\Z</rh-m>). If <rh-m>\sigma\in\mathrm{thick}</rh-m>, then <rh-m>\mathrm{cl}_{N_0}(\tau)=1</rh-m> and
+(D3) give <rh-m>-1=\mathrm{cl}_{N_0}(\sigma)=\mathrm{cl}_{N_0}(\mathrm{pl}(-p))^i</rh-m> in <rh-m>(\Z/N_0\Z)^\times</rh-m>; raising
+to the odd power <rh-m>o_0(p)</rh-m> yields <rh-m>-1=(-1)^{o_0(p)}=\mathrm{cl}_{N_0}(\mathrm{pl}(-p)^{o_0(p)})^i=1</rh-m>,
+contradicting <rh-m>N_0\ge18480\ge3</rh-m>. Hence <rh-m>\sigma\notin\mathrm{thick}</rh-m>, so <rh-m>w_j(\sigma)=b_2+jh_{\mathrm{gap}}+h_2</rh-m>
+is constant on <rh-m>\mathfrak{p}^{-1}(\Lambda\cup\bar\Lambda)</rh-m>; reindexing by <rh-m>\tau\mapsto\mathrm{pl}(-p)\tau</rh-m>
+proves balance.</p>
+<p>(c) Summing over <rh-m>\tau\in\Phi_0</rh-m> and <rh-m>e\ge o</rh-m> (<rh-m>p\ge2</rh-m>) gives <rh-m>\Sigma_p(S)\le fa\sum_{e\ge o}p^{-e}\le 2fa/p^o</rh-m>.
+If <rh-m>p\in\mathcal{P}_{\mathrm{ns}}</rh-m> is not served: if <rh-m>p</rh-m> is short, <rh-m>o=1</rh-m> gives
+<rh-m>m\Sigma_p(\emptyset)\le 2mfa/p\le\mathrm{loss}(p)</rh-m>; if not short, every collision <rh-m>(\tau,e)</rh-m> has <rh-m>p\ne d</rh-m>
+(<rh-m>\mathrm{pl}(-d)\tau\notin\Phi_0</rh-m>), <rh-m>e</rh-m> odd, and <rh-m>o_0(p)\mid e</rh-m>, so <rh-m>\chi_K(p)=-1</rh-m> and <rh-m>o_0(p)</rh-m> odd force
+<rh-m>e\ge o_0(p)\ge\mathfrak{r}+1</rh-m>, giving <rh-m>m\Sigma_p(\emptyset)\le 2mfa/p^{\mathfrak{r}+1}\le 2fa/p\le\mathrm{loss}(p)</rh-m>
+(as <rh-m>p^{\mathfrak{r}}\ge m</rh-m>). For full <rh-m>\Lambda</rh-m>, any collision <rh-m>(\tau,e)</rh-m> outside <rh-m>\Phi_\Lambda</rh-m> has <rh-m>e</rh-m> odd
+and <rh-m>\tau,\mathrm{pl}(-p^e)\tau\in\Phi_0</rh-m> inducing conjugate places, forcing one into <rh-m>\Phi_\Lambda</rh-m>,
+contradiction; hence <rh-m>\Sigma_p(\Phi_\Lambda)=0</rh-m>.</p>
+<p>(d) For <rh-m>j&lt;m,\sigma\in\Phi</rh-m>, <rh-m>kw(\sigma)\le B_j^{\mathrm{lo}}(\sigma)\le kw(\sigma)+x^{60}</rh-m> and
+<rh-m>c_j^{\mathrm{lo}}(\sigma)\le w(\sigma)+x^{60}</rh-m>. Put <rh-m>L=\#\Phi_0\cdot a+\sum_\sigma B_j^{\mathrm{lo}}(\sigma)</rh-m>
+and <rh-m>u=a/(pm)\ge x^{60}</rh-m>. By <a class="rhm-ref" data-ref="eq:livesum" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#eq-livesum" title="(5.3)">(5.3)</a>,
+<rh-m>(\frac{1}{p-1}-\rho_p)L=\omega_p\sum_\sigma\sum_{e\ge1,\,2\nmid e\text{ or }p=d}(\kappa_\sigma(1)+B_j^{\mathrm{lo}}(\sigma))/p^e</rh-m>.
+Comparing each <rh-m>(\sigma,e)</rh-m> (<rh-m>\sigma'=\mathrm{pl}(-p^e)\sigma</rh-m>; for <rh-m>e=0</rh-m>, which occurs only when
+<rh-m>p=d</rh-m>, we have <rh-m>\sigma'=\pr_0(\sigma)=\mathrm{pl}(-1)\sigma</rh-m>, so <rh-m>\mathrm{cl}_{N_0}(\sigma')=-\mathrm{cl}_{N_0}(\sigma)</rh-m>
+moves <rh-m>\Phi_0</rh-m> off <rh-m>\Phi_0</rh-m> and <rh-m>\mathrm{thick}</rh-m> off <rh-m>\mathrm{thick}</rh-m> by (D3), forcing
+<rh-m>\min(t_\sigma,r_{\sigma'}+t_{\sigma'})\le r_{\sigma'}\le u</rh-m>, <rh-m>r_\sigma\le u</rh-m>, and
+<rh-m>\min(B_\sigma,B_{\sigma'})\le k a/x_1+x^{60}\le u</rh-m>, hence <rh-m>\mathrm{cc}_d\le 3u\le 4u</rh-m>) with <rh-m>\mathrm{cc}_p(\kappa,n_{j+1},\mathrm{ev};\sigma,\sigma',e)</rh-m>:
+(i) <rh-m>\min(t_\sigma/p^e,r_{\sigma'}+t_{\sigma'})+\mathbf{1}_{\sigma\in\Phi_0}(\frac{a}{p^e}-w(\sigma'))^++\mathbf{1}_{e=1,\sigma\in\Phi_0\cap\mathrm{ev}}\frac{a}{x_1}\le\frac{\kappa_\sigma(1)}{p^e}+\mathbf{1}_{(\sigma,e)\text{ coll.}}\frac{a}{p^e}+x^{60}</rh-m>
+(using <rh-m>r_{\sigma'}\le w(\sigma')+x^{60}</rh-m>, <rh-m>a/x_1\le a/p</rh-m>, and that <rh-m>t_\sigma,t_{\sigma'}&gt;0</rh-m> marks a collision outside <rh-m>\mathrm{ev}</rh-m>);
+(ii) <rh-m>r_\sigma/p^e\le(w(\sigma)+x^{60})/p^e\le u</rh-m>;
+(iii) <rh-m>\min(B_\sigma/p^e,B_{\sigma'})+k(\frac{w(\sigma)}{p^e}-w(\sigma'))^+\le\frac{B_j^{\mathrm{lo}}(\sigma)}{p^e}+x^{60}</rh-m>
+(using <rh-m>kw(\sigma)\le B_\sigma</rh-m> and <rh-m>B_{\sigma'}\le kw(\sigma')+x^{60}</rh-m>).
+Summing over <rh-m>(\sigma,e)</rh-m> (truncating at <rh-m>e\le\lfloor\log_p L\rfloor</rh-m> costs <rh-m>\le 4fu(\lfloor\log_p L\rfloor+1)</rh-m>,
+and <rh-m>fn_{j+1}^3(\lfloor\log_p L\rfloor+1)\le fu(\lfloor\log_p L\rfloor+1)</rh-m> with <rh-m>5(\lfloor\log_p L\rfloor+1)\le(\log b)^2</rh-m>)
+gives the lower bound on <rh-m>\eta_{p,j}(\mathrm{ev})</rh-m>. For the second bound, <rh-m>\sigma\in\Phi_\Lambda\implies\sigma\notin\mathrm{thick}</rh-m>
+by (b), so <rh-m>w(\sigma)=a/x_1</rh-m> and <rh-m>c_j^{\mathrm{lo}}(\sigma)\le a/x_1+x^{60}</rh-m>. If <rh-m>p\le m</rh-m>, then <rh-m>pm\le m^2\ll x_1</rh-m>
+and <rh-m>\mathfrak{r}\le\log_2 m+1</rh-m> give <rh-m>\mathfrak{r}c_j^{\mathrm{lo}}(\sigma)\le a/(pm)</rh-m>; if <rh-m>p&gt;m</rh-m>, then
+<rh-m>\mathfrak{r}=1</rh-m> and <rh-m>o_0(p)=1</rh-m> force <rh-m>\mathrm{pl}(-p)\in\Phi_0</rh-m>, so <rh-m>\Phi_\Lambda\subset\Phi_0</rh-m> and
+<rh-m>\mathfrak{r}c_j^{\mathrm{lo}}(\sigma)\le a/(pm)+\mathbf{1}_{\sigma\in\Phi_0}a/x_1</rh-m>. Summing over <rh-m>\Phi_\Lambda</rh-m>
+and using <rh-m>|\Lambda|\delta_p+fa/(pm)\le\mathrm{loss}(p)/m</rh-m> proves (d).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Valuation at the level prime <rh-m>N</rh-m>.</strong> 
+Fix an <rh-m>N</rh-m>-adic place <rh-m>\iota\colon\C\to\C_N</rh-m>. For <rh-m>j\in\N</rh-m> and <rh-m>S\subset P_{\mathrm{ni}}</rh-m>, write
+<rh-m>d_{N,j,S}:=d_{n_j-1,S}\in\GL_{X_j}(L_{P_{\mathrm{ni}}})</rh-m> (the split-level diagonal matrix of
+§<a class="rhm-ref" data-ref="sub:splitlevel" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance" title="Split-level Weil operators, Gauss-sum sliding, and joint invariance">6.3</a> on <rh-m>X_j=X_j^-\sqcup\{\star\}</rh-m>, equal to <rh-m>\diag(1,\dots,1,N)</rh-m> on <rh-m>S</rh-m> and <rh-m>1</rh-m> off <rh-m>S</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-atN" data-label="prop:atN"><p class="rhm-statement-head"><strong>Proposition 7.7</strong> <span class="rhm-statement-title">(Level-<rh-m>N</rh-m> character bounds, Gauss-sum rewriting, and <rh-m>N</rh-m>-adic gauge of <rh-m>B_\vartheta^\Psi</rh-m>)</span></p><div class="rhm-statement-body"><p>Fix <rh-m>\iota\colon\C\to\C_N</rh-m> and a twist <rh-m>\vartheta</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For <rh-m>i\le 2m</rh-m>, <rh-m>k,j\in\N</rh-m>, and <rh-m>S\subset P_{\mathrm{ni}}</rh-m>,
+  <rh-m>|\iota((\chi_{\vartheta,i}^{\mathrm{BC}})_{P_{\mathrm{ni}},k}(d_{N,j,S}))|_N\le N^{2fb}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For every translation tuple <rh-m>x</rh-m> and <rh-m>j&lt;m</rh-m>,
+  <rh-m>\mathrm{nm}_{P_{\mathrm{ni}}}(\mathbf{b})\mathbf{v}_{x,j}\in\mathcal{R}_j(1,1,N^{fb})</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>There exists <rh-m>t\in\C</rh-m> with <rh-m>|\iota(t)|_N\le N^{2mfb}</rh-m> such that for all finite data <rh-m>(v_j)</rh-m> and
+  <rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}}</rh-m>,
+  <rh-d>\begin{aligned}&amp;\mathsf{C}_{2,k_\vartheta}\big(\tau^{(2)}(\pr_{P_\pi}v),\varrho+1\big)\varphi\\&amp;\qquad =t\cdot\mathsf{C}_{k_\vartheta}\big(j\mapsto\omega_{\vartheta,j}(d_{N,j},d_{N,j+1})\,\mathrm{nm}_{P_{\mathrm{ni}}}(\mathbf{b})v_j,\,m\big)(F_N^{\varrho+1}\varphi).\end{aligned}</rh-d></p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>If <rh-m>\Psi</rh-m> is a good datum for <rh-m>\vartheta</rh-m> and <rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}}</rh-m> satisfies
+  <rh-m>F_N^{\varrho+1}\varphi\in\mathcal{C}_{\iota,d_{N,0}}</rh-m>, then <rh-m>\|B_\vartheta^\Psi\varphi\|_{1,\iota}\le N^{3mfb}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:atN"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By (S3) of §<a class="rhm-ref" data-ref="sub:splitlevel" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance" title="Split-level Weil operators, Gauss-sum sliding, and joint invariance">6.3</a> (<rh-m>0\le k</rh-m>), reduce to <rh-m>k=0</rh-m>. Putting <rh-m>x\in\A_{E,f}^\times</rh-m> equal to
+<rh-m>\det(d_{N,j,S})_w</rh-m> on <rh-m>P_{\mathrm{ni}}</rh-m> and <rh-m>1</rh-m> elsewhere (<rh-m>P_{\mathrm{ni}}\cap\overline{P_{\mathrm{ni}}}=\emptyset</rh-m>)
+gives <rh-m>u:=x/\bar x=\det j_{P_{\mathrm{ni}}}(d_{N,j,S})\in\U(1)(\A_{E,f})</rh-m> and
+<rh-m>(\chi_{\vartheta,i}^{\mathrm{BC}})_{P_{\mathrm{ni}},0}(d_{N,j,S})=\chi_{\vartheta,i}(u)</rh-m>.
+Applying Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(a)(ii) <a class="rhm-lib" data-ref="lib:B9.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-2" title="(B9.2): New">(B9.2)</a> to <rh-m>\chi_{\vartheta,i}</rh-m> (weight <rh-m>-w_i</rh-m>) with
+<rh-m>\overline{\mathfrak{p}(\tau)}\in P_{\mathrm{ni}}</rh-m> (<rh-m>\forall\tau\in\Phi</rh-m>) gives
+<rh-m>|\iota(\chi_{\vartheta,i}(u))|_N=\prod_{\tau\in\Phi}|u_{\iota\circ\bar\tau}^{-1}|_N^{w_i(\tau)}=\prod_{\overline{\mathfrak{p}(\tau)}\in S}N^{w_i(\tau)}\le N^{2fb}</rh-m>
+(<rh-m>|u_{\iota\circ\bar\tau}^{-1}|_N=N^{\mathbf{1}[\overline{\mathfrak{p}(\tau)}\in S]}\in\{1,N\}</rh-m> and <rh-m>0&lt;w_i(\tau)\le2b</rh-m>, §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>).</p>
+<p>(b) Let <rh-m>q\colon\cO_K\to\cO_E/\mathfrak{p}(1)\cong\F_N</rh-m>, pick <rh-m>c\in\Z</rh-m> with <rh-m>q(c_0(d))=q(c)</rh-m>, and set
+<rh-m>a:=c_0(d)-c\in\cO_K</rh-m>. As <rh-m>N\nmid 2d</rh-m>, <rh-m>q(\bar a)=q(\bar c_0(d)-c_0(d))=-q(\sqrt{-d})\ne0</rh-m>, so <rh-m>|\iota(\bar ad)|_N=1</rh-m>.
+For <rh-m>w\in P_{\mathrm{ni}}</rh-m>, <rh-m>\bar w\in\mathfrak{p}(\Phi)</rh-m> gives <rh-m>a\in\bar w</rh-m>, hence <rh-m>\bar a\in w</rh-m>. Applying
+<a class="rhm-ref" data-ref="eq:admname" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#eq-admname" title="(5.2)">(5.2)</a> with <rh-m>\fm=\prod_{w\in P_{\mathrm{ni}}}w</rh-m>, <rh-m>q=1</rh-m>, generator <rh-m>g=N\in\fm</rh-m> (of norm
+<rh-m>\Nm_{E/\Q}(N)=N^{2f}</rh-m>), and cofactor <rh-m>d_1=\bar a\in\fm</rh-m> (so <rh-m>\bar d_1=a</rh-m> and the <rh-m>N</rh-m>-adic multiplier is
+<rh-m>\Nm_{E/\Q}(N)^{n_jn_{j+1}}=N^{2fn_jn_{j+1}}</rh-m>; note that using <rh-m>g=\bar a</rh-m> for a reduced lift <rh-m>c</rh-m>
+similarly gives <rh-m>N</rh-m>-part <rh-m>N^{vfn_jn_{j+1}}</rh-m> with <rh-m>v=v_N(\Nm_{K/\Q}(a))\le2</rh-m>) puts
+<rh-m>N^{2fn_jn_{j+1}}\mathrm{nm}_{P_{\mathrm{ni}}}(\mathbf{b})\mathbf{v}_{x,j}\in\mathrm{Std}_a(H_j)</rh-m>;
+Proposition <a class="rhm-ref" data-ref="prop:stddata" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-stddata" title="Proposition 5.10: Standard data, transfer from theta products, and kernel gauges">5.10</a>(c) (<rh-m>|\iota(\bar\pi_g)|_N\le1,|\iota(\bar ad)|_N=1</rh-m>) places it in
+<rh-m>\mathcal{R}_j(1,1,N^{2fn_jn_{j+1}})\subset\mathcal{R}_j(1,1,N^{fb})</rh-m> (<rh-m>2n_m^2\ll b</rh-m>).</p>
+<p>(c) Apply Proposition <a class="rhm-ref" data-ref="prop:tauname" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-tauname" title="Proposition 6.9: Rewriting τ_S,N as named operators at P">6.9</a> (<rh-m>P=P_{\mathrm{ni}},S=P_\pi</rh-m>) to each <rh-m>\tau^{(2)}(\pr_{P_\pi}v)_i</rh-m>,
+rewrite <rh-m>d_{n,P_{\mathrm{ni}}\cap P_\pi}</rh-m> and <rh-m>d_{m,P_{\mathrm{ni}}\smallsetminus P_\pi}</rh-m> as Weil actions of
+<rh-m>d_{N,j},d_{N,j+1}</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:split-schrod" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-split-schrod" title="Proposition 6.8: Split-place Schrödinger action (S1)–(S2)">6.8</a>(S2)
+(<rh-m>d_{N,P_{\mathrm{ni}}}=d_{N,P_{\mathrm{ni}}\smallsetminus P_\pi}d_{N,P_\pi}</rh-m>), and apply
+Proposition <a class="rhm-ref" data-ref="prop:gausslide" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-gausslide" title="Proposition 6.6: Mirabolic invariance and Gauss-sum sliding through a chain">6.6</a>(c) to <rh-m>\pi_{N,j}</rh-m> and
+<rh-m>L_j(f):=\Lambda_{\vartheta,j}(\omega_{\vartheta,j}(d_{N,j},d_{N,j+1})\,\mathrm{nm}_{P_{\mathrm{ni}}}(f)v_j)</rh-m>
+(where (L1)–(L2) hold via Proposition <a class="rhm-ref" data-ref="prop:split-schrod" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-split-schrod" title="Proposition 6.8: Split-place Schrödinger action (S1)–(S2)">6.8</a>(S2), (S3), and
+Proposition <a class="rhm-ref" data-ref="prop:liftchars" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-liftchars" title="Proposition 6.23: Restriction gauges/norms and level-N Fourier index">6.23</a>(d), which identifies both space characters
+<rh-m>\chi_{\chi_{\vartheta,j+1}^{[X_j]},|X_j|}=\chi_{\chi_{\vartheta,j+1}^{[X_{j+1}]},|X_{j+1}|}=\chi_{\vartheta,j+1}^{\mathrm{BC}}</rh-m>;
+and <rh-m>\varphi\in(\pi_{N,0})_{\mathrm{ram}}</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:liftchars" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-liftchars" title="Proposition 6.23: Restriction gauges/norms and level-N Fourier index">6.23</a>(b)). Each of the
+<rh-m>\varrho+1=m/2</rh-m> paired steps accumulates <rh-m>|o_i|_N\le1</rh-m>, lift-law ratios
+<rh-m>\gamma_j=(\chi_{\vartheta,j+1}^{\mathrm{BC}})_{P_{\mathrm{ni}},n_{j+1}}(d_{N,j,P_{\mathrm{ni}}})/(\chi_{\vartheta,j+1}^{\mathrm{BC}})_{P_{\mathrm{ni}},n_j}(d_{N,j+1,P_{\mathrm{ni}}})</rh-m>
+of <rh-m>N</rh-m>-adic norm <rh-m>N^{-\frac12(n_{j+1}-n_j)|P_{\mathrm{ni}}|}\le1</rh-m> ((S3), since <rh-m>n_j\le n_{j+1}</rh-m>), and the two
+(S2) factors <rh-m>(\chi_{\vartheta,2i+1}^{\mathrm{BC}})_{P_{\mathrm{ni}},n_{2i+1}}(d_{N,2i,P_{\mathrm{ni}}\cap P_\pi})</rh-m>
+and <rh-m>(\chi_{\vartheta,2i+2}^{\mathrm{BC}})_{P_{\mathrm{ni}},n_{2i+1}}(d_{N,2i+2,P_{\mathrm{ni}}\setminus P_\pi})</rh-m>,
+each bounded by <rh-m>N^{2fb}</rh-m> via (a), giving <rh-m>|\iota(t)|_N\le(N^{4fb})^{\varrho+1}=N^{2mfb}</rh-m>.</p>
+<p>(d) Here <rh-m>\gcd(N,q_\vartheta)=1</rh-m>. Each <rh-m>t_j:=\omega_{\vartheta,j}(d_{N,j},d_{N,j+1})\circ\mathrm{nm}_{P_{\mathrm{ni}}}(\mathbf{b})</rh-m>
+commutes with <rh-m>\omega_{\vartheta,j}(a,b)</rh-m> for <rh-m>(a,b)\in K_{c,j}\times K_{c,j+1}</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:liftchars" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-liftchars" title="Proposition 6.23: Restriction gauges/norms and level-N Fourier index">6.23</a>(b)
+(mirabolic groups fix <rh-m>\mathbf{b}</rh-m>), and <rh-m>t_j(\mathbf{v}_{x,j})\in\mathcal{R}_j(d_{N,j},d_{N,j+1},N^{fb})</rh-m>
+by (b). Proposition <a class="rhm-ref" data-ref="prop:chainval" href="/riemann-hypothesis/reader/7-2-determinant-periods-short-spanning-columns-and-chain-valuations#prop-chainval" title="Proposition 7.5: Plain-sum expansion, standardness, and additive chain valuations">7.5</a>(c) on <rh-m>F_N^{\varrho+1}\varphi\in\mathcal{C}_{\iota,d_{N,0}}</rh-m> gives
+<rh-m>\|\mathsf{C}_\vartheta(\Psi,t_\cdot(\mathbf{v}),m)(F_N^{\varrho+1}\varphi)\|_{d_{N,m},\iota}\le N^{mfb}</rh-m>;
+multiplying by <rh-m>t</rh-m> via (c) and axiom (iii) of a good datum gives gauge <rh-m>\le N^{3mfb}</rh-m> at <rh-m>d_{N,m}</rh-m>, and
+Proposition <a class="rhm-ref" data-ref="prop:liftchars" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-liftchars" title="Proposition 6.23: Restriction gauges/norms and level-N Fourier index">6.23</a>(a) (<rh-m>d=d_{N,m}</rh-m>) yields <rh-m>\|B_\vartheta^\Psi\varphi\|_{1,\iota}\le N^{3mfb}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Elementary divisors of scaled Hecke operators.</strong> 
+We now join Theorem <a class="rhm-ref" data-ref="thm:twistedhecke" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke" title="Theorem 4.15: Elementary divisors of the twisted Hecke operator">4.15</a> (§<a class="rhm-ref" data-ref="sec:twistedhecke" href="/riemann-hypothesis/reader/4-twisted-hecke-operators-and-elementary-divisors" title="Twisted Hecke operators and elementary divisors">4</a>) into <rh-m>\mathcal{C}</rh-m>.</p><div class="rhm-statement rhm-theorem" id="thm-marktype" data-label="thm:marktype"><p class="rhm-statement-head"><strong>Theorem 7.8</strong> <span class="rhm-statement-title">(Small elementary divisors of <rh-m>Y_l=p^{A_l}T_{l,\mathfrak{r}}</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be prime, <rh-m>\iota\colon\C\to\Cp</rh-m>, <rh-m>\Lambda</rh-m> marked at <rh-m>p</rh-m>, <rh-m>l\in\Lambda</rh-m>, and <rh-m>s\in\N</rh-m>. Then
+<rh-m>Y_l=p^{A_l}T_{l,\mathfrak{r}}</rh-m> preserves <rh-m>\mathcal{C}^{\mathrm{int}}</rh-m> and satisfies
+<rh-d>\mathrm{Type}\Big(p,\,\mathcal{C}^{\mathrm{int}},\,s;\;Y_l,\;
+\Big(\frac{128A_l\log b}{mp}+\frac{s}{x^{14}}+x^{40}\Big)\dim_\C\mathcal{C}\Big).</rh-d></p></div></div><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:localdiv" href="/riemann-hypothesis/reader/7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds#thm-localdiv" title="Theorem 7.11: Local divisibility of B_ϑ^Ψ at every prime">7.11</a>.</p><div class="rhm-proof" data-proves="thm:marktype"><p class="rhm-proof-head"><em>Proof.</em></p><p>Instantiate Theorem <a class="rhm-ref" data-ref="thm:twistedhecke" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke" title="Theorem 4.15: Elementary divisors of the twisted Hecke operator">4.15</a> with <rh-m>O:=\C_\iota</rh-m> (valuation domain, char <rh-m>0</rh-m>, <rh-m>p\notin O^\times</rh-m>,
+<rh-m>w:=\sqrt{p}\in O</rh-m>), the localisation <rh-m>W:=\cO_{E,(l)}=\{z\in E:\ord_l(z)\ge0\}</rh-m> (local ring with maximal
+ideal <rh-m>pW</rh-m> and residue field <rh-m>\F_l</rh-m>), and twisting data <rh-m>T</rh-m> built as follows.</p>
+<p><em>Step 1: Twisting data on <rh-m>\Phi_0</rh-m> above <rh-m>l,\bar l</rh-m>.</em>
+Pick <rh-m>\tau\in\Phi_0</rh-m> with <rh-m>\mathfrak{p}(\tau)=l</rh-m>. Set <rh-m>d_p:=o_0(p)</rh-m> (odd, <rh-m>1\le d_p\le\mathfrak{r}</rh-m>),
+<rh-m>c:=\mathrm{pl}(-p)^{d_p}\in\Phi</rh-m>, and <rh-m>\tilde N_0:=\ord_\Phi(c)</rh-m>. Then <rh-m>o:=\ord_\Phi(\mathrm{pl}(-p))=d_p\tilde N_0</rh-m>;
+since <rh-m>2\mid m\mid o</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:jetexp" href="/riemann-hypothesis/reader/7-3-marked-primes-level-n-gauges-and-twisted-hecke-operators#prop-jetexp" title="Proposition 7.6: Served primes, marked sets, and jet-exponent lower bounds">7.6</a>(a)) and <rh-m>d_p</rh-m> is odd, <rh-m>\tilde N_0=2\ell_p</rh-m> is even (<rh-m>\ell_p:=\tilde N_0/2</rh-m>).
+The injection <rh-m>j\mapsto\tau_j:=c^j\tau</rh-m> (<rh-m>\Z/\tilde N_0\Z\hookrightarrow\Phi</rh-m>) has image
+<rh-m>Q:=\{\sigma\in\Phi_0:\mathfrak{p}(\sigma)\in\{l,\bar l\}\}</rh-m>. Put <rh-m>\epsilon(j):=(\mathfrak{p}(\tau_j)=l)</rh-m>;
+since <rh-m>d_p</rh-m> is odd and <rh-m>\chi_K(p)=-1</rh-m>, multiplying by <rh-m>c</rh-m> swaps <rh-m>l,\bar l</rh-m>, so <rh-m>\epsilon(j+1)=\neg\epsilon(j)</rh-m>,
+<rh-m>\#\{j:\epsilon(j)\}=\ell_p</rh-m>, and <rh-m>A_l=a\ell_p</rh-m>. Set <rh-m>g_j\colon W\to O</rh-m> to be <rh-m>\Phi_{\tau_j}</rh-m> if <rh-m>\epsilon(j)</rh-m> and
+<rh-m>\Phi_{\tau_j}\circ\mathrm{conj}</rh-m> else; both induce <rh-m>l</rh-m> (so <rh-m>g_j(W)\subset O</rh-m>) and satisfy
+<rh-m>g_{j+1}(z)\equiv g_j(z)^{P_p}\pmod{pO}</rh-m> for <rh-m>P_p:=p^{d_p}</rh-m> (since <rh-m>\mathrm{Frob}_p^{d_p}=(c,-1)</rh-m> obeys
+<rh-m>\mathrm{Frob}_p^{d_p}(\alpha)\equiv\alpha^{P_p}\pmod{p\cO_E}</rh-m> on <rh-m>\cO_E</rh-m>, and denominators off <rh-m>l</rh-m> are units
+in <rh-m>O</rh-m>). Finally <rh-m>|\F_l|=q_l=p^{\mathrm{lcm}(o,2)}=p^o=P_p^{\tilde N_0}</rh-m>, giving twisting data
+<rh-m>T=(p,d_p,(g_j),\epsilon,w)</rh-m> (Definition <a class="rhm-ref" data-ref="def:td" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#def-td" title="Definition 4.3: Twisting data and Frobenius action">4.3</a>, with <rh-m>P_p\ge p\ge13\ge5</rh-m>).</p>
+<p><em>Step 2: Verification of <rh-m>\mathrm{HS}(P_p,d_p,\tilde N_0,k,a,\mathfrak{r},\ell_p;\kappa_{\mathrm{HS}},y,z)</rh-m>.</em>
+Put <rh-m>\kappa_{\mathrm{HS}}:=x^{-14},y:=x^{40},z:=\frac{128A_l\log b}{mp}</rh-m>. All nine conditions of Definition <a class="rhm-ref" data-ref="def:hs" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#def-hs" title="Definition 4.9: Size conditions">4.9</a> hold:
+<rh-m>0&lt;\mathfrak{r}</rh-m> (<rh-m>1\le d_p\le\mathfrak{r}</rh-m>), <rh-m>2\mathfrak{r}\le k</rh-m> (<rh-m>\mathfrak{r}=\lceil\log_p m\rceil\le 32\log x\ll k</rh-m>), <rh-m>\kappa_{\mathrm{HS}}\le1\le y</rh-m>,
+<rh-m>2\ell_p=\tilde N_0</rh-m>; since <rh-m>p\ge13&gt;3^2</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(a)),
+<rh-m>P_p^{\ell_p}=p^{d_p\ell_p}\ge3^o\ge e^m\ge b^2&gt;\tilde N_0ak(\ell_p+2)+a+k</rh-m>; <rh-m>6(2(k+k^2)d_p\tilde N_0^2+2)+2\le x^{40}=y</rh-m> and
+<rh-m>2(\tilde N_0+2)k/y\le x^{-14}=\kappa_{\mathrm{HS}}</rh-m> (using <rh-m>k\le 3x^5</rh-m>, <rh-m>d_p\le\mathfrak{r}\le 32\log x\ll x</rh-m>, and <rh-m>\tilde N_0\le f\le x^{12}</rh-m>, so <rh-m>12k^2d_p\tilde N_0^2\le x^{36}\ll x^{40}</rh-m> and <rh-m>2(\tilde N_0+2)k/y\le 7x^{-23}\le x^{-14}</rh-m>);
+by (D1) (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>: <rh-m>\mathfrak{r}\le\log x\le10^{-6}\log x_1</rh-m>, <rh-m>(\log x_1)^6\le\log b\implies3\mathfrak{r}^2\log x_1\le\frac12\log b</rh-m>) and <rh-m>p&lt;x_1,d_p\le\mathfrak{r}</rh-m>,
+<rh-m>P_p^{3\mathfrak{r}}=p^{3d_p\mathfrak{r}}\le x_1^{3\mathfrak{r}^2}\le b^{1/2}</rh-m> gives
+<rh-m>(y+\tilde N_0(k+1))kP_p^{3\mathfrak{r}}+k+2\le a/y</rh-m>; and since <rh-m>A_l=\frac12\tilde N_0a</rh-m>,
+<rh-m>\tilde N_0a(P_p^{-2\mathfrak{r}}+\mathfrak{r}^2/(kP_p))\le z\iff P_p^{-2\mathfrak{r}}+\mathfrak{r}^2/(kP_p)\le 64\log b/(mp)</rh-m>,
+which holds because <rh-m>P_p^{2\mathfrak{r}}=p^{2d_p\mathfrak{r}}\ge p^{\mathfrak{r}+1}\ge mp</rh-m> and
+<rh-m>P_p\ge p</rh-m>, <rh-m>\mathfrak{r}^2/k\le 63\log b/m</rh-m>.</p>
+<p><em>Step 3: Identifying <rh-m>Y_l</rh-m> with the twisted Hecke matrix <rh-m>A</rh-m>.</em>
+Fix <rh-m>q\colon X_0\xrightarrow{\sim}\{0,\dots,k-1\}</rh-m>, set <rh-m>d_0:=\diag(p,\dots,p,1,\dots,1)\in\GL_{X_0}(E)</rh-m>
+(<rh-m>\mathfrak{r}</rh-m> entries <rh-m>p</rh-m>), let <rh-m>\mathcal{P}:=\sP_{\mathfrak{r}}\le\GL_k(W)</rh-m> be the parahoric subgroup for the
+two-block partition <rh-m>\{0,\dots,\mathfrak{r}-1\}\sqcup\{\mathfrak{r},\dots,k-1\}</rh-m>, and put
+<rh-m>\mathsf{C}:=\GL_k(W)/\mathcal{P}\xrightarrow{\sim}\GL_k(\cO_l)/\sP_{\mathfrak{r}}(\cO_l)</rh-m>. Writing <rh-m>\mathrm{loc}_v\colon\GL_{X_0}(E)\hookrightarrow\GL_{X_0}(E_v)</rh-m>
+for the local completion map (distinct from the split-place embedding <rh-m>j_l</rh-m> of Definition <a class="rhm-ref" data-ref="def:sec7-weyl" href="/riemann-hypothesis/reader/7-chain-valuations-local-divisibility-and-proof-of-theorem-a#def-sec7-weyl" title="Definition 7.1: Congruence lifts, Frobenius values, Weyl evaluations, Schur jets, and weights">7.1</a>(d)),
+<rh-m>\mathrm{loc}_l(d_0^{-1}\beta d_0)\in\GL_{X_0}(\cO_l)\iff\beta\in\mathcal{P}</rh-m> and <rh-m>\mathrm{loc}_l(d_0)\in\mathcal{D}_{l,\mathfrak{r}}</rh-m>.
+For <rh-m>\mathsf{X}:=\mathrm{Cl}(K_{c,0})</rh-m>, weak approximation (Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(c), <a class="rhm-lib" data-ref="lib:B9.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-4" title="(B9.4): New">(B9.4)</a>) picks
+<rh-m>\rho(x)\in x</rh-m> unitary and invertible above <rh-m>p</rh-m>, i.e. <rh-m>\rho(x)_v\in K_0(I_{X_0})_v=\U(I_{X_0})(E_v)\cap\GL_{X_0}(\cO_{E,v})</rh-m>
+for every <rh-m>v\mid p</rh-m> (in particular <rh-m>\rho(x)_l\in\GL_{X_0}(\cO_l)</rh-m>).
+For <rh-m>(x,b)\in\mathsf{X}\times\mathsf{C}</rh-m> with lift <rh-m>\hat b\in b</rh-m>, put <rh-m>\delta(x,b):=\rho(x)_l^{-1}\mathrm{loc}_l(\hat bd_0)</rh-m>
+and decompose <rh-m>\rho(x)\,j_l(\delta(x,b))=\iota_f(\gamma_{(x,b)})\rho(\mathrm{src}(x,b))u_{(x,b)}</rh-m>
+(<rh-m>\gamma_{(x,b)}\in\U(I_{X_0})(E)</rh-m>, <rh-m>u_{(x,b)}\in K_{c,0}</rh-m>), so <rh-m>g_{(x,b)}:=(\hat bd_0)^{-1}\gamma_{(x,b)}\in\GL_k(E)\cap\GL_k(\cO_l)=\GL_k(W)</rh-m>
+(as <rh-m>\mathrm{loc}_l(g_{(x,b)})=(\rho(\mathrm{src}(x,b))_lu_{(x,b),l})^{-1}\in\GL_k(\cO_l)</rh-m>).
+Passing <rh-m>\tilde g_e:=g_e^{-1}</rh-m> to Theorem <a class="rhm-ref" data-ref="thm:twistedhecke" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke" title="Theorem 4.15: Elementary divisors of the twisted Hecke operator">4.15</a>, injectivity of
+<rh-m>e\mapsto(\mathrm{src}(e),g_e^{\mathsf{T}}\mathcal{P})</rh-m> holds: if <rh-m>\mathrm{src}(e)=\mathrm{src}(e')</rh-m> and
+<rh-m>g_e^{\mathsf{T}}\mathcal{P}=g_{e'}^{\mathsf{T}}\mathcal{P}</rh-m>, then <rh-m>(g_eg_{e'}^{-1})^{\mathsf{T}}\in\mathcal{P}</rh-m>,
+so <rh-m>\mathrm{loc}_l(d_0^{-1}(g_eg_{e'}^{-1})^{\mathsf{T}}d_0)\in\GL_{X_0}(\cO_l)</rh-m>; taking transposes gives
+<rh-m>\mathrm{loc}_l(d_0g_eg_{e'}^{-1}d_0^{-1})\in\GL_{X_0}(\cO_l)</rh-m> and hence
+<rh-m>\mathrm{loc}_l(\gamma_e\gamma_{e'}^{-1})\in\GL_{X_0}(\cO_l)</rh-m> (as <rh-m>\gamma_e=\hat b_ed_0g_e</rh-m> with
+<rh-m>\hat b_e,\hat b_{e'}\in\GL_k(W)</rh-m>); since <rh-m>\rho(x)_l,\rho(x')_l\in\GL_{X_0}(\cO_l)</rh-m> and
+<rh-m>K_l(X_0)\le K_{c,0}</rh-m>, trivial stabilisers (C1) force <rh-m>x=x'</rh-m>, <rh-m>\gamma_e=\gamma_{e'}</rh-m>, hence <rh-m>b=b'</rh-m>.</p>
+<p>Split <rh-m>W_\kappa(X_0)\cong\cF\times\mathsf{H}</rh-m> into <rh-m>\tau'\in Q</rh-m> (<rh-m>\mathrm{schur}_{\kappa_{\tau'}}\cong\mathrm{Sym}^a</rh-m>
+by <a class="rhm-lib" data-ref="lib:B10.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B10-1" title="(B10.1): Classical">(B10.1)</a>, giving <rh-m>\cF=\mathrm{Mon}_a(\{0,\dots,k-1\})^{\tilde N_0}</rh-m>) and <rh-m>\tau'\notin Q</rh-m> (giving
+<rh-m>u_e\in\GL_{\mathsf{H}}(O)</rh-m>: for <rh-m>\tau'\in\Phi_0\smallsetminus Q</rh-m>, <rh-m>\mathfrak{p}(\tau')\notin\{l,\bar l\}</rh-m> so
+<rh-m>\gamma_e</rh-m> lies in <rh-m>\GL_{X_0}(\cO_{\overline{\mathfrak{p}(\tau')}})</rh-m>; for <rh-m>\tau'\notin\Phi_0</rh-m>, <rh-m>\kappa_{\tau'}=0</rh-m> on <rh-m>X_0</rh-m>).
+The free-level isomorphism <rh-m>\varepsilon\colon\mathcal{C}\xrightarrow{\sim}(\C^{W_\kappa(X_0)})^{\mathsf{X}}</rh-m>
+at <rh-m>\rho</rh-m> has inverse restricting to <rh-m>f\colon O^{\mathsf{X}\times I}\to\mathcal{C}</rh-m> with <rh-m>\im f=\mathcal{C}^{\mathrm{int}}</rh-m>
+(since <rh-m>\rho(x)_v\in K_0(I_{X_0})_v</rh-m> for all <rh-m>v\mid p</rh-m>).
+Since <rh-m>\rho(x)_l\in\GL_{X_0}(\cO_l)</rh-m>, the cosets <rh-m>\delta(x,b)\GL_{X_0}(\cO_l)</rh-m> (<rh-m>b\in\mathsf{C}</rh-m>) partition <rh-m>\mathcal{D}_{l,\mathfrak{r}}/\GL_{X_0}(\cO_l)</rh-m>,
+so <rh-m>(T_{l,\mathfrak{r}}\varphi)(\rho(x))=\sum_{b\in\mathsf{C}}\rho_{\kappa,0}^*(\gamma_{(x,b)})\varphi(\rho(\mathrm{src}(x,b)))</rh-m>,
+where the conjugate Weyl action <rh-m>\rho_{\kappa,0}^*(\gamma_e)</rh-m> acts at each <rh-m>\tau'\in Q</rh-m> by
+<rh-m>S_{\kappa_{\tau'}}(\Phi_{\tau'}(\bar\gamma_e))</rh-m> (Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(e)); for single-row weight
+<rh-m>\kappa_{\tau'}(1)=a</rh-m>, <rh-m>b_\alpha(MY)=\ell_{M^{\mathsf{T}}}(y^\alpha)</rh-m> gives
+<rh-m>S_{\kappa_{\tau'}}(M)_{\alpha,\beta}=\mathrm{Sym}^a(M^{\mathsf{T}})_{\beta,\alpha}</rh-m>, matching the
+transposed index <rh-m>[\cdots]_{\beta_2,\beta_1}</rh-m> of Theorem <a class="rhm-ref" data-ref="thm:twistedhecke" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke" title="Theorem 4.15: Elementary divisors of the twisted Hecke operator">4.15</a>.
+Distributing <rh-m>p^{A_l}=\prod_{\epsilon(j)}p^a</rh-m> onto the <rh-m>\epsilon(j)</rh-m> factors of <rh-m>\mathrm{Sym}^a</rh-m> and using
+<rh-m>\gamma_e^{-1}=\gamma_e^*=\bar\gamma_e^{\mathsf{T}}</rh-m> (<rh-m>\gamma_e\in\U(I_{X_0})(E)</rh-m>):
+at <rh-m>\epsilon(j)</rh-m>, the letter product is
+<rh-m>g_j(\tilde g_e)(pd_0^{-1})g_j(\hat b^{-1})=p\,\Phi_{\tau_j}(g_e^{-1}d_0^{-1}\hat b^{-1})=p\,\Phi_{\tau_j}(\gamma_e^{-1})=p\,\Phi_{\tau_j}(\bar\gamma_e)^{\mathsf{T}}</rh-m>;
+at <rh-m>\neg\epsilon(j)</rh-m>, it is
+<rh-m>g_j(\tilde g_e^{-\mathsf{T}})d_0g_j(\hat b^{\mathsf{T}})=(\Phi_{\tau_j}\circ\mathrm{conj})(g_e^{\mathsf{T}}d_0\hat b^{\mathsf{T}})=\Phi_{\tau_j}(\bar\gamma_e)^{\mathsf{T}}</rh-m>.
+Both match Theorem <a class="rhm-ref" data-ref="thm:twistedhecke" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke" title="Theorem 4.15: Elementary divisors of the twisted Hecke operator">4.15</a>, giving <rh-m>Y_l\circ f=f\circ A</rh-m>; since <rh-m>|\mathsf{X}||I|=\#\mathrm{Cl}(K_{c,0})|W_\kappa(X_0)|=\dim_\C\mathcal{C}</rh-m>,
+Theorem <a class="rhm-ref" data-ref="thm:twistedhecke" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke" title="Theorem 4.15: Elementary divisors of the twisted Hecke operator">4.15</a> concludes the proof.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

@@ -1,0 +1,174 @@
+<p><strong class="rhm-run-in">Link metric and Liouville inequality.</strong> 
+On <rh-m>V_\varrho\oplus V_\varrho</rh-m>, the Hermitian matrix
+<rh-m>Q_1:=\tfrac12\diag(T_{\mathrm r},T_{\mathrm r})+N^{-1}L_z(T_{\mathrm r})^*L_z(T_{\mathrm r})=\diag(\tfrac12 1_\kappa,\tfrac N2,\tfrac12 1_\kappa,\tfrac N2)</rh-m>
+is totally positive definite at every <rh-m>v</rh-m>. For <rh-m>v\in M_{(V_\varrho\oplus V_\varrho)\times\tau'}(E)</rh-m>
+and <rh-m>e\in\GL_{\tau'}(\Af)</rh-m>, set
+<rh-m>\Delta_{\mathrm{lk}}^2(v,e):=|\Nm_{E/\Q}\det(v^*Q_1v)|\,\mathrm{ind}(\det e)^2</rh-m>. Say
+<rh-m>m\in M_{(V_\varrho\oplus V_\varrho)\times\tau}(\Af)</rh-m> <em>has integral lifts</em> for <rh-m>(c,\gamma)</rh-m>
+(written <rh-m>\mathrm{IL}_{c,\gamma}(m)</rh-m>) if for some finite <rh-m>\rho_0</rh-m>, <rh-m>t\in M_{I_{\mathfrak{s}}\times\rho_0}(E)</rh-m>,
+and <rh-m>w\in M_{\rho_0\times\tau}(\Af)</rh-m> we have <rh-m>X_\gamma^*J_{\mathrm r}t=0</rh-m>, <rh-m>B_c^{-1}t_fw</rh-m> integral
+over <rh-m>\Ohat_E</rh-m>, and <rh-m>(M_{\mathrm{lk}}(\gamma)t)_fw=m</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-fill-linkgeom" data-label="lem:fill-linkgeom"><p class="rhm-statement-head"><strong>Lemma 10.9</strong> <span class="rhm-statement-title">(Liouville Gram inequality and link identities)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Liouville Gram inequality:</em> Let <rh-m>E</rh-m> be stably unramified, <rh-m>Q\in M_\tau(E)</rh-m> totally
+  positive definite, <rh-m>a,b\in M_{\tau\times\sigma}(E)</rh-m> with <rh-m>\det(a^*Qb)\ne0</rh-m>, <rh-m>v,v'\in\GL_\sigma(\Af)</rh-m>,
+  and <rh-m>x\ge0</rh-m>. If <rh-m>\delta:=\det(v^*(a^*Qb)_fv')\in\Af^\times\implies x\le\mathrm{ind}(\delta)</rh-m>, then
+  <rh-d>x^2\le\mathrm{ind}(\det v)^2\,|\Nm_{E/\Q}\det(a^*Qa)|\,|\Nm_{E/\Q}\det(b^*Qb)|\,\mathrm{ind}(\det v')^2.</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Link dimension and Gram identities:</em> For <rh-m>\gamma,\gamma'\in G(E)</rh-m> and <rh-m>c\in\mathrm{Cl}</rh-m>,
+  <rh-m>\dim_E\mathrm{lk}(\gamma)=k+1</rh-m>, <rh-m>x_c^*T_{\mathrm l}x_c=1_\kappa</rh-m>,
+  <rh-m>(B_c^{-1}t_f)^*J_{\mathrm l}(B_c^{-1}t'_f)=(t^*J_{\mathrm r}t')_f</rh-m>, and for
+  <rh-m>t\in\ker(X_\gamma^*J_{\mathrm r})</rh-m>, <rh-m>t'\in\ker(X_{\gamma'}^*J_{\mathrm r})</rh-m>, <rh-m>a_0,c_0\in E</rh-m>,
+  <rh-d>(M_{\mathrm{lk}}(\gamma)t)^*\diag(a_0T_{\mathrm r},-c_0T_{\mathrm r})(M_{\mathrm{lk}}(\gamma')t')
+  =a_0\,t^*J_{\mathrm r}t'-c_0\,t^*J_{\mathrm r}(\gamma(\gamma')^{-1}t').</rh-d></p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Shared vectors and <rh-m>x</rh-m>-row adjoint identity:</em> Let <rh-m>P_j(Z)</rh-m> keep rows <rh-m>&lt;j</rh-m> of <rh-m>Z</rh-m>
+  and put identity rows at <rh-m>\ge j</rh-m> (so <rh-m>\det P_j(Z)=D_j(Z)</rh-m>). Under <rh-m>\mathrm{Lv}_j(\gamma)</rh-m>,
+  <rh-m>P_j(Z(\gamma))</rh-m> is invertible and for <rh-m>b\ge j</rh-m> column <rh-m>b</rh-m> of <rh-m>\gamma FP_j(Z(\gamma))^{-1}</rh-m> lies
+  in <rh-m>\Span(f)</rh-m>. If <rh-m>X_k^*J_Tn=0</rh-m> and <rh-m>L_z(T)M_{\mathrm{lk}}(k)n=0</rh-m>, then
+  <rh-m>Z(k)_{&lt;\varrho}^*(-n_e)=F_{\mathrm m}(k)^*Tn_{V_\varrho}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:fill-linkgeom"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Since <rh-m>\det(a^*Qb)\ne0</rh-m>, <rh-m>\delta\in\Af^\times</rh-m> gives
+<rh-m>x^2\le\mathrm{ind}(\delta)^2=\mathrm{ind}(\det v)^2\mathrm{ind}(\det v')^2|\Nm_{E/\Q}\det(a^*Qb)|^2</rh-m>.
+At each <rh-m>w\in\infty_E</rh-m>, the block PSD determinant inequality <a class="rhm-lib" data-ref="lib:B4.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B4-2" title="(B4.2): Classical">(B4.2)</a> gives
+<rh-m>|\det\Phi_w(a^*Qb)|^2\le|\det\Phi_w(a^*Qa)||\det\Phi_w(b^*Qb)|</rh-m>; multiplying over <rh-m>w\in\infty_E</rh-m> and
+squaring proves (a).</p>
+<p>(b) By Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c), <rh-m>\mathrm{lk}(\gamma)</rh-m> is self-orthogonal in
+<rh-m>(V_\varrho^{\oplus2},Q_{\mathrm{lk}})</rh-m> of dimension <rh-m>2k+2</rh-m>, so <rh-m>\dim_E\mathrm{lk}(\gamma)=k+1</rh-m>.
+The Gram identities follow from <a class="rhm-ref" data-ref="eq:fill-latgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-latgram" title="(10.1)">(10.1)</a> and <rh-m>t_{e^*}=t'_{e^*}=0</rh-m>.</p>
+<p>(c) For <rh-m>b\ge j</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c) gives <rh-m>w,x\in E^n</rh-m> with <rh-m>Fw=\gamma Fx</rh-m> and
+<rh-m>x_a=\delta_{ab}</rh-m> (<rh-m>a\ge j</rh-m>). Then <rh-m>Z(\gamma)x=-Nw_\varrho e_\varrho</rh-m> vanishes in rows <rh-m>a&lt;j\le\varrho</rh-m>,
+so <rh-m>P_j(Z(\gamma))x=e_b</rh-m>. The last identity expands <rh-m>(kF)^*J_Tn=0</rh-m> using <rh-m>n_{e^*}=0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-fill-agree" data-label="thm:fill-agree"><p class="rhm-statement-head"><strong>Theorem 10.10</strong> <span class="rhm-statement-title">(Agreeing frames force shared vectors and determinant divisibility)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified, <rh-m>S</rh-m> a filling datum, <rh-m>k\in K</rh-m> with <rh-m>s=\mathrm{red}(k)</rh-m> agreeing and
+fixing norm at least <rh-m>x</rh-m>, and <rh-m>t\in M_{I_{\mathfrak{s}}\times 2}(\Ohat_E)</rh-m>. Suppose
+<rh-m>P=(F\mid kF)^*t\in M_{2n\times 2}(\Ohat_E)</rh-m> vanishes on the <rh-m>2\varrho</rh-m> rows <rh-m>e_a,ke_a</rh-m>
+(<rh-m>a&lt;\varrho</rh-m>) and its <rh-m>2\times2</rh-m> submatrix <rh-m>P_z</rh-m> on rows <rh-m>(z,kz)</rh-m> has determinant
+<rh-m>\delta\in\Af^\times</rh-m>. Then <rh-m>x\le\mathrm{ind}(\delta)</rh-m>.</p></div></div><div class="rhm-proof" data-proves="thm:fill-agree"><p class="rhm-proof-head"><em>Proof.</em></p><p>Choose <rh-m>A\subset(W_0\sqcup W_1)\times\{\mathrm{false},\mathrm{true}\}</rh-m> with <rh-m>x\le\prod_{p\in A}q_p</rh-m>
+and nonzero fixed vectors <rh-m>v_p\in\F_{w(p)}^n</rh-m> for <rh-m>s</rh-m> at each <rh-m>p\in A</rh-m>. By CRT surjectivity of
+<rh-m>\Pi=(\mathrm{red}_p)_{p\in A}\colon\Ohat_E\to\prod_{p\in A}\F_{w(p)}</rh-m>, <rh-m>[\Ohat_E:\ker\Pi]=\prod_{p\in A}q_p\ge x</rh-m>;
+Set <rh-m>Q:=P^*=t^*(F\mid kF)\in M_{2\times 2n}(\Ohat_E)</rh-m>, with <rh-m>2\times 2</rh-m> submatrix <rh-m>Q_z=P_z^*</rh-m> on
+columns <rh-m>(z,kz)</rh-m>, so <rh-m>\det Q_z=\bar\delta</rh-m>. Since
+<rh-m>\mathrm{ind}(\delta)=\mathrm{ind}(\bar\delta)=[\Ohat_E:\bar\delta\Ohat_E]\in\Z_{\ge1}</rh-m>, it suffices
+to prove <rh-m>\mathrm{red}_p(\bar\delta)=0</rh-m> for all <rh-m>p\in A</rh-m>.</p>
+<p>Fix <rh-m>p=(p_0,b_0)\in A</rh-m>, put <rh-m>f=\mathrm{red}_p\colon\Ohat_E\to\F_w</rh-m>, <rh-m>\bar k=\mathrm{red}_p(k)</rh-m>,
+and suppose for contradiction <rh-m>\det f(Q_z)=f(\bar\delta)\ne0</rh-m>. We prove by downward induction on
+<rh-m>a\in\{0,\dots,\varrho\}</rh-m> that <rh-m>Fx_0=\bar kFy_0</rh-m> (<rh-m>x_0,y_0\in\F_w^n</rh-m>) implies <rh-m>(x_0)_a=0</rh-m>,
+contradicting <rh-m>Fv_p=\bar kFv_p</rh-m> (<rh-m>v_p\ne0</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c)).
+For <rh-m>a=\varrho</rh-m>: <rh-m>f(Q)(x_0,-y_0)^{\mathsf T}=f(t^*)(Fx_0-\bar kFy_0)=0</rh-m> reduces (as <rh-m>Q</rh-m> vanishes on
+the <rh-m>2\varrho</rh-m> columns <rh-m>e_a,ke_a</rh-m>) to <rh-m>f(Q_z)((x_0)_\varrho,-(y_0)_\varrho)^{\mathsf T}=0</rh-m>, so
+<rh-m>\det f(Q_z)\ne0</rh-m> forces <rh-m>(x_0)_\varrho=(y_0)_\varrho=0</rh-m>. For <rh-m>a&lt;\varrho</rh-m>, by induction <rh-m>(x_0)_c=0</rh-m>
+(<rh-m>c&gt;a</rh-m>) and <rh-m>(y_0)_\varrho=0</rh-m>. By annihilator duality on <rh-m>(F,\bar kF)</rh-m> over <rh-m>\{c\le a\}</rh-m> and
+<rh-m>\{c&lt;\varrho\}</rh-m>, if every row functional <rh-m>m\colon\F_w^{I_{\mathfrak{s}}}\to\F_w</rh-m> killing <rh-m>Fe_c</rh-m>
+(<rh-m>c\le a</rh-m>) and <rh-m>\bar kFe_c</rh-m> (<rh-m>c&lt;\varrho</rh-m>) satisfies
+<span class="rhm-anchor" id="eq-fill-agree-ann"></span><rh-d>\tag{10.3}
+\sum_{c=0}^{\varrho-1}m(f_{c+1})(x_0)_c=\sum_{c=0}^{\varrho-1}m(\bar kf_{c+1})(y_0)_c,</rh-d>
+then some <rh-m>x_1,y_1\in\F_w^n</rh-m> have <rh-m>Fx_1=\bar kFy_1</rh-m> and <rh-m>(x_1)_{a+1}=(x_0)_a</rh-m>, whence the
+induction hypothesis forces <rh-m>(x_0)_a=0</rh-m>.</p>
+<p>Fix such <rh-m>m</rh-m>, and by CRT choose <rh-m>o\colon\F_w\to\Ohat_E</rh-m> with <rh-m>o(0)=0</rh-m>, <rh-m>f(o(t))=t</rh-m>, and
+<rh-m>\mathrm{red}_{p'}(o(t))=0</rh-m> for all <rh-m>p'\ne p</rh-m> (in particular <rh-m>\mathrm{red}_{(q,b_0)}(\overline{o(t)})=0</rh-m>
+for all <rh-m>q</rh-m>). Set <rh-m>\tilde A(M,z):=\sum_{c&lt;\varrho}o(m(Mf_{c+1}))o(z_c)\in\Ohat_E</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c), <a class="rhm-ref" data-ref="eq:fill-agree-ann" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#eq-fill-agree-ann" title="(10.3)">(10.3)</a> holds if
+<rh-m>\psi_0(rg^{-1}(\tilde A(1,x_0)-\tilde A(\bar k,y_0)))=1</rh-m> for every <rh-m>r\in\Ohat_E</rh-m>. Given <rh-m>r\in\Ohat_E</rh-m>,
+since <rh-m>E</rh-m> is stably unramified (<rh-m>\exists\tau\in\Ohat_E</rh-m>, <rh-m>\tau+\bar\tau=1</rh-m>) and <rh-m>J_{\mathrm l}</rh-m> is
+unimodular over <rh-m>\Ohat_E</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:fill-eichler" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-eichler" title="Proposition 10.2: Sieve-system operations and Eichler unipotent lifts">10.2</a>(c) applied to <rh-m>(a+1,o\circ x_0,r,o\circ m)</rh-m>
+and <rh-m>(\varrho,o\circ y_0,r,o\circ(m\bar k))</rh-m> yields <rh-m>u,u'\in K\cap\sU(\Af)</rh-m> with
+<rh-m>\sigma(u)=r\tilde A(1,x_0)</rh-m>, <rh-m>\sigma(u')=r\tilde A(\bar k,y_0)</rh-m>,
+<rh-m>\mathrm{red}_{(q,b_0)}(u)=1+\delta_{q,p_0}f(r)(Fx_0)m</rh-m>, and
+<rh-m>\mathrm{red}_{(q,b_0)}(u')=1+\delta_{q,p_0}f(r)(Fy_0)(m\bar k)</rh-m> (the <rh-m>(v+\varsigma x)(x^*J)</rh-m>-term
+vanishes mod <rh-m>(q,b_0)</rh-m> since <rh-m>\overline{o(t)}\equiv0</rh-m>). From <rh-m>Fx_0=\bar kFy_0</rh-m>,
+<rh-m>\mathrm{red}_{(q,b_0)}(u)\,\mathrm{red}_{(q,b_0)}(k)=\mathrm{red}_{(q,b_0)}(k)\,\mathrm{red}_{(q,b_0)}(u')</rh-m> for all <rh-m>q</rh-m>, so
+Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c) gives <rh-m>\mathrm{red}(u)s=s\,\mathrm{red}(u')</rh-m>. Since <rh-m>s</rh-m>
+agrees, <rh-m>\chi_{\sU}(u)=\chi_{\sU}(u')</rh-m>, giving <a class="rhm-ref" data-ref="eq:fill-agree-ann" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#eq-fill-agree-ann" title="(10.3)">(10.3)</a> and completing the
+induction.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Integral Eichler elements in <rh-m>\sU_c(g)</rh-m> and counting tools.</strong></p><div class="rhm-statement rhm-lemma" id="lem-fill-eichler-unip" data-label="lem:fill-eichler-unip"><p class="rhm-statement-head"><strong>Lemma 10.11</strong> <span class="rhm-statement-title">(Eichler elements in <rh-m>\sU_c(g)</rh-m> and colouring/integral packing)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified and <rh-m>S</rh-m> a filling datum.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Matrix Eichler elements:</em> Let <rh-m>c\in\mathrm{Cl}</rh-m>, <rh-m>m</rh-m> finite,
+  <rh-m>p\colon m\to\{0,\dots,\varrho-1\}</rh-m>, <rh-m>x\in M_{I_{\mathfrak{s}}\times m}(E)</rh-m> have columns
+  <rh-m>e_{p(b)}</rh-m>, <rh-m>u\in M_{I_{\mathfrak{s}}\times m}(E)</rh-m> have <rh-m>u_{e_a^*,b}=0</rh-m> whenever
+  <rh-m>\exists b',\,a\le p(b')</rh-m>, and <rh-m>s\in M_m(E)</rh-m> satisfy <rh-m>s^*=-s</rh-m>. If <rh-m>B_c^{-1}u_f,s_f</rh-m> are integral,
+  then some <rh-m>\gamma\in\sU_c(g)</rh-m> and <rh-m>\tau_0\in E</rh-m> satisfy
+  <rh-m>\gamma=1+g(x(u^*J_{\mathrm r})-(u+x(\tau_0u^*J_{\mathrm r}u-s))(x^*J_{\mathrm r}))</rh-m>; if
+  moreover <rh-m>u^*J_{\mathrm r}F=0</rh-m>, then <rh-m>\gamma\in\sU_c^0(g)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Single-row Eichler elements:</em> For <rh-m>a&lt;\varrho</rh-m>, <rh-m>l\colon I_{\mathfrak{s}}\to E</rh-m>
+  supported on free entries <rh-m>(a,j)</rh-m> (i.e. <rh-m>j\in V_\varrho</rh-m> or <rh-m>j\in\{e_b,e_b^*\}</rh-m> with <rh-m>b&gt;a</rh-m>) with
+  <rh-m>l_fB_c\in\Ohat_E^{I_{\mathfrak{s}}}</rh-m>, and <rh-m>s_0\in\cO_E</rh-m> with <rh-m>\bar s_0=-s_0</rh-m>, some
+  <rh-m>\gamma\in\sU_c(g)</rh-m> has <rh-m>\gamma_{e_b,j}=\delta_{e_b,j}+g\delta_{b,a}(l_j+\delta_{j,e_a^*}s_0)</rh-m>
+  whenever <rh-m>j\ne e_a^*</rh-m> or <rh-m>l=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Colouring and integral counting:</em>
+  (i) If <rh-m>\varphi\colon A\to\beta</rh-m> has <rh-m>|\im\varphi|\le N_0</rh-m>, <rh-m>\varphi(a)=\varphi(b)\implies R(a,b)</rh-m>,
+  and every nonempty pairwise <rh-m>R</rh-m>-related <rh-m>B\subset A</rh-m> has <rh-m>\sum_{a\in B}w(a)\le x</rh-m>, then
+  <rh-m>\sum_{a\in A}w(a)\le N_0 x</rh-m>; in particular, for additive subgroups <rh-m>K,K'</rh-m> with
+  <rh-m>[K':K\cap K']\in\Z_{\ge1}</rh-m> and any map <rh-m>f\colon A\to(K')^\iota</rh-m>, bounding subsets with <rh-m>f(a)-f(b)\in K^\iota</rh-m> by <rh-m>x</rh-m> bounds
+  <rh-m>\sum_{A}w\le[K':K\cap K']^{|\iota|}x</rh-m>.
+  (ii) If <rh-m>f\colon A\to\cO_E^\iota</rh-m> is injective with <rh-m>|\Phi_v(f(a)_i)|\le r</rh-m> for all <rh-m>v,i</rh-m>, then
+  <rh-m>|A|\le(1+2r)^{2f|\iota|}</rh-m>.
+  (iii) For <rh-m>c_0\in\Ohat_E\cap\Af^\times</rh-m>, <rh-m>[\Ohat_E^\iota:c_0\Ohat_E^\iota]=\mathrm{ind}(c_0)^{|\iota|}\ge1</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:fill-eichler-unip"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Pick <rh-m>\tau\in\cO_E</rh-m> with <rh-m>\tau+\bar\tau=1</rh-m> and set <rh-m>\tau_0=g\tau</rh-m>. From <rh-m>x^*J_{\mathrm r}u=0</rh-m>,
+<rh-m>x^*J_{\mathrm r}x=0</rh-m>, <rh-m>s^*=-s</rh-m>, and <rh-m>g\tau+g\bar\tau=g</rh-m>, <rh-m>\gamma\in\sU(E)</rh-m>. Conjugating <rh-m>\gamma-1</rh-m>
+by <rh-m>B_c^{-1}</rh-m> via <a class="rhm-ref" data-ref="eq:fill-latgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-latgram" title="(10.1)">(10.1)</a> shows <rh-m>g^{-1}(k_{c,c}(\gamma)-1)</rh-m> is integral, so
+<rh-m>\gamma\in\sU_c(g)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c)); if <rh-m>u^*J_{\mathrm r}F=0</rh-m> then
+<rh-m>\gamma F=F</rh-m>, so <rh-m>\gamma\in\sU_c^0(g)</rh-m>.</p>
+<p>(b) Take <rh-m>u^*J_{\mathrm r}=l</rh-m> in (a) with <rh-m>m=\{0\}</rh-m>, <rh-m>p(0)=a</rh-m>, <rh-m>s=(s_0)</rh-m>, noting
+<rh-m>B_c^{-1}u_f=J_{\mathrm l}^{-1}(l_fB_c)^*</rh-m> is integral.</p>
+<p>(c) (i) sums over the <rh-m>\le N_0</rh-m> fibres of <rh-m>\varphi</rh-m>. For (ii), <rh-m>a\mapsto(\Phi_v(f(a)_i))_{i,v}</rh-m>
+embeds <rh-m>A</rh-m> into the polydisc <rh-m>\{\max_{i,v}|z_{i,v}|\le r\}\subset\C^{\iota\times\mathrm{Inf}(E)}</rh-m>
+with complex sup-modulus separation <rh-m>\max_{i,v}|z_{i,v}-z'_{i,v}|\ge1</rh-m> (product formula); disjoint
+open polydiscs of complex radius <rh-m>1/2</rh-m> around the image points lie inside the polydisc of radius
+<rh-m>r+1/2</rh-m>, so volume comparison (cf. <a class="rhm-lib" data-ref="lib:B17.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-1" title="(B17.1): New">(B17.1)</a>) gives <rh-m>|A|\le(1+2r)^{2f|\iota|}</rh-m>.
+(iii) is <rh-m>\mathrm{ind}(\det(c_01_\iota))=\mathrm{ind}(c_0)^{|\iota|}\ge1</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Existence of box partitions and frame packing.</strong> 
+Whenever <rh-m>\gamma,\gamma'\in G(E)</rh-m> have <rh-m>\gamma F</rh-m> and <rh-m>\gamma'F</rh-m> equal below the <rh-m>e</rh-m>-rows, for
+every <rh-m>y\in G_1</rh-m>, <rh-m>v</rh-m>, and <rh-m>b\in\{0,\dots,\varrho\}</rh-m>,
+<span class="rhm-anchor" id="eq-fill-fvsub"></span><rh-d>\tag{10.4}
+v_b(\gamma_v^{-1}y)-v_b((\gamma'_v)^{-1}y)
+=\sum_{a=0}^{\varrho-1}\Phi_v\big((\gamma-\gamma')_{e_a,f_b}\big)
+  \frac{s_v(f_b)}{s_v(e_a)}\,v_a(y).</rh-d></p><div class="rhm-statement rhm-theorem" id="thm-fill-box" data-label="thm:fill-box"><p class="rhm-statement-head"><strong>Theorem 10.12</strong> <span class="rhm-statement-title">(Existence of box partitions and frame packing)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified and <rh-m>S</rh-m> an admissible filling datum.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Box partition:</em> Every <rh-m>c\in\mathrm{Cl}</rh-m> admits a measurable box partition
+  <rh-m>\omega_c\colon G_\infty\to[0,1]</rh-m>. Hence <rh-m>\beta_c=\tilde\beta_c\omega_c</rh-m> is measurable,
+  <rh-m>\sum_{u\in\sU_c(g)}\beta_c(u_\infty y)=1</rh-m>, and any <rh-m>y\in G_\infty</rh-m> with <rh-m>R(y_v)\le b^{6n+2}</rh-m> for
+  all <rh-m>v</rh-m> admits <rh-m>u\in\sU_c(g)</rh-m> with <rh-m>u_\infty y\in\mathcal{P}_{\mathrm{box}}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Frame packing:</em> Fix <rh-m>c\in\mathrm{Cl}</rh-m>, <rh-m>s\in\sG_{\mathrm r}</rh-m>, <rh-m>y,y'\in G_\infty</rh-m>,
+  <rh-m>x\in[0,\infty]</rh-m>, and <rh-m>(k_p,\gamma_p,\delta_p,w_p)_{p\in\alpha}</rh-m> (<rh-m>w_p\in[0,\infty]</rh-m>) with
+  <rh-m>p\mapsto(k_p,\delta_p)</rh-m> injective, such that whenever <rh-m>w_p\ne0</rh-m>: <rh-m>\gamma_p\in\cT(c,s,k_p)</rh-m>,
+  <rh-m>\delta_p^{-1}\gamma_p\in\sU_{k_p}(g)</rh-m>, <rh-m>(\gamma_p)_\infty^{-1}y\in\mathcal{P}_{\mathrm{box}}</rh-m>,
+  and <rh-m>w_p\le\beta_{k_p}((\delta_p)_\infty^{-1}y')x</rh-m>. If an <rh-m>\R</rh-m>-subspace
+  <rh-m>V\le\prod_v(\{0,\dots,\varrho\}\to\C^{I_{\mathfrak{s}}})</rh-m> contains <rh-m>F(p)-F(q)</rh-m> for all
+  <rh-m>w_p,w_q\ne0</rh-m> (where <rh-m>F(p):=(v_a((\gamma_p)_v^{-1}y_v))_{v,a}</rh-m>), then
+  <rh-m>\sum_{p\in\alpha}w_p\le b^{6n^2\dim_\R V}x</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:fill-box"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <em>Step 1 (upper-triangular reduction):</em> For any <rh-m>t\in\prod_v\sU(\C)</rh-m> and
+<rh-m>S_0\subset\{0,\dots,\varrho\}^2</rh-m>, we construct <rh-m>u\in\sU_c(g)</rh-m> with
+<rh-m>|(M_{t_vu_v})_{k',b'}|\le b^{60\varrho+91}</rh-m> for all <rh-m>v</rh-m> and <rh-m>(k',b')\in S_0</rh-m>. Induct on <rh-m>|S_0|</rh-m>
+by peeling off <rh-m>(k_1,b_1)\in S_0</rh-m> minimising <rh-m>k_1</rh-m> and letting <rh-m>w\in\sU_c(g)</rh-m> work for
+<rh-m>S_0\smallsetminus\{(k_1,b_1)\}</rh-m>. If <rh-m>b_1\le k_1</rh-m>, unitriangularity gives <rh-m>|(M_{t_vw_v})_{k_1,b_1}|\le1</rh-m>
+and <rh-m>u=w</rh-m> works. For <rh-m>k_1&lt;b_1\le\varrho</rh-m>, put <rh-m>r_v:=gN\,s_v(f_{b_1})/s_v(e_{k_1})=gN\kappa_v^{k_1-b_1}</rh-m>.
+By transference covering for <rh-m>\mathfrak{D}_{E/\Z}=(\varpi)</rh-m> <a class="rhm-lib" data-ref="lib:B20.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-4" title="(B20.4): Classical">(B20.4)</a>, pick <rh-m>x_0\in\cO_E</rh-m> with
+<rh-m>|(M_{t_vw_v})_{k_1,b_1}/r_v-\Phi_v(x_0)|\le(2f)^2|\Phi_v(\varpi)|</rh-m> at all <rh-m>v</rh-m>. Setting
+<rh-m>l_j=-x_0N\delta_{j,f_{b_1}}</rh-m> makes <rh-m>l_fB_c</rh-m> integral (its only nonzero entries are <rh-m>-x_0N</rh-m>, plus
+<rh-m>-x_0</rh-m> at <rh-m>x_{k_0}</rh-m> when <rh-m>b_1=\varrho</rh-m>), so Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(b) gives
+<rh-m>u_1\in\sU_c(g)</rh-m> with <rh-m>M_{(u_1)_v}=1-E_{k_1,b_1}(r_v\Phi_v(x_0))</rh-m>. Putting <rh-m>u=wu_1</rh-m> preserves all
+entries in rows <rh-m>\ge k_1</rh-m> except <rh-m>(k_1,b_1)</rh-m>, where
+<rh-m>|(M_{t_vw_vu_1})_{k_1,b_1}|\le gN|\kappa_v|^{k_1-b_1}(2f)^2|\Phi_v(\varpi)|\le b^{23+60n+2+1}\le b^{60\varrho+91}</rh-m>
+by (A2).</p>
+<p><em>Step 2 (construction of <rh-m>\omega_c</rh-m>):</em> The map <rh-m>\theta\colon\sU_c(g)\to\prod_v\GL_n(\C)</rh-m>,
+<rh-m>u\mapsto(M_{u_v})_v</rh-m>, has kernel <rh-m>\sU_c^0(g)</rh-m>, so <rh-m>Q:=\sU_c(g)/\sU_c^0(g)</rh-m> is countable and
+embeds via <rh-m>\bar\theta</rh-m>. Let <rh-m>I(y,q)\in\{0,1\}</rh-m> indicate
+<rh-m>\forall v,b,\,\|\sum_{a=0}^\varrho\bar\theta(q)_{v,ab}v_a(y_v)\|_2\le b^{60\varrho+92}R(y_v)</rh-m>
+(for <rh-m>q=[u]</rh-m>, the sum is <rh-m>v_b(u_v^{-1}y_v)</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a)). We check
+<rh-m>1\le\sum_{q\in Q}I(y,q)&lt;\infty</rh-m>: (i) picking <rh-m>t_v\in\sU(\C)</rh-m> with <rh-m>\|t_vy_v\|_{\mathrm{op}}\le R(y_v)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(b)) and applying Step 1 on <rh-m>\{0,\dots,\varrho\}^2</rh-m> gives
+<rh-m>u\in\sU_c(g)</rh-m> with <rh-m>\|v_b(u_v^{-1}y_v)\|_2\le nb^{60\varrho+91}R(y_v)\le b^{60\varrho+92}R(y_v)</rh-m>,
+so <rh-m>I(y,[u])=1</rh-m>; (ii) if <rh-m>I(y,[u])=1</rh-m>, applying <rh-m>y_v</rh-m> gives
+<rh-m>|(M_{u_v})_{ab}|\le\|y_v\|_{\mathrm{op}}b^{60\varrho+92}R(y_v)</rh-m>, which holds for only finitely
+many <rh-m>q\in Q</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(a). Thus
+<rh-m>\omega_c(y):=I(y,1)/\sum_{q\in Q}I(y,q)\in[0,1]</rh-m> is measurable, left <rh-m>\sU^0\mathsf{H}</rh-m>-invariant
+(Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a),(b)), and puts <rh-m>y_v\in\mathrm{Box}(\rho_{\mathrm{box}})</rh-m>
+whenever <rh-m>\omega_c(y)\ne0</rh-m> and <rh-m>R(y_v)\le b^{6n+2}</rh-m> (as <rh-m>b^{60\varrho+92+6n+2}\le b^{2n^2}=\rho_{\mathrm{box}}</rh-m>).
+Since <rh-m>I(u_\infty y,q)=I(y,[u]^{-1}q)</rh-m>, summing over <rh-m>\sU_c^0(g)</rh-m>-cosets verifies (iv) and the
+consequences for <rh-m>\beta_c</rh-m>.</p>
+<p>(b) Put <rh-m>A=\{p\in\alpha:w_p\ne0\}</rh-m>, <rh-m>\rho=\rho_{\mathrm{box}}</rh-m>, <rh-m>\varepsilon=(N\rho)^{-1}</rh-m>; fix
+<rh-m>p_0\in A</rh-m> (trivial if <rh-m>A=\emptyset</rh-m>), so <rh-m>\|F(p)-F(p_0)\|_\infty\le2\rho</rh-m> in <rh-m>V</rh-m>. We claim
+<rh-m>\|F(p)-F(q)\|_\infty&lt;\varepsilon\implies\gamma_pF=\gamma_qF</rh-m>. Set
+<rh-m>g_0=\gamma_p^{-1}\gamma_q\in\cT(k_p,1,k_q)</rh-m> and <rh-m>y_p=(\gamma_p)_\infty^{-1}y\in\mathcal{P}_{\mathrm{box}}</rh-m>;
+any <rh-m>z\in\cO_E</rh-m> with <rh-m>|\Phi_v(z)|&lt;1</rh-m> for all <rh-m>v</rh-m> vanishes by the product formula.
+(1) <em>Frame Gram:</em> <rh-m>Z(g_0)_{ba}-Z(1)_{ba}\in\cO_E</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d)) has
+modulus <rh-m>\le N\|v_b((y_p)_v)\|_2\|F(q)_{v,a}-F(p)_{v,a}\|_2&lt;N\rho\varepsilon=1</rh-m> by
+<a class="rhm-ref" data-ref="eq:fill-realgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-realgram" title="(10.2)">(10.2)</a> and <rh-m>|\kappa_v|\ge1</rh-m>, so <rh-m>Z(g_0)=Z(1)</rh-m>.
+(2) <em>Middle/<rh-m>e^*</rh-m>-rows:</em> <rh-m>Z(g_0)=Z(1)</rh-m> gives <rh-m>(g_0)_{e_a^*,f_b}=0</rh-m> and
+<rh-m>(g_0)_{z,f_b}=\delta_{z,f_b}</rh-m>; the <rh-m>(f_b,f_b)</rh-m>-entry of <rh-m>g_0^*J_{\mathrm r}g_0=J_{\mathrm r}</rh-m> then
+forces <rh-m>(g_0)_{x_i,f_b}=0</rh-m>, so <rh-m>g_0F=F</rh-m> below the <rh-m>e</rh-m>-rows.
+(3) <em>Top <rh-m>e</rh-m>-rows by downward induction:</em> Assuming <rh-m>(g_0-1)_{e_{a'},f_b}=0</rh-m> (<rh-m>a'&gt;a</rh-m>), pick
+<rh-m>w_v\in\sU(\C)</rh-m> with <rh-m>\|w_v(y_p)_v\|_{\mathrm{op}}\le b^{6n+2}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(b)).
+Applying <rh-m>w_v(y_p)_v</rh-m> to <a class="rhm-ref" data-ref="eq:fill-fvsub" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#eq-fill-fvsub" title="(10.4)">(10.4)</a> and reading the <rh-m>e_a</rh-m>-entry kills all <rh-m>a'&lt;a</rh-m>
+(unitriangularity of <rh-m>w_v</rh-m>), giving
+<rh-m>|\Phi_v((g_0-1)_{e_a,f_b})|\,|\kappa_v|^{a-b}\le b^{6n+2}\|F(q)_{v,b}-F(p)_{v,b}\|_2</rh-m>. Since
+<rh-m>(g_0-1)_{e_a,f_b}\in\cO_E</rh-m> and <rh-m>|\kappa_v|^{b-a}\le b^{23n}</rh-m>, its modulus is
+<rh-m>&lt;b^{29n+2}\varepsilon&lt;1</rh-m>, forcing <rh-m>(g_0-1)_{e_a,f_b}=0</rh-m>. Thus <rh-m>g_0F=F</rh-m>, proving the claim.</p>
+<p>Pick a maximal <rh-m>U\subset A</rh-m> on which <rh-m>p\mapsto\gamma_pF</rh-m> is injective; distinct points of <rh-m>U</rh-m> have
+<rh-m>\|F(p)-F(q)\|_\infty\ge\varepsilon</rh-m>, so packing <a class="rhm-lib" data-ref="lib:B17.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-1" title="(B17.1): New">(B17.1)</a> gives
+<rh-m>|U|\le(1+4\rho/\varepsilon)^{\dim_\R V}=(1+4N\rho^2)^{\dim_\R V}\le b^{6n^2\dim_\R V}</rh-m>. By
+Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(c)(i), it suffices to bound <rh-m>\sum_{q\in B}w_q\le x</rh-m> on any
+nonempty <rh-m>B\subset A</rh-m> where <rh-m>\gamma_qF</rh-m> is constant. Fixing <rh-m>p\in B</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d) gives <rh-m>k_q=k_p</rh-m> and <rh-m>\gamma_p^{-1}\gamma_q\in\sU_{k_p}^0(g)</rh-m>,
+so <rh-m>q\mapsto\delta_q^{-1}\gamma_p\in\sU_{k_p}(g)</rh-m> is injective on <rh-m>B</rh-m>, giving
+<rh-m>\sum_{q\in B}w_q\le x\sum_{u\in\sU_{k_p}(g)}\beta_{k_p}(u_\infty(\gamma_p)_\infty^{-1}y')=x</rh-m>
+by (a).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

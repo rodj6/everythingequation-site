@@ -1,0 +1,813 @@
+<p>We condense the verified literature derivation and convention dictionary for
+spherical and character-avatar Galois compatibility (§<a class="rhm-ref" data-ref="sec:exchange2" href="/riemann-hypothesis/reader/12-squares-row-ladders-crude-rows-label-rigidity-and-good-form-transfer" title="Squares, row ladders, crude rows, label rigidity, and good-form transfer">12</a>,
+§<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>), plus the published foundations for the simple trace
+formula, tame compatibility, Taylor–Wiles operators, and weight congruences.</p><div class="rhm-statement rhm-definition" id="def-appA-galrep-dict" data-label="def:appA-galrep-dict"><p class="rhm-statement-head"><strong>Definition A.24</strong> <span class="rhm-statement-title">(Conventions and dictionary for Galois compatibility)</span></p><div class="rhm-statement-body"><p>Fix a prime <rh-m>\ell</rh-m>, an algebraic closure <rh-m>\Qlb</rh-m> of <rh-m>\Q_\ell</rh-m> with completion
+<rh-m>\Cl</rh-m>, a field isomorphism <rh-m>\iota\colon\C\xrightarrow{\sim}\Qlb</rh-m> with inverse
+<rh-m>\imath=\iota^{-1}</rh-m>, and an algebraic closure <rh-m>\Omega=\overline\Q</rh-m> with
+<rh-m>G_K=\Gal(\Omega/K)</rh-m>. Let <rh-m>E\subset\Omega</rh-m> be a CM field with CM type
+<rh-m>(\Phi_v)_{v\mid\infty}</rh-m>, complex conjugation <rh-m>c</rh-m>, and maximal totally real
+subfield <rh-m>E^+</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Stably unramified CM fields:</em> <rh-m>E</rh-m> is <em>stably unramified</em>
+  if <rh-m>E</rh-m> contains a primitive <rh-m>5040</rh-m>-th root of unity.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Geometric reciprocity and Frobenius:</em> for a non-archimedean
+  local field <rh-m>K</rh-m> with uniformiser <rh-m>\varpi_K</rh-m> and residue cardinality <rh-m>q_K</rh-m>,
+  let <rh-m>r_K</rh-m> denote the classical <em>arithmetic</em> reciprocity map of
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, Ch. XI §3, XIII §4]. Our local Artin map is the
+  <em>geometric</em> normalisation <rh-m>\mathrm{Art}_K:=r_K^{-1}</rh-m>, sending <rh-m>\varpi_K</rh-m>
+  to a geometric Frobenius <rh-m>\mathrm{Frob}_K</rh-m> (matching [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, §1],
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-TY07">TY07</a>, §1]). The <rh-m>\ell</rh-m>-adic cyclotomic character
+  <rh-m>\varepsilon\colon G_\Q\to\Z_\ell^\times</rh-m> satisfies
+  <rh-m>\varepsilon\circ\mathrm{Art}_K=|\cdot|_K</rh-m> when <rh-m>K</rh-m> has residue
+  characteristic <rh-m>\neq\ell</rh-m>, and <rh-m>\varepsilon(\mathrm{Art}_{\Q_\ell}(u))=u</rh-m> for
+  <rh-m>u\in\Z_\ell^\times</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Hodge–Tate numbers and Weil–Deligne Frobenius:</em> for a
+  de Rham representation <rh-m>W</rh-m> of <rh-m>G_K</rh-m> (<rh-m>K/\Q_\ell</rh-m> finite) over <rh-m>\Qlb</rh-m> and
+  <rh-m>\tau\colon K\to\Qlb</rh-m>, <rh-m>\mathrm{HT}_\tau(W)</rh-m> is the multiset in which <rh-m>i\in\Z</rh-m>
+  occurs with multiplicity <rh-m>\dim_{\Qlb}(W\otimes_{\tau,K}\widehat{\overline K}(i))^{G_K}</rh-m>
+  (as in [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, §1], so <rh-m>\mathrm{HT}(\varepsilon)=\{-1\}</rh-m>). For a
+  potentially semistable representation <rh-m>\rho</rh-m> of <rh-m>G_K</rh-m>, <rh-m>\mathrm{WD}(\rho)</rh-m> is
+  Fontaine’s Weil–Deligne representation on <rh-m>D_{\mathrm{pst}}(\rho)</rh-m>
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-TY07">TY07</a>, §1]: <rh-m>s\in W_K</rh-m> acting on the residue field by
+  <rh-m>x\mapsto x^{\ell^{a(s)}}</rh-m> acts via <rh-m>(s\otimes\rho(s))\circ\varphi^{-a(s)}</rh-m>;
+  in particular, for crystalline <rh-m>\rho</rh-m> and geometric Frobenius <rh-m>s</rh-m>
+  (<rh-m>a(s)=-f_K</rh-m>), <rh-m>\mathrm{WD}(\rho)(s)=\varphi^{f_K}</rh-m> on <rh-m>D_{\mathrm{cris}}(\rho)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Definite unitary group, weights, and Hecke polynomials:</em> let
+  <rh-m>G=\U(I_N)</rh-m> over <rh-m>E^+</rh-m> with <rh-m>K_0=G(\A_{E^+,f})\cap\GL_N(\Ohat_E)</rh-m> and local
+  factor <rh-m>K_w=G(\cO_{E^+,v})</rh-m>. At a split place <rh-m>v=w\bar w</rh-m>, projection to the
+  <rh-m>w</rh-m>-component gives <rh-m>\iota_w\colon G(E^+_v)\xrightarrow{\sim}\GL_N(E_w)</rh-m> with
+  <rh-m>K_w=\iota_w^{-1}(\GL_N(\cO_w))</rh-m>. A weight <rh-m>\kappa=(\kappa_1,\kappa_2)</rh-m> gives
+  dominant weights <rh-m>\lambda_{v,j}=\kappa_2(v)+\sum_{j\le h&lt;N}\kappa_1(v,h)</rh-m>
+  (<rh-m>1\le j\le N</rh-m>) and the space <rh-m>S_\kappa</rh-m> of smooth functions
+  <rh-m>f\colon G(\A_{E^+,f})\to W_\kappa=\bigotimes_v W_{\lambda_v}</rh-m> with
+  <rh-m>f(\gamma g)=(\bigotimes_v W_{\lambda_v}(\bar\Phi_v(\gamma)))f(g)</rh-m> for
+  <rh-m>\gamma\in G(E^+)</rh-m>. For split <rh-m>w</rh-m> and <rh-m>0\le j\le N</rh-m>, <rh-m>T_{w,j}</rh-m> is the sum of
+  right translations over <rh-m>D_j/\GL_N(\cO_w)</rh-m>, where
+  <rh-m>D_j=\GL_N(\cO_w)\diag(\varpi_w I_j,I_{N-j})\GL_N(\cO_w)</rh-m>; if <rh-m>f</rh-m> is
+  spherical at <rh-m>w</rh-m> with <rh-m>T_{w,j}f=t_jf</rh-m>, its Hecke polynomial is
+  <rh-m>Q_w(f)=\sum_{j=0}^N(-1)^j q_w^{j(j-1)/2}t_j X^{N-j}</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Attachment and local Galois predicates:</em> <rh-m>f\in S_\kappa\setminus\{0\}</rh-m>
+  is an <em>eigenform</em> for <rh-m>P</rh-m> if for almost all prime-norm <rh-m>w</rh-m>, <rh-m>w</rh-m> is split
+  with Hecke polynomial <rh-m>P(w)</rh-m>. A continuous <rh-m>r\colon G_E\to\GL_N(\Qlb)</rh-m> is
+  <em>attached</em> to <rh-m>P</rh-m> if <rh-m>(x,y)\mapsto\tr(xy)</rh-m> on <rh-m>\Span_{\Qlb}r(G_E)</rh-m> is
+  nondegenerate and for every <rh-m>\eta&gt;0</rh-m>, for <rh-m>\mathcal{F}_{\mathrm{Frob}}</rh-m>-almost all
+  <rh-m>(w,\mathcal{A},s)</rh-m>, all coefficients of <rh-m>\mathrm{charpoly}(r(s))-\iota P(w)</rh-m>
+  have norm <rh-m>\le\eta</rh-m>. For <rh-m>\mathcal{A}\mid w</rh-m> of <rh-m>\Omega</rh-m> (decomposition
+  <rh-m>D_{\mathcal{A}}</rh-m>, inertia <rh-m>I_{\mathcal{A}}</rh-m>): <rh-m>\mathrm{Good}(r,\mathcal{A})</rh-m>
+  means unramified (<rh-m>w\nmid\ell</rh-m>) or crystalline (<rh-m>w\mid\ell</rh-m>);
+  <rh-m>\mathrm{FT}(r,\mathcal{A})</rh-m> means open-subgroup trivial on
+  <rh-m>I_{\mathcal{A}}</rh-m> (<rh-m>w\nmid\ell</rh-m>) or potentially crystalline (<rh-m>w\mid\ell</rh-m>);
+  <rh-m>\mathrm{Jumps}(r,\mathcal{A},J)</rh-m> records jumps <rh-m>J(\imath\circ\tau)</rh-m>; and
+  <rh-m>\mathrm{Kills}(r,\mathcal{A},s,Q)</rh-m> means <rh-m>Q(r(s))=0</rh-m> (<rh-m>w\nmid\ell</rh-m>) or
+  <rh-m>Q(\beta_{s,k})=0</rh-m> on <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m> for the
+  indicated <rh-m>s</rh-m> whenever <rh-m>(s,k)</rh-m> is a Weil pair (<rh-m>w\mid\ell</rh-m>, i.e. <rh-m>s\in W_{E_w}\le D_{\mathcal{A}}</rh-m> and
+  <rh-m>k=-a(s)\in\Z_{\ge0}</rh-m>, with <rh-m>r|_{D_{\mathcal{A}}}</rh-m> potentially crystalline), where <rh-m>B_{\mathrm{cris}}=B_{\max}</rh-m>,
+  <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}}):=\varinjlim_{L/E_w\text{ finite}}(B_{\mathrm{cris}}\otimes_{\Q_\ell}T)^{G_L}</rh-m>
+  (<rh-m>T:=\Qlb^N</rh-m>), and
+  <rh-m>\beta_{s,k}:=\varphi^k\circ(s\otimes r(s))|_{D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})}</rh-m>
+  is the <rh-m>\Q_\ell^{\mathrm{ur}}\otimes_{\Q_\ell}\Qlb</rh-m>-linear Weil–Deligne
+  operator (not the semilinear action on <rh-m>B_{\mathrm{cris}}\otimes_{\Q_\ell}T</rh-m>).</p></div></li><li><span class="rhm-item-label">(f)</span> <div class="rhm-item-body"><p><em>Algebraic Hecke characters and avatars:</em> <rh-m>\theta=(\theta_f,n)</rh-m>
+  consists of locally constant <rh-m>\theta_f\colon\A_{E,f}^\times\to\C^\times</rh-m> and
+  <rh-m>n\in\Z^{\Hom(E,\C)}</rh-m> with <rh-m>\theta_f(x)=\prod_\sigma\sigma(x)^{-n_\sigma}</rh-m>
+  (<rh-m>x\in E^\times</rh-m>), giving <rh-m>\chi_\theta=\theta_f\chi_\infty</rh-m>
+  (<rh-m>\chi_\infty(z)=\prod_\sigma\sigma(z)^{n_\sigma}</rh-m>). Its <rh-m>\ell</rh-m>-adic avatar
+  <rh-m>\psi_\theta\colon G_E\to\Qlb^\times</rh-m> is the unique continuous character with
+  <rh-d>\psi_\theta(\mathrm{Art}(x))=\iota(\theta_f(x))\prod_{\sigma\in\Hom(E,\C)}(\iota\circ\sigma)(x_\ell)^{n_\sigma}
+  \qquad(x\in\A_{E,f}^\times).</rh-d></p></div></li></ul></div></div><div class="rhm-statement rhm-lemma" id="lem-appA-unram" data-label="lem:appA-unram"><p class="rhm-statement-head"><strong>Lemma A.25</strong> <span class="rhm-statement-title">(Convention bridges and hypotheses for stably unramified CM fields)</span></p><div class="rhm-statement-body"><p>Under Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Stably unramified fields:</em> if <rh-m>\zeta_{5040}\in E</rh-m>, then
+  <rh-m>E/E^+</rh-m> is unramified at all finite places, <rh-m>[E^+:\Q]\ge576</rh-m>, every finite
+  place <rh-m>w</rh-m> of prime norm <rh-m>q_w</rh-m> is split, and for every <rh-m>w\mid v</rh-m>, <rh-m>G=\U(I_N)</rh-m>
+  is quasi-split at <rh-m>v</rh-m> with hyperspecial maximal compact <rh-m>K_w</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Reciprocity, jumps, and Frobenius:</em> the local Artin map satisfies <rh-m>\mathrm{Art}_w=r_w^{-1}</rh-m>
+  (compatible with global <rh-m>\mathrm{Art}</rh-m> on <rh-m>x_w</rh-m>). For Hodge–Tate <rh-m>T</rh-m>,
+  <rh-m>\mathrm{jump}(T,\gamma,u)</rh-m> equals the multiplicity of <rh-m>u</rh-m> in <rh-m>\mathrm{HT}_\tau(T)</rh-m>
+  (<rh-m>\gamma\circ\tau=(K\subset\Cl)</rh-m>), so <rh-m>\mathrm{Jumps}(r,\mathcal{A},J)</rh-m>
+  is equivalent to <rh-m>\mathrm{HT}_\tau(r|_{D_{\mathcal{A}}})=J(\imath\circ\tau)</rh-m>.
+  For <rh-m>w\mid\ell</rh-m> (residue degree <rh-m>f_w</rh-m>, maximal unramified subfield
+  <rh-m>E_{w,0}\subset E_w</rh-m>), <rh-m>(s,k)</rh-m> is a Weil pair with <rh-m>k=f_w</rh-m> when <rh-m>s</rh-m> is
+  geometric Frobenius and <rh-m>k=0</rh-m> when <rh-m>s\in I_{\mathcal{A}}</rh-m>, and <rh-m>\beta_{s,k}=\mathrm{WD}(r|_{D_{\mathcal{A}}})(s)</rh-m>
+  is <rh-m>\Q_\ell^{\mathrm{ur}}\otimes_{\Q_\ell}\Qlb</rh-m>-linear on
+  <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m>; when <rh-m>r|_{D_{\mathcal{A}}}</rh-m> is
+  crystalline and <rh-m>s</rh-m> is geometric Frobenius,
+  <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})=\Q_\ell^{\mathrm{ur}}\otimes_{E_{w,0}}D_{\mathrm{cris}}(r|_{D_{\mathcal{A}}})</rh-m>
+  and <rh-m>\beta_{s,f_w}=\mathrm{id}_{\Q_\ell^{\mathrm{ur}}}\otimes_{E_{w,0}}\varphi^{f_w}</rh-m>
+  (restricting to <rh-m>\varphi^{f_w}</rh-m> on <rh-m>D_{\mathrm{cris}}(r|_{D_{\mathcal{A}}})</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Archimedean type and Satake parameters:</em> <rh-m>S_\kappa</rh-m> decomposes
+  into irreducible <rh-m>G(\A_{E^+,f})</rh-m>-representations; if <rh-m>0\neq f\in S_\kappa</rh-m>
+  projects nontrivially to <rh-m>\pi_f</rh-m>, then <rh-m>\pi=\pi_\infty\otimes\pi_f</rh-m> is
+  discrete automorphic on <rh-m>G(\A_{E^+})</rh-m> with
+  <rh-m>\pi_\infty\cong\bigotimes_v(W_{\lambda_v}\circ\Phi_v)|_{G(E^+_v)}</rh-m>. For
+  unramified <rh-m>\pi_w</rh-m> of <rh-m>\GL_N(E_w)</rh-m> with Satake parameters <rh-m>\alpha_1,\dots,\alpha_N</rh-m>,
+  <rh-m>T_{w,j}</rh-m> acts on <rh-m>\pi_w^{\GL_N(\cO_w)}</rh-m> by <rh-m>t_j=q_w^{j(N-j)/2}e_j(\alpha)</rh-m>,
+  and with the Harris–Taylor local Langlands correspondence <rh-m>\mathrm{rec}</rh-m>
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-HT01">HT01</a>],
+  <rh-d>\mathrm{charpoly}\Bigl(\mathrm{rec}\bigl(\pi_w\otimes|\det|^{(1-N)/2}\bigr)(\mathrm{Art}_w\varpi_w)\Bigr)
+  =\sum_{j=0}^N(-1)^j q_w^{j(j-1)/2}t_j X^{N-j}.</rh-d></p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Semisimplicity and uniqueness:</em> for <rh-m>r\colon\Gamma\to\GL_N(\Qlb)</rh-m>,
+  <rh-m>(x,y)\mapsto\tr(xy)</rh-m> on <rh-m>\Span_{\Qlb}r(\Gamma)</rh-m> is nondegenerate iff <rh-m>r</rh-m> is
+  semisimple. Any two <rh-m>r,r'</rh-m> attached to <rh-m>P</rh-m> are conjugate in <rh-m>\GL_N(\Qlb)</rh-m>
+  (discharging trace-equality conjugacy in Appendix <a class="rhm-ref" data-ref="app:libinputs" href="/riemann-hypothesis/reader/b-library-inputs-register-and-auxiliary-proofs" title="Library inputs register and auxiliary proofs">B</a> (B38)).</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:appA-unram"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Since <rh-m>5040=2^4\cdot3^2\cdot5\cdot7</rh-m>, for each prime power <rh-m>p^a\parallel5040</rh-m>
+the inertia group of <rh-m>p</rh-m> in <rh-m>\Gal(\Q(\zeta_{5040})/\Q)=(\Z/5040\Z)^\times</rh-m>
+consists of classes <rh-m>\equiv1\pmod{5040/p^a}</rh-m>, which never contains <rh-m>-1</rh-m> since
+<rh-m>5040/p^a&gt;2</rh-m>; thus <rh-m>\Q(\zeta_{5040})/\Q(\zeta_{5040})^+</rh-m> and its base change
+<rh-m>E/E^+</rh-m> are unramified at all finite places, and
+<rh-m>[E^+:\Q]\ge\frac12\varphi(5040)=576</rh-m>. An inert place has square norm
+<rh-m>q_w=q_v^2</rh-m>, so prime <rh-m>q_w</rh-m> forces <rh-m>w</rh-m> split. At split <rh-m>v</rh-m>,
+<rh-m>G(E^+_v)\cong\GL_N(E_w)</rh-m> and <rh-m>K_w\cong\GL_N(\cO_w)</rh-m>; at inert unramified <rh-m>v</rh-m>,
+<rh-m>\cO_w^N</rh-m> is a self-dual Hermitian lattice for <rh-m>I_N</rh-m>, so <rh-m>K_w</rh-m> is hyperspecial
+and <rh-m>G</rh-m> is quasi-split.</p>
+<p>(b) Under our local Artin normalisation,
+<rh-m>\chi(\mathrm{Art}_w(x))=-\mathrm{inv}(\bar x\cup\delta\chi)</rh-m> for all
+continuous characters <rh-m>\chi\colon D_{\mathcal{A}}\to\Q/\Z</rh-m>, whereas
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, Ch. XI, §3] gives <rh-m>+\mathrm{inv}(\bar x\cup\delta\chi)</rh-m>
+for <rh-m>r_w</rh-m>, forcing <rh-m>\mathrm{Art}_w=r_w^{-1}</rh-m>. For jumps, <rh-m>\gamma</rh-m>-semilinear
+maps <rh-m>T\to\Cl</rh-m> satisfying <rh-m>f(\rho(g)x)=\varepsilon(g)^{-u}g(f(x))</rh-m> near <rh-m>1</rh-m>
+correspond to locally equivariant maps <rh-m>T\otimes_\gamma\Cl\to\Cl(-u)</rh-m>; writing
+<rh-m>T\otimes_\gamma\Cl\cong\bigoplus_i\Cl(-h_i)</rh-m> (<rh-m>\{h_i\}=\mathrm{HT}_\tau(T)</rh-m>)
+and applying Tate vanishing (Proposition <a class="rhm-ref" data-ref="prop:appA-tatesen" href="/riemann-hypothesis/reader/a-6-p-adic-hodge-theory-and-bloch-kato-local-conditions#prop-appA-tatesen" title="Proposition A.37: Tate–Sen vanishing for twists of C_p">A.37</a>) gives
+dimension <rh-m>\#\{i:h_i=u\}</rh-m>. For <rh-m>w\mid\ell</rh-m> and a Weil pair <rh-m>(s,k)</rh-m>, we have
+<rh-m>a(s)=-k</rh-m> (<rh-m>s|_{\Q_\ell^{\mathrm{ur}}}=\varphi^{-k}</rh-m>) and <rh-m>\varphi</rh-m> commutes
+with <rh-m>s\otimes r(s)</rh-m> while fixing <rh-m>\Qlb</rh-m>, so on
+<rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m> the operator
+<rh-m>\beta_{s,k}=\varphi^k\circ(s\otimes r(s))=(s\otimes r(s))\circ\varphi^{-a(s)}=\mathrm{WD}(r|_{D_{\mathcal{A}}})(s)</rh-m>
+is <rh-m>\Q_\ell^{\mathrm{ur}}\otimes_{\Q_\ell}\Qlb</rh-m>-linear
+(Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(c),(e)). If <rh-m>r|_{D_{\mathcal{A}}}</rh-m> is
+crystalline, for every finite <rh-m>L/E_w</rh-m> the crystalline comparison isomorphism
+ensures that <rh-m>L_0\otimes_{E_{w,0}}D_{\mathrm{cris}}(r|_{D_{\mathcal{A}}})\to D_{\mathrm{cris}}(r|_{G_L})</rh-m>
+is injective (a basis over <rh-m>E_{w,0}\otimes_{\Q_\ell}F_0</rh-m> stays independent over
+<rh-m>B_{\mathrm{cris}}\otimes_{\Q_\ell}F_0</rh-m> for any finite coefficient field <rh-m>F_0\subset\Qlb</rh-m>),
+and comparing componentwise <rh-m>F_0</rh-m>-dimensions (each equal to <rh-m>N</rh-m>) yields
+<rh-m>D_{\mathrm{cris}}(r|_{G_L})=L_0\otimes_{E_{w,0}}D_{\mathrm{cris}}(r|_{D_{\mathcal{A}}})</rh-m>,
+hence <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})=\Q_\ell^{\mathrm{ur}}\otimes_{E_{w,0}}D_{\mathrm{cris}}(r|_{D_{\mathcal{A}}})</rh-m>; a
+geometric Frobenius <rh-m>s</rh-m> (<rh-m>k=f_w</rh-m>) fixes <rh-m>D_{\mathrm{cris}}(r|_{D_{\mathcal{A}}})</rh-m>
+and acts as <rh-m>\varphi^{-f_w}</rh-m> on <rh-m>\Q_\ell^{\mathrm{ur}}</rh-m>, yielding
+<rh-m>\beta_{s,f_w}=\mathrm{id}_{\Q_\ell^{\mathrm{ur}}}\otimes_{E_{w,0}}\varphi^{f_w}</rh-m>.</p>
+<p>(c) Compactness of <rh-m>G(E^+\otimes\R)</rh-m> makes <rh-m>G(E^+)\backslash G(\A_{E^+,f})</rh-m>
+compact and each level space <rh-m>S_\kappa^K</rh-m> finite-dimensional (so
+<rh-m>S_\kappa=\bigcup_K S_\kappa^K</rh-m> is admissible). Integrating a
+<rh-m>G(E^+\otimes\R)</rh-m>-invariant Hermitian inner product on <rh-m>W_\kappa</rh-m> over
+<rh-m>G(E^+)\backslash G(\A_{E^+,f})</rh-m> gives a positive-definite
+<rh-m>G(\A_{E^+,f})</rh-m>-invariant (unitary) Petersson pairing on the smooth union
+<rh-m>S_\kappa</rh-m>. For any <rh-m>G(\A_{E^+,f})</rh-m>-invariant subspace <rh-m>V\le S_\kappa</rh-m>,
+self-adjointness of <rh-m>K</rh-m>-averaging gives <rh-m>S_\kappa^K=V^K\oplus(V^\perp)^K</rh-m>
+for every compact open <rh-m>K</rh-m>, hence <rh-m>S_\kappa=V\oplus V^\perp</rh-m>; inducting on
+<rh-m>\dim(\C[G(\A_{E^+,f})]f)^K&lt;\infty</rh-m> (<rh-m>0\neq f\in S_\kappa^K</rh-m>) splits every
+cyclic submodule into irreducibles, so <rh-m>S_\kappa</rh-m> is semisimple (and each
+<rh-m>S_\kappa^K</rh-m> is semisimple under its Hecke algebra). For <rh-m>\mu\in W_\kappa^\vee</rh-m>,
+<rh-m>\varphi_\mu(g_\infty g_f)=\mu(\rho_W(g_\infty)^{-1}f(g_f))</rh-m> is left
+<rh-m>G(E^+)</rh-m>-invariant and intertwines <rh-m>W_\kappa^\vee</rh-m> with right translation by
+<rh-m>G(E^+\otimes\R)</rh-m>; on <rh-m>\U(N)(\R)</rh-m>, <rh-m>\bar\Phi_v(g)=\Phi_v(g)^{-\mathsf T}</rh-m> gives
+<rh-m>(W_\lambda\circ\bar\Phi_v)^\vee\cong W_\lambda\circ\Phi_v</rh-m>. On the spherical
+vector <rh-m>\phi(bk)=\delta_B^{1/2}(b)\chi(b)</rh-m> of normalised induction, Hermite
+normal form parametrises <rh-m>D_j/\GL_N(\cO_w)</rh-m> by upper-triangular matrices with
+diagonal <rh-m>\diag(\varpi_w^{e_i})</rh-m> (<rh-m>|S|=j</rh-m>, <rh-m>S=\{i:e_i=1\}</rh-m>) and
+<rh-m>q_w^{\#\{i&lt;k:\,i\in S,\,k\notin S\}}</rh-m> choices of off-diagonal entries in
+<rh-m>\cO_w/\varpi_w</rh-m>, yielding <rh-m>t_j=q_w^{j(N-j)/2}e_j(\alpha)</rh-m>. Under
+<rh-m>\mathrm{rec}(\pi_w\otimes|\det|^{(1-N)/2})</rh-m>, the Frobenius eigenvalues are
+<rh-m>\beta_i=q_w^{(N-1)/2}\alpha_i</rh-m>, giving
+<rh-m>e_j(\beta)=q_w^{j(N-1)/2}q_w^{-j(N-j)/2}t_j=q_w^{j(j-1)/2}t_j</rh-m>.</p>
+<p>(d) Let <rh-m>\mathcal{A}=\Span_{\Qlb}r(\Gamma)\subset M_N(\Qlb)</rh-m>. Every element of
+the Jacobson radical <rh-m>J(\mathcal{A})</rh-m> is nilpotent and trace-orthogonal to
+<rh-m>\mathcal{A}</rh-m>; conversely, if <rh-m>r\cong\bigoplus_i S_i^{m_i}</rh-m> is semisimple,
+<rh-m>\mathcal{A}\cong\prod_i\End(S_i)</rh-m> and <rh-m>\tr(xy)=\sum_i m_i\tr_{S_i}(x_iy_i)</rh-m> is
+nondegenerate in characteristic <rh-m>0</rh-m>. If <rh-m>r</rh-m> and <rh-m>r'</rh-m> are both attached to <rh-m>P</rh-m>,
+continuity of <rh-m>\tr r-\tr r'</rh-m> and Chebotarev density
+(Proposition <a class="rhm-ref" data-ref="prop:appA-chebotarev" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-chebotarev" title="Proposition A.18: Chebotarev density theorem, existence form">A.18</a>) force <rh-m>\tr r=\tr r'</rh-m> on <rh-m>G_E</rh-m>, and
+Brauer–Nesbitt in characteristic <rh-m>0</rh-m> yields <rh-m>r\cong r'</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-appA-spherical" data-label="thm:appA-spherical"><p class="rhm-statement-head"><strong>Theorem A.26</strong> <span class="rhm-statement-title">(Spherical local–global Galois compatibility; former specialist-list item SP-2, closed)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be a stably unramified CM field, <rh-m>N\ge1</rh-m>, <rh-m>w</rh-m> a finite place of <rh-m>E</rh-m>,
+and <rh-m>f\in S_\kappa</rh-m> an eigenform for <rh-m>P</rh-m>. Then, unconditionally (the
+automorphic input is [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, Cor. 5.3], and every Galois-side input is a
+published theorem valid for every prime <rh-m>\ell</rh-m>, including <rh-m>\ell=2</rh-m>):</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(E)</span> <div class="rhm-item-body"><p>There exists a continuous semisimple representation
+  <rh-m>r\colon G_E\to\GL_N(\Qlb)</rh-m> attached to <rh-m>P</rh-m>.</p></div></li><li><span class="rhm-item-label">(L)</span> <div class="rhm-item-body"><p>For every <rh-m>r</rh-m> attached to <rh-m>P</rh-m>, if <rh-m>f</rh-m> is spherical at <rh-m>w</rh-m>, then for
+  every valuation ring <rh-m>\mathcal{A}\mid w</rh-m> of <rh-m>\Omega</rh-m>:
+  <rh-m>\mathrm{Good}(r,\mathcal{A})</rh-m> holds; if <rh-m>w\mid\ell</rh-m>,
+  <rh-m>\mathrm{Jumps}(r,\mathcal{A},J)</rh-m> holds with jumps
+  <rh-d>J(\Phi_v)=\{j-1-\lambda_{v,j}:1\le j\le N\},
+  \qquad
+  J(\bar\Phi_v)=\{\lambda_{v,j}+N-j:1\le j\le N\}</rh-d>
+  (for <rh-m>w\nmid\ell</rh-m> the <rh-m>\mathrm{Jumps}</rh-m> clause is vacuous); and if <rh-m>w</rh-m> is split
+  with Hecke polynomial <rh-m>Q</rh-m> at <rh-m>w</rh-m>, then <rh-m>\mathrm{Kills}(r,\mathcal{A},s,\iota Q)</rh-m>
+  holds for every geometric Frobenius <rh-m>s</rh-m> at <rh-m>\mathcal{A}</rh-m>, and moreover
+  <rh-m>\mathrm{charpoly}(r(s))=\iota Q</rh-m> for every such <rh-m>s</rh-m> when <rh-m>w\nmid\ell</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:appA-spherical"><p class="rhm-proof-head"><em>Bridge from [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MW89">MW89</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-JS81">JS81</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>].</em></p><p>Choose an irreducible constituent <rh-m>\pi=\pi_\infty\otimes\pi_f</rh-m> of <rh-m>S_\kappa</rh-m> on
+which <rh-m>f_\pi\neq0</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(c)); it shares the Hecke
+eigenvalues of <rh-m>f</rh-m> wherever <rh-m>f</rh-m> is spherical. Because <rh-m>[E^+:\Q]\ge576\ge2</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(a)) and <rh-m>G(E^+\otimes\R)</rh-m> is compact, <rh-m>\pi_\infty</rh-m>
+is a discrete series and condition <rh-m>(*)</rh-m> of [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, §5.1] holds
+automatically (as noted there for compact <rh-m>U_\infty</rh-m>). Hence
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, Cor. 5.3], which imposes no ramification hypothesis on the group
+or on <rh-m>\pi</rh-m> at finite places (and for which the later classification
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Mok15">Mok15</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-KMSW14">KMSW14</a>] is not needed), gives a partition
+<rh-m>N=n_1+\cdots+n_r</rh-m> and discrete automorphic representations <rh-m>\Pi_i</rh-m>
+of <rh-m>\GL_{n_i}(\A_E)</rh-m> that are <rh-m>\theta_{n_i}</rh-m>-invariant, i.e. <rh-m>\Pi_i^\vee\cong\Pi_i\circ c</rh-m>, such that
+<rh-m>\Pi=\Pi_1\boxplus\cdots\boxplus\Pi_r</rh-m> is a weak base change of <rh-m>\pi</rh-m>, matching
+local base change at all unramified or split finite places
+(<rh-m>\Pi_w\cong\pi_v\circ\iota_w^{-1}</rh-m> at every split <rh-m>v=w\bar w</rh-m>, ramified or not,
+cf. [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Gue11">Gue11</a>, §2]; spherical <rh-m>\Pi_w</rh-m> at hyperspecial spherical <rh-m>\pi_v</rh-m>),
+with cohomological archimedean components and matching archimedean
+infinitesimal characters (this part of [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, Cor. 5.3] does not require
+the <rh-m>\Pi_i</rh-m> to be cuspidal):
+<rh-d>\mathrm{IC}_{\Phi_v}(\Pi)=\{\lambda_{v,j}+\tfrac{N+1}{2}-j\}_{j=1}^N,
+\qquad
+\mathrm{IC}_{\bar\Phi_v}(\Pi)=\{-(\lambda_{v,j}+\tfrac{N+1}{2}-j)\}_{j=1}^N.</rh-d>
+By Mœglin–Waldspurger [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MW89">MW89</a>, Intro. Théorème, p. 606], each
+<rh-m>\Pi_i=\mathrm{MW}(\sigma_i,b_i)</rh-m> for a unitary cuspidal automorphic
+representation <rh-m>\sigma_i</rh-m> of <rh-m>\GL_{m_i}(\A_E)</rh-m> (<rh-m>m_ib_i=n_i</rh-m>), unique by
+Jacquet–Shalika [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-JS81">JS81</a>, Thm. 4.4]; since
+<rh-m>\mathrm{MW}(\sigma,b)^\vee\cong\mathrm{MW}(\sigma^\vee,b)</rh-m> and
+<rh-m>\mathrm{MW}(\sigma,b)\circ c\cong\mathrm{MW}(\sigma\circ c,b)</rh-m>, this uniqueness
+and <rh-m>\Pi_i^\vee\cong\Pi_i\circ c</rh-m> give <rh-m>\sigma_i^c\cong\sigma_i^\vee</rh-m>. Set
+<rh-m>c_i:=\frac{m_i+b_i-N-1}{2}</rh-m> and <rh-m>\sigma_i':=\sigma_i\otimes|\det|_E^{c_i}</rh-m>.
+Since the entries of <rh-m>\mathrm{IC}_\tau(\Pi)</rh-m> are distinct in <rh-m>\Z+\frac{N-1}{2}</rh-m>
+and <rh-m>\mathrm{IC}_\tau(\Pi_i)=\bigcup_{j=0}^{b_i-1}(\mathrm{IC}_\tau(\sigma_i)+\frac{b_i-1}{2}-j)</rh-m>,
+each <rh-m>\sigma_i'</rh-m> is regular algebraic, and
+<rh-m>(\sigma_i')^c\cong(\sigma_i')^\vee\otimes(\chi_i\circ\Nm_{E/E^+}\circ\det)</rh-m>
+for <rh-m>\chi_i=|\cdot|_{E^+}^{2c_i}\delta_{E/E^+}^{m_i}</rh-m> satisfying
+<rh-m>\chi_{i,v}(-1)=(-1)^{m_i}</rh-m> at every real place <rh-m>v</rh-m>, which is exactly the
+sign condition <rh-m>\chi_v(-1)=(-1)^n</rh-m> (<rh-m>n=m_i</rh-m>) imposed on polarised pairs over
+imaginary CM fields in [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, §2.1]. Hence each <rh-m>(\sigma_i',\chi_i)</rh-m>
+is a regular algebraic, cuspidal, polarised automorphic representation, and
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1] (stated for an arbitrary rational prime <rh-m>\ell</rh-m>, so
+<rh-m>\ell=2</rh-m> is included) attaches a continuous semisimple Galois
+representation <rh-m>r_{\ell,\imath}(\sigma_i')\colon G_E\to\GL_{m_i}(\Qlb)</rh-m>; define
+<rh-d>\rho_\pi:=\bigoplus_{i=1}^r\bigoplus_{j=0}^{b_i-1}
+r_{\ell,\imath}(\sigma_i')\otimes\varepsilon^{-j}\colon G_E\longrightarrow\GL_N(\Qlb).</rh-d></p>
+<p>Whenever <rh-m>\pi_v^{K_w}\neq0</rh-m>, <rh-m>K_w</rh-m> is hyperspecial (Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(a)),
+so <rh-m>\Pi_w</rh-m> and each <rh-m>\sigma_{i,w}</rh-m> are spherical, with Satake parameters
+<rh-m>\bigcup_{i,j}\mathrm{Sat}(\sigma_{i,w})\,q_w^{-((b_i-1)/2-j)}</rh-m>. By
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1(2)] (<rh-m>w\nmid\ell</rh-m>) and [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1(4)]
+(<rh-m>w\mid\ell</rh-m>: the spherical <rh-m>\sigma'_{i,w}</rh-m> has an Iwahori-fixed vector, so
+<rh-m>r_{\ell,\imath}(\sigma_i')|_{G_{E_w}}</rh-m> is crystalline with
+<rh-m>\imath\mathrm{WD}(r_{\ell,\imath}(\sigma_i')|_{G_{E_w}})^{\mathrm{F-ss}}\cong\mathrm{rec}(\sigma'_{i,w}\otimes|\det|_w^{(1-m_i)/2})</rh-m>;
+its proof incorporates [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Car14">Car14</a>, Thm. 1.1], non-circularly in this Iwahori
+case, cf. [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14b">BLGGT14b</a>, Thm. 1.1]), with <rh-m>\mathrm{Art}_w</rh-m> sending
+uniformisers to geometric Frobenii as in Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b)
+(cf. [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-CH13">CH13</a>, Thm. 3.2.3(c)]: <rh-m>\varphi^{f_w}</rh-m> on <rh-m>D_{\mathrm{cris}}</rh-m>
+matches geometric <rh-m>\mathrm{Frob}_w</rh-m>), using
+<rh-m>-c_i+\frac{m_i-1}{2}=-\frac{b_i-1}{2}+\frac{N-1}{2}</rh-m> and
+<rh-m>\varepsilon(\mathrm{Frob}_w)=q_w^{-1}</rh-m>: if <rh-m>w\nmid\ell</rh-m>, <rh-m>\rho_\pi</rh-m> is
+unramified at <rh-m>w</rh-m> and (for split <rh-m>w</rh-m>) <rh-m>\mathrm{charpoly}(\rho_\pi(\mathrm{Frob}_w))=\iota Q_w(\pi)</rh-m>
+by Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(c); if <rh-m>w\mid\ell</rh-m>, <rh-m>\rho_\pi|_{G_{E_w}}</rh-m> is
+crystalline and (for split <rh-m>w</rh-m>) <rh-m>\varphi^{f_w}</rh-m> acts <rh-m>\Qlb</rh-m>-linearly on each
+<rh-m>N</rh-m>-dimensional <rh-m>\tau_0</rh-m>-component of
+<rh-m>D_{\mathrm{cris}}(\rho_\pi|_{G_{E_w}})\cong\bigoplus_{\tau_0\colon E_{w,0}\hookrightarrow\Qlb}D_{\mathrm{cris}}(\rho_\pi|_{G_{E_w}})_{\tau_0}</rh-m>
+with characteristic polynomial <rh-m>\iota Q_w(\pi)</rh-m>, so Cayley–Hamilton gives
+<rh-m>(\iota Q_w(\pi))(\varphi^{f_w})=0</rh-m> on <rh-m>D_{\mathrm{cris}}(\rho_\pi|_{G_{E_w}})</rh-m>
+and Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b) yields
+<rh-m>(\iota Q_w(\pi))(\beta_{s,f_w})=\mathrm{id}_{\Q_\ell^{\mathrm{ur}}}\otimes_{E_{w,0}}(\iota Q_w(\pi))(\varphi^{f_w})=0</rh-m>
+on <rh-m>D_{\mathrm{pcris}}(\rho_\pi|_{D_{\mathcal{A}}})</rh-m> for every geometric
+Frobenius <rh-m>s</rh-m> at <rh-m>\mathcal{A}</rh-m> (Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(e)).
+By [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1(3)] (weight <rh-m>a</rh-m> read off from
+<rh-m>\mathrm{IC}(\Xi_a^\vee)</rh-m>, and <rh-m>\mathrm{HT}(\varepsilon)=\{-1\}</rh-m> as in
+Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b)),
+<rh-m>\mathrm{HT}_\tau(r_{\ell,\imath}(\sigma_i'))=\{\frac{m_i-1}{2}-\nu:\nu\in\mathrm{IC}_{\imath\tau}(\sigma_i')\}</rh-m>,
+so twisting by <rh-m>\varepsilon^{-j}</rh-m> (which shifts <rh-m>\mathrm{HT}</rh-m> by <rh-m>+j</rh-m>) yields
+<rh-d>\mathrm{HT}_\tau(\rho_\pi)
+=\Bigl\{\frac{N-1}{2}-\nu':\nu'\in\mathrm{IC}_{\imath\tau}(\Pi)\Bigr\},</rh-d>
+matching <rh-m>J(\imath\tau)</rh-m> at every embedding. For (E), <rh-m>\rho_\pi</rh-m> is continuous
+and semisimple (Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(d)) and matches <rh-m>\iota P(w)</rh-m> at
+almost all prime-norm (hence split) places <rh-m>w</rh-m>; for (L), any <rh-m>r</rh-m> attached to <rh-m>P</rh-m>
+is conjugate to <rh-m>\rho_\pi</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(d), so all local
+clauses pass to <rh-m>r</rh-m> via Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b) and Cayley–Hamilton,
+including <rh-m>\mathrm{charpoly}(r(s))=\iota Q_w(\pi)</rh-m> at split <rh-m>w\nmid\ell</rh-m> (any two
+geometric Frobenii at <rh-m>\mathcal{A}</rh-m> differ by inertia, which acts trivially).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-remark" id="statement-A-27"><p class="rhm-statement-head"><strong>Remark A.27</strong> <span class="rhm-statement-title">(Consistency check on the trivial representation)</span></p><div class="rhm-statement-body"><p>For <rh-m>\kappa=0</rh-m> (<rh-m>\Pi=\mathrm{MW}(\mathbf{1},N)</rh-m>, <rh-m>m_1=1</rh-m>, <rh-m>b_1=N</rh-m>, <rh-m>c_1=0</rh-m>),
+<rh-m>\rho_\pi=\bigoplus_{j=0}^{N-1}\varepsilon^{-j}</rh-m> has Frobenius characteristic
+polynomial <rh-m>\prod_{i=0}^{N-1}(X-q_w^i)</rh-m> (matching Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(c)
+with <rh-m>\alpha_i=q_w^{(N+1)/2-i}</rh-m>, <rh-m>t_j=\binom{N}{j}_{q_w}</rh-m>) and Hodge–Tate
+weights <rh-m>\{0,\dots,N-1\}=J(\Phi_v)=J(\bar\Phi_v)</rh-m>.</p></div></div><div class="rhm-statement rhm-theorem" id="thm-appA-avatar" data-label="thm:appA-avatar"><p class="rhm-statement-head"><strong>Theorem A.28</strong> <span class="rhm-statement-title">(Character-avatar local–global compatibility)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be a stably unramified CM field, <rh-m>w</rh-m> a finite place, and
+<rh-m>\theta=(\theta_f,n)</rh-m> an algebraic Hecke character of <rh-m>E</rh-m> with <rh-m>\ell</rh-m>-adic
+avatar <rh-m>\psi=\psi_\theta\colon G_E\to\Qlb^\times</rh-m>. For every valuation ring
+<rh-m>\mathcal{A}\mid w</rh-m> of <rh-m>\Omega</rh-m>:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>\mathrm{FT}(\psi,\mathcal{A})</rh-m> and
+  <rh-m>\mathrm{Jumps}(\psi,\mathcal{A},J)</rh-m> hold with <rh-m>J(\sigma)=\{-n_\sigma\}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For every <rh-m>s\in D_{\mathcal{A}}</rh-m> and <rh-m>m\in\{0,1\}</rh-m> with <rh-m>s^{-1}</rh-m> an
+  arithmetic <rh-m>q_w^m</rh-m>-Frobenius at <rh-m>\mathcal{A}</rh-m> (<rh-m>s\in I_{\mathcal{A}}</rh-m> if
+  <rh-m>m=0</rh-m>, geometric Frobenius if <rh-m>m=1</rh-m>), there is a unique <rh-m>x\in E_w^\times</rh-m> with
+  <rh-m>\ord_w(x)=m</rh-m> and <rh-m>\mathrm{Art}_w(x)=[s]\in D_{\mathcal{A}}^{\mathrm{ab}}</rh-m>, and
+  <rh-m>\mathrm{Kills}(\psi,\mathcal{A},s,X-\iota\theta_f(x_w))</rh-m> holds (<rh-m>x_w</rh-m>:
+  <rh-m>x</rh-m> at <rh-m>w</rh-m>, <rh-m>1</rh-m> elsewhere).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>In particular, if <rh-m>w\mid\ell</rh-m> and <rh-m>\theta_w</rh-m> is tamely ramified with
+  tame character <rh-m>\psi_w</rh-m> of <rh-m>k_w^\times</rh-m>, then for every tame inertia pair
+  <rh-m>(s,a)</rh-m> with <rh-m>T(s(z)/z)=e^{2\pi ia/(Q-1)}</rh-m> (where <rh-m>Q:=q_w=|k_w|</rh-m>,
+  <rh-m>z\in\Omega</rh-m> is a <rh-m>(Q-1)</rh-m>-st root of a uniformiser <rh-m>\varpi_w</rh-m> of <rh-m>E_w</rh-m>,
+  <rh-m>T\colon\overline{k}_w^\times\hookrightarrow\C^\times</rh-m> is a faithful character
+  applied to the residue of <rh-m>s(z)/z</rh-m> at <rh-m>\mathcal{A}</rh-m> as in
+  Proposition <a class="rhm-ref" data-ref="prop:appA-green-tadic" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-green-tadic" title="Proposition A.16: Green’s characters of GL_n(F_q) and Tadić’s unitary-dual chain background">A.16</a>(a), and <rh-m>x_{\psi_w}\in k_w^\times</rh-m> is
+  the unique element satisfying <rh-m>T(x_{\psi_w})^k=\psi_w(u)</rh-m> whenever
+  <rh-m>T(u)=e^{2\pi ik/(Q-1)}</rh-m>),
+  <rh-m>\mathrm{Kills}(\psi,\mathcal{A},s,X-\iota T^a(x_{\psi_w}))</rh-m> holds.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:appA-avatar"><p class="rhm-proof-head"><em>Bridge from [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser67">Ser67</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Oze23">Oze23</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber04">Ber04</a>].</em></p><p>First suppose <rh-m>w\nmid\ell</rh-m>. For every <rh-m>x\in E_w^\times</rh-m>, the idele <rh-m>x_w</rh-m> has
+<rh-m>(x_w)_\ell=1</rh-m>, so Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(f) and compatibility
+of local and global Artin reciprocity (Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b)) yield
+<rh-m>\psi(\mathrm{Art}_w(x))=\iota\theta_f(x_w)</rh-m>. Because <rh-m>\theta_f</rh-m> is locally
+constant on <rh-m>\A_{E,f}^\times</rh-m>, its restriction <rh-m>x\mapsto\theta_f(x_w)</rh-m> is
+trivial on an open subgroup of <rh-m>\cO_w^\times</rh-m>, which maps via <rh-m>\mathrm{Art}_w</rh-m>
+onto an open subgroup of the image of <rh-m>I_{\mathcal{A}}</rh-m> in <rh-m>D_{\mathcal{A}}^{\mathrm{ab}}</rh-m>;
+thus <rh-m>\psi|_{I_{\mathcal{A}}}</rh-m> has open kernel, proving
+<rh-m>\mathrm{FT}(\psi,\mathcal{A})</rh-m> (while <rh-m>\mathrm{Jumps}(\psi,\mathcal{A},J)</rh-m>
+is vacuous at <rh-m>w\nmid\ell</rh-m>). For <rh-m>s\in D_{\mathcal{A}}</rh-m> and <rh-m>m\in\{0,1\}</rh-m> with
+<rh-m>s^{-1}</rh-m> an arithmetic <rh-m>q_w^m</rh-m>-Frobenius, local class field theory
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, Ch. XIII §4] yields a unique <rh-m>x\in E_w^\times</rh-m> with
+<rh-m>\ord_w(x)=m</rh-m> and <rh-m>\mathrm{Art}_w(x)=[s]</rh-m>, giving
+<rh-m>\psi(s)=\psi(\mathrm{Art}_w(x))=\iota\theta_f(x_w)</rh-m> and hence
+<rh-m>\mathrm{Kills}(\psi,\mathcal{A},s,X-\iota\theta_f(x_w))</rh-m>.</p>
+<p>Now suppose <rh-m>w\mid\ell</rh-m>, identifying <rh-m>D_{\mathcal{A}}=G_K</rh-m> (<rh-m>K=E_w</rh-m>, uniformiser
+<rh-m>\varpi</rh-m>, residue degree <rh-m>f=f_w</rh-m>, <rh-m>q=\ell^f</rh-m>). Put <rh-m>\theta_w(x)=\theta_f(x_w)</rh-m>
+and <rh-m>\chi_n(x)=\prod_{\tau\colon K\to\Qlb}\tau(x)^{n_\tau}</rh-m> (<rh-m>n_\tau=n_{\imath\circ\tau|_E}</rh-m>),
+so <rh-m>\psi(\mathrm{Art}_K(x))=\iota\theta_w(x)\chi_n(x)\in\cO_F^\times</rh-m> for a
+finite <rh-m>F/\Q_\ell</rh-m> containing all <rh-m>\tau(K)</rh-m> and <rh-m>\iota\theta_w(K^\times)</rh-m>. Let
+<rh-m>\chi_\varpi\colon G_K\to\cO_K^\times</rh-m> be the Lubin–Tate character for <rh-m>\varpi</rh-m>
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser67">Ser67</a>, §3]: <rh-m>\chi_\varpi(r_K\varpi)=1</rh-m>, <rh-m>\chi_\varpi(r_Ku)=u^{-1}</rh-m>
+(<rh-m>u\in\cO_K^\times</rh-m>), so <rh-m>\chi_\varpi(\mathrm{Art}_K\varpi)=1</rh-m> and
+<rh-m>\chi_\varpi(\mathrm{Art}_Ku)=u</rh-m>. Factor
+<rh-d>\psi|_{G_K}=\psi_{\mathrm{LT}}\cdot\mu\cdot\omega,
+\qquad
+\psi_{\mathrm{LT}}:=\prod_\tau(\tau\circ\chi_\varpi)^{n_\tau},</rh-d>
+where <rh-m>\mu\colon G_K\to\cO_F^\times</rh-m> is the unramified character with
+<rh-m>\mu(\mathrm{Art}_K\varpi)=\iota\theta_w(\varpi)\chi_n(\varpi)</rh-m> and
+<rh-m>\omega:=\psi\psi_{\mathrm{LT}}^{-1}\mu^{-1}</rh-m>. Then
+<rh-m>\omega(\mathrm{Art}_K(\varpi^au))=\iota\theta_w(u)</rh-m> is locally constant and
+trivial on <rh-m>\mathrm{Art}_K(\varpi)</rh-m>, hence has finite order with open kernel
+<rh-m>G_L:=\ker\omega\le G_K</rh-m> (<rh-m>L/K</rh-m> finite abelian), while
+<rh-m>\psi_c:=\psi_{\mathrm{LT}}\mu</rh-m> obeys <rh-m>\psi_c(r_Ku)=\chi_n(u)^{-1}</rh-m> and
+<rh-m>\psi_c(r_K\varpi)^{-1}\chi_n(\varpi)^{-1}=\psi_c(\mathrm{Art}_K\varpi)\chi_n(\varpi)^{-1}=\iota\theta_w(\varpi)</rh-m>.
+By Conrad [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>, App. B, Prop. B.4] (restated in refereed form in Ozeki
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Oze23">Oze23</a>, Prop. 3.5, Ex. 3.7], valid for every prime <rh-m>\ell</rh-m> including
+<rh-m>\ell=2</rh-m>): (i) <rh-m>\psi_c</rh-m> is crystalline over <rh-m>K</rh-m> with
+<rh-m>\mathrm{HT}_\tau(\psi_c)=\{-n_\tau\}=\{-n_{\imath\circ\tau|_E}\}</rh-m> under our
+convention <rh-m>\mathrm{HT}(\varepsilon)=\{-1\}</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(c): each Lubin–Tate factor
+<rh-m>\tau'\circ\chi_\varpi</rh-m> satisfies <rh-m>\chi_\varpi(\mathrm{Art}_Ku)=u</rh-m> and
+<rh-m>\mathrm{HT}_\tau(\tau'\circ\chi_\varpi)=\{-\delta_{\tau,\tau'}\}</rh-m>, matching
+<rh-m>\prod_{\tau'}(\tau'\circ\chi_\varpi)|_{I_K}=\varepsilon|_{I_K}</rh-m>, while unramified
+<rh-m>\mu</rh-m> has Hodge–Tate weights <rh-m>0</rh-m>); and (ii) <rh-m>D_{\mathrm{cris}}^{\mathrm{F}}(\psi_c)=(B_{\mathrm{cris}}^{\mathrm{F}}\otimes_{\Q_\ell}V_{\psi_c})^{G_K}</rh-m>
+is rank-<rh-m>1</rh-m> free over <rh-m>K_0\otimes_{\Q_\ell}F</rh-m> with generator <rh-m>b</rh-m> satisfying
+<rh-m>\varphi^f(b)=\iota\theta_w(\varpi)b</rh-m>. Since <rh-m>\psi|_{G_L}=\psi_c|_{G_L}</rh-m> on the
+open subgroup <rh-m>G_L\le G_K</rh-m>, <rh-m>\psi|_{G_K}</rh-m> is potentially crystalline
+(<rh-m>\mathrm{FT}(\psi,\mathcal{A})</rh-m>) with the same Hodge–Tate weights
+<rh-m>\mathrm{HT}_\tau(\psi|_{G_K})=\mathrm{HT}_\tau(\psi_c)=\{-n_{\imath\circ\tau|_E}\}</rh-m>,
+establishing <rh-m>\mathrm{Jumps}(\psi,\mathcal{A},J)</rh-m> with <rh-m>J(\sigma)=\{-n_\sigma\}</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b)) and completing (a) without invoking
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>] or [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber02">Ber02</a>].</p>
+<p>By Colmez’s comparison [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber04">Ber04</a>, §§II.3.1, II.3.5],
+<rh-m>B_{\mathrm{cris}}^{\mathrm{F}}\subset B_{\max}</rh-m> and
+<rh-m>\varphi(B_{\max})\subset B_{\mathrm{cris}}^{\mathrm{F}}</rh-m> compatibly with
+<rh-m>\varphi</rh-m> and <rh-m>G_{\Q_\ell}</rh-m>, so <rh-m>(B_{\max})^{G_{L'}}=L'_0</rh-m> for every finite
+<rh-m>L'/\Q_\ell</rh-m>, and <rh-m>b</rh-m> maps to a unit <rh-m>D\in B_{\max}\otimes_{\Q_\ell}\Qlb</rh-m>
+satisfying <rh-m>(g\otimes\psi(g))D=\omega(g)D</rh-m> and
+<rh-m>D_{\mathrm{pcris}}(T)=(\Q_\ell^{\mathrm{ur}}\otimes_{\Q_\ell}\Qlb)D</rh-m>
+(rank-<rh-m>1</rh-m> free over <rh-m>\Q_\ell^{\mathrm{ur}}\otimes_{\Q_\ell}\Qlb</rh-m>). For
+<rh-m>s\in G_K</rh-m> with <rh-m>s^{-1}</rh-m> an arithmetic <rh-m>q^m</rh-m>-Frobenius (<rh-m>m\in\{0,1\}</rh-m>), local
+class field theory [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, Ch. XIII §4] yields a unique
+<rh-m>x=\varpi^mu\in K^\times</rh-m> (<rh-m>u\in\cO_K^\times</rh-m>) with <rh-m>\mathrm{Art}_K(x)=[s]</rh-m> and
+<rh-m>\ord_K(x)=m</rh-m>. Its unique Weil pair is <rh-m>(s,fm)</rh-m>, and since <rh-m>s</rh-m> acts as <rh-m>\varphi^{-fm}</rh-m>
+on <rh-m>\Q_\ell^{\mathrm{ur}}</rh-m>, the <rh-m>\Q_\ell^{\mathrm{ur}}\otimes_{\Q_\ell}\Qlb</rh-m>-linear
+operator <rh-m>\beta_{s,fm}=\varphi^{fm}\circ(s\otimes\psi(s))</rh-m> acts on
+<rh-m>D_{\mathrm{pcris}}(T)</rh-m> by the scalar
+<rh-d>\omega(s)\,\iota\theta_w(\varpi)^m
+=\omega(\mathrm{Art}_K(\varpi^mu))\,\iota\theta_w(\varpi)^m
+=\iota\theta_w(u)\,\iota\theta_w(\varpi)^m
+=\iota\theta_w(x)=\iota\theta_f(x_w);</rh-d>
+hence <rh-m>(\beta_{s,fm}-\iota\theta_f(x_w))=0</rh-m> on <rh-m>D_{\mathrm{pcris}}(T)</rh-m>,
+establishing <rh-m>\mathrm{Kills}(\psi,\mathcal{A},s,X-\iota\theta_f(x_w))</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(e)) and completing (b) (while
+discharging finite-type, eventual Frobenius, and local twist compatibility
+for character avatars in Appendix <a class="rhm-ref" data-ref="app:libinputs" href="/riemann-hypothesis/reader/b-library-inputs-register-and-auxiliary-proofs" title="Library inputs register and auxiliary proofs">B</a> (B40)).
+Finally, (c) follows from (b) (<rh-m>m=0</rh-m>) and the tame symbol
+<rh-m>s(y)/y\equiv\bar u\pmod{\mathcal{A}}</rh-m> for <rh-m>y^{q_w-1}=\varpi_w</rh-m> (from the
+Lubin–Tate formal group <rh-m>[\varpi_w](X)=\varpi_w X+X^{q_w}</rh-m> via
+<rh-m>\mathrm{Art}_K(u)(\lambda)=[u](\lambda)\equiv\tilde u\lambda\pmod{\lambda^2}</rh-m>,
+where <rh-m>[\tilde u](X)=\tilde u X</rh-m> for the Teichmüller lift <rh-m>\tilde u</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-remark" id="statement-A-29"><p class="rhm-statement-head"><strong>Remark A.29</strong> <span class="rhm-statement-title">(Convention checks and preprint dependence in Theorem <a class="rhm-ref" data-ref="thm:appA-avatar" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-avatar" title="Theorem A.28: Character-avatar local–global compatibility">A.28</a>)</span></p><div class="rhm-statement-body"><p>Four conversions enter <rh-m>w\mid\ell</rh-m> in Theorem <a class="rhm-ref" data-ref="thm:appA-avatar" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-avatar" title="Theorem A.28: Character-avatar local–global compatibility">A.28</a>(b):
+(i) [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>, App. B] and [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Oze23">Oze23</a>, §3] use arithmetic
+<rh-m>r_K=\mathrm{Art}_K^{-1}</rh-m>, so <rh-m>\psi_c(\mathrm{Art}_Ku)=\chi_n(u)</rh-m> becomes
+<rh-m>\psi_c(r_Ku)=\chi_n(u)^{-1}</rh-m>, and in [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>, Prop. B.4] the printed
+<rh-m>\chi(\pi_F)</rh-m> means <rh-m>\chi(\varpi_K)</rh-m>, giving
+<rh-m>\varphi^f=\psi_c(r_K\varpi)^{-1}\chi_n(\varpi)^{-1}=\iota\theta_w(\varpi)</rh-m>;
+(ii) [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Oze23">Oze23</a>, Prop. 3.5, Def. 3.6] applies to <rh-m>\chi=\psi_c^{-1}</rh-m> with
+<rh-m>\chi_{\mathrm{alg}}=\chi_n</rh-m>, yielding the same
+<rh-m>\delta_\chi=\chi(r_K\varpi)\chi_n(\varpi)^{-1}=\iota\theta_w(\varpi)</rh-m>;
+(iii) [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>, App. B] uses <rh-m>\mathrm{HT}(\Cl(1))=+1</rh-m>, so
+<rh-m>V_{\psi_c}\otimes_{F,\gamma}\Cl\cong\Cl(n_\tau)</rh-m> matches our
+<rh-m>\mathrm{HT}_\tau(\psi)=\{-n_\tau\}</rh-m>;
+(iv) neither [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>] nor [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber02">Ber02</a>] (nor [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14b">BLGGT14b</a>, Thm. 1.1],
+whose Theorems 2.1 and 3.1 assume <rh-m>m\ge2</rh-m>) is invoked in
+Theorem <a class="rhm-ref" data-ref="thm:appA-avatar" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-avatar" title="Theorem A.28: Character-avatar local–global compatibility">A.28</a>: the local Lubin–Tate factorisation proves both
+potential crystallinity and <rh-m>\mathrm{HT}_\tau(\psi)=\{-n_{\imath\tau}\}</rh-m>
+directly for every prime <rh-m>\ell</rh-m> (including <rh-m>\ell=2</rh-m>). Transparently,
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>] is an unpublished preprint; every statement used from
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>, App. B] is restated in the refereed article
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Oze23">Oze23</a>, Prop. 3.5, Ex. 3.7] (citing [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Con11">Con11</a>] for Prop. B.4). For
+comparison with the global polarisation framework of [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, §2.1]
+(<rh-m>m=1</rh-m>, former Specialist List item SP-2, closed; not invoked above), note that for
+any algebraic Hecke character <rh-m>\theta=(\theta_f,n)</rh-m> of <rh-m>E</rh-m>, finiteness of
+<rh-m>\theta_f(\Ohat_E^\times)</rh-m> gives
+<rh-m>\sum_{v\in\infty_{E^+}}(n_{\Phi_v}+n_{\bar\Phi_v})\log|v(u)|=0</rh-m> for all
+<rh-m>u\in\cO_{E^+}^\times</rh-m>, so Dirichlet’s unit theorem on <rh-m>E^+</rh-m> forces
+<rh-m>n_{\Phi_v}+n_{\bar\Phi_v}=w\in\Z</rh-m> constant across all <rh-m>v\in\infty_{E^+}</rh-m>;
+hence <rh-m>\chi_0:=\chi_\theta|_{C_{E^+}}</rh-m> satisfies
+<rh-m>\chi_\theta\chi_\theta^c=\chi_0\circ\Nm_{E/E^+}</rh-m> with uniform real sign
+<rh-m>\chi_{0,v}(-1)=(-1)^w</rh-m> (flipped uniformly to <rh-m>-1</rh-m> by <rh-m>\delta_{E/E^+}</rh-m> when <rh-m>w</rh-m>
+is even).</p></div></div><div class="rhm-statement rhm-proposition" id="prop-appA-trace-tw" data-label="prop:appA-trace-tw"><p class="rhm-statement-head"><strong>Proposition A.30</strong> <span class="rhm-statement-title">(Foundations for the simple trace formula, tame compatibility, Taylor–Wiles operators, and weight congruences)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Simple trace formula comparison (contextual background):</em> for unitary groups <rh-m>G_1,G_2</rh-m>
+  over totally real <rh-m>E^+</rh-m> (<rh-m>[E^+:\Q]</rh-m> even) isomorphic at all finite places and
+  differing only at real places, the simple trace formula compares Hecke traces
+  on discrete-series forms for sufficiently regular elliptic test functions
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-KL06">KL06</a>]
+  (not invoked in our proofs: Proposition <a class="rhm-ref" data-ref="prop:appB-trace-tadic-tw" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-trace-tadic-tw" title="Proposition B.22: Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits">B.22</a>(a)(iii)
+  gives a self-contained proof of our exact trace comparison via reproducing
+  kernels and orbital unfolding).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Tame depth-zero local–global compatibility at split places (both <rh-m>x\nmid\ell</rh-m> and <rh-m>x\mid\ell</rh-m>; former Specialist List item SP-2, closed):</em>
+  Let <rh-m>E</rh-m> be a stably unramified CM field, <rh-m>N\ge1</rh-m>, <rh-m>f\in S_\kappa</rh-m> an
+  eigenform for <rh-m>P</rh-m> on <rh-m>G=\U(I_N)</rh-m> with attached representation
+  <rh-m>r\colon G_E\to\GL_N(\Qlb)</rh-m> (Theorem <a class="rhm-ref" data-ref="thm:appA-spherical" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-spherical" title="Theorem A.26: Spherical local–global Galois compatibility; former specialist-list item SP-2, closed">A.26</a>), and <rh-m>x</rh-m> a
+  split finite place of <rh-m>E</rh-m> lying over <rh-m>v=x\bar x</rh-m> of
+  <rh-m>E^+</rh-m> (allowed to satisfy either <rh-m>x\nmid\ell</rh-m> or <rh-m>x\mid\ell</rh-m>). Suppose <rh-m>f</rh-m> has
+  depth zero at <rh-m>x</rh-m> (fixed by <rh-m>K_x(1)=\ker(\GL_N(\cO_x)\to\GL_N(\F_x))</rh-m>) and
+  carries a Green product label <rh-m>(a,\chi,t)</rh-m> at <rh-m>x</rh-m> (<rh-m>a\in\F_x[X]</rh-m> monic
+  squarefree of degree <rh-m>d</rh-m> with <rh-m>a(0)\neq0</rh-m>, <rh-m>a\prod_l(X-\eta_T(\chi_l))</rh-m>
+  separable, <rh-m>d+\sum_l t_l=N</rh-m>), so <rh-m>f</rh-m> projects nontrivially under the finite
+  parabolic induction character
+  <rh-m>R_{P(\F_x)}^{\GL_N(\F_x)}(\Xi_a\boxtimes\mathop{\boxtimes}\nolimits_l(\chi_l\circ\det_{\GL_{t_l}(\F_x)}))</rh-m>
+  ([<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Gre55">Gre55</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Car85">Car85</a>]). Then for every valuation ring <rh-m>\mathcal{A}\mid x</rh-m> of
+  <rh-m>\Omega</rh-m>: <rh-m>\mathrm{FT}(r,\mathcal{A})</rh-m> holds (in particular <rh-m>r|_{D_{\mathcal{A}}}</rh-m>
+  is potentially crystalline with monodromy <rh-m>N_{\mathrm{WD}}=0</rh-m> when <rh-m>x\mid\ell</rh-m>);
+  if <rh-m>x\mid\ell</rh-m>, <rh-m>\mathrm{Jumps}(r,\mathcal{A},J)</rh-m> holds with jumps <rh-m>J</rh-m> matching
+  <rh-m>\kappa</rh-m> as in Theorem <a class="rhm-ref" data-ref="thm:appA-spherical" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-spherical" title="Theorem A.26: Spherical local–global Galois compatibility; former specialist-list item SP-2, closed">A.26</a> (for <rh-m>x\nmid\ell</rh-m> this clause is
+  vacuous); and for every <rh-m>s\in I_{\mathcal{A}}</rh-m> of tame
+  exponent <rh-m>a_{\mathrm{exp}}</rh-m> for <rh-m>q_x^{d!}</rh-m>, the polynomial
+  <rh-d>P_{a,\chi,t}^{(a_{\mathrm{exp}})}(X)
+  :=\prod_{\alpha\in\mathrm{roots}(a)}\bigl(X-\iota_\ell(T(\alpha)^{a_{\mathrm{exp}}})\bigr)
+    \prod_l\bigl(X-\iota_\ell(T(\eta_T(\chi_l))^{a_{\mathrm{exp}}})\bigr)^{t_l}</rh-d>
+  satisfies <rh-m>\mathrm{Kills}(r,\mathcal{A},s,P_{a,\chi,t}^{(a_{\mathrm{exp}})})</rh-m>
+  (i.e. <rh-m>P_{a,\chi,t}^{(a_{\mathrm{exp}})}(r(s))=0</rh-m> when <rh-m>x\nmid\ell</rh-m>, and
+  <rh-m>P_{a,\chi,t}^{(a_{\mathrm{exp}})}(\beta_{s,0})=0</rh-m> on <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m>
+  when <rh-m>x\mid\ell</rh-m>). Moreover, when <rh-m>x\nmid\ell</rh-m>,
+  <rh-d>\det r(s)=\prod_{\alpha\in\mathrm{roots}(a)}\iota_\ell(T(\alpha)^{a_{\mathrm{exp}}})
+  \prod_l\iota_\ell(T(\eta_T(\chi_l))^{a_{\mathrm{exp}}})^{t_l}.</rh-d></p>
+<p><em>Proof via three-stage solvable cyclic CM base change.</em>
+  Choose an irreducible constituent <rh-m>\pi=\pi_\infty\otimes\pi_f</rh-m> of the
+  <rh-m>P</rh-m>-eigenspace of <rh-m>S_\kappa</rh-m> on which the Green product projection of <rh-m>f_\pi</rh-m> is
+  nonzero (Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(c)). By the weak base change of
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, Cor. 5.3], with local matching at every split place, ramified
+  ones included (as in Theorem <a class="rhm-ref" data-ref="thm:appA-spherical" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-spherical" title="Theorem A.26: Spherical local–global Galois compatibility; former specialist-list item SP-2, closed">A.26</a>; cf. [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Gue11">Gue11</a>, §2]; with Speh decomposition
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MW89">MW89</a>, Intro. Théorème, p. 606] and uniqueness
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-JS81">JS81</a>, Thm. 4.4]), <rh-m>\pi</rh-m> admits a weak base change
+  <rh-m>\Pi=\boxplus_{i=1}^r\mathrm{MW}(\sigma_i,b_i)</rh-m> whose local component
+  <rh-m>\Pi_x\cong\pi_v\circ\iota_x^{-1}</rh-m> is an irreducible unitary representation
+  of <rh-m>\GL_N(E_x)</rh-m> with <rh-m>\Pi_x\cong\mathop{\times}_{i=1}^r\mathrm{MW}(\sigma_i,b_i)_x</rh-m>
+  (by unitarity of <rh-m>\mathrm{MW}(\sigma_i,b_i)_x</rh-m> and Bernstein’s irreducibility
+  theorem [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Tad86">Tad86</a>, Thm. 2.5(i)]). Each
+  <rh-m>\sigma'_i:=\sigma_i\otimes|\det|_E^{c_i}</rh-m> (<rh-m>c_i=\frac{m_i+b_i-N-1}{2}</rh-m>) is
+  regular algebraic, cuspidal, and polarised with
+  <rh-m>(\sigma'_i)^c\cong(\sigma'_i)^\vee\otimes(\chi_i\circ\Nm_{E/E^+}\circ\det)</rh-m>
+  for <rh-m>\chi_i=|\cdot|_{E^+}^{2c_i}\delta_{E/E^+}^{m_i}</rh-m> satisfying
+  <rh-m>\chi_{i,v_\infty}(-1)=(-1)^{m_i}</rh-m> at every real place <rh-m>v_\infty</rh-m> of <rh-m>E^+</rh-m>,
+  and by Theorem <a class="rhm-ref" data-ref="thm:appA-spherical" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-spherical" title="Theorem A.26: Spherical local–global Galois compatibility; former specialist-list item SP-2, closed">A.26</a>
+  and Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(d) we have
+  <rh-m>r\cong\bigoplus_{i=1}^r\bigoplus_{j=0}^{b_i-1}r_{\ell,\imath}(\sigma'_i)\otimes\varepsilon^{-j}</rh-m>.</p>
+<p>We use a single prime-degree cyclic CM base-change step throughout Stages 1
+  and 2. Given any CM extension <rh-m>F\supseteq E</rh-m>, a split finite place <rh-m>w</rh-m> of <rh-m>F</rh-m>
+  over <rh-m>v_F=w\bar w</rh-m> of <rh-m>F^+</rh-m>, a prime <rh-m>p</rh-m>, and a tame character
+  <rh-m>\chi_0\colon F_w^\times\to\C^\times</rh-m> of order <rh-m>p</rh-m>, apply Chebotarev’s theorem
+  (Proposition <a class="rhm-ref" data-ref="prop:appA-chebotarev" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-chebotarev" title="Proposition A.18: Chebotarev density theorem, existence form">A.18</a>) to the nonempty open subgroup
+  <rh-m>\Gal(\overline\Q/F(\zeta_p))\le\Gal(\overline\Q/F)</rh-m> to pick a finite place
+  <rh-m>w_0</rh-m> of <rh-m>F</rh-m> of prime absolute norm <rh-m>q_{w_0}</rh-m>, lying outside the finite set of
+  places above <rh-m>v_F</rh-m>, places dividing <rh-m>p</rh-m>, places ramified in <rh-m>F/F^+</rh-m>, and places
+  where any current cuspidal factor <rh-m>\sigma_i</rh-m> is ramified, such that an
+  arithmetic Frobenius at <rh-m>w_0</rh-m> fixes <rh-m>F(\zeta_p)</rh-m>. Since <rh-m>w_0</rh-m> has prime norm
+  and is unramified in <rh-m>F/F^+</rh-m>, its restriction <rh-m>v_0</rh-m> to <rh-m>F^+</rh-m> splits as
+  <rh-m>v_0=w_0\bar w_0\neq v_F</rh-m> in <rh-m>F/F^+</rh-m> with <rh-m>q_{v_0}=q_{w_0}</rh-m>; since <rh-m>w_0\nmid p</rh-m>
+  and Frobenius at <rh-m>w_0</rh-m> fixes <rh-m>\zeta_p</rh-m>, we have <rh-m>q_{v_0}\equiv1\pmod p</rh-m>. Thus
+  <rh-m>\F_{q_{v_0}}^\times</rh-m> admits a surjection onto <rh-m>\mu_p\subset\C^\times</rh-m>,
+  defining a tame ramified local character
+  <rh-m>\chi_{v_0}\colon(F^+_{v_0})^\times\to\mu_p\subset\C^\times</rh-m> of exact order <rh-m>p</rh-m>
+  (trivial on a chosen uniformiser). By the Grunwald–Wang theorem for prime
+  order <rh-m>p</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-NSW08">NSW08</a>, Thm. 9.2.8] (no special case occurs for prime order <rh-m>p</rh-m>,
+  including <rh-m>p=2</rh-m>), there exists a cyclic idele-class
+  character <rh-m>\psi^+\colon\A_{F^+}^\times/(F^+)^\times\to\C^\times</rh-m> of order <rh-m>p</rh-m>
+  matching <rh-m>\chi_0</rh-m> at <rh-m>v_F</rh-m> (via <rh-m>F^+_{v_F}\cong F_w</rh-m>), matching <rh-m>\chi_{v_0}</rh-m>
+  (hence ramified of order <rh-m>p</rh-m>) at <rh-m>v_0</rh-m>, and trivial at every archimedean place
+  of <rh-m>F^+</rh-m>. Let <rh-m>(F')^+/F^+</rh-m> be
+  the totally real cyclic degree-<rh-m>p</rh-m> extension cut out by <rh-m>\psi^+</rh-m> and
+  <rh-m>F':=F\cdot(F')^+</rh-m> (a cyclic degree-<rh-m>p</rh-m> CM extension with character
+  <rh-m>\psi:=\psi^+\circ\Nm_{F/F^+}</rh-m> and unique split place <rh-m>u\mid w</rh-m> cut out
+  locally by <rh-m>\chi_0</rh-m>). At <rh-m>w_0</rh-m>, each <rh-m>\sigma_{i,w_0}</rh-m> is unramified, hence a
+  subquotient of an unramified principal series <rh-m>\mathrm{Ind}_B^{\GL_{m_i}(F_{w_0})}(\mu)</rh-m>.
+  Because <rh-m>\GL_{m_i}(\cO_{w_0})</rh-m> is compact, any <rh-m>\GL_{m_i}(\cO_{w_0})</rh-m>-fixed
+  vector of <rh-m>\sigma_{i,w_0}\otimes\psi_{w_0}</rh-m> lifts to <rh-m>h\in\mathrm{Ind}_B^{\GL_{m_i}(F_{w_0})}(\mu)</rh-m>
+  satisfying <rh-m>h(gk)=\psi_{w_0}(\det k)^{-1}h(g)</rh-m> (<rh-m>k\in\GL_{m_i}(\cO_{w_0})</rh-m>);
+  by the Iwasawa decomposition <rh-m>\GL_{m_i}(F_{w_0})=B(F_{w_0})\GL_{m_i}(\cO_{w_0})</rh-m>,
+  <rh-m>h</rh-m> is determined by <rh-m>h(1)</rh-m>, and evaluating at <rh-m>t=\diag(u_0,1,\dots,1)\in B(F_{w_0})\cap\GL_{m_i}(\cO_{w_0})</rh-m>
+  with <rh-m>\psi_{w_0}(u_0)\neq1</rh-m> forces <rh-m>h(1)=\psi_{w_0}(u_0)^{-1}h(1)</rh-m>, so <rh-m>h=0</rh-m>.
+  Thus <rh-m>(\sigma_{i,w_0}\otimes\psi_{w_0})^{\GL_{m_i}(\cO_{w_0})}=0</rh-m> whereas
+  <rh-m>\sigma_{i,w_0}^{\GL_{m_i}(\cO_{w_0})}\neq0</rh-m>, giving <rh-m>\sigma_i\otimes\psi\not\cong\sigma_i</rh-m>
+  (even when <rh-m>p\mid m_i</rh-m>). By Arthur–Clozel [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 3, Thms. 4.2, 5.1],
+  each <rh-m>\sigma_i</rh-m> admits a unique cuspidal strong base change
+  <rh-m>\sigma_{i,F'}=\mathrm{BC}_{F'/F}(\sigma_i)</rh-m> on <rh-m>\GL_{m_i}(\A_{F'})</rh-m> matching
+  local base change [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, Def. 6.1, §1.6, pp. 59–60] at all places.
+  Because <rh-m>F'/F^+</rh-m> is abelian, complex conjugation <rh-m>c</rh-m> commutes with <rh-m>\Gal(F'/F)</rh-m>,
+  so <rh-m>\sigma_{i,F',y'}^c\cong(\sigma_{i,F',y'})^\vee</rh-m> at almost all finite places
+  <rh-m>y'</rh-m>, whence <rh-m>\sigma_{i,F'}^c\cong\sigma_{i,F'}^\vee</rh-m> by strong multiplicity one
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-JS81">JS81</a>, Thm. 4.4]. Putting <rh-m>\sigma'_{i,F'}:=\sigma_{i,F'}\otimes|\det|_{F'}^{c_i}</rh-m>
+  gives the polarisation <rh-m>(\sigma'_{i,F'})^c\cong(\sigma'_{i,F'})^\vee\otimes(\chi_{i,F'}\circ\Nm_{F'/(F')^+}\circ\det)</rh-m>
+  with <rh-m>\chi_{i,F'}:=\chi_i\circ\Nm_{(F')^+/F^+}</rh-m>. Since <rh-m>(F')^+</rh-m> is totally real,
+  every real place <rh-m>v'\mid v_\infty</rh-m> of <rh-m>(F')^+</rh-m> has <rh-m>(F')^+_{v'}=F^+_{v_\infty}=\R</rh-m>
+  with <rh-m>\Nm_{\R/\R}(-1)=-1</rh-m>, preserving the sign condition
+  <rh-m>\chi_{i,F',v'}(-1)=\chi_{i,v_\infty}(-1)=(-1)^{m_i}</rh-m>; likewise every complex
+  place <rh-m>\tau'\mid\tau</rh-m> of <rh-m>F'</rh-m> satisfies <rh-m>F'_{\tau'}=F_\tau=\C</rh-m>, preserving
+  regularity and infinitesimal characters [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, §6]. By
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1(2)] at almost all places (valid for every prime
+  <rh-m>\ell</rh-m>, including <rh-m>\ell=2</rh-m>), Chebotarev density, and
+  Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(d),
+  <rh-m>r_{\ell,\imath}(\sigma'_{i,F'})\cong r_{\ell,\imath}(\sigma'_i)|_{G_{F'}}</rh-m>;
+  meanwhile <rh-m>\Pi_{F'}:=\boxplus_{i=1}^r\mathrm{MW}(\sigma_{i,F'},b_i)</rh-m> satisfies
+  <rh-m>\Pi_{F',u}\cong\mathrm{BC}_{F'_u/F_w}(\Pi_w)</rh-m> at the unique split place
+  <rh-m>u\mid w</rh-m> (since <rh-m>|\cdot|_u=|\cdot|_w\circ\Nm_{F'_u/F_w}</rh-m> preserves the Speh
+  shifts [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, §6, pp. 59–60]).</p>
+<p><em>Stage 1 (Unramified cyclic base change and Shintani label transfer until <rh-m>a</rh-m> splits).</em>
+  Write <rh-m>a=a_1\cdots a_k</rh-m> as a product of distinct monic irreducibles of degrees
+  <rh-m>d_j</rh-m> (<rh-m>\sum d_j=d</rh-m>). Express <rh-m>\Pi_w</rh-m> (initially at <rh-m>F=E</rh-m>, <rh-m>w=x</rh-m>) as a
+  composition factor of a parabolic induction <rh-m>\rho_1\times\cdots\times\rho_m</rh-m>
+  from supercuspidals <rh-m>\rho_s</rh-m> of <rh-m>\GL_{n_s}(F_w)</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Tad86">Tad86</a>, §1.9]. Exactness
+  of <rh-m>K_N(1)</rh-m>-invariants, the Iwasawa decomposition <rh-m>\GL_N(F_w)=Q(F_w)\GL_N(\cO_w)</rh-m>,
+  and normality <rh-m>K_N(1)\trianglelefteq\GL_N(\cO_w)</rh-m> give
+  <rh-m>(\rho_1\times\cdots\times\rho_m)^{K_N(1)}\cong R_{Q(\F_w)}^{\GL_N(\F_w)}(\rho_1^{K_{n_1}(1)}\boxtimes\cdots\boxtimes\rho_m^{K_{n_m}(1)})</rh-m>.
+  Hence every <rh-m>\rho_s</rh-m> has <rh-m>\rho_s^{K_{n_s}(1)}\neq0</rh-m>, so by
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BK93">BK93</a>, Thm. 8.4.1], <rh-m>\rho_s\cong\operatorname{c-Ind}_{F_w^\times\GL_{n_s}(\cO_w)}^{\GL_{n_s}(F_w)}(\tilde\tau_s)</rh-m>
+  inflating an irreducible cuspidal representation <rh-m>\tau_s</rh-m> of <rh-m>\GL_{n_s}(\F_w)</rh-m>.
+  By the Cartan decomposition <rh-m>F_w^\times\GL_{n_s}(\cO_w)\backslash\GL_{n_s}(F_w)/\GL_{n_s}(\cO_w)</rh-m>,
+  for any non-central dominant <rh-m>g=\diag(\varpi_w^{e_1},\dots,\varpi_w^{e_{n_s}})</rh-m>
+  (<rh-m>e_1&gt;e_{n_s}</rh-m>), matrices <rh-m>I+\sum_{e_r&lt;e_s}\varpi_w^{e_s-e_r}x_{rs}E_{rs}\in K_{n_s}(1)</rh-m>
+  show that <rh-m>gK_{n_s}(1)g^{-1}\cap\GL_{n_s}(\cO_w)</rh-m> projects onto the full unipotent
+  radical of a proper opposite parabolic in <rh-m>\GL_{n_s}(\F_w)</rh-m>, killing cuspidal
+  <rh-m>\tau_s</rh-m>; thus only the identity coset contributes and <rh-m>\rho_s^{K_{n_s}(1)}\cong\tau_s</rh-m>.
+  Uniqueness of Harish-Chandra cuspidal support on <rh-m>\GL_N(\F_w)</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Car85">Car85</a>, Ch. 9]
+  therefore identifies the multiset <rh-m>\{\tau_1,\dots,\tau_m\}</rh-m> with
+  <rh-m>\{\sigma_{a_1},\dots,\sigma_{a_k}\}</rh-m> together with <rh-m>t_l</rh-m> copies of <rh-m>\chi_l</rh-m>
+  for each <rh-m>l</rh-m>. By separability of <rh-m>a\prod_l(X-\eta_T(\chi_l))</rh-m>, these inertial
+  classes are pairwise disjoint, so Bernstein’s decomposition [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Tad86">Tad86</a>, §1.10]
+  yields <rh-m>\Pi_w\cong(\mathop{\times}_{j=1}^k\tilde\sigma_{a_j})\times(\mathop{\times}_l(\tilde\chi_l\otimes\tau_l))</rh-m>,
+  with <rh-m>\tilde\sigma_{a_j}</rh-m> level-zero supercuspidal inflating <rh-m>\sigma_{a_j}</rh-m> and
+  <rh-m>\tau_l</rh-m> irreducible in the unramified Bernstein block. Applying the
+  same Iwasawa isomorphism to <rh-m>\Pi_w</rh-m> and Mackey orthogonality on <rh-m>\GL_N(\F_w)</rh-m>
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Car85">Car85</a>, Ch. 9] gives
+  <rh-m>\mathrm{Hom}_{\GL_N(\F_w)}(R_{P(\F_w)}^{\GL_N(\F_w)}(\Xi_a\boxtimes\mathop{\boxtimes}\nolimits_l(\chi_l\circ\det)),\,\Pi_w^{K_N(1)})\cong\bigotimes_l\tau_l^{\GL_{t_l}(\cO_w)}</rh-m>,
+  so each <rh-m>\tau_l</rh-m> is spherical.</p>
+<p>Set <rh-m>f_{1/x}:=\mathrm{lcm}(d_1,\dots,d_k)</rh-m> (<rh-m>f_{1/x}:=1</rh-m> if <rh-m>d=0</rh-m>),
+  noting <rh-m>f_{1/x}\mid d!</rh-m> (each prime power <rh-m>p^e\mid d_j</rh-m> obeys
+  <rh-m>p^e\le d_j\le d</rh-m>, hence <rh-m>p^e\mid d!</rh-m>). Inducting on the prime factors <rh-m>p</rh-m> of
+  <rh-m>f_{1/x}</rh-m> counted with multiplicity, apply the cyclic CM base-change step
+  with <rh-m>\chi_0</rh-m> unramified of order <rh-m>p</rh-m> at <rh-m>w</rh-m>, yielding unramified <rh-m>F'_u/F_w</rh-m>
+  (<rh-m>[\F_u:\F_w]=p</rh-m>). By compatibility of local cyclic base change with the local
+  Langlands correspondence ([<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, Def. 6.1, §1.6, pp. 59–60],
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-HT01">HT01</a>, Lem. VII.2.6]) and the explicit level-zero local Langlands
+  correspondence [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BH11">BH11</a>]—which assigns to an admissible level-zero tame
+  pair <rh-m>(L/F,\theta)</rh-m> (<rh-m>L/F</rh-m> unramified of degree <rh-m>d</rh-m>, <rh-m>\theta</rh-m> a tame character
+  of <rh-m>L^\times</rh-m> trivial on <rh-m>1+\varpi_L\cO_L</rh-m> with distinct <rh-m>\Gal(L/F)</rh-m>-conjugates)
+  the <rh-m>L</rh-m>-parameter <rh-m>\mathrm{Ind}_{W_L}^{W_F}(\Delta_L^{d-1}\theta)</rh-m>, where
+  <rh-m>\Delta_L</rh-m> is the unique unramified character of <rh-m>L^\times</rh-m> of order <rh-m>2</rh-m> (hence
+  trivial on <rh-m>\cO_L^\times</rh-m>)—each <rh-m>\tilde\sigma_{a_j}</rh-m> corresponds to
+  <rh-m>\mathrm{Ind}_{W_{L_j}}^{W_{F_w}}(\Delta_{L_j}^{d_j-1}\theta_j)</rh-m>, whose
+  restriction to <rh-m>W_{F'_u}</rh-m> decomposes by Mackey restriction into
+  <rh-m>\bigoplus_{r\bmod\gcd(d_j,p)}\mathrm{Ind}_{W_{F'_u L_j}}^{W_{F'_u}}((\Delta_{L_j}^{d_j-1}\theta_j)\circ\mathrm{Frob}^r\circ\Nm_{F'_u L_j/L_j})</rh-m>.
+  Applying the same level-zero correspondence inversely over <rh-m>F'_u</rh-m> (introducing
+  only the unramified rectifier <rh-m>\Delta_{F'_u L_j}^{d_j/\gcd(d_j,p)-1}</rh-m>, which is
+  likewise trivial on <rh-m>\cO_{F'_u L_j}^\times</rh-m> and therefore leaves the
+  <rh-m>\Gal(F'_u L_j/F'_u)</rh-m>-orbits on units distinct and unchanged) yields a parabolic
+  product of <rh-m>\gcd(d_j,p)</rh-m> distinct level-zero supercuspidals inflating the
+  Shintani lift of <rh-m>\sigma_{a_j}</rh-m> on <rh-m>\GL_{d_j}(\F_u)</rh-m>
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Shi76b">Shi76b</a>, Thm. 1], while each <rh-m>\tilde\chi_l\otimes\tau_l</rh-m> lifts to
+  <rh-m>(\tilde\chi_l\circ\Nm_{F'_u/F_w})\otimes\mathrm{BC}_{F'_u/F_w}(\tau_l)</rh-m> with
+  <rh-m>\mathrm{BC}_{F'_u/F_w}(\tau_l)</rh-m> spherical [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, §4, §6]. Thus
+  <rh-m>\Pi_{F',u}</rh-m> carries the Green product label <rh-m>(a_{\F_u},\chi\circ\Nm_{\F_u/\F_w},t)</rh-m>.
+  Because <rh-m>F'_u/F_w</rh-m> is unramified, <rh-m>I_{\mathcal{A}}</rh-m> is unchanged and <rh-m>\mathrm{FT}</rh-m>,
+  <rh-m>\mathrm{Jumps}</rh-m>, and <rh-m>\mathrm{Kills}</rh-m> on <rh-m>I_{\mathcal{A}}</rh-m> descend from
+  <rh-m>r|_{G_{F'}}</rh-m> to <rh-m>r</rh-m>. After exhausting all prime factors of <rh-m>f_{1/x}</rh-m> with
+  multiplicity, we reach a CM field <rh-m>F_1</rh-m> with unique split place <rh-m>w_1\mid x</rh-m>
+  such that <rh-m>F_{1,w_1}/E_x</rh-m> is unramified of degree <rh-m>[\F_{w_1}:\F_x]=f_{1/x}\mid d!</rh-m>
+  (<rh-m>\F_{w_1}=\F_{q_x^{f_{1/x}}}\subseteq\F_{q_x^{d!}}</rh-m>, every <rh-m>d_j\mid f_{1/x}</rh-m>),
+  over which <rh-m>a</rh-m> splits completely into linear factors
+  (<rh-m>\mathrm{roots}(a)\subset\F_{w_1}^\times</rh-m>), so <rh-m>\Pi_{F_1,w_1}</rh-m> is a parabolic
+  product of tame characters and tame twists of spherical representations (hence has
+  <rh-m>N_{\mathrm{WD}}=0</rh-m>). Sorting its <rh-m>N</rh-m> tame Langlands parameters <rh-m>\alpha_j</rh-m>
+  antitonely (<rh-m>|\alpha_1(\varpi_{w_1})|\ge\cdots\ge|\alpha_N(\varpi_{w_1})|</rh-m>)
+  embeds <rh-m>\Pi_{F_1,w_1}</rh-m> as the unique irreducible subrepresentation of
+  <rh-m>\mathrm{Ind}_{B_{\mathrm{up}}}^{\GL_N}(\alpha_1\boxtimes\cdots\boxtimes\alpha_N)</rh-m>;
+  evaluation at <rh-m>1</rh-m> yields a nonzero exponent functional for the antitone tame
+  tuple <rh-m>\xi_j:=\alpha_j|\cdot|_{w_1}^{(1-N)/2}</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(c),
+  Proposition <a class="rhm-ref" data-ref="prop:appB-trace-tadic-tw" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-trace-tadic-tw" title="Proposition B.22: Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits">B.22</a>(b); each <rh-m>\xi_j</rh-m> trivial on
+  <rh-m>1+\varpi_{w_1}\cO_{w_1}</rh-m>, hence of finite order on <rh-m>\cO_{w_1}^\times</rh-m>)
+  satisfying
+  <rh-m>\prod_{j=1}^N(X-\xi_j(u_0))=\prod_{\alpha\in\mathrm{roots}(a)}(X-\theta_\alpha(\bar u_0))\prod_l(X-(\chi_l\circ\Nm_{\F_{w_1}/\F_x})(\bar u_0))^{t_l}</rh-m>
+  for all <rh-m>u_0\in\cO_{w_1}^\times</rh-m>, where for each <rh-m>\alpha=g_1^{m_\alpha}\in\mathrm{roots}(a)</rh-m>
+  (<rh-m>g_1\in\F_{w_1}^\times</rh-m> the unique generator with <rh-m>T(g_1)=e^{2\pi i/(q_{w_1}-1)}</rh-m>),
+  <rh-m>\theta_\alpha(\bar u_0):=T(\bar u_0)^{m_\alpha}</rh-m> (matching the Mackey–Shintani lift
+  <rh-m>\theta_\alpha^{(d_j)}\circ\Nm_{\F_{w_1}/\F_{q_x^{d_j}}}</rh-m> since
+  <rh-m>T(\Nm_{\F_{w_1}/\F_{q_x^{d_j}}}(g_1))=e^{2\pi i/(q_x^{d_j}-1)}</rh-m>).</p>
+<p><em>Stage 2 (Tame cyclic base change down to spherical, Proposition <a class="rhm-ref" data-ref="prop:appB-trace-tadic-tw" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-trace-tadic-tw" title="Proposition B.22: Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits">B.22</a>(b)(i), and unramified local–global compatibility).</em>
+  Fix <rh-m>s\in W_{F_{1,w_1}}\le D_{\mathcal{A},F_1}</rh-m> of geometric Frobenius degree
+  <rh-m>k:=\deg_{w_1}(s)\ge1</rh-m> (so <rh-m>a(s)=-k f_{w_1}</rh-m>), with unique
+  <rh-m>x_0\in F_{1,w_1}^\times</rh-m> satisfying
+  <rh-m>\mathrm{Art}_{w_1}(x_0)=[s]_{F_{1,w_1}}\in W_{F_{1,w_1}}^{\mathrm{ab}}</rh-m> and
+  <rh-m>\ord_{w_1}(x_0)=k\ge1</rh-m>. Over any intermediate CM field <rh-m>F\supseteq F_1</rh-m>
+  with unique split place <rh-m>w\mid w_1</rh-m>, current <rh-m>\Pi_F</rh-m> (<rh-m>N_{\mathrm{WD}}=0</rh-m>)
+  having antitone tame exponent <rh-m>\xi=(\xi_1,\dots,\xi_N)</rh-m>, and our fixed
+  <rh-m>s\in W_{F_w}\le D_{\mathcal{A},F}</rh-m> with unique <rh-m>y_0\in F_w^\times</rh-m> satisfying
+  <rh-m>\mathrm{Art}_w(y_0)=[s]_{F_w}\in W_{F_w}^{\mathrm{ab}}</rh-m> and
+  <rh-m>k_w:=\ord_w(y_0)\ge1</rh-m> (<rh-m>k_w f_w=k f_{w_1}</rh-m>), define
+  <rh-m>\Phi\colon F_w^\times\to\R_{&gt;0}\times(\C^\times)^N</rh-m> by
+  <rh-m>\Phi(y):=(|y|_w,\xi_1(y),\dots,\xi_N(y))</rh-m> and
+  <rh-m>D:=\Phi^{-1}(\langle\Phi(y_0)\rangle)\le F_w^\times</rh-m>. Since
+  <rh-m>1+\varpi_w\cO_w\le\ker\Phi\le D</rh-m> and every <rh-m>y\in F_w^\times</rh-m> obeys
+  <rh-m>y^{k_w(q_w-1)}\in y_0^{\ord_w(y)(q_w-1)}(1+\varpi_w\cO_w)\subseteq D</rh-m>,
+  we have <rh-m>(F_w^\times)^{k_w(q_w-1)}\le D</rh-m> and <rh-m>[F_w^\times:D]&lt;\infty</rh-m>, and
+  every character of <rh-m>F_w^\times/D</rh-m> is tame and trivial at <rh-m>y_0</rh-m>. We induct
+  strongly on <rh-m>[F_w^\times:D]</rh-m> to establish <rh-m>\mathrm{FT}(r,\mathcal{A})</rh-m>,
+  <rh-m>\mathrm{Jumps}(r,\mathcal{A},J)</rh-m>, and
+  <rh-m>\mathrm{Kills}(r,\mathcal{A},s,\prod_{j=1}^N(X-\iota_\ell(\xi_j(y_0))))</rh-m>,
+  while tracking that the terminating CM extension <rh-m>F^{\mathrm{sp}}/F</rh-m> (unique
+  split place <rh-m>w^{\mathrm{sp}}\mid w</rh-m>) has local degree
+  <rh-m>[F^{\mathrm{sp}}_{w^{\mathrm{sp}}}:F_w]=[F_w^\times:D]</rh-m> and norm group
+  <rh-m>\Nm_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}/F_w}((F^{\mathrm{sp}}_{w^{\mathrm{sp}}})^\times)=D</rh-m>:</p><ul class="rhm-list"><li><div class="rhm-item-body"><p><em>Inductive step (<rh-m>[F_w^\times:D]&gt;1</rh-m>):</em> Pick a prime
+    <rh-m>p\mid[F_w^\times:D]</rh-m> and an order-<rh-m>p</rh-m> character
+    <rh-m>\chi_0\colon F_w^\times/D\to\C^\times</rh-m> (tame, <rh-m>\chi_0(y_0)=1</rh-m>,
+    <rh-m>D\le\ker\chi_0</rh-m>). The cyclic CM base-change step yields <rh-m>F'/F</rh-m> with
+    unique split place <rh-m>u\mid w</rh-m> cut out locally by <rh-m>\chi_0</rh-m>, so
+    <rh-m>W_{F'_u}=\ker(\chi_0\circ\mathrm{Art}_w^{-1}\circ[\cdot]_{F_w})\le W_{F_w}</rh-m> and
+    <rh-m>N_0:=\Nm_{F'_u/F_w}((F'_u)^\times)=\ker\chi_0</rh-m> has index <rh-m>p</rh-m> in <rh-m>F_w^\times</rh-m>.
+    Since <rh-m>(\chi_0\circ\mathrm{Art}_w^{-1})([s]_{F_w})=\chi_0(y_0)=1</rh-m>, the <em>fixed</em>
+    element <rh-m>s</rh-m> itself lies in <rh-m>W_{F'_u}\le D_{\mathcal{A},F'}</rh-m>. Applying the
+    <em>upper</em> reciprocity isomorphism
+    <rh-m>\mathrm{Art}_u\colon(F'_u)^\times\xrightarrow{\sim}W_{F'_u}^{\mathrm{ab}}</rh-m>
+    to <rh-m>[s]_{F'_u}\in W_{F'_u}^{\mathrm{ab}}</rh-m> gives the unique
+    <rh-m>y'_0\in(F'_u)^\times</rh-m> with <rh-m>\mathrm{Art}_u(y'_0)=[s]_{F'_u}</rh-m>.
+    (i) By functoriality
+    (<rh-m>\mathrm{incl}_*\circ\mathrm{Art}_u=\mathrm{Art}_w\circ\Nm_{F'_u/F_w}</rh-m>,
+    [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, Ch. XIII §4]),
+    <rh-m>\mathrm{Art}_w(\Nm_{F'_u/F_w}(y'_0))=\mathrm{incl}_*([s]_{F'_u})=[s]_{F_w}=\mathrm{Art}_w(y_0)</rh-m>,
+    so injectivity of <rh-m>\mathrm{Art}_w</rh-m> gives <rh-m>\Nm_{F'_u/F_w}(y'_0)=y_0</rh-m>.
+    (ii) Since <rh-m>|\Nm_{F'_u/F_w}(y')|_w=|y'|_u</rh-m> yields
+    <rh-m>\ord_w(\Nm_{F'_u/F_w}(y'))=f(F'_u/F_w)\,\ord_u(y')</rh-m>, we get
+    <rh-m>k_w=f(F'_u/F_w)\,\ord_u(y'_0)</rh-m> with <rh-m>k_u:=\ord_u(y'_0)\ge1</rh-m> and
+    <rh-m>k_u f_u=k_u f(F'_u/F_w)f_w=k_w f_w</rh-m> (same Weil pair <rh-m>(s,k_u f_u)=(s,k_w f_w)</rh-m>).
+    (iii) By local base-change compatibility
+    ([<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, §6, pp. 59–60], [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-HT01">HT01</a>, Lem. VII.2.6]),
+    <rh-m>\Pi_{F',u}</rh-m> retains <rh-m>N_{\mathrm{WD}}=0</rh-m> with Langlands parameters
+    <rh-m>\alpha_j\circ\Nm_{F'_u/F_w}</rh-m> and antitone tame exponent
+    <rh-m>\xi'_j:=\xi_j\circ\Nm_{F'_u/F_w}</rh-m> (<rh-m>\Nm(1+\varpi_u\cO_u)\subseteq1+\varpi_w\cO_w</rh-m>,
+    <rh-m>|\xi_j(v)|=1</rh-m> on <rh-m>\cO_w^\times</rh-m> gives
+    <rh-m>|\xi'_j(\varpi_u)|=|\xi_j(\varpi_w)|^{f(F'_u/F_w)}</rh-m>), preserving
+    <rh-m>\xi'_j(y'_0)=\xi_j(\Nm_{F'_u/F_w}(y'_0))=\xi_j(y_0)</rh-m>. Moreover
+    <rh-m>\Phi'=\Phi\circ\Nm_{F'_u/F_w}</rh-m> and <rh-m>\Phi'(y'_0)=\Phi(y_0)</rh-m> give
+    <rh-m>D'=(\Phi')^{-1}(\langle\Phi'(y'_0)\rangle)=\Nm_{F'_u/F_w}^{-1}(D)</rh-m>; as
+    <rh-m>D\le\ker\chi_0=N_0</rh-m>, the surjection <rh-m>(F'_u)^\times\twoheadrightarrow N_0</rh-m>
+    yields <rh-m>[(F'_u)^\times:D']=[N_0:D]=[F_w^\times:D]/p&lt;[F_w^\times:D]</rh-m>.
+    By the induction hypothesis over <rh-m>(F',u)</rh-m>, <rh-m>F^{\mathrm{sp}}</rh-m> satisfies
+    <rh-m>[F^{\mathrm{sp}}_{w^{\mathrm{sp}}}:F_w]=p[(F'_u)^\times:D']=[F_w^\times:D]</rh-m>
+    and <rh-m>\Nm_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}/F_w}((F^{\mathrm{sp}}_{w^{\mathrm{sp}}})^\times)=\Nm_{F'_u/F_w}(D')=D</rh-m>
+    (<rh-m>D\le N_0</rh-m>), and descent along finite <rh-m>F'_u/F_w</rh-m> preserves <rh-m>\mathrm{FT}</rh-m>,
+    <rh-m>\mathrm{Jumps}</rh-m>, <rh-m>r|_{G_{F'}}(s)=r(s)</rh-m> (<rh-m>x\nmid\ell</rh-m>), and
+    <rh-m>\beta_{s,k_u f_u}=\beta_{s,k_w f_w}</rh-m> on
+    <rh-m>D_{\mathrm{pcris}}(r|_{G_{F'_u}})=D_{\mathrm{pcris}}(r|_{G_{F_w}})</rh-m> (<rh-m>x\mid\ell</rh-m>).</p></div></li><li><div class="rhm-item-body"><p><em>Base case (<rh-m>D=F_w^\times</rh-m>):</em> Evaluating
+    <rh-m>\Phi(\varpi_w)\in\langle\Phi(y_0)\rangle</rh-m> forces <rh-m>k_w\mid1</rh-m>, so <rh-m>k_w=1</rh-m>
+    (<rh-m>y_0</rh-m> is a uniformiser, <rh-m>[s]_{F_w}=\mathrm{Art}_w(y_0)</rh-m> has degree <rh-m>1</rh-m>,
+    and the fixed element <rh-m>s\in W_{F_w}</rh-m> is a genuine geometric Frobenius of
+    <rh-m>F_w</rh-m>); evaluating <rh-m>\Phi(y)\in\langle\Phi(y_0)\rangle</rh-m> for <rh-m>y\in\cO_w^\times</rh-m>
+    forces <rh-m>|y_0|_w^m=1</rh-m>, hence <rh-m>m=0</rh-m> and <rh-m>\xi_j(y)=1</rh-m> for all <rh-m>j</rh-m>, so every
+    <rh-m>\xi_j</rh-m> is unramified. Because <rh-m>\Pi_w</rh-m> is irreducible
+    with <rh-m>N_{\mathrm{WD}}=0</rh-m> and admits a nonzero unramified exponent functional
+    for antitone <rh-m>\xi=(\xi_1,\dots,\xi_N)</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-trace-tadic-tw" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-trace-tadic-tw" title="Proposition B.22: Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits">B.22</a>(b)(i)
+    shows that <rh-m>\Pi_w^{\GL_N(\cO_w)}\neq0</rh-m> (hence is one-dimensional) and that
+    its nonzero spherical vector has spherical Hecke polynomial
+    <rh-m>\prod_{j=1}^N(X-\xi_j(y_0))</rh-m>.
+    Since <rh-m>\Pi_w\cong\mathop{\times}_{i=1}^r\mathrm{MW}(\sigma_i,b_i)_w</rh-m> and each
+    <rh-m>\mathrm{MW}(\sigma_i,b_i)_w</rh-m> is a quotient of a parabolic induction of twists
+    of <rh-m>\sigma_{i,w}</rh-m>, the Iwasawa decomposition and exactness of
+    <rh-m>\GL_{n_i}(\cO_w)</rh-m>-invariants force <rh-m>\sigma_{i,w}^{\GL_{m_i}(\cO_w)}\neq0</rh-m> for
+    every <rh-m>i</rh-m>. By [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1] (valid for every prime <rh-m>\ell</rh-m>,
+    including <rh-m>\ell=2</rh-m>; part (2) when <rh-m>w\nmid\ell</rh-m>, and part (4) when
+    <rh-m>w\mid\ell</rh-m>, the spherical <rh-m>\sigma'_{i,F,w}</rh-m> having an Iwahori-fixed vector),
+    applied directly to each regular algebraic, cuspidal,
+    polarised pair <rh-m>(\sigma'_{i,F},\chi_{i,F})</rh-m> on <rh-m>\GL_{m_i}(\A_F)</rh-m> at the
+    unramified place <rh-m>w</rh-m> (where the polarisation sign
+    <rh-m>\chi_{i,F,v_\infty}(-1)=(-1)^{m_i}</rh-m> is preserved by cyclic CM base change),
+    <rh-m>r|_{G_{F_w}}\cong\bigoplus_{i=1}^r\bigoplus_{j=0}^{b_i-1}r_{\ell,\imath}(\sigma'_{i,F})|_{G_{F_w}}\otimes\varepsilon^{-j}</rh-m>
+    is crystalline (when <rh-m>w\mid\ell</rh-m>) or
+    unramified (when <rh-m>w\nmid\ell</rh-m>)—hence <rh-m>r|_{G_{E_x}}</rh-m> is potentially crystalline
+    with <rh-m>N_{\mathrm{WD}}=0</rh-m> (when <rh-m>x\mid\ell</rh-m>) or finite-inertia (when <rh-m>x\nmid\ell</rh-m>),
+    giving <rh-m>\mathrm{FT}(r,\mathcal{A})</rh-m>—with Hodge–Tate weights matching
+    <rh-m>\mathrm{IC}(\Pi_F)=\mathrm{IC}(\Pi)</rh-m> (giving <rh-m>\mathrm{Jumps}(r,\mathcal{A},J)</rh-m>).
+    Because <rh-m>I_{F_w}</rh-m> acts trivially on <rh-m>r</rh-m> (<rh-m>w\nmid\ell</rh-m>) resp. on
+    <rh-m>D_{\mathrm{pcris}}(r|_{G_{F_w}})</rh-m> (<rh-m>w\mid\ell</rh-m>), the action of our fixed
+    geometric Frobenius <rh-m>s\in W_{F_w}</rh-m> depends only on its class in
+    <rh-m>W_{F_w}/I_{F_w}</rh-m>: when <rh-m>w\nmid\ell</rh-m>, <rh-m>r(s)</rh-m> has characteristic polynomial
+    <rh-m>\prod_{j=1}^N(X-\iota_\ell(\xi_j(y_0)))</rh-m>, annihilating <rh-m>r(s)</rh-m> by
+    Cayley–Hamilton; when <rh-m>w\mid\ell</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:appA-unram" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#lem-appA-unram" title="Lemma A.25: Convention bridges and hypotheses for stably unramified CM fields">A.25</a>(b) gives
+    <rh-m>\beta_{s,f_w}=\mathrm{id}_{\Q_\ell^{\mathrm{ur}}}\otimes_{F_{w,0}}\varphi^{f_w}</rh-m>
+    on <rh-m>D_{\mathrm{pcris}}(r|_{G_{F_w}})=\Q_\ell^{\mathrm{ur}}\otimes_{F_{w,0}}D_{\mathrm{cris}}(r|_{G_{F_w}})</rh-m>,
+    where (by [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1(4)], as in Theorem <a class="rhm-ref" data-ref="thm:appA-spherical" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-spherical" title="Theorem A.26: Spherical local–global Galois compatibility; former specialist-list item SP-2, closed">A.26</a>) <rh-m>\varphi^{f_w}</rh-m>
+    has characteristic polynomial
+    <rh-m>\prod_{j=1}^N(X-\iota_\ell(\xi_j(y_0)))</rh-m> on each <rh-m>N</rh-m>-dimensional
+    <rh-m>\tau_0</rh-m>-component of <rh-m>D_{\mathrm{cris}}(r|_{G_{F_w}})</rh-m>, so by Cayley–Hamilton
+    the polynomial <rh-m>\prod_{j=1}^N(X-\iota_\ell(\xi_j(y_0)))</rh-m> annihilates
+    <rh-m>\varphi^{f_w}</rh-m> on <rh-m>D_{\mathrm{cris}}(r|_{G_{F_w}})</rh-m> and hence
+    <rh-m>\beta_{s,f_w}</rh-m> on <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m>. Setting
+    <rh-m>F^{\mathrm{sp}}:=F</rh-m> (<rh-m>w^{\mathrm{sp}}:=w</rh-m>, degree <rh-m>1</rh-m>, norm group
+    <rh-m>F_w^\times=D</rh-m>) completes the base case.</p></div></li></ul><p><em>Stage 3 (Exponential-polynomial lemma passing from <rh-m>n\ge1</rh-m> to inertia <rh-m>n=0</rh-m>, and direct upstairs tame-symbol identification).</em>
+  Fix a uniformiser <rh-m>\varpi_x</rh-m> of <rh-m>E_x</rh-m>; as <rh-m>F_{1,w_1}/E_x</rh-m> is unramified of
+  degree <rh-m>f_{1/x}\mid d!</rh-m>, <rh-m>\varpi_{w_1}:=\varpi_x</rh-m> is also a uniformiser of
+  <rh-m>F_{1,w_1}</rh-m> and <rh-m>I_{\mathcal{A},F_1}=I_{\mathcal{A}}</rh-m>. Let <rh-m>s_0\in I_{\mathcal{A}}</rh-m>
+  have tame exponent <rh-m>a_{\mathrm{exp}}</rh-m> for <rh-m>q_x^{d!}</rh-m>
+  (Definition <a class="rhm-ref" data-ref="def:place-over" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#def-place-over" title="Definition 12.16: Places over v, tame labelling, and determinant periods">12.16</a>(ii)), let <rh-m>u_0\in\cO_{w_1}^\times</rh-m> be the
+  unique unit with <rh-m>\mathrm{Art}_{w_1}(u_0)=[s_0]_{F_{1,w_1}}\in\im(I_{\mathcal{A},F_1}\to W_{F_{1,w_1}}^{\mathrm{ab}})</rh-m>,
+  and pick a geometric Frobenius <rh-m>s_\varpi\in W_{F_{1,w_1}}</rh-m> with
+  <rh-m>[s_\varpi]_{F_{1,w_1}}=\mathrm{Art}_{w_1}(\varpi_{w_1})</rh-m> (<rh-m>k=1</rh-m>). Applying
+  Stage 2 to <rh-m>s_\varpi</rh-m> (<rh-m>x_0=\varpi_{w_1}</rh-m>,
+  <rh-m>D_1:=\Phi^{-1}(\langle\Phi(\varpi_{w_1})\rangle)</rh-m>) produces a local extension
+  <rh-m>F^{\mathrm{sp}}_{w^{\mathrm{sp}}}/F_{1,w_1}</rh-m> of degree
+  <rh-m>[F_{1,w_1}^\times:D_1]</rh-m> and norm group <rh-m>D_1</rh-m> over which
+  <rh-m>r|_{G_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}}}</rh-m> is crystalline (<rh-m>x\mid\ell</rh-m>) or
+  unramified (<rh-m>x\nmid\ell</rh-m>). If <rh-m>L/F_{1,w_1}</rh-m> is the unique finite abelian
+  extension with norm group <rh-m>D_1</rh-m> ([<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser79">Ser79</a>, Ch. XIII §4]), local Artin
+  functoriality sends <rh-m>W_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}}</rh-m> into
+  <rh-m>\mathrm{Art}_{w_1}(D_1)=\im(W_L\to W_{F_{1,w_1}}^{\mathrm{ab}})</rh-m>, giving
+  <rh-m>G_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}}\le G_L</rh-m> and hence
+  <rh-m>F^{\mathrm{sp}}_{w^{\mathrm{sp}}}=L</rh-m> by degree equality; thus
+  <rh-m>F^{\mathrm{sp}}_{w^{\mathrm{sp}}}\cdot F_{1,w_1}^{\mathrm{ur}}/F_{1,w_1}</rh-m>
+  is abelian. Since <rh-m>I_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}}</rh-m> acts trivially on
+  <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m> (resp. on <rh-m>r</rh-m> when <rh-m>x\nmid\ell</rh-m>),
+  the Weil–Deligne action of <rh-m>W_{F_{1,w_1}}</rh-m> factors through the abelian
+  quotient <rh-m>W_{F_{1,w_1}}/I_{F^{\mathrm{sp}}_{w^{\mathrm{sp}}}}</rh-m>, so
+  <rh-m>A:=\beta_{s_0,0}</rh-m> and <rh-m>B:=\beta_{s_\varpi,f_{w_1}}</rh-m> (resp. <rh-m>r(s_0)</rh-m> and
+  <rh-m>r(s_\varpi)</rh-m>) commute, with <rh-m>\beta_{s_0 s_\varpi^n,n f_{w_1}}=AB^n</rh-m> (<rh-m>n\ge0</rh-m>).
+  Put <rh-m>c_j:=\iota_\ell(\xi_j(u_0))</rh-m> and
+  <rh-m>d_j:=\iota_\ell(\xi_j(\varpi_{w_1}))\neq0</rh-m>. Stage 2 at <rh-m>s_\varpi</rh-m> (<rh-m>n=1</rh-m>)
+  gives <rh-m>\prod_{j=1}^N(B-d_j)=0</rh-m>, so <rh-m>B</rh-m> is invertible, and Stage 2 at the fixed
+  element <rh-m>s_0 s_\varpi^n\in W_{F_{1,w_1}}</rh-m> (with
+  <rh-m>[s_0 s_\varpi^n]_{F_{1,w_1}}=\mathrm{Art}_{w_1}(u_0\varpi_{w_1}^n)</rh-m>,
+  <rh-m>k=n\ge1</rh-m>) yields
+  <rh-d>F(n):=\prod_{j=1}^N(AB^n-c_j d_j^n)
+  =\sum_{I\subseteq\{1,\dots,N\}}\Bigl(\prod_{j\in I}(-c_j)\Bigr)A^{N-|I|}T_I^n=0
+  \qquad(\forall\,n\ge1),</rh-d>
+  where <rh-m>T_I:=(\prod_{j\in I}d_j)B^{N-|I|}</rh-m>. Because <rh-m>\prod_{j=1}^N(B-d_j)=0</rh-m>
+  with every <rh-m>d_j\in\Qlb^\times</rh-m>, the commutative <rh-m>\Qlb</rh-m>-subalgebra <rh-m>\Qlb[B]</rh-m>
+  (inside <rh-m>\End_{\Qlb}(D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}}))</rh-m> when
+  <rh-m>x\mid\ell</rh-m>, resp. <rh-m>\End_{\Qlb}(V)</rh-m> when <rh-m>x\nmid\ell</rh-m>) is a
+  finite-dimensional <rh-m>\Qlb</rh-m>-vector space of dimension at most <rh-m>N</rh-m> in which <rh-m>B</rh-m>,
+  and hence every <rh-m>T_I</rh-m>, is invertible (even when <rh-m>x\mid\ell</rh-m>, where
+  <rh-m>D_{\mathrm{pcris}}(r|_{D_{\mathcal{A}}})</rh-m> itself is infinite-dimensional over
+  <rh-m>\Qlb</rh-m>). Letting <rh-m>P_I(X)\in\Qlb[X]</rh-m> be the characteristic polynomial of
+  multiplication by <rh-m>T_I</rh-m> on <rh-m>\Qlb[B]</rh-m>, invertibility of <rh-m>T_I</rh-m> gives
+  <rh-m>P_I(0)\neq0</rh-m>, and Cayley–Hamilton on <rh-m>\Qlb[B]</rh-m> (applied to <rh-m>1\in\Qlb[B]</rh-m>)
+  gives <rh-m>P_I(T_I)=0</rh-m>.
+  Setting <rh-m>P(X):=\prod_I P_I(X)=\sum_{t=0}^D a_t X^t</rh-m> gives <rh-m>a_0=P(0)\neq0</rh-m> and
+  <rh-m>P(T_I)=0</rh-m> for all <rh-m>I</rh-m>, whence <rh-m>0=\sum_{t=0}^D a_t F(t)=a_0 F(0)</rh-m> (since
+  <rh-m>F(t)=0</rh-m> for every <rh-m>t\ge1</rh-m>), forcing <rh-m>F(0)=\prod_{j=1}^N(A-c_j)=0</rh-m>.
+  To evaluate <rh-m>\prod_{j=1}^N(X-c_j)</rh-m> directly upstairs over <rh-m>F_{1,w_1}</rh-m>, let
+  <rh-m>z\in\Omega</rh-m> satisfy <rh-m>z^{q_x^{d!}-1}=\varpi_x</rh-m>, so
+  <rh-m>T(\overline{s_0(z)/z})=e^{2\pi i a_{\mathrm{exp}}/(q_x^{d!}-1)}</rh-m>
+  (Definition <a class="rhm-ref" data-ref="def:place-over" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#def-place-over" title="Definition 12.16: Places over v, tame labelling, and determinant periods">12.16</a>(ii)). Since <rh-m>f_{1/x}\mid d!</rh-m>, we have
+  <rh-m>(q_{w_1}-1)\mid(q_x^{d!}-1)</rh-m>, and <rh-m>y:=z^{(q_x^{d!}-1)/(q_{w_1}-1)}\in\Omega</rh-m>
+  satisfies <rh-m>y^{q_{w_1}-1}=\varpi_x=\varpi_{w_1}</rh-m> and
+  <rh-m>T(\overline{s_0(y)/y})=T(\overline{s_0(z)/z})^{(q_x^{d!}-1)/(q_{w_1}-1)}=e^{2\pi i a_{\mathrm{exp}}/(q_{w_1}-1)}</rh-m>.
+  Since <rh-m>F_{1,w_1}(y)/F_{1,w_1}</rh-m> is Kummer abelian (<rh-m>\mu_{q_{w_1}-1}\subset F_{1,w_1}^\times</rh-m>)
+  and <rh-m>\lambda:=\zeta y</rh-m> (for an unramified root <rh-m>\zeta</rh-m> of
+  <rh-m>\zeta^{q_{w_1}-1}=-1</rh-m>, fixed by <rh-m>s_0\in I_{\mathcal{A},F_1}</rh-m> as
+  <rh-m>X^{q_{w_1}-1}+1</rh-m> is separable over <rh-m>\F_{w_1}</rh-m> in every characteristic) is a
+  nonzero root of <rh-m>[\varpi_{w_1}](X)=\varpi_{w_1}X+X^{q_{w_1}}</rh-m>, the
+  Lubin–Tate tame symbol over <rh-m>F_{1,w_1}</rh-m> (Theorem <a class="rhm-ref" data-ref="thm:appA-avatar" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#thm-appA-avatar" title="Theorem A.28: Character-avatar local–global compatibility">A.28</a>(c))
+  gives <rh-m>\overline{s_0(y)/y}=\overline{s_0(\lambda)/\lambda}=\overline{[u_0](\lambda)/\lambda}=\bar u_0\in\F_{w_1}^\times</rh-m>,
+  whence <rh-m>T(\bar u_0)=e^{2\pi i a_{\mathrm{exp}}/(q_{w_1}-1)}</rh-m>. With
+  <rh-m>g_1\in\F_{w_1}^\times</rh-m> and <rh-m>g_0\in\F_x^\times</rh-m> the unique generators
+  satisfying <rh-m>T(g_1)=e^{2\pi i/(q_{w_1}-1)}</rh-m> and <rh-m>T(g_0)=e^{2\pi i/(q_x-1)}</rh-m>,
+  injectivity of <rh-m>T</rh-m> gives <rh-m>\bar u_0=g_1^{a_{\mathrm{exp}}}</rh-m> and
+  <rh-m>\Nm_{\F_{w_1}/\F_x}(g_1)=g_1^{(q_{w_1}-1)/(q_x-1)}=g_0</rh-m>, so
+  <rh-m>\Nm_{\F_{w_1}/\F_x}(\bar u_0)=g_0^{a_{\mathrm{exp}}}</rh-m>. Hence
+  <rh-m>\theta_\alpha(\bar u_0)=T(\bar u_0)^{m_\alpha}=T(\alpha)^{a_{\mathrm{exp}}}</rh-m>
+  for every <rh-m>\alpha=g_1^{m_\alpha}\in\mathrm{roots}(a)\subset\F_{w_1}^\times</rh-m>,
+  and <rh-m>(\chi_l\circ\Nm_{\F_{w_1}/\F_x})(\bar u_0)=\chi_l(g_0^{a_{\mathrm{exp}}})=T(\eta_T(\chi_l))^{a_{\mathrm{exp}}}</rh-m>
+  for every <rh-m>\chi_l</rh-m>. Substituting into the Stage 1 identity and applying
+  <rh-m>\iota_\ell</rh-m> yields <rh-m>\prod_{j=1}^N(X-c_j)=P_{a,\chi,t}^{(a_{\mathrm{exp}})}(X)</rh-m>,
+  proving <rh-m>\mathrm{Kills}(r,\mathcal{A},s_0,P_{a,\chi,t}^{(a_{\mathrm{exp}})})</rh-m>
+  for both <rh-m>x\mid\ell</rh-m> and <rh-m>x\nmid\ell</rh-m>. Finally, when <rh-m>x\nmid\ell</rh-m>, by
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1(2)] (valid for every prime <rh-m>\ell</rh-m>, including
+  <rh-m>\ell=2</rh-m>), local–global compatibility applies to each
+  regular algebraic, polarised, cuspidal factor
+  <rh-m>\sigma'_i=\sigma_i\otimes|\det|_E^{c_i}</rh-m> (<rh-m>c_i=\frac{m_i+b_i-N-1}{2}</rh-m>) on
+  <rh-m>\GL_{m_i}(\A_E)</rh-m>, yielding
+  <rh-m>\imath\,\mathrm{WD}(r_{\ell,\imath}(\sigma'_i)|_{G_{E_x}})^{\mathrm{ss}}\cong\mathrm{rec}(\sigma'_{i,x}\otimes|\det|_x^{(1-m_i)/2})^{\mathrm{ss}}=\mathrm{rec}(\sigma_{i,x}\otimes|\det|_x^{c_i+(1-m_i)/2})^{\mathrm{ss}}</rh-m>
+  on <rh-m>W_{E_x}</rh-m>. Since <rh-m>x\nmid\ell</rh-m> gives <rh-m>\varepsilon\circ\mathrm{Art}_x=|\cdot|_x</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(b)), twisting by <rh-m>\varepsilon^{-j}</rh-m>
+  (<rh-m>0\le j&lt;b_i</rh-m>) multiplies by <rh-m>|\cdot|_x^{-j}\circ\mathrm{Art}_x^{-1}</rh-m>, shifting
+  the <rh-m>|\det|_x</rh-m>-exponent to
+  <rh-m>c_i+\frac{1-m_i}{2}-j=\frac{1-N}{2}+(\frac{b_i-1}{2}-j)</rh-m> (equivalently
+  <rh-m>-c_i+\frac{m_i-1}{2}+j=\frac{N-1}{2}-(\frac{b_i-1}{2}-j)</rh-m> on <rh-m>q_x</rh-m>-powers).
+  Summing over <rh-m>1\le i\le r</rh-m> and <rh-m>0\le j&lt;b_i</rh-m> across the Speh decomposition
+  <rh-m>\Pi_x\cong\mathop{\times}_{i=1}^r\mathrm{MW}(\sigma_i,b_i)_x</rh-m> (whose
+  semisimplified Langlands parameter is
+  <rh-m>\bigoplus_{i=1}^r\bigoplus_{j=0}^{b_i-1}\mathrm{rec}(\sigma_{i,x}\otimes|\det|_x^{(b_i-1)/2-j})^{\mathrm{ss}}</rh-m>)
+  and <rh-m>r\cong\bigoplus_{i=1}^r\bigoplus_{j=0}^{b_i-1}r_{\ell,\imath}(\sigma'_i)\otimes\varepsilon^{-j}</rh-m>
+  assembles
+  <rh-m>\imath\,\mathrm{WD}(r|_{G_{E_x}})^{\mathrm{ss}}\cong\mathrm{rec}(\Pi_x\otimes|\det|_x^{(1-N)/2})^{\mathrm{ss}}</rh-m>
+  on <rh-m>W_{E_x}</rh-m>. Restricting to <rh-m>W_{F_{1,w_1}}\ni s_0</rh-m> (where Stage 1 local
+  base-change compatibility [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-AC89">AC89</a>, Ch. 1, §6], [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-HT01">HT01</a>, Lem. VII.2.6]
+  gives
+  <rh-m>\mathrm{rec}(\Pi_{F_1,w_1}\otimes|\det|_{w_1}^{(1-N)/2})^{\mathrm{ss}}\cong\bigoplus_{j=1}^N(\xi_j\circ\mathrm{Art}_{w_1}^{-1}\circ[\cdot]_{F_{1,w_1}})</rh-m>)
+  and noting <rh-m>\det\exp(t_\ell(s_0)N_{\mathrm{WD}})=1</rh-m> yields
+  <rh-m>\det r(s_0)=\prod_{j=1}^N c_j</rh-m>, proving the stated determinant formula.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Algebraic modular forms, Hecke algebra, Taylor–Wiles places,
+  and weight congruences:</em> definite-unitary level spaces are finite-dimensional
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Gro99">Gro99</a>]; the spherical Hecke algebra of <rh-m>\GL_N(E_w)</rh-m> is commutative
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Tam63">Tam63</a>]; Taylor–Wiles auxiliary-place freeness follows [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-TW95">TW95</a>],
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-CHT08">CHT08</a>]; and <rh-m>\ell</rh-m>-adic congruences have background in [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-EP20">EP20</a>] and
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-FS21">FS21</a>], while Frobenius-filter trace convergence uses Chebotarev
+  (Proposition <a class="rhm-ref" data-ref="prop:appA-chebotarev" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-chebotarev" title="Proposition A.18: Chebotarev density theorem, existence form">A.18</a>).</p></div></li></ul></div></div><div class="rhm-statement rhm-remark" id="statement-A-31"><p class="rhm-statement-head"><strong>Remark A.31</strong> <span class="rhm-statement-title">(Routing of explicit-gap trace comparison and custom local–global/Taylor–Wiles interfaces)</span></p><div class="rhm-statement-body"><p>The tailored interfaces used in the main text—the explicit-gap simple trace comparison with
+discrete-series kernels and gap <rh-m>10|n|^5</rh-m> ((B33)), parahoric/tame-label
+predicates ((B33), (B37)), Higman auxiliary-place operators ((B37)), and
+Chebotarev Frobenius-filter trace convergence ((B41))—are proved in
+Appendix <a class="rhm-ref" data-ref="app:libinputs" href="/riemann-hypothesis/reader/b-library-inputs-register-and-auxiliary-proofs" title="Library inputs register and auxiliary proofs">B</a> (Proposition <a class="rhm-ref" data-ref="prop:appB-trace-tadic-tw" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-trace-tadic-tw" title="Proposition B.22: Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits">B.22</a>,
+§<a class="rhm-ref" data-ref="appB:selmer-hodge" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace" title="p-adic Hodge frames, Selmer bounds, Tadić chains, Taylor–Wiles, and trace comparison">B.7</a>; the local–global Galois steps in
+Proposition <a class="rhm-ref" data-ref="prop:appB-trace-tadic-tw" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-trace-tadic-tw" title="Proposition B.22: Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits">B.22</a>(d) rest on
+Proposition <a class="rhm-ref" data-ref="prop:appA-trace-tw" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#prop-appA-trace-tw" title="Proposition A.30: Foundations for the simple trace formula, tame compatibility, Taylor–Wiles operators, and weight congruences">A.30</a>(b), hence on [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Lab11">Lab11</a>, Cor. 5.3] and
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BLGGT14">BLGGT14</a>, Thm. 2.1.1]; former Specialist List item SP-2, closed).</p></div></div>

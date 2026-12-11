@@ -1,0 +1,205 @@
+<p><strong class="rhm-run-in">Global-to-local dictionary and coset amplitudes.</strong> 
+Fix a filling datum <rh-m>S</rh-m> over <rh-m>E</rh-m> and a finite set <rh-m>T</rh-m> of finite places of <rh-m>E</rh-m>. Call <rh-m>x\in G_f</rh-m>
+<em>integral off <rh-m>T</rh-m></em> if <rh-m>x,x^{-1}</rh-m> have entries in <rh-m>\cO^T</rh-m>. For <rh-m>\sigma\in\{\mathrm{full},\mathrm{cut}\}</rh-m>,
+<rh-m>c,c'\in\mathrm{Cl}</rh-m>, <rh-m>s\in\sG_{\mathrm r}</rh-m>, and <rh-m>\gamma\in G(E)</rh-m>, set
+<rh-d>a_T^\sigma(c,s,c',\gamma)
+:=\sum_{\substack{u,u'\in\sU(E),\,k_{c,c}(u)\text{ integral off }T\\u\gamma(u')^{-1}\in\cT(c,s,c')}}
+  \mathrm{amp}^\sigma\big(c,c',u\gamma(u')^{-1}\big).</rh-d>
+Write <rh-m>\cB_{\mathrm{vol}}(W^\sigma,\gamma_\infty)_{i,j}:=\int_{G_\infty}K_\gamma^\sigma(y)_{i,j}\,dy=\prod_v J_{W_v^\sigma}(\gamma_v)_{i_v,j_v}</rh-m>
+for the archimedean correlation matrix on <rh-m>G_\infty</rh-m>. For conjugation-stable <rh-m>T</rh-m>, <rh-m>T</rh-m>-projection
+gives <rh-m>x\mapsto x_T\colon G_f\to\U(J_{\mathrm l})(E_T)</rh-m>. A level <rh-m>F</rh-m> on <rh-m>T_{\mathrm l}</rh-m> over <rh-m>E_T</rh-m>
+with <rh-m>m_{\mathrm{lvl}}=3\varrho+6</rh-m> further hyperbolic pairs (zeta parameter <rh-m>m=3\varrho+5</rh-m>) and
+<rh-m>|\iota|=k-(6\varrho+13)</rh-m> is a <em>filling level</em> if <rh-m>E_T</rh-m> carries an integral place <rh-m>P</rh-m> with
+<rh-m>\psi_P=\psi_T</rh-m>, <rh-m>F</rh-m> is a standard level for <rh-m>P</rh-m>, and <rh-m>g_F=g_T</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-fill-gltoloc" data-label="prop:fill-gltoloc"><p class="rhm-statement-head"><strong>Proposition 10.32</strong> <span class="rhm-statement-title">(Global-to-local filling levels, big-cell expansion, and coset unfolding)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> have Weil data and <rh-m>S</rh-m> be a filling datum for <rh-m>\mathfrak{s}</rh-m> over <rh-m>E</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Filling levels and index identities:</em> Every conjugation-stable finite <rh-m>T</rh-m> admits
+  an integral place on <rh-m>E_T</rh-m> and a filling level <rh-m>F</rh-m>. When <rh-m>g^{-1}\in\cO^T</rh-m>:
+  (i) <rh-m>x\in K(g)\iff x</rh-m> is integral off <rh-m>T</rh-m> and <rh-m>x_T\in K_T(g)</rh-m>, and for <rh-m>k,l\in K</rh-m>,
+  <rh-m>\mathrm{red}(k)=\mathrm{red}(l)\iff k_T^{-1}l_T\in K_T(g)</rh-m>;
+  (ii) <rh-m>\mathrm{md}(g_T)=g^{-2f}</rh-m> and <rh-m>U_{\mathrm{ord}}\,v_F=1</rh-m>;
+  (iii) <rh-m>\mathrm{md}(x_T)^{1/2}=(\prod_v|\Phi_v(x)|)^{-1}</rh-m> whenever <rh-m>x,x^{-1}\in\cO_{E,T}</rh-m>;
+  (iv) if <rh-m>B\le G_f</rh-m> and an <rh-m>s</rh-m>-finite measure <rh-m>\mu</rh-m> on <rh-m>\U(J_{\mathrm l})(E_T)</rh-m> is supported on
+  <rh-m>T</rh-m>-projections of elements of <rh-m>B</rh-m> integral off <rh-m>T</rh-m> and right <rh-m>B_T</rh-m>-invariant, then
+  <rh-m>|\bar B|\,\mu(K_T(g))=\mu(K_T)</rh-m>; hence <rh-m>|\bar{\mathsf{S}}|=|\bar{\mathsf{H}}|\,U_{\mathrm{ord}}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Big-cell expansion:</em> Assume <rh-m>S</rh-m> is admissible, every <rh-m>\gamma\in\cT(c,s,c')</rh-m> has
+  <rh-m>D_l(Z(\gamma))\ne0</rh-m> (<rh-m>l\le n</rh-m>), and <rh-m>A_{\cT_\Lambda}^\sigma(c,s,c')\ne0</rh-m>. Then some
+  <rh-m>t\in E^\times</rh-m>, <rh-m>\sigma_0\in H_\varrho(E)</rh-m>, <rh-m>k\in K</rh-m> satisfy <rh-m>Z(\sigma_0)_{\varrho\varrho}=t</rh-m>,
+  <rh-m>|\Phi_v(t)|&gt;N</rh-m> for all <rh-m>v</rh-m>, <rh-m>\mathrm{red}(k)=s</rh-m>, <rh-m>\Lambda=\mathrm{lk}(w_1^{(\varrho)}\sigma_0)</rh-m>,
+  and a summable family <rh-m>(L_p)_{p\in(E^\times)^\varrho}</rh-m> with <rh-m>\sum_p L_p=A_{\cT_\Lambda}^\sigma(c,s,c')</rh-m>
+  satisfies <rh-m>\lim_{T\to\infty}a_T^\sigma(c,s,c',w_{(p,t)}^{(\varrho)}\sigma_0)=L_p</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Local-global correlation unfolding:</em> Assume <rh-m>S</rh-m> is admissible, <rh-m>F</rh-m> is a filling
+  level on <rh-m>T</rh-m> with <rh-m>g^{-1}\in\cO^T</rh-m>, <rh-m>K_T(g)\le Z\le K_T</rh-m>, <rh-m>\sigma_0\in H_\varrho(E)</rh-m>,
+  <rh-m>p\colon\N\to E^\times</rh-m>, <rh-m>\gamma=w_p^{(\varrho)}\sigma_0</rh-m> has <rh-m>k_{c,c'}(\gamma)</rh-m> integral off <rh-m>T</rh-m>,
+  <rh-m>k\in K</rh-m>, and <rh-m>a,b\in Q_Z</rh-m> have <rh-m>k_T^{-1}ab^{-1}\in K_T(g)</rh-m>. With <rh-m>q=(p_a)_T</rh-m>,
+  <rh-d>\cJ_Z\big(q,\,k_{c,c'}(\sigma_0)_T^{-1}\big)_{a,b}\cdot\cB_{\mathrm{vol}}(W^\sigma,\gamma_\infty)
+  =\kappa_\varrho(q,1)\,\mathsf{M}(K_T(g))\,a_T^\sigma(c,\mathrm{red}(k),c',\gamma).</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-gltoloc"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) On <rh-m>E_T</rh-m>, pick skew unit <rh-m>y\in O_T^\times</rh-m> and <rh-m>\tau\in O_T</rh-m> with <rh-m>\tau+\bar\tau=1</rh-m>, normalise
+<rh-m>\nu_{\mathrm{sk}}(O_T\cap E_T^-)=1</rh-m>, set <rh-m>\mathrm{md}(x)=\mathrm{ind}(x)^{-1}</rh-m>, and verify the
+place axioms with Plancherel kernel <rh-m>\mathbf{1}_{O_T}</rh-m> <a class="rhm-lib" data-ref="lib:B22.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-3" title="(B22.3): New">(B22.3)</a> (self-duality from
+Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c)). With zeta parameter <rh-m>m:=3\varrho+5</rh-m> and
+<rh-m>m_0:=m+1=3\varrho+6</rh-m> further hyperbolic pairs (<rh-m>|\iota|=k-(2m_0+1)=k-(6\varrho+13)\ge13n</rh-m>,
+<rh-m>m=3n+2&lt;9n</rh-m>), Proposition <a class="rhm-ref" data-ref="prop:fill-stdlevel" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-stdlevel" title="Proposition 10.29: Construction of lattice levels, gauges, and box masses">10.29</a>(a) gives a lattice level <rh-m>F</rh-m> on <rh-m>T_{\mathrm l}</rh-m>;
+the ideal-zeta bound <rh-m>\zeta_{O_T}(m)^n\le\zeta_{\Ohat_E}(m)^n\le 1+2^{-n}</rh-m> holds by <a class="rhm-lib" data-ref="lib:B22.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-5" title="(B22.5): New">(B22.5)</a>
+(<rh-m>2nf\le2^{2\varrho}</rh-m>, <rh-m>m=n+2\varrho+4</rh-m>). Unimodularity of <rh-m>\U(J_{\mathrm l})(E_T)</rh-m> follows from <rh-m>\U(I_r)(\Af)</rh-m> via
+integral orthonormalisation <a class="rhm-lib" data-ref="lib:B23.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-2" title="(B23.2): Classical">(B23.2)</a> and surjectivity of <rh-m>(\cdot)_T</rh-m>. Claims (i)–(iii) follow
+from Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c), the <rh-m>T</rh-m>-unit product formula <a class="rhm-lib" data-ref="lib:B22.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-1" title="(B22.1): Classical">(B22.1)</a>, and
+<rh-m>\sum_{l&lt;\varrho}(k+1+2(\varrho-l-1)+\frac12)=\varrho(k+\varrho+\frac12)</rh-m> (<rh-m>v_F=U_{\mathrm{ord}}^{-1}</rh-m>).
+For (iv), by (a)(i) every <rh-m>y\in K_T</rh-m> in the support of <rh-m>\mu</rh-m> is the <rh-m>T</rh-m>-projection of an element of <rh-m>B\cap K</rh-m>, so the cosets of <rh-m>K_T(g)</rh-m> in <rh-m>K_T</rh-m> meeting <rh-m>\mathrm{supp}(\mu)</rh-m> lie inside the <rh-m>|\bar B|</rh-m> disjoint cosets <rh-m>K_T(g)b_T</rh-m> (<rh-m>b\in B\cap K</rh-m> representing <rh-m>\bar B</rh-m>), each of measure <rh-m>\mu(K_T(g))</rh-m> by right <rh-m>B_T</rh-m>-invariance, giving <rh-m>\mu(K_T)=|\bar B|\,\mu(K_T(g))</rh-m>; taking
+<rh-m>B=\sU(\Af),\mu=\eta_{&lt;\varrho}</rh-m> yields <rh-m>|\bar{\sU}|=U_{\mathrm{ord}}</rh-m> and
+<rh-m>|\bar{\mathsf{S}}|=|\bar{\mathsf{H}}|\,U_{\mathrm{ord}}</rh-m>.</p>
+<p>(b) Pick <rh-m>\gamma_0\in\cT_\Lambda\cap\cT(c,s,c')</rh-m>. Big Bruhat cell decomposition <a class="rhm-lib" data-ref="lib:B23.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-3" title="(B23.3): Classical">(B23.3)</a> writes
+<rh-m>\gamma_0=v^{-1}(w_r^{(\varrho)}\sigma_0)v'</rh-m> (<rh-m>v,v'\in\sU(E)</rh-m>, <rh-m>\sigma_0\in H_\varrho(E)</rh-m>), so
+<rh-m>\Lambda=\mathrm{lk}(w_1^{(\varrho)}\sigma_0)</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c),(d)),
+<rh-m>t=Z(\sigma_0)_{\varrho\varrho}\ne0</rh-m>, and <rh-m>|\Phi_v(t)|&gt;N</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(c)).
+By big-cell uniqueness <a class="rhm-lib" data-ref="lib:B23.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-3" title="(B23.3): Classical">(B23.3)</a>, every <rh-m>\gamma\in\cT_\Lambda\cap\cT(c,s,c')</rh-m> has a unique form
+<rh-m>u_1(w_{(p,t)}^{(\varrho)}\sigma_0)u_2^{-1}</rh-m>; grouping <rh-m>A_{\cT_\Lambda}^\sigma</rh-m> by <rh-m>p</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(b)) and applying dominated convergence as <rh-m>T\to\infty</rh-m> gives (b).</p>
+<p>(c) Put <rh-m>l=k_{c,c'}(\sigma_0)_T^{-1}</rh-m>, so <rh-m>w_q^{(\varrho)}l^{-1}=k_{c,c'}(\gamma)_T</rh-m>, and
+<rh-m>\delta(u_1,u_2)=u_1\gamma u_2^{-1}</rh-m>. Rewriting <rh-m>\mathsf{M}(K_T(g))\mathrm{amp}^\sigma(c,c',\delta)</rh-m>
+on the RHS as the integral over <rh-m>(z,y)\in\U(J_{\mathrm l})(E_T)\times G_\infty</rh-m> of
+<rh-m>\mathbf{1}_{k_{c,c}(u_1)_Tz\in K_T(g)}\mathbf{1}_{Q(u_1,u_2)}(\beta_c(u_{1,\infty}y)\beta_{c'}(\delta_\infty^{-1}u_{1,\infty}y))_{\R}K_\delta^\sigma(u_{1,\infty}y)</rh-m>
+(where <rh-m>Q</rh-m> is the summation condition of <rh-m>a_T^\sigma</rh-m>), absolute convergence
+(Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(b) and big-cell uniqueness) justifies Fubini. On the LHS (divided
+by <rh-m>\kappa_\varrho(q,1)</rh-m>), shifting <rh-m>z\mapsto za</rh-m> gives integrand
+<rh-m>W_Z(za)_a\overline{W_Z(k_{c,c'}(\gamma)_T^{-1}za)_b}\,K_\gamma^\sigma(y)</rh-m>. Fix <rh-m>(z,y)</rh-m>, lift <rh-m>z</rh-m>
+to <rh-m>x\in G_f</rh-m> integral off <rh-m>T</rh-m>, and put <rh-m>\xi:=k_{c,c'}(\gamma)^{-1}xk</rh-m>. By (a)(i),
+<rh-m>k_{c,c}(u_1)_Tz\in K_T(g)\land Q(u_1,u_2)</rh-m> splits into <rh-m>k_{c,c}(u_1)x\in K(g)</rh-m> and
+<rh-m>k_{c',c'}(u_2)\xi\in K(g)</rh-m>, where <rh-m>\chi_g(x_T)=\chi_{\sU}(i_f(u_1))^{-1}</rh-m> and
+<rh-m>\chi_g(\xi_T)=\chi_{\sU}(i_f(u_2))^{-1}</rh-m>. Also <rh-m>W_Z(za)_a=\chi_g(x_T)</rh-m> and
+<rh-m>W_Z(k_{c,c'}(\gamma)_T^{-1}za)_b=\chi_g(\xi_T)</rh-m> (using <rh-m>k_T^{-1}ab^{-1}\in K_T(g)</rh-m>), so
+Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(a) gives
+<rh-m>K_\delta^\sigma(u_{1,\infty}y)=W_Z(za)_a\overline{W_Z(k_{c,c'}(\gamma)_T^{-1}za)_b}\,K_\gamma^\sigma(y)</rh-m>.
+The two independent sums over <rh-m>u_1,u_2\in\sU(E)</rh-m> of <rh-m>\mathbf{1}_{k_{c,c}(u_1)x\in K(g)}\beta_c(u_{1,\infty}y)</rh-m>
+and <rh-m>\mathbf{1}_{k_{c',c'}(u_2)\xi\in K(g)}\beta_{c'}(u_{2,\infty}\gamma_\infty^{-1}y)</rh-m> each equal
+<rh-m>1</rh-m> whenever <rh-m>\chi_g(x_T),\chi_g(\xi_T)\ne0</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(a),
+Theorem <a class="rhm-ref" data-ref="thm:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-box" title="Theorem 10.12: Existence of box partitions and frame packing">10.12</a>(a)), matching the integrands pointwise.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Fixed-line subgroups and the finite sieve system.</strong></p><div class="rhm-statement rhm-proposition" id="prop-fill-fixed" data-label="prop:fill-fixed"><p class="rhm-statement-head"><strong>Proposition 10.33</strong> <span class="rhm-statement-title">(Fixed-line intermediate subgroups)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> have Weil data, <rh-m>S</rh-m> be admissible, <rh-m>T</rh-m> be conjugation-stable with <rh-m>g^{-1}\in\cO^T</rh-m>, and <rh-m>F</rh-m>
+be a filling level on <rh-m>T</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>If <rh-m>T\subset\bigcup_{w\in W_0\sqcup W_1}\{w,\bar w\}</rh-m>, then
+  <rh-m>\Vol(O_T\smallsetminus O_T^\times)\le b^{-9}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For any <rh-m>\Sigma\subset W_0</rh-m> and tuple <rh-m>d=(d_w)_{w\in W_0}</rh-m>, some <rh-m>K_T(g)\le Z\le K_T</rh-m>
+  contains <rh-m>k_T</rh-m> whenever <rh-m>\mathrm{red}(k)\in\cF(\Sigma,d)</rh-m> and satisfies
+  <rh-m>\varkappa(Z)\,\mathsf{M}(K_T)\,b^{6k|\Sigma|}\le\varkappa(K_T)\,\mathsf{M}(Z)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-fixed"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) A union bound over <rh-m>|T|\le 4f</rh-m> places gives <rh-m>\Vol(O_T\smallsetminus O_T^\times)\le 4fb^{-10}\le b^{-9}</rh-m>.</p>
+<p>(b) Partition <rh-m>T</rh-m> into <rh-m>T_w:=T\cap\{w,\bar w\}</rh-m> (<rh-m>w\in\Sigma</rh-m>) and <rh-m>T_\emptyset:=T\smallsetminus\bigcup_{w\in\Sigma}T_w</rh-m>,
+with filling levels <rh-m>F_i</rh-m> (<rh-m>i\in\{\emptyset\}\sqcup\Sigma</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:fill-gltoloc" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-gltoloc" title="Proposition 10.32: Global-to-local filling levels, big-cell expansion, and coset unfolding">10.32</a>(a)).
+Take <rh-m>Z_\emptyset=K_{T_\emptyset}</rh-m>. For <rh-m>w\in\Sigma</rh-m>, put <rh-m>Z_w:=(\mathrm{red}^{-1}(H_w(d_w)))_{T_w}</rh-m>:
+since <rh-m>w\in T_w</rh-m>, <rh-m>K_{T_w}(g)\le Z_w\le K_{T_w}</rh-m> with <rh-m>[K_{T_w}:Z_w]=[\sG_{\mathrm r}:H_w(d_w)]=q_0^r-1</rh-m>
+(by (A1)). Applying (a) and Proposition <a class="rhm-ref" data-ref="prop:fill-topbounds" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topbounds" title="Proposition 10.30: Finite Bessel shells, frequency bounds, and sharp bottom value">10.30</a>(a),(d) at <rh-m>t=k-10^{10}n^4</rh-m>
+(<rh-m>9t\ge 6k</rh-m>, <rh-m>\Vol(O_{T_w}\smallsetminus O_{T_w}^\times)^{t+1}\le\frac12 b^{-6k}</rh-m>), together with
+<rh-m>\mathsf{M}(Z_w)=\mathsf{M}(K_{T_w})/(q_0^r-1)\le\frac12 b^{-6k}\mathsf{M}(K_{T_w})</rh-m>,
+<rh-m>2^{-n}\le\mathsf{M}(K_{T_w})</rh-m>, and <rh-m>\varkappa(K_{T_w})\ge\mathsf{M}(K_{T_w})^2\mathsf{M}(K_{T_w}(g))</rh-m>,
+gives <rh-m>\varkappa(Z_w)\mathsf{M}(K_{T_w})b^{6k}\le\varkappa(K_{T_w})\mathsf{M}(Z_w)</rh-m>. Under the
+product isomorphism <rh-m>\varphi\colon\U(J_{\mathrm l})(E_T)\xrightarrow{\sim}\prod_i\U(J_{\mathrm l})(E_{T_i})</rh-m>,
+uniqueness of Haar measure gives <rh-m>\varphi_*\mathsf{M}=t\bigotimes_i\mathsf{M}_i</rh-m> (<rh-m>t&gt;0</rh-m>), so
+<rh-m>Z:=\varphi^{-1}(\prod_i Z_i)</rh-m> scales <rh-m>\mathsf{M}</rh-m> by <rh-m>t</rh-m> and <rh-m>\varkappa</rh-m> by <rh-m>t^3</rh-m>; multiplying
+over <rh-m>i</rh-m> cancels <rh-m>t^4</rh-m> and yields (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-fill-finsys" data-label="thm:fill-finsys"><p class="rhm-statement-head"><strong>Theorem 10.34</strong> <span class="rhm-statement-title">(One-sided Siegel formula, block domination, and finite sieve system)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> have Weil data, <rh-m>S</rh-m> be admissible, <rh-m>T</rh-m> be conjugation-stable with <rh-m>g^{-1}\in\cO^T</rh-m>, and <rh-m>F</rh-m>
+be a filling level on <rh-m>T</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>One-sided Siegel formula at <rh-m>T</rh-m>:</em> Assume <rh-m>B_{\mathrm l},B_{\mathrm l}^{-1}</rh-m> are
+  integral off <rh-m>T</rh-m> and <rh-m>N^{-1}\in\cO_{E,T}</rh-m>. Let <rh-m>t\in E</rh-m> have <rh-m>|\Phi_v(t)|&gt;N</rh-m> for all <rh-m>v</rh-m>,
+  <rh-m>f\colon E_T^{I_{\mathfrak{s}}}\to[0,\infty]</rh-m>, and <rh-m>s</rh-m> be a finite set of pairs
+  <rh-m>z=(c,y)\in\mathrm{Cl}\times E^\kappa</rh-m> with weights <rh-m>c_z\ge0</rh-m> such that for all <rh-m>z\in s</rh-m>:
+  <rh-m>Ny^*y=t\bar t-N^2</rh-m>, <rh-m>x(z):=g_c^{-1}y_f</rh-m> is integral off <rh-m>T</rh-m>, and <rh-m>f\ge c_z</rh-m> on <rh-m>\mathsf{H}_T\cap K_T(g)</rh-m>-orbits
+  in a neighbourhood of <rh-m>\mathrm{tv}_{p_N}(t,x(z))_T</rh-m>. Then for all sufficiently small clopen
+  <rh-m>L\ni0</rh-m> in <rh-m>E_T</rh-m>,
+  <rh-d>\Big(\sum_{z\in s}c_z\Big)\Vol(L)
+  \le(1+b^{-6})\,|\mathrm{Cl}|\,c_*\Big(\prod_v(|\Phi_v(t)|^2-N^2)^{k-1}\Big)
+    \int_{(J_{\mathrm l}e)_z-t_T\in L}f(e)\,d\delta^{(\varrho)}(e).</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Sharp domination of coset-amplitude blocks:</em> Under the hypotheses of (a), let
+  <rh-m>K_T(g)\le Z\le K_T</rh-m>, <rh-m>T_0\subset E^\times</rh-m> finite, <rh-m>t\in E^\times</rh-m> with <rh-m>|\Phi_v(t)|&gt;N</rh-m>,
+  <rh-m>j_0</rh-m> nonempty finite, and <rh-m>i\mapsto(c_i,c'_i,\mathrm{red}(n_i),\gamma_i)</rh-m> injective with
+  <rh-m>\gamma_i\in H_\varrho(E)</rh-m>, <rh-m>Z(\gamma_i)_{\varrho\varrho}=t</rh-m>, <rh-m>(n_i)_T\in Z</rh-m>, and
+  <rh-m>k_{c_i,c'_i}(\gamma_i),k_{c_i,c'_i}(w_{(p,t)}^{(\varrho)}\gamma_i)</rh-m> integral off <rh-m>T</rh-m> for all
+  <rh-m>i\in j_0,p\in T_0^\varrho</rh-m>. Set <rh-m>a_p=(p,t)</rh-m>, <rh-m>\omega_p=(a_p)_T</rh-m>, and
+  <rh-m>G_t=\prod_v(|\Phi_v(t)|^2-N^2)^{k-1}</rh-m>. If <rh-m>\rho\colon T_0^\varrho\to\R</rh-m> and <rh-m>r\in\R</rh-m> satisfy
+  <rh-m>\rho_p\kappa_\varrho(\omega_p,1)=r\sqrt{G_t}</rh-m> and the vectors
+  <rh-m>\rho_p\,\cB_{\mathrm{vol}}(W^\sigma,(w_{a_p}^{(\varrho)}\gamma_i)_\infty)</rh-m> share a Gram matrix
+  <rh-m>R</rh-m> independent of <rh-m>i</rh-m>, then for all sufficiently small compact open <rh-m>L\ni0</rh-m> in <rh-m>E_T</rh-m>,
+  <rh-d>\sum_{i\in j_0}r^2\Big\|\sum_{p\in T_0^\varrho}a_T^\sigma(c_i,\mathrm{red}(n_i),c'_i,w_{a_p}^{(\varrho)}\gamma_i)\Big\|_2^2
+  \le(1+b^{-6})\,a_*\,\re\sum_{p,q}R_{pq}\frac{K_{\mathrm{top},L}(Z;\omega_p,\omega_q)}{\Vol(L)\,\mu_{\mathrm{rat}}(Z)}.</rh-d></p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Finite sieve system:</em> For every <rh-m>\Sigma\subset W_0</rh-m> and tuple <rh-m>d</rh-m>, some
+  <rh-m>K_T(g)\le Z\le K_T</rh-m> containing <rh-m>k_T</rh-m> whenever <rh-m>\mathrm{red}(k)\in\cF(\Sigma,d)</rh-m> has the
+  property that for every compact open subgroup <rh-m>L\le E_T</rh-m>, the normalised kernels
+  <rh-m>J'_j(p,q):=\mu_{\mathrm{rat}}(Z)^{-1}\mathcal{I}_j(p,q,W_Z;1)</rh-m> (<rh-m>j\le\varrho</rh-m>) and
+  <rh-m>J'_n(p,q):=(\mu_{\mathrm{rat}}(Z)\Vol(L))^{-1}K_{\mathrm{top},L}(Z;p,q)</rh-m> form a sieve system
+  on <rh-m>E_T</rh-m> with <rh-m>u=u_1</rh-m>, <rh-m>\iota(w)=(g^{-1})_Tw^{-1}</rh-m>, length <rh-m>\varrho</rh-m>, character
+  <rh-m>\psi_T</rh-m>, bottom bound <rh-m>(1+b^{-6})b^{-6k|\Sigma|}</rh-m>, head weight <rh-m>\mathsf{h}_{n^6}^{\mathrm{fin}}</rh-m>,
+  and frequency bound <rh-m>\beta_T^{\mathrm{fin}}</rh-m>.</p></div></li></ul></div></div><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:fill-moments" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#prop-fill-moments" title="Proposition 10.37: Bessel trace bound, sharp fixing-set energy, and positive-type induction">10.37</a>.</p><div class="rhm-proof" data-proves="thm:fill-finsys"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Assume <rh-m>\sum_{z\in s}c_z&gt;0</rh-m>, and put <rh-m>\beta:=(t\bar t-N^2)/N\in E</rh-m> (totally positive). A
+compact-open step-function construction builds locally constant, compactly supported,
+<rh-m>\mathsf{H}_T\cap K_T(g)</rh-m>-invariant <rh-m>\Psi\colon E_T^{I_{\mathfrak{s}}}\to\R_{\ge0}</rh-m> with
+<rh-m>\Psi\le f</rh-m> and <rh-m>\Psi(\mathrm{tv}_{p_N}(t,x(z))_T)\ge c_z</rh-m>. Lifting to
+<rh-m>n(x):=\mathbf{1}_{(\cO^T)^\kappa}(x)\Psi(\mathrm{tv}_{p_N}(t,x)_T)</rh-m> (<rh-m>K_c</rh-m>-invariant by (A1),
+locally constant, compactly supported, and nonnegative). Since <rh-m>K_c</rh-m> has trivial rational
+stabilisers, <rh-m>\mathcal{S}_{\mathrm{cl}}(\Gamma_k,K_c,1)=|\mathrm{Cl}|</rh-m> and
+<rh-m>\mathcal{S}_{\mathrm{cl}}(\Gamma_k,K_c,h\mapsto\sum_{y^*y=\beta}n(h^{-1}y_f))=\sum_{c\in\mathrm{Cl}}\sum_{y^*y=\beta}n(g_c^{-1}y_f)</rh-m>.
+Applying the definite one-vector formula
+(Lemma <a class="rhm-ref" data-ref="lem:pilotB-onevec" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-onevec" title="Lemma B.13.11: Definite one-vector formula">B.13.11</a> / <a class="rhm-lib" data-ref="lib:B23.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-4" title="(B23.4): Classical">(B23.4)</a>, with definite rank <rh-m>\kappa=k\ge3</rh-m>,
+level <rh-m>K=K_c\le K_0(I_k)</rh-m>, test function <rh-m>\Phi_0=n</rh-m>, and totally positive <rh-m>\alpha=\beta\in E^+</rh-m>,
+under the unified Haar normalisations <rh-m>\Vol(\Ohat_E)=(2/\mathrm{rd}_E)^f</rh-m> and
+<rh-m>\Vol(\mathrm{codiff}(E,1))=1</rh-m> of Definition <a class="rhm-ref" data-ref="def:fill-datum" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#def-fill-datum" title="Definition 10.3: Filling datum and admissibility">10.3</a>) gives
+<span class="rhm-anchor" id="eq-fill-siegel1"></span><rh-d>\tag{10.14}
+\sum_{z\in s}c_z
+\le\sum_{c\in\mathrm{Cl}}\sum_{\substack{y\in E^\kappa\\y^*y=\beta}}n(g_c^{-1}y_f)
+=|\mathrm{Cl}|\,|D_E|^{1/4}\Big(\prod_v\frac{\pi^k}{(k-1)!}\Phi_v(\beta)^{k-1}\Big)
+  \int_{\Af^{\mathrm{sa}}}F_0(z)\,dz,</rh-d>
+where <rh-m>F_0(z)=\int_{\Af^\kappa}n(x)\psi_f(\frac12 z(x^*x-\beta))\,dx</rh-m> is integrable. Put
+<rh-m>r:=(1+b^{-6})/(1+2^{-n})&gt;1</rh-m> (as <rh-m>2^{-n}&lt;b^{-6}</rh-m>), fix <rh-m>r_1\in(1,r)</rh-m>, and put
+<rh-m>b(\tau)=((p_N)_T(\bar p_N)_T)^{-1}\tau\bar\tau-N-\beta_T</rh-m> (vanishing at <rh-m>t_T</rh-m>). Since
+<rh-m>F_0\in L^1(\Af^{\mathrm{sa}})</rh-m> has <rh-m>\int F_0&gt;0</rh-m> (by <a class="rhm-ref" data-ref="eq:fill-siegel1" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#eq-fill-siegel1" title="(10.14)">(10.14)</a>) and <rh-m>\Psi</rh-m> is locally
+constant of compact support, dominated convergence gives that for all sufficiently small clopen
+<rh-m>L\ni0</rh-m>, <rh-m>\Psi(\mathrm{tv}_{p_N}(\tau,y))=\Psi(\mathrm{tv}_{p_N}(t_T,y))</rh-m> and
+<rh-m>|\int_{\Af^{\mathrm{sa}}}F_0(z)\psi_f(-\frac12z\,\mathrm{ext}_T(b(\tau)))\,dz|&gt;r_1^{-1}\int F_0</rh-m>
+for all <rh-m>\tau\in t_T+L</rh-m>. For any <rh-m>c&gt;\int_{(J_{\mathrm l}e)_z-t_T\in L}\Psi(e)\,d\delta^{(\varrho)}(e)</rh-m>:
+(1) Lemma <a class="rhm-ref" data-ref="lem:fill-slab" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#lem-fill-slab" title="Lemma 10.28: Quadric slab mass">10.28</a> on continuous compactly supported
+<rh-m>\mathbf{1}_{(J_{\mathrm l}\cdot)_z-t_T\in L}\Psi</rh-m> gives a neighbourhood <rh-m>V\ni0</rh-m>; choose highly
+divisible <rh-m>M\in\N_{&gt;0}</rh-m> so <rh-m>MO_T\subset V</rh-m> and
+<rh-m>\int_{\Af^{\mathrm{sa}}\smallsetminus\mathrm{codiff}(E,M)}|F_0(z)|\,dz&lt;(r_1^{-1}-r^{-1})\int F_0</rh-m>,
+where <rh-m>\mathrm{codiff}(E,M)=\{z:\psi_f(Mz\Ohat_E)=1\}</rh-m>; then the modulus of the integral of
+<rh-m>F_0(z)\psi_f(-\frac12 z\,\mathrm{ext}_T(b(\tau)))</rh-m> over <rh-m>\mathrm{codiff}(E,M)</rh-m> exceeds
+<rh-m>r^{-1}\int F_0</rh-m> uniformly for all <rh-m>\tau\in t_T+L</rh-m>.
+(2) Fourier inversion on <rh-m>\mathrm{codiff}(E,M)</rh-m> <a class="rhm-lib" data-ref="lib:B22.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-5" title="(B22.5): New">(B22.5)</a> equates the modulus of that truncated
+integral to <rh-m>\Vol(\mathrm{codiff}(E,M))\int_{M^{-1}(x^*x-\beta-\mathrm{ext}_T(b(\tau)))\in\Ohat_E}n(x)\,dx</rh-m>.
+(3) The off-<rh-m>T</rh-m> quadric mass bound <a class="rhm-lib" data-ref="lib:B22.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-4" title="(B22.4): New">(B22.4)</a> at <rh-m>\mu:=n+2\varrho+4=3\varrho+5</rh-m>
+(where <rh-m>2f\le 2f(\varrho+1)\le 2^{2\varrho}</rh-m> gives <rh-m>\zeta_{\Ohat_E}(\mu)\le 1+2^{-n}\le 2</rh-m>
+by <a class="rhm-lib" data-ref="lib:B22.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-5" title="(B22.5): New">(B22.5)</a>, and <rh-m>k\ge 1000(2\varrho+2)^9\ge 6\varrho+12=2(\mu+1)</rh-m>)
+factors out the places off <rh-m>T</rh-m> with a constant <rh-m>v_0</rh-m> satisfying
+<rh-m>\Vol(\mathrm{codiff}(E,M))\nu_{\mathrm{sk}}(\{M^{-1}\delta^{-1}\Gamma\in O_T\})v_0\le\zeta_{\Ohat_E}(\mu)\Vol(\Ohat_E)^k\le(1+2^{-n})\Vol(\Ohat_E)^k</rh-m>.
+(4) Integrating over <rh-m>\tau\in t_T+L</rh-m> (where <rh-m>n(x)=\mathbf{1}_{(\cO^T)^\kappa}(x)\Psi(\mathrm{tv}_{p_N}(\tau,x_T))</rh-m>)
+and applying Lemma <a class="rhm-ref" data-ref="lem:fill-slab" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#lem-fill-slab" title="Lemma 10.28: Quadric slab mass">10.28</a> at <rh-m>S=MO_T\subset V</rh-m> (with <rh-m>(J_{\mathrm l}\mathrm{tv}_{p_N}(\tau,y))_z=\tau</rh-m>
+by <a class="rhm-ref" data-ref="eq:fill-tailvec" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#eq-fill-tailvec" title="(10.13)">(10.13)</a>) produces <rh-m>\mathrm{md}((p_N)_T)\,\nu_{\mathrm{sk}}(\{\delta^{-1}\Gamma\in MO_T\})\,c</rh-m>,
+combining with <rh-m>\Vol(\mathrm{codiff}(E,M))v_0</rh-m> into <rh-m>\le(1+2^{-n})\Vol(\Ohat_E)^k\mathrm{md}((p_N)_T)\,c</rh-m>
+and eliminating <rh-m>M</rh-m>.
+Since <rh-m>N,N^{-1}\in\cO_{E,T}</rh-m> and <rh-m>(p_N)_T(\bar p_N)_T=N_T</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:fill-gltoloc" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-gltoloc" title="Proposition 10.32: Global-to-local filling levels, big-cell expansion, and coset unfolding">10.32</a>(a)(iii)
+(on <rh-m>N</rh-m>) and <rh-m>\star</rh-m>-invariance <rh-m>\mathrm{md}(\bar u)=\mathrm{md}(u)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(i)) give
+<rh-m>\mathrm{md}((p_N)_T)^2=\mathrm{md}(N_T)=N^{-2f}</rh-m>, hence <rh-m>\mathrm{md}((p_N)_T)=N^{-f}</rh-m>.
+Combining with <rh-m>\Phi_v(\beta)^{k-1}=N^{-(k-1)}(|\Phi_v(t)|^2-N^2)^{k-1}</rh-m> (yielding <rh-m>N^{-kf}</rh-m> in <rh-m>c_*</rh-m>),
+<rh-m>r(1+2^{-n})=1+b^{-6}</rh-m>, and letting
+<rh-m>c\downarrow\int_{(J_{\mathrm l}e)_z-t_T\in L}\Psi(e)\,d\delta^{(\varrho)}(e)\le\int_{(J_{\mathrm l}e)_z-t_T\in L}f(e)\,d\delta^{(\varrho)}(e)</rh-m>
+proves (a).</p>
+<p>(b) Put <rh-m>D:=|\bar{\mathsf{S}}|\,U_{\mathrm{ord}}</rh-m>, so <rh-m>a_*=D\,|\mathrm{Cl}|\,c_*</rh-m>. From
+<rh-m>\mathsf{M}(Z)\le|Q_Z|\mathsf{M}(K_T(g))</rh-m>, <rh-m>v_F^{-2}=U_{\mathrm{ord}}^2</rh-m>,
+<rh-m>1=\mu_{\mathsf{H}}(K_T)=|\bar{\mathsf{H}}|\mu_{\mathsf{H}}(K_T(g))</rh-m>, and
+<rh-m>|\bar{\mathsf{S}}|=|\bar{\mathsf{H}}|\,U_{\mathrm{ord}}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-gltoloc" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-gltoloc" title="Proposition 10.32: Global-to-local filling levels, big-cell expansion, and coset unfolding">10.32</a>(a)),
+<span class="rhm-anchor" id="eq-fill-massratio-D"></span><rh-d>\tag{10.15}
+\mu_{\mathrm{rat}}(Z)\le\mu_{\mathsf{H}}(K_T(g))\,\mathsf{M}(K_T(g))^2\,|Q_Z|\cdot D.</rh-d>
+Group <rh-m>i\in j_0</rh-m> by <rh-m>g(i):=(c_i,((\gamma_i)_{x_a,z})_{a\in\kappa})\in\mathrm{Cl}\times E^\kappa</rh-m>;
+then <rh-m>N((\gamma_i)_{X_0,z})^*((\gamma_i)_{X_0,z})=t\bar t-N^2</rh-m> and <rh-m>k_i:=k_{c_i,c'_i}(\gamma_i)_T=(B_{c_i}^{-1}\gamma_i B_{c'_i})_T\in H_\varrho(E_T)</rh-m>
+sends <rh-m>z\mapsto\mathrm{tv}_{p_N}(t,g_{c_i}^{-1}(\gamma_i)_{X_0,z})_T</rh-m> (so <rh-m>l_i:=k_i^{-1}</rh-m> obeys <rh-m>l_i^{-1}z=\mathrm{tv}_{p_N}(t,g_{c_i}^{-1}(\gamma_i)_{X_0,z})_T</rh-m>, matching Proposition <a class="rhm-ref" data-ref="prop:fill-topfloor" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topfloor" title="Proposition 10.31: Top-floor local constancy, packet energy, unfolding, and positivity">10.31</a>(b)). For <rh-m>(i,b)\in j_0\times Q_Z</rh-m>,
+let <rh-m>A_i(b)\in Q_Z</rh-m> satisfy <rh-m>(n_i)_T^{-1}bA_i(b)^{-1}\in K_T(g)</rh-m>. On each fibre <rh-m>I_z=\{i:g(i)=z\}</rh-m>,
+<rh-m>(i,b)\mapsto(K_T(g)k_{c_i,c'_i}(\gamma_i)_T^{-1},(b,A_i(b)))</rh-m> is injective: a collision forces
+<rh-m>b=b'</rh-m>, <rh-m>\mathrm{red}(n_i)=\mathrm{red}(n_{i'})</rh-m>, <rh-m>c_i=c_{i'}</rh-m>, and <rh-m>\gamma_i^{-1}\gamma_{i'}\in\mathsf{H}(E)</rh-m>
+with <rh-m>k_{c'_i,c'_{i'}}(\gamma_i^{-1}\gamma_{i'})\in K(g)</rh-m>, whence Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(b)
+gives <rh-m>c'_i=c'_{i'}</rh-m> and <rh-m>\gamma_i=\gamma_{i'}</rh-m>, so <rh-m>i=i'</rh-m>. Proposition <a class="rhm-ref" data-ref="prop:fill-topfloor" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topfloor" title="Proposition 10.31: Top-floor local constancy, packet energy, unfolding, and positivity">10.31</a>(b),
+Proposition <a class="rhm-ref" data-ref="prop:fill-gltoloc" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-gltoloc" title="Proposition 10.32: Global-to-local filling levels, big-cell expansion, and coset unfolding">10.32</a>(c), and <a class="rhm-ref" data-ref="eq:fill-massratio-D" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#eq-fill-massratio-D" title="(10.15)">(10.15)</a> therefore give, on
+<rh-m>\mathsf{H}_T\cap K_T(g)</rh-m>-orbits near <rh-m>\mathrm{tv}_{p_N}(t,x(z))_T</rh-m>,
+<rh-m>E_Z(R,\omega;\cdot)\ge(G_t\,\mu_{\mathrm{rat}}(Z)/D)\sum_{i\in I_z}y_i</rh-m>, where <rh-m>y_i</rh-m> is the <rh-m>i</rh-m>-th
+summand on the LHS of (b). Applying (a) to <rh-m>f=E_Z(R,\omega;\cdot)</rh-m> and bounding the
+<rh-m>\delta^{(\varrho)}</rh-m>-integral by Proposition <a class="rhm-ref" data-ref="prop:fill-topfloor" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topfloor" title="Proposition 10.31: Top-floor local constancy, packet energy, unfolding, and positivity">10.31</a>(d) cancels <rh-m>G_t,\Vol(L)</rh-m>
+and yields (b).</p>
+<p>(c) Take <rh-m>Z</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:fill-fixed" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-fixed" title="Proposition 10.33: Fixed-line intermediate subgroups">10.33</a>(b) and verify (S1)–(S6) of
+Definition <a class="rhm-ref" data-ref="def:fill-sieve" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#def-fill-sieve" title="Definition 10.1: Abstract sieve system">10.1</a>: (S1) is trivial; (S3)–(S4) are Proposition <a class="rhm-ref" data-ref="prop:fill-topfloor" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topfloor" title="Proposition 10.31: Top-floor local constancy, packet energy, unfolding, and positivity">10.31</a>(d);
+(S2) and (S6) for <rh-m>j&lt;\varrho</rh-m> follow from Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(b) and
+Proposition <a class="rhm-ref" data-ref="prop:fill-topbounds" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topbounds" title="Proposition 10.30: Finite Bessel shells, frequency bounds, and sharp bottom value">10.30</a>(b),(c) (<rh-m>t=k-n^7,K=n^6</rh-m>, <rh-m>(2/\mathrm{md}(g_T))^{n^6}\le b^{n^9f}</rh-m>);
+(S2) at <rh-m>j=\varrho</rh-m> combines Proposition <a class="rhm-ref" data-ref="prop:fill-topfloor" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topfloor" title="Proposition 10.31: Top-floor local constancy, packet energy, unfolding, and positivity">10.31</a>(c) with skew-product Fubini
+<a class="rhm-lib" data-ref="lib:B23.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-3" title="(B23.3): Classical">(B23.3)</a> to give
+<rh-m>\int_{E_T}\psi_T(\xi c)\frac{K_{\mathrm{top},L}(Z;(p,c),(q,c))}{\Vol(L)}\,dc
+=(\Vol(L)^{-1}\int_L\psi_T(-\xi u)\,du)\,\mathcal{I}_\varrho(p,q,W_Z;\psi_T(\xi Z(\cdot)_{\varrho\varrho}))</rh-m>,
+bounded by Proposition <a class="rhm-ref" data-ref="prop:fill-topbounds" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topbounds" title="Proposition 10.30: Finite Bessel shells, frequency bounds, and sharp bottom value">10.30</a>(c). For (S5), Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(b)
+(at <rh-m>j=0</rh-m>, where <rh-m>\kappa_0=1</rh-m>, <rh-m>\mathsf{m}_0=\delta_1</rh-m>, and <rh-m>\mathsf{K}_0(p,q,x,1;1)=|k_0(1,x)|^2</rh-m>)
+and Proposition <a class="rhm-ref" data-ref="prop:fill-topbounds" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topbounds" title="Proposition 10.30: Finite Bessel shells, frequency bounds, and sharp bottom value">10.30</a>(a) give
+<rh-m>\mathcal{I}_0(p,q,W_Z;1)=\int|k_0(1,x)|^2\,d\mathsf{M}(x)=v_F^{-2}\varkappa(Z)</rh-m>,
+so Proposition <a class="rhm-ref" data-ref="prop:fill-topbounds" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-topbounds" title="Proposition 10.30: Finite Bessel shells, frequency bounds, and sharp bottom value">10.30</a>(d) (<rh-m>t=0</rh-m>), Proposition <a class="rhm-ref" data-ref="prop:fill-fixed" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-fixed" title="Proposition 10.33: Fixed-line intermediate subgroups">10.33</a>(b), and
+Proposition <a class="rhm-ref" data-ref="prop:fill-stdlevel" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-stdlevel" title="Proposition 10.29: Construction of lattice levels, gauges, and box masses">10.29</a>(c) (<rh-m>\mathsf{M}(K_T)\le 1+2^{-n}</rh-m>, <rh-m>2\cdot 2^{-n}=2^{-\varrho}\le b^{-6}</rh-m>) give
+<rh-d>\frac{|\mathcal{I}_0(p,q,W_Z;1)|}{\mu_{\mathrm{rat}}(Z)}
+=\frac{\varkappa(Z)}{\mathsf{M}(Z)\mathsf{M}(K_T(g))}
+\le b^{-6k|\Sigma|}\frac{\varkappa(K_T)}{\mathsf{M}(K_T)\mathsf{M}(K_T(g))}
+\le b^{-6k|\Sigma|}(1+2\cdot 2^{-n})\le\frac{1+b^{-6}}{b^{6k|\Sigma|}}.</rh-d></p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

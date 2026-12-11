@@ -1,0 +1,133 @@
+<p>Throughout §<a class="rhm-ref" data-ref="sub:exch-partners" href="/riemann-hypothesis/reader/11-1-partner-algebra-matched-pairs-and-gl-stable-spaces" title="Partner algebra, matched pairs, and GL-stable spaces">11.1</a>, <rh-m>F</rh-m> is a semilocal field (finite product of non-archimedean
+local fields) with compact open integers <rh-m>\cO\subset F</rh-m>, uniformiser <rh-m>\varpi\in\cO\cap F^\times</rh-m>
+(<rh-m>\varpi^c\to0</rh-m>), residue ring <rh-m>R=\cO/\varpi\cO</rh-m>, and maximal compact <rh-m>\GL_n(\cO)\le\GL_n(F)</rh-m>.
+Write <rh-m>M_{a,b}:=M_{a\times b}</rh-m>, <rh-m>M_b:=M_{b\times b}</rh-m>, <rh-m>\Phi^\top(x):=\Phi(x^\top)</rh-m>,
+<rh-m>\sP_{\cO}\subset M_{n,b}(\cO)</rh-m> for <em>primitive</em> matrices (admitting a left inverse in
+<rh-m>M_{b,n}(\cO)</rh-m>; <rh-m>\GL_n(\cO)</rh-m> when <rh-m>b=n</rh-m>), <rh-m>M^L=M_{n,b}^L(F)</rh-m> for left-invertible matrices over <rh-m>F</rh-m>,
+<rh-m>M^R=M_{a,n}^R(F):=\{x:x^\top\in M_{n,a}^L(F)\}</rh-m>, and <rh-m>\cS(U)</rh-m> for locally constant, compactly
+supported functions supported in open <rh-m>U\subset M_{n,b}(F)</rh-m>. For a bijection
+<rh-m>e\colon b\oplus a\simeq n</rh-m> of finite sets and <rh-m>k\in\GL_n(R)</rh-m> (any commutative ring <rh-m>R</rh-m>), let
+<rh-m>x_k\in M_{a,n}(R)</rh-m>, <rh-m>x'_k\in M_{b,n}(R)</rh-m> be the rows of <rh-m>k^{-1}</rh-m> indexed by <rh-m>e\circ\mathrm{inr}</rh-m>,
+<rh-m>e\circ\mathrm{inl}</rh-m>, and <rh-m>y_k\in M_{n,b}(R)</rh-m> the columns of <rh-m>k</rh-m> indexed by <rh-m>e\circ\mathrm{inl}</rh-m>;
+then <rh-m>gy_k=y_{gk}</rh-m>, <rh-m>x_ky_k=0</rh-m>, <rh-m>x'_ky_k=I_b</rh-m>.</p><div class="rhm-statement rhm-definition" id="def-exch-partners" data-label="def:exch-partners"><p class="rhm-statement-head"><strong>Definition 11.1</strong> <span class="rhm-statement-title">(Partners, tame local characters, and standard data)</span></p><div class="rhm-statement-body"><p>(a) Over a commutative ring <rh-m>R</rh-m> with subring <rh-m>O\subset R</rh-m> and multiplicative character
+<rh-m>\chi\colon R\to\C</rh-m> (<rh-m>\chi(xy)=\chi(x)\chi(y)</rh-m>, <rh-m>\chi(1)=1</rh-m>, <rh-m>\chi=0</rh-m> off <rh-m>R^\times</rh-m>),
+<rh-m>\Phi\colon M_{a,n}(R)\to\C</rh-m> and <rh-m>\Psi\colon M_{n,b}(R)\to\C</rh-m> are <em><rh-m>O</rh-m>-partners for <rh-m>(e,\chi)</rh-m></em>
+if <rh-m>\mathrm{supp}(\Phi)\subset\{x_k:k\in\GL_n(O)\}</rh-m>, <rh-m>\mathrm{supp}(\Psi)\subset\{y_k:k\in\GL_n(O)\}</rh-m>,
+and <rh-m>\Phi(x_k)=\chi(\det k)\Psi(y_k)</rh-m> for all <rh-m>k\in\GL_n(O)</rh-m>.</p>
+<p>(b) A multiplicative <rh-m>\chi\colon F\to\C</rh-m> is <em>tame</em> if some finite commutative ring <rh-m>R</rh-m>,
+surjection <rh-m>\pi\colon\cO\to R</rh-m> (<rh-m>\ker\pi=\varpi\cO</rh-m>), and primitive multiplicative <rh-m>\eta\colon R\to\C</rh-m>
+(<rh-m>\forall a\ne0,\;\exists u\in R,\;1+au\in R^\times\wedge\eta(1+au)\ne1</rh-m>) satisfy, with
+<rh-m>\chi^\circ(x):=\chi(x)^{-1}</rh-m> on <rh-m>\cO^\times</rh-m> and <rh-m>0</rh-m> else, <rh-m>\chi^\circ=\eta\circ\pi</rh-m> on <rh-m>\cO</rh-m>.
+Thus <rh-m>|\chi|=1</rh-m> on <rh-m>\cO^\times</rh-m>, and <rh-m>\chi^\circ</rh-m> is locally constant on <rh-m>F</rh-m> and multiplicative on
+<rh-m>\cO</rh-m>.</p>
+<p>(c) For <rh-m>s\in M_{b,n}(F)</rh-m>, put <rh-m>\Psi_s(y):=\mathbf{1}_{\cO}(y)\chi^\circ(\det(sy))</rh-m> (<rh-m>y\in M_{n,b}(F)</rh-m>)
+and <rh-m>\Phi_s(x):=\Psi_{I_n}\!\big(\binom{s}{x}_{e^{-1}}\big)</rh-m> (<rh-m>x\in M_{a,n}(F)</rh-m>). An
+<em>integral frame</em> <rh-m>A=(K,I,L;K',I',L')</rh-m> on <rh-m>(n,m,b)</rh-m> has integral block matrices
+<rh-m>P=(K\mid I\mid L)</rh-m>, <rh-m>Q=(K';I';L')</rh-m> with <rh-m>PQ=I=QP</rh-m>; for <rh-m>G\colon M_{a,b\oplus m}(F)\to\C</rh-m>, set
+<rh-m>D_A(G)(x):=\mathbf{1}_{\cO}(x)\,G(x(K\mid I))</rh-m>.</p></div></div><p>For integral <rh-m>s</rh-m>, <rh-m>(\Phi_s,\Psi_s)</rh-m> are <rh-m>\cO</rh-m>-partners in <rh-m>\cS(M^R)\times\cS(M^L)</rh-m> <a class="rhm-lib" data-ref="lib:B25.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B25-1" title="(B25.1): Classical">(B25.1)</a>.</p><div class="rhm-statement rhm-proposition" id="prop-exch-partners" data-label="prop:exch-partners"><p class="rhm-statement-head"><strong>Proposition 11.2</strong> <span class="rhm-statement-title">(Coset sections, matched pairs, and linear factorisation)</span></p><div class="rhm-statement-body"><p>Fix <rh-m>e\colon b\oplus a\simeq n</rh-m> and a multiplicative character <rh-m>\chi\colon F\to\C</rh-m>.</p>
+<p>(a) There exist coset representatives <rh-m>r\colon\GL_b(F)/\GL_b(\cO)\to\GL_b(F)</rh-m> and a <rh-m>\C</rh-m>-linear
+<rh-m>\ell</rh-m> on functions <rh-m>\GL_b(F)/\GL_b(\cO)\to\C</rh-m> matching <rh-m>\sum_{q\in t}f(r_q)</rh-m> whenever
+<rh-m>\mathrm{supp}(f\circ r)\subset t</rh-m> (<rh-m>t</rh-m> finite), such that every <rh-m>y\in M^L</rh-m> has unique <rh-m>q,q'</rh-m> with
+<rh-m>yr_q,yr_{q'}^{-1}\in\sP_{\cO}</rh-m>. Putting <rh-m>\Sigma_\chi(y)(\Psi):=\ell(q\mapsto\chi(\det r_q)\Psi(yr_q))</rh-m>,
+if <rh-m>\mathrm{supp}(\Psi)\subset\sP_{\cO}</rh-m> and <rh-m>y\in M^L</rh-m>, then <rh-m>\Sigma_\chi(y)(\Psi)=\chi(\det g)\Psi(yg)</rh-m>
+for some <rh-m>g\in\GL_b(F)</rh-m> with <rh-m>yg\in\sP_{\cO}</rh-m>.</p>
+<p>(b) The <em>matched-pair space</em>
+<rh-m>\mathcal{M}(\chi,e):=\{(\Phi,\Psi)\in\cS(M^R)\times\cS(M^L):\forall k\in\GL_n(F),\;\Sigma_\chi(x_k^\top)(\Phi^\top)=\chi(\det k)\,\Sigma_\chi(y_k)(\Psi)\}</rh-m>
+is <rh-m>\GL_n(F)</rh-m>-stable: <rh-m>(\chi(\det g)\Phi(\cdot\,g),\Psi(g^{-1}\cdot))\in\mathcal{M}(\chi,e)</rh-m>
+(<rh-m>g\in\GL_n(F)</rh-m>). If <rh-m>\chi</rh-m> is tame, <rh-m>\sP_{\cO}\subset M_{n,a}(F)</rh-m> is clopen, and any <rh-m>\C</rh-m>-linear
+<rh-m>\Lambda\colon\cS(M^R)\to(X\to\C)</rh-m> with <rh-m>\chi(\det g)\Lambda(\Phi(g\cdot))=\Lambda\Phi</rh-m>
+(<rh-m>g\in\GL_a(F)</rh-m>, <rh-m>\Phi\in\cS(M^R)</rh-m>) admits <rh-m>\C</rh-m>-linear <rh-m>T\colon\cS(M^L)\to(X\to\C)</rh-m> with
+<rh-m>T\Psi=\Lambda\Phi</rh-m> on <rh-m>\mathcal{M}(\chi,e)</rh-m>.</p>
+<p>(c) Over any commutative ring <rh-m>R</rh-m> and <rh-m>f\colon M_{a,b}(R)\to\C</rh-m>, the functions
+<rh-m>\Phi(x_1\mid x_2)=\chi^{-1}(\det x_2)f(x_2^{-1}x_1)</rh-m> and
+<rh-m>\Psi\binom{y_1}{y_2}=\chi^{-1}(\det y_1)f(-y_2y_1^{-1})</rh-m> (blocks cut by <rh-m>e</rh-m>, <rh-m>x_2\in M_a(R)</rh-m>,
+<rh-m>y_1\in M_b(R)</rh-m>, zero off <rh-m>R^\times</rh-m>-determinants) are <rh-m>R</rh-m>-partners for <rh-m>(e,\chi)</rh-m>. Over <rh-m>F</rh-m> with
+<rh-m>\chi</rh-m> tame, every <rh-m>\cO</rh-m>-partner pair <rh-m>(\Phi,\Psi)</rh-m> with <rh-m>\Psi</rh-m> locally constant lies in
+<rh-m>\mathcal{M}(\chi,e)</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:exch-partners"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Using Smith normal form over <rh-m>\cO</rh-m> <a class="rhm-lib" data-ref="lib:B25.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B25-1" title="(B25.1): Classical">(B25.1)</a>, write each coset representative
+<rh-m>g_q\in\GL_b(F)</rh-m> as <rh-m>g_q=k_1 D k_2</rh-m> (<rh-m>k_1,k_2\in\GL_b(\cO)</rh-m>, <rh-m>D</rh-m> diagonal) and put
+<rh-m>k_q:=k_2^{-1}k_1^\top\in\GL_b(\cO)</rh-m>, so that <rh-m>r_q:=g_qk_q=k_1Dk_1^\top</rh-m> is symmetric
+(<rh-m>r_q^\top=r_q</rh-m>, hence <rh-m>r_q^{-1}=(r_q^\top)^{-1}</rh-m>). Since <rh-m>u\mapsto(u^\top)^{-1}</rh-m> is an
+automorphism of <rh-m>\GL_b(F)</rh-m> preserving <rh-m>\GL_b(\cO)</rh-m>, the map
+<rh-m>q\mapsto r_q^{-1}\GL_b(\cO)=(r_q^\top)^{-1}\GL_b(\cO)</rh-m> is a bijection on
+<rh-m>\GL_b(F)/\GL_b(\cO)</rh-m>. Extend finite sums
+via a linear section to get <rh-m>\ell</rh-m>. Every <rh-m>y\in M^L</rh-m> has <rh-m>u\in\GL_b(F)</rh-m> with <rh-m>yu\in\sP_{\cO}</rh-m>
+<a class="rhm-lib" data-ref="lib:B25.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B25-1" title="(B25.1): Classical">(B25.1)</a>, and <rh-m>yv\in\sP_{\cO}\iff u^{-1}v\in\GL_b(\cO)</rh-m>, yielding unique <rh-m>q,q'</rh-m> and
+<rh-m>\Sigma_\chi(y)(\Psi)=\chi(\det r_q)\Psi(yr_q)</rh-m> when <rh-m>\mathrm{supp}(\Psi)\subset\sP_{\cO}</rh-m>.</p>
+<p>(b) <rh-m>\GL_n(F)</rh-m>-stability uses <rh-m>x_{g^{-1}k}=x_kg</rh-m>, <rh-m>y_{g^{-1}k}=g^{-1}y_k</rh-m>, and
+<rh-m>\chi(\det g)\chi(\det(g^{-1}k))=\chi(\det k)</rh-m>. For tame <rh-m>\chi</rh-m>, <rh-m>\sP_{\cO}\subset M_{n,a}(\cO)</rh-m>
+is closed (image of compact <rh-m>\GL_n(\cO)</rh-m> under <rh-m>k\mapsto x_k^\top</rh-m>) and open (each <rh-m>z\in\sP_{\cO}</rh-m>
+has <rh-m>s\in M_{a,n}(\cO)</rh-m> with <rh-m>sz=I_a</rh-m>, giving the open primitive neighbourhood
+<rh-m>\{z'\in M_{n,a}(\cO):\chi^\circ(\det(sz'))\ne0\}</rh-m>). Partitioning compact <rh-m>\sP_{\cO}</rh-m> into finitely
+many disjoint clopen neighbourhoods on which <rh-m>x\mapsto\binom{x'_{k_0}}{x}_{e^{-1}}^{-1}\in\GL_n(\cO)</rh-m>
+yields a continuous section <rh-m>x\mapsto k_x\in\GL_n(\cO)</rh-m> (<rh-m>x_{k_x}=x</rh-m> on <rh-m>\{x^\top\in\sP_{\cO}\}</rh-m>);
+for <rh-m>\Psi\in\cS(M^L)</rh-m>, compact <rh-m>\mathrm{supp}(\Psi)</rh-m> meets <rh-m>y_{k_x}r_q</rh-m> for only finitely many <rh-m>q</rh-m>,
+so <rh-m>x\mapsto\mathbf{1}_{\sP_{\cO}}(x^\top)\chi(\det k_x)\Sigma_\chi(y_{k_x})(\Psi)\in\cS(M^R)</rh-m>
+defines <rh-m>T\Psi:=\Lambda(x\mapsto\mathbf{1}_{\sP_{\cO}}(x^\top)\chi(\det k_x)\Sigma_\chi(y_{k_x})(\Psi))</rh-m>.
+For <rh-m>(\Phi,\Psi)\in\mathcal{M}(\chi,e)</rh-m> and rank-<rh-m>a</rh-m> reps <rh-m>r_q</rh-m> from (a), the open sets
+<rh-m>\{\Phi_q\ne0\}</rh-m> for <rh-m>\Phi_q(x):=\mathbf{1}_{\sP_{\cO}}(x^\top r_q^{-1})\Phi(x)\in\cS(M^R)</rh-m>
+partition compact <rh-m>\mathrm{supp}(\Phi)</rh-m>, giving a finite subcover <rh-m>t</rh-m>. By <rh-m>\GL_a(F)</rh-m>-invariance at
+<rh-m>r_q^\top</rh-m>, <rh-m>\Lambda\Phi=\Lambda(x\mapsto\sum_{q\in t}\chi(\det r_q)\Phi_q(r_q^\top x))</rh-m>; since
+<rh-m>(r_q^\top x)^\top r_q^{-1}=x^\top</rh-m>, the sum vanishes off <rh-m>x^\top\in\sP_{\cO}</rh-m>, where <rh-m>x=x_{k_x}</rh-m>
+and it equals <rh-m>\Sigma_\chi(x_{k_x}^\top)(\Phi^\top)=\chi(\det k_x)\Sigma_\chi(y_{k_x})(\Psi)</rh-m>, so
+<rh-m>\Lambda\Phi=T\Psi</rh-m>.</p>
+<p>(c) If <rh-m>\Phi(x)\ne0</rh-m>, <rh-m>x_2\in\GL_a(R)</rh-m> and <rh-m>k=\bigl(\begin{smallmatrix}I_b&amp;0\\x_1&amp;x_2\end{smallmatrix}\bigr)^{-1}</rh-m>
+has <rh-m>x_k=x</rh-m>; if <rh-m>\Psi(y)\ne0</rh-m>, <rh-m>y_1\in\GL_b(R)</rh-m> and <rh-m>k=\bigl(\begin{smallmatrix}y_1&amp;0\\y_2&amp;I_a\end{smallmatrix}\bigr)</rh-m>
+has <rh-m>y_k=y</rh-m>. For <rh-m>k\in\GL_n(R)</rh-m>, Jacobi’s identity <a class="rhm-lib" data-ref="lib:B25.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B25-2" title="(B25.2): Classical">(B25.2)</a> gives <rh-m>\det(x_2)\det k=\det y_1</rh-m>,
+so <rh-m>x_2\in\GL_a(R)\iff y_1\in\GL_b(R)</rh-m>, where <rh-m>\chi^{-1}(\det x_2)=\chi(\det k)\chi^{-1}(\det y_1)</rh-m>
+and <rh-m>x_ky_k=0\implies x_2^{-1}x_1=-y_2y_1^{-1}</rh-m>. For the second claim, <rh-m>\Psi\in\cS(M^L)</rh-m>, and the
+closed map <rh-m>k\mapsto x_k^\top</rh-m> on compact <rh-m>\GL_n(\cO)</rh-m> transfers local constancy of
+<rh-m>k\mapsto\chi(\det k)\Psi(y_k)</rh-m> to <rh-m>\Phi\in\cS(M^R)</rh-m>. Given <rh-m>k\in\GL_n(F)</rh-m>, pick
+<rh-m>g\in\GL_a(F),u\in\GL_b(F)</rh-m> from (a) with <rh-m>x_k^\top g,y_ku\in\sP_{\cO}</rh-m>; then
+<rh-m>j:=k\,\diag_e(u,(g^\top)^{-1})</rh-m> has <rh-m>x_j=g^\top x_k,y_j=y_ku\in\sP_{\cO}</rh-m>. Choosing
+<rh-m>i\in\GL_n(\cO)</rh-m> with <rh-m>x_i=x_j</rh-m> gives <rh-m>y_j=y_iw</rh-m> with <rh-m>w=x'_iy_j\in\GL_b(\cO)</rh-m>, so
+<rh-m>i^{-1}j=\bigl(\begin{smallmatrix}w&amp;*\\0&amp;I_a\end{smallmatrix}\bigr)</rh-m> over <rh-m>F</rh-m> has
+<rh-m>\det j=\det i\det w</rh-m>; setting <rh-m>i':=i\,\diag_e(w,I_a)\in\GL_n(\cO)</rh-m> gives <rh-m>x_{i'}=x_j</rh-m>,
+<rh-m>y_{i'}=y_j</rh-m>, and <rh-m>\det i'=\det j</rh-m>, so the <rh-m>\cO</rh-m>-partner relation at <rh-m>i'</rh-m> yields
+<rh-m>\Phi(x_j)=\chi(\det j)\Psi(y_j)</rh-m> and cancels <rh-m>\chi(\det g)\chi(\det u)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-exch-stable" data-label="prop:exch-stable"><p class="rhm-statement-head"><strong>Proposition 11.3</strong> <span class="rhm-statement-title">(<rh-m>\GL_n(F)</rh-m>-stable spaces and the unimodular Fourier criterion)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\chi\colon F\to\C</rh-m> be tame, <rh-m>e\colon b\oplus a\simeq n</rh-m>, <rh-m>P\le\cS(U)\subset(M_{n,b}(F)\to\C)</rh-m>
+left-<rh-m>\GL_n(F)</rh-m>-stable, and <rh-m>(\Phi,\Psi)</rh-m> an <rh-m>\cO</rh-m>-partner pair for <rh-m>(e,\chi)</rh-m> with <rh-m>\Psi</rh-m> locally
+constant.</p>
+<p>(a) For an integral frame <rh-m>A=(K,I,L;K',I',L')</rh-m> on <rh-m>(n,m,b)</rh-m> and <rh-m>\sigma\colon b\oplus a\simeq n</rh-m>
+(<rh-m>a=b\oplus m</rh-m> reindexed by <rh-m>\sigma^{-1}</rh-m>), some <rh-m>c\in S^1</rh-m> gives
+<rh-m>\Phi_{L'}=D_A(y\mapsto c\,\chi^\circ(\det y))</rh-m>.</p>
+<p>(b) If <rh-m>p\in P</rh-m>, <rh-m>x\in M_{n,b}(\cO)</rh-m>, <rh-m>s\in M_{b,n}(\cO)</rh-m> (<rh-m>sx=I_b</rh-m>), and <rh-m>r\colon M_{n,b}(F)\to\N</rh-m>
+satisfy <rh-m>p(y)=r(y)\Psi_s(y)</rh-m> for all <rh-m>y</rh-m> and <rh-m>r(x)\ne0</rh-m>, then <rh-m>\Psi\in P</rh-m>.</p>
+<p>(c) Let <rh-m>A=(K,I,L;K',I',L')</rh-m> be an integral frame on <rh-m>(n,m,b)</rh-m>, <rh-m>\psi\colon F\to\C^\times</rh-m> an
+additive character of conductor <rh-m>\cO</rh-m> (<rh-m>\psi|_{\cO}=1</rh-m>, <rh-m>t\in\cO\iff\forall u\in\cO,\psi(tu)=1</rh-m>),
+and <rh-m>M\le(M_{n,b}(F)\to\C)</rh-m> contain all shears <rh-m>S_z(y):=\Psi_{K'}(y+LzK'y)</rh-m> (<rh-m>z\in M_b(F)</rh-m>). If
+<rh-m>P</rh-m> contains every <rh-m>f\in M</rh-m> killed by all linear <rh-m>\Lambda\colon M\to\C</rh-m> satisfying (i)
+<rh-m>\Lambda(S_z)=\psi(\tr(Tz))\Lambda(\Psi_{K'})</rh-m> (<rh-m>\forall z\in M_b(F)</rh-m>, some <rh-m>T\in M_b(F)</rh-m>) and
+(ii) <rh-m>\Lambda(\Psi_{K'})=0</rh-m> whenever <rh-m>T\in\sP_{\cO}</rh-m>, then <rh-m>\Psi\in P</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:exch-stable"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <rh-m>P_0=(L\mid K\mid I)\in\GL_n(\cO)</rh-m> has <rh-m>u:=\det P_0\in\cO^\times</rh-m>, <rh-m>c:=\chi(u)\in S^1</rh-m>.
+Right-multiplying <rh-m>\binom{L'}{x}</rh-m> by <rh-m>P_0</rh-m> preserves integrality and gives
+<rh-m>\bigl(\begin{smallmatrix}I_b&amp;0\\xL&amp;x(K\mid I)\end{smallmatrix}\bigr)</rh-m> of determinant
+<rh-m>\det(x(K\mid I))</rh-m>; <rh-m>\chi^\circ(\det M)=c\,\chi^\circ(u\det M)</rh-m> concludes.</p>
+<p>(b) Uniform local constancy on compact <rh-m>M_{n,b}(\cO)</rh-m> gives <rh-m>c\in\N</rh-m> with
+<rh-m>\Psi(y+\varpi^cw)=\Psi(y)</rh-m> (<rh-m>w\in M_{n,b}(\cO)</rh-m>). Put
+<rh-m>d:=\varpi^{-c}(I_n-(1-\varpi^c)xs)\in\GL_n(F)</rh-m> (since <rh-m>xs</rh-m> is a rank-<rh-m>|b|</rh-m> idempotent, <rh-m>\det d=\varpi^{-c|n|}\varpi^{c|b|}=\varpi^{c(|b|-|n|)}\ne0</rh-m>); then <rh-m>dx=x</rh-m>, <rh-m>sd=s</rh-m>,
+<rh-m>d^{-1}=\varpi^cI_n+(1-\varpi^c)xs\in M_n(\cO)</rh-m>. For Haar measure on <rh-m>\Gamma:=\GL_n(\cO)</rh-m>,
+<rh-m>I(y):=\int_\Gamma\Psi(k^{-1}x)p(dky)\,dk\in P</rh-m> (finite sum). If <rh-m>y\notin\sP_{\cO}</rh-m>, <rh-m>\Psi(y)=0</rh-m>
+and <rh-m>I(y)=0</rh-m> (<rh-m>p(dky)\ne0\implies sky=sdky\in\GL_b(\cO)</rh-m> and <rh-m>ky=d^{-1}(dky)</rh-m> integral, so
+<rh-m>y\in\sP_{\cO}</rh-m>). For <rh-m>y=y_j,x=y_l</rh-m> (<rh-m>j,l\in\Gamma</rh-m>), noting <rh-m>p(dky)\ne0\implies m:=sky\in\GL_b(\cO)</rh-m> and
+<rh-m>ky-xm=\varpi^cw'</rh-m> (<rh-m>w'</rh-m> integral) gives
+<rh-m>\Psi(k^{-1}x)\chi^\circ(\det(sky))=\Psi(k^{-1}xm)=\Psi(y-\varpi^ck^{-1}w')=\Psi(y)</rh-m>
+(<rh-m>|\chi(\det m)|=1</rh-m>); with <rh-m>|p(dky)|=r(dky)|\Psi_s(dky)|</rh-m> this gives
+<rh-m>\Psi(k^{-1}x)p(dky)=|p(dky)|\Psi(y)</rh-m>, hence <rh-m>I(y)=(\int_\Gamma|p(dky)|\,dk)\Psi(y)</rh-m>.
+Right-shifting <rh-m>k\mapsto klj^{-1}</rh-m> on <rh-m>\Gamma</rh-m> then equates the scalar integral to
+<rh-m>C:=\int_\Gamma|p(dkx)|\,dk&gt;0</rh-m> (continuous, <rh-m>\ge0</rh-m>, <rh-m>r(x)&gt;0</rh-m> at <rh-m>1</rh-m>), yielding <rh-m>I(y)=C\Psi(y)</rh-m> and
+so <rh-m>\Psi=C^{-1}I\in P</rh-m>.</p>
+<p>(c) Let <rh-m>(\pi,\eta)</rh-m> witness tameness of <rh-m>\chi</rh-m>. Define <rh-m>\varphi(\pi(x)):=\psi(\varpi^{-1}x)</rh-m>
+on <rh-m>R=\cO/\varpi\cO</rh-m> (well-defined as <rh-m>\psi(\cO)=1</rh-m>, and primitive: if <rh-m>\pi(x)\ne0</rh-m> then
+<rh-m>\varpi^{-1}x\notin\cO</rh-m>, so by the conductor property of <rh-m>\psi</rh-m> some <rh-m>s\in\cO</rh-m> has
+<rh-m>\varphi(\pi(x)\pi(s))=\psi(\varpi^{-1}xs)\ne1</rh-m>), so <rh-m>\psi(x)=\varphi(\pi(\varpi x))</rh-m> for
+<rh-m>\varpi x\in\cO</rh-m>. Lift <rh-m>r\in M_b(R)</rh-m> to <rh-m>\tilde r\in M_b(\cO)</rh-m> (<rh-m>\tilde 1=I_b</rh-m>) and put
+<rh-m>\Psi_0:=\sum_r\eta(\det r)S_{\varpi^{-1}\tilde r}\in M</rh-m>.
+If <rh-m>\Lambda\colon M\to\C</rh-m> satisfies (i)–(ii) for <rh-m>T</rh-m> with <rh-m>\Lambda(\Psi_0)\ne0</rh-m>, then
+<rh-m>\Lambda(\Psi_{K'})\ne0</rh-m>; <rh-m>S_s=\Psi_{K'}</rh-m> (<rh-m>s\in M_b(\cO)</rh-m>) forces <rh-m>\psi(\tr(Ts))=1</rh-m> on <rh-m>M_b(\cO)</rh-m>,
+so <rh-m>T\in M_b(\cO)</rh-m> and <rh-m>\Lambda(\Psi_0)=\widehat{\eta\circ\det}(\pi(T))\Lambda(\Psi_{K'})</rh-m>.
+Lemma <a class="rhm-ref" data-ref="lem:pilotB-gauss" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-gauss" title="Lemma B.13.1: Finite-ring matrix Gauss sums">B.13.1</a> (<a class="rhm-lib" data-ref="lib:B25.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B25-3" title="(B25.3): Classical">(B25.3)</a>) gives
+<rh-m>\widehat{\eta\circ\det}(\pi(T))=\eta^{-1}(\det\pi(T))\widehat{\eta\circ\det}(I_b)</rh-m>, forcing
+<rh-m>\det\pi(T)\in R^\times</rh-m> and hence <rh-m>T\in\sP_{\cO}</rh-m>, contradicting (ii); thus <rh-m>\Psi_0\in P</rh-m>. Put <rh-m>p(y):=\Psi_0(-\varpi^{-1}y)\in P</rh-m>.
+Any <rh-m>r</rh-m> with nonzero term at <rh-m>u:=-\varpi^{-1}y+L\varpi^{-1}\tilde rK'(-\varpi^{-1}y)\in M_{n,b}(\cO)</rh-m>
+has <rh-m>K'u=-\varpi^{-1}K'y\in\GL_b(\cO)</rh-m>, <rh-m>\tilde r\in\GL_b(\cO)</rh-m>, and <rh-m>L'y=\tilde rK'u-\varpi L'u</rh-m>,
+forcing <rh-m>y\in M_{n,b}(\cO)</rh-m> and <rh-m>\eta(\det r)\chi^\circ(\det(K'u))=\Psi_{L'}(y)</rh-m>. Hence
+<rh-m>p(y)=r_0(y)\Psi_{L'}(y)</rh-m> (<rh-m>r_0(y)\in\N</rh-m>); at <rh-m>y=L-\varpi K</rh-m> (<rh-m>L'y=I_b</rh-m>), <rh-m>r=1</rh-m> gives <rh-m>u=K</rh-m>
+(<rh-m>K'u=I_b</rh-m>), so <rh-m>r_0(L-\varpi K)\ge1</rh-m>, and (b) yields <rh-m>\Psi\in P</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

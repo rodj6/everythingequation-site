@@ -1,0 +1,215 @@
+<p>Throughout §<a class="rhm-ref" data-ref="sec:filling" href="/riemann-hypothesis/reader/10-global-sieve-poincar-series-moments-and-proof-of-theorem-b" title="Global sieve, Poincaré series, moments, and proof of Theorem B">10</a>, fix a shape <rh-m>\mathfrak{s}=(\varrho,\kappa,k_0)</rh-m> with <rh-m>n=\varrho+1</rh-m>,
+<rh-m>k=|\kappa|\ge1</rh-m>, <rh-m>r=2\varrho+k+1</rh-m>, basis index set
+<rh-m>I_{\mathfrak{s}}=\{0,\dots,\varrho-1\}\sqcup(\kappa\sqcup\{\star\})\sqcup\{0,\dots,\varrho-1\}</rh-m>,
+and frame <rh-m>f=(f_0,\dots,f_\varrho)=(e_0,\dots,e_{\varrho-1},z)</rh-m> as in §<a class="rhm-ref" data-ref="sub:ds-bessel" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions" title="Bessel subgroups, Lagrange points, and peaked Bessel functions">8.5</a> and
+§<a class="rhm-ref" data-ref="sub:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian" title="Frame norms, open-cell double-coset section, and Jacobian">9.1</a>. For a matrix <rh-m>M</rh-m> over a ring <rh-m>R</rh-m> (default <rh-m>\Ohat_E</rh-m> for lattices), we write
+<rh-m>\Span_{\mathrm c}(M)</rh-m> for its column span, <rh-m>\Lambda_{\mathrm c}(M)</rh-m> for its <rh-m>\Ohat_E</rh-m>-column
+lattice, <rh-m>\Lambda^\sharp(M)=\{v:Mv\in\Ohat_E^\cdot\}</rh-m> for its integral preimage lattice,
+<rh-m>Z_{&lt;\varrho}</rh-m> for the first <rh-m>\varrho</rh-m> rows of <rh-m>Z\in M_n(R)</rh-m>, <rh-m>I_j=\{a&lt;\varrho:a&lt;j\}</rh-m> (size
+<rh-m>j_0=\min(\varrho,j)</rh-m>), <rh-m>Z_{I_j}</rh-m> for the <rh-m>I_j</rh-m>-rows of <rh-m>Z</rh-m>, and <rh-m>F_{\mathrm m}(M)</rh-m> for the middle
+<rh-m>V_\varrho</rh-m>-rows of <rh-m>MF</rh-m>.</p>
+<p><strong class="rhm-run-in">Marked lattice basis, frame discriminant, and links.</strong> 
+For a commutative star-ring <rh-m>R</rh-m> and <rh-m>N\in R</rh-m>, let <rh-m>T_{\mathrm r}(N)=\diag(1_\kappa,-N)</rh-m> on
+<rh-m>V_\varrho=R^\kappa\oplus Rz</rh-m>, and obtain the <em>marked lattice middle Gram matrix</em>
+<rh-m>T_{\mathrm l}(N)</rh-m> from <rh-m>T_{\mathrm r}(N)</rh-m> by replacing the <rh-m>(x_{k_0},x_{k_0})</rh-m>-entry <rh-m>1</rh-m> by <rh-m>0</rh-m>
+and setting the <rh-m>(x_{k_0},z),(z,x_{k_0})</rh-m>-entries to <rh-m>-1</rh-m>. For <rh-m>p\in R^\times</rh-m>, let
+<rh-m>B_{\mathrm m}(p)\in M_{(\kappa\sqcup\{\star\})\times\kappa}(R)</rh-m> equal <rh-m>\diag(1,\dots,\bar p,\dots,1)</rh-m>
+on <rh-m>X_0</rh-m> (<rh-m>\bar p</rh-m> at <rh-m>k_0</rh-m>) and <rh-m>-p^{-1}</rh-m> at <rh-m>(z,k_0)</rh-m>, and define
+<rh-m>B_{\mathrm l}(p)\in\GL_{I_{\mathfrak{s}}}(R)</rh-m> fixing <rh-m>e_a,e_a^*,z</rh-m> and <rh-m>x_i</rh-m> (<rh-m>i\ne k_0</rh-m>) and
+sending <rh-m>x_{k_0}\mapsto\bar p^{-1}x_{k_0}+(p\bar p)^{-1}z</rh-m>; its inverse has middle block
+<rh-m>(B_{\mathrm m}(p)\mid e_z)</rh-m>. Writing <rh-m>J_T</rh-m> for the split Hermitian Gram matrix on <rh-m>R^{I_{\mathfrak{s}}}</rh-m> induced by <rh-m>T</rh-m> (pairing <rh-m>e_a</rh-m> with <rh-m>e_a^*</rh-m> and acting by <rh-m>T</rh-m> on <rh-m>V_\varrho</rh-m>), when <rh-m>p\bar p=N</rh-m> block
+multiplication gives
+<span class="rhm-anchor" id="eq-fill-latgram"></span><rh-d>\tag{10.1}
+B_{\mathrm l}(p)^*\,J_{T_{\mathrm r}(N)}\,B_{\mathrm l}(p)=J_{T_{\mathrm l}(N)}.</rh-d>
+If <rh-m>N\in R_0\subset R</rh-m> satisfies <rh-m>\bar N=N</rh-m>, then <rh-m>T_{\mathrm l}(N)</rh-m> is unimodular over <rh-m>R_0</rh-m> with
+inverse <rh-m>T_{\mathrm l}(0)+N\,E_{k_0,k_0}</rh-m>.</p>
+<p>For <rh-m>Z\in M_n(R)</rh-m> with leading minors <rh-m>D_l(Z)</rh-m>, put
+<rh-m>\mathsf{g}_N(Z):=(\det Z)\overline{\det Z}-N^2 D_\varrho(Z)\overline{D_\varrho(Z)}\in R</rh-m>.
+For an invertible Hermitian middle form <rh-m>T</rh-m> and <rh-m>\gamma\in\U(J_T)</rh-m>, set
+<rh-m>X_\gamma=(e_0,\dots,e_{\varrho-1},\gamma e_0,\dots,\gamma e_{\varrho-1})</rh-m> and let
+<rh-m>M_{\mathrm{lk}}(\gamma)\colon R^{I_{\mathfrak{s}}}\to V_\varrho\oplus V_\varrho</rh-m> read the
+<rh-m>V_\varrho</rh-m>-blocks of <rh-m>t</rh-m> and <rh-m>\gamma^{-1}t</rh-m>. The <em>link</em> of <rh-m>\gamma</rh-m> is
+<rh-m>\mathrm{lk}(\gamma):=M_{\mathrm{lk}}(\gamma)(\ker(X_\gamma^*J_T))\subset V_\varrho^{\oplus 2}</rh-m>,
+recording pairs <rh-m>([y],[\gamma^{-1}y])\in(X^\perp/X)^2</rh-m> for <rh-m>y\in X^\perp\cap(\gamma X)^\perp</rh-m>
+(<rh-m>X=\Span(e_0,\dots,e_{\varrho-1})</rh-m>).</p>
+<p><strong class="rhm-run-in">Abstract sieve systems and Eichler elements.</strong> 
+Recall from §<a class="rhm-ref" data-ref="sub:rp-complex" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits" title="Complex place specialisation, shell summation, and band limits">9.5</a> <rh-m>\ell_K(r)=r^K\min(1,r)^6</rh-m> and
+<rh-m>\mathsf{h}_K(i,p)=\prod_{l&lt;i}\ell_K(|\prod_{a\le l}p_a|^{-1})</rh-m> (<rh-m>p\colon\N\to\C^\times</rh-m>). Over a
+semilocal field <rh-m>A</rh-m> with compact open ring of integers <rh-m>\cO_A</rh-m>, denote the generalised index of
+<rh-m>x\in\cO_A\cap A^\times</rh-m> by <rh-m>\mathrm{ind}(x):=[\cO_A:x\cO_A]\in\Z_{\ge1}</rh-m> (extended multiplicatively
+to <rh-m>A^\times</rh-m>), and define the <em>finite head weight</em> for <rh-m>p\colon\N\to A^\times</rh-m> by
+<rh-d>\mathsf{h}_K^{\mathrm{fin}}(i,p):=\prod_{l&lt;i}\begin{cases}\mathrm{ind}(D_l)^{K/2},&amp;D_l:=\prod_{a\le l}p_a\in\cO_A,\\0,&amp;D_l\notin\cO_A.\end{cases}</rh-d></p><div class="rhm-statement rhm-definition" id="def-fill-sieve" data-label="def:fill-sieve"><p class="rhm-statement-head"><strong>Definition 10.1</strong> <span class="rhm-statement-title">(Abstract sieve system)</span></p><div class="rhm-statement-body"><p>Let <rh-m>C</rh-m> be a measured commutative ring, <rh-m>U</rh-m> a topological space, <rh-m>u\colon C\to U</rh-m>,
+<rh-m>\iota\colon U\to C</rh-m>, <rh-m>n_0\in\N</rh-m>, <rh-m>\psi\colon C\to\C</rh-m>, <rh-m>\mathrm{En}\in\R</rh-m>,
+<rh-m>\Lambda\colon\N\times(\N\to U)\to\R</rh-m>, and <rh-m>\beta\colon C\to\R</rh-m>. Kernels
+<rh-m>J_i\colon(\N\to U)^2\to\C</rh-m> (<rh-m>0\le i\le n_0+1</rh-m>) form a <em>sieve system</em> if:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(S1)</span> <div class="rhm-item-body"><p><rh-m>\psi(0)=1</rh-m>;</p></div></li><li><span class="rhm-item-label">(S2)</span> <div class="rhm-item-body"><p>for <rh-m>i\le n_0</rh-m>, <rh-m>p,q\colon\N\to U</rh-m>, and <rh-m>\xi\in C</rh-m>, the function
+  <rh-m>f(c):=\psi(\xi c)J_{i+1}(p[i\mapsto u(c)],q[i\mapsto u(c)])</rh-m> is integrable on <rh-m>C</rh-m>,
+  with <rh-m>\int_C f=J_i(p,q)</rh-m> at <rh-m>\xi=0</rh-m> and <rh-m>|\int_C f|\le\beta(\xi)\Lambda_i(p)\Lambda_i(q)</rh-m> for <rh-m>\xi\in C^\times</rh-m>;</p></div></li><li><span class="rhm-item-label">(S3)</span> <div class="rhm-item-body"><p>for every finite family <rh-m>(a_m)</rh-m> in <rh-m>\N\to U</rh-m> with <rh-m>a_m(n_0)=t</rh-m> constant, the Hermitian
+  matrix <rh-m>(J_{n_0+1}(a_m,a_{m'}))</rh-m> is positive semidefinite;</p></div></li><li><span class="rhm-item-label">(S4)</span> <div class="rhm-item-body"><p><rh-m>J_{n_0+1}</rh-m> is jointly continuous on <rh-m>(\N\to U)^2</rh-m>;</p></div></li><li><span class="rhm-item-label">(S5)</span> <div class="rhm-item-body"><p><rh-m>|J_0(p,q)|\le\mathrm{En}</rh-m> for all <rh-m>p,q</rh-m>;</p></div></li><li><span class="rhm-item-label">(S6)</span> <div class="rhm-item-body"><p>for <rh-m>i&lt;n_0</rh-m>, whenever <rh-m>\xi:=\iota(p(i))-\iota(q(i))\in C^\times</rh-m>,
+  <rh-m>|J_{i+1}(p,q)|\le\beta(\xi)\Lambda_{i+1}(p)\Lambda_{i+1}(q)</rh-m>.</p></div></li></ul></div></div><div class="rhm-statement rhm-proposition" id="prop-fill-eichler" data-label="prop:fill-eichler"><p class="rhm-statement-head"><strong>Proposition 10.2</strong> <span class="rhm-statement-title">(Sieve-system operations and Eichler unipotent lifts)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Products:</em> Let <rh-m>C</rh-m> have <rh-m>s</rh-m>-finite measure, <rh-m>\tau</rh-m> be finite, <rh-m>K=(J_i)</rh-m> be a
+  sieve system on <rh-m>C</rh-m> with data <rh-m>(u,\iota,n_0,\psi,\mathrm{En},\Lambda,\beta)</rh-m>, and for <rh-m>v\in\tau</rh-m>
+  let <rh-m>H_v=(J'_{v,i})</rh-m> be a sieve system on <rh-m>\C</rh-m> with
+  <rh-m>(u_1,\iota',n_0,\mathrm{wave},\mathrm{En}'_v,\Lambda',\gamma_v)</rh-m> (where <rh-m>u_1(c):=c</rh-m> for <rh-m>c\in\C^\times</rh-m> and <rh-m>u_1(c):=1</rh-m> otherwise). Then
+  <rh-m>(\prod_{v\in\tau}J'_{v,i})J_i</rh-m> is a sieve system on <rh-m>\C^\tau\times C</rh-m> with product character,
+  bottom bound <rh-m>(\prod_v\mathrm{En}'_v)\mathrm{En}</rh-m>, head weight <rh-m>(\prod_v\Lambda')\Lambda</rh-m>, and
+  frequency bound <rh-m>(\prod_v\gamma_v)\beta</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Finite sums and lower semicontinuity:</em> For <rh-m>i\le n_0</rh-m> and finite <rh-m>(a_p)_{p\in\tau}</rh-m>,
+  <rh-m>F(c)=\sum_{p,q}J_{i+1}(a_p[i\mapsto u(c)],a_q[i\mapsto u(c)])</rh-m> is integrable with
+  <rh-m>\int F=\sum_{p,q}J_i(a_p,a_q)</rh-m> and <rh-m>|\int\psi(\xi c)F(c)\,dc|\le\beta(\xi)(\sum_p\Lambda_i(a_p))^2</rh-m>
+  for <rh-m>\xi\in C^\times</rh-m>. If <rh-m>C</rh-m> is first-countable and <rh-m>b\colon C\to(\tau\to(\N\to U))</rh-m> has
+  <rh-m>b(x)_p(i)=c(x)</rh-m> independent of <rh-m>p</rh-m>, then <rh-m>G(x):=\sum_{p,q}J_{i+1}(b(x)_p,b(x)_q)</rh-m> is in <rh-m>\R_{\ge0}</rh-m>
+  and lower semicontinuous wherever all <rh-m>b(\cdot)_p</rh-m> are continuous.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Eichler maps in <rh-m>\sU</rh-m>:</em> Let <rh-m>A</rh-m> be a commutative star-ring with <rh-m>\tau+\bar\tau=1</rh-m>,
+  <rh-m>T</rh-m> have invertible Hermitian <rh-m>J_T</rh-m>, <rh-m>a\in\{0,\dots,\varrho\}</rh-m>, <rh-m>j\colon\{0,\dots,\varrho\}\to A</rh-m>
+  vanish on <rh-m>b\ge a</rh-m>, <rh-m>r\in A</rh-m>, and <rh-m>m\colon I_{\mathfrak{s}}\to A</rh-m> vanish on <rh-m>f_b</rh-m> (<rh-m>b&lt;a</rh-m>). Then
+  <rh-m>v=(mJ_T^{-1})^*</rh-m> satisfies <rh-m>v^*J_T=m</rh-m>, and with <rh-m>x=rFj</rh-m>, <rh-m>\varsigma=\tau\,v^*J_Tv</rh-m>, the map
+  <rh-m>u:=1+x(v^*J_T)-(v+\varsigma x)(x^*J_T)</rh-m> lies in <rh-m>\sU_T</rh-m> (the unipotent subgroup of <rh-m>\U(J_T)</rh-m>) with
+  <rh-m>\sigma(u)=r\sum_{b=0}^{\varrho-1}j_bm(f_{b+1})</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-eichler"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) (S1), (S4)–(S6) are multiplicative directly; (S2) follows from Fubini on <rh-m>s</rh-m>-finite products;
+(S3) follows by induction on <rh-m>|\tau|</rh-m> via the Schur product theorem.</p>
+<p>(b) The first claim sums (S2) over <rh-m>\tau^2</rh-m>. For the second, induct downward on <rh-m>i\le n_0</rh-m>. At
+<rh-m>i=n_0</rh-m>, (S3) gives <rh-m>G(x)=\mathbf{1}^*M(x)\mathbf{1}\in\R_{\ge0}</rh-m> and (S4) gives continuity. For
+<rh-m>i&lt;n_0</rh-m>, the first claim writes <rh-m>G(x)=\int_C\tilde G(x,c)\,dc</rh-m> with <rh-m>\tilde G(x,c)\in\R_{\ge0}</rh-m>
+integrable in <rh-m>c</rh-m> and lower semicontinuous in <rh-m>x</rh-m>, so <rh-m>G(x)\in\R_{\ge0}</rh-m> and Fatou’s lemma on
+sequences in first-countable <rh-m>C</rh-m> gives lower semicontinuity.</p>
+<p>(c) Since <rh-m>j_b=0</rh-m> for <rh-m>b\ge a</rh-m>, <rh-m>x\in\Span(e_0,\dots,e_{a-1})</rh-m> satisfies <rh-m>x^*J_Tx=0</rh-m> and
+<rh-m>v^*J_Tx=m(x)=0</rh-m>, while <rh-m>\varsigma+\bar\varsigma=v^*J_Tv</rh-m>, so <rh-m>u\in\U(J_T)</rh-m> <a class="rhm-lib" data-ref="lib:B21.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-1" title="(B21.1): Classical">(B21.1)</a>.
+Level-order check: <rh-m>x</rh-m> lives on <rh-m>\mathrm{lev}&lt;a</rh-m>, whereas <rh-m>x^*J_T</rh-m> lives on columns <rh-m>e_b^*</rh-m>
+(<rh-m>\mathrm{lev}&gt;2\varrho-a\ge a</rh-m>) and <rh-m>v^*J_T=m</rh-m> vanishes on <rh-m>e_b</rh-m> (<rh-m>b&lt;a</rh-m>), so
+<rh-m>u_{pq}=\delta_{pq}</rh-m> whenever <rh-m>\mathrm{lev}(q)\le\mathrm{lev}(p)</rh-m>, giving <rh-m>u\in\sU_T</rh-m>. Finally
+<rh-m>x^*J_Tf_{b+1}=0</rh-m> kills the second term in <rh-m>\sigma(u)=\sum_{b&lt;\varrho}u_{f_b,f_{b+1}}</rh-m>, leaving
+<rh-m>r\sum_{b&lt;\varrho}j_bm(f_{b+1})</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Bessel systems and filling data.</strong> 
+We adopt the real-place Bessel notation of §<a class="rhm-ref" data-ref="sub:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian" title="Frame norms, open-cell double-coset section, and Jacobian">9.1</a>: <rh-m>c_G</rh-m>, <rh-m>\Theta</rh-m>,
+<rh-m>R(y)</rh-m>, cut condition <rh-m>R(y)\le b^{6n+2}</rh-m>, <rh-m>\mathrm{Box}(\rho)</rh-m>,
+<rh-m>\mathsf{g}(Z)=\re\mathsf{g}_1(Z)</rh-m>, cell mass <rh-m>\mathcal{M}</rh-m>, <rh-m>J_W</rh-m>, Schur bounds, band limits,
+tag <rh-m>\sigma\in\{\mathrm{full},\mathrm{cut}\}</rh-m>, cut pairs, and Bessel systems.</p><div class="rhm-statement rhm-definition" id="def-fill-datum" data-label="def:fill-datum"><p class="rhm-statement-head"><strong>Definition 10.3</strong> <span class="rhm-statement-title">(Filling datum and admissibility)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be a CM field with <rh-m>f</rh-m> infinite places (embeddings <rh-m>\Phi_v\colon E\hookrightarrow\C</rh-m>) and
+root discriminant <rh-m>\mathrm{rd}_E=|D_E|^{1/(2f)}</rh-m>. A <em>filling datum</em> <rh-m>S</rh-m> for <rh-m>\mathfrak{s}</rh-m>
+over <rh-m>E</rh-m> consists of: a prime <rh-m>N\ge5</rh-m> and <rh-m>p_N\in\Ohat_E\cap\Af^\times</rh-m> with <rh-m>p_N\bar p_N=N</rh-m>
+such that at every finite place <rh-m>w</rh-m>, either <rh-m>|p_N|_w=1</rh-m> or (<rh-m>q_w=N</rh-m> and <rh-m>|p_N|_{\bar w}=1</rh-m>);
+two primes <rh-m>q_0,q_1\ne N</rh-m> (<rh-m>g:=q_0q_1</rh-m>) with <rh-m>b^{10}\le q_i\le b^{11}</rh-m>, <rh-m>b^{19}\le g\le b^{23}</rh-m>,
+and pairwise disjoint, conjugation-disjoint sets <rh-m>W_0,W_1</rh-m> of <rh-m>f</rh-m> finite places each with
+<rh-m>q_w=q_i</rh-m> (<rh-m>w\in W_i</rh-m>) such that <rh-m>g\mid r</rh-m> in <rh-m>\Ohat_E</rh-m> iff <rh-m>r\equiv\bar r\equiv0\pmod w</rh-m> for all
+<rh-m>w\in W_0\sqcup W_1</rh-m>; a different generator <rh-m>\varpi\in\cO_E</rh-m> (<rh-m>\mathfrak{D}_{E/\Z}=(\varpi)</rh-m>,
+<rh-m>\bar\varpi=-\varpi\ne0</rh-m>); an open compact level <rh-m>K_c\le\U(X_0)(\Af)</rh-m> with trivial rational
+stabilisers <rh-m>\Gamma_{X_0}\cap hK_ch^{-1}=\{1\}</rh-m>; a parameter <rh-m>b\ge1000</rh-m>; and a Bessel system
+<rh-m>B_v</rh-m> for <rh-m>(\mathfrak{s},b,f)</rh-m> at each infinite place <rh-m>v</rh-m>, satisfying
+<rh-d>\begin{gathered}\varrho\ge10^8,\quad 2^{-\varrho}\le b^{-6},\quad 2f(\varrho+1)\le2^{2\varrho},\quad
+1000(2\varrho+2)^9\le k\le f\le b/1000,\\
+(200fk\,\mathrm{rd}_E)^{1000}\le b,\quad \max(k,\mathrm{rd}_E,n)\le b,\quad
+10^{10}n^4\le n^6,\quad 3n^6+12\le n^7\le k.\end{gathered}</rh-d></p>
+<p>Attached to <rh-m>S</rh-m> (writing <rh-m>T_{\mathrm r}=T_{\mathrm r}(N)</rh-m>, <rh-m>T_{\mathrm l}=T_{\mathrm l}(N)</rh-m>,
+<rh-m>J_{\mathrm r}=J_{T_{\mathrm r}}</rh-m>, <rh-m>J_{\mathrm l}=J_{T_{\mathrm l}}</rh-m>, <rh-m>B_{\mathrm l}=B_{\mathrm l}(p_N)</rh-m>,
+and viewing <rh-m>g\in\N</rh-m> also as a diagonal idele in <rh-m>\Ohat_E\cap\Af^\times</rh-m>) are:</p><ul class="rhm-list"><li><div class="rhm-item-body"><p><em>Groups, classes, and maps:</em> <rh-m>G(R)=\U(J_{\mathrm r})(R)</rh-m>, <rh-m>G_f=\U(J_{\mathrm l})(\Af)</rh-m>,
+  <rh-m>K=G_f\cap\GL_{I_{\mathfrak{s}}}(\Ohat_E)</rh-m>,
+  <rh-m>\sG_{\mathrm r}=\prod_{i=0}^1\prod_{w\in W_i}\GL_{I_{\mathfrak{s}}}(\F_w)</rh-m>, reduction
+  <rh-m>\mathrm{red}\colon K\to\sG_{\mathrm r}</rh-m>, <rh-m>K(g)=\ker(\mathrm{red})</rh-m>,
+  <rh-m>\bar A=\mathrm{red}(A\cap K)</rh-m>, <rh-m>\mathrm{Cl}=\Gamma_{X_0}\backslash\U(X_0)(\Af)/K_c</rh-m> with
+  chosen representatives <rh-m>g_c\in\U(X_0)(\Af)</rh-m>, and <rh-m>\mathcal{C}_B=\prod_v I_{B_v}</rh-m>.
+  Conjugation <rh-m>\tau_{\mathrm l}\colon G(\Af)\xrightarrow{\sim}G_f</rh-m>, <rh-m>x\mapsto B_{\mathrm l}^{-1}xB_{\mathrm l}</rh-m>,
+  composes with <rh-m>\U(X_0)(\Af)\hookrightarrow G(\Af)</rh-m> to give <rh-m>\iota_H\colon\U(X_0)(\Af)\to G_f</rh-m>;
+  set <rh-m>h_c:=\iota_H(g_c)</rh-m> and <rh-m>B_c:=(h_c^{\mathrm r})B_{\mathrm l}</rh-m> (where <rh-m>h_c^{\mathrm r}</rh-m> is the
+  embedding of <rh-m>g_c</rh-m> in <rh-m>G(\Af)</rh-m>). At each infinite place <rh-m>v</rh-m>, put
+  <rh-m>\kappa_v:=g\Phi_v(\varpi)/(2\pi i)\in\R^\times</rh-m> and <rh-m>D_v=\diag(s_v(i))_{i\in I_{\mathfrak{s}}}</rh-m>
+  with <rh-m>s_v(e_a)=\kappa_v^{\varrho-a}/\sqrt N</rh-m>, <rh-m>s_v(x_i)=1</rh-m>, <rh-m>s_v(z)=1/\sqrt N</rh-m>,
+  <rh-m>s_v(e_a^*)=s_v(e_a)^{-1}</rh-m>; then <rh-m>D_v^*J_{\mathrm r}D_v=J_1</rh-m>, defining
+  <rh-m>\pi_\infty\colon G(\A_E)\to G_\infty:=\prod_v G_1</rh-m>, <rh-m>x\mapsto(D_v^{-1}x_v D_v)_v</rh-m>,
+  <rh-m>\pi_f\colon G(\A_E)\to G_f</rh-m>, and their restrictions <rh-m>i_\infty</rh-m> (written <rh-m>\gamma_\infty</rh-m>), <rh-m>i_f</rh-m>
+  to <rh-m>G(E)</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>Terms, unipotents, and characters:</em> For <rh-m>c,c'\in\mathrm{Cl}</rh-m>, <rh-m>s\in\sG_{\mathrm r}</rh-m>,
+  <rh-m>\gamma\in G(E)</rh-m>, set the frame Gram matrix <rh-m>Z(\gamma):=F^*J_{\mathrm r}\gamma F\in M_n(E)</rh-m>,
+  <rh-m>\mathsf{g}(\gamma)=\mathsf{g}_N(Z(\gamma))</rh-m>, <rh-m>k_{c,c'}(\gamma)=h_c^{-1}i_f(\gamma)h_{c'}</rh-m>,
+  <rh-m>\cT(c,s,c')=\{\gamma\in G(E):k_{c,c'}(\gamma)\in K,\ \mathrm{red}(k_{c,c'}(\gamma))=s\}</rh-m>,
+  <rh-m>\sU_c(g)=\{u\in\sU(E):k_{c,c}(u)\in K(g)\}</rh-m>, <rh-m>\sU_c^0(g)=\sU_c(g)\cap\sU^0(E)</rh-m>,
+  <rh-m>\psi_0(x)=\psi_f(-\varpi^{-1}x)</rh-m> on <rh-m>\Af</rh-m>, and <rh-m>\chi_{\sU}(u)=\psi_0(g^{-1}\sigma(u))</rh-m> on
+  <rh-m>G_f</rh-m>. Call <rh-m>s\in\sG_{\mathrm r}</rh-m> <em>agreeing</em> if <rh-m>\chi_{\sU}(u)=\chi_{\sU}(u')</rh-m> whenever
+  <rh-m>u,u'\in K\cap\sU(\Af)</rh-m> satisfy <rh-m>\mathrm{red}(u)s=s\,\mathrm{red}(u')</rh-m>. Call <rh-m>T\subset G(E)</rh-m>
+  <em>stable</em> if <rh-m>\sU(E)T\sU(E)=T</rh-m>, and put
+  <rh-m>\cT_\Lambda=\{\gamma\in G(E):\mathsf{g}(\gamma)\ne0,\ \mathrm{lk}(\gamma)=\Lambda\}</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>Haar measures and unitary lattice mass:</em> On <rh-m>E_\infty\cong\C^f</rh-m> (via the CM type
+  <rh-m>\Phi</rh-m>), take standard product Lebesgue measure <rh-m>dx\,dy</rh-m> on each factor <rh-m>\C\cong\R^2</rh-m>, under which
+  <rh-m>\cO_E\subset\C^f</rh-m> has covolume <rh-m>2^{-f}|D_E|^{1/2}=(\mathrm{rd}_E/2)^f</rh-m>. Normalise the additive
+  Haar measure on <rh-m>\Af</rh-m> so that <rh-m>\A_E/E</rh-m> has total volume <rh-m>1</rh-m>, i.e.   <rh-m>\Vol(\Ohat_E)=2^f|D_E|^{-1/2}=(2/\mathrm{rd}_E)^f</rh-m>. On the self-adjoint finite adeles
+  <rh-m>\Af^{\mathrm{sa}}:=\{z\in\Af:\bar z=z\}</rh-m>, normalise Haar measure by
+  <rh-m>\Vol(\mathrm{codiff}(E,1))=1</rh-m>, where <rh-m>\mathrm{codiff}(E,M):=\{z\in\Af^{\mathrm{sa}}:\psi_f(Mz\Ohat_E)=1\}</rh-m>;
+  on the skew finite adeles <rh-m>\Af^-=\{z\in\Af:\bar z=-z\}</rh-m>, <rh-m>\nu_{\mathrm{sk}}</rh-m> is normalised as in
+  §<a class="rhm-ref" data-ref="sub:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts" title="Abstract tower setup: places, sizes, levels, gauges, and flat charts">9.3</a> so that <rh-m>(p_1,p_2)\mapsto\tau\delta^{-1}p_1+p_2</rh-m> pushes
+  <rh-m>\nu_{\mathrm{sk}}\otimes\nu_{\mathrm{sk}}</rh-m> forward to <rh-m>\Vol</rh-m> on <rh-m>\Af</rh-m>.
+  For any integer <rh-m>j\ge0</rh-m>, rational unitary group <rh-m>\Gamma_j=\U(I_j)(E)\le G_f(I_j)=\U(I_j)(\Af)</rh-m>,
+  compact open subgroup <rh-m>K'\le K_0(I_j)=\U(I_j)(\Ohat_E)</rh-m>, and right <rh-m>K'</rh-m>-invariant function
+  <rh-m>F\colon\Gamma_j\backslash G_f(I_j)\to\C</rh-m>, define the <em>weighted class sum</em>
+  <rh-d>\mathcal{S}_{\mathrm{cl}}(\Gamma_j,K',F)
+  :=\sum_{[h]\in\Gamma_j\backslash G_f(I_j)/K'}|\Gamma_j\cap hK'h^{-1}|^{-1}\,F(h)</rh-d>
+  (with <rh-m>\Gamma_j\cap hK'h^{-1}</rh-m> including any scalar torsion of <rh-m>\Gamma_j</rh-m> that lies in <rh-m>K'</rh-m>, in particular all scalar torsion at full level <rh-m>K'=K_0(I_j)</rh-m>), and
+  define the <em>mass</em> of the definite unimodular genus of rank <rh-m>j</rh-m> by
+  <rh-d>\mathrm{mass}(E,j):=\mathcal{S}_{\mathrm{cl}}(\Gamma_j,K_0(I_j),1)
+  =\sum_{[h]\in\Gamma_j\backslash G_f(I_j)/K_0(I_j)}|\Gamma_j\cap hK_0(I_j)h^{-1}|^{-1}&gt;0.</rh-d>
+  Whenever <rh-m>K'\le K_0(I_j)</rh-m> has trivial rational stabilisers (<rh-m>\Gamma_j\cap hK'h^{-1}=\{1\}</rh-m> for
+  all <rh-m>h</rh-m>), each double coset <rh-m>\Gamma_j hK_0(I_j)</rh-m> splits into
+  <rh-m>[K_0(I_j):K']/|\Gamma_j\cap hK_0(I_j)h^{-1}|</rh-m> double cosets modulo <rh-m>K'</rh-m>, yielding
+  <rh-m>|\Gamma_j\backslash G_f(I_j)/K'|=[K_0(I_j):K']\,\mathrm{mass}(E,j)</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>Scales and constants:</em> Set <rh-m>l_{v,a}:=\kappa_v^{2(\varrho-a)}/N&gt;0</rh-m>,
+  <rh-m>P_{\mathrm{sc}}:=\prod_{v}\prod_{a=0}^\varrho l_{v,a}^{k+2(\varrho-a)}&gt;0</rh-m>,
+  <rh-m>d_{\mathrm{unip}}:=\varrho(k+\varrho)</rh-m>,
+  <rh-d>\nu:=\frac{(g^{2d_{\mathrm{unip}}+\varrho}/N^k)^f}{\Vol(\Ohat_E)^{d_{\mathrm{unip}}}}
+    \frac{|D_E|^{\varrho/4}}{P_{\mathrm{sc}}}&gt;0,\qquad
+  c_*:=\Big(\frac{\pi^k}{(k-1)!\,N^k}\Big)^f|D_E|^{1/4}\Vol(\Ohat_E)^k,</rh-d>
+  <rh-m>\rho_{\mathrm{box}}:=b^{2n^2}</rh-m>, <rh-m>D_c:=|\mathrm{Cl}|\,|\mathcal{C}_B|</rh-m>,
+  <rh-m>\deg_{\mathrm{B}}:=\prod_v \deg(B_v)&gt;0</rh-m>, <rh-m>\mathsf{d}:=D_c^2/(\deg_{\mathrm{B}}\,\mathrm{mass}(E,r))</rh-m>,
+  <rh-m>U_{\mathrm{ord}}:=g^{f\varrho(2k+2\varrho+1)}</rh-m>, <rh-m>a_*:=|\bar{\mathsf{S}}|\,U_{\mathrm{ord}}\,|\mathrm{Cl}|\,c_*</rh-m>,
+  <rh-m>\mathsf{d}_1:=|\bar{\mathsf{S}}|\,D_c</rh-m>, <rh-m>\tau:=b^{kf/4}</rh-m>, and
+  <rh-m>\kappa_{\mathrm{cd}}:=(b/g)^{kf}(2\tau^2)</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>Bessel kernels and box partitions:</em> For <rh-m>\sigma\in\{\mathrm{full},\mathrm{cut}\}</rh-m>,
+  <rh-m>y\in G_\infty</rh-m>, <rh-m>i\in\mathcal{C}_B</rh-m>, put <rh-m>W_v^\sigma:=W_{B_v}^\sigma</rh-m>,
+  <rh-m>W_i^\sigma(y):=\prod_v W_v^\sigma(y_v)_{i_v}</rh-m>, and
+  <rh-m>K_\gamma^\sigma(y)_{i,j}:=W_i^\sigma(y)\overline{W_j^\sigma(\gamma_\infty^{-1}y)}</rh-m>. A measurable
+  <rh-m>\omega\colon G_\infty\to[0,\infty]</rh-m> is a <em>box partition</em> for <rh-m>c\in\mathrm{Cl}</rh-m> if:
+  (i) <rh-m>\omega\le1</rh-m>; (ii) <rh-m>\omega(sy)=\omega(y)</rh-m> for <rh-m>s_v\in\sU^0\mathsf{H}</rh-m>;
+  (iii) <rh-m>\omega(y)\ne0</rh-m> and <rh-m>R(y_v)\le b^{6n+2}</rh-m> imply <rh-m>y_v\in\mathrm{Box}(\rho_{\mathrm{box}})</rh-m>;
+  and (iv) <rh-m>\sum_{\gamma\in\sU_c(g)}a(\gamma)\omega(\gamma_\infty y)=1</rh-m> whenever
+  <rh-m>a\colon\sU_c(g)\to[0,\infty]</rh-m> satisfies <rh-m>\sum_{u\in\sU_c^0(g)}a(u\gamma)=1</rh-m> for all <rh-m>\gamma</rh-m>.</p></div></li></ul><p>Finally, <rh-m>S</rh-m> is <em>admissible</em> if:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(A1)</span> <div class="rhm-item-body"><p><rh-m>K_c=\iota_H^{-1}(K(g))</rh-m>, and <rh-m>\mathrm{red}\colon K\to\sG_{\mathrm r}</rh-m> is surjective;</p></div></li><li><span class="rhm-item-label">(A2)</span> <div class="rhm-item-body"><p>for all <rh-m>v</rh-m>, <rh-m>|\Phi_v(\varpi)|\le b</rh-m>, <rh-m>1\le|\kappa_v|\le b^{23}</rh-m>, and <rh-m>N\le b^{60n}</rh-m>;</p></div></li><li><span class="rhm-item-label">(A3)</span> <div class="rhm-item-body"><p><rh-m>\prod_v\Theta b^{7k}(|\kappa_v|^{2\varrho+1}/(gN))^{k-n^7}\le\deg_{\mathrm{B}}^{-1}</rh-m>;</p></div></li><li><span class="rhm-item-label">(A4)</span> <div class="rhm-item-body"><p><rh-m>\tau^{44}\mathsf{d}_1\le\mathsf{d}</rh-m>, <rh-m>\tau^{18}\kappa_{\mathrm{cd}}\mathsf{d}\le\mathsf{d}_1</rh-m>,
+  and <rh-m>\kappa_{\mathrm{cd}}\le1</rh-m>;</p></div></li><li><span class="rhm-item-label">(A5)</span> <div class="rhm-item-body"><p><rh-m>|\mathcal{C}_B|\le b^{2kf}</rh-m> and <rh-m>(N^k/b)^f\le[K_f:K_f\cap\iota_H^{-1}(K)]</rh-m>;</p></div></li><li><span class="rhm-item-label">(A6)</span> <div class="rhm-item-body"><p><rh-m>a_*\le(1+b^{-9})\,\mathsf{d}\,\deg_{\mathrm{B}}\,c_G^f\,\Vol(\Ohat_E)^{-n}
+  (\nu P_{\mathrm{sc}}/|\mathcal{C}_B|)^2</rh-m>.</p></div></li></ul></div></div><p>Directly from <rh-m>D_v^*J_{\mathrm r}D_v=J_1</rh-m>, for every <rh-m>\gamma\in G(E)</rh-m> and <rh-m>v</rh-m>,
+<span class="rhm-anchor" id="eq-fill-realgram"></span><rh-d>\tag{10.2}
+Z(\gamma_v)_{ab}=\frac{\kappa_v^{\varrho-a}\kappa_v^{\varrho-b}}{N}\Phi_v(Z(\gamma)_{ab}),
+\qquad
+\det\big(Z(\gamma_v)_{e,e}\big)=\Big(\prod_a l_{v,e(a)}\Big)\Phi_v\big(\det(Z(\gamma)_{e,e})\big).</rh-d></p><div class="rhm-statement rhm-proposition" id="prop-fill-bridge" data-label="prop:fill-bridge"><p class="rhm-statement-head"><strong>Proposition 10.4</strong> <span class="rhm-statement-title">(Discreteness, cutoffs, and level dictionary)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S</rh-m> be a filling datum over <rh-m>E</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Discreteness and cutoffs:</em> For <rh-m>c\in\mathrm{Cl}</rh-m>, finite <rh-m>f_0\colon m\to I_{\mathfrak{s}}</rh-m>,
+  and compact <rh-m>C\subset\prod_v M_m(\C)</rh-m>, only finitely many elements of <rh-m>C</rh-m> have the form
+  <rh-m>((i_\infty(u)_v)_{f_0,f_0})_v</rh-m> (<rh-m>u\in\sU_c(g)</rh-m>). Hence every <rh-m>H\le\sU_c(g)</rh-m> embeds discretely
+  into <rh-m>G_\infty</rh-m> via <rh-m>i_\infty</rh-m> and admits a measurable cutoff <rh-m>\tilde\beta\colon G_\infty\to[0,\infty]</rh-m>
+  with <rh-m>\sum_{u\in H}\tilde\beta(u_\infty y)=1</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Subgroup and phase dictionary:</em> <rh-m>\tau_{\mathrm l}(\sU)=\sU</rh-m>,
+  <rh-m>\im(\iota_H)=\mathsf{H}(\Af)</rh-m>, <rh-m>k_{c,c'}(\gamma)=B_c^{-1}\gamma_f B_{c'}</rh-m>,
+  <rh-m>\cT(c,s,c')\cT(c',t,c'')\subset\cT(c,st,c'')</rh-m>, and <rh-m>\cT(c,s,c')^{-1}=\cT(c',s^{-1},c)</rh-m>. For
+  <rh-m>x\in\sU(\A_E)</rh-m> and <rh-m>y\in G_\infty</rh-m>,
+  <rh-m>W^\sigma(x_\infty y)=\psi_{\A}(-(g\varpi)^{-1}\sigma(x))\chi_{\sU}(\pi_f(x))^{-1}W^\sigma(y)</rh-m>;
+  in particular <rh-m>W^\sigma(\gamma_\infty y)=\chi_{\sU}(i_f(\gamma))^{-1}W^\sigma(y)</rh-m> for <rh-m>\gamma\in\sU(E)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Principal congruence characterisation:</em> For
+  <rh-m>x=((i,w),b_0)\in(W_0\sqcup W_1)\times\{\mathrm{false},\mathrm{true}\}</rh-m>, let
+  <rh-m>\mathrm{red}_x\colon\Ohat_E\to\F_w</rh-m> be reduction mod <rh-m>w</rh-m> (preceded by conjugation if
+  <rh-m>b_0=\mathrm{true}</rh-m>), and <rh-m>\alpha_{b_0}(s)=s</rh-m> if <rh-m>b_0=\mathrm{false}</rh-m>,
+  <rh-m>J_{\mathrm l}^{-1}s^{-\mathsf{T}}J_{\mathrm l}</rh-m> if <rh-m>b_0=\mathrm{true}</rh-m>. Then
+  <rh-m>\mathrm{red}_x(k)=\alpha_{b_0}(\mathrm{red}(k)_{i,w})</rh-m> for <rh-m>k\in K</rh-m>. Moreover,
+  <rh-m>(\forall r\in\Ohat_E,\,\psi_0(ra)=1)\iff a\in\Ohat_E</rh-m>,
+  <rh-m>g^{-1}r\in\Ohat_E\iff\forall x,\,\mathrm{red}_x(r)=0</rh-m>, and
+  <rh-m>K(g)=\{k\in K:g^{-1}(k-1)\in M_{I_{\mathfrak{s}}}(\Ohat_E)\}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-bridge"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) For <rh-m>u\in\sU_c(g)</rh-m>, <rh-m>k_{c,c}(u)\in\GL_{I_{\mathfrak{s}}}(\Ohat_E)</rh-m> (compact); undoing
+conjugation by <rh-m>D_v,B_c</rh-m> maps <rh-m>C\times\GL_{I_{\mathfrak{s}}}(\Ohat_E)</rh-m> into a compact subset of
+<rh-m>\A_E</rh-m> in each <rh-m>(f_0(i),f_0(j))</rh-m>-entry, meeting the discrete lattice <rh-m>E\subset\A_E</rh-m> finitely.
+Taking <rh-m>f_0=\mathrm{id}</rh-m> gives discreteness of <rh-m>i_\infty(H)\subset G_\infty</rh-m>, so the
+quotient-measure cutoff theorem <a class="rhm-lib" data-ref="lib:B21.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-2" title="(B21.2): Classical">(B21.2)</a> yields <rh-m>\tilde\beta</rh-m>.</p>
+<p>(b) Block triangularity of <rh-m>B_{\mathrm l}</rh-m> (with <rh-m>p_N\bar p_N=N</rh-m>) gives <rh-m>\tau_{\mathrm l}(\sU)=\sU</rh-m>,
+<rh-m>\im(\iota_H)=\mathsf{H}(\Af)</rh-m>, and multiplicativity of <rh-m>\cT</rh-m>. For <rh-m>x\in\sU(\A_E)</rh-m>, put
+<rh-m>z=-(g\varpi)^{-1}\sigma(x)\in\A_E</rh-m>. Since <rh-m>B_{\mathrm l}</rh-m> acts as the identity on
+<rh-m>e_0,\dots,e_{\varrho-1},z</rh-m> mod <rh-m>X_0</rh-m>, <rh-m>\sigma(\pi_f(x))=\sigma(x)_f</rh-m> and
+<rh-m>\chi_{\sU}(\pi_f(x))=\psi_f(z_f)</rh-m>. At each <rh-m>v</rh-m>, <rh-m>D_v</rh-m> divides each superdiagonal entry
+<rh-m>(f_a,f_{a+1})</rh-m> by <rh-m>\kappa_v=g\Phi_v(\varpi)/(2\pi i)</rh-m>, so <rh-m>\sigma(x_v)=-2\pi iz_v</rh-m> and,
+by §<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C1),
+<rh-m>\mathrm{wave}(\sigma(x_v))=\mathrm{wave}(-2\pi iz_v)=\exp(-2\pi iz_v-\overline{(-2\pi iz_v)})=\exp(-2\pi i\tr_{\C/\R}(z_v))=\psi_{\infty,v}(z_v)</rh-m>.
+Multiplying over <rh-m>v</rh-m> via
+<rh-m>\psi_{\A}=\psi_\infty\psi_f</rh-m> gives the first identity, and <rh-m>\psi_{\A}(-(g\varpi)^{-1}\sigma(\gamma))=1</rh-m>
+for <rh-m>\gamma\in\sU(E)</rh-m> gives the second.</p>
+<p>(c) For <rh-m>b_0=\mathrm{true}</rh-m>, reducing <rh-m>J_{\mathrm l}k^{-1}=\bar k^{\mathsf{T}}J_{\mathrm l}</rh-m> mod <rh-m>w</rh-m>
+(with <rh-m>T_{\mathrm l}^{\mathsf{T}}=T_{\mathrm l}</rh-m>) yields
+<rh-m>\mathrm{red}_x(k)=J_{\mathrm l}^{-1}\mathrm{red}(k)_{i,w}^{-\mathsf{T}}J_{\mathrm l}</rh-m>. By the
+defining property of <rh-m>\mathfrak{D}_{E/\Z}=(\varpi)</rh-m> for <rh-m>\psi_f</rh-m>, <rh-m>\psi_f(-r\varpi^{-1}a)=1</rh-m> for
+all <rh-m>r\in\Ohat_E</rh-m> iff <rh-m>\varpi^{-1}a\in\varpi^{-1}\Ohat_E</rh-m>, i.e. <rh-m>a\in\Ohat_E</rh-m>. The <rh-m>g</rh-m>-divisibility
+axiom of Definition <a class="rhm-ref" data-ref="def:fill-datum" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#def-fill-datum" title="Definition 10.3: Filling datum and admissibility">10.3</a> states <rh-m>g^{-1}r\in\Ohat_E\iff\forall x,\,\mathrm{red}_x(r)=0</rh-m>;
+applying this entrywise to <rh-m>k-1</rh-m> characterises <rh-m>K(g)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Once box partitions <rh-m>\omega_c</rh-m> are built in Theorem <a class="rhm-ref" data-ref="thm:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-box" title="Theorem 10.12: Existence of box partitions and frame packing">10.12</a> (before any use below), we
+fix a cutoff <rh-m>\tilde\beta_c</rh-m> for <rh-m>\sU_c^0(g)\le\sU_c(g)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(a))
+and a box partition <rh-m>\omega_c</rh-m> for each <rh-m>c\in\mathrm{Cl}</rh-m>, put <rh-m>\beta_c:=\tilde\beta_c\omega_c</rh-m>,
+and define (for <rh-m>\sigma\in\{\mathrm{full},\mathrm{cut}\}</rh-m>):
+<rh-d>\begin{aligned}\mathrm{amp}^\sigma(c,c',\gamma)&amp;:=\int_{G_\infty}\big(\beta_c(y)\beta_{c'}(\gamma_\infty^{-1}y)\big)_{\R}\,K_\gamma^\sigma(y)\,dy,
+&amp;A_T^\sigma(c,s,c')&amp;:=\sum_{\gamma\in T\cap\cT(c,s,c')}\mathrm{amp}^\sigma(c,c',\gamma),\end{aligned}</rh-d>
+and <rh-m>\mathrm{amp}_+^\sigma(c,c',\gamma):=\int_{G_\infty}\beta_c(y)\beta_{c'}(\gamma_\infty^{-1}y)\|K_\gamma^\sigma(y)\|_2\,dy</rh-m>
+(absolute convergence is proved in Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(b)). Clearly <rh-m>W_i^\sigma</rh-m>,
+<rh-m>K_\gamma^\sigma</rh-m> are continuous, <rh-m>\|K_\gamma^\sigma(y)\|_2=(\prod_v\|W_v^\sigma(y_v)\|_2)(\prod_v\|W_v^\sigma((\gamma_\infty^{-1}y)_v)\|_2)</rh-m>,
+and <rh-m>\|\mathrm{amp}^\sigma(c,c',\gamma)\|_2\le\mathrm{amp}_+^\sigma(c,c',\gamma)</rh-m>.</p>

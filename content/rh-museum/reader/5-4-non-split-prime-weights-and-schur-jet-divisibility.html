@@ -1,0 +1,93 @@
+<p><strong class="rhm-run-in">Prime weights and column combinatorics.</strong> 
+For admissible data <rh-m>D</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>) and <rh-m>p\in\N</rh-m>, put <rh-m>\omega_p=\frac{1-\chi_K(p)}{2}</rh-m>,
+<rh-d>\begin{aligned}A_p(y,\sigma)&amp;:=\omega_p\sum_{\substack{e\ge1\\2\nmid e\text{ or }p=d}}
+  \Big(\frac{y}{p^e}-w(\pr_e(\sigma))\Big)^+,\\
+F(p):=\sum_{\sigma\in\Phi}A_p(w(\sigma),\sigma),\qquad
+\mathrm{gain}(p)&amp;:=m\Big(\sum_{\tau\in\mathrm{tops}}A_p(a,\tau)+k\,F(p)\Big).\end{aligned}</rh-d>
+Call <rh-m>p</rh-m> <em>small non-split</em> if <rh-m>p&lt;x_1,\chi_K(p)\ne1</rh-m>, <em>short</em> if <rh-m>m\mid(p\pm1)</rh-m>, and set
+<rh-m>\mathrm{loss}(p):=f(\log b)^2\frac{a}{p}m^{1_{p\text{ short}}}</rh-m>, <rh-m>\mathfrak{r}:=\lceil\log_p m\rceil</rh-m>,
+<rh-m>\delta_p:=\mathfrak{r}f(n_m+\mathfrak{r})</rh-m>, <rh-m>j_p:=\lceil2mfa/p\rceil</rh-m>, and
+<rh-m>o_0(p):=\ord_{(\Z/N_0\Z)^\times}(-p)</rh-m> (<rh-m>p\nmid N_1</rh-m>). Call <rh-m>p</rh-m> <em>served</em> if <rh-m>\chi_K(p)=-1</rh-m>,
+<rh-m>p</rh-m> is not short, <rh-m>2\nmid o_0(p)</rh-m>, and <rh-m>o_0(p)\le\mathfrak{r}</rh-m>. For <rh-m>E_0=\mathrm{ev}\subset\Phi</rh-m>,
+<rh-m>(\tau,e)</rh-m> is a <em>collision outside <rh-m>E_0</rh-m></em> if <rh-m>e\ge1</rh-m>, (<rh-m>2\nmid e</rh-m> or <rh-m>p=d</rh-m>), and
+<rh-m>\tau,\pr_e(\tau)\in\mathrm{tops}\smallsetminus E_0</rh-m>; put
+<rh-m>\Sigma_p(E_0):=\sum_{(\tau,e)\text{ coll.}}a/p^e</rh-m>.</p>
+<p>Define stage-<rh-m>j</rh-m> column weights <rh-m>\kappa_\tau(h)</rh-m> (<rh-m>h\in\N,\tau\in\Phi</rh-m>) to be <rh-m>a\,1_{\tau\in\mathrm{tops}}</rh-m>
+(<rh-m>h=1</rh-m>), <rh-m>w_1(\tau)-\lfloor(k+t+1)/2\rfloor</rh-m> (<rh-m>h=k</rh-m>), <rh-m>h_{\mathrm{gap}}-(t+1)</rh-m> (<rh-m>h_{\mathrm{gap}}=2h_2</rh-m>,
+<rh-m>h&gt;k</rh-m>, <rh-m>(t+1)\mid(h-k)</rh-m>), and <rh-m>0</rh-m> else; set <rh-m>e_j(\tau):=0</rh-m> (<rh-m>j=0</rh-m>) and
+<rh-m>e_j(\tau):=\lfloor n_{j-1}/2\rfloor-w_j(\tau)</rh-m> (<rh-m>j\ge1</rh-m>),
+<rh-m>\kappa^{\mathrm{kept}}(h):=(h_2-\lfloor(t+1)/2\rfloor)1_{h\ge k,\,(t+1)\mid(h-k)}</rh-m>, and
+<rh-m>\kappa_{Y,\tau}(h):=\kappa^{\mathrm{kept}}(h)+(\kappa_\tau(h+1)-\kappa^{\mathrm{kept}}(h+1))</rh-m>.
+For finite <rh-m>\Phi</rh-m>, <rh-m>\kappa\colon\Phi\to\N\to\N</rh-m>, <rh-m>N\in\N</rh-m>, and <rh-m>E_0\subset\Phi</rh-m>, put
+<rh-m>t_\sigma=1_{1&lt;N,\,\sigma\notin E_0}\kappa_\sigma(1)</rh-m>, <rh-m>r_\sigma=\sum_{h&lt;N,\,h\ne1}\kappa_\sigma(h)</rh-m>,
+<rh-m>B_\sigma=\sum_{h&lt;N,\,h\ne1}h\kappa_\sigma(h)</rh-m>, and
+<rh-m>\mathrm{cc}_p(\kappa,N,E_0;\sigma,\sigma',e):=\min(t_\sigma/p^e,r_{\sigma'}+t_{\sigma'})+r_\sigma/p^e+\min(B_\sigma/p^e,B_{\sigma'})</rh-m>.
+For every prime <rh-m>p</rh-m> with <rh-m>\chi_K(p)\ne1</rh-m> and <rh-m>c\in\R</rh-m>,
+<span class="rhm-anchor" id="eq-livesum"></span><rh-d>\tag{5.3}
+\sum_{\substack{e\ge1\\2\nmid e\text{ or }p=d}}\frac{c}{p^e}
+=\frac{c}{\omega_p}\Big(\frac{1}{p-1}-\rho_p\Big)
+=\begin{cases}
+\dfrac{c}{2}\Big(\dfrac{1}{p-1}-\dfrac{\chi_K(p)}{p-\chi_K(p)}\Big), &amp; \text{if }p\ne d\text{ (inert)},\\[6pt]
+\dfrac{c}{p-1}, &amp; \text{if }p=d\text{ (ramified)}.
+\end{cases}</rh-d></p><div class="rhm-statement rhm-lemma" id="lem-tiltframes" data-label="lem:tiltframes"><p class="rhm-statement-head"><strong>Lemma 5.12</strong> <span class="rhm-statement-title">(Null-coupling tilting frames)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be prime, <rh-m>\Phi,n</rh-m> finite, <rh-m>\pr\colon\N\to\Phi\to\Phi</rh-m>, <rh-m>S\subset\N</rh-m> finite, <rh-m>N\in\N</rh-m>,
+<rh-m>\kappa\colon\Phi\to\N\to\N</rh-m>, <rh-m>E_0\subset\Phi</rh-m>, <rh-m>Y\colon\Phi\to n\to\N\to\cO_p</rh-m>, and
+<rh-m>\theta\in\cO_p</rh-m> (<rh-m>0^0=1</rh-m>). Then there exist <rh-m>M_{\sigma,h}\in M_h(\cO_p)</rh-m> (<rh-m>\sigma\in\Phi,h&lt;N</rh-m>) with:</p>
+<p>(a) <rh-m>|\theta|_p^{\sum_{e\in S}\sum_{\sigma\in\Phi}\mathrm{cc}_p(\kappa,N,E_0;\sigma,\pr_e(\sigma),e)}
+\le\prod_{\sigma\in\Phi}\prod_{h&lt;N}|\det M_{\sigma,h}|_p^{\kappa_\sigma(h)}</rh-m>;</p>
+<p>(b) for any characteristic-<rh-m>p</rh-m> ring <rh-m>R</rh-m>, ring map <rh-m>g\colon\cO_p\to R</rh-m> with <rh-m>g(\theta)=0</rh-m>,
+<rh-m>e\in S,\sigma\in\Phi,h,h'&lt;N</rh-m>, and <rh-m>i&lt;h,i'&lt;h'</rh-m>, unless <rh-m>h=1</rh-m> and
+<rh-m>(\sigma\in E_0\text{ or }(h'=1\text{ and }\pr_e(\sigma)\in E_0))</rh-m>,
+<rh-m>g(\sum_{a\in n}((M_{\sigma,h}Y_{\sigma,a})_i)^{p^e}(M_{\pr_e(\sigma),h'}Y_{\pr_e(\sigma),a})_{i'})=0</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:tiltframes"><p class="rhm-proof-head"><em>Proof.</em></p><p>Fix <rh-m>p^e</rh-m>-th roots <rh-m>\rho_e\colon\cO_p\to\cO_p</rh-m> (<rh-m>\rho_e(x)^{p^e}=x,|\rho_e(x)|_p=|x|_p^{p^{-e}}</rh-m>).
+For <rh-m>(\tau,h)</rh-m> (<rh-m>h&lt;N</rh-m>), put <rh-m>\cJ=S\times\Phi\times\{\mathrm{F},\mathrm{T}\}\times(\{\mathrm{none}\}\cup\{0,\dots,h-1\})</rh-m>
+and define <rh-m>\Phi_0,\dots,\Phi_{h-1}\in\cO_p^{\cJ}</rh-m> by
+<rh-m>\Phi_j(e,\sigma,\mathrm{F},\mathrm{none})=\sum_a Y_{\sigma,a,0}^{p^e}Y_{\tau,a,j}</rh-m>,
+<rh-m>\Phi_j(e,\sigma,\mathrm{T},\mathrm{none})=\sum_a\rho_e(Y_{\pr_e(\sigma),a,0})Y_{\tau,a,j}</rh-m>,
+<rh-m>\Phi_j(e,\sigma,b,k)=\delta_{j,k}</rh-m> (<rh-m>k&lt;h</rh-m>). Let <rh-m>D_{\tau,h}\in M_{\cJ}(\cO_p)</rh-m> be the diagonal
+matrix putting <rh-m>\rho_e(\theta)</rh-m> (<rh-m>b=\mathrm{T},\sigma=\tau</rh-m>) or <rh-m>\theta</rh-m> (<rh-m>b=\mathrm{F},\pr_e(\sigma)=\tau</rh-m>)
+on active coordinates <rh-m>(e,\sigma,b,o)</rh-m> (<rh-m>\sigma'=\pr_e(\sigma)</rh-m>):
+(1) height <rh-m>1</rh-m> vs. all <rh-m>h'</rh-m>: if <rh-m>t_\sigma/p^e\le r_{\sigma'}+t_{\sigma'}</rh-m>, activate
+<rh-m>(e,\sigma,\mathrm{T},0)</rh-m> at <rh-m>(\sigma,1)</rh-m> when <rh-m>\sigma\notin E_0</rh-m> (cost <rh-m>t_\sigma/p^e</rh-m>); else
+activate <rh-m>(e,\sigma,\mathrm{F},\mathrm{none})</rh-m> at <rh-m>(\sigma',h')</rh-m> for <rh-m>h'\ne1</rh-m> and for
+<rh-m>h'=1,\sigma'\notin E_0</rh-m> (cost <rh-m>r_{\sigma'}+t_{\sigma'}</rh-m>);
+(2) <rh-m>h\ne1</rh-m> vs. height <rh-m>1</rh-m>: activate <rh-m>(e,\sigma,\mathrm{T},\mathrm{none})</rh-m> at <rh-m>(\sigma,h)</rh-m>
+(cost <rh-m>r_\sigma/p^e</rh-m>);
+(3) <rh-m>h\ne1</rh-m> vs. <rh-m>h'\ne1</rh-m>: if <rh-m>B_\sigma/p^e\le B_{\sigma'}</rh-m>, activate <rh-m>(e,\sigma,\mathrm{T},k)</rh-m>
+(<rh-m>k&lt;h</rh-m>) at <rh-m>(\sigma,h)</rh-m> (cost <rh-m>B_\sigma/p^e</rh-m>); else <rh-m>(e,\sigma,\mathrm{F},k)</rh-m> (<rh-m>k&lt;h'</rh-m>) at
+<rh-m>(\sigma',h')</rh-m> (cost <rh-m>B_{\sigma'}</rh-m>).
+By Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(h) over <rh-m>\cO_p</rh-m>, some <rh-m>M_{\tau,h}\in M_h(\cO_p)</rh-m> has
+<rh-m>\det M_{\tau,h}\mid\det D_{\tau,h}</rh-m> and <rh-m>\sum_j(M_{\tau,h})_{ij}\Phi_j\in\im D_{\tau,h}</rh-m> (<rh-m>i&lt;h</rh-m>).
+Multiplying <rh-m>|\det M_{\tau,h}|_p^{\kappa_\tau(h)}\ge|\det D_{\tau,h}|_p^{\kappa_\tau(h)}</rh-m> gives (a).
+Every non-exempted <rh-m>(h,h')</rh-m> falls in (1)–(3); divisibility by <rh-m>\rho_e(\theta)</rh-m> (to the <rh-m>p^e</rh-m>-th
+power in characteristic <rh-m>p</rh-m>) or <rh-m>\theta</rh-m> kills the pairing under <rh-m>g</rh-m> (<rh-m>1\times1</rh-m> matrices
+<rh-m>M_{\cdot,1}</rh-m> factoring out as scalars in (1)–(2)), proving (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-schurjet" data-label="thm:schurjet"><p class="rhm-statement-head"><strong>Theorem 5.13</strong> <span class="rhm-statement-title">(Schur-jet divisibility at non-split primes)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be prime, <rh-m>\Phi,n,n'</rh-m> finite, <rh-m>N=|n'|</rh-m>, <rh-m>\kappa\colon\Phi\to\N\to\N</rh-m> fit <rh-m>(n,n')</rh-m>
+(meaning <rh-m>|n|\le N</rh-m> and <rh-m>\kappa_\tau(h)=0</rh-m> for <rh-m>|n|&lt;h&lt;N</rh-m>), and
+<rh-m>B=\mathrm{boxes}(\kappa,N)=\sum_{\tau,h&lt;N}h\kappa_\tau(h)</rh-m>. Let <rh-m>\pr\colon\N\to\Phi\to\Phi</rh-m>,
+<rh-m>S\subset\N</rh-m> finite, <rh-m>\rho,\omega\in\R</rh-m>, <rh-m>\varpi\in\Cp</rh-m>, <rh-m>\theta\in\cO_p</rh-m> (<rh-m>|\varpi|_p=p^{-\rho},|\theta|_p=p^\omega</rh-m>),
+<rh-m>E_0\subset\Phi</rh-m>, and <rh-m>g\colon\Phi\to\N\to n'\to\N</rh-m> satisfy: for all <rh-m>e\in S,\sigma\in\Phi,h\in\N,b\in n'</rh-m>,
+whenever <rh-m>\sigma\in E_0</rh-m> or (<rh-m>h=1,\pr_e(\sigma)\in E_0</rh-m>), either <rh-m>g(\sigma,1,b)\ne0</rh-m> or
+<rh-m>g(\pr_e(\sigma),h,b)\ne0</rh-m>. Put <rh-m>C_{\mathrm{cc}}=\sum_{e\in S,\sigma\in\Phi}\mathrm{cc}_p(\kappa,N,E_0;\sigma,\pr_e(\sigma),e)</rh-m>.
+If <rh-m>\Theta\in\Cp[[z_{\Phi\times n'\times n}]]</rh-m> satisfies <rh-m>\mathrm{Int}_{\mathrm{null}}(\pr,S,\varpi,\theta,B,\Theta)</rh-m>,
+then for all standard tableaux <rh-m>(i',i)</rh-m>, with <rh-m>m=\sum_{\tau,h&lt;N,j,b}g(\tau,h,i'_\tau(h,j,b))</rh-m>,
+<rh-d>|\cJ_\kappa(\Theta)_{i',i}|_p
+\le p^{\,m-\big((\frac{1}{p-1}-\rho)B+\omega C_{\mathrm{cc}}-|\Phi|N^3(\lfloor\log_p B\rfloor+1)\big)},</rh-d>
+with the convention <rh-m>\lfloor\log_p 0\rfloor:=0</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> For any prime <rh-m>p</rh-m> and any power series <rh-m>\Theta</rh-m> that is integral on the null cone (in the application, a CM theta product at a non-split prime), every Schur-minor jet satisfies <rh-m>|\cJ_\kappa(\Theta)_{i',i}|_p\le p^{m-E}</rh-m>, where the valuation saving <rh-m>E</rh-m> is <rh-m>(\tfrac{1}{p-1}-\rho)B+\omega C_{\mathrm{cc}}</rh-m> less the logarithmic loss <rh-m>|\Phi|N^3(\lfloor\log_p B\rfloor+1)</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:raiseandmove" href="/riemann-hypothesis/reader/7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds#prop-raiseandmove" title="Proposition 7.10: Hecke-translate gauges and moving Y^m onto the data">7.10</a>.</p><div class="rhm-proof" data-proves="thm:schurjet"><p class="rhm-proof-head"><em>Proof.</em></p><p>Recall <rh-m>b'_{i'}(XY)=\sum_i S_\kappa(X)_{i',i}b_i(Y)\prod_{\tau\in\Phi}\det(Y_\tau)^{d_\tau}</rh-m>
+(<rh-m>d_\tau=\kappa_\tau(|n|)</rh-m> if <rh-m>|n|&lt;N</rh-m>, else <rh-m>0</rh-m>) with standard minor product
+<rh-m>b'_{i'}(Y)=\prod_{\tau,h,j}\det(Y_{\tau,i'_\tau(h,j,b),c})_{b,c&lt;h}</rh-m> <a class="rhm-lib" data-ref="lib:B10.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B10-1" title="(B10.1): Classical">(B10.1)</a>. Applying
+<rh-m>L=\mathrm{jet}(\cdot,\Theta)</rh-m> in <rh-m>X</rh-m> gives a polynomial in <rh-m>Y</rh-m> with standard coordinates
+<rh-m>\cJ_\kappa(\Theta)_{i',i}</rh-m>. By unimodularity of the minor-product basis and Gauss’s lemma over
+<rh-m>\Cp</rh-m>, some integral array <rh-m>y</rh-m> over <rh-m>\cO_p</rh-m> satisfies <rh-m>|\cJ_\kappa(\Theta)_{i',i}|_p\le|L(b'_{i'}(Xy))|_p</rh-m>.</p>
+<p>Lemma <a class="rhm-ref" data-ref="lem:tiltframes" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#lem-tiltframes" title="Lemma 5.12: Null-coupling tilting frames">5.12</a> on <rh-m>y,\theta</rh-m> gives <rh-m>M_{\tau,h}\in M_h(\cO_p)</rh-m>; put
+<rh-m>Z_{\tau,b,a}=\sum_{h&lt;N,c&lt;h}p^{g(\tau,h,b)}(M_{\tau,h}y_{\tau,a})_c X_{(\langle h,c\rangle,\tau,b)}</rh-m>.
+In any characteristic-<rh-m>p</rh-m> quotient killing <rh-m>\theta</rh-m>, <rh-m>\sum_a Z_{\sigma,b,a}^{p^e}Z_{\pr_e(\sigma),b,a}=0</rh-m>
+(<rh-m>e\in S</rh-m>): non-exempted <rh-m>(h,h')</rh-m> terms vanish by Lemma <a class="rhm-ref" data-ref="lem:tiltframes" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#lem-tiltframes" title="Lemma 5.12: Null-coupling tilting frames">5.12</a>(b), and exempted ones
+carry <rh-m>p^{p^e g(\sigma,1,b)+g(\pr_e(\sigma),h',b)}\in p\cO_p</rh-m>. By <rh-m>\mathrm{Int}_{\mathrm{null}}</rh-m>, degree-<rh-m>\le B</rh-m>
+coefficients of <rh-m>\Theta(\varpi Z)</rh-m> lie in <rh-m>\cO_p</rh-m>.</p>
+<p>Set <rh-m>c_0=\prod_{\tau,h&lt;N,j}(\det M_{\tau,h}\prod_{b&lt;h}\varpi p^{g(\tau,h,i'_\tau(h,j,b))})</rh-m>;
+Lemma <a class="rhm-ref" data-ref="lem:tiltframes" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#lem-tiltframes" title="Lemma 5.12: Null-coupling tilting frames">5.12</a>(a) yields <rh-m>|c_0|_p\ge p^{\omega C_{\mathrm{cc}}-\rho B-m}&gt;0</rh-m>. Pulling
+column factors of <rh-m>c_0</rh-m> into the minors of <rh-m>b'_{i'}(Xy)</rh-m> and applying the linear chain rule gives
+<rh-m>c_0L(b'_{i'}(Xy))=\mathrm{jet}(P_{i'}(X),\Theta(\varpi Z))</rh-m> where
+<rh-m>P_{i'}(X)=\prod_{\tau,h&lt;N,j}\det(X_{(\langle h,c\rangle,\tau,i'_\tau(h,j,b))})_{b,c&lt;h}</rh-m>.
+Expanding <rh-m>P_{i'}</rh-m> gives degree-<rh-m>B</rh-m> monomials <rh-m>X^d</rh-m>, each contributing <rh-m>\le|d!|_p</rh-m>. There are
+<rh-m>\le|\Phi|N\sum_{h&lt;N}h\le|\Phi|N^3</rh-m> variables, and Legendre’s bound
+<rh-m>v_p(r!)\ge\frac{r}{p-1}-(\lfloor\log_p B\rfloor+1)</rh-m> (<rh-m>r\le B</rh-m>) gives
+<rh-m>v_p(d!)\ge\frac{B}{p-1}-|\Phi|N^3(\lfloor\log_p B\rfloor+1)</rh-m>. Dividing by <rh-m>|c_0|_p&gt;0</rh-m> concludes.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

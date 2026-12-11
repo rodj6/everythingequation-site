@@ -1,0 +1,73 @@
+<p>We collect three abstract linear-algebraic lemmas (Lemmas <a class="rhm-ref" data-ref="lem:hsvar" href="/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-hsvar" title="Lemma 1.5: Positive-type avoidance and Hilbert–Schmidt variance">1.5</a>, <a class="rhm-ref" data-ref="lem:few" href="/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-few" title="Lemma 1.6: Few translates">1.6</a>, and <a class="rhm-ref" data-ref="lem:onedet" href="/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-onedet" title="Lemma 1.7: One determinant">1.7</a>).
+Both parts of Lemma <a class="rhm-ref" data-ref="lem:hsvar" href="/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-hsvar" title="Lemma 1.5: Positive-type avoidance and Hilbert–Schmidt variance">1.5</a> are used in Part III (§10), while Lemmas <a class="rhm-ref" data-ref="lem:few" href="/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-few" title="Lemma 1.6: Few translates">1.6</a> and <a class="rhm-ref" data-ref="lem:onedet" href="/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-onedet" title="Lemma 1.7: One determinant">1.7</a> directly yield Theorems B and C.</p><div class="rhm-statement rhm-lemma" id="lem-hsvar" data-label="lem:hsvar"><p class="rhm-statement-head"><strong>Lemma 1.5</strong> <span class="rhm-statement-title">(Positive-type avoidance and Hilbert–Schmidt variance)</span></p><div class="rhm-statement-body"><p>The following Hilbert-space bounds hold:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Let <rh-m>G</rh-m> be a finite group, <rh-m>\F_q</rh-m> a finite field, <rh-m>\pi\colon G\to\GL_n(\F_q)</rh-m> a
+  representation, <rh-m>A,A'\in M_{n\times m}(\F_q)</rh-m>, and <rh-m>\Theta\colon G\to[0,\infty)</rh-m> of positive type
+  (<rh-m>\Theta(a^{-1}b)=\langle u_a,u_b\rangle</rh-m> for some <rh-m>u\colon G\to H</rh-m>). If for every <rh-m>v\in\F_q^m\smallsetminus\{0\}</rh-m>
+  the stabiliser sums <rh-m>\sum_{s:\,\pi(s)Av=Av}\Theta(s)</rh-m> and
+  <rh-m>\sum_{s:\,(\pi(s)^{\mathsf{T}})^{-1}A'v=A'v}\Theta(s)</rh-m> are <rh-m>\le Y</rh-m> (<rh-m>Y\ge0</rh-m>), then
+  <rh-d>q\sum_{\substack{s\in G\\\det((A')^{\mathsf{T}}\pi(s)A)=0}}\Theta(s)
+  \le 2\sum_{s\in G}\Theta(s)+q^{m+n/2}\,Y.</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>Let <rh-m>H</rh-m> be a finite-dimensional complex inner product space, <rh-m>P\colon\C^n\to H</rh-m> and
+  <rh-m>R\colon H\to H</rh-m> linear, and <rh-m>U\subset\C^n</rh-m>, <rh-m>A\subset H</rh-m> subspaces such that <rh-m>Pv-RPv\in A</rh-m> for
+  all <rh-m>v\in U</rh-m>. If <rh-m>\sum_{i=1}^n\|(P^*P-1)e_i\|\le\varepsilon</rh-m>, then
+  <rh-m>\dim U-\varepsilon-\|RP\|_{\mathrm{HS}}^2\le\|\pr_A P\|_{\mathrm{HS}}^2</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:hsvar"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Fix a nontrivial additive character <rh-m>\psi</rh-m> of <rh-m>\F_q</rh-m> and put
+<rh-m>W(y,v,s)=\psi(y^{\mathsf{T}}(A')^{\mathsf{T}}\pi(s)Av)\Theta(s)</rh-m> (<rh-m>y,v\in\F_q^m</rh-m>). For fixed <rh-m>s</rh-m>,
+if <rh-m>\det((A')^{\mathsf{T}}\pi(s)A)=0</rh-m> then the kernel has <rh-m>\ge q</rh-m> vectors <rh-m>v</rh-m>, so
+<rh-m>q^{-m}\sum_{y,v}W(y,v,s)\ge q\Theta(s)</rh-m> by character orthogonality. On the other hand, for <rh-m>y\ne0</rh-m> and <rh-m>v\ne0</rh-m>, let <rh-m>(e_\zeta)_{\zeta\in\F_q^n}</rh-m> be the standard
+orthonormal basis of <rh-m>\C^{\F_q^n}</rh-m>, let <rh-m>c_x(\zeta):=q^{-n/2}\psi(-x\cdot\zeta)</rh-m> (so
+<rh-m>(c_x)_{x\in\F_q^n}</rh-m> is also orthonormal in <rh-m>\C^{\F_q^n}</rh-m> with
+<rh-m>\langle c_x,e_\zeta\rangle=q^{-n/2}\psi(x\cdot\zeta)</rh-m>), and form the two vectors
+<rh-d>\alpha:=\sum_{a\in G}c_{(\pi(a)^{\mathsf{T}})^{-1}A'y}\otimes u_a,\qquad
+\beta:=\sum_{b\in G}e_{\pi(b)Av}\otimes u_b</rh-d>
+in <rh-m>\C^{\F_q^n}\otimes_\C H</rh-m>. Since <rh-m>((\pi(a)^{\mathsf{T}})^{-1}A'y)\cdot(\pi(b)Av)=y^{\mathsf{T}}(A')^{\mathsf{T}}\pi(a^{-1}b)Av</rh-m>
+and <rh-m>\langle u_a,u_b\rangle=\Theta(a^{-1}b)</rh-m>, we have
+<rh-m>\langle\alpha,\beta\rangle=|G|\,q^{-n/2}\sum_{s\in G}W(y,v,s)</rh-m>, while orthonormality gives
+<rh-m>\|\alpha\|^2=|G|\sum_{(\pi(s)^{\mathsf{T}})^{-1}A'y=A'y}\Theta(s)</rh-m> and
+<rh-m>\|\beta\|^2=|G|\sum_{\pi(s)Av=Av}\Theta(s)</rh-m>. Applying Cauchy–Schwarz and <rh-m>2ab\le a^2+b^2</rh-m> to
+<rh-m>\re\langle\alpha,\beta\rangle\le\frac12(\|\alpha\|^2+\|\beta\|^2)</rh-m> and multiplying by
+<rh-m>q^{n/2}/|G|</rh-m> gives
+<rh-m>\re\sum_s W(y,v,s)\le q^{n/2}\cdot\tfrac12\big(\sum_{(\pi(s)^{\mathsf{T}})^{-1}A'y=A'y}\Theta(s)+\sum_{\pi(s)Av=Av}\Theta(s)\big)\le q^{n/2}Y</rh-m>.
+Summing over <rh-m>y,v\in\F_q^m</rh-m> (the <rh-m>y=0</rh-m> and <rh-m>v=0</rh-m> contributions each average to <rh-m>\sum_s\Theta(s)</rh-m>)
+yields the claim.</p>
+<p>(b) Let <rh-m>(u_j)</rh-m> be an orthonormal basis of <rh-m>U</rh-m>. Then
+<rh-m>\dim U=\sum_j\langle u_j,u_j\rangle=\sum_j\|Pu_j\|^2+\tr_U(1-P^*P)</rh-m>. Since
+<rh-m>|\tr_U(1-P^*P)|\le\sum_i\|(P^*P-1)e_i\|\le\varepsilon</rh-m> and
+<rh-m>\|Pu_j\|^2=\|\pr_A Pu_j\|^2+\|\pr_{A^\perp}Pu_j\|^2=\|\pr_A Pu_j\|^2+\|\pr_{A^\perp}RPu_j\|^2\le\|\pr_A Pu_j\|^2+\|RPu_j\|^2</rh-m>
+(as <rh-m>Pu_j-RPu_j\in A</rh-m>), summing over <rh-m>j</rh-m> and extending <rh-m>(u_j)</rh-m> to an orthonormal basis of <rh-m>\C^n</rh-m>
+gives <rh-m>\dim U-\varepsilon\le\|\pr_A P\|_{\mathrm{HS}}^2+\|RP\|_{\mathrm{HS}}^2</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-lemma" id="lem-few" data-label="lem:few"><p class="rhm-statement-head"><strong>Lemma 1.6</strong> <span class="rhm-statement-title">(Few translates)</span></p><div class="rhm-statement-body"><p>Let <rh-m>V,W</rh-m> be finite-dimensional complex vector spaces with <rh-m>V\ne0</rh-m>, <rh-m>\eta&gt;0</rh-m>, and
+<rh-m>(B_s)_{s\in\Theta}</rh-m> a family of linear maps <rh-m>V\to W</rh-m> that is <em><rh-m>\eta</rh-m>-spread</em>: for every
+subspace <rh-m>F\subset W</rh-m>, writing <rh-m>\varphi:=\dim F/\dim W</rh-m> if <rh-m>W\ne0</rh-m> and <rh-m>\varphi:=0</rh-m> if <rh-m>W=0</rh-m>,
+there exists <rh-m>s\in\Theta</rh-m> with
+<rh-m>\dim B_s^{-1}(F)\le\big(\frac{1+\varphi}{2}+\eta\big)\dim V</rh-m>. Then there exists a finite set
+<rh-m>t\subset\Theta</rh-m> with <rh-m>|t|\dim V\le 5\dim W\log(1+\eta^{-1})</rh-m> and
+<rh-m>\dim(\sum_{s\in t}\im B_s)\ge(1-4\eta)\dim W</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> If a family of linear maps <rh-m>B_s\colon V\to W</rh-m> is <rh-m>\eta</rh-m>-spread—meaning for every subspace <rh-m>F\subset W</rh-m>, some <rh-m>B_s</rh-m> pulls <rh-m>F</rh-m> back to a subspace of dimension at most <rh-m>\big(\tfrac{1+\varphi}{2}+\eta\big)\dim V</rh-m> (where <rh-m>\varphi:=\dim F/\dim W</rh-m> if <rh-m>W\ne0</rh-m> and <rh-m>\varphi:=0</rh-m> if <rh-m>W=0</rh-m>)—then a finite set <rh-m>t</rh-m> with <rh-m>|t|\dim V\le 5\dim W\log(1+\eta^{-1})</rh-m> already has images spanning at least <rh-m>(1-4\eta)\dim W</rh-m> dimensions.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:B" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B" title="Theorem 10.39: Theorem B: enough forms">10.39</a>.</p><div class="rhm-proof" data-proves="lem:few"><p class="rhm-proof-head"><em>Proof.</em></p><p>For <rh-m>W=0</rh-m> take <rh-m>t=\emptyset</rh-m>. Otherwise let <rh-m>d=\dim W&gt;0</rh-m>, <rh-m>T_t=\sum_{s\in t}\im B_s</rh-m>, and
+<rh-m>\psi(F)=5d\log\big(1+\frac{\dim(W/F)}{\eta d}\big)</rh-m>. Choose a finite <rh-m>t</rh-m> maximising <rh-m>\dim T_t</rh-m>
+subject to <rh-m>|t|\dim V+\psi(T_t)\le 5d\log(1+\eta^{-1})</rh-m> (<rh-m>t=\emptyset</rh-m> is feasible). Suppose for
+contradiction that <rh-m>\delta:=\dim(W/T_t)/d&gt;4\eta</rh-m>. By <rh-m>\eta</rh-m>-spreading there is <rh-m>s\in\Theta</rh-m> with
+<rh-m>\dim((T_t+\im B_s)/T_t)=\dim V-\dim B_s^{-1}(T_t)\ge(\frac\delta2-\eta)\dim V&gt;\frac\delta4\dim V</rh-m>.
+Putting <rh-m>\delta'=\dim(W/(T_t+\im B_s))/d\le\delta-\frac{\delta\dim V}{4d}</rh-m> and using
+<rh-m>\log(u'/u)\le(u'-u)/u</rh-m>,
+<rh-d>\psi(T_t+\im B_s)-\psi(T_t)
+\le 5d\,\frac{(\delta'-\delta)/\eta}{1+\delta/\eta}
+\le -\frac{5\delta}{4(\eta+\delta)}\,\dim V
+&lt;-\frac{5(4\eta)}{4(5\eta)}\,\dim V=-\dim V,</rh-d>
+so <rh-m>t\cup\{s\}</rh-m> remains feasible with strictly larger <rh-m>\dim T_{t\cup\{s\}}</rh-m>, contradiction.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-lemma" id="lem-onedet" data-label="lem:onedet"><p class="rhm-statement-head"><strong>Lemma 1.7</strong> <span class="rhm-statement-title">(One determinant)</span></p><div class="rhm-statement-body"><p>Let <rh-m>W</rh-m> be a finite-dimensional complex inner product space with basis <rh-m>x=(x_1,\dots,x_N)</rh-m>, <rh-m>\Theta</rh-m> an
+index set with basepoint <rh-m>o\in\Theta</rh-m>, <rh-m>H_\vartheta</rh-m> complex inner product spaces, and
+<rh-m>u_\vartheta\colon W\to H_\vartheta</rh-m> linear maps with <rh-m>u_o</rh-m> injective. Let <rh-m>\theta\colon\Isos\to\Theta</rh-m>,
+<rh-m>\gamma\colon\Isos\to\C^\times</rh-m>, <rh-m>\alpha,\delta,g\in\R</rh-m>, <rh-m>k\in\N</rh-m>, and <rh-m>e\colon\N\to\R</rh-m> satisfy:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(i)</span> <div class="rhm-item-body"><p><rh-m>|\sigma(\det\Gram(u_o\circ x))|\le e^\alpha</rh-m> for all <rh-m>\sigma\in\Aut(\C)</rh-m>;</p></div></li><li><span class="rhm-item-label">(ii)</span> <div class="rhm-item-body"><p><rh-m>\HL(g,\,(|\gamma_\iota|^{-2})_\iota)</rh-m> and <rh-m>\sum_{p\in U}e_p\le\delta</rh-m> for all finite
+  sets <rh-m>U</rh-m> of primes;</p></div></li><li><span class="rhm-item-label">(iii)</span> <div class="rhm-item-body"><p>for each <rh-m>(p,\iota)\in\Isos</rh-m> and <rh-m>p</rh-m>-adic place <rh-m>\varphi\colon\C\to\Cp</rh-m>, there is a
+  subset <rh-m>\Lambda_\iota(\varphi)\subset H_{\theta_\iota}</rh-m> such that
+  <rh-m>\langle\Lambda_\iota(\varphi^c),\Lambda_\iota(\varphi)\rangle\subset\C_\varphi</rh-m> and some
+  <rh-m>m\in M_N(\C)</rh-m> satisfies <rh-m>|\varphi(\det m)|_p\ge e^{-e_p}|\varphi(\gamma_\iota)|_p^k</rh-m> and
+  <rh-m>\sum_{b=1}^N m_{ab}u_{\theta_\iota}(x_b)\in\Lambda_\iota(\varphi)</rh-m> for all <rh-m>a</rh-m>.</p></div></li></ul><p>Then <rh-m>\HL\big(\alpha+2\delta+kg,\,\big(\nd(u_{\theta_\iota})^2/\nd(u_o)^2\big)_\iota\big)</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> Comparing a single untwisted Gram determinant against <rh-m>\varphi</rh-m>-integral recombinations of twisted lifts bounds the height of the volume ratio <rh-m>\nd(u_{\theta_\iota})^2/\nd(u_o)^2</rh-m> by <rh-m>\alpha+2\delta+kg</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:C" href="/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C" title="Theorem 1.9: Theorem C: integral forms are long">1.9</a>.</p><div class="rhm-proof" data-proves="lem:onedet"><p class="rhm-proof-head"><em>Proof.</em></p><p>Since <rh-m>u_o</rh-m> is injective and <rh-m>x</rh-m> is a basis, <rh-m>H:=\det\Gram(u_o\circ x)\ne0</rh-m>. Put
+<rh-m>z_\iota=(\nd(u_{\theta_\iota})^2/\nd(u_o)^2)|\gamma_\iota|^{2k}</rh-m>. Since
+<rh-m>\det\Gram(u_\vartheta\circ x)=\nd(u_\vartheta)^2\det\Gram(x)</rh-m>, we have
+<rh-m>Hz_\iota=\det\Gram(u_{\theta_\iota}\circ x)\,|\gamma_\iota|^{2k}</rh-m>. Fix <rh-m>(p,\iota)\in\Isos</rh-m> and
+let <rh-m>j=j_\iota\colon\C\to\Cp</rh-m>. Applying (iii) to <rh-m>j^c</rh-m> and <rh-m>j</rh-m> gives matrices <rh-m>m_1,m_2\in M_N(\C)</rh-m>
+such that the matrix <rh-m>M:=\overline{m_1}\,\Gram(u_{\theta_\iota}\circ x)\,m_2^{\mathsf{T}}</rh-m> has
+<rh-m>(a,b)</rh-m>-entry <rh-m>\langle\sum_r(m_1)_{ar}u_{\theta_\iota}(x_r),\sum_s(m_2)_{bs}u_{\theta_\iota}(x_s)\rangle\in\C_j</rh-m>
+(by conjugate-linearity in the first slot). Hence <rh-m>|j(\det M)|_p\le1</rh-m>. Since
+<rh-m>|j(\det\overline{m_1})|_p=|j^c(\det m_1)|_p\ge e^{-e_p}|j(\overline{\gamma_\iota})|_p^k</rh-m> and
+<rh-m>|j(\det m_2)|_p\ge e^{-e_p}|j(\gamma_\iota)|_p^k</rh-m>, multiplying gives
+<rh-m>|j(\det\overline{m_1}\det m_2)|_p\ge e^{-2e_p}|j(|\gamma_\iota|^2)|_p^k</rh-m>, and therefore
+<rh-m>|j(Hz_\iota)|_p\le e^{2e_p}</rh-m>. Combined with (i) and <rh-m>\sum_{p\in U}2e_p\le2\delta</rh-m>, this proves
+<rh-m>\HL(\alpha+2\delta,z)</rh-m>. Multiplying by <rh-m>\HL(kg,|\gamma_\iota|^{-2k})</rh-m> (from (ii) and
+Proposition <a class="rhm-ref" data-ref="prop:height" href="/riemann-hypothesis/reader/1-2-conventions-heights-and-the-product-formula#prop-height" title="Proposition 1.4: Height calculus and product formula">1.4</a>(c)) gives the result.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

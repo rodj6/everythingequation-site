@@ -1,0 +1,374 @@
+<p>We now derive the headline local <rh-m>p</rh-m>-adic Hodge theorems consumed by §14. For a pairing side
+<rh-m>S=(Y,C,\alpha)</rh-m>, <rh-m>i\in\mathcal{I}</rh-m>, <rh-m>t\in\Z</rh-m>, and <rh-m>c\colon\N\times\Z\to\Z</rh-m>, set
+<rh-m>\mathcal{D}_i^{\mathrm{ct}}(t,c):=\mathcal{D}_i^{\mathrm{ct}}(S;t,c):=\pr_2(\widetilde{\mathcal{E}}_i(\mathrm{std}_0[t])_{\mathcal{N}}\cap\mathcal{D}_i(c))</rh-m>.
+Recall from <a class="rhm-lib" data-ref="lib:B36.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B36-4" title="(B36.4): Classical">(B36.4)</a> the relative length <rh-m>\ell_{\mathrm{rel}}(M,M'):=\mathrm{length}_{\Z_p}(M/(M\cap M'))</rh-m>
+(and <rh-m>\ell_{\mathrm{rel},O}</rh-m> over <rh-m>O</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-lift-fewlow" data-label="prop:lift-fewlow"><p class="rhm-statement-head"><strong>Proposition 13.14</strong> <span class="rhm-statement-title">(Colength bound for deep constants and few low jumps)</span></p><div class="rhm-statement-body"><p>Let <rh-m>k</rh-m> be unramified, <rh-m>S=(Y,C,\alpha)</rh-m> a pairing side over <rh-m>(k,O)</rh-m>, <rh-m>\eta,W,a\in\N</rh-m>,
+<rh-m>b,n,r\colon\mathcal{I}\to\N</rh-m>, and <rh-m>\varepsilon\colon\mathcal{I}\to\{\pm1\}</rh-m> with
+<rh-m>\sum_{u\in[-\eta,\eta]}f\cdot m_S(i,u)\le n(i)</rh-m> and <rh-m>\sum_{u\in U_S(i)}f\cdot m_S(i,u)\le r(i)</rh-m>
+(<rh-m>\forall i\in\mathcal{I}</rh-m>).
+(a) <em>Raising depth at one level:</em> Let <rh-m>a_0\in\N</rh-m>, <rh-m>i,i'\in\mathcal{I}</rh-m> with
+<rh-m>\sigma^{-a_0}i=i'</rh-m>, <rh-m>A,B\in\N</rh-m>, <rh-m>c,c'\colon\N\times\Z\to\Z</rh-m>
+satisfy: (i) <rh-m>p\nmid y</rh-m> (<rh-m>\forall v\in\Z,y\in(c(0,v),c(0,v)+p^{a_0})</rh-m>); (ii) <rh-m>-u\le c(b',u)</rh-m>
+(<rh-m>\forall b',u\in U_S(\sigma^{-b'}i)</rh-m>) and <rh-m>c'(b',u)\le c(b',u)</rh-m> (<rh-m>b'\ne a_0</rh-m>);
+(iii) <rh-m>c'(a_0,\cdot)</rh-m> is antitone on <rh-m>U_S(i')</rh-m>; (iv) <rh-m>\sum_{y=c(a_0,u)}^{c'(a_0,u)-1}\mathrm{cost}(a_0,y)\le A+B\mathbf{1}_{|u|\le\eta}</rh-m>
+(<rh-m>\forall u\in U_S(i')</rh-m>). Then <rh-m>\ell_{\mathrm{rel}}(\mathcal{D}_i^{\mathrm{ct}}(0,c),\mathcal{D}_i^{\mathrm{ct}}(0,c'))\le Ar(i')+Bn(i')</rh-m>.
+(b) <em>Sign-dependent deep constants:</em> Assume <rh-m>p\ge5</rh-m>, and for all <rh-m>i\in\mathcal{I}</rh-m>:
+<rh-m>b(i)+W+\eta\le(p-3)a</rh-m>, <rh-m>6(a+\eta+W)&lt;b(i)</rh-m>, <rh-m>\mathrm{NMN}_p(6(a+\eta+W),b(i))</rh-m>, and
+<rh-m>U_S(i)\subset\cJ(\eta,\varepsilon(i),b(i),W)</rh-m>. Set <rh-m>c^*_i:=\mathrm{std}_0[2a+\eta]</rh-m> if
+<rh-m>\varepsilon(i)=1</rh-m>, else <rh-m>c^*_i(0,u):=b(i)+W+2a</rh-m>, <rh-m>c^*_i(1,u):=W+1-u+2a\mathbf{1}_{|u|\le\eta}</rh-m>,
+<rh-m>c^*_i(l,u):=-u</rh-m> (<rh-m>l\ge2</rh-m>). Then
+<rh-m>\ell_{\mathrm{rel}}(\im(\mathfrak{c}_i),\mathcal{D}_i^{\mathrm{ct}}(0,c^*_i))\le(2a+1)n(i)+3(W+1)r(\sigma^{-1}i)+6an(\sigma^{-1}i)</rh-m>.
+(c) <em>Few low jumps:</em> Under (b) and <rh-m>\eta\ge1</rh-m>, there is a <rh-m>\Z_p</rh-m>-submodule <rh-m>V\le C</rh-m> with
+<rh-m>\ell_{\mathrm{rel}}(C,V)\le 11\sum_{i\in\mathcal{I}}(n(i)(a+1)+r(i)(W+1))</rh-m> such that for every
+pairing side <rh-m>T=(Y_T,C_T,\alpha_T)</rh-m> with <rh-m>U_T(i)\subset\cJ(\eta,-\varepsilon(i),b(i),W)</rh-m>
+(<rh-m>\forall i</rh-m>), every pairing <rh-m>P</rh-m> of <rh-m>T,S</rh-m>, every <rh-m>c_0\in C_T</rh-m>, and every <rh-m>d_0\in V</rh-m>,
+<rh-m>\mathrm{SCB}_P(0;c_0,d_0)</rh-m> holds.</p></div></div><div class="rhm-proof" data-proves="prop:lift-fewlow"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Summing (iv) against <rh-m>f\cdot m_S(i',u)</rh-m> bounds the weighted cost by <rh-m>Ar(i')+Bn(i')</rh-m>. Induct
+on <rh-m>\Sigma:=\{(u,y):u\in U_S(i'),\,c(a_0,u)\le y&lt;c'(a_0,u)\}</rh-m> (<rh-m>\Sigma=\emptyset</rh-m> gives <rh-m>0</rh-m>).
+Take minimal <rh-m>u\in U_S(i')</rh-m> with <rh-m>c(a_0,u)&lt;c'(a_0,u)</rh-m>, <rh-m>\tilde c:=c+\mathbf{1}_{(a_0,u)}</rh-m>,
+<rh-m>t:=\mathrm{cost}(a_0,c(a_0,u))</rh-m>; then <rh-m>v&lt;u\Rightarrow c(a_0,v)\ge c'(a_0,v)\ge c'(a_0,u)&gt;c(a_0,u)</rh-m>.
+By subadditivity of <rh-m>\ell_{\mathrm{rel}}</rh-m> <a class="rhm-lib" data-ref="lib:B36.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B36-4" title="(B36.4): Classical">(B36.4)</a> and induction on <rh-m>\tilde c</rh-m>, pulling back
+along <rh-m>\pr_2</rh-m> reduces us to <rh-m>\ell_{\mathrm{rel}}(L,L')\le tm</rh-m> (<rh-m>m:=f\cdot m_S(i',u)</rh-m>), where
+<rh-m>L:=\widetilde{\mathcal{E}}_i(\mathrm{std}_0)_{\mathcal{N}}\cap\mathcal{D}_i(c)</rh-m> and
+<rh-m>L':=\widetilde{\mathcal{E}}_i(\mathrm{std}_0)_{\mathcal{N}}\cap\mathcal{D}_i(\tilde c)+\mathcal{E}_i^{\ker}(c)_{\mathcal{N}}</rh-m>.
+Apply the relation-based length bound <a class="rhm-lib" data-ref="lib:B36.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B36-4" title="(B36.4): Classical">(B36.4)</a> with <rh-m>m</rh-m>:
+(1) <rh-m>p^t L\le L'</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(ii) on <rh-m>\{(a_0,c(a_0,u))\}</rh-m>
+(<rh-m>\mathcal{E}_i^{\ker}(c)\subset\widetilde{\mathcal{E}}_i(\mathrm{std}_0)</rh-m> as <rh-m>c\ge-u</rh-m>).
+(2) For <rh-m>x_0,\dots,x_m\in L</rh-m> with <rh-m>px_j=x'_j+k_j</rh-m> (<rh-m>x'_j</rh-m> in the first summand of <rh-m>L'</rh-m>,
+<rh-m>k_j\in\mathcal{E}_i^{\ker}(c)_{\mathcal{N}}</rh-m>), strictness (Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(a))
+gives <rh-m>k_j=\mathrm{in}_1(y_j)</rh-m> (<rh-m>y_j\in\mathcal{E}_i(Y,c)_{\mathcal{N}}</rh-m>), and
+Proposition <a class="rhm-ref" data-ref="prop:lift-auerbach-longgap" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-auerbach-longgap" title="Proposition 13.13: Auerbach jump combination, E-expansion extraction, and the long-gap lemma">13.13</a>(a) yields <rh-m>b_j\in\Z_p</rh-m> (<rh-m>b_{j_0}=1</rh-m>) with
+<rh-m>\sum_j b_j y_j=w+z</rh-m> (<rh-m>w\in\mathcal{E}_i(Y,c+\mathbf{1}_{a=0})_{\mathcal{N}}</rh-m>,
+<rh-m>z\in\mathcal{E}_i(Y,\tilde c)_{\mathcal{N}}</rh-m>). Put <rh-m>t_0:=\sum_j b_j x_j\in L</rh-m>,
+<rh-m>m_1:=\mathrm{in}_1(w)</rh-m>, <rh-m>o_1:=\mathrm{in}_1(z)</rh-m>, so <rh-m>pt_0-m_1=\sum_j b_j x'_j+o_1\in\mathcal{D}_i(\tilde c)</rh-m>.
+On <rh-m>I_0:=\{0\}\times\bigcup_{v\in U_S(i)}(c(0,v),c(0,v)+p^{a_0})</rh-m>, (i) and <rh-m>d=0</rh-m> give
+<rh-m>\mathrm{cost}(0,y)=0</rh-m>, so Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(ii) yields a cost-<rh-m>0</rh-m>
+operator <rh-m>A_0</rh-m> (<rh-m>A_0(x)-x\in\mathcal{E}_i^{\ker}(c)_{\mathcal{N}}</rh-m>) raising the depth of <rh-m>m_1</rh-m> to
+<rh-m>c+p^{a_0}\mathbf{1}_{a=0}</rh-m>. Since <rh-m>p\mid0</rh-m>, (i) forces <rh-m>0\notin(c(0,v),c(0,v)+p^{a_0})</rh-m>, so
+<rh-m>\mathrm{imp}(c+\mathbf{1}_{a=0},c+p^{a_0}\mathbf{1}_{a=0})=c+p^{a_0}\mathbf{1}_{a=0}</rh-m> and
+Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(a) gives <rh-m>m_2:=E^{-p^{a_0}}A_0(m_1)\in\mathcal{E}_i^{\ker}(c)_{\mathcal{N}}</rh-m>.
+Writing <rh-m>E^{p^{a_0}}-E_{a_0}=pr_0</rh-m> (<rh-m>r_0\in\cS</rh-m>, as <rh-m>E=z+p</rh-m>) and
+<rh-m>n_0:=r_0 m_2-(A_0(t_0)-t_0)\in\mathcal{E}_i^{\ker}(c)_{\mathcal{N}}</rh-m>, we obtain
+<rh-m>p(t_0-n_0)=pA_0(t_0)-(E^{p^{a_0}}-E_{a_0})m_2=A_0(pt_0-m_1)+E_{a_0}m_2\in\mathcal{D}_i(\tilde c)</rh-m>.
+Saturation (Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(a), <rh-m>E_b\nmid p</rh-m>) puts
+<rh-m>t_0-n_0\in\mathcal{D}_i(\tilde c)</rh-m>, hence <rh-m>t_0\in L'</rh-m> and <rh-m>\ell_{\mathrm{rel}}(L,L')\le tm</rh-m>.</p>
+<p>(b) Induct upward on <rh-m>t\in[-\eta,0]</rh-m> to prove
+<rh-m>\ell_{\mathrm{rel}}(\im(\mathfrak{c}_i),\mathcal{D}_i^{\mathrm{ct}}(t,\mathrm{std}_0[2a+\eta]))\le a\sum_{u\in[-\eta,t)}f\cdot m_S(i,u)</rh-m>:
+for <rh-m>0\le s_0\le a</rh-m>, Propositions <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(ii) (at <rh-m>(s_0,a-s_0)</rh-m>) and
+<a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(i) with Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(b) (<rh-m>d=0</rh-m>) yield a lift of
+<rh-m>p^{s_0}\mathfrak{c}_i(c_0)</rh-m> of depth <rh-m>D:=\mathrm{std}_0[2a+\eta]</rh-m> and exponents
+<rh-m>\mathrm{imp}(\mathrm{std}_0[-(a-s_0)],D)</rh-m>, hence
+<rh-m>p^{s_0}\mathfrak{c}_i(c_0)\in\mathcal{D}_i^{\mathrm{ct}}(m,D)</rh-m> whenever <rh-m>m\le0</rh-m> and
+<rh-m>U_S(i)\cap[-(a-s_0),m)=\emptyset</rh-m>: at level <rh-m>0</rh-m>, <rh-m>u\ge m\implies m-u\le\min(0,2a+\eta-u)\le\mathrm{imp}</rh-m>,
+while <rh-m>u&lt;m\implies -(a-s_0)-u&gt;0\implies\mathrm{imp}=2a+\eta-u\ge m-u</rh-m> (and levels <rh-m>\ge1</rh-m> equal <rh-m>-u</rh-m>).
+This gives the base <rh-m>t=-\eta</rh-m> at <rh-m>s_0=0</rh-m> (also when <rh-m>\eta&lt;a</rh-m>, as <rh-m>b(i)&gt;6(a+\eta+W)\ge a</rh-m> ensures
+<rh-m>U_S(i)\cap[-a,-\eta)=\emptyset</rh-m>) and <rh-m>p^a\cdot(-)</rh-m> for <rh-m>t\to t+1</rh-m> at <rh-m>s_0=a</rh-m> (<rh-m>m=t+1\le0</rh-m>). The step
+<rh-m>t\to t+1</rh-m> (<rh-m>-\eta\le t&lt;0</rh-m>) combines the relation-based length bound <a class="rhm-lib" data-ref="lib:B36.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B36-4" title="(B36.4): Classical">(B36.4)</a> with
+Proposition <a class="rhm-ref" data-ref="prop:lift-auerbach-longgap" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-auerbach-longgap" title="Proposition 13.13: Auerbach jump combination, E-expansion extraction, and the long-gap lemma">13.13</a>(a) at <rh-m>b=0,u=t</rh-m> (<rh-m>m_{\widetilde{S}}(i,t)\le m_S(i,t)</rh-m> as
+<rh-m>t&lt;0</rh-m>): since <rh-m>\mathrm{std}_0[t]+\mathbf{1}_{(0,t)}\le\mathrm{std}_0[t]+\mathbf{1}_{a=0}</rh-m>, both
+summands lie in <rh-m>\widetilde{\mathcal{E}}_i(\mathrm{std}_0[t]+\mathbf{1}_{(0,t)})</rh-m>, so the combination
+<rh-m>\sum_j c_j x_j\in\widetilde{\mathcal{E}}_i(\mathrm{std}_0[t]+\mathbf{1}_{(0,t)})\cap\mathcal{D}_i(D)</rh-m>
+lands in <rh-m>\widetilde{\mathcal{E}}_i(\mathrm{std}_0[t+1])</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(a)
+(<rh-m>u\le t\implies t-u+\mathbf{1}_{u=t}&gt;0</rh-m>; <rh-m>u&gt;t\implies t+1-u\le\min(0,2a+\eta-u)</rh-m>). At <rh-m>t=0</rh-m> this
+gives colength <rh-m>\le an(i)</rh-m> into <rh-m>\mathcal{D}_i^{\mathrm{ct}}(0,D)</rh-m>, settling <rh-m>\varepsilon(i)=1</rh-m>.</p>
+<p>For <rh-m>\varepsilon(i)=-1</rh-m>, pick <rh-m>q\in\Z</rh-m> with <rh-m>qp\in[b(i)+W+2a,\,b(i)+W+2a+p)</rh-m> (so <rh-m>q\ge0</rh-m> and
+<rh-m>qp\le b(i)+W+2a+p-1\le(p-3)a+2a+p-1=(p-1)(a+1)</rh-m>) and apply (a) twice:
+(1) At <rh-m>a_0=0</rh-m>, raise <rh-m>\mathrm{std}_0[2a+\eta]</rh-m> to <rh-m>c_1:=\mathrm{std}_0[u\mapsto qp+u]</rh-m>
+(<rh-m>c_1(0,u)=qp</rh-m> constant, and <rh-m>(2a+\eta-v,2a+\eta-v+1)=\emptyset</rh-m>). For <rh-m>|u|\le\eta</rh-m>, the cost sum over
+<rh-m>[2a+\eta-u,qp)</rh-m> is <rh-m>\le v_p((qp)!)\le qp/(p-1)\le a+1</rh-m>; for <rh-m>u\in[-b(i)-W,-b(i)]</rh-m>, any
+<rh-m>p\mid y\in[2a+\eta-u,qp)</rh-m> satisfies <rh-m>b(i)&lt;y\le qp-p&lt;b(i)+W+2a</rh-m>, contradicting
+<rh-m>\mathrm{NMN}_p(6(a+\eta+W),b(i))</rh-m> (cost <rh-m>0</rh-m>). Step (1) adds <rh-m>\le(a+1)n(i)</rh-m>.
+(2) At <rh-m>a_0=1</rh-m>, raise <rh-m>c_1</rh-m> to <rh-m>c^*_i</rh-m> (<rh-m>c^*_i(0,u)\le qp</rh-m>, <rh-m>c^*_i(1,\cdot)</rh-m> antitone on
+<rh-m>U_S(\sigma^{-1}i)</rh-m> as <rh-m>b(\sigma^{-1}i)&gt;2a+\eta</rh-m>, and <rh-m>(qp,(q+1)p)</rh-m> avoids multiples of <rh-m>p</rh-m>).
+For <rh-m>u\in U_S(\sigma^{-1}i)</rh-m>, every <rh-m>y\in[-u,c^*_i(1,u))</rh-m> lies within <rh-m>6(a+\eta+W)</rh-m> of
+<rh-m>0,\pm b(\sigma^{-1}i)</rh-m>, so <rh-m>\mathrm{cost}(1,y)\le3</rh-m>; the interval length is <rh-m>W+1</rh-m> (<rh-m>|u|&gt;\eta</rh-m>) or
+<rh-m>W+1+2a</rh-m> (<rh-m>|u|\le\eta</rh-m>), adding <rh-m>\le 3(W+1)r(\sigma^{-1}i)+6an(\sigma^{-1}i)</rh-m>. Summing finishes (b).</p>
+<p>(c) Set <rh-m>V:=\bigcap_{i\in\mathcal{I}}\mathfrak{c}_i^{-1}(\mathcal{D}_i^{\mathrm{ct}}(0,c^*_i))</rh-m>.
+Intersection subadditivity <a class="rhm-lib" data-ref="lib:B36.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B36-4" title="(B36.4): Classical">(B36.4)</a>, (b), and reindexing by <rh-m>\sigma^{-1}</rh-m> give
+<rh-m>\ell_{\mathrm{rel}}(C,V)\le\sum_i((8a+1)n(i)+3(W+1)r(i))\le 11\sum_i(n(i)(a+1)+r(i)(W+1))</rh-m>.
+For <rh-m>d_0\in V</rh-m>, opposite-window <rh-m>T</rh-m>, <rh-m>P</rh-m>, and <rh-m>c_0\in C_T</rh-m>, apply Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(a)
+(<rh-m>\mathrm{cut}\equiv\top</rh-m>, <rh-m>Q(i):=(\varepsilon(i)=1)</rh-m>, <rh-m>l\equiv1</rh-m>, <rh-m>e=e'=\kappa=0</rh-m>): <rh-m>T,S_P</rh-m> get
+cost-<rh-m>0</rh-m> points via Propositions <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(ii) (at <rh-m>(0,a)</rh-m>) and
+<a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(i) with Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(b) (<rh-m>d=0</rh-m>), deepened to
+<rh-m>\mathrm{std}_0[2a+\eta]</rh-m> (on <rh-m>T</rh-m>, lag <rh-m>r=0</rh-m>) and <rh-m>\mathrm{std}_0[a]</rh-m> (on <rh-m>S_P</rh-m>, with antitone
+exponents <rh-m>\mathrm{imp}(\mathrm{std}_0[-a],\mathrm{std}_0[a])</rh-m>); <rh-m>S</rh-m> uses its <rh-m>d_0\in V</rh-m>
+lift of depth <rh-m>c^*_i</rh-m> and exponents <rh-m>\mathrm{imp}(\mathrm{std}_0,c^*_i)</rh-m> with lag <rh-m>r'=1</rh-m>. Checking
+<rh-m>a'=0,1</rh-m> and <rh-m>a'\ge2</rh-m> for <rh-m>\varepsilon(i)=\pm1</rh-m> (<rh-m>b(i)&gt;6(a+\eta+W)</rh-m>, <rh-m>\eta\ge1</rh-m>) verifies
+<rh-m>\mathrm{DP}</rh-m> and yields <rh-m>\mathrm{SCB}_P(0;c_0,d_0)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>We now turn to ramified tame extensions and sparse thick letters.</p><div class="rhm-statement rhm-definition" id="def-lift-tamechart" data-label="def:lift-tamechart"><p class="rhm-statement-head"><strong>Definition 13.15</strong> <span class="rhm-statement-title">(Tame Kummer chart)</span></p><div class="rhm-statement-body"><p>A <em>tame Kummer chart</em> <rh-m>k</rh-m> for <rh-m>\Gamma</rh-m> is a Kummer chart with normal <rh-m>\Gamma'\le\Gamma</rh-m> and
+<rh-m>p\nmid e</rh-m>, together with <rh-m>\varpi\in\Qpb</rh-m> fixed by <rh-m>j(\Gamma')</rh-m> with <rh-m>\varpi^e=p</rh-m>,
+<rh-m>\zeta_e\in\Lambda=W(\F_{p^f})</rh-m> reducing to a primitive <rh-m>e</rh-m>-th root of unity in <rh-m>\F_{p^f}</rh-m>, and a
+Weil inertia element <rh-m>s\in\Gamma</rh-m> (i.e. <rh-m>(j(s),0)</rh-m> is a Weil pair) such that <rh-m>s^r</rh-m> fixes <rh-m>\Lambda</rh-m>
+and <rh-m>s^r z=\zeta_e^r z</rh-m> (<rh-m>\forall r\in\N</rh-m>).</p></div></div><div class="rhm-statement rhm-proposition" id="prop-lift-tamechart" data-label="prop:lift-tamechart"><p class="rhm-statement-head"><strong>Proposition 13.16</strong> <span class="rhm-statement-title">(Tame-chart existence and ramification-independent cokernel killer)</span></p><div class="rhm-statement-body"><p>(a) <em>Existence:</em> If <rh-m>j\colon\Gamma\to G_p</rh-m> is surjective, <rh-m>f&gt;0</rh-m> has <rh-m>p\nmid f</rh-m>, and
+<rh-m>e\mid p^f-1</rh-m>, then a tame Kummer chart <rh-m>k</rh-m> for <rh-m>\Gamma</rh-m> of ramification index <rh-m>e</rh-m> exists.
+(b) <em>Tame-inertia <rh-m>z</rh-m>-divisibility:</em> Let <rh-m>k</rh-m> be a tame chart, <rh-m>L</rh-m> a jump lattice over <rh-m>(k,O)</rh-m>,
+and <rh-m>q\in\Z_p[X]</rh-m>. If <rh-m>q(\beta_{s,0})=0</rh-m> on <rh-m>D_{\mathrm{pcris}}(L)</rh-m> (<rh-m>\beta_{s,0}</rh-m> the linearised
+inertia action of <rh-m>s</rh-m>), then <rh-m>\sum_{r=0}^{\deg q}q_r(s^r x)\in z\mathcal{M}(L)</rh-m>
+(<rh-m>\forall x\in\mathcal{N}_0(L)</rh-m>). For a pairing side <rh-m>S=(Y,C,\alpha)</rh-m>, if <rh-m>q</rh-m> kills <rh-m>(s,0)</rh-m> on
+<rh-m>Y</rh-m> (i.e. <rh-m>q(\beta_{s,0})=0</rh-m> on <rh-m>D_{\mathrm{pcris}}(Y)</rh-m>), then <rh-m>q(X)(X-1)</rh-m> kills <rh-m>\beta_{s,0}</rh-m> on <rh-m>D_{\mathrm{pcris}}(\widetilde{S})</rh-m>.
+(c) <em>Ramification-independent killer:</em> Let <rh-m>k</rh-m> be a tame chart, <rh-m>S=(Y,C,\alpha)</rh-m> have
+<rh-m>u\le n</rh-m> (<rh-m>\forall i,u\in U_S(i)</rh-m>), and <rh-m>q\in\Z_p[X]</rh-m> be monic killing <rh-m>(s,0)</rh-m> on <rh-m>Y</rh-m>. If
+<rh-m>e\le p^m</rh-m>, <rh-m>m(\deg q+1)\le\kappa</rh-m>, and <rh-m>n+\kappa+2&lt;p</rh-m>, then <rh-m>p^\kappa\in J_{0,0}^S(i)</rh-m>
+(<rh-m>\forall i\in\mathcal{I}</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:lift-tamechart"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) From <rh-m>e\mid N:=p^f-1</rh-m> we have <rh-m>p\nmid e</rh-m> and <rh-m>e&gt;0</rh-m>. Pick <rh-m>\varpi\in\Qpb</rh-m> (<rh-m>\varpi^e=p</rh-m>) and
+primitive <rh-m>e</rh-m>-th root <rh-m>a\in\F_{p^f}^\times</rh-m> (<rh-m>\zeta_e:=[a]\in\Lambda</rh-m>). The Kummer-chart
+construction for an <rh-m>e</rh-m>-th root of <rh-m>p</rh-m> (by <a class="rhm-lib" data-ref="lib:B35.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-2" title="(B35.2): New">(B35.2)</a>, at <rh-m>x=\varpi,v=-1</rh-m>) yields a chart over
+<rh-m>\Lambda</rh-m> of index <rh-m>e</rh-m> with <rh-m>\theta(z)=\varpi</rh-m>. Put <rh-m>U:=\ker(\mathrm{cyc}_N)\cap\mathrm{Stab}_{G_p}(\varpi)\le G_p</rh-m>:
+<rh-m>U</rh-m> is open and normal (<rh-m>h\in U</rh-m> fixes <rh-m>\mu_N</rh-m>, so <rh-m>ghg^{-1}</rh-m> fixes <rh-m>\varpi</rh-m>), and <rh-m>g\in U</rh-m> iff
+<rh-m>g</rh-m> fixes <rh-m>\Lambda</rh-m> and <rh-m>\theta(z)</rh-m>. Since <rh-m>(g^f)^N\in U</rh-m> for all <rh-m>g\in G_p</rh-m>, <rh-m>[G_p:U]</rh-m> divides a
+power of <rh-m>fN</rh-m> (coprime to <rh-m>p</rh-m>). Pull back along surjective <rh-m>j</rh-m> to get normal <rh-m>\Gamma':=j^{-1}(U)\le\Gamma</rh-m>.
+Tame inertia lifting on Teichmüller lifts <a class="rhm-lib" data-ref="lib:B35.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-2" title="(B35.2): New">(B35.2)</a> produces <rh-m>s\in\Gamma</rh-m> with
+<rh-m>sz=\zeta_e z</rh-m> (scaling <rh-m>\varpi^\flat</rh-m> by <rh-m>a</rh-m>) and Kummer elements <rh-m>g\in\Gamma'</rh-m> with
+<rh-m>gz=[\varepsilon]^l z</rh-m>.</p>
+<p>(b) For <rh-m>x\in\mathcal{N}_0(L)</rh-m>, normality puts <rh-m>x':=\sum_r q_r(s^r x)\in\mathcal{M}(L)</rh-m>. Test
+<rh-m>z</rh-m>-divisibility via the frame theorem: for <rh-m>\mu\in\cF_{\mathrm{cris}}(L)</rh-m>, <rh-m>s^r</rh-m>-conjugation
+preserves <rh-m>\cF_{\mathrm{cris}}(L)</rh-m>, and <rh-m>q(\beta_{s,0})=0\Rightarrow\sum_r q_r\mu^{s^r}=0</rh-m> on
+<rh-m>\cW_{\mathrm{fr}}(L)</rh-m>. Since <rh-m>z\mid(s^r y-y)</rh-m> on <rh-m>\cS_B</rh-m>,
+<rh-m>E^{2h}\mu(x')=\sum_r q_r E^{2h}(\mu(s^r x)-\mu^{s^r}(x))\in B^+ z</rh-m>, so <rh-m>x'\in z\mathcal{M}(L)</rh-m>.
+The extension claim follows from <rh-m>0\to Y\to\widetilde{Y}\to C\to0</rh-m> and <rh-m>\beta_{s,0}=1</rh-m> on <rh-m>C</rh-m>.</p>
+<p>(c) Set <rh-m>Q(X):=q(X)(X-1)\in\Z_p[X]</rh-m> (monic, degree <rh-m>\deg q+1</rh-m>). Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(i)
+at <rh-m>\kappa+1</rh-m> gives <rh-m>\nu\in\N</rh-m> with <rh-m>z^\nu\in J_{p^{\kappa+1},0}(i)</rh-m> and
+<rh-m>(p-1)\nu\le e(n+\kappa+1)&lt;e(p-1)</rh-m>, so <rh-m>\nu&lt;e</rh-m>. Put
+<rh-m>c(\nu):=m\cdot\#\{r\in(\nu,e):Q(\zeta_e^r)\equiv0\pmod p\}</rh-m> and induct downward on <rh-m>\nu\in[0,e)</rh-m>
+to show <rh-m>p^{c(\nu)}z^\nu\in J_{p^{\kappa+1},0}(i)</rh-m>. For <rh-m>\nu+1\to\nu</rh-m>:
+<em>Case 1 (<rh-m>Q(\zeta_e^{\nu+1})\equiv0\pmod p</rh-m>):</em> <rh-m>c(\nu)=c(\nu+1)+m</rh-m>; <rh-m>\nu+1&lt;e\le p^m</rh-m> gives
+<rh-m>v_p((p(\nu+1))!)-v_p((p\nu)!)=1+v_p(\nu+1)\le m</rh-m>, so Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(iv),
+(c)(i) descend <rh-m>p^{c(\nu+1)}z^{\nu+1}</rh-m> to <rh-m>p^{c(\nu)}z^\nu\in J_{p^{\kappa+1},0}(i)</rh-m>.
+<em>Case 2 (<rh-m>Q(\zeta_e^{\nu+1})\not\equiv0\pmod p</rh-m>):</em> <rh-m>c(\nu)=c(\nu+1)</rh-m> and
+<rh-m>Q(\zeta_e^{\nu+1})\in\Lambda^\times</rh-m>. Lift <rh-m>p^{c(\nu)}z^{\nu+1}\in J_{p^{\kappa+1},0}(i)</rh-m> via
+Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(i) with <rh-m>u=w+zt\in\cS</rh-m> (<rh-m>w\in\Lambda,t\in\cS</rh-m>), getting for
+each <rh-m>c_0\in C</rh-m> a lift <rh-m>x\in\mathcal{N}_i^{(0)}(\widetilde{S})</rh-m> of
+<rh-m>(p^{c(\nu)}z^{\nu+1}-p^{\kappa+1}(w+zt))\mathfrak{c}_i(c_0)</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d) at <rh-m>l=0</rh-m>,
+<rh-m>x\in\mathcal{M}(\widetilde{S})\cap\mathcal{N}(\widetilde{S})=\mathcal{N}_0(\widetilde{S})</rh-m>,
+so (b) (with normality <rh-m>\Gamma'\trianglelefteq\Gamma</rh-m> keeping <rh-m>s^r x\in\mathcal{M}(\widetilde{S})</rh-m>)
+gives <rh-m>\sum_r Q_r(s^r x)=zX</rh-m> with <rh-m>X\in\mathcal{M}(\widetilde{S})</rh-m>; again by
+Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d) at <rh-m>l=0</rh-m>,
+<rh-m>\pi_i(X)\in\mathcal{M}(\widetilde{S})\cap\cW_i(\widetilde{S})=\mathcal{E}_i(\widetilde{S},\mathrm{std}_0)</rh-m>.
+Since <rh-m>s^r</rh-m> fixes <rh-m>\Lambda</rh-m> (hence <rh-m>\omega(i)</rh-m> and <rh-m>w</rh-m>), acts trivially on <rh-m>C</rh-m>, and commutes with
+<rh-m>\zeta</rh-m>, <rh-m>\pi_i</rh-m>, and <rh-m>\pr_2</rh-m>, it fixes <rh-m>\mathfrak{c}_i(c_0)</rh-m>; applying <rh-m>\pi_i\circ\pr_2</rh-m> to
+<rh-m>zX=\sum_r Q_r(s^r x)</rh-m> and using <rh-m>s^r z=\zeta_e^r z</rh-m> and <rh-m>Q(1)=0</rh-m> yields
+<rh-d>z\pr_2(\pi_i(X))
+  =z\Big(Q(\zeta_e^{\nu+1})p^{c(\nu)}z^\nu-p^{\kappa+1}\sum_r Q_r\zeta_e^r(s^r t)\Big)\mathfrak{c}_i(c_0).</rh-d>
+Cancelling <rh-m>z\in W(\Cp^\flat)^\times</rh-m> and scaling <rh-m>\pi_i(X)\in\mathcal{E}_i(\widetilde{S},\mathrm{std}_0)</rh-m>
+by <rh-m>Q(\zeta_e^{\nu+1})^{-1}\in\Lambda^\times\subset A_{\inf}^\times</rh-m> lifts
+<rh-m>(p^{c(\nu)}z^\nu-p^{\kappa+1}\tilde t)\mathfrak{c}_i(c_0)</rh-m> with
+<rh-m>\tilde t:=Q(\zeta_e^{\nu+1})^{-1}\sum_r Q_r\zeta_e^r(s^r t)\in A_{\inf}</rh-m> independent of <rh-m>c_0</rh-m>,
+giving <rh-m>p^{c(\nu)}z^\nu\in J_{p^{\kappa+1},0}(i)</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(i).
+At <rh-m>\nu=0</rh-m>, distinctness of <rh-m>\zeta_e^r\bmod p</rh-m> (<rh-m>1\le r&lt;e</rh-m>) in <rh-m>\F_{p^f}</rh-m> gives
+<rh-m>c(0)\le m(\deg q+1)\le\kappa</rh-m>, so <rh-m>p^\kappa\in J_{p^{\kappa+1},0}(i)</rh-m>; Nakayama
+(Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(iii)) yields <rh-m>p^\kappa\in J_{0,0}(i)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-lift-sparse" data-label="thm:lift-sparse"><p class="rhm-statement-head"><strong>Theorem 13.17</strong> <span class="rhm-statement-title">(Cut-window walk, sparse thick letters, and two-size exponent bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>k</rh-m> be a Kummer chart for <rh-m>\Gamma</rh-m>, <rh-m>S,S'</rh-m> pairing sides over <rh-m>(k,O)</rh-m>, <rh-m>P</rh-m> a pairing of <rh-m>Y,Y'</rh-m>,
+<rh-m>c_0\in C</rh-m>, <rh-m>c'_0\in C'</rh-m>, <rh-m>\eta,V,W,b\in\N</rh-m>, <rh-m>\varepsilon\colon\mathcal{I}\to\{\pm1\}</rh-m>, and
+<rh-m>\beta\colon\mathcal{I}\to\N</rh-m>. Assume <rh-m>V+4\eta\le W</rh-m>, <rh-m>\eta\ge1</rh-m>,
+<rh-m>U_S(i)\subset\cJ(\eta,-\varepsilon(i),\beta(i),V)</rh-m>, and
+<rh-m>U_{S'}(i)\subset\cJ(\eta,\varepsilon(i),\beta(i),V)</rh-m> (<rh-m>\forall i\in\mathcal{I}</rh-m>).</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Cut-letter killer and general cut-window bound:</em>
+  Let <rh-m>X,\kappa,n,J,s_0,G'\in\N</rh-m>, <rh-m>\mathrm{cut}\colon\mathcal{I}\to\{\mathrm{true},\mathrm{false}\}</rh-m>,
+  and <rh-m>s\colon\mathcal{I}\to\N</rh-m>
+  satisfy <rh-m>(J+1+d+\lfloor\log_p(2b)\rfloor)n+dG'\le X</rh-m>, <rh-m>12(J+1)X&lt;\kappa</rh-m>, <rh-m>2eb\le p^{J+1}X</rh-m>,
+  <rh-m>8e\le p^{J+1}</rh-m>, <rh-m>W\le\min(n,G')</rh-m>, <rh-m>\beta(i)+s(i)+W\le 2b</rh-m>, <rh-m>G'\le(p-1)n</rh-m>, <rh-m>s(i)+W\le pn</rh-m>,
+  <rh-m>5\le p\implies\forall i,\;\beta(i)+W\le(p-3)s_0</rh-m>; and at every cut <rh-m>i</rh-m>, either
+  (<rh-m>s(i)=0</rh-m> and <rh-m>\beta(\sigma^t i)+W\le G'</rh-m> for <rh-m>1\le t\le J</rh-m>) or (<rh-m>s(i)&lt;\beta(i)</rh-m>, <rh-m>k</rh-m> unramified,
+  <rh-m>p\ge5</rh-m>, <rh-m>s_0\le\kappa+s(i)</rh-m>). Then:
+  (i) <rh-m>p^\kappa E^{s(i)}\in J_{0,0}(i)</rh-m> for <rh-m>S,S',S_P</rh-m> at every cut <rh-m>i</rh-m>.
+  (ii) Suppose further that every <rh-m>i\in\mathcal{I}</rh-m> has <rh-m>l\in[1,2J+1]</rh-m> with <rh-m>\mathrm{cut}(\sigma^{-l}i)</rh-m>,
+  and whenever <rh-m>l&gt;0</rh-m> is minimal with <rh-m>\mathrm{cut}(\sigma^{-l}i)</rh-m> there exists <rh-m>t</rh-m> such that either
+  <rh-m>\forall a&lt;l,\;\varepsilon(\sigma^{-a}i)=\varepsilon(\sigma^{-t}i)\vee\beta(\sigma^{-a}i)+V\le\eta</rh-m>,
+  or else <rh-m>k</rh-m> is unramified, <rh-m>p\ge5</rh-m>, <rh-m>s(\sigma^{-l}i)=0</rh-m>, <rh-m>t+J+1=l</rh-m>, <rh-m>s(i)=0\vee t=0</rh-m>,
+  <rh-m>s_0+G'\sum_{a=0}^J p^a&lt;\beta(\sigma^{-t}i)</rh-m>, and for every <rh-m>a&lt;l</rh-m> (<rh-m>a\ne t</rh-m>),
+  <rh-m>(\varepsilon(\sigma^{-a}i)\ne\varepsilon(\sigma^{-t}i)\vee\beta(\sigma^{-a}i)+V\le\eta)</rh-m> and
+  <rh-m>(t&lt;a\implies\beta(\sigma^{-a}i)+W\le G')</rh-m>.
+  Then <rh-m>\mathrm{SCB}_P(e_0;c_0,c'_0)</rh-m> holds for every <rh-m>e_0\ge 51\kappa</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Sparse thick letters:</em>
+  Let <rh-m>X,J,G\in\N</rh-m> and <rh-m>T\colon\mathcal{I}\to\{\mathrm{true},\mathrm{false}\}</rh-m> with
+  <rh-m>\beta(i):=b</rh-m> if <rh-m>T(i)</rh-m> else <rh-m>G</rh-m>.
+  Assume <rh-m>2eb\le p^{J+1}X</rh-m>, <rh-m>8e\le p^{J+1}</rh-m>, <rh-m>G+V\le\eta</rh-m>, <rh-m>11(p^J+1)W\le b</rh-m>,
+  <rh-m>4(J+1+d+\lfloor\log_p(2b)\rfloor)W\le X</rh-m>, either (<rh-m>k</rh-m> unramified, <rh-m>p\ge7</rh-m>) or <rh-m>\varepsilon</rh-m>
+  constant, and <rh-m>\forall i,\forall s,t\in[1,J],\;T(i)\wedge T(\sigma^s i)\implies\neg T(\sigma^{s+t}i)</rh-m>.
+  Then <rh-m>\mathrm{SCB}_P(10^4 X(J+1);c_0,c'_0)</rh-m> holds.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Two sizes:</em>
+  Let <rh-m>G,K\in\N</rh-m> and <rh-m>T\colon\mathcal{I}\to\{\mathrm{true},\mathrm{false}\}</rh-m> with
+  <rh-m>\beta(i):=b</rh-m> if <rh-m>T(i)</rh-m> else <rh-m>G</rh-m>.
+  Assume <rh-m>k</rh-m> is unramified, <rh-m>p\ge7</rh-m>, <rh-m>5W\le G\le b</rh-m>, <rh-m>b&lt;Kp^2</rh-m>, <rh-m>2G&lt;Kp</rh-m>, and <rh-m>W\le K</rh-m>.
+  Then <rh-m>\mathrm{SCB}_P(10^4 K(\lfloor\log_p(2b)\rfloor+1);c_0,c'_0)</rh-m> holds.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:lift-sparse"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) At a cut <rh-m>i</rh-m>, the unramified branch (<rh-m>s_0\le\kappa+s(i)</rh-m>) is
+Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(ii). If <rh-m>s(i)=0</rh-m> and <rh-m>\beta(\sigma^t i)+W\le G'</rh-m> (<rh-m>1\le t\le J</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(i) (bound <rh-m>2b</rh-m>, exponent <rh-m>\kappa+1</rh-m>) gives <rh-m>a\in\N</rh-m> with
+<rh-m>(p-1)a\le e(2b+\kappa+1)</rh-m> and <rh-m>z^a\in J_{p^{\kappa+1},0}(i')</rh-m> (<rh-m>\forall i'</rh-m>). Iterating
+Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(ii), (c)(ii), (a)(iv) <rh-m>J</rh-m> times (using <rh-m>u\le G'</rh-m> on
+<rh-m>\sigma^t i</rh-m>, <rh-m>G'\le(p-1)n</rh-m>, <rh-m>(p-1)v_p((G')!)\le G'</rh-m>, <rh-m>dG'+n\le X</rh-m>) gives
+<rh-m>pa\le p^{J+1}x\implies p^{JX}z^{x+n}\in J_{p^{\kappa+1},0}(i)</rh-m>. Set <rh-m>x:=2X+\lfloor\kappa/4\rfloor+1</rh-m>:
+<rh-m>pa\le 2e(2b+\kappa+1)\le 2p^{J+1}X+\frac14 p^{J+1}(\kappa+1)\le p^{J+1}x</rh-m>. Applying Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(iv), (c)(i) at <rh-m>a=0</rh-m> gives
+<rh-m>p^\kappa\in J_{p^{\kappa+1},0}(i)</rh-m> since
+<rh-m>JX+v_p((p(x+n))!)=JX+(x+n)+v_p((x+n)!)\le JX+2(x+n)-1=(J+4)X+2n+2\lfloor\kappa/4\rfloor+1\le 6(J+1)X+2\lfloor\kappa/4\rfloor+1\le\lfloor(\kappa-1)/2\rfloor+2\lfloor\kappa/4\rfloor+1\le\kappa</rh-m>
+(<rh-m>n\le X</rh-m>, <rh-m>12(J+1)X&lt;\kappa</rh-m>); Nakayama yields <rh-m>p^\kappa\in J_{0,0}(i)</rh-m>.</p>
+<p>(a)(ii) Note first that <rh-m>V+4\eta\le W</rh-m> and <rh-m>\eta\ge1</rh-m> give <rh-m>W\ge4\eta\ge4</rh-m> and <rh-m>V+3\eta\le W</rh-m>.
+Let <rh-m>l(i)\in[1,2J+1]</rh-m> be minimal with <rh-m>\mathrm{cut}(\sigma^{-l(i)}i)</rh-m> and <rh-m>t(i)</rh-m> the
+witness. Set <rh-m>A(a):=\eta\mathbf{1}_{a\le 2J}</rh-m> (so <rh-m>A(\lfloor a/2\rfloor)=\eta\mathbf{1}_{a&lt;4J+2}</rh-m>,
+and <rh-m>l(i)\le 2J+1</rh-m> gives <rh-m>A(a-l(i))\le A(\lfloor a/2\rfloor)</rh-m> for <rh-m>a\ge l(i)</rh-m>), and for
+<rh-m>\rho\in\{\pm1\}</rh-m> define
+<rh-d>R_\rho(i,a,u):=
+\begin{cases}
+  \max(\mathrm{std}_{l(i)}(a,u),\,-u-A(a)) &amp; \text{if }\varepsilon(\sigma^{-t(i)}i)=\rho,\\
+  -u-A(a) &amp; \text{if }\varepsilon(\sigma^{-t(i)}i)\ne\rho.
+\end{cases}</rh-d>
+Apply Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(a) with <rh-m>Q(i):=(\varepsilon(\sigma^{-t(i)}i)=1)</rh-m>,
+<rh-m>o_i:=R_1(i,\cdot)</rh-m>, <rh-m>o'_i:=R_{-1}(i,\cdot)</rh-m>, <rh-m>e=e'=25\kappa</rh-m>, <rh-m>\kappa_3=\kappa</rh-m> (<rh-m>51\kappa\le e_0</rh-m>),
+and <rh-m>z_i=z'_i:=\mathrm{std}_0[-s(i)]</rh-m> (antitone, from (a)(i) and Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(i)).
+Fix a cut <rh-m>i</rh-m> and side <rh-m>\rho</rh-m> (<rh-m>S:\rho=1</rh-m>, <rh-m>S':\rho=-1</rh-m>; far-window sign <rh-m>-\rho\varepsilon(j)</rh-m>,
+so <rh-m>-u</rh-m> has far-window sign <rh-m>\rho\varepsilon(j)</rh-m>), writing <rh-m>l:=l(i)</rh-m>, <rh-m>t:=t(i)</rh-m>, and
+<rh-m>I:=\{(a,y):a&lt;4J+2,\,y\in\cB_{s(i)\mathbf{1}_{a=0}+W}(\rho\varepsilon(\sigma^{-a}i)\beta(\sigma^{-a}i))\}</rh-m>.</p><ul class="rhm-list"><li><div class="rhm-item-body"><p><em>Case (1):</em> <rh-m>\varepsilon(\sigma^{-t}i)=\rho</rh-m> and the same-sign branch fails (so the
+  unramified long-gap branch holds with <rh-m>l=t+J+1</rh-m>, <rh-m>s(\sigma^{-l}i)=0</rh-m>, and <rh-m>s(i)=0\vee t=0</rh-m>).
+  Set <rh-m>N_{\mathrm{lg}}:=s_0+G'\sum_{a=0}^J p^a&lt;\beta(\sigma^{-t}i)\le2b</rh-m>. At <rh-m>\sigma^{-t}i</rh-m>,
+  <rh-m>p^\kappa\in J_{0,0}(\sigma^{-l}i)</rh-m> by (a)(i), <rh-m>E^{s_0}\in J_{0,0}(\sigma^{-t}i)</rh-m> by
+  Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(ii) at <rh-m>(0,s_0)</rh-m>, and jumps on <rh-m>\sigma^{-(t+a')}i</rh-m>
+  (<rh-m>0\le a'\le J</rh-m>) are <rh-m>\le G'</rh-m> (for <rh-m>a'=0</rh-m>, <rh-m>-\rho\varepsilon(\sigma^{-t}i)=-1</rh-m> puts <rh-m>u\le\eta\le W\le G'</rh-m>;
+  for <rh-m>1\le a'\le J</rh-m>, <rh-m>t&lt;t+a'&lt;l</rh-m> gives <rh-m>\beta+W\le G'</rh-m>). Applying
+  Proposition <a class="rhm-ref" data-ref="prop:lift-auerbach-longgap" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-auerbach-longgap" title="Proposition 13.13: Auerbach jump combination, E-expansion extraction, and the long-gap lemma">13.13</a>(c) (gap <rh-m>J+1,s=s_0,g=G',A=2b,\delta_0=X</rh-m>), pulling
+  forward by <rh-m>\varphi^t</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(iii), cost <rh-m>\kappa+4X</rh-m>), and
+  deepening on <rh-m>I</rh-m> (using <rh-m>4\eta\le W</rh-m> and <rh-m>V+3\eta\le W</rh-m>) yields depth
+  <rh-m>d_0(a,u):=\mathrm{std}_l(a,u)+3A(\lfloor a/2\rfloor)</rh-m> (<rh-m>a\ne t</rh-m>), <rh-m>d_0(t,u):=2b</rh-m>, with lag <rh-m>r:=l</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>Case (2):</em> otherwise, deepen the cokernel-killer point from (a)(i) (cost <rh-m>\kappa</rh-m>) on <rh-m>I</rh-m>
+  (using <rh-m>2\eta,V+\eta\le W</rh-m>) to depth <rh-m>d_0(a,u):=\mathrm{std}_0[s(i)](a,u)+A(\lfloor a/2\rfloor)</rh-m>,
+  with lag <rh-m>r:=0</rh-m>.</p></div></li></ul><p>By Lemma <a class="rhm-ref" data-ref="lem:lift-twowin" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#lem-lift-twowin" title="Lemma 13.8: Two-window valuation sum and cyclotomic τ-bound">13.8</a>(a) applied once per <rh-m>a</rh-m> (<rh-m>m=n</rh-m>, <rh-m>H=2b\ge W\ge 4</rh-m>), each
+<rh-m>a&lt;4J+2</rh-m> costs at most
+<rh-m>(4n+2)\lfloor\log_p(2b)\rfloor+(4(s(i)\mathbf{1}_{a=0}+W)+2)(d+3a)</rh-m>. If <rh-m>a=0</rh-m> and <rh-m>s(i)\ne0</rh-m>,
+then <rh-m>d=0</rh-m> kills the second term; else <rh-m>s(i)\mathbf{1}_{a=0}+W=W\le n</rh-m> and <rh-m>d+3a\le 12(J+1+d)</rh-m>.
+Hence each <rh-m>a</rh-m> contributes <rh-m>\le 6n\lfloor\log_p(2b)\rfloor+72n(J+1+d)\le 72X</rh-m>, so total cost is
+<rh-m>\le\kappa+4X+72(4J+2)X\le\kappa+288(J+1)X&lt;25\kappa</rh-m>.</p>
+<p>Always <rh-m>\min(-v,R_{-\rho}(i,a,v))\ge -v-A(a)</rh-m>. We check exponent dominance
+<rh-m>\mathrm{imp}(o_1,d_0)\ge R_\rho(i,\cdot)</rh-m> and <rh-m>\mathrm{DP}</rh-m>:
+in Case (1), for <rh-m>a&lt;l</rh-m> (<rh-m>a\ne t</rh-m>) the branch forces <rh-m>u\ge-\eta</rh-m> (so <rh-m>-u-\eta\le0=\mathrm{imp}</rh-m>),
+for <rh-m>a=t</rh-m> negative far jumps satisfy <rh-m>-u\ge\beta(\sigma^{-t}i)&gt;N_{\mathrm{lg}}</rh-m> (giving
+<rh-m>\mathrm{imp}=2b\ge-u-\eta</rh-m>), and for <rh-m>a\ge l</rh-m> we have <rh-m>\mathrm{imp}\ge-u</rh-m>; in Case (2), at
+<rh-m>a=0</rh-m> the cut condition <rh-m>s(i)=0\vee s(i)&lt;\beta(i)</rh-m> forces <rh-m>-s(i)-u&gt;0</rh-m> whenever <rh-m>u&lt;-\eta</rh-m> (giving
+<rh-m>\mathrm{imp}=s(i)-u+\eta\ge\max(0,-u-\eta)</rh-m>), while for <rh-m>u\ge-\eta</rh-m> and for <rh-m>a\ge1</rh-m> one has
+<rh-m>\mathrm{imp}\ge-u-A(a)</rh-m>, and if <rh-m>\varepsilon(\sigma^{-t}i)=\rho</rh-m> (same-sign branch) then <rh-m>u\le\eta</rh-m>
+for <rh-m>a&lt;l</rh-m> gives <rh-m>d_0(a,u)\ge0</rh-m>, hence <rh-m>\mathrm{imp}\ge\mathrm{std}_l(a,u)</rh-m>.
+For the first <rh-m>\mathrm{DP}</rh-m> inequality: Case (2) gives <rh-m>-z_i(a,-u-v-1)-d_0(a,u)=-v-1-A(\lfloor a/2\rfloor)&lt;-v-A(a)</rh-m>;
+Case (1) needs <rh-m>s(i)\mathbf{1}_{a=0}-u-1+A(a)&lt;d_0(a,u)</rh-m>, which holds for <rh-m>a\ge l</rh-m> (as
+<rh-m>A(a)\le 3A(\lfloor a/2\rfloor)</rh-m>), for <rh-m>a=t</rh-m> (as <rh-m>s(i)\mathbf{1}_{t=0}-u+\eta-1&lt;s(i)\mathbf{1}_{t=0}+\beta(\sigma^{-t}i)+W\le 2b</rh-m>),
+and for <rh-m>a&lt;l,a\ne t</rh-m> (where <rh-m>s(i)=0\vee t=0</rh-m> kills <rh-m>s(i)\mathbf{1}_{a=0}</rh-m> and <rh-m>u\ge-\eta</rh-m> gives
+<rh-m>-u+\eta-1&lt;3\eta</rh-m>). For the second <rh-m>\mathrm{DP}</rh-m> inequality (when <rh-m>\varepsilon(\sigma^{-t}i)=\rho</rh-m>,
+so <rh-m>\mathrm{std}_l\le R_\rho</rh-m> is immediate): in Case (2) (lag <rh-m>r=0</rh-m>, same-sign branch),
+<rh-m>-v-1-A(\lfloor a/2\rfloor)</rh-m> lies below <rh-m>-v-A(a-l)</rh-m> (<rh-m>a\ge l</rh-m>) and below <rh-m>\min(-v-\eta,0)</rh-m> (<rh-m>a&lt;l</rh-m>,
+since opposite side <rh-m>-\rho</rh-m> has <rh-m>v\ge-\eta</rh-m>); in Case (1) (lag <rh-m>r=l</rh-m>, <rh-m>s(\sigma^{-l}i)=0</rh-m>),
+<rh-m>-\mathrm{fr}_l(0,z_{\sigma^{-l}i})(a,-u-v-1)-d_0(a,u)</rh-m> equals <rh-m>-v-1-3A(\lfloor a/2\rfloor)&lt;-v-A(a-l)</rh-m>
+for <rh-m>a\ge l</rh-m>, <rh-m>-2b&lt;\min(-v-\eta,0)</rh-m> for <rh-m>a=t</rh-m> (as <rh-m>V+\eta,2\eta&lt;W</rh-m> give <rh-m>v+\eta&lt;\beta(\sigma^{-t}i)+W\le2b</rh-m>),
+and <rh-m>-3\eta&lt;\min(-v-\eta,0)</rh-m> for <rh-m>a&lt;l,a\ne t</rh-m> (as side <rh-m>-\rho</rh-m> has <rh-m>v\le\eta&lt;2\eta</rh-m>).
+Thus <rh-m>\mathrm{DP}</rh-m> holds and Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(a) gives <rh-m>\mathrm{SCB}_P(e_0;c_0,c'_0)</rh-m>.</p>
+<p>(b) Set <rh-m>\mathrm{cut}(i):=(\forall r\in[1,J],\,\neg T(\sigma^r i))</rh-m>, <rh-m>s\equiv0</rh-m>, <rh-m>n=2W</rh-m>,
+<rh-m>s_0=\lfloor 3b/5\rfloor</rh-m>, <rh-m>G'=2W</rh-m>, <rh-m>\kappa:=12(J+1)X+1</rh-m> (from <rh-m>W\ge4</rh-m>, <rh-m>X\ge16</rh-m>, so
+<rh-m>51\kappa\le 10^4 X(J+1)</rh-m>, and for <rh-m>p\ge5</rh-m>, <rh-m>b\ge 22W\ge 5W+68</rh-m> gives <rh-m>b+W\le 2\lfloor 3b/5\rfloor\le(p-3)s_0</rh-m>).
+The no-three-thick bound implies <rh-m>T(\sigma^{-a}i)\wedge\neg\mathrm{cut}(\sigma^{-a}i)\implies\mathrm{cut}(\sigma^{-(a+J+1)}i)</rh-m>:
+otherwise some <rh-m>r\in[1,J]</rh-m> has <rh-m>T(\sigma^{-(a+J+1-r)}i)</rh-m>, and <rh-m>T(\sigma^{-a}i)</rh-m> together with a thick
+step <rh-m>r'\in[1,J]</rh-m> forward from <rh-m>\sigma^{-a}i</rh-m> contradicts no-three-thick. Hence every <rh-m>i</rh-m> has a cut
+within <rh-m>2J+1</rh-m> steps (if <rh-m>\neg\mathrm{cut}(\sigma^{-(J+1)}i)</rh-m>, pick <rh-m>r\in[1,J]</rh-m> with
+<rh-m>T(\sigma^{-(J+1-r)}i)</rh-m>; if it is not a cut, <rh-m>\sigma^{-(2J+2-r)}i</rh-m> is). Let <rh-m>l\in[1,2J+1]</rh-m> be minimal
+with <rh-m>\mathrm{cut}(\sigma^{-l}i)</rh-m>. Then every <rh-m>a\in(0,l)</rh-m> with <rh-m>T(\sigma^{-a}i)</rh-m> satisfies
+<rh-m>a+J+1=l</rh-m> (minimality of <rh-m>l</rh-m> gives <rh-m>l\le a+J+1</rh-m> via <rh-m>\neg\mathrm{cut}(\sigma^{-a}i)</rh-m>, while
+<rh-m>\mathrm{cut}(\sigma^{-l}i)</rh-m> forbids <rh-m>1\le l-a\le J</rh-m>, giving <rh-m>l\ge a+J+1</rh-m>); note that both <rh-m>a=0</rh-m>
+and <rh-m>a=l-J-1</rh-m> may be thick simultaneously. Since <rh-m>G+V\le\eta</rh-m> puts thin letters in <rh-m>[-\eta,\eta]</rh-m>,
+either every <rh-m>a&lt;l</rh-m> satisfies <rh-m>\varepsilon(\sigma^{-a}i)=\varepsilon(i)\vee\beta(\sigma^{-a}i)+V\le\eta</rh-m>
+(giving the same-sign branch of (a)(ii) at <rh-m>t=0</rh-m>, automatic when <rh-m>\varepsilon</rh-m> is constant), or else
+the unique thick index <rh-m>t:=l-J-1\in(0,l)</rh-m> has <rh-m>\varepsilon(\sigma^{-t}i)\ne\varepsilon(i)</rh-m>, forcing
+<rh-m>k</rh-m> unramified and <rh-m>p\ge7</rh-m>. In the latter case, every <rh-m>a\in(0,l)\smallsetminus\{t\}</rh-m> is thin
+(<rh-m>\beta+V\le\eta</rh-m> and <rh-m>\beta+W=G+W\le 2W=G'</rh-m>), <rh-m>a=0</rh-m> has <rh-m>\varepsilon(i)\ne\varepsilon(\sigma^{-t}i)</rh-m>,
+and <rh-m>s_0+G'\sum_{a=0}^J p^a\le\frac35 b+4p^J W&lt;\frac35 b+\frac25 b=b=\beta(\sigma^{-t}i)</rh-m>
+(from <rh-m>\sum_{a=0}^J p^a\le 2p^J</rh-m> and <rh-m>11(p^J+1)W\le b</rh-m>), discharging the unramified long-gap branch
+of (a)(ii). Apply (a)(ii).</p>
+<p>(c) Set <rh-m>J:=1</rh-m>, <rh-m>s(i):=\max(\lfloor b/p\rfloor-7K,0)\mathbf{1}_{T(\sigma i)}</rh-m>,
+<rh-m>\mathrm{cut}(i):=(s(i)&lt;\beta(i))</rh-m>, <rh-m>n:=K</rh-m>, <rh-m>s_0:=\lfloor b/p\rfloor+12K</rh-m>, <rh-m>G':=G+W</rh-m>,
+<rh-m>X:=(2+\lfloor\log_p(2b)\rfloor)K</rh-m> (<rh-m>2b&lt;2Kp^2\le p^2 X</rh-m>, <rh-m>8\le 49\le p^2</rh-m>), and <rh-m>\kappa:=24X+1</rh-m>
+(<rh-m>51\kappa\le 10^4 K(\lfloor\log_p(2b)\rfloor+1)</rh-m>). Since <rh-m>\neg\mathrm{cut}(j)</rh-m> implies
+<rh-m>s(j)\ge\beta(j)\ge G&gt;0</rh-m>, hence <rh-m>T(\sigma j)</rh-m>, <rh-m>\neg T(j)</rh-m> (as <rh-m>\lfloor b/p\rfloor-7K&lt;b</rh-m>), and
+<rh-m>G\le\lfloor b/p\rfloor-7K</rh-m>, we cannot have both <rh-m>\neg\mathrm{cut}(\sigma^{-1}i)</rh-m> and
+<rh-m>\neg\mathrm{cut}(\sigma^{-2}i)</rh-m> (contradicting <rh-m>\neg T(\sigma^{-1}i)</rh-m> vs. <rh-m>T(\sigma^{-1}i)</rh-m>).
+Thus every <rh-m>i</rh-m> has minimal cut lag <rh-m>l\in\{1,2\}</rh-m>: <rh-m>l=1</rh-m> is immediate in the same-sign branch at <rh-m>t=0</rh-m>,
+while <rh-m>l=2</rh-m> forces <rh-m>\neg\mathrm{cut}(\sigma^{-1}i)</rh-m>, hence <rh-m>T(i)</rh-m>, <rh-m>\neg T(\sigma^{-1}i)</rh-m>, and
+<rh-m>s(\sigma^{-2}i)=0</rh-m>, verifying (a)(ii) at <rh-m>t=0</rh-m> (with
+<rh-m>s_0+(G+W)(p+1)\le(p+2)\lfloor b/p\rfloor-(6p-6)K&lt;b</rh-m> when <rh-m>\varepsilon(\sigma^{-1}i)\ne\varepsilon(i)</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Finally, we assemble the two main local exponent theorems consumed by §14. Endowing <rh-m>\Gamma</rh-m>
+with the profinite topology pulled back via an open embedding <rh-m>j\colon\Gamma\hookrightarrow G_p</rh-m>
+and finite free <rh-m>O[\Gamma]</rh-m>-lattices <rh-m>L</rh-m> with their <rh-m>p</rh-m>-adic topology, write
+<rh-m>Z^1_{\mathrm{cont}}(\Gamma,L)</rh-m> for continuous <rh-m>1</rh-m>-cocycles <rh-m>\Gamma\to L</rh-m> (so
+<rh-m>Z_f(L)\subseteq Z^1_{\mathrm{cont}}(\Gamma,L)</rh-m> by <a class="rhm-lib" data-ref="lib:B34.6" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-6" title="(B34.6): Classical">(B34.6)</a>). Recall from <a class="rhm-lib" data-ref="lib:B35.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-1" title="(B35.1): New">(B35.1)</a>
+that for <rh-m>P=(m,\psi,f,c_3)\in\mathrm{Pairing}(Y,L)</rh-m> and
+<rh-m>(a,c)\in Z^1_{\mathrm{cont}}(\Gamma,Y)\times Z^1_{\mathrm{cont}}(\Gamma,L)</rh-m>,
+<rh-m>\mathrm{SCB}_P(e;a,c)</rh-m> means <rh-m>(g,h)\mapsto\zeta_{p^m}^{p^e b(a(g),\,g\cdot c(h))}</rh-m> is a locally
+constant <rh-m>2</rh-m>-coboundary in <rh-m>\Qpb^\times</rh-m> (agreeing with Definition <a class="rhm-ref" data-ref="def:lift-sides" href="/riemann-hypothesis/reader/13-1-kummer-charts-pairing-sides-and-the-cup-product-criterion#def-lift-sides" title="Definition 13.1: Pairing sides, safe pairs, and scaled cup-product vanishing">13.1</a>(c) on
+<rh-m>Z_f</rh-m>), and for a property <rh-m>\mathcal{Q}</rh-m> of potentially crystalline <rh-m>O[\Gamma]</rh-m>-lattices the
+<em>cup-orthogonal</em> <rh-m>O</rh-m>-submodule is
+<rh-d>\mathcal{Q}^\perp_\cup(L):=\big\{c\in Z^1_{\mathrm{cont}}(\Gamma,L):\forall Y\in\mathcal{Q},\;
+  \forall P\in\mathrm{Pairing}(Y,L),\;\forall a\in Z_f(Y),\;\mathrm{SCB}_P(0;a,c)\big\},</rh-d>
+and <rh-m>\mathcal{C}(F,K,U)</rh-m> denotes the class of lattices <rh-m>Y</rh-m> admissible for the filter join
+<rh-m>\mathcal{N}_1(\Gamma)\sqcup F</rh-m> (where <rh-m>\mathcal{N}_1(\Gamma)</rh-m> is the neighbourhood filter of <rh-m>1\in\Gamma</rh-m>), with jumps at <rh-m>\gamma</rh-m> in <rh-m>U(\gamma)</rh-m>, and satisfying
+<rh-m>Q(\beta_{s,0})=0</rh-m> on <rh-m>D_{\mathrm{pcris}}(Y)</rh-m> whenever <rh-m>K(s,Q)</rh-m> holds and <rh-m>(j(s),0)</rh-m> is a Weil pair.
+A predicate <rh-m>K</rh-m> on <rh-m>O[X]</rh-m> is a <em>tame type</em>, written <rh-m>\mathrm{Tame}(p,r,N,K)</rh-m>, if
+<rh-m>K(X^{\mathrm{lcm}_{1\le j\le r}(p^j-1)}-1)</rh-m> holds and some monic <rh-m>q\in\Z_p[X]</rh-m> (<rh-m>\deg q\le N</rh-m>)
+satisfies <rh-m>K(q\otimes1)</rh-m>. Given a chart <rh-m>k</rh-m>, <rh-m>\zeta\in O</rh-m> (<rh-m>\zeta^{p^f-1}=1</rh-m>), and
+<rh-m>U\colon(O\to_{\Z_p}\Cp)\to\mathcal{P}_{\mathrm{fin}}(\Z)</rh-m>, set
+<rh-m>U_\zeta(i):=\{0\}\cup\bigcup_{\gamma(\zeta)=\theta(\omega(i))}U(\gamma)</rh-m> and let
+<rh-m>S_{\mathrm{univ}}(L):=(L,Z_f(L),\mathrm{id})</rh-m> have jump sets <rh-m>U_\zeta(i)</rh-m> (<rh-m>Z_f(L)</rh-m> finitely
+generated, <a class="rhm-lib" data-ref="lib:B34.6" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-6" title="(B34.6): Classical">(B34.6)</a>).</p><div class="rhm-statement rhm-theorem" id="thm-lift-main" data-label="thm:lift-main"><p class="rhm-statement-head"><strong>Theorem 13.18</strong> <span class="rhm-statement-title">(Few low jumps and ramification-independent tame-type exponent)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be prime, <rh-m>\Gamma</rh-m> a topological group with open embedding <rh-m>j\colon\Gamma\to G_p</rh-m>, <rh-m>O</rh-m>
+the integer ring of a finite extension of <rh-m>\Q_p</rh-m>, <rh-m>L</rh-m> a finite free <rh-m>O[\Gamma]</rh-m>-lattice, and
+<rh-m>U,U'\colon(O\to_{\Z_p}\Cp)\to\mathcal{P}_{\mathrm{fin}}(\Z)</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Transfer to <rh-m>\mathcal{Q}^\perp_\cup(L)</rh-m>:</em>
+  Let <rh-m>k</rh-m> be a Kummer chart for <rh-m>\Gamma</rh-m>, <rh-m>\zeta\in O</rh-m> (<rh-m>\zeta^{p^f-1}=1</rh-m>), <rh-m>F</rh-m> a filter on
+  <rh-m>\Gamma</rh-m> every member of which contains <rh-m>\Gamma'</rh-m> (i.e. <rh-m>\mathrm{principal}(\Gamma')\le F</rh-m>),
+  <rh-m>\mathcal{Q}\le\mathcal{C}(F,\bot,U)</rh-m>,
+  <rh-m>L\in\mathcal{C}(F,\bot,U')</rh-m>, <rh-m>e\in\N</rh-m>, <rh-m>x\in Z_f(L)</rh-m>. If <rh-m>\mathrm{SCB}_P(e;c,x)</rh-m> holds for
+  all <rh-m>Y\in\mathcal{Q}</rh-m>, pairings <rh-m>P</rh-m> of <rh-m>S_{\mathrm{univ}}(Y),S_{\mathrm{univ}}(L)</rh-m>, and
+  <rh-m>c\in Z_f(Y)</rh-m>, then <rh-m>p^e x\in\mathcal{Q}^\perp_\cup(L)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Few low jumps:</em>
+  Let <rh-m>k</rh-m> be unramified, <rh-m>\zeta\in O</rh-m> (<rh-m>\zeta^{p^f-1}=1</rh-m>), <rh-m>p\ge5</rh-m>, <rh-m>a,\eta,W\in\N</rh-m> (<rh-m>\eta\ge1</rh-m>),
+  <rh-m>b\colon\mathcal{I}\to\N</rh-m>, <rh-m>\varepsilon\colon\mathcal{I}\to\{\pm1\}</rh-m>. Assume
+  <rh-m>L\in\mathcal{C}(\top,\bot,U')</rh-m>, and for all <rh-m>i\in\mathcal{I}</rh-m>: <rh-m>b(i)+W+\eta\le(p-3)a</rh-m>,
+  <rh-m>6(a+\eta+W)&lt;b(i)</rh-m>, <rh-m>\mathrm{NMN}_p(6(a+\eta+W),b(i))</rh-m>,
+  <rh-m>U_\zeta(i)\subset\cJ(\eta,-\varepsilon(i),b(i),W)</rh-m>, and
+  <rh-m>U'_\zeta(i)\subset\cJ(\eta,\varepsilon(i),b(i),W)</rh-m>. Then:
+  (i) If <rh-m>(U(\gamma)\cup U'(\gamma))\cap[-a,0)=\emptyset</rh-m> (<rh-m>\forall\gamma</rh-m>) or
+  <rh-m>U'(\gamma)\subset[-\eta,0]</rh-m> (<rh-m>\forall\gamma</rh-m>), then
+  <rh-m>Z_f(L)\le\mathcal{C}(\top,\bot,U)^\perp_\cup(L)</rh-m>.
+  (ii) If <rh-m>\sum_{u\in[-\eta,\eta]}\mathrm{jump}(\rho_L,\gamma,u)\le m</rh-m> (<rh-m>\forall\gamma</rh-m>), then
+  <rh-d>\ell_{\mathrm{rel},O}\big(Z_f(L),\,\mathcal{C}(\top,\bot,U)^\perp_\cup(L)\big)
+    \le 11f\big(m(a+1)+\mathrm{rk}_O(L)(W+1)\big)\cdot\mathrm{length}_O(O/pO).</rh-d></p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Tame types:</em>
+  Assume <rh-m>j\colon\Gamma\to G_p</rh-m> is surjective. Let <rh-m>r,N,\eta,W,b\in\N</rh-m>, <rh-m>\varepsilon\in\{\pm1\}</rh-m>,
+  <rh-m>F</rh-m> a filter on <rh-m>\Gamma</rh-m>, and <rh-m>K\colon\Gamma\times O[X]\to\{\mathrm{true},\mathrm{false}\}</rh-m>
+  satisfy <rh-m>\mathrm{Tame}(p,r,N,K(s,\cdot))</rh-m> whenever <rh-m>(j(s),0)</rh-m> is a Weil pair. Assume
+  <rh-m>L\in\mathcal{C}(F,K(\cdot^{-1},\cdot),U')</rh-m>, <rh-m>U(\gamma)\subset\cJ(\eta,-\varepsilon,b,W)</rh-m> and
+  <rh-m>U'(\gamma)\subset\cJ(\eta,\varepsilon,b,W)</rh-m> (<rh-m>\forall\gamma</rh-m>), and
+  <rh-m>b+6(W+\eta)+r^2(N+1)^2+2&lt;p</rh-m>. Then for every <rh-m>a\in Z_f(L)</rh-m>,
+  <rh-d>p^{3r^2(N+1)^2+150(\eta+W+1)}\,a\in\mathcal{C}(F,K,U)^\perp_\cup(L).</rh-d></p></div></li></ul></div></div><p class="rhm-inwords"><em>In words.</em> In the Breuil–Kisin / <rh-m>p</rh-m>-adic Hodge framework, <rh-m>Z_f</rh-m>-cocycles of crystalline lattices modulo the cup-product orthogonal complement are annihilated by <rh-m>p^e</rh-m> under <rh-m>\mathrm{SCB}_P(e;\cdot,\cdot)</rh-m>, are annihilated by an explicit ramification-independent power of <rh-m>p</rh-m> for tame types, or have explicitly bounded relative length when there are few low Hodge–Tate jumps.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:selmer-crysdefect" href="/riemann-hypothesis/reader/14-8-thick-spacing-crystalline-ranks-and-local-crystalline-defect-bounds#thm-selmer-crysdefect" title="Theorem 14.27: Local crystalline defect bound and one-place block defect">14.27</a>.</p><div class="rhm-proof" data-proves="thm:lift-main"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Direct from the definitions of <rh-m>\mathrm{SCB}_P</rh-m>, <rh-m>S_{\mathrm{univ}}</rh-m>, and
+<rh-m>\mathcal{Q}^\perp_\cup</rh-m> for the given topology on <rh-m>\Gamma</rh-m>.</p>
+<p>(b)(i) Apply (a) (<rh-m>e=0</rh-m>) and Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(c) (<rh-m>\kappa=d=0</rh-m>), with cokernel killers
+from Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(ii) at <rh-m>(0,a)</rh-m> (all jumps of <rh-m>S,S',S_P</rh-m>—including
+<rh-m>-u-u'-1\le\max(2\eta-1,b(i)+W+\eta)=b(i)+W+\eta</rh-m> on <rh-m>S_P</rh-m>, since <rh-m>2\eta&lt;6(a+\eta+W)&lt;b(i)</rh-m>—are <rh-m>\le b(i)+W+\eta\le(p-3)a</rh-m>).</p>
+<p>(b)(ii) Since <rh-m>\mathrm{length}_{\Z_p}(M)=\mathrm{length}_O(M)[k_O:\F_p]</rh-m> and
+<rh-m>\mathrm{length}_O(O/pO)[k_O:\F_p]=\mathrm{rk}_{\Z_p}(O)</rh-m> (<rh-m>[k_O:\F_p]&gt;0</rh-m>), multiplying by
+<rh-m>[k_O:\F_p]</rh-m> reduces us to bounding <rh-m>\ell_{\mathrm{rel},\Z_p}(Z_f(L),\mathcal{C}(\top,\bot,U)^\perp_\cup(L))</rh-m>
+by <rh-m>11f(m(a+1)+\mathrm{rk}_O(L)(W+1))\mathrm{rk}_{\Z_p}(O)</rh-m>. Apply Proposition <a class="rhm-ref" data-ref="prop:lift-fewlow" href="/riemann-hypothesis/reader/13-5-few-low-jumps-tame-charts-sparse-thick-letters-and-the-main-exponen#prop-lift-fewlow" title="Proposition 13.14: Colength bound for deep constants and few low jumps">13.14</a>(c)
+to <rh-m>S_{\mathrm{univ}}(L)</rh-m> with <rh-m>n(i):=fm\cdot\#F_i</rh-m>, <rh-m>r(i):=f\,\mathrm{rk}_O(L)\cdot\#F_i</rh-m>, where
+<rh-m>F_i:=\{\gamma:\gamma(\zeta)=\theta(\omega(i))\}</rh-m> (using <rh-m>\sum_u\mathrm{jump}(\rho_L,\gamma,u)=\mathrm{rk}_O(L)</rh-m>).
+By (a) at <rh-m>e=0</rh-m>, <rh-m>V\le\mathcal{C}(\top,\bot,U)^\perp_\cup(L)</rh-m>. Since <rh-m>\theta(\omega(i))</rh-m> are
+distinct in <rh-m>\cO_{\Cp}</rh-m> (<rh-m>\omega(i)-\omega(j)\in A_{\inf}^\times</rh-m>), the fibres <rh-m>F_i</rh-m> are disjoint
+in <rh-m>\Hom_{\Z_p}(O,\Cp)</rh-m> (size <rh-m>\mathrm{rk}_{\Z_p}(O)</rh-m>); summing over <rh-m>i\in\mathcal{I}</rh-m> yields
+<rh-m>\ell_{\mathrm{rel},\Z_p}(Z_f(L),V)\le 11\sum_i(n(i)(a+1)+r(i)(W+1))\le 11f(m(a+1)+\mathrm{rk}_O(L)(W+1))\mathrm{rk}_{\Z_p}(O)</rh-m>.</p>
+<p>(c) Put <rh-m>f_0:=r!</rh-m> and <rh-m>e_0:=\mathrm{lcm}_{1\le j\le r}(p^j-1)</rh-m>. From <rh-m>r^2(N+1)^2+2&lt;p</rh-m> we get
+<rh-m>r&lt;p</rh-m> (<rh-m>p\nmid f_0</rh-m>), <rh-m>e_0\mid p^{f_0}-1</rh-m> (as <rh-m>j\mid r!</rh-m> for <rh-m>1\le j\le r</rh-m>), and
+<rh-m>e_0\le\prod_{j=1}^r(p^j-1)\le p^{r^2}</rh-m> (as <rh-m>p^j-1\le p^r</rh-m> for <rh-m>1\le j\le r</rh-m>).
+Proposition <a class="rhm-ref" data-ref="prop:lift-tamechart" href="/riemann-hypothesis/reader/13-5-few-low-jumps-tame-charts-sparse-thick-letters-and-the-main-exponen#prop-lift-tamechart" title="Proposition 13.16: Tame-chart existence and ramification-independent cokernel killer">13.16</a>(a) gives a tame chart <rh-m>k</rh-m> with <rh-m>e=e_0\le p^{r^2}</rh-m>,
+<rh-m>p\nmid e_0</rh-m>, and <rh-m>d\le1</rh-m>. Let <rh-m>s\in\Gamma</rh-m> be its tame inertia element. Since
+<rh-m>j\colon\Gamma\xrightarrow{\sim} G_p</rh-m> is an open isomorphism (so <rh-m>I_p\le j(\Gamma)</rh-m>) and
+<rh-m>j(\Gamma')\cap I_p\le\mathrm{Stab}_{I_p}(\varpi)</rh-m> (<rh-m>\varpi^{e_0}=p</rh-m>), for any
+<rh-m>M\in\mathcal{C}(F,K',U_M)</rh-m> with <rh-m>K'(g,X^{e_0}-1)</rh-m> whenever <rh-m>j(g)\in I_p</rh-m>, every such <rh-m>g</rh-m> satisfies
+<rh-m>\beta_{g,0}^{e_0}=\mathrm{id}</rh-m> on <rh-m>D_{\mathrm{pcris}}(M)</rh-m>; hence by the tame-inertia
+crystallinity criterion <a class="rhm-lib" data-ref="lib:B35.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-3" title="(B35.3): New">(B35.3)</a> every <rh-m>g\in\Gamma'</rh-m> with <rh-m>j(g)\in I_p</rh-m> acts trivially on
+<rh-m>D_{\mathrm{pcris}}(M)</rh-m> and <rh-m>M|_{\Gamma'}</rh-m> is crystalline, giving
+<rh-m>M\in\mathcal{C}(\Gamma',\bot,U_M)</rh-m>.</p>
+<p>By <rh-m>\mathrm{Tame}(p,r,N,K(s^{\pm1},\cdot))</rh-m> (both <rh-m>(j(s),0)</rh-m> and <rh-m>(j(s^{-1}),0)</rh-m> are Weil pairs),
+pick monic <rh-m>q,q'\in\Z_p[X]</rh-m> (<rh-m>\deg q,\deg q'\le N</rh-m>) with <rh-m>K(s,q\otimes1)</rh-m> and
+<rh-m>K(s^{-1},q'\otimes1)</rh-m>. For <rh-m>Y\in\mathcal{C}(F,K,U)</rh-m>, <rh-m>q</rh-m> kills <rh-m>(s,0)</rh-m> on <rh-m>Y</rh-m> and <rh-m>q'</rh-m> kills
+<rh-m>(s^{-1},0)</rh-m> on <rh-m>Y</rh-m>; since <rh-m>L\in\mathcal{C}(F,K(\cdot^{-1},\cdot),U')</rh-m>, <rh-m>q'</rh-m> kills <rh-m>(s,0)</rh-m> on <rh-m>L</rh-m>
+and (via <rh-m>K((s^{-1})^{-1},q\otimes1)=K(s,q\otimes1)</rh-m>) <rh-m>q</rh-m> kills <rh-m>(s^{-1},0)</rh-m> on <rh-m>L</rh-m>. Applying the
+tensor-dual polynomial bound <a class="rhm-lib" data-ref="lib:B35.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-3" title="(B35.3): New">(B35.3)</a> at <rh-m>s^{-1}</rh-m> to the pair <rh-m>(q',q)</rh-m> yields a monic
+<rh-m>e_3\in\Z_p[X]</rh-m> (<rh-m>\deg e_3\le N^2</rh-m>) killing <rh-m>((s^{-1})^{-1},0)=(s,0)</rh-m> on
+<rh-m>(Y\otimes_O L)^\vee(1)</rh-m>. With <rh-m>\kappa:=r^2(N+1)^2</rh-m>, since <rh-m>e_0\le p^{r^2}</rh-m>, <rh-m>r^2(\deg e_3+1),r^2(\deg q+1),r^2(\deg q'+1)\le\kappa</rh-m>,
+and all jumps of <rh-m>Y,L,(Y\otimes_O L)^\vee(1)</rh-m> are <rh-m>\le\max(2\eta,b+W+\eta)</rh-m> (as <rh-m>-u-u'-1\le\max(2\eta-1,b+W+\eta)</rh-m> and <rh-m>\max(2\eta,b+W+\eta)+\kappa+2\le b+6(W+\eta)+\kappa+2&lt;p</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:lift-tamechart" href="/riemann-hypothesis/reader/13-5-few-low-jumps-tame-charts-sparse-thick-letters-and-the-main-exponen#prop-lift-tamechart" title="Proposition 13.16: Tame-chart existence and ramification-independent cokernel killer">13.16</a>(c) puts <rh-m>p^\kappa\in J_{0,0}(i)</rh-m> at every letter for all
+three sides. Finally, apply Theorem <a class="rhm-ref" data-ref="thm:lift-walk" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#thm-lift-walk" title="Theorem 13.12: The Frobenius walk and opposite-window cup-product vanishing">13.12</a>(c) with <rh-m>a=0</rh-m> (<rh-m>[-a,0)=\emptyset</rh-m>),
+<rh-m>\kappa=r^2(N+1)^2</rh-m>, constant <rh-m>b,\varepsilon</rh-m>, and <rh-m>\zeta=1</rh-m>
+(<rh-m>U_1(i)=\{0\}\cup\bigcup_\gamma U(\gamma)</rh-m> for <rh-m>i=1</rh-m> and <rh-m>U_1(i)=\{0\}</rh-m> for <rh-m>i\ne1</rh-m>, both
+contained in <rh-m>\cJ(\eta,-\varepsilon,b,W)</rh-m>, and similarly for <rh-m>U'_1(i)</rh-m>): <rh-m>b+6(W+\eta)&lt;p</rh-m> forces
+<rh-m>\mathrm{NMN}_p(6(\eta+W),b)</rh-m>, and <rh-m>d\le1</rh-m> gives
+<rh-m>3(\kappa+(48(\eta+W)+4)d)\le 3r^2(N+1)^2+144(\eta+W)+12\le 3r^2(N+1)^2+150(\eta+W+1)</rh-m>.
+Apply (a).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

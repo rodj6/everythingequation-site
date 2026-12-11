@@ -1,0 +1,204 @@
+<p>We conclude with the verified <rh-m>p</rh-m>-adic Hodge citations and bridges supporting
+§<a class="rhm-ref" data-ref="sec:lift" href="/riemann-hypothesis/reader/13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters" title="p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters">13</a> and §<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>, including the <rh-m>B_{\max}</rh-m>–<rh-m>B_{\mathrm{cris}}^{\mathrm{F}}</rh-m>
+bridge discharging the Bloch–Kato rank formula and crystalline local duality.</p><div class="rhm-statement rhm-proposition" id="prop-appA-tatesen" data-label="prop:appA-tatesen"><p class="rhm-statement-head"><strong>Proposition A.37</strong> <span class="rhm-statement-title">(Tate–Sen vanishing for twists of <rh-m>\Cp</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>G_p=\Gal(\Qpb/\Q_p)</rh-m> act continuously on <rh-m>\Cp</rh-m> with cyclotomic character
+<rh-m>\chi\colon G_p\to\Z_p^\times</rh-m>. If <rh-m>x\in\Cp</rh-m>, <rh-m>u\neq v\in\Z</rh-m>, and
+<rh-m>\chi(g)^u g(x)=\chi(g)^v x</rh-m> for all <rh-m>g</rh-m> in a neighbourhood of <rh-m>1</rh-m> in <rh-m>G_p</rh-m>,
+then <rh-m>x=0</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:appA-tatesen"><p class="rhm-proof-head"><em>Bridge from Tate’s vanishing theorem [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Tat67">Tat67</a>, §3].</em></p><p>The neighbourhood contains an open subgroup <rh-m>\mathcal{G}=\Gal(\Qpb/K)</rh-m>
+(<rh-m>K/\Q_p</rh-m> finite). Set <rh-m>j=u-v\neq0</rh-m> and <rh-m>\psi:=\chi^j|_{\mathcal{G}}\colon\mathcal{G}\to\Z_p^\times\subset K^\times</rh-m>,
+so <rh-m>x\in H^0(\mathcal{G},\Cp(\psi))</rh-m>. Let <rh-m>K_\psi=\Qpb^{\ker\psi}\subset K_\infty=K(\mu_{p^\infty})</rh-m>.
+Since <rh-m>\chi(\mathcal{G})</rh-m> is open in <rh-m>\Z_p^\times</rh-m> and <rh-m>t\mapsto t^j</rh-m> maps open
+subgroups onto open subgroups, <rh-m>\Gal(K_\psi/K)\cong\psi(\mathcal{G})</rh-m> contains
+an open subgroup <rh-m>T\cong\Z_p</rh-m> with finite fixed field <rh-m>K_1/K</rh-m>. Because
+<rh-m>\Q_p(\mu_{p^\infty})/\Q_p</rh-m> is totally ramified and <rh-m>K/\Q_p</rh-m> is finite,
+<rh-m>K_\infty</rh-m> has finite residue field; thus the maximal unramified subextension
+<rh-m>K_0</rh-m> of <rh-m>K_\psi/K_1</rh-m> is finite over <rh-m>K_1</rh-m>, <rh-m>\Gal(K_\psi/K_0)\le T</rh-m> is open
+(<rh-m>\cong\Z_p</rh-m>), and <rh-m>K_\psi/K_0</rh-m> is totally ramified. Hence
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Tat67">Tat67</a>, §3] yields <rh-m>H^0(\mathcal{G},\Cp(\psi))=0</rh-m>, so <rh-m>x=0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appA-blochkato" data-label="prop:appA-blochkato"><p class="rhm-statement-head"><strong>Proposition A.38</strong> <span class="rhm-statement-title">(Period-ring bridge, Bloch–Kato rank formula, and crystalline local duality)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> (or <rh-m>\ell</rh-m>) be a prime, <rh-m>j\colon\Gamma\hookrightarrow G_p</rh-m> an open
+embedding with image <rh-m>G_K=\Gal(\Qpb/K)</rh-m> (<rh-m>[K:\Q_p]=[G_p:j(\Gamma)]</rh-m>), and <rh-m>T</rh-m> a
+finite free <rh-m>\Z_p</rh-m>-lattice carrying a continuous potentially crystalline
+<rh-m>\Gamma</rh-m>-representation <rh-m>\rho</rh-m> with Hodge–Tate jump multiset <rh-m>J</rh-m>
+(<rh-m>\mathrm{HT}(\varepsilon)=\{-1\}</rh-m>, Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(c)).
+Define the crystalline <rh-m>1</rh-m>-cocycles via Colmez’s period ring <rh-m>B_{\max}</rh-m>:
+<rh-d>Z^1_f(\Gamma,T):=\bigl\{c\colon\Gamma\to T\;\big|\;
+\exists y\in B_{\max}\otimes_{\Z_p}T,\ \forall g\in\Gamma,\
+1\otimes c(g)=(g\otimes\rho(g))y-y\bigr\}.</rh-d></p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Equality of <rh-m>B_{\max}</rh-m>- and <rh-m>B_{\mathrm{cris}}^{\mathrm{F}}</rh-m>-cocycles,
+  and saturation:</em> <rh-m>Z^1_f(\Gamma,T)</rh-m> coincides with the module defined using
+  Fontaine’s <rh-m>B_{\mathrm{cris}}^{\mathrm{F}}</rh-m>; every <rh-m>c\in Z^1_f(\Gamma,T)</rh-m> is
+  a continuous <rh-m>1</rh-m>-cocycle; and <rh-m>Z^1_f(\Gamma,T)</rh-m> is saturated in
+  <rh-m>Z^1(\Gamma,T)</rh-m>, i.e. <rh-m>Z^1_f(\Gamma,T)\cap p^m Z^1(\Gamma,T)=p^m Z^1_f(\Gamma,T)</rh-m>
+  for all <rh-m>m\ge0</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Bloch–Kato rank formula and cyclotomic-twist vanishing ((B34)):</em> <rh-m>Z^1_f(\Gamma,T)</rh-m> is
+  finitely generated free over <rh-m>\Z_p</rh-m> of rank
+  <rh-d>\mathrm{rk}_{\Z_p}Z^1_f(\Gamma,T)
+  =\mathrm{rk}_{\Z_p}(T)+[K:\Q_p]\cdot\#\{u\in J:u&lt;0\},</rh-d>
+  counted with multiplicity. In particular, if <rh-m>\Gamma</rh-m> acts on <rh-m>T</rh-m> through
+  <rh-m>\chi_{\mathrm{cyc}}^{-e}</rh-m> with <rh-m>e\ge0</rh-m>, then every <rh-m>c\in Z^1_f(\Gamma,T)</rh-m>
+  vanishes at every <rh-m>s\in\Gamma</rh-m> with <rh-m>\rho(s)=1</rh-m> when <rh-m>e&gt;0</rh-m>, and at every
+  <rh-m>s\in\Gamma</rh-m> with <rh-m>j(s)\in I_p</rh-m> when <rh-m>e=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Crystalline local duality index product and orthogonal
+  divisibility ((B40)):</em> let <rh-m>L,L'</rh-m> be potentially crystalline finite free
+  <rh-m>\Z_\ell</rh-m>-lattices with a perfect <rh-m>\Gamma</rh-m>-equivariant pairing
+  <rh-m>b\colon L'\times L\to\Z_\ell(1)</rh-m>, and put <rh-m>V=L/\ell^m L</rh-m> with quotient
+  <rh-m>q\colon L\to V</rh-m> (<rh-m>m\ge0</rh-m>). Then
+  <rh-d>\bigl[Z^1_f(\Gamma,L):\ell^m Z^1_f(\Gamma,L)\bigr]\cdot
+  \bigl[Z^1_f(\Gamma,L'):\ell^m Z^1_f(\Gamma,L')\bigr]
+  =|V|^{2+[K:\Q_\ell]}.</rh-d>
+  Moreover, let <rh-m>A:=q(Z^1_f(\Gamma,L))\subset Z^1(\Gamma,V)</rh-m>, let
+  <rh-m>S\subset Z^1(\Gamma,V)</rh-m> be a subgroup of continuous cocycles, and let
+  <rh-m>H\subset Z^1(\Gamma,L')</rh-m> be a subgroup such that every <rh-m>s\in A\cup S</rh-m> lifts
+  to a map <rh-m>a\colon\Gamma\to L</rh-m> whose cup product via <rh-m>b</rh-m> with every <rh-m>c\in H</rh-m>
+  is a <rh-m>2</rh-m>-coboundary in <rh-m>\Qlb^\times</rh-m> (identifying <rh-m>\Z/\ell^m\Z\hookrightarrow\mu_{\ell^m}</rh-m>).
+  Then either <rh-m>\bigl[Z^1_f(\Gamma,L'):H\cap Z^1_f(\Gamma,L')\bigr]=\infty</rh-m>, or
+  this index is finite and divisible by <rh-m>[S:S\cap A]</rh-m>:
+  <rh-d>[S:S\cap A]\;\Big|\;\bigl[Z^1_f(\Gamma,L'):H\cap Z^1_f(\Gamma,L')\bigr]
+  \qquad\text{whenever }\bigl[Z^1_f(\Gamma,L'):H\cap Z^1_f(\Gamma,L')\bigr]&lt;\infty.</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appA-blochkato"><p class="rhm-proof-head"><em>Bridge from [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Fon94">Fon94</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Col98">Col98</a>], [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber04">Ber04</a>, §II.3.5], [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BK90">BK90</a>, Cor. 3.8.4], and [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ser97">Ser97</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Mil06">Mil06</a>].</em></p><p>(a) By Colmez’s comparison theorem [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Col98">Col98</a>, III.2–III.3] (recalled in
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber04">Ber04</a>, §II.3.5]), <rh-m>B_{\mathrm{cris}}^{\mathrm{F}}\subset B_{\max}</rh-m> and
+<rh-m>\varphi(B_{\max})\subset B_{\mathrm{cris}}^{\mathrm{F}}</rh-m> compatibly with
+<rh-m>\varphi</rh-m> and <rh-m>G_p</rh-m>. If <rh-m>y\in B_{\max}\otimes_{\Z_p}T</rh-m> satisfies
+<rh-m>(g\otimes\rho(g))y-y=1\otimes c(g)</rh-m> for all <rh-m>g\in\Gamma</rh-m>, applying
+<rh-m>\varphi\otimes\mathrm{id}_T</rh-m> replaces <rh-m>y</rh-m> by
+<rh-m>\varphi(y)\in B_{\mathrm{cris}}^{\mathrm{F}}\otimes_{\Z_p}T</rh-m>; the converse
+inclusion is immediate. Saturation holds because <rh-m>B_{\mathrm{cris}}^{\mathrm{F}}</rh-m>
+is a <rh-m>\Q_p</rh-m>-algebra (if <rh-m>p^m c</rh-m> bounds by <rh-m>y</rh-m>, then <rh-m>c</rh-m> bounds by <rh-m>p^{-m}y</rh-m>),
+and continuity follows from the closed embedding
+<rh-m>T\hookrightarrow B_{\mathrm{dR}}\otimes_{\Z_p}T</rh-m> and continuity of the
+<rh-m>G_K</rh-m>-action on <rh-m>B_{\mathrm{cris}}^{\mathrm{F}}</rh-m> (or directly from [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BK90">BK90</a>]).</p>
+<p>(b) Put <rh-m>V_\Q:=T\otimes_{\Z_p}\Q_p</rh-m>. By (a), <rh-m>Z^1_f(\Gamma,T)\otimes_{\Z_p}\Q_p</rh-m>
+is the preimage in <rh-m>Z^1(\Gamma,V_\Q)</rh-m> of Bloch–Kato’s local condition
+<rh-m>H^1_f(K,V_\Q):=\ker(H^1(G_K,V_\Q)\to H^1(G_K,B_{\mathrm{cris}}^{\mathrm{F}}\otimes_{\Q_p}V_\Q))</rh-m>
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BK90">BK90</a>, §3] (see also [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BC09">BC09</a>]). By [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BK90">BK90</a>, Cor. 3.8.4],
+<rh-d>\dim_{\Q_p}H^1_f(K,V_\Q)
+=\dim_{\Q_p}H^0(G_K,V_\Q)+\dim_{\Q_p}\bigl(D_{\mathrm{dR}}(V_\Q)/\mathrm{Fil}^0 D_{\mathrm{dR}}(V_\Q)\bigr).</rh-d>
+Adding <rh-m>\dim_{\Q_p}B^1(G_K,V_\Q)=\dim_{\Q_p}V_\Q-\dim_{\Q_p}H^0(G_K,V_\Q)</rh-m>
+cancels <rh-m>\dim_{\Q_p}H^0(G_K,V_\Q)</rh-m> identically:
+<rh-d>\dim_{\Q_p}\bigl(Z^1_f(\Gamma,T)\otimes_{\Z_p}\Q_p\bigr)
+=\dim_{\Q_p}V_\Q+\dim_{\Q_p}\bigl(D_{\mathrm{dR}}(V_\Q)/\mathrm{Fil}^0 D_{\mathrm{dR}}(V_\Q)\bigr).</rh-d>
+Under <rh-m>\mathrm{HT}(\varepsilon)=\{-1\}</rh-m>, an element of <rh-m>D_{\mathrm{dR}}(V_\Q)</rh-m>
+lies in <rh-m>\mathrm{Fil}^i\setminus\mathrm{Fil}^{i+1}</rh-m> precisely at jumps <rh-m>u=i</rh-m>
+(since <rh-m>\mathrm{Fil}^0 D_{\mathrm{dR}}(\Q_p(1))=0</rh-m>,
+<rh-m>\mathrm{Fil}^{-1}D_{\mathrm{dR}}(\Q_p(1))=D_{\mathrm{dR}}(\Q_p(1))</rh-m>, and
+<rh-m>\mathrm{HT}(\Q_p(1))=\{-1\}</rh-m>), giving <rh-m>\Q_p</rh-m>-codimension
+<rh-m>[K:\Q_p]\cdot\#\{u\in J:u&lt;0\}</rh-m>. Since <rh-m>Z^1_f(\Gamma,T)</rh-m> is torsion-free and
+saturated in <rh-m>Z^1(\Gamma,T)</rh-m>, it is <rh-m>\Z_p</rh-m>-free of this rank. For the
+cyclotomic-twist vanishing when <rh-m>\rho=\chi_{\mathrm{cyc}}^{-e}</rh-m> (<rh-m>e\ge0</rh-m>): if
+<rh-m>e&gt;0</rh-m>, then every jump equals <rh-m>+e&gt;0</rh-m> (so <rh-m>\{u\in J:u&lt;0\}=\emptyset</rh-m>) and
+<rh-m>H^0(\Gamma,T)=0</rh-m> (since <rh-m>j(\Gamma)\le G_p</rh-m> is open and <rh-m>\chi_{\mathrm{cyc}}^{-e}</rh-m>
+is nontrivial on <rh-m>j(\Gamma)</rh-m>), whence
+<rh-m>\mathrm{rk}_{\Z_p}Z^1_f(\Gamma,T)=\mathrm{rk}_{\Z_p}(T)=\mathrm{rk}_{\Z_p}B^1(\Gamma,T)</rh-m>;
+thus <rh-m>Z^1_f(\Gamma,T)/B^1(\Gamma,T)</rh-m> is torsion, so for any
+<rh-m>c\in Z^1_f(\Gamma,T)</rh-m> some <rh-m>m\ge1</rh-m> and <rh-m>t\in T</rh-m> satisfy
+<rh-m>m c(g)=(\rho(g)-1)t</rh-m> (<rh-m>\forall g\in\Gamma</rh-m>), giving <rh-m>mc(s)=0</rh-m> and hence
+<rh-m>c(s)=0</rh-m> whenever <rh-m>\rho(s)=1</rh-m>. If <rh-m>e=0</rh-m>, projecting onto each <rh-m>\Z_p</rh-m>-coordinate
+reduces to <rh-m>T=\Z_p</rh-m> with trivial action, where <rh-m>c\in Z^1_f(\Gamma,\Z_p)</rh-m>
+satisfies <rh-m>g(y)-y=c(g)\in\Z_p\subset B_{\mathrm{dR}}^+</rh-m> (<rh-m>\forall g\in\Gamma</rh-m>)
+for some <rh-m>y\in B_{\mathrm{cris}}^{\mathrm{F}}</rh-m> by (a). Inducting on the pole
+order of <rh-m>y</rh-m> in <rh-m>B_{\mathrm{dR}}</rh-m> via Tate’s vanishing
+<rh-m>H^0(\Gamma,\Cp(-k))=0</rh-m> (<rh-m>k\ge1</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appA-tatesen" href="/riemann-hypothesis/reader/a-6-p-adic-hodge-theory-and-bloch-kato-local-conditions#prop-appA-tatesen" title="Proposition A.37: Tate–Sen vanishing for twists of C_p">A.37</a>) forces
+<rh-m>y\in B_{\mathrm{dR}}^+</rh-m>. Since <rh-m>\varphi</rh-m> commutes with <rh-m>\Gamma</rh-m> and fixes
+<rh-m>\Z_p</rh-m>, <rh-m>\varphi(y)-y\in(B_{\mathrm{cris}}^{\mathrm{F}})^\Gamma=K_0\subset W(\overline{\F}_p)[1/p]</rh-m>
+(where <rh-m>K_0=\mathrm{Frac}(W(k_K))</rh-m> is the maximal unramified subextension of
+<rh-m>K/\Q_p</rh-m>). By Artin–Schreier–Witt surjectivity of <rh-m>\varphi-1</rh-m> on
+<rh-m>W(\overline{\F}_p)</rh-m> (<rh-m>\overline{\F}_p</rh-m> algebraically closed), choose
+<rh-m>x\in W(\overline{\F}_p)[1/p]\subset B_{\mathrm{cris}}^{\mathrm{F}}\cap B_{\mathrm{dR}}^+</rh-m>
+with <rh-m>\varphi(x)-x=\varphi(y)-y</rh-m>. Then
+<rh-m>r:=y-x\in(B_{\mathrm{cris}}^{\mathrm{F}})^{\varphi=1}\cap B_{\mathrm{dR}}^+=\Q_p</rh-m>
+(by Fontaine’s fundamental exact sequence [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Fon94">Fon94</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BK90">BK90</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Ber04">Ber04</a>]), so
+<rh-m>y=x+r\in W(\overline{\F}_p)[1/p]</rh-m> is fixed pointwise by the inertia group <rh-m>I_p</rh-m>,
+yielding <rh-m>c(s)=j(s)(y)-y=0</rh-m> whenever <rh-m>j(s)\in I_p</rh-m>.</p>
+<p>(c) Via <rh-m>b\colon L'\times L\to\Z_\ell(1)</rh-m>, the jumps of <rh-m>L'</rh-m> are
+<rh-m>\{-u-1:u\in J\}</rh-m>; since <rh-m>u&lt;0\iff -u-1\ge0</rh-m>, the negative jumps of <rh-m>L</rh-m> and <rh-m>L'</rh-m>
+partition <rh-m>J</rh-m>, so summing (b) gives
+<rh-m>\mathrm{rk}_{\Z_\ell}Z^1_f(\Gamma,L)+\mathrm{rk}_{\Z_\ell}Z^1_f(\Gamma,L')=(2+[K:\Q_\ell])\mathrm{rk}_{\Z_\ell}(L)</rh-m>,
+yielding the index product <rh-m>|V|^{2+[K:\Q_\ell]}</rh-m>. For the divisibility, set
+<rh-m>V':=L'/\ell^m L'\cong\Hom(V,\mu_{\ell^m})</rh-m> with quotient <rh-m>r\colon L'\to V'</rh-m>.
+By saturation (a), <rh-m>|A|\cdot|r(Z^1_f(\Gamma,L'))|=|V|^{2+[K:\Q_\ell]}</rh-m>. Set
+<rh-m>S_1:=S+A</rh-m> and <rh-m>H_1:=r(H\cap Z^1_f(\Gamma,L'))</rh-m>. By hypothesis, their images
+<rh-m>\bar S_1\subset H^1(\Gamma,V)</rh-m> and <rh-m>\bar H_1\subset H^1(\Gamma,V')</rh-m> are
+orthogonal under the local Tate pairing. By Proposition <a class="rhm-ref" data-ref="prop:appA-galcoh" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-galcoh" title="Proposition A.20: Sah’s lemma, procyclic ℓ-adic unit subgroups, local Tate duality, and Greenberg–Wiles / odd-Sha background">A.20</a>(d),
+<rh-m>|\bar S_1|\cdot|\bar H_1|</rh-m> divides
+<rh-m>|H^1(\Gamma,V)|=|H^0(\Gamma,V)|\,|H^0(\Gamma,V')|\,|V|^{[K:\Q_\ell]}</rh-m>, while
+the kernels in <rh-m>B^1(\Gamma,V)</rh-m> and <rh-m>B^1(\Gamma,V')</rh-m> divide
+<rh-m>|V|/|H^0(\Gamma,V)|</rh-m> and <rh-m>|V'|/|H^0(\Gamma,V')|</rh-m>. Multiplying gives
+<rh-d>|S_1|\cdot|H_1|\;\Big|\;
+|B^1(\Gamma,V)|\cdot|B^1(\Gamma,V')|\cdot|H^1(\Gamma,V)|
+=|V|^{2+[K:\Q_\ell]}=|A|\cdot|r(Z^1_f(\Gamma,L'))|.</rh-d>
+Writing <rh-m>|S_1|=|A|\cdot[S:S\cap A]</rh-m> and
+<rh-m>|r(Z^1_f(\Gamma,L'))|=|H_1|\cdot[r(Z^1_f(\Gamma,L')):H_1]</rh-m> and cancelling
+<rh-m>|A|\cdot|H_1|&gt;0</rh-m> gives the finite-integer divisibility
+<rh-m>[S:S\cap A]\mid\bigl[r(Z^1_f(\Gamma,L')):r(H\cap Z^1_f(\Gamma,L'))\bigr]</rh-m>.
+If <rh-m>\bigl[Z^1_f(\Gamma,L'):H\cap Z^1_f(\Gamma,L')\bigr]&lt;\infty</rh-m>, then the
+canonical surjection
+<rh-m>Z^1_f(\Gamma,L')/(H\cap Z^1_f(\Gamma,L'))\twoheadrightarrow
+r(Z^1_f(\Gamma,L'))/r(H\cap Z^1_f(\Gamma,L'))</rh-m> yields
+<rh-d>[S:S\cap A]\;\Big|\;\bigl[r(Z^1_f(\Gamma,L')):r(H\cap Z^1_f(\Gamma,L'))\bigr]
+\;\Big|\;\bigl[Z^1_f(\Gamma,L'):H\cap Z^1_f(\Gamma,L')\bigr].</rh-d></p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appA-kisin" data-label="prop:appA-kisin"><p class="rhm-statement-head"><strong>Proposition A.39</strong> <span class="rhm-statement-title">(Breuil–Kisin modules, fundamental exact sequence, and Herr complex)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be any prime, <rh-m>K/\Q_p</rh-m> finite with residue field <rh-m>k_K</rh-m>, uniformiser
+<rh-m>\varpi</rh-m>, and Eisenstein polynomial <rh-m>E(z)\in W(k_K)[z]</rh-m>, and set
+<rh-m>\mathfrak{S}:=W(k_K)[[z]]</rh-m> (<rh-m>\varphi|_{W(k_K)}</rh-m> Witt Frobenius, <rh-m>\varphi(z)=z^p</rh-m>),
+<rh-m>K_\infty^{\mathrm{Kum}}:=\bigcup_{n\ge0}K(\varpi^{1/p^n})</rh-m> (<rh-m>\varpi^\flat=(\varpi,\varpi^{1/p},\dots)\in\cO_{\Cp}^\flat</rh-m>), and
+<rh-m>\Gamma_K:=\Gal(K_\infty^{\mathrm{cyc}}/K)=\overline{\langle\gamma\rangle}\cong\Z_p</rh-m>
+(the cyclotomic <rh-m>\Z_p</rh-m>-extension).</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Breuil–Kisin / Breuil–Kisin–Fargues modules (all <rh-m>p</rh-m>):</em>
+  By [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Kis06">Kis06</a>, Cor. (1.3.15), Prop. (2.1.5), Prop. (2.1.12), Lem. (2.1.15)]
+  (preprint pp. 19–24) and [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BMS18">BMS18</a>, Def. 4.1, Thm. 4.4, Rem. 4.5, Lem. 4.26, Prop. 4.32, Prop. 4.34]
+  (arXiv v3, pp. 31–44), every <rh-m>G_K</rh-m>-stable <rh-m>\Z_p</rh-m>-lattice <rh-m>L</rh-m> in a crystalline
+  <rh-m>G_K</rh-m>-representation <rh-m>V</rh-m> admits a functorial finite free <rh-m>\mathfrak{S}</rh-m>-module
+  <rh-m>\mathfrak{M}(L)</rh-m> (<rh-m>\varphi^*\mathfrak{M}(L)[1/E]\xrightarrow{\sim}\mathfrak{M}(L)[1/E]</rh-m>)
+  with <rh-m>\varphi,G_{K_\infty^{\mathrm{Kum}}}</rh-m>-equivariant
+  <rh-m>\mathfrak{M}(L)\otimes_{\mathfrak{S},\iota_{\mathrm{BMS}}}W(\Cp^\flat)\cong L\otimes_{\Z_p}W(\Cp^\flat)</rh-m>
+  under the shifted embedding <rh-m>\iota_{\mathrm{BMS}}:=\varphi\circ\iota_0\colon\mathfrak{S}\hookrightarrow A_{\inf}</rh-m>
+  sending <rh-m>\lambda\mapsto\varphi(\lambda)</rh-m> (<rh-m>\lambda\in W(k_K)</rh-m>) and <rh-m>z\mapsto[\varpi^\flat]^p</rh-m>
+  ([<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BMS18">BMS18</a>, §4.4, p. 43]; here <rh-m>\iota_0\colon\mathfrak{S}\hookrightarrow A_{\inf}</rh-m> is the unshifted
+  embedding acting by the canonical inclusion <rh-m>\lambda\mapsto\lambda</rh-m> on <rh-m>W(k_K)</rh-m> and <rh-m>z\mapsto[\varpi^\flat]</rh-m>,
+  so <rh-m>\tilde\theta\circ\iota_{\mathrm{BMS}}=\theta\circ\iota_0</rh-m> for <rh-m>\tilde\theta:=\theta\circ\varphi^{-1}</rh-m>,
+  giving <rh-m>\tilde\theta(\iota_{\mathrm{BMS}}(z))=\varpi</rh-m> and <rh-m>\iota_{\mathrm{BMS}}(E)=\varphi(\iota_0(E))</rh-m>
+  generating <rh-m>\ker\tilde\theta</rh-m>). Then
+  <rh-m>\mathfrak{M}_{\inf}(L):=\mathfrak{M}(L)\otimes_{\mathfrak{S},\iota_{\mathrm{BMS}}}A_{\inf}</rh-m>
+  satisfies <rh-m>\mathfrak{M}_{\inf}(L)[1/\mu]=L\otimes_{\Z_p}A_{\inf}[1/\mu]</rh-m> inside
+  <rh-m>L\otimes_{\Z_p}W(\Cp^\flat)</rh-m> and
+  <rh-m>\mathfrak{M}(L)\otimes_{\mathfrak{S},\iota_{\mathrm{BMS}}}B_{\mathrm{cris}}^{\mathrm{F},+}=D_{\mathrm{cris}}(V)\otimes_{W(k_K)[1/p]}B_{\mathrm{cris}}^{\mathrm{F},+}</rh-m>.
+  If all jumps of <rh-m>L</rh-m> lie in <rh-m>[-a,b]</rh-m> (<rh-m>a,b\in\N</rh-m>, Definition <a class="rhm-ref" data-ref="def:appA-galrep-dict" href="/riemann-hypothesis/reader/a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t#def-appA-galrep-dict" title="Definition A.24: Conventions and dictionary for Galois compatibility">A.24</a>(c)),
+  then <rh-m>\mathfrak{M}_{\inf}(L)\subseteq\mu^{-a}(L\otimes_{\Z_p}A_{\inf})</rh-m>
+  (integral when <rh-m>a=0</rh-m>; for <rh-m>L=\Z_p(1)</rh-m>, <rh-m>\mathfrak{M}_{\inf}(\Z_p(1))=A_{\inf}\{1\}=\mu^{-1}(A_{\inf}\otimes_{\Z_p}\Z_p(1))</rh-m>,
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BMS18">BMS18</a>, Ex. 4.24, Cor. 4.33], arXiv pp. 41, 44).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Fundamental exact sequence and Herr complex:</em>
+  For all <rh-m>r\in\Z</rh-m>, <rh-m>0\to\Q_p(r)\to\mathrm{Fil}^r B_{\mathrm{cris}}^{\mathrm{F}}\xrightarrow{p^{-r}\varphi-1}B_{\mathrm{cris}}^{\mathrm{F}}\to0</rh-m>
+  is exact [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Fon94">Fon94</a>, Exp. II, Thm. 5.3.7(iii), p. 100] (and over <rh-m>B_{\mathrm{cris}}^{\mathrm{F},+}</rh-m>
+  for <rh-m>r\in\N</rh-m>, Thm. 5.3.7(ii)), and
+  <rh-m>0\to\Q_p\to B_{\max}\xrightarrow{x\mapsto((1-\varphi)x,x)}B_{\max}\oplus(B_{\mathrm{dR}}/B_{\mathrm{dR}}^+)\to0</rh-m>
+  is exact and continuously split with <rh-m>(B_{\max}^+)^{\varphi=1}=\Q_p</rh-m>
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Col98">Col98</a>, Prop. III.3.1, Prop. III.3.5] (preprint pp. 26–27). For any
+  <rh-m>p</rh-m>-torsion continuous <rh-m>G_K</rh-m>-representation <rh-m>V</rh-m> with étale <rh-m>(\varphi,\Gamma_K)</rh-m>-module
+  <rh-m>D_K(V)</rh-m> over <rh-m>\cO_{\mathcal{E}(K)}</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Her98">Her98</a>, Thm. 1.2, p. 572], Herr’s complex
+  <rh-m>0\to D_K(V)\xrightarrow{x\mapsto((\varphi-1)x,(\gamma-1)x)}D_K(V)^{\oplus2}\xrightarrow{(y,z)\mapsto(\gamma-1)y-(\varphi-1)z}D_K(V)\to0</rh-m>
+  computes <rh-m>H^i(G_K,V)</rh-m> for all <rh-m>i\ge0</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Her98">Her98</a>, Thm. 2.1, p. 572].</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appA-kisin"><p class="rhm-proof-head"><em>Conventions bridge.</em></p><p>(a) Both [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Kis06">Kis06</a>, §§1–2.1] (<rh-m>p&gt;2</rh-m> enters only in §§2.2–2.3 for <rh-m>p</rh-m>-divisible
+groups) and [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BMS18">BMS18</a>, §4] hold for all <rh-m>p</rh-m>. Under covariant
+<rh-m>D_{\mathrm{cris}}(V)=(V\otimes_{\Q_p}B_{\mathrm{cris}}^{\mathrm{F}})^{G_K}=\Hom_{G_K}(V^\vee,B_{\mathrm{cris}}^{\mathrm{F}})</rh-m>
+(<rh-m>\mathrm{HT}(\Z_p(1))=\{-1\}</rh-m>, supplied directly by [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BMS18">BMS18</a>, Thm. 4.4], vs. [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Kis06">Kis06</a>]’s
+contravariant functor on effective modules), all jumps <rh-m>\ge0</rh-m> corresponds to effective
+<rh-m>\mathrm{Fil}^0 D_{\mathrm{dR}}(V)=D_{\mathrm{dR}}(V)</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Kis06">Kis06</a>, (1.1.2)],
+where <rh-m>\Xi:=D_{\mathrm{dR}}(V)\otimes_K B_{\mathrm{dR}}^+\subseteq L\otimes_{\Z_p}B_{\mathrm{dR}}^+</rh-m>
+gives <rh-m>\mathfrak{M}_{\inf}(L)\subseteq L\otimes_{\Z_p}A_{\inf}</rh-m> by Fargues’
+classification [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-BMS18">BMS18</a>, Thm. 4.28, Rem. 4.29] (arXiv pp. 42–43); twisting
+jumps in <rh-m>[-a,b]</rh-m> by <rh-m>\Z_p(-a)</rh-m> and untwisting via <rh-m>A_{\inf}\{a\}</rh-m> yields the
+<rh-m>\mu^{-a}</rh-m> bound. Since <rh-m>\iota_{\mathrm{BMS}}=\varphi\circ\iota_0</rh-m> acts by Witt Frobenius
+on <rh-m>W(k_K)</rh-m> together with <rh-m>z\mapsto[\varpi^\flat]^p</rh-m>, we have
+<rh-m>\tilde\theta(\iota_{\mathrm{BMS}}(E))=\theta(\varphi^{-1}(\varphi(\iota_0(E))))=\theta(\iota_0(E))=0</rh-m>
+identically (ordinary inclusion on <rh-m>W(k_K)</rh-m> breaks <rh-m>\tilde\theta</rh-m>-compatibility on
+<rh-m>W(k_K)\smallsetminus\Z_p</rh-m> and fails to send <rh-m>E</rh-m> into <rh-m>\ker\tilde\theta</rh-m> whenever
+<rh-m>E\notin\Z_p[z]</rh-m>). Pulling back along <rh-m>\varphi^{-1}</rh-m> (applying <rh-m>\varphi^{-1}</rh-m> inside
+<rh-m>L\otimes_{\Z_p}W(\Cp^\flat)</rh-m>) sends <rh-m>\iota_{\mathrm{BMS}}(\mathfrak{S})</rh-m> onto
+<rh-m>\iota_0(\mathfrak{S})</rh-m> (<rh-m>\lambda\mapsto\lambda</rh-m>, <rh-m>z\mapsto[\varpi^\flat]</rh-m>,
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Kis06">Kis06</a>, (2.1.1)] and Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>), <rh-m>\iota_{\mathrm{BMS}}(E)</rh-m>
+to <rh-m>\iota_0(E)\in\ker\theta</rh-m>, <rh-m>\mathfrak{M}_{\inf}(L)</rh-m> to
+<rh-m>\varphi^{-1}(\mathfrak{M}_{\inf}(L))\cong\mathfrak{M}(L)\otimes_{\mathfrak{S},\iota_0}A_{\inf}</rh-m>,
+and <rh-m>\mu=[\varepsilon]-1</rh-m> to <rh-m>\varphi^{-1}(\mu)=[\varepsilon^{1/p}]-1=\tau</rh-m> (<rh-m>\varphi(\tau)=\mu</rh-m>).
+Proposition <a class="rhm-ref" data-ref="prop:appA-kisin" href="/riemann-hypothesis/reader/a-6-p-adic-hodge-theory-and-bloch-kato-local-conditions#prop-appA-kisin" title="Proposition A.39: Breuil–Kisin modules, fundamental exact sequence, and Herr complex">A.39</a> is contextual; §<a class="rhm-ref" data-ref="sec:lift" href="/riemann-hypothesis/reader/13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters" title="p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters">13</a>–§<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>
+rely solely on Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(c).
+(b) Herr’s complex lives over <rh-m>\cO_{\mathcal{E}(K)}</rh-m> (not <rh-m>W(\Cp^\flat)/p^m</rh-m>);
+§<a class="rhm-ref" data-ref="sec:lift" href="/riemann-hypothesis/reader/13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters" title="p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters">13</a> uses instead the direct Artin–Schreier–Witt surjectivity and
+small-part invariants on <rh-m>W(\Cp^\flat)\otimes_{\Z_p}(\Z/p^m\Z)(1)</rh-m> proved in
+Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(d)(ii) (while Proposition <a class="rhm-ref" data-ref="prop:appA-blochkato" href="/riemann-hypothesis/reader/a-6-p-adic-hodge-theory-and-bloch-kato-local-conditions#prop-appA-blochkato" title="Proposition A.38: Period-ring bridge, Bloch–Kato rank formula, and crystalline local duality">A.38</a>
+uses [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Col98">Col98</a>, §III.2], preprint p. 24, and <rh-m>r=0</rh-m> above).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-remark" id="statement-A-40"><p class="rhm-statement-head"><strong>Remark A.40</strong> <span class="rhm-statement-title">(Routing of custom Kummer-chart, Hodge-frame, and Breuil–Kisin frame bridges)</span></p><div class="rhm-statement-body"><p>In §<a class="rhm-ref" data-ref="sec:lift" href="/riemann-hypothesis/reader/13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters" title="p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters">13</a> and §<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>, our arguments work directly with
+explicit Kummer-chart subrings <rh-m>\mathcal{S}=\Lambda[[z]]\subset A_{\inf}</rh-m>,
+Weierstrass-division bounds, filtered Hodge frames, the eight-clause
+Breuil–Kisin frame theorem, Galois actions on frames/letters, Herr lattices,
+and the crystalline pairing and good-reduction criteria—all proved
+self-contained in Appendix <a class="rhm-ref" data-ref="app:libinputs" href="/riemann-hypothesis/reader/b-library-inputs-register-and-auxiliary-proofs" title="Library inputs register and auxiliary proofs">B</a>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>, §<a class="rhm-ref" data-ref="appB:selmer-hodge" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace" title="p-adic Hodge frames, Selmer bounds, Tadić chains, Taylor–Wiles, and trace comparison">B.7</a>; see
+(B34), (B35), (B40)).</p></div></div>

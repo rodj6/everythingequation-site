@@ -1,0 +1,139 @@
+<div class="rhm-statement rhm-lemma" id="lem-rp-haar" data-label="lem:rp-haar"><p class="rhm-statement-head"><strong>Lemma 9.4</strong> <span class="rhm-statement-title">(Open-cell Haar lower bound and frame-matrix unfolding)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Let <rh-m>f\colon G_1\to[0,\infty]</rh-m> be measurable and <rh-m>L\in[0,\infty]</rh-m>. If for every
+  <rh-m>k\in\U(\kappa)</rh-m>,
+  <rh-d>L\le\int_\Omega c_G\,\mathsf{g}(Z)^{k-1}\iiint_{\U(\kappa)\times(\sU^0)^2}
+  f\big(u\jmath(k)\gamma_Z(v\jmath(h))^{-1}\big)\,d\mu_0(u)\,d\mu_0(v)\,dh\,dZ,</rh-d>
+  then <rh-m>L\le\int_{G_1}f(\gamma)\,d\gamma</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>Let <rh-m>w,\varphi\colon G_1\to[0,\infty]</rh-m> be measurable, <rh-m>w</rh-m> left <rh-m>\mathsf{S}</rh-m>-invariant,
+  <rh-m>K\in[0,\infty]</rh-m>, <rh-m>R\ge1</rh-m>. If <rh-m>\int_{\sU^0}\varphi(uy)\,d\mu_0(u)\le K</rh-m> (<rh-m>y\in G_1</rh-m>) and
+  <rh-m>\varphi(y),\varphi(sy)\ne0</rh-m> (<rh-m>s\in\sU</rh-m>) implies <rh-m>|(M_s)_{ab}|\le R</rh-m>, then
+  <rh-m>\int_{G_1}\varphi w\,dy\le K(2R)^{2n^2}\int_{\sU\backslash G_1}w\,d\bar\mu</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:rp-haar"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Apply the rotated area inequality <a class="rhm-lib" data-ref="lib:B18.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-2" title="(B18.2): Classical">(B18.2)</a> to <rh-m>\Phi</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-cell" title="Proposition 9.3: Chart Jacobian, perturbation, and orthonormality">9.3</a>(a):
+some <rh-m>t\in\mathrm{S}^1</rh-m> makes <rh-m>\int_{G_1}f(\gamma)\,d\gamma=\int_{G_1}f(t^{-1}\gamma)\,d\gamma</rh-m>
+dominate the parameter integral with Jacobian
+<rh-m>\Vol\U(r)^{-1}\mathsf{g}(Z)^{k-1}\delta_c(\tilde\theta)\delta_c(\eta)</rh-m>. Integrating out
+<rh-m>\theta</rh-m> (<rh-m>\int\delta_c(\tilde\theta)\,d\theta=\alpha_k(1)</rh-m>) and pushing <rh-m>\delta_c(\eta)\,d\eta</rh-m>
+forward via the Cayley chart to normalised Haar measure <rh-m>dh</rh-m> on <rh-m>\U(\kappa)</rh-m> (which supplies the
+factor <rh-m>\Vol\U(k)</rh-m> in <rh-m>c_G=\frac{\Vol\U(k)}{\Vol\U(r)}\alpha_k(1)</rh-m>) together with <rh-m>\mu_0</rh-m> gives
+<rh-m>L\le\int_{G_1}f</rh-m>.</p>
+<p>(b) Unfold <rh-m>\int_{G_1}\varphi w=\int_{\sU\backslash G_1}w(y)(\int_{\sU}\varphi(uy)\,d\mu_{\sU}(u))\,d\bar\mu(y)</rh-m>.
+If <rh-m>\varphi(u_0y)\ne0</rh-m> (<rh-m>u_0\in\sU</rh-m>), shift <rh-m>u\mapsto uu_0</rh-m> and factor <rh-m>u=u'\tilde U(x)</rh-m>
+(<rh-m>u'\in\sU^0</rh-m>, <rh-m>x\in\C^{\{a&lt;b&lt;n\}}</rh-m>); then <rh-m>\varphi(u'\tilde U(x)u_0y)\ne0</rh-m> forces
+<rh-m>|x_{ab}|=|(M_{u'\tilde U(x)})_{ab}|\le R</rh-m>. Integrating <rh-m>u'</rh-m> (<rh-m>\le K</rh-m>) and <rh-m>x</rh-m> over <rh-m>\{|x_{ab}|\le R\}</rh-m>
+(volume <rh-m>(\pi R^2)^{\binom{n}{2}}\le(2R)^{2n^2}</rh-m>) gives (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-rp-sob" data-label="prop:rp-sob"><p class="rhm-statement-head"><strong>Proposition 9.5</strong> <span class="rhm-statement-title">(Sobolev section bound)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P\ge8r</rh-m>, <rh-m>c&gt;0</rh-m>, <rh-m>D\in[0,\infty]</rh-m>, <rh-m>Z\in M_n(\C)</rh-m>, and <rh-m>F\colon G_1\to\C^I</rh-m> satisfy
+<rh-m>\mathrm{Sc}^*(F,\mathrm{rep},P,D)</rh-m>. If every <rh-m>Y\in B(Z,P^{-6})</rh-m> has <rh-m>\mathsf{g}(Y)\ge c</rh-m> and is
+<rh-m>P</rh-m>-bounded in <rh-m>\Omega</rh-m>, then for every measurable <rh-m>\varphi\in L^1(G_1)</rh-m> supported on <rh-m>\{\|y\|\le P^{20}\}</rh-m>,
+<rh-d>\begin{aligned}c_Gc^{k-1}\iint_{\U(\kappa)\times(\sU^0\cap\{\|u\|\le P^{20}\})}
+&amp;\Big\|\int_{G_1}\varphi(y)F\big(\gamma_Z(u\jmath(h))^{-1}y\big)\,dy\Big\|_2^2\,d\mu_0(u)\,dh\\
+&amp;\le P^{2000n^2}D\int_{G_1}|\varphi(y)|^2\,dy.\end{aligned}</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:rp-sob"><p class="rhm-proof-head"><em>Proof.</em></p><p>Identify <rh-m>M_n(\C)\cong\R^{2n^2}</rh-m> via the volume-preserving coordinate basis <rh-m>e</rh-m> (<rh-m>\|e(x)\|\le2n^2\|x\|_\infty</rh-m>).
+With <rh-m>Q=B(Z,\frac12P^{-6})</rh-m>, <rh-m>x\in[0,P^{-8}]^{2n^2}\implies Z+e(x)\in Q</rh-m> (<rh-m>P\ge8r\ge8n</rh-m>). Let
+<rh-m>V_w</rh-m> witness <rh-m>\mathrm{Sc}^*(F,\mathrm{rep},P,D)</rh-m>. Over <rh-m>L=(I_{\mathfrak{s}}^2)^2</rh-m> (<rh-m>|L|=r^4</rh-m>),
+define <rh-m>\psi_{[]}=\varphi</rh-m> and <rh-m>\psi_{((a,b),(c,d))::i}(y)=\psi_i(y)(y^{-1})_{ad}y_{cb}/P^{40}</rh-m>;
+on <rh-m>\mathrm{supp}\,\varphi</rh-m>, <rh-m>|(y^{-1})_{ad}y_{cb}|\le\|y\|^2\le P^{40}</rh-m>, so <rh-m>|\psi_i|\le|\varphi|</rh-m>
+and <rh-m>\psi_i\in L^1(G_1)</rh-m>. Set <rh-m>T_i(g,y)=\psi_i(y)V_{\pr_1(i)}(gy)</rh-m> and
+<rh-m>f_i(x,(h,u))=\int_{G_1}T_i(\gamma_{Z+e(x)}(u\jmath(h))^{-1},y)\,dy</rh-m> on
+<rh-m>[0,P^{-8}]^{2n^2}\times\Omega_0</rh-m>, where <rh-m>\Omega_0=\U(\kappa)\times(\sU^0\cap\{\|u\|\le P^{20}\})</rh-m>
+carries <rh-m>\sigma=c_Gc^{k-1}(dh\otimes d\mu_0)|_{\Omega_0}</rh-m>.</p>
+<p>For <rh-m>(h,u)\in\Omega_0</rh-m>, <rh-m>d\le2n^2</rh-m>, and <rh-m>g(t)=\gamma_{Z+e(x+te_d)}(u\jmath(h))^{-1}</rh-m> with
+<rh-m>Z+e(x+te_d)\in Q</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-section" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-section" title="Proposition 9.2: Explicit section and double-coset factorisation">9.2</a>(b) (radius <rh-m>\frac12P^{-6}</rh-m>) gives
+<rh-m>\|\gamma\|\le P^{12}</rh-m>, <rh-m>\|D\gamma\|\le4P^{18}</rh-m>, hence <rh-m>g'(t)=g(t)A(t)</rh-m> with <rh-m>\|P^{40}A(t)\|\le P^{112}</rh-m>.
+Dominated convergence (<rh-m>V_w</rh-m> bounded, <rh-m>\psi_i\in L^1</rh-m>) and <rh-m>(g(t)y)'=(g(t)y)(y^{-1}A(t)y)</rh-m> yield
+<rh-m>\|\partial_d f_i(x,\omega)\|_2\le\sum_{l\in L}P^{112}\|f_{l::i}(x,\omega)\|_2</rh-m> on
+<rh-m>[0,P^{-8}]^{2n^2}\times\Omega_0</rh-m>.</p>
+<p>For <rh-m>|i|\le2n^2</rh-m>, pick a <rh-m>\mu_0</rh-m>-cutoff <rh-m>\chi</rh-m> (<rh-m>\int_{\sU^0}\chi(u'g)\,d\mu_0(u')=1</rh-m>) and put
+<rh-m>\tilde\varphi(g)=\mathbf{1}_{Z(g)\in Q}\chi(g)</rh-m>. By left <rh-m>\mathsf{S}</rh-m>-invariance of
+<rh-m>\|\int T_i(g,y)\,dy\|_2</rh-m> and <rh-m>\mathsf{g}\ge c</rh-m> on <rh-m>Q</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:rp-haar" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#lem-rp-haar" title="Lemma 9.4: Open-cell Haar lower bound and frame-matrix unfolding">9.4</a>(a) gives
+<rh-m>\int_{[0,P^{-8}]^{2n^2}}\int_{\Omega_0}\|f_i\|_2^2\,d\sigma\,dx\le\int_{G_1}\tilde\varphi(g)\|\int_{G_1}T_i(g,y)\,dy\|_2^2\,dg</rh-m>.
+When <rh-m>\tilde\varphi(g),\tilde\varphi(sg)\ne0</rh-m> (<rh-m>s\in\sU</rh-m>), <rh-m>Z(g),Z(sg)\in Q</rh-m> are <rh-m>P</rh-m>-bounded, so
+<rh-m>M_s^*=Z(g)Z(sg)^{-1}</rh-m> has entries <rh-m>\le P^2</rh-m>; Lemma <a class="rhm-ref" data-ref="lem:rp-haar" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#lem-rp-haar" title="Lemma 9.4: Open-cell Haar lower bound and frame-matrix unfolding">9.4</a>(b) (<rh-m>K=1,R=P^2</rh-m>) and
+<rh-m>\mathrm{Sc}(V_{\pr_1(i)},P^{2|i|}D)</rh-m> (<rh-m>|\psi_i|\le|\varphi|</rh-m>) bound this by
+<rh-m>(2P^2)^{2n^2}P^{4n^2}D\int|\varphi|^2</rh-m>. The <rh-m>2n^2</rh-m>-dimensional Sobolev trace chain <a class="rhm-lib" data-ref="lib:B18.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-3" title="(B18.3): New">(B18.3)</a>
+(<rh-m>\varepsilon=P^{-8}</rh-m>, <rh-m>|L|=r^4\le P^4</rh-m>, <rh-m>\Lambda=P^{112}</rh-m>) amplifies by
+<rh-m>((1+\pi P^8)(1+(r^4P^{112})^2))^{2n^2}(2P^2)^{2n^2}P^{4n^2}\le P^{2000n^2}</rh-m> (<rh-m>P\ge8r\ge8</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>A kernel <rh-m>K\colon I_0\times X\times Y\to\C</rh-m> is an <em><rh-m>L^2</rh-m>-contraction</em> for <rh-m>(m,\mu,n_0)</rh-m> if
+<rh-m>\int_X\sum_{a\in I_0}|\int_Y\varphi(y)K_a(x,y)\,d\mu(y)|^2\,dm(x)\le\int_Y|\varphi|^2\,dn_0</rh-m> for
+all bounded measurable <rh-m>\varphi\colon Y\to\C</rh-m>.</p><div class="rhm-statement rhm-theorem" id="thm-rp-opencell" data-label="thm:rp-opencell"><p class="rhm-statement-head"><strong>Theorem 9.6</strong> <span class="rhm-statement-title">(Open-cell bound)</span></p><div class="rhm-statement-body"><p>Let <rh-m>B</rh-m> be a Bessel system, <rh-m>\rho\ge b</rh-m>, <rh-m>\gamma\in G_1</rh-m> with <rh-m>\mathsf{g}(Z(\gamma))&gt;0</rh-m>, and
+<rh-m>\mathrm{Box}(\rho)\cap\gamma\mathrm{Box}(\rho)\ne\emptyset</rh-m>. There exist a compact
+<rh-m>A\subset G_1</rh-m>, a probability measure <rh-m>m</rh-m> on <rh-m>\U(\kappa)\times\sU^0</rh-m>, a finite measure <rh-m>n_0</rh-m> on
+<rh-m>G_1</rh-m>, and a measurable <rh-m>t\colon\U(\kappa)\times\sU^0\to G_1</rh-m> such that:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>K_{(i,j)}(x,y):=W_B^{\mathrm{full}}(\gamma t(x)y)_i\overline{W_B^{\mathrm{full}}(t(x)y)_j}</rh-m>
+  is an <rh-m>L^2</rh-m>-contraction for <rh-m>(m,\mathrm{vol}|_A,n_0)</rh-m>;</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>n_0(G_1)\le\mathcal{M}(\gamma,\deg(B),\rho,|I|)</rh-m>;</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>for <rh-m>m</rh-m>-a.e. <rh-m>x</rh-m>, <rh-m>t(x)\in\sU^0\mathsf{H}</rh-m> and every <rh-m>y\in\mathrm{Box}(\rho)</rh-m> with
+  <rh-m>R(\gamma t(x)y)\le\rho</rh-m> lies in <rh-m>A</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:rp-opencell"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>W=W_B^{\mathrm{full}}</rh-m>, <rh-m>Z=Z(\gamma)</rh-m>. From <rh-m>\mathrm{Box}(\rho)\cap\gamma\mathrm{Box}(\rho)\ne\emptyset</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a) gives <rh-m>|Z_{ab}|\le\rho^2</rh-m>. Put <rh-m>M:=\rho^{9n}/\mathsf{g}(Z)</rh-m>;
+as <rh-m>\mathsf{g}(Z)\le|\det Z|^2\le(n\rho^4)^n\le\rho^{5n}\le\rho^{6n}</rh-m> by Hadamard’s inequality (<rh-m>\rho\ge b\ge8r\ge8n</rh-m>), <rh-m>M\ge\rho\ge8n</rh-m> and
+<rh-m>\mathsf{g}(Z)\ge M^{-1}</rh-m>. Set <rh-m>Q:=M^{9n}</rh-m>, <rh-m>T:=Q^5=M^{45n}</rh-m>, and <rh-m>P:=T^n=M^{45n^2}\ge8r</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-cell" title="Proposition 9.3: Chart Jacobian, perturbation, and orthonormality">9.3</a>(b), <rh-m>Z\in\Omega</rh-m> with <rh-m>\|Z^{-1}\|\le Q</rh-m>, and <rh-m>B(Z,P^{-6})</rh-m> is
+<rh-m>P</rh-m>-bounded in <rh-m>\Omega</rh-m> with <rh-m>\mathsf{g}\ge\frac12\mathsf{g}(Z)</rh-m>. Proposition <a class="rhm-ref" data-ref="prop:rp-section" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-section" title="Proposition 9.2: Explicit section and double-coset factorisation">9.2</a>(c)
+gives <rh-m>\gamma=u(q)\jmath(k_0)\gamma_Z(u(r_0)\jmath(l_0))^{-1}</rh-m>.</p>
+<p>By the unipotent tube lemma <a class="rhm-lib" data-ref="lib:B17.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-4" title="(B17.4): New">(B17.4)</a> at scale <rh-m>T</rh-m>, pick compact <rh-m>A\subset\{\|y\|\le T^{20n}=P^{20}\}</rh-m>
+and measurable <rh-m>\Omega_0\subset\sU^0</rh-m> with <rh-m>0&lt;\mu_0(\Omega_0)&lt;\infty</rh-m>,
+<rh-m>\Omega_0\cdot\{\|y\|\le T\}\subset A</rh-m>, and <rh-m>\int_{\sU^0}\mathbf{1}_A(uy)\,d\mu_0(u)\le T\mu_0(\Omega_0)</rh-m>
+(<rh-m>y\in G_1</rh-m>). Set <rh-m>m=(dh\otimes d\mu_0)|_{\U(\kappa)\times\Omega_0}/\mu_0(\Omega_0)</rh-m> and
+<rh-m>t(h,u):=u(r_0)\jmath(l_0h^{-1})u^{-1}\in\sU^0\mathsf{H}</rh-m>, so
+<rh-m>\gamma t(h,u)=u(q)\jmath(k_0)\gamma_Z(u\jmath(h))^{-1}</rh-m>.</p>
+<p><em>(c):</em> For <rh-m>(h,u)\in\U(\kappa)\times\Omega_0</rh-m>, <rh-m>y\in\mathrm{Box}(\rho)</rh-m>, and
+<rh-m>R(\gamma t(h,u)y)\le\rho</rh-m>, put <rh-m>z=(u\jmath(h))^{-1}y</rh-m>; since <rh-m>y=u(\jmath(h)z)</rh-m> and
+<rh-m>\|\jmath(h)z\|=\|z\|</rh-m>, it suffices that <rh-m>\|z\|\le T</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a)–(b),
+<rh-m>z\in\mathrm{Box}(\rho)</rh-m> and <rh-m>R(\gamma_Zz)=R(\gamma t(h,u)y)\le\rho\le M</rh-m>, so some <rh-m>w\in\sU</rh-m> has
+<rh-m>\|w\gamma_Zz\|\le M</rh-m>. Then <rh-m>Z(w\gamma_Z)</rh-m> has entries <rh-m>\le M^2</rh-m> and
+<rh-m>\mathsf{g}(Z(w\gamma_Z))=\mathsf{g}(Z)\ge M^{-1}</rh-m>, so Proposition <a class="rhm-ref" data-ref="prop:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-cell" title="Proposition 9.3: Chart Jacobian, perturbation, and orthonormality">9.3</a>(b) yields
+<rh-m>\|Z(w\gamma_Z)^{-1}\|\le Q</rh-m>. Expressing <rh-m>z^{-1}e_a^*=(\gamma_Zz)^{-1}\gamma_Ze_a^*</rh-m> via
+<rh-m>\gamma_Z=M(Z,Z^*)</rh-m>, <rh-m>Z^{-1}</rh-m>, and <rh-m>M_w^*=ZZ(w\gamma_Z)^{-1}</rh-m> (from <rh-m>Z(w\gamma_Z)=(M_w^*)^{-1}Z</rh-m>) in terms of <rh-m>v_b(z)</rh-m> and
+<rh-m>v_b(w\gamma_Zz)</rh-m> bounds <rh-m>\|z^{-1}e_a^*\|_2\le T/(8n)</rh-m> (<rh-m>T=Q^5</rh-m> absorbs <rh-m>O(n^2Q^4)</rh-m>), and
+Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(c) gives <rh-m>\|z\|\le T</rh-m>, so <rh-m>y\in A</rh-m>.</p>
+<p><em>(a)–(b):</em> Put <rh-m>C_0=\frac{P^{2000n^2}|I|}{\deg(B)\cdot c_G(\mathsf{g}(Z)/2)^{k-1}\mu_0(\Omega_0)}</rh-m>
+and <rh-m>dn_0:=C_0\mathbf{1}_A\|W\|_2^2\,dy</rh-m>. For bounded measurable <rh-m>\varphi</rh-m>, left
+<rh-m>\mathsf{S}</rh-m>-invariance and Proposition <a class="rhm-ref" data-ref="prop:rp-sob" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#prop-rp-sob" title="Proposition 9.5: Sobolev section bound">9.5</a> (at <rh-m>P,c=\frac12\mathsf{g}(Z)</rh-m>, applied
+to <rh-m>\varphi_j=\mathbf{1}_A\varphi\overline{W_j}</rh-m>, noting <rh-m>\Omega_0\subset A\subset\{\|\cdot\|\le P^{20}\}</rh-m>)
+give <rh-m>\mathbb{E}_m\sum_{i,j}|\int_A\varphi(y)W(\gamma t(x)y)_i\overline{W(t(x)y)_j}\,dy|^2\le\int_A|\varphi|^2\,dn_0</rh-m>,
+proving (a). Lemma <a class="rhm-ref" data-ref="lem:rp-haar" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#lem-rp-haar" title="Lemma 9.4: Open-cell Haar lower bound and frame-matrix unfolding">9.4</a>(b) on <rh-m>\mathbf{1}_A</rh-m> and <rh-m>\|W\|_2^2</rh-m> (<rh-m>K=T\mu_0(\Omega_0)</rh-m>,
+<rh-m>R=T^{40n}</rh-m>, as <rh-m>y,sy\in A\implies\|s\|\le T^{40n}</rh-m>) with <rh-m>\|W\|_{\bar\mu}^2=|I|</rh-m> cancels
+<rh-m>\mu_0(\Omega_0)</rh-m> and (as <rh-m>P^{2000n^2}T(2T^{40n})^{2n^2}\le M^{10^5n^4}</rh-m>) yields
+<rh-d>n_0(G_1)\le C_0T\mu_0(\Omega_0)(2T^{40n})^{2n^2}|I|\le\mathcal{M}(\gamma,\deg(B),\rho,|I|).</rh-d></p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-rp-cut" data-label="thm:rp-cut"><p class="rhm-statement-head"><strong>Theorem 9.7</strong> <span class="rhm-statement-title">(Derivative Schur bounds and Bessel cut-off)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be a unitary frame for <rh-m>(\mathfrak{s},\varepsilon)</rh-m>, <rh-m>A,L\in\N</rh-m>, and <rh-m>l\in\Z^{I_{\mathfrak{s}}}</rh-m>
+have large gap <rh-m>A</rh-m> with <rh-m>|l_a|\le L</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Derivative Schur bounds:</em> If <rh-m>F\colon G_1\to\C^I</rh-m> is a Bessel function for
+  <rh-m>\mathrm{rep}</rh-m> in <rh-m>L^1(\bar\mu)</rh-m> with <rh-m>F*(d_l\psi_l^p)=F</rh-m>, then
+  <rh-m>\mathrm{Sc}^*(F,\mathrm{rep},B,d_l^{-1}\|F\|_{\bar\mu}^2)</rh-m> holds for all <rh-m>B\ge(r+1)^4(L+r+1+2n^2)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Normalisation and cut-off:</em> Let <rh-m>f_0\in\N_{&gt;0}</rh-m>, <rh-m>n_0\in\N</rh-m>, <rh-m>b\ge2000</rh-m>, <rh-m>x\in G_1</rh-m>
+  with <rh-m>R(x)\le b^{5n}</rh-m>, <rh-m>n_0+99r^2\le r^3</rh-m>, <rh-m>r+L+1\le b^4</rh-m>, and <rh-m>3r^3f_0\le A</rh-m>. If
+  <rh-m>Y\colon G_1\to\C^I</rh-m> has a peak of ratio <rh-m>b^{n_0}</rh-m> at <rh-m>x</rh-m> for <rh-m>(l,\mathrm{rep})</rh-m>
+  (Definition <a class="rhm-ref" data-ref="def:ds-peak" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#def-ds-peak" title="Definition 8.7: Peaked Bessel function and Bessel type">8.7</a>), then some continuous Bessel functions <rh-m>F,V\colon G_1\to\C^I</rh-m>
+  satisfy <rh-m>F*(d_l\psi_l^p)=F</rh-m> and form a cut pair for <rh-m>(b,f_0,\mathrm{rep})</rh-m>.</p></div></li></ul></div></div><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>.</p><div class="rhm-proof" data-proves="thm:rp-cut"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Put <rh-m>e=d_l\psi_l^p</rh-m>. By the smooth bump representation of <rh-m>\psi_l</rh-m> <a class="rhm-lib" data-ref="lib:B16.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B16-2" title="(B16.2): Classical">(B16.2)</a>, pick a
+smooth compactly supported bump <rh-m>\beta</rh-m> on <rh-m>\U(\diag\varepsilon)</rh-m> whose smear is <rh-m>\psi_l</rh-m>. For
+<rh-m>w\in(I_{\mathfrak{s}}^2)^*</rh-m>, let <rh-m>\gamma_w</rh-m> be the iterated Lie derivative of <rh-m>\beta</rh-m> twisted by
+<rh-m>\mathrm{Ad}(p^{-1})</rh-m> and <rh-m>X_w(g)=d_l(\mathrm{smear}\,\psi_l)(\gamma_w)(\pi_p(g))</rh-m>. Then
+<rh-m>X_w\in L^1(G_1)</rh-m>, <rh-m>e*X_w=X_w</rh-m>, <rh-m>F*X_w</rh-m> is continuous and equals the <rh-m>w</rh-m>-th right derivative of
+<rh-m>F</rh-m> along <rh-m>E_{ab}</rh-m> (<rh-m>F*X_{[]}=F</rh-m>), and the filtration norm bound <a class="rhm-lib" data-ref="lib:B16.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B16-3" title="(B16.3): New">(B16.3)</a> with <rh-m>p\in\U(r)</rh-m>
+gives <rh-m>d_l^{-1}\int_{G_1}|X_w|^2\,dg=\|x_w\|_{D_l}^2\le((r+1)^4(L+r+1+|w|))^{2|w|}\le B^{2|w|}</rh-m>
+(<rh-m>|w|\le2n^2</rh-m>). Schur orthogonality <a class="rhm-lib" data-ref="lib:B18.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-4" title="(B18.4): New">(B18.4)</a> yields
+<rh-m>\mathrm{Sc}(F*X_w,B^{2|w|}d_l^{-1}\|F\|_{\bar\mu}^2)</rh-m>.</p>
+<p>(b) Put <rh-m>M=8r^2+1</rh-m>, <rh-m>R_0=b^{6n+2}</rh-m>, <rh-m>\omega_c(g)=(2/\|g\|)^c</rh-m>, <rh-m>\varphi_0=\omega_{2M}</rh-m>,
+<rh-m>\Phi(y)=\int_{S_{\mathrm{gr}}}\varphi_0(x^{-1}s_1y)\,d\nu_S(s)</rh-m>, <rh-m>B_1=\{\|g-1\|\le1\}</rh-m>
+(<rh-m>0&lt;\Vol(B_1)&lt;\infty</rh-m>), <rh-m>C=16^M</rh-m>. As <rh-m>p</rh-m> is unitary, <rh-m>\|\pi_p(g)\|=\|g\|</rh-m>; (F1)(h)
+(<rh-m>2M+m\le500r^3+A</rh-m> for <rh-m>m\le A</rh-m>) gives <rh-m>|\psi_l^p|\le\omega_{2M+m}</rh-m>, and the tail bound
+<a class="rhm-lib" data-ref="lib:B16.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B16-4" title="(B16.4): New">(B16.4)</a> (with <rh-m>c=2M=16r^2+2&gt;8r^2</rh-m>, <rh-m>C^2\cdot 2^{2M}=2^{10M}&lt;b^M</rh-m> since <rh-m>b\ge2000&gt;2^{10}</rh-m>,
+and <rh-m>r+L+1\le b^4</rh-m>) gives
+<rh-m>d_lC^2\int_{G_1}\varphi_0\,dg\le 8(2000b^{24})^{2r^2}b^M\le b^{58r^2+2}\le b^{99r^2}</rh-m>. Set
+<rh-m>\mu:=(C\Vol(B_1)^{-1}b^{n_0}\|Y(x)\|_2)\omega_M\,dg</rh-m>; by (F3)(b),
+<rh-m>\mu(G_1)\le C^2b^{n_0}\|Y(x)\|_2&lt;\infty</rh-m>. Whenever <rh-m>\|x^{-1}s_1y\|\le2b</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(b) and <rh-m>R(x)\le b^{5n}</rh-m> give <rh-m>R(y)+1\le2b^{5n+1}+1\le R_0</rh-m>.
+For any <rh-m>O\supset\{g:R(yg)\le R_0\}</rh-m>, on <rh-m>\{g:x^{-1}s_1yg\in B_1\}</rh-m> (volume <rh-m>\Vol(B_1)</rh-m>) we have
+<rh-m>\|x^{-1}s_1yg\|\le16\le2b</rh-m> (<rh-m>g\in O</rh-m>) and
+<rh-m>\omega_{2M}(x^{-1}s_1y)\le C\omega_M(x^{-1}s_1y)\omega_M(g)</rh-m>; integrating via the peak bound
+gives <rh-m>\Phi(y)\le\mu(O)</rh-m>.</p>
+<p>Cauchy–Schwarz on <rh-m>Y(x)=(Y*(d_l\psi_l^p))(x)</rh-m> (<rh-m>|\psi_l^p(t^{-1})|\le\varphi_0(t)</rh-m>) yields
+<rh-m>\|Y(x)\|_2^2\le d_l^2(\int_{G_1}\varphi_0)(\int_{G_1}\|Y(xt)\|_2^2\varphi_0(t)\,dt)</rh-m>.
+Substituting <rh-m>u=xt</rh-m> gives <rh-m>\int_{G_1}\|Y(u)\|_2^2\varphi_0(x^{-1}u)\,du</rh-m>; unfolding <rh-m>u=s_1y</rh-m>
+via <a class="rhm-ref" data-ref="eq:ds-unfold" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-unfold" title="(8.3)">(8.3)</a>, using left <rh-m>\mathsf{S}</rh-m>-invariance <rh-m>\|Y(s_1y)\|_2=\|Y(y)\|_2</rh-m> and
+<rh-m>\Phi(y)\le\mu(G_1)\le C^2b^{n_0}\|Y(x)\|_2</rh-m>,
+and dividing by <rh-m>\|Y(x)\|_2&gt;0</rh-m> gives
+<rh-m>\|Y(x)\|_2\le d_l^2 C^2(\int_{G_1}\varphi_0)b^{n_0}\|Y\|_{\bar\mu}^2</rh-m>.
+Also <rh-m>Y\in L^1(\bar\mu)</rh-m> by <a class="rhm-ref" data-ref="eq:ds-unfold" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#eq-ds-unfold" title="(8.3)">(8.3)</a> and <rh-m>\psi_l^p\in L^1</rh-m>, so
+<rh-m>0&lt;q:=\|Y\|_{\bar\mu}^2&lt;\infty</rh-m>. Set <rh-m>c=\sqrt{|I|/q}</rh-m>, <rh-m>F=cY</rh-m> (continuous as <rh-m>F=F*(d_l\psi_l^p)</rh-m>),
+<rh-m>V(y)=\max(0,\min(1,R_0-R(y)))F(y)</rh-m>, <rh-m>A=c\Phi</rh-m>, <rh-m>m=c\mu</rh-m>. Then <rh-m>\|F\|_{\bar\mu}^2=|I|</rh-m>,
+<rh-m>\|V\|_{\bar\mu}^2\le|I|</rh-m>, and <rh-m>V(y)\ne0\implies R(y)\le R_0</rh-m>. Where <rh-m>F(y)\ne V(y)</rh-m>, <rh-m>R(y)&gt;R_0-1</rh-m>,
+so every <rh-m>s\in S_{\mathrm{gr}}</rh-m> has <rh-m>\|x^{-1}s_1y\|&gt;2b</rh-m> and
+<rh-m>b^{3r^3f_0}|\psi_l^p(x^{-1}s_1y)|\le b^{3r^3f_0}\omega_{2M+3r^3f_0}(x^{-1}s_1y)\le\varphi_0(x^{-1}s_1y)</rh-m>
+(<rh-m>3r^3f_0\le A</rh-m>); integrating via the peak bound gives
+<rh-m>b^{3r^3f_0}\max(\|F(y)\|_2,\|V(y)\|_2)\le A(y)</rh-m> (and <rh-m>\max(\|F\|_2,\|V\|_2)\le A</rh-m> everywhere). Finally <rh-m>A(y)\le m\{g:R(yg)\le R_0\}</rh-m>, unfolding gives
+<rh-d>\begin{aligned}m(G_1)\int_{\sU\backslash G_1}A\,d\bar\mu
+&amp;=c^2\mu(G_1)\int_{G_1}\varphi_0
+\le c^2\big(C^2b^{n_0}\|Y(x)\|_2\big)\int_{G_1}\varphi_0 \\
+&amp;\le(c^2q)\Bigl(d_lC^2\int_{G_1}\varphi_0\Bigr)^2b^{2n_0}
+\le|I|\,b^{2(99r^2+n_0)}\le b^{2r^3}|I|,\end{aligned}</rh-d>
+and squaring <rh-m>b^{3r^3f_0}\|V-F\|_2\le A\le m(G_1)</rh-m> yields
+<rh-m>\|V-F\|_{\bar\mu}^2\le b^{-6r^3f_0}b^{2r^3}|I|\le b^{-10r^2}|I|</rh-m>
+(note that <rh-m>n_0\in\N</rh-m> and <rh-m>r=2\varrho+k+1\ge2</rh-m> in <rh-m>n_0+99r^2\le r^3</rh-m> force <rh-m>r\ge99\ge3</rh-m>, so <rh-m>6r^3f_0-2r^3\ge4r^3\ge396r^2\ge10r^2</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

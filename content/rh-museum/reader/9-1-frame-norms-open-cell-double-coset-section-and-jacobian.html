@@ -1,0 +1,165 @@
+<p>Fix <rh-m>\mathfrak{s}=(\varrho,\kappa,k_0)</rh-m> (<rh-m>n=\varrho+1</rh-m>, <rh-m>k=|\kappa|\ge1</rh-m>, <rh-m>r=2\varrho+k+1</rh-m>) with
+basis <rh-m>(e_0,\dots,e_{\varrho-1};(x_j)_{j\in\kappa},z;e_0^*,\dots,e_{\varrho-1}^*)</rh-m> of
+<rh-m>\C^{I_{\mathfrak{s}}}</rh-m>, Gram matrix <rh-m>J_1</rh-m>, <rh-m>G_1=\U(J_1)</rh-m>, frame
+<rh-m>f=(f_0,\dots,f_\varrho)=(e_0,\dots,e_{\varrho-1},z)</rh-m>, subgroups <rh-m>\sU,\mathsf{H},\mathsf{S}=\sU\mathsf{H}</rh-m>,
+embedding <rh-m>\jmath\colon\U(\kappa)\hookrightarrow\mathsf{H}\le G_1</rh-m>, simple-root sum <rh-m>\sigma</rh-m>,
+and character <rh-m>\mathrm{wave}</rh-m> (§<a class="rhm-ref" data-ref="sub:ds-bessel" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions" title="Bessel subgroups, Lagrange points, and peaked Bessel functions">8.5</a>). Write <rh-m>\|\cdot\|</rh-m> for operator norm on
+matrices (<rh-m>\|\cdot\|_2</rh-m> on vectors), <rh-m>\|\cdot\|_{\bar\mu}:=\|\cdot\|_{L^2(\sU\backslash G_1,\bar\mu)}</rh-m>,
+and <rh-m>R(y):=\inf_{s\in\mathsf{S}}(\|sy\|+1)</rh-m> (used in §<a class="rhm-ref" data-ref="sec:ds" href="/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence" title="Discrete series coefficients, Laplace’s method, and Bessel existence">8</a> and §<a class="rhm-ref" data-ref="sec:filling" href="/riemann-hypothesis/reader/10-global-sieve-poincar-series-moments-and-proof-of-theorem-b" title="Global sieve, Poincaré series, moments, and proof of Theorem B">10</a>). Let
+<rh-m>F,F'\in M_{I_{\mathfrak{s}}\times n}(\C)</rh-m> have columns <rh-m>(f_0,\dots,f_\varrho)</rh-m> and
+<rh-m>(e_0^*,\dots,e_{\varrho-1}^*,x_{k_0})</rh-m>, and <rh-m>X_{\mathrm{iso}},W_0,D_0,z_{\mathrm{col}}</rh-m> have
+columns <rh-m>(e_a)_{a&lt;\varrho}</rh-m>, <rh-m>(x_j)_{j\in\kappa}</rh-m>, <rh-m>(e_a^*)_{a&lt;\varrho}</rh-m>, and <rh-m>z</rh-m>. The frame
+stabiliser <rh-m>\sU^0\le\sU</rh-m> fixing every <rh-m>f_a</rh-m> consists uniquely of
+<rh-d>u(q)=1+X_{\mathrm{iso}}q_1W_0^*-W_0q_1^*D_0^*+X_{\mathrm{iso}}(\mathrm{sk}(q_2)-\tfrac12q_1q_1^*)D_0^*</rh-d>
+for <rh-m>q=(q_1,q_2)\in M_{\varrho\times\kappa}(\C)\times M_{\varrho\times\varrho}(\R)</rh-m>, where
+<rh-m>\mathrm{sk}\colon M_{\varrho\times\varrho}(\R)\xrightarrow{\sim}\mathrm{skew}(\varrho)</rh-m> is the
+volume-preserving map <rh-m>\mathrm{sk}(q_2)_{aa}:=i(q_2)_{aa}</rh-m>,
+<rh-m>\mathrm{sk}(q_2)_{ab}:=\frac{1}{\sqrt2}((1+i)(q_2)_{ab}-(1-i)(q_2)_{ba})</rh-m> (<rh-m>a\ne b</rh-m>;
+Proposition <a class="rhm-ref" data-ref="prop:appB-haar-sobolev-hua" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-haar-sobolev-hua" title="Proposition B.24: Lagrange weights, Bessel Haar and unipotent tubes, Cayley charts, Sobolev chains, Bessel Schur, Hua, and Ostrowski–Taussky">B.24</a>(c)(i)), with <rh-m>\mu_0:=\mu_{\sU^0}=u_*(dq)</rh-m>
+(matching <rh-m>\mathrm{free}_0</rh-m> of Proposition <a class="rhm-ref" data-ref="prop:appB-haar-sobolev-hua" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-haar-sobolev-hua" title="Proposition B.24: Lagrange weights, Bessel Haar and unipotent tubes, Cayley charts, Sobolev chains, Bessel Schur, Hua, and Ostrowski–Taussky">B.24</a>(b)(i) with Jacobian <rh-m>1</rh-m>). For
+<rh-m>x\in\C^{\{a&lt;b&lt;n\}}</rh-m>, let <rh-m>U(x)</rh-m> be upper unitriangular <rh-m>n\times n</rh-m> with off-diagonal <rh-m>x</rh-m>, and
+<rh-m>\tilde U(x)\in\sU</rh-m> its lift fixing <rh-m>X_0</rh-m> and acting by <rh-m>U(x)</rh-m> on <rh-m>f</rh-m>; then <rh-m>\mu_{\sU}</rh-m> pushes
+<rh-m>dx\,d\mu_0</rh-m> forward via <rh-m>(x,u)\mapsto u\tilde U(x)</rh-m>.</p>
+<p>For <rh-m>y\in G_1</rh-m>, <rh-m>s\in\sU</rh-m>, <rh-m>0\le a\le\varrho</rh-m>, put <rh-m>v_a(y):=y^{-1}f_a</rh-m>,
+<rh-m>\mathrm{Box}(\rho):=\{y\in G_1:\|v_a(y)\|_2\le\rho\ \forall a\}</rh-m>, <rh-m>Z(y):=F^*J_1yF</rh-m>, and
+<rh-m>M_s:=F^*sF</rh-m>. With <rh-m>\Vol\U(m)=\prod_{j=1}^m\frac{2\pi^j}{(j-1)!}</rh-m> (normalised compact-dual
+volume ratio) and <rh-m>\alpha_k(t):=\frac{2\pi^k}{(k-1)!}t^{k-1}\mathbf{1}_{t&gt;0}</rh-m>, set
+<rh-m>c_G:=\frac{\Vol\U(k)}{\Vol\U(r)}\alpha_k(1)&gt;0</rh-m>, <rh-m>\Theta:=\frac{\Vol\U(k)}{\Vol\U(r)}\pi^{(2\varrho+1)k}</rh-m>,
+<rh-m>\mathsf{g}(Z):=|\det Z|^2-|D_\varrho(Z)|^2</rh-m> (<rh-m>D_\varrho</rh-m> the leading <rh-m>\varrho\times\varrho</rh-m>
+minor), and the <em>cell mass</em>:
+<rh-d>\mathcal{M}(y,\deg,\rho,d)
+:=\Big(\frac{\rho^{9n}}{\mathsf{g}(Z(y))}\Big)^{10^5n^4}
+\cdot\frac{d^2}{\deg\cdot c_G\,(\mathsf{g}(Z(y))/2)^{k-1}}.</rh-d>
+For <rh-m>W\colon G_1\to\C^I</rh-m> and a measure <rh-m>\mu</rh-m> on <rh-m>G_1</rh-m> (default <rh-m>dy</rh-m>), put
+<rh-m>J_W(\gamma)_{ij}=\int_{G_1}W(y)_i\overline{W(\gamma^{-1}y)_j}\,d\mu(y)</rh-m>. Write <rh-m>\mathrm{Sc}(W,D)</rh-m>
+if <rh-m>\int_{\sU\backslash G_1}\|\int_{G_1}\varphi(y)W(\gamma y)\,dy\|_2^2\,d\bar\mu(\gamma)\le D\int_{G_1}|\varphi|^2</rh-m>
+(<rh-m>\varphi\in L^1(G_1)</rh-m>), and <rh-m>\mathrm{Sc}^*(W,\mathrm{rep},B,D)</rh-m> if continuous Bessel functions
+<rh-m>V_w</rh-m> (<rh-m>w\in(I_{\mathfrak{s}}^2)^*</rh-m>) satisfy <rh-m>V_{[]}=W</rh-m>,
+<rh-m>\frac{d}{dt}V_w(\gamma(t))=\sum_{a,b}X_{ab}V_{(a,b)w}(\gamma(t))</rh-m> when <rh-m>\gamma'(t)=\gamma(t)X</rh-m>,
+and <rh-m>\mathrm{Sc}(V_w,B^{2|w|}D)</rh-m> for <rh-m>|w|\le2n^2</rh-m>. Continuous Bessel functions
+<rh-m>(W^{\mathrm{full}},W^{\mathrm{cut}})</rh-m> for <rh-m>\mathrm{rep}</rh-m> form a <em>cut pair</em> for
+<rh-m>(b,f_0,\mathrm{rep})</rh-m> if <rh-m>W^{\mathrm{full}}\in L^1(\bar\mu)</rh-m>, <rh-m>\|W^{\mathrm{full}}\|_{\bar\mu}^2=|I|</rh-m>,
+<rh-m>\|W^{\mathrm{cut}}\|_{\bar\mu}^2\le|I|</rh-m>, <rh-m>W^{\mathrm{cut}}(y)\ne0\implies R(y)\le b^{6n+2}</rh-m>,
+<rh-m>\|W^{\mathrm{cut}}-W^{\mathrm{full}}\|_{\bar\mu}^2\le b^{-10r^2}|I|</rh-m>, and some measurable left
+<rh-m>\sU</rh-m>-invariant <rh-m>A\colon G_1\to[0,\infty]</rh-m> and finite measure <rh-m>m</rh-m> on <rh-m>G_1</rh-m> satisfy (for
+<rh-m>t\in\{\mathrm{full},\mathrm{cut}\}</rh-m>) <rh-m>\|W^t(y)\|_2\le A(y)</rh-m>,
+<rh-m>b^{3r^3f_0}\|W^t(y)\|_2\le A(y)</rh-m> where <rh-m>W^{\mathrm{full}}(y)\ne W^{\mathrm{cut}}(y)</rh-m>,
+<rh-m>A(y)\le m\{g:R(yg)\le b^{6n+2}\}</rh-m>, and <rh-m>m(G_1)\int_{\sU\backslash G_1}A\,d\bar\mu\le b^{2r^3}|I|</rh-m>.
+A <em>Bessel system</em> <rh-m>B</rh-m> bundles an irreducible <rh-m>\mathrm{rep}\colon\U(\kappa)\to\U(I)</rh-m>
+(<rh-m>I\ne\emptyset</rh-m>), a cut pair <rh-m>(W^{\mathrm{full}},W^{\mathrm{cut}})</rh-m>, <rh-m>\deg&gt;0</rh-m>,
+<rh-m>\mathrm{Sc}^*(W^{\mathrm{full}},\mathrm{rep},P,|I|/\deg)</rh-m> for <rh-m>P\ge b^5</rh-m>, <rh-m>8r\le b</rh-m>, and band
+limits (Theorem <a class="rhm-ref" data-ref="thm:rp-band" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#thm-rp-band" title="Theorem 9.17: Band limits and energy bound">9.17</a>).</p><div class="rhm-statement rhm-proposition" id="prop-rp-framenorm" data-label="prop:rp-framenorm"><p class="rhm-statement-head"><strong>Proposition 9.1</strong> <span class="rhm-statement-title">(Frame vectors and Bessel size)</span></p><div class="rhm-statement-body"><p>Let <rh-m>x,y,y',s\in G_1</rh-m> and <rh-m>M\ge1</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For <rh-m>s\in\sU^0\mathsf{H}</rh-m>, <rh-m>v_a(sy)=v_a(y)</rh-m> and <rh-m>Z(sx)=Z(x)=Z(xs)</rh-m>; for <rh-m>s\in\sU</rh-m>,
+  <rh-m>v_a(y)=\sum_b(M_s)_{ba}v_b(sy)</rh-m> and <rh-m>Z(x)=M_s^*Z(sx)</rh-m>. Always <rh-m>\|v_a(y)\|_2\le\|y\|</rh-m> and
+  <rh-m>|Z(x)_{ab}|=|\langle v_a(y'),J_1v_b(x^{-1}y')\rangle|\le\|v_a(y')\|_2\|v_b(x^{-1}y')\|_2</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>If <rh-m>R(y)\le T</rh-m>, some <rh-m>u\in\sU</rh-m> has <rh-m>\|uy\|\le T</rh-m>. Also <rh-m>R(sy)=R(y)</rh-m> (<rh-m>s\in\mathsf{S}</rh-m>),
+  <rh-m>R(y')\le\|x^{-1}y'\|R(x)</rh-m>, and <rh-m>R\colon G_1\to[1,\infty)</rh-m> is continuous.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>If <rh-m>x\in\mathrm{Box}(M)</rh-m> and <rh-m>\|x^{-1}e_a^*\|_2\le M</rh-m> (<rh-m>a&lt;\varrho</rh-m>), then <rh-m>\|x\|+1\le8(\varrho+1)M</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>If <rh-m>V_0,\dots,V_{2\varrho}\in\C^{I_{\mathfrak{s}}}</rh-m> satisfy <rh-m>\|V_a\|_2\le M</rh-m> (<rh-m>a\le2\varrho</rh-m>),
+  <rh-m>V_a=v_a(x)</rh-m> (<rh-m>a\le\varrho</rh-m>), and <rh-m>\langle V_a,J_1V_b\rangle=-\delta_{a+b,2\varrho}</rh-m> (<rh-m>a+b\le2\varrho</rh-m>),
+  then <rh-m>R(x)\le8(\varrho+1)M</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-framenorm"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <rh-m>\sU^0\mathsf{H}</rh-m> fixes <rh-m>F</rh-m> while <rh-m>s\in\sU</rh-m> acts on <rh-m>F</rh-m> by <rh-m>M_s</rh-m>. As <rh-m>y'\in\U(J_1)</rh-m> and
+<rh-m>\|J_1\|=1</rh-m>, <rh-m>Z(x)_{ab}=\langle(y')^{-1}f_a,J_1(x^{-1}y')^{-1}f_b\rangle</rh-m> gives the entry bound.</p>
+<p>(b) Pick <rh-m>s\in\mathsf{S}</rh-m> with <rh-m>\|sy\|+1&lt;T+1</rh-m>, factor <rh-m>s^{-1}=u_1\jmath(h)</rh-m> (<rh-m>u_1\in\sU</rh-m>,
+<rh-m>h\in\U(\kappa)</rh-m>), and set <rh-m>u=\jmath(h)s\in\sU</rh-m>; unitarity gives <rh-m>\|uy\|=\|sy\|\le T</rh-m>. Left
+<rh-m>\mathsf{S}</rh-m>-invariance is immediate, and <rh-m>\|x^{-1}y'\|\ge1</rh-m> yields
+<rh-m>R(y')\le\|sx\|\|x^{-1}y'\|+1\le\|x^{-1}y'\|(\|sx\|+1)</rh-m>, hence <rh-m>R(y')\le\|x^{-1}y'\|R(x)</rh-m> and
+continuity by squeezing <rh-m>R(y')/R(x)\in[\|x^{-1}y'\|^{-1},\|x^{-1}y'\|]</rh-m>.</p>
+<p>(c) From <rh-m>x^{-1}J_1(x^{-1})^*=J_1</rh-m> and <rh-m>J_1^2=1</rh-m>, <rh-m>x^{-1}(x^{-1})^*=J_1+x^{-1}(1-J_1)(x^{-1})^*</rh-m>,
+so <rh-m>\|x\|^2\le1+\|x^{-1}(1-J_1)\|\|x\|</rh-m>. On the basis, <rh-m>(1-J_1)</rh-m> kills <rh-m>X_0</rh-m>, sends <rh-m>z\mapsto2z</rh-m>,
+and maps <rh-m>e_a\mapsto e_a-e_a^*</rh-m> and <rh-m>e_a^*\mapsto e_a^*-e_a</rh-m>, each rank-one piece having norm
+<rh-m>\le2M</rh-m>; summing over <rh-m>z</rh-m> and <rh-m>a&lt;\varrho</rh-m> gives <rh-m>\|x^{-1}(1-J_1)\|\le(4\varrho+2)M</rh-m>. Dividing
+<rh-m>\|x\|^2\le1+(4\varrho+2)M\|x\|</rh-m> by <rh-m>\|x\|\ge1</rh-m> yields <rh-m>\|x\|+1\le2+(4\varrho+2)M\le8(\varrho+1)M</rh-m>.</p>
+<p>(d) Gram–Schmidt on <rh-m>v_0(x),\dots,v_\varrho(x)</rh-m> gives orthogonal <rh-m>g_0,\dots,g_\varrho</rh-m> with
+<rh-m>v_b(x)=g_b+\sum_{a&lt;b}c_{ab}g_a</rh-m> (<rh-m>c_{ab}=\langle g_a,v_b(x)\rangle/\|g_a\|_2^2</rh-m> if <rh-m>g_a\ne0</rh-m>,
+checked inductively). With <rh-m>u=\tilde U(c)\in\sU</rh-m>, (a) gives <rh-m>v_b(ux)=g_b</rh-m>. Expanding <rh-m>g_a</rh-m> in
+<rh-m>(v_b(x))_{b\le a}</rh-m> via <rh-m>u^{-1}</rh-m> and pairing with <rh-m>J_1V_{2\varrho-a}</rh-m> kills <rh-m>b&lt;a</rh-m> and gives
+<rh-m>\langle g_a,J_1V_{2\varrho-a}\rangle=-1</rh-m>; hence <rh-m>M^{-1}\le\|g_a\|_2\le M</rh-m> (since
+<rh-m>\|g_a\|_2^2=\langle g_a,v_a(x)\rangle\le\|g_a\|_2M</rh-m>). For <rh-m>w_a=\|g_a\|_2^{-2}g_a</rh-m> (<rh-m>a&lt;\varrho</rh-m>,
+<rh-m>\|w_a\|_2\le M</rh-m>), the vectors <rh-m>J_1w_a</rh-m> satisfy <rh-m>\langle v_b(ux),J_1(J_1w_a)\rangle=\delta_{ab}</rh-m>
+and <rh-m>\langle J_1w_a,J_1(J_1w_b)\rangle=0</rh-m> (as <rh-m>x^{-1}\Span(e_0,\dots,e_{\varrho-1})</rh-m> is totally
+isotropic). By unipotent frame extension <a class="rhm-lib" data-ref="lib:B17.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-3" title="(B17.3): Classical">(B17.3)</a>, some <rh-m>q</rh-m> gives <rh-m>((ux)^{-1}u(q))e_a^*=J_1w_a</rh-m>
+(<rh-m>a&lt;\varrho</rh-m>). Then <rh-m>x'=u(q)^{-1}ux</rh-m> satisfies <rh-m>R(x)=R(x')\le\|x'\|+1</rh-m>, <rh-m>x'\in\mathrm{Box}(M)</rh-m>
+(by (a)), and <rh-m>\|(x')^{-1}e_a^*\|_2=\|w_a\|_2\le M</rh-m>, so (c) yields <rh-m>R(x)\le8(\varrho+1)M</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Open-cell double-coset section.</strong> 
+For <rh-m>Z\in M_n(\C)</rh-m>, put <rh-m>\xi(Z):=(Z^{-1})_{\varrho,\varrho}</rh-m>, <rh-m>\delta(Z):=1-|\xi(Z)|^2</rh-m>, and
+<rh-m>\Omega:=\{Z\in M_n(\C):\det Z\ne0,\ |\xi(Z)|&lt;1\}</rh-m>. By Cramer’s rule, <rh-m>\mathsf{g}(Z)=|\det Z|^2\delta(Z)</rh-m>
+when <rh-m>\det Z\ne0</rh-m>, so <rh-m>\Omega=\{\mathsf{g}&gt;0\}</rh-m> is open. Call <rh-m>Z\in\Omega</rh-m> <em><rh-m>P</rh-m>-bounded in
+<rh-m>\Omega</rh-m></em> if <rh-m>\|Z\|,\|Z^{-1}\|,\delta(Z)^{-1/2}\le P</rh-m>. For <rh-m>Z,W\in\Omega</rh-m>, put
+<rh-m>s=(1-\xi(Z)\xi(W))^{1/2}</rh-m> (principal root; <rh-m>\sqrt{\delta(Z)}&gt;0</rh-m> when <rh-m>W=Z^*</rh-m>),
+<rh-m>\Delta_x:=\diag(1,\dots,1,x)\in M_n(\C)</rh-m>,
+<rh-d>\begin{aligned}Y(Z,W)&amp;=\Delta_0-1-\Delta_0 W^{-1}(1-\Delta_{1/2})Z^{-1}\Delta_2,\qquad
+S(Z,W)=(FY(Z,W)+F'\Delta_s)Z,\\
+M(Z,W)&amp;=1+(S(Z,W)-F)F^*+\big((FW^{-1}-S(Z,W)Y(W,Z))\Delta_{s^{-1}}-F'\big)(F')^*,\end{aligned}</rh-d>
+and define <rh-m>\gamma_Z:=M(Z,Z^*)</rh-m> on <rh-m>\Omega</rh-m> and <rh-m>\gamma_Z:=1</rh-m> outside <rh-m>\Omega</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-rp-section" data-label="prop:rp-section"><p class="rhm-statement-head"><strong>Proposition 9.2</strong> <span class="rhm-statement-title">(Explicit section and double-coset factorisation)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For <rh-m>Z\in\Omega</rh-m>, <rh-m>M(Z,Z^*)\in G_1</rh-m> (making <rh-m>Z\mapsto\gamma_Z</rh-m> measurable),
+  <rh-m>\gamma_ZF=S(Z,Z^*)</rh-m>, and <rh-m>Z(\gamma_Z)=Z</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>(Z,W)\mapsto M(Z,W)</rh-m> is holomorphic on <rh-m>\Omega^2</rh-m>, so <rh-m>Z\mapsto\gamma_Z</rh-m> is
+  real-differentiable on <rh-m>\Omega</rh-m>. If <rh-m>r&gt;0</rh-m>, <rh-m>P\ge8</rh-m>, and <rh-m>B(Z,r)</rh-m> is <rh-m>P</rh-m>-bounded in <rh-m>\Omega</rh-m>,
+  then <rh-m>\|\gamma_Z\|\le P^{12}</rh-m> and <rh-m>\|D\gamma_Z\|\le2P^{12}/r</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Every <rh-m>\gamma\in G_1</rh-m> with <rh-m>Z(\gamma)\in\Omega</rh-m> factors as
+  <rh-m>\gamma=u(q)\jmath(k)\gamma_{Z(\gamma)}(u(r)\jmath(l))^{-1}</rh-m> (<rh-m>q,r\in M_{\varrho\times\kappa}(\C)\times M_{\varrho\times\varrho}(\R)</rh-m>,
+  <rh-m>k,l\in\U(\kappa)</rh-m>).</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-section"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Put <rh-m>C=(F\mid F')</rh-m> and <rh-m>J_C=C^*J_1C</rh-m> (<rh-m>F^*J_1F=\Delta_0-1</rh-m>, <rh-m>F^*J_1F'=\Delta_0</rh-m>,
+<rh-m>(F')^*J_1F'=1-\Delta_0</rh-m>), so <rh-m>C^*C=1_{2n}</rh-m> and <rh-m>J_1=1-CC^*+CJ_CC^*</rh-m>. With
+<rh-m>\Delta=\Delta_{\delta(Z)^{-1/2}}</rh-m>,
+<rh-d>x=\begin{pmatrix}Z^{-1}&amp;Y(Z^*,Z)\Delta\\0&amp;1\end{pmatrix},\qquad
+y=\begin{pmatrix}Y(Z,Z^*)&amp;(Z^*)^{-1}\Delta\\\Delta_{\sqrt{\delta(Z)}}&amp;0\end{pmatrix},</rh-d>
+block multiplication gives <rh-m>M(Z,Z^*)=1-CC^*+C(yx^{-1})C^*</rh-m> and <rh-m>y^*J_Cy=x^*J_Cx</rh-m> (via
+<rh-m>1-|\xi(Z)|^2=\delta(Z)</rh-m>), hence <rh-m>M(Z,Z^*)\in G_1</rh-m>, <rh-m>M(Z,Z^*)F=S(Z,Z^*)</rh-m>, and
+<rh-m>F^*J_1S(Z,Z^*)=((\Delta_0-1)Y(Z,Z^*)+\Delta_0\Delta_{\sqrt{\delta(Z)}})Z=Z</rh-m>.</p>
+<p>(b) On <rh-m>\Omega^2</rh-m>, <rh-m>|\xi(Z)\xi(W)|&lt;1</rh-m> keeps <rh-m>1-\xi(Z)\xi(W)</rh-m> in the slit plane
+<rh-m>\C\smallsetminus(-\infty,0]</rh-m>, giving holomorphy of <rh-m>M</rh-m>. On <rh-m>B((Z,Z^*),r)\subset\Omega^2</rh-m>,
+<rh-m>|1-\xi(x)\xi(y)|\ge1-|\xi(x)|=\frac{\delta(x)}{1+|\xi(x)|}\ge\frac14\delta(x)</rh-m>, so
+<rh-m>|s^{-1}|\le2P</rh-m> and <rh-m>|s|\le\sqrt2</rh-m>. Termwise bounds (<rh-m>\|F\|,\|F'\|\le1</rh-m>, <rh-m>\|\Delta_t\|\le1+|t|</rh-m>,
+<rh-m>P\ge8</rh-m>) yield <rh-m>\|M(x,y)\|\le P^{12}</rh-m>, and the holomorphic Lipschitz bound <a class="rhm-lib" data-ref="lib:B18.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-1" title="(B18.1): Classical">(B18.1)</a> gives
+<rh-m>\|D\gamma_Z\|\le2P^{12}/r</rh-m>.</p>
+<p>(c) For <rh-m>s\in G_1</rh-m> with <rh-m>Z(s)=Z\in\Omega</rh-m>, <rh-m>(F\mid sF)</rh-m> has <rh-m>J_1</rh-m>-Gram matrix
+<rh-m>\bigl(\begin{smallmatrix}\Delta_0-1&amp;Z\\Z^*&amp;\Delta_0-1\end{smallmatrix}\bigr)</rh-m>; right-multiplying
+by <rh-m>\bigl(\begin{smallmatrix}0&amp;(Z^*)^{-1}\\Z^{-1}&amp;0\end{smallmatrix}\bigr)</rh-m> gives
+<rh-m>\bigl(\begin{smallmatrix}1_n&amp;(\Delta_0-1)(Z^*)^{-1}\\(\Delta_0-1)Z^{-1}&amp;1_n\end{smallmatrix}\bigr)</rh-m>,
+whose Schur complement is <rh-m>1_n-(\Delta_0-1)Z^{-1}(\Delta_0-1)(Z^*)^{-1}</rh-m>; since <rh-m>\Delta_0-1</rh-m> is
+<rh-m>-1</rh-m> in entry <rh-m>(\varrho,\varrho)</rh-m> and <rh-m>0</rh-m> elsewhere, this Schur complement is lower triangular
+with diagonal entries <rh-m>(1,\dots,1,1-|\xi(Z)|^2)</rh-m> (hence determinant <rh-m>\delta(Z)&gt;0</rh-m>), so <rh-m>(F\mid sF)</rh-m> is
+left-invertible. Witt extension yields <rh-m>g\in G_1</rh-m> with <rh-m>gF=F</rh-m> and <rh-m>g\gamma F=\gamma_ZF</rh-m>; factoring
+<rh-m>g,\gamma_Z^{-1}g\gamma\in\sU^0\mathsf{H}</rh-m> as <rh-m>gu(q)=\jmath(k^{-1})</rh-m> and
+<rh-m>\gamma_Z^{-1}g\gamma u(r)=\jmath(l^{-1})</rh-m> gives (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Open-cell chart, Jacobian, perturbation, and orthonormality.</strong> 
+Let <rh-m>c\colon\mathrm{skew}(\kappa)\to\U(\kappa)</rh-m> be the Cayley chart with Jacobian density
+<rh-m>\delta_c</rh-m> <a class="rhm-lib" data-ref="lib:B18.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-2" title="(B18.2): Classical">(B18.2)</a>, <rh-m>\Sigma_{k_0}\colon(\R\times\C^{\kappa\smallsetminus\{k_0\}})\times\mathrm{skew}(\kappa\smallsetminus\{k_0\})\xrightarrow{\sim}\mathrm{skew}(\kappa)</rh-m>
+split off column <rh-m>k_0</rh-m>, <rh-m>\tilde\theta:=\Sigma_{k_0}(\theta,0)</rh-m>, and
+<rh-m>\jmath_{\mathrm{sk}}\colon\mathfrak{u}(J_1)\xrightarrow{\sim}\mathrm{skew}(I_{\mathfrak{s}})</rh-m>
+be <rh-m>X\mapsto J_1X</rh-m>. Define the <em>open-cell chart</em>
+<rh-m>\Phi(Z,\theta,q,\eta,r):=u(q)\jmath(c(\tilde\theta))\gamma_Z(u(r)\jmath(c(\eta)))^{-1}</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-rp-cell" data-label="prop:rp-cell"><p class="rhm-statement-head"><strong>Proposition 9.3</strong> <span class="rhm-statement-title">(Chart Jacobian, perturbation, and orthonormality)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>\Phi</rh-m> is injective on the domain <rh-m>Z\in\Omega</rh-m>, and there exists a
+  measure-preserving <rh-m>\R</rh-m>-linear isomorphism <rh-m>e</rh-m> from the chart space onto <rh-m>\mathrm{skew}(I_{\mathfrak{s}})</rh-m>
+  such that at every <rh-m>p=(Z,\theta,q,\eta,r)</rh-m> (<rh-m>Z\in\Omega</rh-m>), <rh-m>\Phi</rh-m> is differentiable into <rh-m>G_1</rh-m>
+  and <rh-m>L_p=\Phi(p)^{-1}D\Phi(p)</rh-m> satisfies
+  <rh-m>|\det(e^{-1}\circ\jmath_{\mathrm{sk}}\circ L_p)|=\mathsf{g}(Z)^{k-1}\delta_c(\tilde\theta)\delta_c(\eta)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Perturbation:</em> If <rh-m>M\ge8n</rh-m>, <rh-m>\mathsf{g}(Z)\ge M^{-1}</rh-m>, <rh-m>|Z_{ab}|\le M^2</rh-m>
+  (<rh-m>\forall a,b</rh-m>), <rh-m>P\ge M^{9n}</rh-m>, and <rh-m>\|Z'-Z\|&lt;P^{-6}</rh-m>, then <rh-m>\mathsf{g}(Z')\ge\frac12\mathsf{g}(Z)</rh-m>
+  and <rh-m>Z'</rh-m> is <rh-m>P</rh-m>-bounded in <rh-m>\Omega</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Orthonormality:</em> For every Bessel system <rh-m>B</rh-m>, the coordinates of <rh-m>W_B^{\mathrm{full}}</rh-m>
+  are orthonormal in <rh-m>L^2(\sU\backslash G_1)</rh-m>:
+  <rh-m>\int_{\sU\backslash G_1}W_B^{\mathrm{full}}(y)_i\overline{W_B^{\mathrm{full}}(y)_j}\,d\bar\mu(y)=\delta_{ij}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-cell"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <em>Injectivity:</em> <rh-m>Z(\Phi(Z,\dots))=Z</rh-m> (Propositions <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a),
+<a class="rhm-ref" data-ref="prop:rp-section" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-section" title="Proposition 9.2: Explicit section and double-coset factorisation">9.2</a>(a)) fixes <rh-m>Z</rh-m>. Right-multiplying <rh-m>\Phi(p)=\Phi(p')</rh-m> by
+<rh-m>FZ^{-1}\Delta_{\delta(Z)^{-1/2}}</rh-m> kills the right factor and leaves
+<rh-m>u(q)\jmath(c(\tilde\theta))\gamma_ZFZ^{-1}\Delta_{\delta(Z)^{-1/2}}</rh-m>, whose columns determine
+<rh-m>u(q)D_0</rh-m> (hence <rh-m>q</rh-m>) and column <rh-m>k_0</rh-m> of <rh-m>c(\tilde\theta)</rh-m> (hence <rh-m>\theta</rh-m>, as <rh-m>\tilde\theta</rh-m>
+has zero complementary block). Cancelling the left factor leaves <rh-m>u(r)\jmath(c(\eta))</rh-m>, whose
+action on <rh-m>D_0</rh-m> and <rh-m>X_0\times X_0</rh-m> block recover <rh-m>r</rh-m> and <rh-m>\eta</rh-m>.</p>
+<p><em>Jacobian:</em> Reading the five parameter blocks of <rh-m>S\in\mathrm{skew}(I_{\mathfrak{s}})</rh-m>
+(with <rh-m>Z</rh-m>-slot <rh-m>(F')^*SF</rh-m>) defines a volume-preserving <rh-m>\R</rh-m>-linear isomorphism <rh-m>e^{-1}</rh-m>. Write
+<rh-m>\Phi(p)=F_{\mathrm{L}}(p)\gamma_ZF_{\mathrm{R}}(p)^{-1}</rh-m>. The logarithmic derivative of
+<rh-m>(q,\eta)\mapsto u(q)\jmath(c(\eta))</rh-m> lies in the tangent image <rh-m>\mathrm{tg}</rh-m> supported on
+<rh-m>W_0,D_0</rh-m> columns. With <rh-m>\Delta=\Delta_{\delta(Z)^{-1/2}}</rh-m>, put
+<rh-m>K=1+F((Z^{-1}\Delta-1)F^*+Y(Z^*,Z)\Delta(F')^*)</rh-m>, so <rh-m>|\det K|=|\det(Z^{-1}\Delta)|=\mathsf{g}(Z)^{-1/2}</rh-m>,
+<rh-m>\mathrm{tg}(v)(K-1)=0</rh-m>, and
+<rh-m>\gamma_ZK=1+F'(F-F')^*+F((Y(Z,Z^*)\Delta-1)F^*+(Z^*)^{-1}\Delta(F')^*)</rh-m>. Conjugating
+<rh-m>\mathrm{skew}(I_{\mathfrak{s}})</rh-m> by <rh-m>F_{\mathrm{R}}(p)K</rh-m> (cancelling the outer <rh-m>F_{\mathrm{R}}(p)</rh-m>
+of <rh-m>L_p</rh-m> and scaling real determinants by <rh-m>|\det K|^{2r}=\mathsf{g}(Z)^{-r}</rh-m>) makes
+<rh-m>e^{-1}\circ\jmath_{\mathrm{sk}}\circ(\cdot)</rh-m> block triangular across <rh-m>(Z,\theta,q,\eta,r)</rh-m>: the
+<rh-m>Z</rh-m>-block differentiates <rh-m>F^*J_1\gamma_ZF=Z</rh-m> and multiplies left/right by <rh-m>((Z^*)^{-1}\Delta)^*</rh-m>
+and <rh-m>Z^{-1}\Delta</rh-m> (real determinant <rh-m>\mathsf{g}(Z)^{-2n}</rh-m>), <rh-m>\theta,\eta</rh-m> contribute
+<rh-m>\delta_c(\tilde\theta),\delta_c(\eta)</rh-m>, and <rh-m>q,r</rh-m> are unimodular up to unitary conjugation by
+<rh-m>c(\tilde\theta),c(\eta)</rh-m>. Dividing by <rh-m>\mathsf{g}(Z)^{-r}</rh-m> leaves <rh-m>\mathsf{g}(Z)^{r-2n}=\mathsf{g}(Z)^{k-1}</rh-m>.</p>
+<p>(b) On the operator-norm ball <rh-m>B(Z,1)</rh-m> (<rh-m>P^{-6}\le\frac12</rh-m>), <rh-m>|Y_{ab}|\le M^2+1\le M^3</rh-m>, so every
+leading <rh-m>l\times l</rh-m> minor (<rh-m>l\le n</rh-m>) obeys <rh-m>|D_l(Y)^2|=|D_l(Y)|^2\le(n^2M^3)^{2l}\le M^{10n}</rh-m>.
+Applying <a class="rhm-lib" data-ref="lib:B18.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-1" title="(B18.1): Classical">(B18.1)</a> to holomorphic <rh-m>D_l^2</rh-m> (<rh-m>l=\varrho,n</rh-m>) along the complex line through <rh-m>Z,Z'</rh-m>
+and using <rh-m>\bigl||D_l(Z')|^2-|D_l(Z)|^2\bigr|\le|D_l(Z')^2-D_l(Z)^2|\le 2M^{10n}P^{-6}</rh-m> yields
+<rh-m>|\mathsf{g}(Z')-\mathsf{g}(Z)|\le4M^{10n}P^{-6}\le\frac12M^{-1}\le\frac12\mathsf{g}(Z)</rh-m>
+(<rh-m>P^6\ge M^{54n}</rh-m>), so <rh-m>\mathsf{g}(Z')\ge\frac12\mathsf{g}(Z)\ge(2M)^{-1}&gt;0</rh-m> and <rh-m>Z'\in\Omega</rh-m>.
+Then <rh-m>\|Z'\|\le n^2M^3\le M^5\le P</rh-m>, <rh-m>|\det Z'|\le M^{5n}</rh-m>, and
+<rh-m>|\det Z'|^2\delta(Z')=\mathsf{g}(Z')\ge(2M)^{-1}</rh-m> gives <rh-m>|\det Z'|^{-1}\le\sqrt{2M}</rh-m> and
+<rh-m>\delta(Z')^{-1/2}\le\sqrt{2M}|\det Z'|\le M^{6n}\le P</rh-m>; cofactors are <rh-m>\le(n^2M^3)^\varrho\le M^{5\varrho}</rh-m>,
+yielding <rh-m>\|(Z')^{-1}\|\le n^2M^{5\varrho}\sqrt{2M}\le M^{9n}\le P</rh-m>.</p>
+<p>(c) For <rh-m>W=W_B^{\mathrm{full}}</rh-m>, <rh-m>G_{ij}=\int_{\sU\backslash G_1}W(y)_i\overline{W(y)_j}\,d\bar\mu(y)</rh-m>
+converges (<rh-m>W\in L^1(\bar\mu)\cap L^\infty</rh-m>). Left translation by <rh-m>\jmath(h)</rh-m> (<rh-m>h\in\U(\kappa)</rh-m>)
+preserves <rh-m>\bar\mu</rh-m> <a class="rhm-lib" data-ref="lib:B17.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-2" title="(B17.2): Classical">(B17.2)</a> and acts on <rh-m>W</rh-m> by <rh-m>\mathrm{rep}(h)</rh-m>, so <rh-m>G</rh-m> commutes with
+<rh-m>\mathrm{rep}</rh-m>; irreducibility gives <rh-m>G=cI_I</rh-m>, and <rh-m>c|I|=\tr G=\|W\|_{\bar\mu}^2=|I|</rh-m> gives <rh-m>c=1</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

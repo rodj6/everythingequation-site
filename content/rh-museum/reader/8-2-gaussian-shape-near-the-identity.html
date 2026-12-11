@@ -1,0 +1,78 @@
+<div class="rhm-statement rhm-lemma" id="lem-ds-compress" data-label="lem:ds-compress"><p class="rhm-statement-head"><strong>Lemma 8.1</strong> <span class="rhm-statement-title">(Determinant compression)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P,Q\in M_n(\C)</rh-m> be orthogonal projections, <rh-m>X,Y\in M_n(\C)</rh-m>, and <rh-m>\delta,c\in\R</rh-m> satisfy
+<rh-m>\|X\|\le\delta\le\frac12</rh-m>, <rh-m>\tr([P,Q]Y)=0</rh-m>, <rh-m>\|[P,X]-Y\|\le\delta c</rh-m>, <rh-m>\|Y\|\le c</rh-m>, and
+<rh-m>\|Q-P\|\le c</rh-m>. Then <rh-m>\det(1+PX)=\exp(\tr(Q\lg X)-\frac14\tr(Y^2)+r)</rh-m> with <rh-m>|r|\le 30\,\delta c^2</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:ds-compress"><p class="rhm-proof-head"><em>Proof.</em></p><p>Here <rh-m>\delta,c\ge0</rh-m> and <rh-m>\|PX\|\le\delta\le\frac12</rh-m>, so <rh-m>1+sX,1+sPX</rh-m> are invertible (<rh-m>s\in[0,1]</rh-m>).
+Set <rh-m>P'=1-P</rh-m>, <rh-m>A=[P,X]</rh-m>, <rh-m>D=Q-P</rh-m>, <rh-m>W=(1+sX)^{-1}</rh-m>, <rh-m>V=(1+sPX)^{-1}</rh-m>, <rh-m>Z=W-1</rh-m>,
+<rh-m>N=WAW-A=ZAZ+ZA+AZ</rh-m>. By Jacobi’s formula, <rh-m>\det(1+PX)=\exp(\tr(Q\lg X)-\frac14\tr(Y^2)+r)</rh-m> with
+<rh-m>r=\int_0^1 E(s)\,ds</rh-m> and <rh-m>E(s)=\tr(VPX)-\tr(QWX)+\frac s2\tr(Y^2)=T_1-T_2-T_3-T_4</rh-m>, where
+<rh-d>\begin{aligned}T_1&amp;=\tr([P,Q](A-Y+N)),&amp; T_2&amp;=s\,\tr(PA((A+N)(V-1)+N)),\\
+T_3&amp;=\tr((1-2P)D^2WX),&amp; T_4&amp;=\tfrac s2\tr((A-Y)(A+Y)).\end{aligned}</rh-d>
+Indeed: (i) <rh-m>PX(1+sX)-(1+sPX)PX=sPA\,P'X</rh-m> gives <rh-m>VPX-PXW=sV(PA\,P')XW</rh-m>, so
+<rh-m>\tr(VPX)-\tr(PWX)=s\,\tr(PA\cdot P'WX\cdot V)</rh-m>;
+(ii) <rh-m>[P,W]=-sWAW</rh-m> gives <rh-m>[P,WX]=WAW</rh-m>, hence <rh-m>P'WAWP=-P'WXP</rh-m>, and splitting <rh-m>V=PV+P'V</rh-m> (<rh-m>P'V=P'</rh-m>,
+<rh-m>\tr(PA\cdot M\cdot P')=0</rh-m>) yields <rh-m>\tr(PA\cdot P'WX\cdot V)=-\tr(PA\cdot WAW\cdot V)</rh-m>;
+(iii) <rh-m>PAP=P'AP'=0</rh-m> gives <rh-m>\tr(PA^2)=\frac12\tr(A^2)</rh-m>, and <rh-m>WAW\cdot V=(A+N)(V-1)+N+A</rh-m> turns
+(i)–(ii) into <rh-m>\tr(VPX)-\tr(PWX)=-T_2-\frac s2\tr(A^2)</rh-m>;
+(iv) <rh-m>D^2P=PD^2,PDP=-PD^2,P'DP'=P'D^2</rh-m>, and <rh-m>PMP'+P'MP=[P,[P,M]]</rh-m> give <rh-m>D=(1-2P)D^2+[P,[P,Q]]</rh-m>,
+so <rh-m>\tr([P,B]K)=-\tr(B[P,K])</rh-m>, (ii), and <rh-m>\tr([P,Q]Y)=0</rh-m> yield
+<rh-m>\tr(DWX)=T_3-\tr([P,Q](WAW-Y))=T_3-T_1</rh-m>. Adding <rh-m>\tr(QWX)=\tr(PWX)+\tr(DWX)</rh-m> and
+<rh-m>\frac s2(\tr(Y^2)-\tr(A^2))=-T_4</rh-m> proves the identity. Since <rh-m>\|X\|,\|PX\|\le\delta\le\frac12</rh-m>,
+Neumann series give <rh-m>\|W\|_{\mathrm{op}},\|V\|_{\mathrm{op}}\le 2</rh-m> and <rh-m>\|Z\|,\|V-1\|,\|WX\|\le 2\delta</rh-m>;
+also <rh-m>\|A\|\le\|Y\|+\|A-Y\|\le\frac32 c</rh-m>, <rh-m>\|A+N\|=\|WAW\|\le 6c</rh-m>, <rh-m>\|N\|\le(4\delta^2+4\delta)\|A\|\le 9\delta c</rh-m>,
+<rh-m>\|[P,Q]\|=\|PDP'-P'DP\|\le\|D\|\le c</rh-m>, and <rh-m>\|1-2P\|_{\mathrm{op}}\le 1</rh-m>. By <rh-m>|\tr(MN)|\le\|M\|\,\|N\|</rh-m>,
+<rh-m>|T_1|\le 10\delta c^2</rh-m>, <rh-m>|T_2|\le\frac{63}{2}s\delta c^2</rh-m>, <rh-m>|T_3|\le 2\delta c^2</rh-m>, and
+<rh-m>|T_4|\le\frac54 s\delta c^2</rh-m>; integrating over <rh-m>s\in[0,1]</rh-m> yields <rh-m>|r|\le 29\delta c^2\le 30\,\delta c^2</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>For <rh-m>w\in\Z^n,X\in M_n(\C)</rh-m>, put <rh-m>\Gamma_w(X)=\sum_{i,j}|w_i-w_j|\,|X_{ij}|^2</rh-m>,
+<rh-m>P^w_t=P_{\{i:\,w_i\ge t\}}</rh-m>, <rh-m>\Delta^w_t=\Delta_{\{i:\,w_i\ge t\}}</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-ds-gauss" data-label="prop:ds-gauss"><p class="rhm-statement-head"><strong>Proposition 8.2</strong> <span class="rhm-statement-title">(Gaussian shape)</span></p><div class="rhm-statement-body"><p>There exists an absolute constant <rh-m>c_0&gt;0</rh-m> (explicitly <rh-m>c_0=10^{-12}</rh-m>) such that: if <rh-m>n\ne\emptyset</rh-m>, <rh-m>A,L\in\N</rh-m>, <rh-m>l\in\Z^n</rh-m>
+has large gap <rh-m>A</rh-m> with <rh-m>|l_a|\le L</rh-m>, <rh-m>g\in\U(J)</rh-m>, <rh-m>X=g-1</rh-m>, and <rh-m>\delta,T\in\R</rh-m> satisfy
+<rh-m>\|X\|\le\delta</rh-m>, <rh-m>T\ge\max(1,|n|^2,|n|^2\log(|n|+L+1))</rh-m>, and <rh-m>\delta T\le c_0</rh-m>, then
+<rh-m>\kappa:=\exp(-\frac14\Gamma_{-\mu}(X))\in(0,1]</rh-m> satisfies
+<rh-m>|\psi_l(g)\exp(-\tr(\diag(\Lambda)\lg X))-\kappa|\le\frac\kappa{10}+e^{-100T}</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:ds-gauss"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>N=|n|</rh-m>, <rh-m>E=\tr(\diag(\Lambda)\lg X)</rh-m>, <rh-m>q=\frac14\Gamma_{-\mu}(X)</rh-m>, and
+<rh-m>\xi=\|X\|\le\delta\le c_0\le10^{-3}</rh-m>.</p>
+<p><em>Step 1 (principal minors of <rh-m>y=(1-u)g(1-v)</rh-m>).</em> Put <rh-m>u=L_{-l}(X)</rh-m>, <rh-m>v=L_l(X)</rh-m>,
+<rh-m>y_0=(1-u)g</rh-m>, and <rh-m>y=y_0(1-v)</rh-m>; since <rh-m>u</rh-m> and <rh-m>v</rh-m> occupy disjoint off-diagonal block-diagonal
+entries of <rh-m>X</rh-m>, <rh-m>\|X-u\|,\|X-u-v\|\le\xi</rh-m>, giving <rh-m>\|y_0-1\|\le\xi+\xi^2\le 2\xi</rh-m> and
+<rh-m>\|y-1\|\le\xi(1+3\xi+\xi^2)\le 2\xi&lt;\frac12</rh-m>, so
+<rh-m>g,y_0,y</rh-m> and their adjoints are accretive. By (F1)(a) (<rh-m>a=1</rh-m>) and (F1)(b) on <rh-m>(u,g)</rh-m> and
+<rh-m>(v^*,y_0^*)</rh-m>, <rh-m>\psi_l(g)=\Xi_l(1,y)=c_\Lambda^{-1}\int_K|m_\Lambda(k)|^2m_{-\mu}(k^*yk)^{-1}\,dk</rh-m>.
+On any upper set <rh-m>p'</rh-m> (<rh-m>l_j&lt;l_i</rh-m> for <rh-m>i\in p',j\notin p'</rh-m>), <rh-m>u_{ij}=0=v_{jk}</rh-m> (<rh-m>i,k\in p',j\notin p'</rh-m>)
+and <rh-m>1-u,1-v</rh-m> are unitriangular under <rh-m>l</rh-m>, so <rh-m>\Delta_{p'}(y)=\Delta_{p'}(g)</rh-m> (<rh-m>\det y=\det g</rh-m>).</p>
+<p>For a lower set <rh-m>p\subset n</rh-m> (<rh-m>l_i&lt;l_j</rh-m> for <rh-m>i\in p,j\notin p</rh-m>) and <rh-m>k\in K</rh-m>, put <rh-m>P=P_p</rh-m>,
+<rh-m>P'=1-P</rh-m>, <rh-m>A=[P,X]</rh-m>, <rh-m>S=[P,u]+[P,v]=A^{\mathrm{bd}}</rh-m> (with <rh-m>\|[P,u]\|,\|[P,v]\|\le\|A\|</rh-m>), and <rh-m>Q=kPk^*</rh-m>. Then <rh-m>JAJ=2S-A</rh-m>,
+<rh-m>\tr(M(A-S))=0</rh-m> for <rh-m>M=M^{\mathrm{bd}}</rh-m>, <rh-m>[P,y-1]=(A-S)-H</rh-m> where
+<rh-m>H=[P,uX+Xv-uv-uXv]</rh-m> satisfies <rh-m>\|H\|\le(6\xi+3\xi^2)\|A\|\le 7\xi\|A\|</rh-m>, and
+<rh-m>\|P-Q\|=\|[P,k]\|</rh-m> with <rh-m>[Q,P]</rh-m> block-diagonal and
+<rh-m>\|[Q,y-1]-(A-S)\|\le\|H\|+2\|Q-P\|\,\|y-1\|\le 7\xi(\|A\|+\|[P,k]\|)</rh-m>. Applying Lemma <a class="rhm-ref" data-ref="lem:ds-compress" href="/riemann-hypothesis/reader/8-2-gaussian-shape-near-the-identity#lem-ds-compress" title="Lemma 8.1: Determinant compression">8.1</a> to
+<rh-m>(P',P',X,-A,\xi,\|A\|)</rh-m>, <rh-m>(P',P',y-1,-(A-S),4\xi,4\|A\|)</rh-m>, and
+<rh-m>(Q,P,y-1,A-S,4\xi,4(\|A\|+\|[P,k]\|))</rh-m> yields
+remainders <rh-m>|x_0|\le 30\xi\|A\|^2</rh-m>, <rh-m>|z_0|\le 1920\xi\|A\|^2</rh-m>, and
+<rh-m>|t_0|\le 1920\xi(\|A\|+\|[P,k]\|)^2\le 3840\xi(\|A\|^2+\|[P,k]\|^2)</rh-m>. Using
+<rh-m>\Delta_p(k^*yk)=\det(1+Q(y-1))</rh-m>, <rh-m>\det(1+P'(y-1))=\Delta_{n\smallsetminus p}(y)=\det(1+P'X)</rh-m>,
+and <rh-m>\exp\tr\lg(y-1)=\det g=\exp\tr\lg X</rh-m>, dividing the three exponentials gives
+<rh-m>\Delta_p(k^*yk)=\exp(\tr(P\lg X)+\frac14\|A\|^2+r)</rh-m> with <rh-m>r=t_0+z_0-x_0+\rho</rh-m>,
+<rh-m>\rho=\frac14\tr(A^2)-\frac12\tr((A-S)^2)-\frac14\|A\|^2</rh-m>. From <rh-m>g^*Jg=J</rh-m>, <rh-m>X^*=J(g^{-1}-1)J</rh-m>,
+so <rh-m>A^*=-[P,X^*]=J(g^{-1}Ag^{-1})J=J(A+N')J</rh-m> with <rh-m>\|N'\|\le(4\xi^2+4\xi)\|A\|\le 5\xi\|A\|</rh-m>. Since <rh-m>\tr(S(A-S))=0</rh-m>,
+<rh-m>\tr(A^2)=\tr(S^2)+\tr((A-S)^2)</rh-m> and <rh-m>\|A\|^2=\tr((A+N')(2S-A))=\tr(S^2)-\tr((A-S)^2)+\tr(N'(2S-A))</rh-m>,
+giving <rh-m>\rho=\frac14\tr(N'(A-2S))</rh-m> with <rh-m>|\rho|\le\frac54\xi\|A\|^2</rh-m> (as <rh-m>\|A-2S\|=\|JAJ\|=\|A\|</rh-m>) and hence
+<rh-m>|r|\le 5800\,\xi(\|A\|^2+\|[P,k]\|^2)\le 2\cdot10^5\xi(\|A\|^2+\|[P,k]\|^2)</rh-m>.</p>
+<p><em>Step 2 (weight minors and <rh-m>c_\Lambda</rh-m>).</em> For <rh-m>w\in\Z^n</rh-m> and <rh-m>a=\sum_j|w_j|</rh-m>, counting
+<rh-m>t\in(-a,a]</rh-m> gives <rh-m>\sum_t\|[P^w_t,Z]\|^2=\Gamma_w(Z)</rh-m> and <rh-m>\sum_t\tr(P^w_tZ)=\sum_i(w_i+a)Z_{ii}</rh-m>.
+On <rh-m>K</rh-m>, <rh-m>M_t:=1-P^w_t(1-k)P^w_t</rh-m> satisfies <rh-m>|\Delta^w_t(k)|^2=|\det M_t|^2\le\exp(\tr(M_t^*M_t)-N)</rh-m>
+(<rh-m>\lambda\le e^{\lambda-1}</rh-m> on eigenvalues of <rh-m>M_t^*M_t</rh-m>), and
+<rh-m>\tr(M_t^*M_t)-N=-\frac12\|[P^w_t,k]\|^2</rh-m>; multiplying over <rh-m>t</rh-m> gives
+<rh-m>|m_w(k)|^2\le\exp(-\frac12\Gamma_w(k))</rh-m>. Also (F2)(a) on <rh-m>K</rh-m> (<rh-m>r=1</rh-m>) and (F1)(c) give
+<rh-m>1\le(2000(N+L+1)^6)^{2N^2}\cdot4c_\Lambda</rh-m>, so
+<rh-m>-\log c_\Lambda\le\log 4+2N^2(\log 2000+6\log(N+L+1))\le C_1T</rh-m> with <rh-m>C_1=30</rh-m>.</p>
+<p>Applying Step 1 to <rh-m>p=n</rh-m> (<rh-m>\det(k^*yk)=\exp\tr\lg X\ne0</rh-m>) and <rh-m>p_t=\{i:-\mu_i\ge t\}</rh-m>
+(<rh-m>-a&lt;t\le a</rh-m>, <rh-m>a=\sum_j|\mu_j|</rh-m>; a lower set as <rh-m>\mu</rh-m> is order-preserving; denoting by <rh-m>x_t</rh-m> the Step 1 remainder <rh-m>r</rh-m> for <rh-m>p_t</rh-m>) and multiplying gives
+<rh-m>m_{-\mu}(k^*yk)=\exp(q-E-r_k)</rh-m> with <rh-m>r_k=\sum_i(\mu_i-\Lambda_i)(\lg X)_{ii}-\sum_t x_t</rh-m>. Since
+<rh-m>|\mu_i-\Lambda_i|\le N</rh-m>, <rh-m>\|\lg X\|\le2\delta</rh-m>, and
+<rh-m>\Gamma_{-\mu}(k)\le\Gamma_\Lambda(k)+2N\|k\|^2=\Gamma_\Lambda(k)+2N^2</rh-m>, we have
+<rh-m>|r_k|\le 2N^2\delta+2\cdot10^5\delta(4q+\Gamma_\Lambda(k)+2N^2)\le C_2\delta\Sigma</rh-m> with <rh-m>C_2=10^6</rh-m>,
+where <rh-m>\Sigma:=q+\frac12\Gamma_\Lambda(k)+N^2</rh-m>.</p>
+<p><em>Step 3 (pointwise bound).</em> Since <rh-m>c_\Lambda&gt;0</rh-m> by (F1)(d) and
+<rh-m>\psi_l(g)e^{-E}-\kappa=c_\Lambda^{-1}\int_K|m_\Lambda(k)|^2e^{-q}(e^{r_k}-1)\,dk</rh-m>, it suffices
+that <rh-m>|m_\Lambda(k)|^2e^{-q}|e^{r_k}-1|\le\frac1{10}|m_\Lambda(k)|^2e^{-q}+c_\Lambda e^{-100T}</rh-m>.
+For <rh-m>|r_k|&lt;\frac1{20}</rh-m> this is immediate (<rh-m>|e^{r_k}-1|\le2|r_k|</rh-m>). For <rh-m>|r_k|\ge\frac1{20}</rh-m>,
+<rh-m>c_0=10^{-12}\le\min(10^{-3},(40C_2(101+C_1))^{-1})</rh-m> gives
+<rh-m>\Sigma\ge\frac{T}{20C_2(\delta T)}\ge2(101+C_1)T</rh-m> and <rh-m>|r_k|\le C_2c_0\Sigma\le\frac12\Sigma</rh-m>;
+hence <rh-m>\frac12\Gamma_\Lambda(k)+q-|r_k|=\Sigma-N^2-|r_k|\ge\frac12\Sigma-T\ge(100+C_1)T\ge100T-\log c_\Lambda</rh-m>,
+and <rh-m>|m_\Lambda(k)|^2e^{-q}|e^{r_k}-1|\le\exp(-\frac12\Gamma_\Lambda(k)-q+|r_k|)\le c_\Lambda e^{-100T}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

@@ -1,0 +1,184 @@
+<p>Fix a prime <rh-m>N</rh-m> and finite places <rh-m>P</rh-m> of <rh-m>E</rh-m>. Say <rh-m>P</rh-m> is a <em>split level</em> for <rh-m>N</rh-m> if
+<rh-m>P\cap\bar P=\emptyset</rh-m>, <rh-m>\Nm w=N</rh-m> and <rh-m>v_w(N)=e^{-1}</rh-m> (<rh-m>w\in P</rh-m>), and <rh-m>N\in w\iff w\in P\cup\bar P</rh-m>. Put
+<rh-m>L_P=\prod_{w\in P}E_w</rh-m>, <rh-m>\cO_P=\prod_{w\in P}\cO_{E,w}</rh-m>, <rh-m>\mathrm{red}\colon\cO_P\to(\Z/N\Z)^P</rh-m>
+(<rh-m>\F_w\cong\Z/N\Z</rh-m>), <rh-m>\mathrm{res}_N(y)\in\A_{E,f}</rh-m> (<rh-m>\tilde y_w/N</rh-m> on <rh-m>P</rh-m>, <rh-m>0</rh-m> else), and
+<rh-m>\psi_N(y)=\psi_0(-\mathrm{res}_N(y))</rh-m>. For finite <rh-m>n</rh-m>, let <rh-m>e_\star\in((\Z/N\Z)^P)^{n\sqcup\{\star\}}</rh-m>
+be the <rh-m>\star</rh-m>-basis vector, <rh-m>d_{n,S}\in\GL_{n\sqcup\{\star\}}(L_P)</rh-m> (<rh-m>S\subset P</rh-m>) be <rh-m>\diag(1,\dots,1,N)</rh-m>
+on <rh-m>S</rh-m> and <rh-m>1</rh-m> off <rh-m>S</rh-m>, <rh-m>u_0=d_{n,P}^{-1}</rh-m>, and <rh-m>g\mapsto\tilde g</rh-m> a section of
+<rh-m>\mathrm{red}\colon\GL_n(\cO_P)\twoheadrightarrow\GL_n((\Z/N\Z)^P)</rh-m>. Over any commutative ring <rh-m>R</rh-m>, for
+<rh-m>y\in R^{n\sqcup\{\star\}}</rh-m> (<rh-m>y_\star\in R^\times</rh-m>), replacing column <rh-m>\star</rh-m> of <rh-m>I</rh-m> by <rh-m>y</rh-m> gives <rh-m>C</rh-m>
+(<rh-m>\det C=y_\star</rh-m>) and <rh-m>\kappa_y:=y_\star^{-1}CC^{\mathsf{T}}\in\GL_{n\sqcup\{\star\}}(R)</rh-m> (last row and
+column <rh-m>y</rh-m>). For a <rh-m>\C</rh-m>-representation <rh-m>\pi</rh-m> of <rh-m>\GL_{n\sqcup\{\star\}}(L_P)</rh-m>, define the
+<em>Gauss-sum Fourier operator</em>
+<rh-d>F_\pi=\pi(u_0)\sum_{\substack{y\in((\Z/N\Z)^P)^{n\sqcup\{\star\}}\\ y_\star\in((\Z/N\Z)^P)^\times}}\psi_N(y_\star)\pi(\tilde\kappa_y),</rh-d>
+<rh-m>M_n=\{g\in\GL_{n\sqcup\{\star\}}(\cO_P):\mathrm{red}(g)e_\star=e_\star\}</rh-m>
+(<em>mirabolic</em>), and <rh-m>\pi_{\mathrm{ram}}=\{\varphi\in\pi:\forall w\in P\,\exists x\in\cO_P^\times,\,
+\mathrm{red}(x)_v=1\,(v\ne w),\,\varphi\in\im(1-\pi(xI))\}</rh-m> (<em>ramified</em>).</p>
+<p>Write <rh-m>f^\sharp</rh-m> for the zero-extended pullback of <rh-m>f</rh-m> on <rh-m>M_{(n'\sqcup\{\star\})\times(n\sqcup\{\star\})}((\Z/N\Z)^P)</rh-m>
+to <rh-m>M(\cO_P)\subset M(L_P)</rh-m>. On <rh-m>M(\cO_P)</rh-m> (zero elsewhere), define <rh-m>\mathbf{e}_y</rh-m> (last row <rh-m>\equiv y</rh-m>;
+<rh-m>\mathbf{e}=\mathbf{e}_{e_\star}</rh-m>), <rh-m>\mathbf{b}_y</rh-m> (last col <rh-m>\equiv y</rh-m>; <rh-m>\mathbf{b}=\mathbf{b}_{e_\star}</rh-m>), and
+<rh-m>\mathbf{c}_y(S)=\psi_N(\mathrm{row}_\star(S)\cdot y)</rh-m> (<rh-m>\mathbf{c}=\mathbf{c}_{e_\star}</rh-m>). Block valuation
+checks give <rh-m>\mathbf{e}(u_0^{-1}Su_0)=\mathbf{b}(S)</rh-m> (conjugation by <rh-m>u_0</rh-m> scales off-diagonal row <rh-m>\star</rh-m>
+by <rh-m>N</rh-m> and col <rh-m>\star</rh-m> by <rh-m>N^{-1}</rh-m>). A bilinear <rh-m>L\colon\C^{M(L_P)}\to\Hom_\C(\pi,\pi')</rh-m> satisfies the
+<em>lift law</em> (<rh-m>\gamma\in\C</rh-m>) if: (L1) <rh-m>\pi'(b)L((S\mapsto f(\bar bS\bar a))^\sharp)\pi(a)=L(f^\sharp)</rh-m>
+(<rh-m>a,b\in\GL(\cO_P)</rh-m>); (L2) <rh-m>\pi'(u_0)L(\mathbf{e})\varphi=\gamma L(\mathbf{b})\pi(u_0)\varphi</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-gausslide" data-label="prop:gausslide"><p class="rhm-statement-head"><strong>Proposition 6.6</strong> <span class="rhm-statement-title">(Mirabolic invariance and Gauss-sum sliding through a chain)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P</rh-m> be a split level for <rh-m>N</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>If <rh-m>g\in M_n</rh-m> and <rh-m>T\in\End_\C(\pi)</rh-m> satisfies <rh-m>\pi(a)T\pi(b)\varphi=\varphi</rh-m> whenever
+  <rh-m>agb\in M_n</rh-m>, then <rh-m>T(F_\pi\varphi)=F_\pi\varphi</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>If <rh-m>(\pi,\pi',L,\gamma)</rh-m> satisfies the lift law and <rh-m>\varphi\in\pi_{\mathrm{ram}}</rh-m>, then
+  <rh-m>\pi'(u_0)L(\mathbf{c})\varphi=F_{\pi'}(L(\mathbf{b})\varphi)=\gamma L(\mathbf{b})(F_\pi\varphi)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Given composable lift laws <rh-m>(\pi_j,\pi_{j+1},L_j,\gamma_j)</rh-m> on <rh-m>\GL_{X_j\sqcup\{\star\}}(L_P)</rh-m>,
+  <rh-m>d_i\in\C</rh-m>, and <rh-m>\varphi\in(\pi_0)_{\mathrm{ram}}</rh-m>, the paired composition
+  <rh-m>\prod_{i=p-1}^0\big(d_i\,\pi_{2i+2}(u_0)\sum_y L_{2i+1}(\mathbf{c}_y)L_{2i}(\mathbf{b}_y)\big)</rh-m>
+  (over <rh-m>y\colon X_{2i+1}\sqcup\{\star\}\to(\Z/N\Z)^P</rh-m>) maps <rh-m>\varphi</rh-m> to
+  <rh-d>\Big(\prod_{i=0}^{p-1} d_i\,o_i\prod_{\ell=0}^{2i+1}\gamma_\ell\Big)\cdot
+  L_{2p-1}(\mathbf{b})\cdots L_0(\mathbf{b})\big(F_{\pi_0}^p\varphi\big),</rh-d>
+  where <rh-m>o_i=\#\{y\colon X_{2i+1}\sqcup\{\star\}\to(\Z/N\Z)^P:\forall w\in P,\,y(\cdot,w)\ne0\}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:gausslide"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Since <rh-m>g,g^{-1}\in M_n</rh-m> and <rh-m>\mathbf{e}(u_0^{-1}Su_0)=\mathbf{b}(S)</rh-m>, <rh-m>k:=u_0^{-1}gu_0\in\GL(\cO_P)</rh-m> has
+last row <rh-m>\equiv e_\star</rh-m>, so <rh-m>\bar k</rh-m> permutes <rh-m>\{y:y_\star\in((\Z/N\Z)^P)^\times\}</rh-m> fixing <rh-m>y_\star</rh-m>.
+For each <rh-m>y</rh-m>, <rh-m>a:=\tilde\kappa_{\bar ky}^{-1}k\tilde\kappa_y\in\GL(\cO_P)</rh-m> satisfies
+<rh-m>\bar a e_\star=\kappa_{\bar ky}^{-1}\bar ky=e_\star</rh-m>, hence <rh-m>a\in M_n</rh-m>. Writing
+<rh-m>(\tilde\kappa_{\bar ky}^{-1}u_0^{-1})\,g\,(u_0\tilde\kappa_y)=\tilde\kappa_{\bar ky}^{-1}k\tilde\kappa_y=a\in M_n</rh-m>
+(using <rh-m>g=u_0ku_0^{-1}</rh-m>), the hypothesis gives
+<rh-m>\pi(\tilde\kappa_{\bar ky}^{-1}u_0^{-1})T(\pi(u_0\tilde\kappa_y)\varphi)=\varphi</rh-m>, i.e. <rh-m>T(\pi(u_0\tilde\kappa_y)\varphi)=\pi(u_0\tilde\kappa_{\bar ky})\varphi</rh-m>; reindexing
+<rh-m>F_\pi</rh-m> by <rh-m>y\mapsto\bar ky</rh-m> yields <rh-m>T(F_\pi\varphi)=F_\pi\varphi</rh-m>.</p>
+<p>(b) If <rh-m>\varphi\in\pi_{\mathrm{ram}}</rh-m> and <rh-m>f</rh-m> is invariant under <rh-m>T\mapsto cT</rh-m> for every
+<rh-m>c\in((\Z/N\Z)^P)^\times</rh-m> with <rh-m>c_v=1</rh-m> (<rh-m>v\ne w</rh-m>), then <rh-m>L(f^\sharp)\varphi=0</rh-m>: writing
+<rh-m>\varphi=(1-\pi(xI))\psi</rh-m> (<rh-m>x\in\cO_P^\times</rh-m>, <rh-m>\mathrm{red}(x)_v=1</rh-m> for <rh-m>v\ne w</rh-m>), (L1) at <rh-m>(a,b)=(xI,1)</rh-m>
+gives <rh-m>L(f^\sharp)\pi(xI)\psi=L(f^\sharp)\psi</rh-m>. Applying this to
+<rh-m>\mathbf{c}=\sum_{t\in(\Z/N\Z)^P}\psi_N(t)\,\mathbf{1}[S_{\star\star}\equiv t]</rh-m> kills every <rh-m>t</rh-m> vanishing at
+some <rh-m>w\in P</rh-m>, restricting <rh-m>t</rh-m> to units. Splitting further by last column <rh-m>y</rh-m> gives
+<rh-m>\sum_{y:\,y_\star\text{ unit}}\psi_N(y_\star)L(\mathbf{b}_y)\varphi</rh-m> with
+<rh-m>L(\mathbf{b}_y)=\pi'(\tilde\kappa_y)L(\mathbf{b})</rh-m> by (L1), so applying <rh-m>\pi'(u_0)</rh-m> yields
+<rh-m>F_{\pi'}(L(\mathbf{b})\varphi)</rh-m>. Splitting instead by last row <rh-m>y</rh-m> gives
+<rh-m>L(\mathbf{e}_y)=L(\mathbf{e})\pi(\tilde\kappa_y)</rh-m>, and (L2) moves <rh-m>\pi'(u_0)</rh-m> past <rh-m>L(\mathbf{e})</rh-m> with
+factor <rh-m>\gamma</rh-m>, yielding <rh-m>\gamma L(\mathbf{b})(F_\pi\varphi)</rh-m>.</p>
+<p>(c) Induct on <rh-m>p</rh-m> (<rh-m>p=0</rh-m> trivial). Put <rh-m>B_q(\varphi,j)=L_{j-1}(\mathbf{b})\cdots L_0(\mathbf{b})(F_{\pi_0}^q\varphi)</rh-m>.
+Scalars commute with <rh-m>F_{\pi_0}</rh-m> and intertwine under (L1) via <rh-m>(a,b)=(x^{-1}I,xI)</rh-m>, so
+<rh-m>B_q(\varphi,j)\in(\pi_j)_{\mathrm{ram}}</rh-m>. At <rh-m>p=q+1</rh-m>, any <rh-m>y</rh-m> vanishing identically at some <rh-m>w\in P</rh-m> is
+killed in <rh-m>L_{2q}(\mathbf{b}_y)B_q(\varphi,2q)</rh-m> by ramification vanishing; for each of the <rh-m>o_q</rh-m> nowhere-zero
+<rh-m>y</rh-m>, pick <rh-m>k\in\GL_{X_{2q+1}\sqcup\{\star\}}((\Z/N\Z)^P)</rh-m> with <rh-m>ke_\star=y</rh-m> and apply (L1) to <rh-m>(\tilde k,1)</rh-m>
+on <rh-m>L_{2q+1}</rh-m> and <rh-m>(1,\tilde k)</rh-m> on <rh-m>L_{2q}</rh-m>, equating every surviving term to
+<rh-m>L_{2q+1}(\mathbf{c})L_{2q}(\mathbf{b})B_q(\varphi,2q)</rh-m>. Applying (b) to <rh-m>\pi_{2q+2}(u_0)L_{2q+1}(\mathbf{c})</rh-m>
+and <rh-m>2q+1</rh-m> more times to slide <rh-m>F</rh-m> back to <rh-m>\pi_0</rh-m> accumulates <rh-m>\prod_{\ell=0}^{2q+1}\gamma_\ell</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Chains of definite theta kernels and joint invariance.</strong> 
+For definite theta kernels <rh-m>k_j=(\omega_j,\mathcal{J}_j)</rh-m> (with finite data spaces <rh-m>S_j</rh-m>, smooth actions
+<rh-m>\omega_j</rh-m> of <rh-m>G_f(E,n_j)\times G_f(E,n_{j+1})</rh-m> on <rh-m>S_j</rh-m>, jet-matrix maps
+<rh-m>\mathcal{J}_j\colon S_j\to\Hom_\C(\C^{I_{\mathrm{W}}(n_j,\kappa)},\C^{I_{\mathrm{W}}(n_{j+1},\kappa)})</rh-m>,
+and lifts <rh-m>\Lambda_j(\Phi)\colon\mathcal{A}^{\mathrm{alg}}(n_j;\kappa,e_j)\to\mathcal{A}^{\mathrm{alg}}(n_{j+1};\kappa,e_{j+1})</rh-m>,
+<rh-m>(\Lambda_j(\Phi)\varphi)(h):=\mathcal{I}_{\mathrm{cl}}(\Gamma_f,K_j,g\mapsto\mathcal{J}_j(\omega_j(g,h)\Phi)\varphi(g))</rh-m>)
+at levels <rh-m>K_j\le\U(I_{n_j})(\A_{E,f})</rh-m>, put
+<rh-m>\mathsf{C}_k(\Phi,j):=\Lambda_{j-1}(\Phi_{j-1})\circ\cdots\circ\Lambda_0(\Phi_0)</rh-m>, and for
+paired data <rh-m>t_i\in S_{2i}\otimes S_{2i+1}</rh-m> put
+<rh-m>\mathsf{C}_{2,k}(t,p):=\Lambda_{2,p-1}(t_{p-1})\circ\cdots\circ\Lambda_{2,0}(t_0)</rh-m> (paired lifts) and
+<rh-m>\omega^{(2)}_k(a)_i:=\omega_{2i}(a_{2i},a_{2i+1})\otimes\omega_{2i+1}(a_{2i+1},a_{2i+2})</rh-m>. Induction
+from <rh-m>\Lambda_j(\omega_j(a_j,a_{j+1})\Phi_j)(a_j\cdot\psi)=a_{j+1}\cdot(\Lambda_j(\Phi_j)\psi)</rh-m>
+gives equivariance: (E1) for <rh-m>K_0</rh-m>-invariant <rh-m>\varphi</rh-m> and <rh-m>a_j\in K_j</rh-m>,
+<rh-m>\mathsf{C}_k(j\mapsto\omega_j(a_j,a_{j+1})\Phi_j,m)\varphi=a_m\cdot\mathsf{C}_k(\Phi,m)\varphi</rh-m>;
+(E2) for any <rh-m>a_j\in\U(I_{n_j})(\A_{E,f})</rh-m>,
+<rh-m>\mathsf{C}_{2,k}(\omega^{(2)}_k(a)t,p)(a_0\cdot\varphi)=a_{2p}\cdot\mathsf{C}_{2,k}(t,p)\varphi</rh-m>.
+Write <rh-m>W_\kappa(n):=I_{\mathrm{W}}(n,\kappa)</rh-m>. A triple
+<rh-m>(s,L,\Phi)</rh-m> (finite <rh-m>s</rh-m>, linear <rh-m>L_x\colon\C^{W_\kappa(n_m)}\to M</rh-m>, data <rh-m>\Phi_x=(\Phi_{x,j})</rh-m>) is
+<em>jointly invariant</em> of length <rh-m>m</rh-m> if for every tuple <rh-m>a_j\in K_j</rh-m> with <rh-m>a_j=1</rh-m> (<rh-m>j\ge m</rh-m>) and linear
+<rh-m>\beta\colon\bigotimes_{j&lt;m}S_j\to\C^{W_\kappa(n_m)}</rh-m>,
+<rh-m>\sum_{x\in s}L_x(\beta(\bigotimes_{j&lt;m}\omega_j(a_j,a_{j+1})\Phi_{x,j}))=\sum_{x\in s}L_x(\beta(\bigotimes_{j&lt;m}\Phi_{x,j}))</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-jointinv" data-label="prop:jointinv"><p class="rhm-statement-head"><strong>Proposition 6.7</strong> <span class="rhm-statement-title">(Jointly invariant chains as plain class sums)</span></p><div class="rhm-statement-body"><p>Let <rh-m>(s,L,\Phi)</rh-m> be jointly invariant of length <rh-m>m</rh-m>, let each <rh-m>K_j</rh-m> (<rh-m>j&lt;m</rh-m>) have trivial rational
+stabilisers (<rh-m>\Gamma_{n_j}\cap gK_jg^{-1}=\{1\}</rh-m>), and let <rh-m>\varphi</rh-m> be <rh-m>K_0</rh-m>-invariant. Suppose predicates
+<rh-m>P_j(g,v)</rh-m> (<rh-m>0\le j\le m</rh-m>) satisfy <rh-m>P_0(g,\varphi(g))</rh-m> (<rh-m>\forall g</rh-m>) and
+<rh-m>P_j(g,v)\implies P_{j+1}(h,\mathcal{J}_j(\omega_j(g,h)\Phi_{x,j})v)</rh-m> (<rh-m>\forall x\in s,j&lt;m,g,h,v</rh-m>),
+and <rh-m>A\subset M</rh-m> contains <rh-m>\sum_{x\in s}L_x(\beta(\bigotimes_{j&lt;m}\Phi_{x,j}))</rh-m> whenever <rh-m>\beta</rh-m> is linear
+and <rh-m>P_m(h,\beta(\bigotimes_{j&lt;m}\Phi_{x,j}))</rh-m> holds for all <rh-m>x\in s</rh-m>. Then
+<rh-m>\sum_{x\in s}L_x\big((\mathsf{C}_k(\Phi_x,m)\varphi)(h)\big)</rh-m> is a sum of
+<rh-m>\prod_{j=0}^{m-1}\#\mathrm{Cl}(K_j)</rh-m> elements of <rh-m>A</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:jointinv"><p class="rhm-proof-head"><em>Proof.</em></p><p>Induct on <rh-m>m</rh-m> (<rh-m>m=0</rh-m>: take <rh-m>\beta(\cdot)=\varphi(h)</rh-m>). For <rh-m>m=j+1</rh-m>, the outer lift at <rh-m>h</rh-m> is
+<rh-m>\sum_{c\in\mathrm{Cl}(K_j)}\sum_{x\in s}L_x(\mathcal{J}_j(\omega_j(g_c,h)\Phi_{x,j})(\mathsf{C}_k(\Phi_x,j)\varphi)(g_c))</rh-m>
+(each class has weight <rh-m>1</rh-m> by trivial stabilisers, and the inner sum is right-<rh-m>K_j</rh-m>-invariant in <rh-m>g_c</rh-m> by
+(E1) and joint invariance at slot <rh-m>j</rh-m>). For each <rh-m>g_c</rh-m>,
+<rh-m>L'_x:=L_x\circ\mathcal{J}_j(\omega_j(g_c,h)\Phi_{x,j})</rh-m> preserves length-<rh-m>j</rh-m> joint invariance
+and satisfies the induction hypotheses via
+<rh-m>T_{g_c,\beta}(\Phi'\otimes\Phi_j)=\mathcal{J}_j(\omega_j(g_c,h)\Phi_j)\beta(\Phi')</rh-m>; summing
+over <rh-m>\mathrm{Cl}(K_j)</rh-m> finishes the induction.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Adelic split-level realization and <rh-m>\tau_{S,N}</rh-m>.</strong> 
+For a split level <rh-m>P</rh-m> for <rh-m>N</rh-m>, let <rh-m>j_P\colon\GL_n(L_P)\hookrightarrow\U(I_n)(\A_{E,f})</rh-m> put <rh-m>g_w</rh-m> at
+<rh-m>w\in P</rh-m>, <rh-m>(g_w^*)^{-1}</rh-m> at <rh-m>\bar w</rh-m>, and <rh-m>1</rh-m> elsewhere. For a Hecke character <rh-m>\chi</rh-m> of <rh-m>\A_E^\times/E^\times</rh-m>
+and <rh-m>k\in\N</rh-m>, put <rh-m>\chi_{P,k}(g):=\prod_{w\in P}\chi_w(\det g_w)|\det g_w|_w^{-k/2}\in\C^\times</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-split-schrod" data-label="prop:split-schrod"><p class="rhm-statement-head"><strong>Proposition 6.8</strong> <span class="rhm-statement-title">(Split-place Schrödinger action (S1)–(S2))</span></p><div class="rhm-statement-body"><p>Let <rh-m>a,b\in\mathcal{X}_{\mathrm{aut}}(E)</rh-m>, <rh-m>n,n'</rh-m> be finite sets, and <rh-m>P</rh-m> a split level for <rh-m>N</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(S1)</span> <div class="rhm-item-body"><p>For all <rh-m>\nu,\nu'\in\U(1)(\A_{E,f})</rh-m>,
+  <rh-d>\omega_{a,b,f}(\underline{\nu},\underline{\nu}')
+  =\chi^{\mathrm{pr}}_{a,b}((1,\underline{\nu}),(1,\underline{\nu}'))\,\omega_{1,1,f}(1,\underline{\nu'/\nu})
+  =\frac{a((\nu')^{|n'|})}{b(\nu^{|n|})}\,\omega_{1,1,f}(1,\underline{\nu'/\nu}).</rh-d></p></div></li><li><span class="rhm-item-label">(S2)</span> <div class="rhm-item-body"><p>For all <rh-m>g\in\GL_n(L_P)</rh-m>, <rh-m>k\in\GL_{n'}(L_P)</rh-m>, Schwartz–Bruhat <rh-m>f^\sharp</rh-m> on
+  <rh-m>M_{n'\times n}(L_P)</rh-m>, and <rh-m>v\in\cW_f(\Hom(I_n,I_{n'}))</rh-m>, writing <rh-m>\chi^a:=\chi_{a,|n|}</rh-m> and
+  <rh-m>\chi^b:=\chi_{b,|n'|}</rh-m>,
+  <rh-d>\begin{aligned}\omega_{a,b,f}\big(j_P(g),j_P(k)\big)\,\mathrm{nm}_P(f^\sharp)v
+  &amp;=\frac{\chi^a_{P,|n|}(k)}{\chi^b_{P,|n'|}(g)}\,\mathrm{nm}_P\big(S\mapsto f^\sharp(k^{-1}Sg)\big)v\\
+  &amp;=\Big(\prod_{w\in P}\frac{a^{\mathrm{BC}}_w(\det k_w)\,\upsilon_w(\det k_w)^{-|n|}\,|\det k_w|_w^{-|n|/2}}{b^{\mathrm{BC}}_w(\det g_w)\,\upsilon_w(\det g_w)^{-|n'|}\,|\det g_w|_w^{-|n'|/2}}\Big)\\
+  &amp;\qquad\times\mathrm{nm}_P\big(S\mapsto f^\sharp(k^{-1}Sg)\big)v.\end{aligned}</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:split-schrod"><p class="rhm-proof-head"><em>Proof.</em></p><p>(S1) On matrices <rh-m>X\in M_{n'\times n}(\A_{E,f})</rh-m>, <rh-m>\mathrm{on}(\underline{\nu},\underline{\nu}')(X)=\underline{\nu'}X\underline{\nu}^{-1}=(\nu'/\nu)X=\mathrm{on}(1,\underline{\nu'/\nu})(X)</rh-m>; multiplying by <rh-m>\chi^{\mathrm{pr}}_{a,b}((1,\underline{\nu}),(1,\underline{\nu}'))=a(\det\underline{\nu}')b(\det\underline{\nu})^{-1}=a((\nu')^{|n'|})/b(\nu^{|n|})</rh-m> gives (S1).</p>
+<p>(S2) We prove this in four steps.
+<em>Step 1:</em> On any Hermitian space <rh-m>V</rh-m> of rank <rh-m>m</rh-m> and conjugate-disjoint <rh-m>S\subset\Omega_{E,f}</rh-m>, for any
+<rh-m>h=(1,h_f)\in G(V)</rh-m> and <rh-m>f\in\cS(V)</rh-m>, put <rh-m>u:=\omega(h)\mathrm{nm}_S(\mathbf{1}_{I_S(m)}(h_f\cdot))f</rh-m>.
+Heisenberg conjugation <rh-m>\omega(h)\varrho(x)\omega(h)^{-1}=\varrho(hx)</rh-m> and the Schrödinger intertwining of
+<rh-m>\mathrm{nm}_S</rh-m> give <rh-m>\pr_S u=u</rh-m> and <rh-m>\omega(h)\mathrm{nm}_S(\Psi)f=\mathrm{nm}_S(\Psi(h_f^{-1}\cdot))u</rh-m>
+for every Schwartz–Bruhat <rh-m>\Psi</rh-m> on <rh-m>S</rh-m>.
+<em>Step 2:</em> Suppose <rh-m>h_f</rh-m> is supported on <rh-m>S\cup\bar S</rh-m>, with <rh-m>S</rh-m>-component <rh-m>a_S\in\GL_m(\A_{E,f})</rh-m> (so
+<rh-m>h_{f,\bar w}=(a_{S,w}^{\mathsf{H}})^{-1}</rh-m> for <rh-m>w\in S</rh-m>). For every <rh-m>f'\in\cS(V)</rh-m>, the <rh-m>L^2_S</rh-m>-isometry of
+<rh-m>\mathrm{nm}_S</rh-m> gives
+<rh-d>\begin{aligned}\langle\pr_S f',\,\pr_S(\omega(h_f^{-1})u)\rangle
+&amp;=\langle\mathrm{nm}_S(\mathbf{1}_{I_S})f',\,\mathrm{nm}_S(\mathbf{1}_{I_S}(h_f\cdot))f\rangle\\
+&amp;=\langle\mathbf{1}_{I_S},\,\mathbf{1}_{I_S}(h_f\cdot)\rangle_{L^2_S}\,\langle\pr_S f',\pr_S f\rangle
+=|\Delta_f(a_S)|^{-2}\langle\pr_S f',\pr_S f\rangle,\end{aligned}</rh-d>
+since <rh-m>\operatorname{vol}(\Ohat_S^m\cap a_S^{-1}\Ohat_S^m)=|\det u_S|_S=|\Delta_f(a_S)|^{-2}</rh-m>. Thus
+<rh-m>\pr_S(\omega(h_f^{-1})u)=|\Delta_f(a_S)|^{-2}\pr_S f</rh-m>. On the other hand, since <rh-m>\pr_S u=u</rh-m>, the local
+projection law gives <rh-m>\pr_S(\omega(h_f^{-1})u)=\Delta_f(h_f)^{-1}u</rh-m>. At each <rh-m>w\in S</rh-m>, picking
+<rh-m>u_w\Ohat_w^m=L_{a_{S,w}}=\Ohat_w^m\cap a_{S,w}^{-1}\Ohat_w^m</rh-m> and <rh-m>u_{\bar w}\Ohat_{\bar w}^m=L_{h_{f,\bar w}}
+=\Ohat_{\bar w}^m\cap a_{S,w}^{\mathsf{H}}\Ohat_{\bar w}^m</rh-m> (since <rh-m>h_{f,\bar w}^{-1}=a_{S,w}^{\mathsf{H}}</rh-m>),
+duality under the pairing <rh-m>(x,y)\mapsto x^{\mathsf{T}}\bar y</rh-m> between <rh-m>E_{\bar w}^m</rh-m> and <rh-m>E_w^m</rh-m> gives
+<rh-m>(u_w^{\mathsf{H}})^{-1}\Ohat_{\bar w}^m=\Ohat_{\bar w}^m+a_{S,w}^{\mathsf{H}}\Ohat_{\bar w}^m</rh-m>. The split exact
+sequence of free <rh-m>\Ohat_{\bar w}</rh-m>-modules
+<rh-d>0\longrightarrow L_{h_{f,\bar w}}\xrightarrow{\;v\mapsto(v,-v)\;}\Ohat_{\bar w}^m\oplus a_{S,w}^{\mathsf{H}}\Ohat_{\bar w}^m
+\xrightarrow{\;(v_1,v_2)\mapsto v_1+v_2\;}(u_w^{\mathsf{H}})^{-1}\Ohat_{\bar w}^m\longrightarrow 0</rh-d>
+yields, on determinant <rh-m>\Ohat_{\bar w}</rh-m>-ideals,
+<rh-m>(\det u_{\bar w})\,\overline{\det u_w}^{-1}\Ohat_{\bar w}=\overline{\det(a_{S,w})}\,\Ohat_{\bar w}</rh-m>, i.e. <rh-m>\det(u_{\bar w})\in\overline{\det(a_{S,w})\det(u_w)}\,\Ohat_{\bar w}^\times</rh-m>. Since
+<rh-m>\chi_{\mathrm{fin},\bar w}(\bar z)=\overline{\chi_{\mathrm{fin},w}(z)}</rh-m> on <rh-m>E_w^\times</rh-m>, we obtain
+<rh-m>\chi_{\mathrm{fin},w}(\det u_w)\chi_{\mathrm{fin},\bar w}(\det u_{\bar w})
+=|\Delta_f(a_{S,w})|^2\,\overline{\chi_{\mathrm{fin},w}(\det a_{S,w})}</rh-m> at each <rh-m>w\in S</rh-m>, and taking the product
+over <rh-m>w\in S</rh-m> gives <rh-m>\Delta_f(h_f)=|\Delta_f(a_S)|^2\,\overline{\chi_{\mathrm{fin}}(\det a_S)}</rh-m>. Multiplying by <rh-m>\Delta_f(h_f)</rh-m>
+cancels <rh-m>|\Delta_f(a_S)|^2</rh-m> and yields
+<rh-m>u=\overline{\chi_{\mathrm{fin}}(\det a_S)}\,\pr_S f=\upsilon_f(\det a_S)^{-1}|\det a_S|_f^{-1/2}\pr_S f</rh-m>.
+<em>Step 3:</em> Apply Steps 1–2 on <rh-m>V=\Hom(I_n,I_{n'})</rh-m> to <rh-m>h_f=\mathrm{on}(g',k')_f</rh-m> supported on <rh-m>S\cup\bar S</rh-m>,
+where <rh-m>a_S</rh-m> acts by <rh-m>X\mapsto k'_S X (g'_S)^{-1}</rh-m> (so <rh-m>h_f^{-1}X=(k')^{-1}Xg'</rh-m> and
+<rh-m>\det a_S=(\det k'_S)^{|n|}(\det g'_S)^{-|n'|}</rh-m>). Since <rh-m>g',k'</rh-m> are supported on <rh-m>S\cup\bar S</rh-m>,
+<rh-m>\det k'=(\det k'_S)/\overline{\det k'_S}</rh-m> gives <rh-m>a(\det k')=a^{\mathrm{BC}}(\det k'_S)</rh-m> and similarly
+<rh-m>b(\det g')=b^{\mathrm{BC}}(\det g'_S)</rh-m>. Multiplying <rh-m>\chi^{\mathrm{pr}}_{a,b}(g',k')</rh-m> by
+<rh-m>\upsilon_f(\det a_S)^{-1}|\det a_S|_f^{-1/2}</rh-m> produces
+<rh-m>\chi_{a,|n|}(\det k'_S)|\det k'_S|_f^{-|n|/2}\cdot\chi_{b,|n'|}(\det g'_S)^{-1}|\det g'_S|_f^{|n'|/2}</rh-m>.
+<em>Step 4:</em> Specialising to <rh-m>S=P</rh-m> and <rh-m>(g',k')=(j_P(g),j_P(k))</rh-m> factors the idele evaluation as the product
+over <rh-m>w\in P</rh-m>, yielding (S2).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Further immediate properties of split levels:
+(S3) if <rh-m>a^{\mathrm{BC}}</rh-m> is unramified on <rh-m>P</rh-m>, then <rh-m>(\chi_{a,i})_{P,k}(g)=1</rh-m> for
+<rh-m>g\in\GL_n(\cO_P)</rh-m>; for any <rh-m>N</rh-m>-adic place <rh-m>\iota\colon\C\to\C_N</rh-m>, any ranks <rh-m>n,n'</rh-m>, <rh-m>k\le k'</rh-m>, and
+<rh-m>S\subset P</rh-m>, since <rh-m>\det d_{n,S}=\det d_{n',S}</rh-m> (equal to <rh-m>N</rh-m> on <rh-m>S</rh-m> and <rh-m>1</rh-m> off <rh-m>S</rh-m>, independent of
+<rh-m>n,n'</rh-m>) has <rh-m>|\det d_{n,S}|_w^{-1}=N</rh-m> on <rh-m>S</rh-m> and <rh-m>1</rh-m> off <rh-m>S</rh-m>, we have
+<rh-m>\chi_{P,k'}(d_{n,S})=N^{\frac12(k'-k)|S|}\chi_{P,k}(d_{n',S})</rh-m> and hence
+<rh-m>|\iota(\chi_{P,k'}(d_{n,S}))|_N=N^{-\frac12(k'-k)|S|}|\iota(\chi_{P,k}(d_{n',S}))|_N\le|\iota(\chi_{P,k}(d_{n',S}))|_N</rh-m>
+(as <rh-m>|N|_N=N^{-1}\le1</rh-m>);
+(S4) every <rh-m>z\in\A_{E,f}</rh-m> admits an element <rh-m>b\in(\Z/N\Z)^P</rh-m> (unique whenever <rh-m>\mathbf{1}_P Nz\in\Ohat_E</rh-m>) with
+<rh-m>\mathbf{1}_P(z-\mathrm{res}_N(y))\in\Ohat_E\iff(\mathbf{1}_P Nz\in\Ohat_E\text{ and }y=b)</rh-m>.
+For finite <rh-m>n,n',m</rh-m> and split level <rh-m>S</rh-m> for <rh-m>N</rh-m>, define <rh-m>\tau_{S,N}</rh-m> on
+<rh-m>\cW_f(\Hom(I_{n\sqcup\{\star\}},I_{n'}))\otimes\cW_f(\Hom(I_{n'},I_{m\sqcup\{\star\}}))</rh-m> by
+<rh-d>\tau_{S,N}:=\sum_{y\colon n'\to(\Z/N\Z)^S}\varrho_f\big((i,j)\mapsto-\mathbf{1}_{j=\star}\mathrm{res}_N(y_i)\big)
+\otimes\varrho_f\big((i,j)\mapsto-\mathbf{1}_{i=\star}\overline{\mathrm{res}_N(y_j)}\big).</rh-d></p><div class="rhm-statement rhm-proposition" id="prop-tauname" data-label="prop:tauname"><p class="rhm-statement-head"><strong>Proposition 6.9</strong> <span class="rhm-statement-title">(Rewriting <rh-m>\tau_{S,N}</rh-m> as named operators at <rh-m>P</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P,S</rh-m> be split levels for <rh-m>N</rh-m> with <rh-m>P\cup\bar P=S\cup\bar S</rh-m>. Then for all
+<rh-m>v\in\cW_f(\Hom(I_{n\sqcup\{\star\}},I_{n'}))</rh-m> and <rh-m>v'\in\cW_f(\Hom(I_{n'},I_{m\sqcup\{\star\}}))</rh-m>,
+<rh-d>\tau_{S,N}(\pr_S v\otimes\pr_S v')
+=\sum_{z\colon n'\to(\Z/N\Z)^P}
+\mathrm{nm}_P\big(T\mapsto\mathbf{b}_z(Td_{n,P\cap S})\big)v
+\otimes\mathrm{nm}_P\big(R\mapsto\mathbf{c}_z(d_{m,P\smallsetminus S}R)\big)v'.</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:tauname"><p class="rhm-proof-head"><em>Proof.</em></p><p>Put <rh-m>j=\mathrm{idem}(P)</rh-m>, <rh-m>\varepsilon=\mathrm{idem}(S)</rh-m> (<rh-m>\varepsilon\bar\varepsilon=0</rh-m>,
+<rh-m>j+\bar j=\varepsilon+\bar\varepsilon</rh-m>); for <rh-m>y\colon S\to\Z/N\Z</rh-m>, <rh-m>x=\mathrm{res}_N(y)</rh-m> satisfies
+<rh-m>(j+\bar j)x=x</rh-m>, <rh-m>(j+\bar j)\bar x=\bar x</rh-m>, <rh-m>\bar xx=0</rh-m>. Since <rh-m>P\cup\bar P=S\cup\bar S</rh-m>,
+<rh-m>\pr_S=\pr_P=\mathrm{nm}_P(\mathbf{1}_{\mathrm{int}})</rh-m>, so by linearity it suffices to compare Schwartz–Bruhat
+kernels at <rh-m>(T,R)</rh-m>. Put <rh-m>p_0=1+\varepsilon(N-1)</rh-m> (equal to <rh-m>N</rh-m> on <rh-m>P\cap S</rh-m> and <rh-m>1</rh-m> on <rh-m>P\smallsetminus S</rh-m>,
+while <rh-m>N+1-p_0</rh-m> is <rh-m>1</rh-m> on <rh-m>P\cap S</rh-m> and <rh-m>N</rh-m> on <rh-m>P\smallsetminus S</rh-m>), so
+<rh-m>d_{n,P\cap S}=\diag(1,\dots,1,p_0)</rh-m> and <rh-m>d_{m,P\smallsetminus S}=\diag(1,\dots,1,N+1-p_0)</rh-m> on <rh-m>P</rh-m>. For
+<rh-m>t,s\in\A_{E,f}</rh-m>, setting <rh-m>u=jt+\overline{js}</rh-m> (checking <rh-m>w\in P\cap S</rh-m> and <rh-m>w\in P\smallsetminus S</rh-m>), (S4) on
+<rh-m>S</rh-m> gives an element <rh-m>b\in(\Z/N\Z)^S</rh-m> with
+<rh-m>j(t-\mathrm{res}_N(y)),\,j(s-\overline{\mathrm{res}_N(y)})\in\Ohat_E\iff jtp_0,\,j(N+1-p_0)s\in\Ohat_E</rh-m>
+and <rh-m>y=b</rh-m>. Applying this to <rh-m>t=T_{i\star},s=R_{\star i}</rh-m> collapses the left-hand sum to <rh-m>y=b</rh-m> on the exact
+support of the right-hand side (which lives at <rh-m>z_i=\mathrm{red}_P(T_{i\star}p_0)</rh-m>). On this support, the
+right-hand phase is <rh-m>\psi_N(c)=\psi_0(-\mathrm{res}_N(c))</rh-m> with
+<rh-m>c=\sum_i\mathrm{red}_P((N+1-p_0)R_{\star i})\,\mathrm{red}_P(T_{i\star}p_0)=\mathrm{red}_P(N\sum_i R_{\star i}T_{i\star})</rh-m>
+(as <rh-m>p_0(N+1-p_0)=N</rh-m> on <rh-m>P</rh-m>), so <rh-m>j(\sum_i R_{\star i}T_{i\star}-\mathrm{res}_N(c))\in\Ohat_E</rh-m>. The
+left-hand Schrödinger phase is <rh-m>\psi_0(-j\sum_i(R_{\star i}\mathrm{res}_N(b_i)+\overline{\mathrm{res}_N(b_i)}T_{i\star}))</rh-m>.
+Since <rh-m>\overline{\mathrm{res}_N(b_i)}\mathrm{res}_N(b_i)=0</rh-m>,
+<rh-d>\sum_i R_{\star i}T_{i\star}-\sum_i\big(R_{\star i}\mathrm{res}_N(b_i)+\overline{\mathrm{res}_N(b_i)}T_{i\star}\big)
+=\sum_i\big(R_{\star i}-\overline{\mathrm{res}_N(b_i)}\big)\big(T_{i\star}-\mathrm{res}_N(b_i)\big).</rh-d>
+Multiplying by <rh-m>j</rh-m> (so each factor lies in <rh-m>\Ohat_E</rh-m> at <rh-m>y=b</rh-m>) and subtracting
+<rh-m>j(\sum_i R_{\star i}T_{i\star}-\mathrm{res}_N(c))\in\Ohat_E</rh-m> shows, since
+<rh-m>j\,\mathrm{res}_N(c)=\mathrm{res}_N(c)</rh-m>, that the two arguments of <rh-m>\psi_0</rh-m> differ by an element of
+<rh-m>\Ohat_E</rh-m> (everywhere, as both vanish off <rh-m>P</rh-m>), hence have equal <rh-m>\psi_0</rh-m>-values.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

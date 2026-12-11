@@ -1,0 +1,83 @@
+<p>Given a second finite set <rh-m>m</rh-m> with signs <rh-m>\eta\colon m\to\{\pm1\}</rh-m>, <rh-m>J'=\diag(\eta)</rh-m>, and
+<rh-m>l'\in\Z^m</rh-m> (lowest <rh-m>K</rh-m>-type <rh-m>\Lambda'</rh-m>), let <rh-m>I_\sigma</rh-m> (<rh-m>\sigma\colon X\to n</rh-m>) be the <rh-m>n\times X</rh-m>
+matrix with columns <rh-m>e_{\sigma(x)}</rh-m>. If <rh-m>e\colon X\sqcup Y\to n</rh-m> is bijective with <rh-m>\varepsilon_{e(x)}=1</rh-m>
+on <rh-m>X</rh-m> and <rh-m>u\in\U(X)</rh-m>, then <rh-m>1+I_{e|_X}(u-1)I_{e|_X}^*\in\U(J)</rh-m> (from <rh-m>I^*I=1,JI=I</rh-m>).</p><div class="rhm-statement rhm-definition" id="def-ds-two" data-label="def:ds-two"><p class="rhm-statement-head"><strong>Definition 8.3</strong> <span class="rhm-statement-title">(Steep parameters and two-factor settings)</span></p><div class="rhm-statement-body"><p>Let <rh-m>X</rh-m> be finite, <rh-m>S</rh-m> a group, <rh-m>j\colon S\to\U(J)\times\U(J')</rh-m> a homomorphism with
+<rh-m>j(s)=(g_s,g'_s)</rh-m>, <rh-m>x_s=(g_s-1,g'_s-1)</rh-m>, <rh-m>\tau\colon X\to m</rh-m>, <rh-m>B\in\R</rh-m>, <rh-m>M\in\N</rh-m>,
+<rh-m>e\colon X\sqcup\{0,\dots,M-1\}\xrightarrow{\sim}n</rh-m> (<rh-m>e_X:=e|_X</rh-m>), and <rh-m>\varphi\colon S\to\C</rh-m>. Set
+<rh-m>\mathrm{ph}(x_1,x_2)=\tr(\diag(\Lambda)x_1)-\tr(\diag(\Lambda')x_2)</rh-m> and
+<rh-m>\theta(s)=\psi_l(g_s)\overline{\psi_{l'}(g'_s)}\,e^{-\varphi(s)}</rh-m>.
+Call <rh-m>(l,B,e)</rh-m> <em>steep</em> if <rh-m>\varepsilon_{e(x)}=1,\Lambda_{e(x)}=0</rh-m> on <rh-m>X</rh-m>,
+<rh-m>\varepsilon_{e(i)}=(-1)^i</rh-m> (<rh-m>0\le i&lt;M</rh-m>), and <rh-m>i\mapsto\Lambda_{e(i)}</rh-m> is strictly decreasing in
+<rh-m>[-3B,-B]</rh-m>. Call <rh-m>(l,l',j,\tau,B,e,\varphi)</rh-m> a <em>two-factor setting</em> if <rh-m>(l,B,e)</rh-m> is steep and:
+(T1) <rh-m>\mathrm{ph}(x_s)=\varphi(s)</rh-m>;
+(T2) <rh-m>\tr(g_s-1)=\tr(g'_s-1)</rh-m>;
+(T3) <rh-m>\varphi(st)=\varphi(s)+\varphi(t)</rh-m>;
+(T4) <rh-m>\re\varphi(s)=0</rh-m> (<rh-m>\forall s,t\in S</rh-m>);
+(T5) <rh-m>\eta_{\tau(x)}=1,\Lambda'_{\tau(x)}=0</rh-m> (<rh-m>\forall x\in X</rh-m>);
+(T6) <rh-m>\Lambda'_i\ge0</rh-m> (<rh-m>\forall i\in m</rh-m>) and <rh-m>\Lambda'_i\le3B</rh-m> whenever <rh-m>\eta_i\ne\eta_{i'}</rh-m>
+for some <rh-m>i'</rh-m>;
+(T7) for every <rh-m>u\in\U(X)</rh-m> some <rh-m>s\in S</rh-m> has
+<rh-m>x_s=(I_{e_X}(u-1)I_{e_X}^*,I_\tau(u-1)I_\tau^*)</rh-m>.</p></div></div><div class="rhm-statement rhm-theorem" id="thm-ds-laplace" data-label="thm:ds-laplace"><p class="rhm-statement-head"><strong>Theorem 8.4</strong> <span class="rhm-statement-title">(Laplace’s method)</span></p><div class="rhm-statement-body"><p>There exist absolute constants <rh-m>C_3,C_4&gt;0</rh-m> (explicitly <rh-m>C_3=10^{12},C_4=10^{30}</rh-m>) such that: let
+<rh-m>n,m,X</rh-m> be finite (<rh-m>n,m\ne\emptyset</rh-m>), <rh-m>S</rh-m> a Borel group with measurable multiplication, <rh-m>\nu</rh-m> a
+right-invariant measure on <rh-m>S</rh-m> finite on compacts, <rh-m>(l,l',j,\tau,B,e,\varphi)</rh-m> a two-factor
+setting, and <rh-m>\beta\in\R</rh-m>, <rh-m>L,h\in\N</rh-m> satisfy:
+(a) <rh-m>l,l'</rh-m> have large gap <rh-m>h</rh-m>, <rh-m>|l_a|,|l'_a|\le L</rh-m>, <rh-m>B\ge1</rh-m>;
+(b) <rh-m>\beta\ge C_3</rh-m>, <rh-m>|n|+|m|+L\le\beta</rh-m>, <rh-m>h\ge C_4((|n|+|m|)^2\log\beta)^3</rh-m>;
+(c) <rh-m>s\mapsto g_s</rh-m> is proper, <rh-m>s\mapsto g'_s</rh-m> is continuous, and
+<rh-m>\|g_s-1\|_{\mathrm{op}}\le1\implies\|g'_s\|_{\mathrm{op}}\le\beta+1</rh-m>.
+Then <rh-m>\Omega=\{s\in S:\|g_s-1\|_{\mathrm{op}}\le1\}</rh-m> has finite <rh-m>\nu</rh-m>-measure, <rh-m>\theta\in L^1(\nu)</rh-m>, and
+<rh-d>\nu(\Omega)\le\beta^{20(|n|+|m|)^2}\Big|\int_S\theta\,d\nu\Big|.</rh-d></p></div></div><p class="rhm-inwords"><em>In words.</em> For large-gap Flensted–Jensen discrete-series coefficients on a Borel group <rh-m>S</rh-m>, the integral of the oscillating two-factor integrand <rh-m>\theta</rh-m> over <rh-m>S</rh-m> is bounded below by an explicit inverse power of <rh-m>\beta</rh-m> times the measure of the unit-ball neighbourhood <rh-m>\Omega</rh-m> of the identity.</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>, Prop. <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>.</p><div class="rhm-proof" data-proves="thm:ds-laplace"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1 (trace inequality and off-block decay).</em> For <rh-m>g\in\U(J)</rh-m>, <rh-m>g^{-1}=Jg^*J</rh-m> gives
+<rh-m>2\re\tr(\diag(w)(g-1))=\re\tr(\diag(w)(g-1)(1-g^{-1}))=-\sum_{i,j}w_i\varepsilon_i\varepsilon_j|(g-1)_{ij}|^2</rh-m>.
+Hence whenever <rh-m>av_i^2\le w_i</rh-m> on <rh-m>n</rh-m> and <rh-m>w_i\le C</rh-m> if <rh-m>\varepsilon_i\ne\varepsilon_j</rh-m> for some <rh-m>j</rh-m>,
+<span class="rhm-anchor" id="eq-ds-retr"></span><rh-d>\tag{8.1}
+a\,\|\diag(v)(g-1)\|^2+2\re\tr(\diag(w)(g-1))\le2C\,\|g^{\mathrm{off}}\|^2.</rh-d>
+Also <rh-m>g=a_0+o</rh-m> (<rh-m>a_0=g^{\mathrm{bd}},o=g^{\mathrm{off}}</rh-m>) satisfies <rh-m>a_0^*a_0=1+o^*o</rh-m>, so
+<rh-m>|\det a_0|^2=\det(1+o^*o)\ge1+\|o\|^2</rh-m>; by (F1)(e),
+<rh-m>|\psi_l(g)|^4\le(1+\|g^{\mathrm{off}}\|^2)^{-h}</rh-m> (and similarly for <rh-m>l'</rh-m>).</p>
+<p><em>Step 2 (zero-weight invariance and phase of <rh-m>\lg</rh-m>).</em> If <rh-m>\varepsilon=1,\Lambda=0</rh-m> on
+<rh-m>\sigma(X)</rh-m>, <rh-m>k-1=I_\sigma uI_\sigma^*</rh-m>, and <rh-m>t=kg\in\U(J)</rh-m>, then <rh-m>\diag(\Lambda)(k-1)=0</rh-m>, <rh-m>k\in K</rh-m>,
+and each <rh-m>\{i:\Lambda_i\ge t_0\}</rh-m> contains or avoids <rh-m>\sigma(X)</rh-m>, giving <rh-m>m_\Lambda(kx)=m_\Lambda(x)</rh-m>
+and <rh-m>\psi_l(t)=\psi_l(g)</rh-m>. Moreover <a class="rhm-ref" data-ref="eq:ds-retr" href="/riemann-hypothesis/reader/8-3-two-factor-settings-and-laplace-s-method#eq-ds-retr" title="(8.1)">(8.1)</a> (<rh-m>a=C=1,v=w=1</rh-m>) yields
+<rh-m>\|t-1\|^2+2\re\tr(t-1)\le2\|t^{\mathrm{off}}\|^2=2\|g^{\mathrm{off}}\|^2</rh-m>. Next,
+<rh-m>x_s(1+x_t)=x_{st}-x_t</rh-m> gives by induction on <rh-m>i</rh-m> (via (T1),(T3)) that
+<rh-m>\mathrm{ph}(x_s^{i+1}(1+x_t))=0^i\varphi(s)</rh-m>, so <rh-m>\mathrm{ph}(x_s^i)=0</rh-m> (<rh-m>i\ge2</rh-m>), and the
+Neumann series yields <rh-m>\mathrm{ph}(\lg(g_s-1),\lg(g'_s-1))=\varphi(s)</rh-m> for <rh-m>\|g_s-1\|,\|g'_s-1\|\le\frac12</rh-m>.</p>
+<p><em>Step 3 (moving near <rh-m>1</rh-m>).</em> Suppose <rh-m>0&lt;r\le\frac1{100}</rh-m> and
+<rh-m>\|g_s^{\mathrm{off}}\|^2+\|g_s'^{\,\mathrm{off}}\|^2\le r^2</rh-m>. Put <rh-m>g=g_s,g'=g'_s,x=g-1</rh-m>,
+<rh-m>Q=I_{e_X}</rh-m>, <rh-m>\Pi=QQ^*</rh-m>, <rh-m>\Pi'=1-\Pi=\diag(\chi)</rh-m>, <rh-m>c=\Pi'x</rh-m>. Applying <a class="rhm-ref" data-ref="eq:ds-retr" href="/riemann-hypothesis/reader/8-3-two-factor-settings-and-laplace-s-method#eq-ds-retr" title="(8.1)">(8.1)</a> to
+<rh-m>(g,B,3B,\chi,-\Lambda)</rh-m>, <rh-m>(g',0,3B,0,\Lambda')</rh-m>, <rh-m>(g,-1,0,\chi,-\chi)</rh-m> and using (T1),(T4),(T6),
+<rh-m>B\ge1</rh-m> gives <rh-m>\|c\|^2\le6r^2</rh-m> and <rh-m>-2\re\tr c\le\|c\|^2</rh-m>. Hence <rh-m>W:=(1+\frac12c)^{-1}</rh-m> exists
+with <rh-m>\|W-1\|\le\|c\|</rh-m>. Setting <rh-m>Y=WQ,Z=\Pi'Y,\nu=Q^*xY\in M_X(\C)</rh-m>, we have <rh-m>Y=Q+Z</rh-m>,
+<rh-m>Z=-\frac12\Pi'xY</rh-m>, <rh-m>gY=Q(1+\nu)-Z</rh-m>, and <rh-m>Q^*Y=1</rh-m>; <rh-m>(gY)^*J(gY)=Y^*JY</rh-m> shows <rh-m>A:=(1+\nu)^*\in\U(X)</rh-m>.
+Pick <rh-m>s_0\in S</rh-m> by (T7) with <rh-m>x_{s_0}=(Q(A-1)Q^*,I_\tau(A-1)I_\tau^*)</rh-m> and put <rh-m>t=s_0s</rh-m>,
+<rh-m>T=g_t-1,T'=g'_t-1</rh-m>. By Step 2 (steepness, (T5)) and (T2), <rh-m>\theta(t)=\theta(s)</rh-m> and
+<rh-m>\|T\|^2+2\re\tr T,\|T'\|^2+2\re\tr T\le2r^2</rh-m>. Since <rh-m>T-c=Q(AQ^*g-Q^*)</rh-m>,
+<rh-m>\tr((T-c)W)=\tr(A(1+\nu))-\tr(1)=0</rh-m>, so <rh-m>\re\tr c-\re\tr T=\re\tr((T-c)(W-1))\le(\|T\|+\|c\|)\|c\|</rh-m>.
+Combined with <rh-m>-2\re\tr c\le\|c\|^2</rh-m>, <rh-m>(\|T\|-\|c\|)^2\le2r^2+4\|c\|^2\le26r^2</rh-m>, giving
+<rh-m>\|T\|,\|T'\|\le C_5r</rh-m> (<rh-m>C_5=10</rh-m>).</p>
+<p><em>Step 4 (Laplace bound).</em> Put <rh-m>N=(|n|+|m|)^2\ge4</rh-m>, <rh-m>T=N\log\beta\ge1</rh-m> (as <rh-m>\beta\ge C_3=10^{12}</rh-m>),
+<rh-m>\gamma(s)=2/\|g_s\|_{\mathrm{op}}</rh-m>, and <rh-m>\epsilon_0:=\min(c_0/C_5,\frac1{100})/T=10^{-13}/T</rh-m> (with
+<rh-m>c_0=10^{-12}</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:ds-gauss" href="/riemann-hypothesis/reader/8-2-gaussian-shape-near-the-identity#prop-ds-gauss" title="Proposition 8.2: Gaussian shape">8.2</a> and <rh-m>C_5=10</rh-m>). With <rh-m>C_4=10^{30}</rh-m>, we have
+<rh-m>h\ge10^{30}T^3\ge18N</rh-m> and <rh-m>h\epsilon_0^2\ge10^{30}T^3\cdot10^{-26}T^{-2}=10^4T</rh-m>. By (T4) and (F1)(h), <rh-m>|\theta(s)|\le\gamma(s)^c</rh-m> (<rh-m>c\le18N</rh-m>).
+We claim <rh-m>4|\theta(s)|\le8\re\theta(s)+128e^{-100T}</rh-m>: if
+<rh-m>\|g_s^{\mathrm{off}}\|^2+\|g_s'^{\,\mathrm{off}}\|^2\le\epsilon_0^2</rh-m>, Step 3 yields <rh-m>t</rh-m> with
+<rh-m>\theta(t)=\theta(s)</rh-m> and <rh-m>\|g_t-1\|,\|g'_t-1\|\le C_5\epsilon_0\le c_0/T</rh-m>, so Step 2, (F1)(f), and
+Proposition <a class="rhm-ref" data-ref="prop:ds-gauss" href="/riemann-hypothesis/reader/8-2-gaussian-shape-near-the-identity#prop-ds-gauss" title="Proposition 8.2: Gaussian shape">8.2</a> on <rh-m>(l,g_t),(-l',g'_t)</rh-m> write <rh-m>\theta(t)=u_1u_2</rh-m> with
+<rh-m>|u_i-\kappa_i|\le\frac1{10}\kappa_i+\epsilon</rh-m> (<rh-m>\kappa_i\in[0,1],\epsilon=e^{-100T}\le e^{-100}</rh-m>),
+giving <rh-m>4|\theta|-8\re\theta\le-4\kappa_1\kappa_2+12(0.21\kappa_1\kappa_2+2.3\epsilon)\le28\epsilon</rh-m>;
+else Step 1 gives
+<rh-m>|\theta(s)|^4=|\psi_l(g_s)|^4|\psi_{l'}(g'_s)|^4\le((1+\|g_s^{\mathrm{off}}\|^2)(1+\|g_s'^{\,\mathrm{off}}\|^2))^{-h}\le(1+\|g_s^{\mathrm{off}}\|^2+\|g_s'^{\,\mathrm{off}}\|^2)^{-h}\le(1+\epsilon_0^2)^{-h}</rh-m>
+(note also that even the single-summand bound <rh-m>(1+\epsilon_0^2/2)^{-h}</rh-m> suffices with room to spare),
+and <rh-m>\log(1+x)\ge2x/(x+2)</rh-m> with <rh-m>h\epsilon_0^2\ge10^4T</rh-m> gives
+<rh-m>h\log(1+\epsilon_0^2)\ge h\log(1+\epsilon_0^2/2)\ge400T</rh-m>, so <rh-m>|\theta(s)|\le e^{-100T}</rh-m>.
+Hence <rh-m>4|\theta(s)|\le F(s):=8(\re\theta(s)+16\beta^{-50N}\gamma(s)^{8N})</rh-m> everywhere (split
+<rh-m>\gamma^{8N}\le\beta^{-50N}</rh-m>, where <rh-m>|\theta|\le\gamma^{16N}\le\beta^{-50N}\gamma^{8N}</rh-m>, against
+<rh-m>\gamma^{8N}&gt;\beta^{-50N}</rh-m>, where <rh-m>\beta^{-50N}\gamma^{8N}\ge e^{-100T}</rh-m>).</p>
+<p>By (F1)(g), (c), (T1), and (F3)(b) (<rh-m>y=1,c=8N&gt;8|n|^2</rh-m>), <rh-m>\theta,\gamma^{8N}\in L^1(\nu)</rh-m>,
+<rh-m>\nu(\Omega)&lt;\infty</rh-m>, and <rh-m>\int_S\gamma^{8N}\,d\nu\le16^{8N}\nu(\Omega)</rh-m>. On
+<rh-m>\Sigma_0:=\{s:\|g_s-1\|_{\mathrm{op}},\|g'_s-1\|_{\mathrm{op}}\le(200\beta^5)^{-1}\}</rh-m>, (F2)(b)
+gives <rh-m>1\le4|\theta|\le F</rh-m>, so <rh-m>\nu(\Sigma_0)\le8|\int_S\theta\,d\nu|+8\cdot16^{8N+1}\beta^{-50N}\nu(\Omega)</rh-m>.
+By (F3)(a) on <rh-m>s\mapsto\diag(g_s,g'_s)</rh-m> (<rh-m>D=200\beta^5,R=\beta+1,K=\beta^8\ge2400\beta^7\ge3DR^2</rh-m> as <rh-m>\beta\ge10^{12}</rh-m>) and (c),
+<rh-m>\nu(\Omega)\le\beta^{16N}\nu(\Sigma_0)</rh-m>. Since <rh-m>\beta\ge C_3=10^{12}</rh-m> and <rh-m>N\ge4</rh-m>, we have
+<rh-m>16\beta^{16N}\le\beta^{20N}</rh-m> and <rh-m>16\cdot16^{8N+1}\le16^{9N}=(2^{36})^N&lt;\beta^{34N}</rh-m>, so
+<rh-m>\nu(\Omega)\le\frac12\beta^{20N}|\int_S\theta\,d\nu|+\frac12\nu(\Omega)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

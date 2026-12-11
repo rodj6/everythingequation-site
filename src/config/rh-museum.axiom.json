@@ -1,0 +1,355 @@
+{
+ "_readme": "Facts for the Axiom Math gallery. Every entry is taken from the supplied preprint (hexagon:2611.01389v1) or the supplied Lean release (AxiomMath/erh-totally-real at the commit below). Page numbers are pages of the preprint PDF; Lean pointers are file and line at that commit. scripts/check-rh-museum-axiom.mjs checks the Lean pointers against a copy of the release.",
+ "credit": "Axiom Math",
+ "preprint": {
+  "title": "Report: The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields",
+  "shortTitle": "The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields",
+  "author": "Axiom Math",
+  "id": "hexagon:2611.01389v1",
+  "version": "1",
+  "date": "2026-11-29",
+  "pages": 74,
+  "url": "https://hexagonmath.org/2611.01389v1",
+  "pdfUrl": "https://hexagonmath.org/pdf/2611.01389v1",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "1131b33adcf001ba743169b79ae32094744744916fa2e34c58ea91385fcc6797",
+  "localFile": "axiom-math-erh-totally-real-fields-2611.01389v1.pdf",
+  "hostLocalCopy": true,
+  "checkedOn": "2026-12-11",
+  "publicCopyMatches": true
+ },
+ "lean": {
+  "repo": "https://github.com/AxiomMath/erh-totally-real",
+  "commit": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+  "commitShort": "c578e9b",
+  "commitDate": "2026-11-29",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "leanVersion": "4.36",
+  "files": 2613,
+  "lines": 1332471,
+  "license": "Apache 2.0",
+  "mathlibRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependency": {
+   "name": "DedekindZetaZeroFree",
+   "url": "https://github.com/AxiomMath/DedekindZetaZeroFree",
+   "rev": "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+   "what": "the Lean proof of the zero-free half-plane Re s > 31/32 of Cureton and Thorner"
+  },
+  "upstream": "The development extends the readable edition of the Lean proof of GRH for Dirichlet L-functions by Levent Alpöge with Claude (lsernau/grh-lean); see NOTICE and ATTRIBUTION.md in the release.",
+  "checkedOn": "2026-12-11",
+  "suppliedFolderMatchesCommit": true
+ },
+ "theorems": [
+  {
+   "id": "thm-1-1",
+   "paper": "Theorem 1.1",
+   "proved": "Theorem 5.7",
+   "page": 3,
+   "provedPage": 65,
+   "lean": "totallyReal_normTwist",
+   "file": "main.lean",
+   "line": 35,
+   "field": "totally real",
+   "statement": "L_k(s,\\chi\\circ N_{k/\\Q})\\ne0\\quad(\\re s>\\tfrac12)",
+   "words": "For every totally real number field k and every Dirichlet character χ, the L-function of the norm character χ∘N has no zero to the right of the line."
+  },
+  {
+   "id": "cor-1-2",
+   "paper": "Corollary 1.2",
+   "proved": "Theorem 5.7 with the functional equation",
+   "page": 3,
+   "provedPage": 65,
+   "lean": "totallyReal_poleRemovedZeta",
+   "file": "main.lean",
+   "line": 43,
+   "field": "totally real",
+   "statement": "(s-1)\\,\\zeta_k(s)\\ne0\\quad(\\re s>\\tfrac12)",
+   "words": "The Dedekind zeta function of every totally real field has all its zeros in the critical strip on the line, with the square-root error term in the prime ideal theorem."
+  },
+  {
+   "id": "thm-1-3",
+   "paper": "Theorem 1.3",
+   "proved": "Proposition 6.2",
+   "page": 3,
+   "provedPage": 67,
+   "lean": "totallyReal_uniformSign",
+   "file": "main.lean",
+   "line": 50,
+   "field": "totally real",
+   "statement": "L_k(s,\\xi)\\ne0\\quad(\\re s>\\tfrac12),\\ \\xi\\text{ totally even or totally odd}",
+   "words": "Every narrow ray-class character of a totally real field with the same sign at every real place. These are the finite-order Hecke characters of uniform sign."
+  },
+  {
+   "id": "thm-1-4-cm",
+   "paper": "Theorem 1.4",
+   "proved": "Proposition 6.3",
+   "page": 3,
+   "provedPage": 68,
+   "lean": "cm_normTwist",
+   "file": "main.lean",
+   "line": 61,
+   "field": "CM",
+   "statement": "L_K(s,\\chi\\circ N_{K/\\Q})\\ne0\\quad(\\re s>\\tfrac12)",
+   "words": "Norm characters over every CM field."
+  },
+  {
+   "id": "thm-1-4-cm-zeta",
+   "paper": "Theorem 1.4",
+   "proved": "Proposition 6.3",
+   "page": 3,
+   "provedPage": 68,
+   "lean": "cm_poleRemovedZeta",
+   "file": "main.lean",
+   "line": 70,
+   "field": "CM",
+   "statement": "(s-1)\\,\\zeta_K(s)\\ne0\\quad(\\re s>\\tfrac12)",
+   "words": "The Dedekind zeta function of every CM field."
+  },
+  {
+   "id": "thm-1-4-cc",
+   "paper": "Theorem 1.4",
+   "proved": "Proposition 6.3",
+   "page": 3,
+   "provedPage": 68,
+   "lean": "centralConj_normTwist",
+   "file": "main.lean",
+   "line": 77,
+   "field": "central conjugation",
+   "statement": "L_K(s,\\chi\\circ N_{K/\\Q})\\ne0\\quad(\\re s>\\tfrac12)",
+   "words": "The same for any number field with an automorphism that induces complex conjugation under every embedding. Such a field is totally real or CM."
+  },
+  {
+   "id": "thm-1-4-cc-zeta",
+   "paper": "Theorem 1.4",
+   "proved": "Proposition 6.3",
+   "page": 3,
+   "provedPage": 68,
+   "lean": "centralConj_poleRemovedZeta",
+   "file": "main.lean",
+   "line": 87,
+   "field": "central conjugation",
+   "statement": "(s-1)\\,\\zeta_K(s)\\ne0\\quad(\\re s>\\tfrac12)",
+   "words": "The pole-removed zeta function under the same conjugation condition."
+  }
+ ],
+ "axioms": [
+  {
+   "name": "averagedColmez",
+   "lean": "External.averagedColmez",
+   "file": "external.lean",
+   "line": 40,
+   "paperLetter": "Theorem A",
+   "paperStatement": "Theorem 3.1",
+   "page": 11,
+   "what": "The averaged Colmez formula",
+   "source": "X. Yuan and S.-W. Zhang, On the averaged Colmez conjecture, Annals of Mathematics 187 (2018), Theorem 1.1; proved independently by Andreatta, Goren, Howard and Madapusi Pera. Erratum: Annals 198 (2023), which repairs Theorem 2.7 and leaves Theorem 1.1 unchanged.",
+   "sourceUrl": "https://doi.org/10.4007/annals.2018.187.2.4",
+   "specialised": "The CM abelian varieties of the construction, averaged over all CM types of the CM field F = k(√−δ). Galois invariance of the heights is proved in Lean and is not part of the assumption.",
+   "usedAt": "Once, in Lemma 4.3 (page 18): it fixes the height of each marked line, which is the archimedean main term.",
+   "interface": {
+    "name": "ERHLiteratureInputs.AveragedColmez",
+    "file": "lean/New/LiteratureInputs/AveragedColmez.lean",
+    "line": 32
+   },
+   "adapter": {
+    "name": "ERHLiteratureInputs.averagedColmez_from_external",
+    "file": "lean/New/LiteratureInputs/ExternalAdapters.lean",
+    "line": 9
+   },
+   "note": "docs/averaged-colmez.md in the release gives the dictionary between the printed statement and the Lean objects."
+  },
+  {
+   "name": "dasguptaKakde",
+   "lean": "External.dasguptaKakde",
+   "file": "external.lean",
+   "line": 84,
+   "paperLetter": "Theorem B",
+   "paperStatement": "Theorem 3.4",
+   "page": 12,
+   "what": "The strong Brumer–Stark theorem, away from 2",
+   "source": "S. Dasgupta and M. Kakde, On the Brumer–Stark conjecture, Annals of Mathematics 197 (2023), Theorem 1.3, equation (6).",
+   "sourceUrl": "https://doi.org/10.4007/annals.2023.197.1.5",
+   "specialised": "Each odd prime ℓ and each layer H = E(μ_{ℓ^b}) of a stage E of the cyclotomic tower over its maximal real subfield, with S the infinite places and the places above ℓ and T one smoothing prime. Stated as in the source, for the full Pontryagin dual of the ray class group.",
+   "usedAt": "In Proposition 4.9 (page 35), the bound for the odd Selmer groups in the error term.",
+   "interface": {
+    "name": "ERH.LiteratureInputs.DK13LayerStatement",
+    "file": "lean/New/LiteratureInputs/DasguptaKakdeLiteral.lean",
+    "line": 153
+   },
+   "adapter": {
+    "name": "ERHLiteratureInputs.oddInput_of_external",
+    "file": "lean/New/LiteratureInputs/DasguptaKakde.lean",
+    "line": 57
+   },
+   "note": "The passage to the ℓ-primary part at finite depth and to the cyclic presentation is proved in Lean and is not part of the assumption."
+  },
+  {
+   "name": "dkswDyadicUnits",
+   "lean": "External.dkswDyadicUnits",
+   "file": "external.lean",
+   "line": 60,
+   "paperLetter": "Theorem C",
+   "paperStatement": "Theorem 3.5",
+   "page": 12,
+   "what": "The Brumer–Stark units at the prime 2",
+   "source": "S. Dasgupta, M. Kakde, J. Silliman and J. Wang, The Brumer–Stark conjecture over Z, arXiv:2310.16399v1, Theorem 1.1, equation (3).",
+   "sourceUrl": "https://arxiv.org/abs/2310.16399v1",
+   "specialised": "The layers H = E(μ_{2^b}) over the maximal real subfield, with S the infinite and dyadic places and T one smoothing prime: the unit of that theorem exists for every prime that splits completely in H, with all three of its properties.",
+   "usedAt": "In Proposition 4.9 (page 35), at ℓ = 2. The text of the preprint uses the Fitting-ideal form (its Theorem 3.6); the Lean proof takes the route through the units and so does not assume Theorem 3.6.",
+   "interface": {
+    "name": "ERHLiteratureInputs.DKSWDyadicUnits",
+    "file": "lean/New/LiteratureInputs/DyadicUnitStatement.lean",
+    "line": 45
+   },
+   "adapter": {
+    "name": "ERH.LiteratureInputs.brumerStarkStatement_of_dkswDyadicUnits",
+    "file": "lean/New/LiteratureInputs/DyadicUnitAdapter.lean",
+    "line": 26
+   },
+   "note": "The source is a preprint (arXiv), not a journal article."
+  }
+ ],
+ "leanPointers": [
+  {
+   "id": "main-totally-real",
+   "name": "ERH.main_of_thetaModel_cubicalSections",
+   "file": "lean/New/Reduction/EndpointInputs.lean",
+   "line": 339,
+   "what": "Theorem 1.1 from the averaged Colmez input and the two Brumer–Stark inputs"
+  },
+  {
+   "id": "uniform-sign",
+   "name": "ERH.uniformSign_of_thetaModel_cubicalSections",
+   "file": "lean/New/Reduction/EndpointInputs.lean",
+   "line": 363,
+   "what": "Theorem 1.3 from the same inputs"
+  },
+  {
+   "id": "uniform-sign-core",
+   "name": "uniformSign",
+   "file": "lean/New/Reduction/UniformSign.lean",
+   "line": 2988,
+   "what": "the class-field-theory reduction of a uniform-sign character to norm characters of a totally real extension"
+  },
+  {
+   "id": "is-uniform-sign",
+   "name": "IsUniformSign",
+   "file": "lean/New/Reduction/UniformSign.lean",
+   "line": 87,
+   "what": "the definition of uniform sign (totally even or totally odd)"
+  },
+  {
+   "id": "cm",
+   "name": "ERH.main_cm_of_totallyReal",
+   "file": "lean/New/Reduction/OneSidedBound.lean",
+   "line": 1269,
+   "what": "CM fields from totally real fields"
+  },
+  {
+   "id": "central-conj",
+   "name": "ERH.main_of_centralConj_of_totallyReal",
+   "file": "lean/New/Reduction/OneSidedBound.lean",
+   "line": 1778,
+   "what": "fields with central conjugation from totally real fields"
+  },
+  {
+   "id": "erh-main",
+   "name": "ERH.main",
+   "file": "lean/New/Reduction/OneSidedBound.lean",
+   "line": 571,
+   "what": "the outer analytic argument over a totally real field: polar remainder, one-sided bound, Landau"
+  },
+  {
+   "id": "grh",
+   "name": "grh",
+   "file": "lean/New/Reduction/OneSidedBound.lean",
+   "line": 635,
+   "what": "GRH for Dirichlet L-functions recovered as the case k = Q, with every input discharged"
+  },
+  {
+   "id": "one-sided",
+   "name": "eventually_primeRemainderRay_le_rpow",
+   "file": "lean/New/Reduction/OneSidedBound.lean",
+   "line": 466,
+   "what": "the one-sided bound for the smoothed prime sum (Proposition 5.5)"
+  },
+  {
+   "id": "star",
+   "name": "star_inequality",
+   "file": "lean/New/Reduction/MainInequality.lean",
+   "line": 367,
+   "what": "the main inequality after the main terms cancel (Proposition 5.4)"
+  },
+  {
+   "id": "choice-of-delta",
+   "name": "ERH.target1_choice_of_d",
+   "file": "lean/New/Reduction/Zeros/HeckeThetaFold.lean",
+   "line": 4216,
+   "what": "the choice of the quadratic character: a good δ exists (Lemma 5.6 and the start of the proof of Theorem 5.7)"
+  },
+  {
+   "id": "polar-family",
+   "name": "ERH.main_of_polar_family_uncond",
+   "file": "lean/New/Reduction/Zeros/HeckeThetaFold.lean",
+   "line": 4229,
+   "what": "the Landau step: a polar family with a one-sided bound forces nonvanishing"
+  },
+  {
+   "id": "landau",
+   "name": "Lib/Analytic/Landau.lean",
+   "file": "lean/Lib/Analytic/Landau.lean",
+   "line": 1,
+   "what": "Landau's theorem on Laplace transforms of functions bounded on one side"
+  },
+  {
+   "id": "entire-l",
+   "name": "entireRayHeckeL",
+   "file": "lean/Lib/Analytic/HeckeHalfPlane.lean",
+   "line": 314,
+   "what": "the entire L-function of a ray-class character, pole removed, no gamma factors"
+  },
+  {
+   "id": "norm-char",
+   "name": "normRayClassChar",
+   "file": "lean/Lib/Analytic/HeckeHalfPlane.lean",
+   "line": 225,
+   "what": "the norm character χ∘N of a Dirichlet character"
+  },
+  {
+   "id": "odd-classes",
+   "name": "New.OddPart.localizedAnnihilation_of_brumerStark",
+   "file": "lean/New/Congruences/FirstOrder/OddClasses.lean",
+   "line": 3172,
+   "what": "annihilation of the odd classes from a Brumer–Stark statement"
+  },
+  {
+   "id": "dksw-input",
+   "name": "ERH.DKSWAtTwoInput",
+   "file": "lean/New/Congruences/FirstOrder/OddClasses.lean",
+   "line": 6198,
+   "what": "the form in which the dyadic input is consumed"
+  },
+  {
+   "id": "bs-input",
+   "name": "ERH.IntegralBrumerStarkInput",
+   "file": "lean/New/Congruences/FirstOrder/OddClasses.lean",
+   "line": 6219,
+   "what": "the combined Brumer–Stark input consumed by the proof"
+  },
+  {
+   "id": "targets",
+   "name": "New/Targets.lean",
+   "file": "lean/New/Targets.lean",
+   "line": 1,
+   "what": "the release's own ledger of which parts of the method are proved over every totally real field"
+  },
+  {
+   "id": "statements",
+   "name": "Statements.lean",
+   "file": "lean/Statements.lean",
+   "line": 1,
+   "what": "the statements of RH and GRH carried over from the proof over Q"
+  }
+ ]
+}

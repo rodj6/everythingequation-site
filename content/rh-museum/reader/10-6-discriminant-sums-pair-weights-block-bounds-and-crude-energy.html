@@ -1,0 +1,266 @@
+<div class="rhm-statement rhm-proposition" id="prop-fill-counts" data-label="prop:fill-counts"><p class="rhm-statement-head"><strong>Proposition 10.17</strong> <span class="rhm-statement-title">(Class-averaged discriminant sum and inverse-power frame counts)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified and <rh-m>S</rh-m> an admissible filling datum.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Class-averaged discriminant sum:</em> For <rh-m>s\in\N</rh-m>,
+  <rh-m>\sum_{c\in\mathrm{Cl}}\sum_{T\le E^\kappa,\,\dim_E T+s=k} d_c(T)^{-(k+1)}\le|\mathrm{Cl}|N^{-kf}\tau^{s+1}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Short shared vectors:</em> If <rh-m>\gamma\in G(E)</rh-m> is near with <rh-m>\mathrm{Lv}_j(\gamma)</rh-m>,
+  <rh-m>u\in\sU^0(E)</rh-m>, <rh-m>b_0\in\{j,\dots,\varrho\}</rh-m>, and <rh-m>Y=P_j(Z(\gamma))</rh-m>, then for all <rh-m>v</rh-m> and <rh-m>a&lt;\varrho</rh-m>,
+  <rh-m>2|\Phi_v(((u\gamma F)(\det Y)Y^{-1}e_{b_0})_{e_a})|&lt;q_0^{n^4}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Weighted count of labelled terms:</em> Fix one representative per double coset in
+  <rh-m>\sU_c^0(g)\backslash G(E)/\sU_{c'}^0(g)</rh-m>, choosing a near element whenever one exists (by
+  left <rh-m>\sU_\infty^0</rh-m>-invariance of <rh-m>\mathcal{P}_{\mathrm{box}}</rh-m>,
+  Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a), nearness is <rh-m>\sU_c^0(g)\times\sU_{c'}^0(g)</rh-m>-invariant,
+  so every element of a double coset containing a near term is near). Call
+  <rh-m>p=(c',\gamma)\in\mathrm{Cl}\times G(E)</rh-m> a <em>near representative</em>
+  (<rh-m>\mathrm{NR}_{c,c'}(\gamma)</rh-m>) if <rh-m>\gamma</rh-m> is near and equals this chosen representative of
+  <rh-m>\sU_c^0(g)\gamma\sU_{c'}^0(g)</rh-m>; call <rh-m>p</rh-m> a <em>labelled term</em> for
+  <rh-m>(j,c,t)</rh-m> (<rh-m>t\in\bar{\mathsf{S}}</rh-m>) if <rh-m>\mathrm{NR}_{c,c'}(\gamma)</rh-m>, <rh-m>\mathrm{Lv}_j(\gamma)</rh-m>, and
+  <rh-m>\gamma\in\cT(c,s,c')</rh-m> for some <rh-m>s\in\sG_{\mathrm r}</rh-m> with <rh-m>\bar{\mathsf{S}}</rh-m>-component <rh-m>t</rh-m> in a
+  fixed product <rh-m>\sG_{\mathrm r}\simeq(\sG_{\mathrm r}/\bar{\mathsf{S}})\times\bar{\mathsf{S}}</rh-m>.
+  If <rh-m>A</rh-m> is a set of labelled terms for <rh-m>(j,c,t)</rh-m>, <rh-m>T\le E^\kappa</rh-m> has <rh-m>\dim_E T+s\ge k</rh-m>, and
+  <rh-m>n_0\colon G_f\to\N</rh-m> satisfies <rh-m>o_c(k_{c,c'}(\gamma),g,T)\mid n_0(k_{c,c'}(\gamma))</rh-m> on <rh-m>A</rh-m>
+  (reading <rh-m>0^{-k}=0</rh-m>), then <rh-m>\sum_{p\in A}n_0(k_{c,p_1}(p_2))^{-k}\le b^{2000n^6(s+1)f}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-counts"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Put <rh-m>f(c):=\sum_{\dim_E T+s=k}d_c(T)^{-(k+1)}</rh-m>, <rh-m>b_0:=N^{-kf}\tau^{s+1}</rh-m>, and
+<rh-m>A:=K_f/(K_f\cap\iota_H^{-1}(K))</rh-m>, finite with <rh-m>|A|\ge(N^k/b)^f&gt;0</rh-m> by (A5) and
+Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(a); choose a representative <rh-m>\tilde\varphi\in K_f</rh-m> for each
+<rh-m>\varphi\in A</rh-m>. For any <rh-m>u\in\U(X_0)(\Af)</rh-m>, we prove
+<span class="rhm-anchor" id="eq-fill-discavg"></span><rh-d>\tag{10.8}
+\sum_{\varphi\in A}f([u\tilde\varphi])\le|A|\,b_0.</rh-d>
+Write <rh-m>c_\varphi=[u\tilde\varphi]</rh-m> and <rh-m>g_{c_\varphi}=\eta_\varphi^{-1}uy_\varphi</rh-m> with
+<rh-m>\eta_\varphi\in\U(X_0)(E)</rh-m> and <rh-m>y_\varphi\in\tilde\varphi K_c\subset K_f</rh-m> representing <rh-m>\varphi</rh-m>; let <rh-m>r_\varphi</rh-m> be row
+<rh-m>k_0</rh-m> of <rh-m>y_\varphi^{-1}</rh-m>. Under the bijection <rh-m>T\mapsto T'=\eta_\varphi T</rh-m>, if <rh-m>q=x_fa</rh-m> is a
+primitive basis for <rh-m>(c_\varphi,T)</rh-m>, then integrality of <rh-m>x_{c_\varphi}q=B_{\mathrm m}(p_N)y_\varphi^{-1}u^{-1}(\eta_\varphi x)_fa</rh-m>
+means <rh-m>u^{-1}(\eta_\varphi x)_fa</rh-m> is integral with <rh-m>r_\varphi</rh-m>-image in <rh-m>p_N\Ohat_E</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(a)). Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(b) gives
+<rh-m>d_{c_\varphi}(T)\ge d_{u^{-1}}(T')\,i(\varphi,T')</rh-m> where
+<rh-m>i(\varphi,T')=[\Lambda_{\mathrm c}(r_\varphi u^{-1}m_{T'}):p_N\Ohat_E\cap\Lambda_{\mathrm c}(r_\varphi u^{-1}m_{T'})]\ge1</rh-m>.
+Summing via Tonelli: for fixed <rh-m>T'</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-congr" href="/riemann-hypothesis/reader/9-6-congruence-index-counting-lattice-translation-and-volume-kernels#prop-rp-congr" title="Proposition 9.18: Congruence-index sum and lattice translation of middle frames">9.18</a>(a) with <rh-m>Y(\varphi)=r_\varphi</rh-m>,
+<rh-m>c=p_N</rh-m> (<rh-m>\mathrm{ind}(p_N)=N^f</rh-m>), <rh-m>m=u^{-1}m_{T'}</rh-m>, <rh-m>K=p_N\Ohat_E</rh-m> gives
+<rh-m>\sum_{\varphi\in A}i(\varphi,T')^{-(k+1)}\le N^{f(1+s)}</rh-m> (since <rh-m>r_\varphi-r_\psi\in p_N\Ohat_E^\kappa</rh-m>
+puts <rh-m>y_\varphi^{-1}y_\psi\in\iota_H^{-1}(K)</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(a), forcing
+<rh-m>\varphi=\psi</rh-m>); summing <rh-m>d_{u^{-1}}(T')^{-(k+1)}</rh-m> over <rh-m>T'</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:fill-siegel" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-siegel" title="Proposition 10.7: Hermitian Siegel lemma and subspace height zeta sum">10.7</a>(b)
+gives <rh-m>\le(200fk\,\mathrm{rd}_E)^{f(k+1)s}</rh-m>. Multiplying and using <rh-m>|A|\ge(N^k/b)^f</rh-m>,
+<rh-m>(200fk\,\mathrm{rd}_E)^{1000}\le b</rh-m>, <rh-m>N\le b^{60n}</rh-m>, and <rh-m>1000(2\varrho+2)\le k</rh-m> gives
+<rh-m>N^{f(1+s)}(200fk\,\mathrm{rd}_E)^{f(k+1)s}\le|A|\,b_0</rh-m>, proving <a class="rhm-ref" data-ref="eq:fill-discavg" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#eq-fill-discavg" title="(10.8)">(10.8)</a>.
+Integrating <rh-m>\sum_{\varphi\in A}(b_0-f([u\tilde\varphi]))\ge0</rh-m> over
+<rh-m>\Gamma_{X_0}\backslash\U(X_0)(\Af)</rh-m> via the class-integral identity <a class="rhm-lib" data-ref="lib:B21.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-2" title="(B21.2): Classical">(B21.2)</a> and
+Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(b) yields (a).</p>
+<p>(b) Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(c) gives <rh-m>w\in E^n</rh-m> with <rh-m>Fw=\gamma F(Y^{-1}e_{b_0})</rh-m>, so
+<rh-m>(u\gamma F)(Y^{-1}e_{b_0})=Fw</rh-m>. Pick <rh-m>y\in\mathcal{P}_{\mathrm{box}}</rh-m> with
+<rh-m>\gamma_\infty^{-1}y\in\mathcal{P}_{\mathrm{box}}</rh-m>, and by Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(b)
+pick <rh-m>A_0\in G_1</rh-m> with <rh-m>A_0y_v^{-1}\in\sU(\C)</rh-m> and <rh-m>\|A_0\|_{\mathrm{op}}\le b^{6n+2}</rh-m>. Defining
+<rh-m>(g_z)_{kc}=(s_v(f_k)/s_v(f_c))(A_0v_c(z_v))_{f_k}</rh-m> for <rh-m>z\in\{y,\gamma_\infty^{-1}y\}</rh-m> gives
+unitriangular <rh-m>g_y</rh-m> (<rh-m>\det g_y=1</rh-m>), entries <rh-m>\le M:=b^{5n^2}</rh-m>, and
+<rh-m>g_y\Phi_v(w)=g_{\gamma_\infty^{-1}y}\Phi_v(Y^{-1}e_{b_0})</rh-m>. Replacing column <rh-m>a</rh-m> of
+<rh-m>B=\begin{pmatrix}g_y&amp;-g_{\gamma_\infty^{-1}y}\\0&amp;\Phi_v(Y)\end{pmatrix}</rh-m> (<rh-m>\det B=\det\Phi_v(Y)</rh-m>) by
+<rh-m>\binom{0}{e_{b_0}}</rh-m> gives a matrix with entries <rh-m>\le M</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d)) and
+determinant <rh-m>\Phi_v(w_a\det Y)</rh-m>; Hadamard’s bound yields
+<rh-m>2|\Phi_v(w_a\det Y)|\le 2((2n)^2M)^{2n}&lt;b^{10n^4}\le q_0^{n^4}</rh-m>.</p>
+<p>(c) Put <rh-m>l:=k-\dim_E T\le s</rh-m>. First partition <rh-m>A</rh-m> according to the value of <rh-m>Z(p_2)</rh-m>: by
+Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d) and Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(c)(ii), <rh-m>Z(p_2)</rh-m> takes
+at most <rh-m>(1+2b^{5n^2})^{2fn^2}</rh-m> values, so it suffices to bound the weighted sum
+<rh-m>\sum_{p\in A_1}n_0(k_{c,p_1}(p_2))^{-k}</rh-m> over each nonempty fibre <rh-m>A_1\subset A</rh-m> with constant
+<rh-m>Z(p_2)=Z(p_0.2)</rh-m> (<rh-m>p_0\in A_1</rh-m>). Put <rh-m>Y:=P_j(Z(p_0.2))</rh-m>, <rh-m>M:=q_0^{n^4}</rh-m>,
+<rh-m>n_1:=Mg\det(YY^*)\in\cO_E\smallsetminus\{0\}</rh-m>, and <rh-m>d:=(n_1)_f\in\Ohat_E\cap\Af^\times</rh-m>, so
+<rh-m>\mathrm{ind}(d)=|\Nm_{E/\Q}(n_1)|\le(q_0^{n^4}gb^{11n^3})^{2f}\le b^{30n^4f}</rh-m>.</p>
+<p>Apply Proposition <a class="rhm-ref" data-ref="prop:rp-congr" href="/riemann-hypothesis/reader/9-6-congruence-index-counting-lattice-translation-and-volume-kernels#prop-rp-congr" title="Proposition 9.18: Congruence-index sum and lattice translation of middle frames">9.18</a>(a) directly to <rh-m>A_1</rh-m> with weights
+<rh-m>n_0(k_{c,p_1}(p_2))^{-k}</rh-m>, modulus <rh-m>c_{\mathrm{mod}}=d</rh-m>,
+<rh-m>Y_0(p):=F_{\mathrm{m}}(k_{c,p_1}(p_2))^*\in M_{n\times(k+1)}(\Ohat_E)</rh-m> (<rh-m>|\sigma|=n</rh-m>, <rh-m>|\pi|=k+1</rh-m>),
+primitive column matrix <rh-m>m:=T_{\mathrm{l}}x_cm_T</rh-m> padded by <rh-m>0</rh-m> in the <rh-m>z</rh-m>-row
+(<rh-m>|\tau|=\dim_E T=k-l\le k</rh-m>, <rh-m>s_{\mathrm{col}}=|\pi|-|\tau|=l+1</rh-m>), and
+<rh-m>K:=g\Lambda_{\mathrm{c}}(Z(p_0.2)_{&lt;\varrho}^*)+\Lambda^\sharp((g^{-1}Y^{-1})^*)\le\Ohat_E^n</rh-m>.
+Here <rh-m>d\Ohat_E^n\subset\Lambda^\sharp((g^{-1}Y^{-1})^*)\subset K</rh-m> because
+<rh-m>(g^{-1}Y^{-1})^*d=M(\det Y)(Y^{\mathrm{adj}})^*</rh-m> is integral, and for
+<rh-m>M_p:=Y_0(p)m\Ohat_E^\tau</rh-m> the inclusion <rh-m>g\Lambda_{\mathrm{c}}(Z(p_0.2)_{&lt;\varrho}^*)\le K</rh-m> gives
+<rh-m>[M_p:K\cap M_p]\mid[M_p:(g\Lambda_{\mathrm{c}}(Z(p_0.2)_{&lt;\varrho}^*))\cap M_p]=o_c(k_{c,p_1}(p_2),g,T)\mid n_0(k_{c,p_1}(p_2))</rh-m>.
+Thus Proposition <a class="rhm-ref" data-ref="prop:rp-congr" href="/riemann-hypothesis/reader/9-6-congruence-index-counting-lattice-translation-and-volume-kernels#prop-rp-congr" title="Proposition 9.18: Congruence-index sum and lattice translation of middle frames">9.18</a>(a) yields
+<rh-m>\sum_{p\in A_1}n_0(k_{c,p_1}(p_2))^{-k}\le\mathrm{ind}(d)^{n(n+l+1)}x</rh-m> once every nonempty
+congruence fibre <rh-m>B\subset A_1</rh-m> satisfying <rh-m>(Y_0(p)-Y_0(q))\Ohat_E^{k+1}\subset K</rh-m> (<rh-m>\forall p,q\in B</rh-m>)
+obeys the uniform cardinality bound <rh-m>|B|\le x:=\mathrm{ind}(d)^{\varrho n}</rh-m>.</p>
+<p>To establish <rh-m>|B|\le\mathrm{ind}(d)^{\varrho n}</rh-m> on any such congruence fibre <rh-m>B\subset A_1</rh-m>, fix a
+basepoint <rh-m>p_*\in B</rh-m>. For every <rh-m>p\in B</rh-m>, every column of
+<rh-m>(F_{\mathrm{m}}(k_{c,p_1}(p_2))-F_{\mathrm{m}}(k_{c,p_*.1}(p_*.2)))^*</rh-m> lies in
+<rh-m>K=g\Lambda_{\mathrm{c}}(Z(p_*.2)_{&lt;\varrho}^*)+\Lambda^\sharp((g^{-1}Y^{-1})^*)</rh-m>, so
+Proposition <a class="rhm-ref" data-ref="prop:rp-congr" href="/riemann-hypothesis/reader/9-6-congruence-index-counting-lattice-translation-and-volume-kernels#prop-rp-congr" title="Proposition 9.18: Congruence-index sum and lattice translation of middle frames">9.18</a>(b) produces <rh-m>l_p\in M_{\kappa\times\varrho}(E)</rh-m> with <rh-m>x_c(l_p)_f</rh-m>
+integral over <rh-m>\Ohat_E</rh-m> such that below the <rh-m>e</rh-m>-rows, <rh-m>(p_*.2-p_2)F</rh-m> equals <rh-m>gl_pZ(p_*.2)_{&lt;\varrho}</rh-m>
+on <rh-m>X_0</rh-m> and <rh-m>0</rh-m> on <rh-m>z,e^*</rh-m>; Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(a) (<rh-m>u=-l_p</rh-m>, <rh-m>s=0</rh-m>) then yields
+<rh-m>u_p\in\sU_c^0(g)</rh-m> making <rh-m>u_pp_2F</rh-m> and <rh-m>p_*.2F</rh-m> identical below the <rh-m>e</rh-m>-rows. Now consider the
+top-<rh-m>e</rh-m>-row residue map <rh-m>B\to M_{\varrho\times n}(\Ohat_E/d\Ohat_E)</rh-m> sending
+<rh-m>p\mapsto(k_{c,p_1}(u_pp_2)F)_e\bmod d\Ohat_E</rh-m> (integral by Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(c)(i),(iii)),
+whose target has cardinality <rh-m>\mathrm{ind}(d)^{\varrho n}</rh-m>. Every fibre <rh-m>C\subset B</rh-m> of this map
+has <rh-m>|C|\le 1</rh-m>: for <rh-m>p,q\in C</rh-m>, since <rh-m>B_c,B_{p_1},B_{q_1}</rh-m> act as the identity on the <rh-m>e</rh-m>-rows,
+<rh-m>\xi:=((u_qq_2-u_pp_2)F)_e=n_1X</rh-m> with <rh-m>X\in M_{\varrho\times n}(\cO_E)</rh-m>. Put
+<rh-m>P:=Z(p_*.2)_{&lt;\varrho}</rh-m>, <rh-m>\alpha:=(Y^{\mathrm{adj}})_{\cdot,&lt;\varrho}</rh-m>, <rh-m>T_0:=X\alpha</rh-m>. Equal
+Gram matrices below <rh-m>e</rh-m>-rows give <rh-m>\xi^*P=-P^*\xi</rh-m>, so <rh-m>T_0^*P=-(P\alpha)^*X</rh-m>. For <rh-m>a&lt;\varrho</rh-m>
+and <rh-m>k_1\ge j</rh-m>, part (b) gives <rh-m>|\Phi_v(n_1(XY^{\mathrm{adj}})_{a,k_1})|&lt;M</rh-m>, so the algebraic
+integer <rh-m>g\det(YY^*)(XY^{\mathrm{adj}})_{a,k_1}</rh-m> has modulus <rh-m>&lt;1</rh-m> at every <rh-m>v</rh-m> and vanishes,
+forcing <rh-m>(XY^{\mathrm{adj}})_{a,k_1}=0</rh-m> (<rh-m>k_1\ge j</rh-m>). Then
+<rh-m>\sigma:=M((\det Y^*)T_0-(\det Y)T_0^*-(P\alpha)^*T_0)\in M_\varrho(\cO_E)</rh-m> satisfies
+<rh-m>\sigma^*=-\sigma</rh-m> and <rh-m>g\sigma P=\xi</rh-m> (for <rh-m>j=n</rh-m>, <rh-m>P\alpha=(\det Y)1_\varrho</rh-m>; for <rh-m>j\le\varrho</rh-m>,
+<rh-m>(XY^{\mathrm{adj}})_{\cdot,\ge j}=0</rh-m> gives <rh-m>T_0P=XY^{\mathrm{adj}}Y=(\det Y)X</rh-m>). Applying
+Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(a) (<rh-m>u=0</rh-m>, <rh-m>s=\sigma</rh-m>) yields <rh-m>r\in\sU_c^0(g)</rh-m> with
+<rh-m>ru_pp_2F=u_qq_2F</rh-m>, so <rh-m>p=q</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-congr" href="/riemann-hypothesis/reader/9-6-congruence-index-counting-lattice-translation-and-volume-kernels#prop-rp-congr" title="Proposition 9.18: Congruence-index sum and lattice translation of middle frames">9.18</a>(c). Hence
+<rh-m>|B|\le\mathrm{ind}(d)^{\varrho n}</rh-m> uniformly over all congruence fibres <rh-m>B\subset A_1</rh-m>.
+Proposition <a class="rhm-ref" data-ref="prop:rp-congr" href="/riemann-hypothesis/reader/9-6-congruence-index-counting-lattice-translation-and-volume-kernels#prop-rp-congr" title="Proposition 9.18: Congruence-index sum and lattice translation of middle frames">9.18</a>(a) therefore gives
+<rh-m>\sum_{p\in A_1}n_0(k_{c,p_1}(p_2))^{-k}\le\mathrm{ind}(d)^{n(n+\varrho+l+1)}</rh-m>, and summing over
+the at most <rh-m>(1+2b^{5n^2})^{2fn^2}</rh-m> values of <rh-m>Z(p_2)</rh-m> yields
+<rh-m>\sum_{p\in A}n_0(k_{c,p_1}(p_2))^{-k}\le(1+2b^{5n^2})^{2fn^2}\mathrm{ind}(d)^{n(n+\varrho+l+1)}\le b^{12n^4f+30n^5(2n+s)f}\le b^{2000n^6(s+1)f}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Next define the <em>term weight</em> and <em>pair weight</em>: for <rh-m>i\in\N</rh-m>, <rh-m>c\in\mathrm{Cl}</rh-m>,
+<rh-m>p=(c_1,\gamma_1)</rh-m>, <rh-m>p'=(c_2,\gamma_2)</rh-m>, and <rh-m>V\le E^\kappa</rh-m>,
+<rh-d>w_j^{\mathrm{tm}}(i,c,p,p',V)
+:=M_i^{-1}d_c(V)^{-(k+1)}\big([\Ohat_E^{I_j}:g\Ohat_E^{I_j}]\,o_c(k_{c,c_1}(\gamma_1),1,V)\big)^{-k}\mathfrak{d}(k_{c,c_2}(\gamma_2))^{-k},</rh-d>
+and set <rh-m>w_j^{\mathrm{pr}}(c,c',\gamma,\gamma'):=w_j^{\mathrm{tm}}(k-\dim_E T^\circ(\gamma,\gamma'),c,(c',\gamma),(c',\gamma'),T^\circ(\gamma,\gamma'))</rh-m>
+when <rh-m>\gamma,\gamma'</rh-m> are congruent near representatives of level <rh-m>j</rh-m> over <rh-m>(c,c')</rh-m>, and <rh-m>0</rh-m> otherwise.</p><div class="rhm-statement rhm-proposition" id="prop-fill-block" data-label="prop:fill-block"><p class="rhm-statement-head"><strong>Proposition 10.18</strong> <span class="rhm-statement-title">(Pair-weight sum and block amplitude bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified and <rh-m>S</rh-m> an admissible filling datum.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Pair-weight sum:</em> For every <rh-m>j\in\{0,\dots,n\}</rh-m>,
+  <rh-m>\sum_{c,c'\in\mathrm{Cl}}\sum_{\gamma,\gamma'\in G(E)}w_j^{\mathrm{pr}}(c,c',\gamma,\gamma')\le 2\tau^2</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Top-level block bound:</em> For any stable <rh-m>T\subset G(E)</rh-m> on which <rh-m>\mathsf{g}\ne0</rh-m>,
+  <rh-m>\|A_T^{\mathrm{cut}}(c,s,c')\|_2\le\sum_{\gamma\in T\cap\cT(c,s,c'),\,\mathrm{NR}_{c,c'}(\gamma)}\nu\,a_n(\delta_{\mathrm{tm}}(\gamma))</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>General level-<rh-m>j</rh-m> block bound:</em> For any stable <rh-m>T\subset G(E)</rh-m> of level <rh-m>j</rh-m>,
+  <rh-m>A_T^{\mathrm{cut}}(c,s,c')=0</rh-m> unless <rh-m>s</rh-m> agrees, and
+  <rh-m>\|A_T^{\mathrm{cut}}(c,s,c')\|_2\le\mathbf{1}_{\mathrm{Agrees}(s)}\sum_{\gamma\in T\cap\cT(c,s,c'),\,\mathrm{NR}_{c,c'}(\gamma)}\nu\,a_j(\mathsf{g}_j^*(c,c',\gamma))</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-block"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Group by <rh-m>(i,t,c,T,q,p)</rh-m> where <rh-m>\dim_E T+i=k</rh-m>, <rh-m>t\in\bar{\mathsf{S}}</rh-m>, and <rh-m>q=(c',\gamma)</rh-m>,
+<rh-m>p=(c',\gamma')</rh-m> are congruent labelled terms for <rh-m>(j,c,t)</rh-m> with <rh-m>T^\circ(\gamma,\gamma')=T</rh-m>. Put
+<rh-m>k_q=k_{c,c'}(\gamma)</rh-m>, <rh-m>k_p=k_{c,c'}(\gamma')</rh-m>.
+(i) <em>Inner <rh-m>p</rh-m>-sum:</em> Put <rh-m>L:=T\cap\ker(F_{\mathrm m}(\gamma)_{X_0}^*)</rh-m> (codimension <rh-m>\le i+n</rh-m>).
+We show <rh-m>o_c(k_p,g,L)\mid\mathfrak{d}(k_p)</rh-m> via <rh-m>\Phi(v):=g(k_pF)^*J_{\mathrm l}v</rh-m> on
+<rh-m>M_{\mathrm{sat}}:=\Ohat_E^{I_{\mathfrak{s}}}\cap\Span_{\mathrm c}(X_{k_p})</rh-m>. Clearly
+<rh-m>\Phi(\Lambda_{\mathrm c}(X_{k_p}))\subset g\Lambda_{\mathrm c}(Z(k_p)_{&lt;\varrho}^*)</rh-m>. Conversely,
+embed the primitive basis <rh-m>m_L=P_{\mathrm b}a</rh-m> of <rh-m>L</rh-m> by zero outside <rh-m>X_0</rh-m> into <rh-m>P</rh-m>: then
+<rh-m>(\gamma F)^*J_{\mathrm r}P=0</rh-m>. For each column <rh-m>p_l</rh-m> of <rh-m>P</rh-m>, since <rh-m>p_l\in L\subset T^\circ(\gamma,\gamma')</rh-m>,
+pick <rh-m>(p_l,z_2)\in\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')\cap\ker L_z</rh-m>; Lagrangian isotropy
+(Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c)) forces <rh-m>(\gamma^{-1}p_l)_{V_\varrho}=z_2</rh-m>, so
+<rh-m>\gamma'\gamma^{-1}P-P=X_{\gamma'}w</rh-m> for some <rh-m>w</rh-m>. Since <rh-m>k_pk_q^{-1}\in K(g)</rh-m>, for
+<rh-m>r\in\Ohat_E^{\dim L}</rh-m>, <rh-m>v_r:=-g^{-1}(k_pk_q^{-1}-1)B_c^{-1}P_far\in M_{\mathrm{sat}}</rh-m> satisfies
+<rh-m>\Phi(v_r)=F_{\mathrm m}(k_p)^*T_{\mathrm l}x_cm_Lr</rh-m> (as <rh-m>(k_qF)^*J_{\mathrm l}B_c^{-1}P_f=0</rh-m>), so
+<rh-m>\Phi(M_{\mathrm{sat}})\supset\Lambda_{\mathrm c}(M_{c,k_p,L})</rh-m>, giving
+<rh-m>o_c(k_p,g,L)\mid\mathfrak{d}(k_p)</rh-m>. Proposition <a class="rhm-ref" data-ref="prop:fill-counts" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-counts" title="Proposition 10.17: Class-averaged discriminant sum and inverse-power frame counts">10.17</a>(c) yields
+<rh-m>\sum_p\mathfrak{d}(k_p)^{-k}\le b^{2000n^6(i+n+1)f}</rh-m>.
+(ii) <em>Outer <rh-m>q</rh-m>-sum:</em> Since <rh-m>[\Lambda_{\mathrm c}(Z(k_q)_{&lt;\varrho}^*):\Lambda_{\mathrm c}(Z(k_q)_{I_j}^*)]=i_j(k_q)\ge1</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:linkpairingfwd" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#prop-linkpairingfwd" title="Proposition 10.25: Link pairing and discriminant gain">10.25</a>(a)), index multiplicativity gives
+<rh-m>[\Lambda_{\mathrm c}(Z(k_q)_{&lt;\varrho}^*):g\Lambda_{\mathrm c}(Z(k_q)_{&lt;\varrho}^*)]\mid[\Ohat_E^{I_j}:g\Ohat_E^{I_j}]</rh-m>,
+hence <rh-m>o_c(k_q,g,T)\mid[\Ohat_E^{I_j}:g\Ohat_E^{I_j}]o_c(k_q,1,T)</rh-m>, and
+Proposition <a class="rhm-ref" data-ref="prop:fill-counts" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-counts" title="Proposition 10.17: Class-averaged discriminant sum and inverse-power frame counts">10.17</a>(c) bounds the <rh-m>q</rh-m>-sum by <rh-m>b^{2000n^6(i+1)f}</rh-m>.
+Summing over <rh-m>(c,T)</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:fill-counts" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-counts" title="Proposition 10.17: Class-averaged discriminant sum and inverse-power frame counts">10.17</a>(a) (<rh-m>\le|\mathrm{Cl}|N^{-kf}\tau^{i+1}</rh-m>)
+and over <rh-m>t\in\bar{\mathsf{S}}</rh-m> cancels <rh-m>M_0</rh-m> and leaves
+<rh-m>\sum_{i\ge0}(2\tau^2)^{-i}\tau^{i+1}b^{2000n^6(2i+n+2)f}\le\sum_{i\ge0}2^{-i}\tau^2=2\tau^2</rh-m>
+(using Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d)).</p>
+<p>(b) Choose a representative <rh-m>\rho([\gamma])\in\sU_c(g)\gamma\sU_{c'}^0(g)</rh-m> satisfying
+<rh-m>\mathrm{NR}_{c,c'}</rh-m> whenever one exists, and apply Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(c) with
+<rh-m>\varphi(\gamma,y):=\mathbf{1}_{\rho([\gamma])=\gamma}\omega_{c'}(\gamma_\infty^{-1}y)</rh-m>. To check
+the cutoff sum equals <rh-m>1</rh-m>: for any <rh-m>x\in\sU_{c'}(g)</rh-m>, <rh-m>g_0=\gamma x^{-1}\in T</rh-m> has <rh-m>\det Z(g_0)\ne0</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(c)); if <rh-m>a,b\in\sU_c(g)\times\sU_{c'}^0(g)</rh-m> satisfy <rh-m>ag_0b^{-1}=g_0</rh-m>,
+then <rh-m>a</rh-m> fixes <rh-m>g_0F(Z(g_0)^{-1})_{\cdot,&lt;\varrho}</rh-m> (whose <rh-m>e^*</rh-m>-block is <rh-m>1_\varrho</rh-m>), so
+unipotent fixed-frame rigidity <a class="rhm-lib" data-ref="lib:B21.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-1" title="(B21.1): Classical">(B21.1)</a> forces <rh-m>a=1,b=1</rh-m>. Thus the inner
+<rh-m>\sU_c(g)\times\sU_{c'}^0(g)</rh-m>-sum equals <rh-m>1</rh-m>, and summing <rh-m>\omega_{c'}</rh-m> over <rh-m>x</rh-m> gives <rh-m>1</rh-m>.</p>
+<p>If a term <rh-m>\int\omega_{c'}(\gamma_\infty^{-1}y)K_\gamma^{\mathrm{cut}}(y)\,dy</rh-m> (<rh-m>\rho([\gamma])=\gamma</rh-m>)
+is nonzero, some <rh-m>y</rh-m> has <rh-m>\gamma_\infty^{-1}y\in\mathcal{P}_{\mathrm{box}}</rh-m> and <rh-m>R(y_v)\le b^{6n+2}</rh-m>;
+Theorem <a class="rhm-ref" data-ref="thm:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-box" title="Theorem 10.12: Existence of box partitions and frame packing">10.12</a>(a) gives <rh-m>u\in\sU_c(g)</rh-m> with <rh-m>u_\infty y\in\mathcal{P}_{\mathrm{box}}</rh-m>,
+so <rh-m>u\gamma</rh-m> is near. The chosen representative <rh-m>\gamma_1</rh-m> of
+<rh-m>\sU_c^0(g)(u\gamma)\sU_{c'}^0(g)\subset\sU_c(g)\gamma\sU_{c'}^0(g)</rh-m> is therefore near (hence
+satisfies <rh-m>\mathrm{NR}_{c,c'}(\gamma_1)</rh-m>), so maximality of <rh-m>\rho</rh-m> forces
+<rh-m>\mathrm{NR}_{c,c'}(\gamma)</rh-m>. Then
+<rh-m>x:=\delta_{\mathrm{tm}}(\gamma)\ge1</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d)), so
+Proposition <a class="rhm-ref" data-ref="prop:fill-schur" href="/riemann-hypothesis/reader/10-5-energy-schur-test-averaging-and-thin-double-coset-classes#prop-fill-schur" title="Proposition 10.15: Cut-off energy, open-cell majorisation, and Schur averaging">10.15</a>(b) gives <rh-m>\mathsf{g}(Z(\gamma_v))&gt;0</rh-m>, <rh-m>b^{-k^3f}\le a_n(x)</rh-m>, and
+<rh-m>\prod_v\mathcal{M}_v\le(\nu a_n(x)/2)^2</rh-m>. Applying Theorem <a class="rhm-ref" data-ref="thm:rp-opencell" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#thm-rp-opencell" title="Theorem 9.6: Open-cell bound">9.6</a> at each <rh-m>v</rh-m>
+and the product <rh-m>L^2</rh-m>-contraction lemma <a class="rhm-lib" data-ref="lib:B21.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-3" title="(B21.3): Classical">(B21.3)</a> produces <rh-m>A=\prod_v A_v</rh-m>, probability measure
+<rh-m>m</rh-m>, and <rh-m>n_0</rh-m> with <rh-m>n_0(G_\infty)^{1/2}\le\nu a_n(x)/2</rh-m>. Picking <rh-m>x_0</rh-m> achieving at most the
+<rh-m>m</rh-m>-average and satisfying the a.e. support condition (c) of Theorem <a class="rhm-ref" data-ref="thm:rp-opencell" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#thm-rp-opencell" title="Theorem 9.6: Open-cell bound">9.6</a>,
+translating <rh-m>y\mapsto\gamma_\infty t(x_0)y</rh-m> puts the cut integrand inside <rh-m>A</rh-m>, where writing
+<rh-m>K^{\mathrm{cut}}=K^{\mathrm{full}}+(K^{\mathrm{cut}}-K^{\mathrm{full}})</rh-m> bounds the two parts by
+<rh-m>\nu a_n(x)/2</rh-m> and <rh-m>\nu b^{-k^3f}/2\le\nu a_n(x)/2</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(c)), summing
+to <rh-m>\nu a_n(x)</rh-m>.</p>
+<p>(c) Non-agreeing vanishing is Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(d). Otherwise split
+<rh-m>T=(T\smallsetminus K_0)\sqcup(T\cap K_0)</rh-m> with <rh-m>K_0=\{\gamma:\delta_{\mathrm{tm}}(\gamma)&gt;N^fD_j(\gamma)\}</rh-m>
+(stable by Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c)). On <rh-m>T\cap K_0</rh-m>, <rh-m>\mathsf{g}\ne0</rh-m> forces <rh-m>j=n</rh-m>,
+<rh-m>i_n(k)=1</rh-m>, and <rh-m>\mathsf{g}_n^*=\delta_{\mathrm{tm}}</rh-m>, so (b) applies. On <rh-m>T\smallsetminus K_0</rh-m>,
+grouping into <rh-m>\sU_c^0(g)\delta\sU_{c'}^0(g)</rh-m>-cosets (any coset with nonzero cut amplitude
+contains a near element, so its chosen representative satisfies <rh-m>\mathrm{NR}_{c,c'}</rh-m>) and
+applying Theorem <a class="rhm-ref" data-ref="thm:fill-thin" href="/riemann-hypothesis/reader/10-5-energy-schur-test-averaging-and-thin-double-coset-classes#thm-fill-thin" title="Theorem 10.16: Thin double-coset Schur bound">10.16</a>(c) gives (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Eliminating incoherent and degenerate terms.</strong></p><div class="rhm-statement rhm-proposition" id="prop-fill-charsagree" data-label="prop:fill-charsagree"><p class="rhm-statement-head"><strong>Proposition 10.19</strong> <span class="rhm-statement-title">(Disagreeing vanishing and forced levels)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified and <rh-m>S</rh-m> an admissible filling datum.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>If <rh-m>T\subset G(E)</rh-m> is stable and no <rh-m>\gamma\in T</rh-m> has agreeing characters, then
+  <rh-m>A_T^\sigma(c,s,c')=0</rh-m> for all <rh-m>\sigma,c,s,c'</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>If <rh-m>\gamma\in G(E)</rh-m> has agreeing characters and a common flag vector <rh-m>(c_1,c_2)</rh-m> at
+  <rh-m>a\in\{0,\dots,\varrho\}</rh-m>, then <rh-m>c_1\bar c_1=c_2\bar c_2</rh-m> and <rh-m>\gamma</rh-m> has a common flag vector
+  <rh-m>(c_1,c_2)</rh-m> at every <rh-m>b\ge a</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>If <rh-m>\gamma\in G(E)</rh-m> has agreeing characters and <rh-m>\mathsf{g}(\gamma)=0</rh-m>, then
+  <rh-m>\mathrm{Lv}_j(\gamma)</rh-m> holds for some <rh-m>j\le\varrho</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-charsagree"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Let <rh-m>\Gamma_\gamma:=\mathrm{stab}_{\sU_c(g)}(\gamma\sU_{c'}(g))</rh-m> with cutoff <rh-m>\varphi_\gamma</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(a)), pick one representative <rh-m>a(\gamma)\gamma</rh-m> per
+<rh-m>\sU_c(g)</rh-m>-orbit on <rh-m>G(E)/\sU_{c'}(g)</rh-m>, and apply Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(c) with
+<rh-m>\psi(\gamma,y):=\mathbf{1}_{\gamma\sU_{c'}(g)=a(\gamma)\gamma\sU_{c'}(g)}\beta_{c'}(\gamma_\infty^{-1})\varphi_\gamma(y)</rh-m>.
+For each <rh-m>\gamma\in T\cap\cT(c,s,c')</rh-m>, pick <rh-m>u,u'\in\sU(E)</rh-m> with <rh-m>u\gamma=\gamma u'</rh-m> and
+<rh-m>\chi_{\sU}(i_f(u))\ne\chi_{\sU}(i_f(u'))</rh-m>: then <rh-m>K_\gamma^\sigma(u_\infty y)=\zeta K_\gamma^\sigma(y)</rh-m>
+with <rh-m>|\zeta|=1,\zeta\ne1</rh-m>, and the <rh-m>y</rh-m>-independent factor <rh-m>\beta_{c'}(\gamma_\infty^{-1})</rh-m> pulls out of
+the <rh-m>y</rh-m>-integral. If <rh-m>\beta_{c'}(\gamma_\infty^{-1})=0</rh-m> or <rh-m>K_\gamma^\sigma\equiv0</rh-m> the term vanishes;
+otherwise <rh-m>K_\gamma^\sigma\in L^1(\Gamma_\gamma\backslash G_\infty)</rh-m> is continuous and left
+<rh-m>\Gamma_\gamma</rh-m>-invariant, and
+<rh-m>H:=\{h\in G_\infty:\exists\chi(h)\in S^1,\,\forall x\in G_\infty,\,K_\gamma^\sigma(hx)=\chi(h)K_\gamma^\sigma(x)\}</rh-m>
+is a closed subgroup of <rh-m>G_\infty</rh-m> (by continuity of <rh-m>K_\gamma^\sigma</rh-m> and compactness of <rh-m>S^1</rh-m>)
+containing <rh-m>\Gamma_\gamma</rh-m> (with <rh-m>\chi|_{\Gamma_\gamma}=1</rh-m>) and <rh-m>u_\infty</rh-m> (with
+<rh-m>\chi(u_\infty)=\zeta\ne1</rh-m>). Choosing a left Haar measure <rh-m>\nu_H</rh-m> on <rh-m>H</rh-m> and a measurable Bruhat
+cutoff <rh-m>\rho_H\colon G_\infty\to[0,\infty)</rh-m> satisfying <rh-m>\int_H\rho_H(h^{-1}x)\,d\nu_H(h)=1</rh-m>
+(<rh-m>\forall x\in G_\infty</rh-m>), Fubini unfolds the quotient integral in two stages:
+<rh-m>\int_{G_\infty}\varphi_\gamma(y)K_\gamma^\sigma(y)\,dy=\int_{\Gamma_\gamma\backslash G_\infty}K_\gamma^\sigma(y)\,d\bar\mu(y)=\int_{G_\infty}I(x)\rho_H(x)\,dx</rh-m>,
+where <rh-m>I(x):=\int_{\Gamma_\gamma\backslash H}K_\gamma^\sigma(hx)\,d\bar\nu_H(h)</rh-m> is finite for
+a.e. <rh-m>x</rh-m>. Right-translating <rh-m>h\mapsto hu_\infty</rh-m> on <rh-m>\Gamma_\gamma\backslash H</rh-m> scales <rh-m>\nu_H</rh-m>
+(and hence <rh-m>d\bar\nu_H</rh-m>, as left <rh-m>\Gamma_\gamma</rh-m>- and right <rh-m>u_\infty</rh-m>-translations commute) by a
+positive real factor <rh-m>d_H\in\R_{&gt;0}</rh-m> (from the modular character of <rh-m>H</rh-m>), whereas
+<rh-m>K_\gamma^\sigma(hu_\infty x)=\chi(h)\zeta K_\gamma^\sigma(x)=\zeta K_\gamma^\sigma(hx)</rh-m>
+multiplies the integrand by <rh-m>\zeta</rh-m>; thus <rh-m>\zeta I(x)=d_HI(x)</rh-m> for a.e. <rh-m>x</rh-m>. Since <rh-m>|\zeta|=1</rh-m>
+and <rh-m>\zeta\ne1</rh-m>, <rh-m>\zeta\notin\R_{&gt;0}</rh-m>, so <rh-m>d_H\ne\zeta</rh-m>, forcing <rh-m>I(x)=0</rh-m> a.e. and hence
+<rh-m>\int_{G_\infty}\varphi_\gamma(y)K_\gamma^\sigma(y)\,dy=0</rh-m> (extending the compact-quotient
+character vanishing <a class="rhm-lib" data-ref="lib:B21.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-4" title="(B21.4): New">(B21.4)</a> to noncompact <rh-m>\Gamma_\gamma\backslash G_\infty</rh-m>).</p>
+<p>(b) Induct downward on <rh-m>a\in\{0,\dots,\varrho\}</rh-m>. At <rh-m>a=\varrho</rh-m>, <rh-m>(Fx)^*J_{\mathrm r}(Fx)=(\gamma Fy)^*J_{\mathrm r}(\gamma Fy)</rh-m>
+gives <rh-m>x_\varrho\bar x_\varrho=y_\varrho\bar y_\varrho</rh-m>. For <rh-m>a&lt;\varrho</rh-m>, by annihilator duality it
+suffices to show every row functional <rh-m>l\colon E^{I_{\mathfrak{s}}}\to E</rh-m> killing <rh-m>f_b,\gamma f_b</rh-m>
+(<rh-m>b\le a</rh-m>) satisfies <rh-m>\sum_{b&lt;\varrho}l(f_{b+1})x_b=\sum_{b&lt;\varrho}l(\gamma f_{b+1})y_b</rh-m>. For
+any <rh-m>t\in E</rh-m>, put <rh-m>r=-g\varpi t</rh-m>; applying Proposition <a class="rhm-ref" data-ref="prop:fill-eichler" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-eichler" title="Proposition 10.2: Sieve-system operations and Eichler unipotent lifts">10.2</a>(c) over <rh-m>E</rh-m> to
+<rh-m>(a+1,x,r,l)</rh-m> and <rh-m>(a+1,y,r,l\gamma)</rh-m> produces <rh-m>u,w\in\sU(E)</rh-m> with <rh-m>u\gamma=\gamma w</rh-m>,
+<rh-m>\sigma(u)=r\sum l(f_{b+1})x_b</rh-m>, <rh-m>\sigma(w)=r\sum l(\gamma f_{b+1})y_b</rh-m>. Agreeing characters give
+<rh-m>\psi_f(t(\sum l(f_{b+1})x_b-\sum l(\gamma f_{b+1})y_b))=1</rh-m> for all <rh-m>t\in E</rh-m>, forcing the
+difference to vanish by density of <rh-m>E\subset\Af</rh-m> and non-degeneracy of <rh-m>\psi_f</rh-m>.</p>
+<p>(c) Choose minimal <rh-m>j\in\{0,\dots,n\}</rh-m> with <rh-m>\mathrm{NF}_j(\gamma)</rh-m>. First, if <rh-m>Fx=\gamma Fy</rh-m> with
+<rh-m>y_i=0</rh-m> (<rh-m>i\ge j</rh-m>), then <rh-m>x=y=0</rh-m>: else maximal <rh-m>a</rh-m> with <rh-m>(x_a,y_a)\ne(0,0)</rh-m> has
+<rh-m>x_a\bar x_a=y_a\bar y_a\ne0</rh-m> (<rh-m>a&lt;j</rh-m>) by (b), and scaling by <rh-m>y_a^{-1}</rh-m> contradicts minimality of
+<rh-m>j</rh-m>. Next we prove <rh-m>D_j(Z(\gamma))=\det P_j(Z(\gamma))\ne0</rh-m>: if <rh-m>P_j(Z(\gamma))y=0</rh-m>, then
+<rh-m>(Z(\gamma)y)_a=0</rh-m> (<rh-m>a&lt;j</rh-m>) and <rh-m>y_b=0</rh-m> (<rh-m>b\ge j</rh-m>). For <rh-m>j=n</rh-m>, <rh-m>Z(\gamma)y=0</rh-m>; for <rh-m>j\le\varrho</rh-m>,
+<rh-m>y_\varrho=0</rh-m> and for every <rh-m>w\in E^n</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c) on <rh-m>\mathrm{NF}_j(\gamma^{-1})</rh-m>
+gives <rh-m>Fx'=\gamma^{-1}Fz'</rh-m> with <rh-m>z'_a=\bar w_a</rh-m> (<rh-m>a\ge j</rh-m>), whence
+<rh-m>w\cdot(Z(\gamma)y)=(Z(\gamma^{-1})z')^*y=-N\bar x'_\varrho y_\varrho=0</rh-m>, so <rh-m>Z(\gamma)y=0</rh-m> again.
+Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(c) (<rh-m>D=0</rh-m>) then yields <rh-m>Fx=\gamma Fy</rh-m>, forcing <rh-m>y=0</rh-m>. Finally, if
+<rh-m>j=n</rh-m>, taking <rh-m>y=Z(\gamma)^{\mathrm{adj}}e_\varrho</rh-m> with <rh-m>\mathsf{g}(\gamma)=0</rh-m> gives
+<rh-m>\gamma Fy\in\Span(f)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(c)), forcing <rh-m>y=0</rh-m> and <rh-m>\det Z(\gamma)=0</rh-m>,
+contradiction! Hence <rh-m>j\le\varrho</rh-m> and <rh-m>\mathrm{Lv}_j(\gamma)</rh-m> holds.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-fill-crude" data-label="thm:fill-crude"><p class="rhm-statement-head"><strong>Theorem 10.20</strong> <span class="rhm-statement-title">(Crude energy estimate)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified, <rh-m>S</rh-m> admissible, <rh-m>T\subset G(E)</rh-m> stable, <rh-m>\Omega\subset\sG_{\mathrm r}</rh-m>,
+<rh-m>X\in\N\smallsetminus\{0\}</rh-m> such that every <rh-m>s\in\Omega</rh-m> fixes norm at least <rh-m>X</rh-m>, and <rh-m>C,w\ge0</rh-m>
+satisfy <rh-m>C\ge\mathsf{d}_1</rh-m> and
+<span class="rhm-anchor" id="eq-fill-crude-h1"></span><rh-d>\tag{10.9}
+\big(\exists\gamma\in T,\,\exists c,c'\in\mathrm{Cl},\,\exists s\in\Omega:\ \gamma\in\cT(c,s,c')\land\mathrm{NF}_0(\gamma)\big)
+\implies \tau^{20}\mathsf{d}_1\le C.</rh-d></p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Single-level bound:</em> If <rh-m>j\in\{0,\dots,n\}</rh-m>, every <rh-m>\gamma\in T</rh-m> has level <rh-m>j</rh-m>,
+  <rh-m>R</rh-m> is a set of subspaces of <rh-m>V_\varrho^{\oplus2}</rh-m> with <rh-m>(j=n\land\exists\Lambda\notin R)\implies\tau^{12}\mathsf{d}/X^k\le C</rh-m>,
+  and <rh-m>\mathcal{E}_{\mathrm{lk}}^{\mathrm{cut}}(T,\Omega,R)\le w\nu^2</rh-m>, then
+  <rh-m>\mathcal{E}(A_T^{\mathrm{cut}},\Omega)\le w+C/(b^{30}\cdot 4^{n-j})</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Sub-level elimination:</em> If <rh-m>m\in\{0,\dots,n\}</rh-m> and every <rh-m>\gamma\in T</rh-m> with
+  agreeing characters has level <rh-m>j&lt;m</rh-m>, then
+  <rh-m>\mathcal{E}(A_T^{\mathrm{cut}},\Omega)\le C/(b^{30}\cdot 4^{n-m})</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Full crude energy theorem:</em> If <rh-m>(\exists\Lambda\notin R)\implies\tau^{12}\mathsf{d}/X^k\le C</rh-m>
+  and <rh-m>\mathcal{E}_{\mathrm{lk}}^{\mathrm{cut}}(T\cap\{\mathsf{g}\ne0\},\Omega,R)\le w\nu^2</rh-m>, then
+  <rh-m>\mathcal{E}(A_T^{\mathrm{full}},\Omega)\le(1+b^{-4})^2 w+b^{-12}C</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:fill-crude"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Expand <rh-m>A_T^{\mathrm{cut}}(c,s,c')=\sum_\Lambda A_{T\cap\mathrm{lk}^{-1}(\Lambda)}^{\mathrm{cut}}(c,s,c')</rh-m>
+(absolutely summable, Proposition <a class="rhm-ref" data-ref="prop:fill-amps" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#prop-fill-amps" title="Proposition 10.14: Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term">10.14</a>(b)), square, and split into the diagonal
+<rh-m>\{(\Lambda,\Lambda):\Lambda\in R\}</rh-m> (contributing <rh-m>\mathcal{E}_{\mathrm{lk}}^{\mathrm{cut}}(T,\Omega,R)\le w\nu^2</rh-m>)
+and its complement <rh-m>P_{\mathrm{off}}</rh-m>. On <rh-m>P_{\mathrm{off}}</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:fill-block" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-block" title="Proposition 10.18: Pair-weight sum and block amplitude bounds">10.18</a>(c)
+gives a sum over tuples <rh-m>(c,c',s,\gamma,\gamma')</rh-m> with <rh-m>s\in\Omega</rh-m> agreeing,
+<rh-m>\gamma,\gamma'\in T\cap\cT(c,s,c')</rh-m> near representatives of level <rh-m>j</rh-m>, and
+<rh-m>(\mathrm{lk}(\gamma),\mathrm{lk}(\gamma'))\notin\mathrm{diag}(R)</rh-m> (<rh-m>s</rh-m> determined by <rh-m>(c,c',\gamma)</rh-m>).
+By Proposition <a class="rhm-ref" data-ref="prop:linkpairingfwd" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#prop-linkpairingfwd" title="Proposition 10.25: Link pairing and discriminant gain">10.25</a> (§<a class="rhm-ref" data-ref="sub:fill-link" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain" title="Link pairing and discriminant gain">10.8</a>, proved from §§<a class="rhm-ref" data-ref="sub:fill-setup" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data" title="Eichler flags, abstract sieve systems, and filling data">10.1</a>–<a class="rhm-ref" data-ref="sub:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing" title="Link geometry, agreeing frames, box partitions, and frame packing">10.3</a> alone):
+<rh-m>i_j,o_c,\mathfrak{d}\ge1</rh-m>, <rh-m>d_c,\mathsf{g}^*&gt;0</rh-m>, and some <rh-m>i\in\N</rh-m> has
+<rh-m>k\le\dim_E T^\circ(\gamma,\gamma')+i+(j-\varrho)_+</rh-m>, <rh-m>i=0\implies\mathrm{lk}(\gamma)=\mathrm{lk}(\gamma')</rh-m>,
+and
+<span class="rhm-anchor" id="eq-fill-crude-lp"></span><rh-d>\tag{10.10}
+\mathfrak{p}_{c,c'}(\gamma,\gamma')\,\mathfrak{p}_{c,c'}(\gamma',\gamma)\cdot(x')^2
+\le\Big(\frac{2}{g}\Big)^{2if}\mathsf{g}_j^*(c,c',\gamma)\,\mathsf{g}_j^*(c,c',\gamma'),</rh-d>
+where <rh-m>x'=X</rh-m> if <rh-m>j=n,i=0</rh-m> and <rh-m>x'=1</rh-m> otherwise. Set
+<rh-m>H:=\tau^4 D_j(2\tau^2)^{(j-\varrho)_+}\kappa_{\mathrm{cd}}^i/(x')^k</rh-m>. In all four cases
+<rh-m>H\le C/\tau^3</rh-m>: (i) <rh-m>j=n,i=0</rh-m>: <rh-m>\mathrm{lk}(\gamma)=\mathrm{lk}(\gamma')\notin R</rh-m> gives
+<rh-m>\tau^{12}\mathsf{d}/X^k\le C</rh-m>, so <rh-m>H=2\tau^6\mathsf{d}/X^k\le C/\tau^3</rh-m>;
+(ii) <rh-m>j=n,i\ge1</rh-m>: (A4) gives <rh-m>\kappa_{\mathrm{cd}}^i\le\tau^{-18}\mathsf{d}_1/\mathsf{d}</rh-m>, so
+<rh-m>H\le 2\tau^{-12}\mathsf{d}_1\le C/\tau^3</rh-m>;
+(iii) <rh-m>j=0</rh-m>: <a class="rhm-ref" data-ref="eq:fill-crude-h1" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#eq-fill-crude-h1" title="(10.9)">(10.9)</a> gives <rh-m>\tau^{20}\mathsf{d}_1\le C</rh-m> and <rh-m>H\le\tau^{17}\mathsf{d}_1\le C/\tau^3</rh-m>;
+(iv) <rh-m>1\le j\le\varrho</rh-m>: <rh-m>D_j\le\tau^{-19}\mathsf{d}_1</rh-m> gives <rh-m>H\le\tau^{-15}\mathsf{d}_1\le C/\tau^3</rh-m>.</p>
+<p>With <rh-m>m:=k-\dim_E T^\circ\le i+(j-\varrho)_+</rh-m>, <rh-m>M_0^{-2}\le M_m^{-2}(2\tau^2)^{2i+2(j-\varrho)_+}</rh-m>.
+Squaring <rh-m>a_j(\mathsf{g}^*(\gamma))a_j(\mathsf{g}^*(\gamma'))</rh-m>, substituting <a class="rhm-ref" data-ref="eq:fill-crude-lp" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#eq-fill-crude-lp" title="(10.10)">(10.10)</a><rh-m>^{k+1}</rh-m>,
+using <rh-m>(o\mathfrak{d}x')^{k+1}\ge(o\mathfrak{d}x')^k</rh-m>, <rh-m>(2/g)^{2if(k+1)}\le(b/g)^{2ifk}</rh-m>,
+<rh-m>(2\tau^2)^i(b/g)^{ifk}=\kappa_{\mathrm{cd}}^i</rh-m>, and <rh-m>[\Ohat_E^{I_j}:g\Ohat_E^{I_j}]=g^{2j_0f}</rh-m>
+gives
+<rh-d>\big(a_j(\mathsf{g}^*(\gamma))a_j(\mathsf{g}^*(\gamma'))\big)^2
+\le(C/\tau^3)^2\,w_j^{\mathrm{pr}}(c,c',\gamma,\gamma')\,w_j^{\mathrm{pr}}(c,c',\gamma',\gamma).</rh-d>
+Taking square roots, applying <rh-m>\sqrt{uv}\le u+v</rh-m>, and summing via Proposition <a class="rhm-ref" data-ref="prop:fill-block" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-block" title="Proposition 10.18: Pair-weight sum and block amplitude bounds">10.18</a>(a)
+gives <rh-m>\mathcal{E}_{\mathrm{off}}\le 4C/\tau\le C/(b^{30}4^{n-j})</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(d)).</p>
+<p>(b) Induct on <rh-m>m\in\{0,\dots,n\}</rh-m>: <rh-m>m=0</rh-m> is Proposition <a class="rhm-ref" data-ref="prop:fill-charsagree" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-charsagree" title="Proposition 10.19: Disagreeing vanishing and forced levels">10.19</a>(a); for
+<rh-m>m\to m+1</rh-m>, split off <rh-m>\mathrm{Lv}_m</rh-m> and apply Young’s inequality (<rh-m>\varepsilon=1</rh-m>) with (a)
+(<rh-m>R=\emptyset,w=0</rh-m>).</p>
+<p>(c) Split <rh-m>A_T^{\mathrm{full}}=(A_T^{\mathrm{full}}-A_T^{\mathrm{cut}})+A_{T\cap\{\mathsf{g}\ne0\}}^{\mathrm{cut}}+A_{T\cap\{\mathsf{g}=0\}}^{\mathrm{cut}}</rh-m>,
+apply Young’s inequality twice (<rh-m>\varepsilon=b^4</rh-m>), and bound the three pieces by
+Proposition <a class="rhm-ref" data-ref="prop:fill-schur" href="/riemann-hypothesis/reader/10-5-energy-schur-test-averaging-and-thin-double-coset-classes#prop-fill-schur" title="Proposition 10.15: Cut-off energy, open-cell majorisation, and Schur averaging">10.15</a>(a), part (a) at <rh-m>j=n</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(c)), and
+part (b) at <rh-m>m=n</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-charsagree" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy#prop-fill-charsagree" title="Proposition 10.19: Disagreeing vanishing and forced levels">10.19</a>(c)).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

@@ -1,0 +1,245 @@
+<p>For <rh-m>(W,V)</rh-m>, character <rh-m>a</rh-m>, place set <rh-m>S</rh-m>, and <rh-m>Y</rh-m> on <rh-m>G(V)</rh-m>, write <rh-m>\mathsf{DV}(W,V,a,S,Y)</rh-m>
+(<em>descents vanish</em>) if <rh-m>\mathrm{lift}_{(W,V,a,1)^{\mathrm{swap}}}(f,Y)=0</rh-m> for every
+Schwartz–Bruhat <rh-m>f</rh-m> vacuum at <rh-m>S\cup\bar S</rh-m> (<rh-m>\pr_S(f)=f</rh-m>).</p><div class="rhm-statement rhm-theorem" id="thm-aux-vanishing" data-label="thm:aux-vanishing"><p class="rhm-statement-head"><strong>Theorem 11.24</strong> <span class="rhm-statement-title">(Reflection-sum transfer of vanishing descents)</span></p><div class="rhm-statement-body"><p>Let <rh-m>O</rh-m> be an auxiliary pair on <rh-m>(r,n)</rh-m> over <rh-m>E</rh-m> with <rh-m>V=I_n</rh-m>, <rh-m>y\in\mathcal{A}_O</rh-m>, <rh-m>u</rh-m> a Weyl
+basis index for <rh-m>\kappa_O</rh-m>, and <rh-m>Y_u(y)(g):=\overline{(\rho_O^*(g_\infty^{-1})y(g_f))_u}</rh-m>. Assume: (i)
+<rh-m>\psi_{O,w}\ne1</rh-m> (<rh-m>\forall w\in Q</rh-m>); (ii) for every <rh-m>i\in M</rh-m> and <rh-m>(v_j)_{j\in M}</rh-m> (<rh-m>v_j\in\F_j^r</rh-m>,
+<rh-m>v_i\ne0</rh-m>), <rh-m>\alpha_O(\bigotimes_{j\in M}R(\psi_{O,j},v_j))y=0</rh-m>; (iii) for every polynomial <rh-m>P</rh-m>,
+<rh-m>\mathrm{lift}_{(W_O,I_n,a_O,1)^{\mathrm{swap}}}(v_P\otimes\Upsilon_O,Y_u(y))=0</rh-m>.
+Then <rh-m>\mathsf{DV}(W_O,I_n,a_O,(S_O\cup\overline{S_O})^c,Y_u(y))</rh-m>.</p></div></div><div class="rhm-proof" data-proves="thm:aux-vanishing"><p class="rhm-proof-head"><em>Proof.</em></p><p>For fixed <rh-m>g\in G(W_O)</rh-m> and finite <rh-m>q\in\cW_f(\Hom(W_O,I_n))</rh-m> vacuum off <rh-m>S_O\cup\overline{S_O}</rh-m>,
+compactness of definite <rh-m>[I_n]</rh-m> (<rh-m>\mathrm{ht}_{I_n}\equiv1</rh-m>), boundedness of <rh-m>Y_u(y)</rh-m>, and
+Lemma <a class="rhm-ref" data-ref="lem:pilotB-modgrowth" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-modgrowth" title="Lemma B.13.6: Moderate growth and rational operator-norm bound">B.13.6</a>(ii) make <rh-m>v\mapsto\mathrm{lift}(v\otimes q,Y_u(y))(g)</rh-m> continuous
+in the Feichtinger <rh-m>L^1</rh-m>-norm on <rh-m>\cF_E(s_O,1)</rh-m> (Definition <a class="rhm-ref" data-ref="def:exch-fock-weil" href="/riemann-hypothesis/reader/11-2-equivariant-lifts-vanishing-off-negative-definite-forms-and-low-ran#def-exch-fock-weil" title="Definition 11.4: Fock spaces, Weil data, modular theta kernels, real slices, and centre coefficients">11.4</a>(i)). Every
+coherent state <rh-m>\varrho_\infty(w)v_{\R}</rh-m> is the <rh-m>L^1</rh-m>-limit of its truncated polynomial Taylor
+series <rh-m>v_{P_N(w)}</rh-m> (dominated by <rh-m>e^{-\|w\|^2/2+\|w\|\|x\|-\|x\|^2/2}\in L^1</rh-m>), and every
+<rh-m>v\in\cF_E(s_O,1)</rh-m> is the <rh-m>L^1</rh-m>-convergent Bochner integral <rh-m>\int v(w)\varrho_\infty(w)v_{\R}\,dw</rh-m>,
+so <rh-m>\Span\{v_P\}</rh-m> is dense in <rh-m>\cF_E(s_O,1)</rh-m>. Expanding <rh-m>q</rh-m> into coset indicators in the
+<rh-m>S_O</rh-m>-Schrödinger model therefore reduces to <rh-m>C(z)(y):=D(\mathbf{1}_{z+t\Ohat_{S_O}})(y)=0</rh-m> for
+fixed <rh-m>P</rh-m>, <rh-m>g\in G(W_O)</rh-m>, integral finite idele <rh-m>t</rh-m> on <rh-m>S_O</rh-m>, and matrix <rh-m>z</rh-m>, where
+<rh-m>D(\Psi)(y'):=\mathrm{lift}(v_P\otimes\mathrm{nm}_{S_O}(\Psi)\mathrm{vac},Y_u(y'))(g)</rh-m>.</p>
+<p><em>Step 1 (Rank-one update):</em> For <rh-m>A_j,B_j\in M_{n,r}(\cO_j)</rh-m> (<rh-m>j\in S_O</rh-m>) and
+<rh-m>s_j\in\GL_r(\F_j)</rh-m> such that <rh-m>\tau_j:=\overline{I_n+A_jB_j^\top}</rh-m> satisfies
+<rh-m>\overline{I_r+B_j^\top A_j}=s_j</rh-m>, <rh-m>(\tau_j)_{\iota_O,\iota_O}=s_j</rh-m>, and for <rh-m>b\notin\im\iota_O</rh-m>,
+<rh-m>(\tau_j)_{b,\iota_O(a)}=0</rh-m> (<rh-m>j\in M</rh-m>) resp. <rh-m>(\tau_j^\top)_{b,\iota_O(a)}=0</rh-m> (<rh-m>j\in Q</rh-m>),
+<span class="rhm-anchor" id="eq-auxvan-update"></span><rh-d>\tag{11.1}
+C(q)\!\Big(\Big(\prod_{j\in S_O}\psi_{O,j}(\det s_j)^{-1}\Big)\,\alpha_O(s|_M)\,y\Big)=C(z)(y)</rh-d>
+whenever <rh-m>q\equiv(I_n+A_jB_j^\top)z\pmod{t\cO_j}</rh-m> (<rh-m>\forall j\in S_O</rh-m>). Indeed,
+<rh-m>\det(I_n+A_jB_j^\top)=\det(I_r+B_j^\top A_j)</rh-m> reduces to <rh-m>\det s_j\ne0</rh-m>, lifting
+<rh-m>(I_n+A_jB_j^\top)_j</rh-m> to <rh-m>k\in K_f(n)</rh-m> on <rh-m>S_O</rh-m>; moving <rh-m>k</rh-m> onto <rh-m>Y_u(y)</rh-m> shifts <rh-m>z</rh-m> to <rh-m>q</rh-m> and
+acts by <rh-m>(\prod_{j\in S_O}\psi_{O,j}(\det s_j)^{-1})\alpha_O(s|_M)</rh-m>.</p>
+<p><em>Step 2 (Annihilator dichotomy):</em> For <rh-m>j\in S_O</rh-m>, set <rh-m>d_{j,a}:=\varpi_j</rh-m> (<rh-m>j\in Q,a\notin\im\iota_O</rh-m>)
+else <rh-m>1</rh-m>. The local annihilator-or-congruence dichotomy over <rh-m>\cO_j</rh-m> (clear left-invertible <rh-m>x</rh-m> to
+primitive <rh-m>xb=PL</rh-m>, <rh-m>LP=I_r</rh-m>, set <rh-m>l=PL-I</rh-m>; <rh-m>\overline{l_{\cdot,\iota_O}}=0\implies L_{\iota_O,\cdot}\in\GL_r(\cO_j)</rh-m>
+gives <rh-m>xbL_{\iota_O,\cdot}^{-1}\equiv 1_{\iota_O}\pmod{\varpi_j}</rh-m>) applied to <rh-m>\binom{\diag(d_j)z_j}{t_jI_r}</rh-m>
+yields <rh-m>l_j\in M_{n\oplus r}(\cO_j)</rh-m> killing it; let <rh-m>m_{c,j}\in\F_j^r</rh-m> be the residue of row <rh-m>c</rh-m>
+of <rh-m>(l_j)_{\cdot,\mathrm{inl}\circ\iota_O}</rh-m>.</p>
+<p><em>Case 1 (<rh-m>\forall j,c,\;m_{c,j}=0</rh-m>):</em> Each <rh-m>j\in S_O</rh-m> has <rh-m>a_j\in\GL_r(E_j)</rh-m> with
+<rh-m>\binom{\diag(d_j)z_j}{t_jI_r}a_j\equiv\binom{1_{\iota_O}}{0}\pmod{\varpi_j}</rh-m> (<rh-m>t_ja_j\in\varpi_jM_r(\cO_j)</rh-m>,
+<rh-m>z_ja_j</rh-m> integral, <rh-m>\equiv 1_{\iota_O}</rh-m> at <rh-m>M</rh-m>, <rh-m>\iota_O</rh-m>-rows <rh-m>I_r</rh-m> at <rh-m>Q</rh-m>). Lifting <rh-m>(a_j)</rh-m> to
+<rh-m>A\in G_f(r)</rh-m> on <rh-m>S_O</rh-m> and putting <rh-m>\Psi(x):=\delta_{\mathrm{res}}(xA)</rh-m> gives <rh-m>\Psi(z)\ne0</rh-m> and
+<rh-m>\Psi=\sum_{q\in F}\Psi(q)\mathbf{1}_{q+t\Ohat_{S_O}}</rh-m> (<rh-m>\Psi(q)\ne0</rh-m> on finite <rh-m>F\ne\emptyset</rh-m>).
+Taking <rh-m>A_j=q_ja_j-1_{\iota_O}</rh-m>, <rh-m>B_j=1_{\iota_O}</rh-m>, <rh-m>s_j=1</rh-m> (<rh-m>j\in M</rh-m>),
+<rh-m>s_j=\overline{(q_ja_j)_{\iota_O,\cdot}}</rh-m> (<rh-m>j\in Q</rh-m>) in <a class="rhm-ref" data-ref="eq:auxvan-update" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#eq-auxvan-update" title="(11.1)">(11.1)</a> makes
+<rh-m>\Psi(q)C(q)(y)=C(1_{\iota_O} A^{-1})(y)</rh-m> constant on <rh-m>F</rh-m>; (iii) at <rh-m>gA</rh-m> gives
+<rh-m>0=|F|\Psi(z)C(z)(y)</rh-m>, so <rh-m>C(z)(y)=0</rh-m>.</p>
+<p><em>Case 2 (<rh-m>m_{c,j_0}\ne0</rh-m> for some <rh-m>c,j_0</rh-m>):</em> For any <rh-m>s_j=I_r+x_jm_{c,j}\in\GL_r(\F_j)</rh-m>
+(lift <rh-m>\tilde x_j\in\cO_j^r</rh-m>), take <rh-m>A_j=1_{\iota_O}</rh-m> and
+<rh-m>B_j=((l_j)_{c,\mathrm{inl}(\cdot)}d_j)\tilde x_j^\top</rh-m> in <a class="rhm-ref" data-ref="eq:auxvan-update" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#eq-auxvan-update" title="(11.1)">(11.1)</a>: for
+<rh-m>b\notin\im\iota_O</rh-m>, <rh-m>(A_j)_{b,\cdot}=0\implies(A_jB_j^\top)_{b,\iota_O(a)}=0</rh-m>, and for <rh-m>j\in Q</rh-m>,
+<rh-m>d_{j,b}=\varpi_j</rh-m> gives <rh-m>(\tau_j^\top)_{b,\iota_O(a)}=0</rh-m>; also
+<rh-m>B_j^\top z_j=-t_j\tilde x_j(l_j)_{c,\mathrm{inr}}</rh-m> preserves <rh-m>z\bmod t\cO_j</rh-m>. Thus
+<rh-m>C(z)((\prod_{j\in S_O}\psi_{O,j}(\det s_j)^{-1})\alpha_O(s|_M)y)=C(z)(y)</rh-m>. If <rh-m>j_0\in M</rh-m>, taking
+<rh-m>s_j=I_r</rh-m> for <rh-m>j\in S_O\smallsetminus\{j_0\}</rh-m> (corresponding to <rh-m>v_j=0</rh-m>, where <rh-m>R(\psi_{O,j},0)=[I_r]</rh-m>)
+and summing over invertible <rh-m>s_{j_0}=I_r+x_{j_0}m_{c,j_0}</rh-m> gives
+<rh-m>(\#\{s_{j_0}\})C(z)(y)=C(z)(\alpha_O(R(\psi_{O,j_0},m_{c,j_0})\otimes\bigotimes_{j\in M\smallsetminus\{j_0\}}R(\psi_{O,j},0))y)=0</rh-m>
+by (ii) (since <rh-m>m_{c,j_0}\ne0</rh-m>; equivalently, summing over all <rh-m>s_j=I_r+x_jm_{c,j}</rh-m> for <rh-m>j\in M</rh-m>
+with <rh-m>R(\psi_{O,j},0)=[I_r]</rh-m> whenever <rh-m>m_{c,j}=0</rh-m> also vanishes by (ii)).
+If <rh-m>j_0\in Q</rh-m>, pick <rh-m>t_0\in\F_{j_0}^\times</rh-m> with <rh-m>\psi_{O,j_0}(t_0)\ne1</rh-m> (by (i)) and <rh-m>b\in r</rh-m> with
+<rh-m>(m_{c,j_0})_b\ne0</rh-m>; taking <rh-m>x_{j_0}=((t_0-1)/(m_{c,j_0})_b)e_b</rh-m>, <rh-m>s_j=1</rh-m> (<rh-m>j\ne j_0</rh-m>) gives
+<rh-m>\det s_{j_0}=t_0</rh-m> and (by conjugate-linearity of <rh-m>y\mapsto C(z)(y)</rh-m> via <rh-m>Y_u</rh-m>)
+<rh-m>\psi_{O,j_0}(t_0)\,C(z)(y)=C(z)(y)</rh-m>, forcing <rh-m>C(z)(y)=0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-tower-vanish" data-label="thm:tower-vanish"><p class="rhm-statement-head"><strong>Theorem 11.25</strong> <span class="rhm-statement-title">(Small Hecke root vanishing and climbing the theta tower)</span></p><div class="rhm-statement-body"><p>(a) If <rh-m>F\colon G(t)\to\C</rh-m> (rank <rh-m>|m|</rh-m>) is bounded, spherical at a split place <rh-m>w</rh-m> of norm <rh-m>q_w</rh-m>,
+and <rh-m>H_w(X)F=0</rh-m> with <rh-m>q_w^{|m|+1}|X|\le1</rh-m>, then <rh-m>F=0</rh-m>.</p>
+<p>(b) Let <rh-m>D\colon W'\to W</rh-m> be a base-adapted splitting along <rh-m>p</rh-m> planes (<rh-m>|m|=|r|+2|p|</rh-m>), <rh-m>V</rh-m>
+definite of rank <rh-m>|n|&gt;2|r|+2|p|+3</rh-m>, <rh-m>a</rh-m> unitary on <rh-m>\U(1)(\A_E)</rh-m>, <rh-m>S</rh-m> a set of finite places, and
+<rh-m>Y</rh-m> automorphic (hence bounded) on <rh-m>V</rh-m> with <rh-m>\mathsf{DV}(W,V,a,S,Y)</rh-m>. If some split <rh-m>w</rh-m> (<rh-m>\bar w\in S</rh-m>,
+<rh-m>a^{\mathrm{BC}}</rh-m> unramified at <rh-m>\bar w</rh-m>) and <rh-m>X\in\C</rh-m> (<rh-m>|X|=(q_w^{|r|/2}q_w^{|n|-|r|-1})^{-1}</rh-m>)
+have <rh-m>Y</rh-m> spherical at <rh-m>w</rh-m> and <rh-m>H_w(X)Y=0</rh-m>, then <rh-m>\mathsf{DV}(W',V,a\upsilon^{|p|},S,Y)</rh-m>.</p></div></div><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:rows-orth" href="/riemann-hypothesis/reader/15-2-period-vanishing-member-orthogonality-and-cartan-integrality#prop-rows-orth" title="Proposition 15.4: Vanishing descents and theta-period orthogonality">15.4</a>.</p><div class="rhm-proof" data-proves="thm:tower-vanish"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Since <rh-m>F</rh-m> is spherical at <rh-m>w</rh-m> and <rh-m>\{r_U^{\mathsf T}:U\le\F_w^{|m|},\,\dim U=j\}</rh-m>
+is a complete irredundant set of right coset representatives for <rh-m>D_{w,j}/K_w</rh-m> by
+Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-datum" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-datum" title="Lemma B.13.3: Kernel-indexed left cosets and datum-level split spherical Hecke identity">B.13.3</a>(i) (<a class="rhm-lib" data-ref="lib:B29.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-1" title="(B29.1): Classical">(B29.1)</a>), expanding <rh-m>H_w(X)F(g)=0</rh-m> gives
+<rh-m>0=\sum_{j=0}^{|m|}(-X)^jq_w^{\binom{j}{2}}(T_{w,j}F)(g)=\sum_{U\le\F_w^{|m|}}c_U(X)F(g\,r_U^{\mathsf T})</rh-m>
+with <rh-m>c_U(X):=(-X)^{\dim U}q_w^{\binom{\dim U}{2}}</rh-m>; for <rh-m>U=\bot:=\{0\}</rh-m>, <rh-m>c_\bot(X)=1</rh-m> and
+<rh-m>r_\bot^{\mathsf T}\in D_{w,0}=K_w</rh-m>, so sphericity of <rh-m>F</rh-m> gives <rh-m>F(g\,r_\bot^{\mathsf T})=F(g)</rh-m>.
+If <rh-m>X=0</rh-m> this already reads <rh-m>F(g)=0</rh-m>; otherwise <rh-m>|X|&gt;0</rh-m>, and by the <rh-m>q</rh-m>-binomial identity
+(Proposition <a class="rhm-ref" data-ref="prop:appA-weil-model" href="/riemann-hypothesis/reader/a-5-weil-representation-siegel-weil-rallis-inner-product-theta-towers-an#prop-appA-weil-model" title="Proposition A.32: Weil representation, Bargmann–Fock model, seesaw dual pairs, matrix Gauss sums, and finite Fourier / q-binomial identities">A.32</a>(c)(ii) / <a class="rhm-lib" data-ref="lib:B29.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-1" title="(B29.1): Classical">(B29.1)</a>, <rh-m>q_w\ge2</rh-m>, <rh-m>q_w^{|m|+1}|X|\le1</rh-m>),
+<rh-m>\sum_U|c_U(X)|=\prod_{j=0}^{|m|-1}(1+q_w^j|X|)\le\exp(|X|\sum_{j=0}^{|m|-1}q_w^j)&lt;\exp(|X|q_w^{|m|})\le e^{1/q_w}\le e^{1/2}&lt;2</rh-m>.
+Moving <rh-m>U=\bot</rh-m> across gives <rh-m>2\sup|F|\le(\sum_U|c_U(X)|)\sup|F|</rh-m>, forcing <rh-m>F=0</rh-m>.</p>
+<p>(b) Induct on <rh-m>|p|</rh-m>. For <rh-m>|p|=0</rh-m>, <rh-m>W'=W</rh-m> (at any adapted <rh-m>D</rh-m> along <rh-m>p</rh-m>, Iwasawa
+<rh-m>g=n(c,z)m(t,u)\kappa</rh-m> kills <rh-m>\int_{[V]}\theta(\mathcal{T}_{D,V}(0)(\omega(g,h)f))Y(h)\,dh</rh-m>
+from <rh-m>\mathsf{DV}(W,V,a,S,Y)</rh-m>). For <rh-m>|p|=l+1</rh-m>, split <rh-m>W'\xrightarrow{D'}W_1\to W</rh-m> with one-line
+<rh-m>D'</rh-m> (<rh-m>|W_1|=|r|+2l</rh-m>), so <rh-m>\mathsf{DV}(W_1,V,a\upsilon^l,S,Y)</rh-m> holds. Set <rh-m>\chi:=a\upsilon^{l+1}</rh-m>,
+and let <rh-m>\Theta</rh-m> be the swapped theta kernel on <rh-m>(W',V,\chi,1)</rh-m>; it suffices that
+<rh-m>F:=\mathrm{lift}_\Theta(f,Y)=0</rh-m> for <rh-m>f=P\otimes\varrho_f(y)\mathrm{vac}</rh-m> vacuum at
+<rh-m>S\cup\bar S</rh-m> (hence at <rh-m>\bar w</rh-m>). Since <rh-m>w</rh-m> is split, <rh-m>\bar w\in S</rh-m>, <rh-m>\chi^{\mathrm{BC}},1</rh-m> are
+unramified at <rh-m>\bar w</rh-m>, and <rh-m>|n|&gt;|m|</rh-m>, defining <rh-m>\Lambda(\psi)(Z):=\mathrm{lift}_\Theta(\psi,Z)</rh-m>
+(intertwining <rh-m>\omega_{\chi,1}(g_0,h_0)</rh-m> with <rh-m>\tilde\pi(g_0)L:=\pi_{W'}(g_0)\circ L</rh-m> and
+<rh-m>\tilde\rho(h_0)L:=L\circ\pi_V(h_0^{-1})</rh-m>), Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-transfer" title="Lemma B.13.4: Equivariant-map Eichler–Rallis transfer">B.13.4</a> at <rh-m>\bar w</rh-m>
+(<a class="rhm-lib" data-ref="lib:B29.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-2" title="(B29.2): Classical">(B29.2)</a>) makes <rh-m>L_f:=\Lambda f</rh-m> spherical at <rh-m>\bar w</rh-m> (hence <rh-m>F=L_f(Y)</rh-m> spherical at <rh-m>w</rh-m>)
+and gives <rh-m>H_{\bar w}^{\tilde\rho}(X)L_f=(\prod_{j=0}^{|n|-|m|-1}(1-q_w^j\nu_{\bar w}X))H_w^{\tilde\pi}(X')L_f</rh-m>,
+where <rh-m>X':=q_w^{|n|-|m|}\nu_{\bar w}(\nu'_{\bar w})^{-1}X</rh-m> (<rh-m>|\nu_{\bar w}|=q_w^{|m|/2}</rh-m>,
+<rh-m>|\nu'_{\bar w}|=q_w^{|n|/2}</rh-m>); evaluating at <rh-m>Y</rh-m> via Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-spec" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-spec" title="Lemma B.13.2: Split spherical Hecke commutativity, adjointness, and spectral decomposition">B.13.2</a>(ii)
+gives <rh-m>(H_{\bar w}^{\tilde\rho}(X)L_f)(Y)=L_f(H_w^V(X)Y)=0</rh-m>, so
+<rh-m>(\prod_{j=0}^{|n|-|m|-1}(1-q_w^j\nu_{\bar w}X))H_w(X')F=0</rh-m>. Since
+<rh-m>|X|=q_w^{-|r|/2-(|n|-|r|-1)}</rh-m> and <rh-m>|n|\ge|m|+|r|+4</rh-m>:
+<rh-m>|q_w^j\nu_{\bar w}X|\le q_w^{(|r|-|m|)/2}=q_w^{-|p|}\le q_w^{-1}&lt;1</rh-m> (<rh-m>j&lt;|n|-|m|</rh-m>) cancels the
+product, and <rh-m>q_w^{|m|+1}|X'|=q_w^{(|m|+|r|+4-|n|)/2}\le1</rh-m>.</p>
+<p>By (a), it remains to bound <rh-m>F</rh-m>. Put <rh-m>\theta:=\theta_{\Hom(W',V)}</rh-m>,
+<rh-m>\theta_{\mathrm{small}}:=\theta_{\Hom(W_1,V)}</rh-m>, and
+<rh-m>\ell:=\theta-\theta_{\mathrm{small}}\circ Z_{D'_{\mathrm{hom}}}</rh-m>; the induction hypothesis
+kills the zero term, leaving <rh-m>F(g)=\int_{[V]}\ell(\omega_{\chi,1}(g,h)f)Y(h)\,dh</rh-m>. By
+§<a class="rhm-ref" data-ref="sub:edgepair" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts" title="Two-edge evaluation, admissible constant terms, and double lifts">6.4</a> and Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(a)(iii), the zero term
+<rh-m>Z_{D'_{\mathrm{hom}}}\colon\cS(\Hom(W',V))\to\cS(\Hom(W_1,V))</rh-m> obeys the scalar Poisson identity
+<rh-d>\theta_{\mathrm{small}}\bigl(Z_{D'_{\mathrm{hom}}}(\varphi)\bigr)
+=\int_{M_{|n|\times 1}(\A_E/E)}\theta\bigl(\varrho(k_{D'_{\mathrm{hom}},\A}b)\varphi\bigr)\,db
+\qquad\bigl(\varphi\in\cS(\Hom(W',V))\bigr)</rh-d>
+with probability Haar measure <rh-m>db</rh-m> on the compact abelian quotient <rh-m>M_{|n|\times 1}(\A_E/E)</rh-m>
+(well-defined since <rh-m>k_{D'}^*J_{W'}k_{D'}=0</rh-m> kills the Hermitian pairing on
+<rh-m>k_{D'_{\mathrm{hom}},\A}M_{|n|\times 1}(\A_E)</rh-m>, so <rh-m>b\mapsto\varrho(k_{D'_{\mathrm{hom}},\A}b)</rh-m>
+is an additive homomorphism with trivial Heisenberg cocycle, while <rh-m>\theta</rh-m> is invariant under
+rational shifts <rh-m>b\in M_{|n|\times 1}(E)</rh-m>). Since <rh-m>db</rh-m> has mass <rh-m>1</rh-m>,
+<rh-m>|\ell(\varphi)|\le\sup_{b\in M_{|n|\times 1}(\A_E)}|\theta(\varphi)-\theta(\varrho(k_{D'_{\mathrm{hom}},\A}b)\varphi)|</rh-m>;
+moreover, by the trivial-cocycle homomorphism law and translation invariance of <rh-m>db</rh-m>,
+<rh-m>\theta_{\mathrm{small}}(Z_{D'_{\mathrm{hom}}}(\varrho(k_{D'_{\mathrm{hom}},\A}b_0)\varphi))
+=\theta_{\mathrm{small}}(Z_{D'_{\mathrm{hom}}}(\varphi))</rh-m> for every <rh-m>b_0\in M_{|n|\times 1}(\A_E)</rh-m>.
+For any <rh-m>g',h,\psi</rh-m> and <rh-m>b\in M_{|n|\times 1}(\A_E)</rh-m>, picking
+<rh-m>(\gamma_1,\gamma_2)\in\Gamma_{W'}\times\Gamma_V</rh-m> from Lemma <a class="rhm-ref" data-ref="lem:pilotB-modgrowth" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-modgrowth" title="Lemma B.13.6: Moderate growth and rational operator-norm bound">B.13.6</a>(i)
+(<a class="rhm-lib" data-ref="lib:B29.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-4" title="(B29.4): New">(B29.4)</a>), <rh-m>\Gamma_{W'}\times\Gamma_V</rh-m>-invariance of <rh-m>\theta</rh-m> and isometry of <rh-m>\varrho</rh-m>
+on <rh-m>\cS</rh-m> yield <rh-m>|\theta(\varrho(k_{D'_{\mathrm{hom}},\A}b)\omega_{\chi,1}(g',h)\psi)|
+\le\|\theta\|_{\mathrm{op}}\|\omega_{\chi,1}(\gamma_1 g',\gamma_2 h)\psi\|
+\le C_0\|\psi\|(\mathrm{ht}_{W'}(g')\mathrm{ht}_V(h))^A</rh-m>, whence integrating over <rh-m>db</rh-m> and
+combining with Lemma <a class="rhm-ref" data-ref="lem:pilotB-modgrowth" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-modgrowth" title="Lemma B.13.6: Moderate growth and rational operator-norm bound">B.13.6</a>(ii) gives
+<rh-m>|\ell(\omega_{\chi,1}(g',h)\psi)|\le 2C_0\|\psi\|(\mathrm{ht}_{W'}(g')\mathrm{ht}_V(h))^A</rh-m>.
+Given <rh-m>g\in G(t)</rh-m>, put <rh-m>H:=\mathrm{ht}_{W'}(g)&gt;0</rh-m> and
+<rh-m>\rho:=\mathrm{ht}_V(h)=\max(1,\lambda_1(L_h)^{-1})=1</rh-m> (since <rh-m>V</rh-m> is definite unimodular, every
+nonzero <rh-m>\xi\in L_h</rh-m> has totally positive nonzero <rh-m>\xi^*J_V\xi\in\cO_{E^+}</rh-m>, so <rh-m>\lambda_1(L_h)\ge1</rh-m>).
+If <rh-m>H\le 2</rh-m>, take <rh-m>\gamma:=1</rh-m>; if <rh-m>H&gt;2</rh-m>, pick a short nonzero rational
+isotropic vector <rh-m>\xi\in L_g\subset W'(E)</rh-m> of archimedean norm <rh-m>&lt;2/H</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:pilotB-short-iso" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-short-iso" title="Lemma B.13.7: Short rational isotropic vectors">B.13.7</a> / <a class="rhm-lib" data-ref="lib:B29.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-3" title="(B29.3): New">(B29.3)</a>), and extend by Witt’s theorem
+(Proposition <a class="rhm-ref" data-ref="prop:appA-witt" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-witt" title="Proposition A.11: Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1">A.11</a>(b)) to <rh-m>\gamma\in\U(W')(E)</rh-m> sending <rh-m>\xi</rh-m> to <rh-m>D'</rh-m>’s isotropic
+basis vector <rh-m>k_{D'}</rh-m> (i.e. <rh-m>\gamma\xi=k_{D'}</rh-m>, so <rh-m>\gamma^{-1}k_{D'}=\xi</rh-m> gives
+<rh-m>k_{D'}\in L_{\gamma g}</rh-m> with archimedean norm <rh-m>&lt;2/H</rh-m>). Now apply the
+two-branch decay estimate (Lemma <a class="rhm-ref" data-ref="lem:pilotB-twobranch" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-twobranch" title="Lemma B.13.8: Two-branch matrix-shift decay">B.13.8</a> / <a class="rhm-lib" data-ref="lib:B29.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-4" title="(B29.4): New">(B29.4)</a>)
+on <rh-m>(S,T)=(W',V)</rh-m> at decay order <rh-m>N=0</rh-m> to <rh-m>L:=\ell\circ\omega_{\chi,1}(\gamma g,h)</rh-m>
+(with <rh-m>P=\emptyset</rh-m>, <rh-m>\Psi=1</rh-m>, <rh-m>f_0=\varrho_f(y)\mathrm{vac}_f</rh-m>, <rh-m>v=v_{\mathrm{pol}}(P)</rh-m>):
+since <rh-m>\mathrm{ht}_{W'}(\gamma g)=H</rh-m>, <rh-m>|L\psi|\le 2C_0\|\psi\|(\rho H)^A</rh-m>,
+and when <rh-m>H&gt;2</rh-m> we take <rh-m>c:=k_{D'}\in M_{|m|\times 1}(E)</rh-m> on the <rh-m>W'</rh-m>-side
+(<rh-m>q=1</rh-m>, isotropic <rh-m>c^*J_{W'}c=0</rh-m>, norm <rh-m>&lt;2/H</rh-m> in <rh-m>L_{\gamma g}</rh-m>) and
+<rh-m>d:=Y_h\in\GL_{|n|}(E)</rh-m> a short basis matrix of <rh-m>L_h</rh-m> on the definite <rh-m>V</rh-m>-side
+(<rh-m>p=|n|</rh-m>, column norms <rh-m>\le C_{\mathrm{sb}}=Z\rho</rh-m> by <a class="rhm-lib" data-ref="lib:B30.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-1" title="(B30.1): New">(B30.1)</a>), so
+<rh-m>xy\le 2Z\rho/H</rh-m>. Since both <rh-m>\theta</rh-m> and <rh-m>\theta_{\mathrm{small}}\circ Z_{D'_{\mathrm{hom}}}</rh-m>
+are invariant under every rational shift <rh-m>\varrho(k_{D'_{\mathrm{hom}},\A}z)=\varrho(zk_{D'}^*J_{W'})</rh-m>
+(<rh-m>z\in M_{|n|\times 1}(E)</rh-m>), so is <rh-m>\ell</rh-m>; moreover, setting
+<rh-m>d':=h^{-1}x_V^{-1}Y_h\in\GL_{|n|}(\A_E)</rh-m> and <rh-m>c':=(\gamma g)^{-1}x_{W'}^{-1}k_{D'}</rh-m>, conjugating
+<rh-m>\varrho(d'z(c')^*\varepsilon_{W'})</rh-m> past <rh-m>\omega_{\chi,1}(\gamma g,h)</rh-m> yields
+<rh-m>\varrho(k_{D'_{\mathrm{hom}},\A}(Y_hz))</rh-m>, which exhausts all shifts
+<rh-m>\varrho(k_{D'_{\mathrm{hom}},\A}b)</rh-m> as <rh-m>z</rh-m> varies in <rh-m>M_{|n|\times 1}(\A_E)</rh-m> (by invertibility
+of <rh-m>Y_h\in\GL_{|n|}(E)</rh-m>). By shift invariance of <rh-m>\theta_{\mathrm{small}}\circ Z_{D'_{\mathrm{hom}}}</rh-m>,
+putting <rh-m>\varphi:=\omega_{\chi,1}(\gamma g,h)\psi</rh-m> and <rh-m>b:=Y_hz</rh-m> gives
+<rh-m>L(\psi-\varrho(d'z(c')^*\varepsilon_{W'})\psi)=\ell(\varphi-\varrho(k_{D'_{\mathrm{hom}},\A}b)\varphi)
+=\theta(\varphi)-\theta(\varrho(k_{D'_{\mathrm{hom}},\A}b)\varphi)</rh-m>,
+verifying Branch 2 of Lemma <a class="rhm-ref" data-ref="lem:pilotB-twobranch" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-twobranch" title="Lemma B.13.8: Two-branch matrix-shift decay">B.13.8</a> via the averaging bound above. Hence
+<rh-m>|\ell(\omega_{\chi,1}(\gamma g,h)f)|\le C_f</rh-m> uniformly in <rh-m>g,h</rh-m>, so
+<rh-m>|F(g)|=|F(\gamma g)|\le C_f\|Y\|_\infty\Vol([V])&lt;\infty</rh-m>, and (a) forces <rh-m>F=0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Tested forms, Hecke eigenspaces, and fit families.</strong> 
+For <rh-m>O</rh-m> on <rh-m>(r,n)</rh-m>, <rh-m>e_0\in\C[\sG_M(r)]</rh-m>, and <rh-m>Z\le\mathcal{A}_O</rh-m>, extend <rh-m>\alpha_O</rh-m> to an algebra
+homomorphism <rh-m>\alpha_O\colon\C[\sG_M(r)]\to\End_\C(\mathcal{A}_O)</rh-m>. Call <rh-m>y\in\mathcal{A}_O</rh-m>
+<em>tested for <rh-m>(e_0,Z)</rh-m></em> if <rh-m>y\perp(\im\alpha_O(e_0)\cap\ker H_w(X_w)\cap Z)</rh-m> for all split
+<rh-m>w\notin S_O\cup\overline{S_O}</rh-m>; <rh-m>\Xi\in\mathcal{A}_O</rh-m> is a <em>test form at <rh-m>\ell</rh-m></em> if
+<rh-m>\Xi\in\mathcal{M}^{\mathrm{int}}(j)</rh-m> at every <rh-m>\ell</rh-m>-adic <rh-m>j</rh-m> and <rh-m>\Xi</rh-m> is tested for
+<rh-m>(e_{X-1}^{\otimes},\ker\theta_O)</rh-m>. For <rh-m>(\ell,\iota)\in\Isos</rh-m> and <rh-m>\beta\in\R</rh-m>,
+write <rh-m>\mathrm{den}_\iota(O,e_0,Z;\beta)</rh-m> if for <rh-m>d=\dim_\C Z</rh-m> and all <rh-m>d</rh-m>-tuples
+<rh-m>y_1,\dots,y_d,y'_1,\dots,y'_d\in\mathcal{A}_O</rh-m> with <rh-m>y_a</rh-m> integral at all <rh-m>\ell</rh-m>-adic places and
+<rh-m>y'_b</rh-m> integral at <rh-m>\iota</rh-m> and tested for <rh-m>(e_0,Z^\perp)</rh-m>,
+<rh-m>|\iota\det(\langle y_a,\pr_Z(y'_b)\rangle)_{a,b}|_\ell\le\exp(d|r|\beta)</rh-m>.</p>
+<p>For admissible data <rh-m>D</rh-m>, let <rh-m>\Omega_{E,f}</rh-m> denote the set of finite places of <rh-m>E</rh-m>; a place
+<rh-m>w\in\Omega_{E,f}</rh-m> is <em>split off level</em> if <rh-m>\bar w\ne w</rh-m> and <rh-m>w,\bar w\notin M</rh-m>. The <em>Hecke algebra away from <rh-m>g</rh-m></em>, <rh-m>\mathbb{T}_D</rh-m>, is the <rh-m>\C</rh-m>-subalgebra of families
+<rh-m>(p_V\in\End_\C(\mathcal{P}(V)))_V</rh-m> realized by a single element of <rh-m>\C[G_f^{\mathrm{triv}}(M)]</rh-m>
+(the group algebra of elements of <rh-m>G_f</rh-m> trivial at <rh-m>M</rh-m>); for <rh-m>(w,j)\in\Omega_{E,f}\times\N</rh-m>, let
+<rh-m>T_{w,j}\in\mathbb{T}_D</rh-m> be the split spherical Hecke operator at <rh-m>(w,j)</rh-m> if <rh-m>w</rh-m> is split off
+level, and <rh-m>0</rh-m> otherwise. For an eigensystem
+<rh-m>p\colon\Omega_{E,f}\times\N\to\C</rh-m>, put
+<rh-m>\mathcal{P}(V)[p]:=\bigcap_x\ker(T_{x,V}-p(x))\le\mathcal{P}(V)</rh-m>; for <rh-m>x\in M</rh-m>, let
+<rh-m>\mathcal{L}(V,p,x)</rh-m> be the set of primitive labels <rh-m>c\in\mathcal{L}^{\mathrm{prim}}_r(\F_x)</rh-m> with
+<rh-m>e_c</rh-m> non-vanishing on <rh-m>\mathcal{P}(V)[p]</rh-m>. Set
+<rh-m>I_{\mathrm{rk1}}(z):=(\{0,\dots,11\}\oplus\{0,1,2,3\}\oplus\{0,1,2,3\})\oplus\{0,\dots,2z-21\}</rh-m>
+(size <rh-m>2z</rh-m>, <rh-m>z\ge10</rh-m>), <rh-m>B_0:=\cB/(mk)</rh-m>, call <rh-m>p=(\nu_p,c_p,\psi_p,z_p)\in\mathfrak{P}_D</rh-m>
+<em>ramified</em> if <rh-m>\psi_{p,w}\ne1\iff w\in M</rh-m>, and <em>rank-one at <rh-m>j</rh-m></em> if
+<rh-m>\mathrm{rk}_p(I_{\mathrm{rk1}}(z_p))</rh-m>, <rh-m>m&lt;z_p\le r</rh-m>, <rh-m>1\le j\le m</rh-m>, <rh-m>\psi_p=\omega^j</rh-m>, and
+<rh-m>w_j(v)+r-t\le c_p(v)\le w_j(v)</rh-m> (<rh-m>v\in\Phi</rh-m>).
+For <rh-m>1\le j\le m</rh-m>, let <rh-m>\theta_j^*</rh-m> be the Petersson adjoint of
+<rh-m>\theta_j\colon\mathcal{A}_{O_{\vartheta,j}}\to\mathcal{P}(W_j)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fit-tested" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#prop-fit-tested" title="Proposition 11.27: Conjugate-norm projection bound, Hecke eigenspaces, and auxiliary lift">11.27</a>(c)),
+<rh-m>\theta_{j,\mathrm{gd}}^*:=\theta_j^*|_{\mathcal{P}^{\mathrm{gd}}(W_j)}</rh-m>,
+and <rh-m>r_p(\vartheta,s):=|L^{M\cup Q(\vartheta)}(z_p,(\nu_p\vartheta^s)^{-1})|/|L^M(z_p,\nu_p^{-1})|</rh-m>
+(<rh-m>s\in\{\pm1\}</rh-m>).</p><div class="rhm-statement rhm-definition" id="def-fit-family" data-label="def:fit-family"><p class="rhm-statement-head"><strong>Definition 11.26</strong> <span class="rhm-statement-title">(Fit family of <rh-m>m</rh-m>-fold twists)</span></p><div class="rhm-statement-body"><p>A family <rh-m>\theta=(\theta_\iota)_{\iota\in\Isos}</rh-m> of <rh-m>m</rh-m>-fold twists for <rh-m>D</rh-m> is a <em>fit family</em>
+if:
+(i) for every <rh-m>\iota=(p_\iota,\iota)\in\Isos</rh-m>, <rh-m>\gcd(p_\iota,N_{\theta_\iota})=1</rh-m> (where
+<rh-m>N_\vartheta:=\Nm(Q(\vartheta))</rh-m>);
+(ii) for every <rh-m>1\le j\le m</rh-m>, there exists <rh-m>\gamma\colon\N\to\R</rh-m> with
+<rh-m>\sum_{\ell\in T}\gamma_\ell\le B_0</rh-m> (for all finite sets <rh-m>T</rh-m> of primes) such that for every
+<rh-m>\iota=(p_\iota,\iota)\in\Isos</rh-m> (setting <rh-m>\vartheta:=\theta_\iota^j</rh-m>),
+<rh-m>\mathrm{den}_\iota(O_{\vartheta,j},e_0,\im\theta_{j,\mathrm{gd}}^*;\gamma_{p_\iota})</rh-m> and, for
+every <rh-m>p\in\mathfrak{P}_D</rh-m> rank-one at <rh-m>j</rh-m>,
+<rh-m>\mathrm{den}_\iota(O_{X_{p,\vartheta}},e_{X-1}^{\otimes},\C\cdot\Xi_{X_{p,\vartheta}};\gamma_{p_\iota})</rh-m>;
+(iii) for every <rh-m>1\le j\le m</rh-m>, every ramified <rh-m>p\in\mathfrak{P}_D</rh-m>, and <rh-m>s\in\{\pm1\}</rh-m>,
+<rh-m>\HL(x^{999},(r_p(\theta_\iota^j,s)^{-1})_\iota)</rh-m>.</p></div></div><div class="rhm-statement rhm-proposition" id="prop-fit-tested" data-label="prop:fit-tested"><p class="rhm-statement-head"><strong>Proposition 11.27</strong> <span class="rhm-statement-title">(Conjugate-norm projection bound, Hecke eigenspaces, and auxiliary lift)</span></p><div class="rhm-statement-body"><p>(a) Let <rh-m>O</rh-m> be an auxiliary pair on <rh-m>(r,n)</rh-m>.
+(i) For <rh-m>\sigma\in\Aut(\C)</rh-m> and split <rh-m>w,u\notin S_O\cup\overline{S_O}</rh-m>, the
+<rh-m>\langle\cdot,\cdot\rangle_\sigma</rh-m>-adjoint of <rh-m>H_w(X)</rh-m> is <rh-m>H_{\bar w}(\sigma^{-1}(\overline{\sigma(X)}))</rh-m>,
+<rh-m>H_w(X)</rh-m> commutes with <rh-m>H_u(Y)</rh-m>, <rh-m>\alpha_O</rh-m> preserves <rh-m>\langle\cdot,\cdot\rangle_\sigma</rh-m>, and any
+central orthogonal projector <rh-m>e'_0\in\C[\sG_M(r)]</rh-m> is <rh-m>\langle\cdot,\cdot\rangle_\sigma</rh-m>-self-adjoint.
+(ii) If <rh-m>e'_0\in\C[\sG_M(r)]</rh-m> is a central orthogonal projector and
+<rh-m>Z'\le\im\alpha_O(e'_0)\cap\ker H_w(X_w)</rh-m>, then every <rh-m>y\in\mathcal{A}_O</rh-m> tested for
+<rh-m>(e'_0,(Z')^\perp)</rh-m> satisfies <rh-m>\|\pr_{Z'}(y)\|_\sigma^2\le\|y\|_\sigma^2</rh-m> (<rh-m>\forall\sigma\in\Aut(\C)</rh-m>).</p>
+<p>(b) For admissible data <rh-m>D</rh-m>:
+(i) every <rh-m>y\in\mathcal{P}(V)[p]</rh-m> is spherical at split <rh-m>w</rh-m> off level with Hecke polynomial
+<rh-m>H_{w,p(w,\cdot)}(T):=\sum_{i=0}^r(-T)^iq_w^{\binom{i}{2}}p(w,i)</rh-m>, and at every <rh-m>x\in M</rh-m>, <rh-m>q_x=|\F_x|</rh-m> satisfies
+<rh-m>9\mid q_x-1</rh-m>, <rh-m>M_\omega^2\mid q_x-1</rh-m>, <rh-m>M_\omega+1&lt;q_x</rh-m>;
+(ii) for any eigensystem <rh-m>q</rh-m> and finite set <rh-m>F</rh-m> of eigensystems, some <rh-m>b\in\mathbb{T}_D</rh-m> acts as
+<rh-m>1</rh-m> on <rh-m>\mathcal{P}(V)[q]</rh-m> and <rh-m>0</rh-m> on <rh-m>\mathcal{P}(V)[d]</rh-m> (<rh-m>d\in F\setminus\{q\}</rh-m>), simultaneously for all <rh-m>V</rh-m>;
+(iii) <rh-m>\mathbb{T}_D</rh-m> commutes with <rh-m>\rho_V</rh-m>, so <rh-m>\rho_V</rh-m> preserves each eigenspace
+<rh-m>\mathcal{P}(V)[p]</rh-m> and <rh-m>\mathbb{T}_D</rh-m> restricts to <rh-m>\mathbb{T}_D\to\End_\C(\mathcal{P}^{\mathrm{gd}}(V))</rh-m>; when <rh-m>\mathcal{P}(V)</rh-m> is
+finite-dimensional (e.g. <rh-m>Y_0</rh-m> and all <rh-m>W_j</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:good-idem" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-good-idem" title="Proposition 11.18: Spaces Y_j, cusp-kernel finite-dimensionality, and properties of e_0">11.18</a>(a)(iii)), only
+finitely many eigenspaces are nonzero and <rh-m>\mathcal{P}(V)=\bigoplus_p\mathcal{P}(V)[p]</rh-m>.</p>
+<p>(c) For any auxiliary pair <rh-m>O</rh-m>, <rh-m>k\in K_f(r)</rh-m> reducing to <rh-m>s</rh-m> at <rh-m>M</rh-m>, and <rh-m>\Xi\in\mathcal{A}_O</rh-m>,
+<rh-m>(\theta_O\Xi)(g(1,k))=\theta_O(\alpha_O(s)\Xi)(g)</rh-m>. Hence for admissible data <rh-m>D</rh-m>, tame
+<rh-m>\vartheta</rh-m>, and <rh-m>1\le j\le m</rh-m>, <rh-m>\theta_j:=\theta_{O_{\vartheta,j}}</rh-m> maps <rh-m>\mathcal{A}_{O_{\vartheta,j}}</rh-m>
+into <rh-m>\mathcal{P}(W_j)</rh-m>, yielding its finite-dimensional Petersson adjoint <rh-m>\theta_j^*</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:fit-tested"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-spec" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-spec" title="Lemma B.13.2: Split spherical Hecke commutativity, adjointness, and spectral decomposition">B.13.2</a>(i)–(ii) (<a class="rhm-lib" data-ref="lib:B29.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-5" title="(B29.5): Classical">(B29.5)</a>, applied to the right-translation
+invariant <rh-m>\sigma</rh-m>-conjugate pairing <rh-m>\langle\cdot,\cdot\rangle_\sigma</rh-m>) gives commutativity and
+adjointness <rh-m>\langle H_w(X)y,z\rangle_\sigma=\langle y,H_{\bar w}(\sigma^{-1}(\overline{\sigma(X)}))z\rangle_\sigma</rh-m>; since
+<rh-m>\prod_{w\in M}\psi_w(\det s_w)</rh-m> is a root of unity (modulus <rh-m>1</rh-m> under <rh-m>\sigma</rh-m>) and
+<rh-m>\langle\cdot,\cdot\rangle_\sigma</rh-m> is right-translation invariant, <rh-m>\alpha_O</rh-m> preserves
+<rh-m>\langle\cdot,\cdot\rangle_\sigma</rh-m>, and central orthogonal projectors are self-adjoint <a class="rhm-lib" data-ref="lib:B23.6" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-6" title="(B23.6): Classical">(B23.6)</a>.
+(ii) Set <rh-m>E:=\alpha_O(e'_0)</rh-m>, <rh-m>H:=H_w(X_w)</rh-m>, <rh-m>H^{*,\sigma}:=H_{\bar w}(\sigma^{-1}(\overline{\sigma(X_w)}))</rh-m>
+(<rh-m>H^*:=H^{*,1}</rh-m>). By (i), <rh-m>Hu=0\implies\|H^{*,\sigma}u\|_\sigma^2=\langle H^{*,\sigma}Hu,u\rangle_\sigma=0\implies H^{*,\sigma}u=0</rh-m>;
+at <rh-m>\sigma=1</rh-m> this gives <rh-m>\ker H=\ker H^*</rh-m>, so <rh-m>(Z'\oplus(\ker E+\im H))^\perp=(Z')^\perp\cap\im E\cap\ker H</rh-m>.
+As <rh-m>y</rh-m> is tested for <rh-m>(e'_0,(Z')^\perp)</rh-m>, <rh-m>y=z+x</rh-m> with <rh-m>z\in Z'</rh-m> and <rh-m>x=x_1+Hv</rh-m> (<rh-m>x_1\in\ker E</rh-m>).
+For all <rh-m>\sigma\in\Aut(\C)</rh-m> and <rh-m>z'\in Z'\le\im E\cap\ker H</rh-m>,
+<rh-m>\langle x_1,z'\rangle_\sigma=\langle Ex_1,z'\rangle_\sigma=0</rh-m> and
+<rh-m>\langle Hv,z'\rangle_\sigma=\langle v,H^{*,\sigma}z'\rangle_\sigma=0</rh-m>, so <rh-m>\langle x,z'\rangle_\sigma=0</rh-m>.
+At <rh-m>\sigma=1</rh-m>, <rh-m>z=\pr_{Z'}(y)</rh-m>; at general <rh-m>\sigma</rh-m>, Pythagoras gives <rh-m>\|y\|_\sigma^2\ge\|\pr_{Z'}(y)\|_\sigma^2</rh-m>.</p>
+<p>(b)(i) Immediate from <rh-m>\mathcal{P}(V)[p]</rh-m> and §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a> (<rh-m>9\mid 3^5\mid N_1\mid M_\omega</rh-m>
+by Definition <a class="rhm-ref" data-ref="def:param" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#def-param" title="Definition 2.1: Parameters and fields">2.1</a> and Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(a), <rh-m>M_\omega^2\mid g_i-1</rh-m>,
+<rh-m>M_\omega+1&lt;g_i</rh-m>).
+(ii) Induct on <rh-m>F</rh-m>: to separate <rh-m>e\ne q</rh-m>, pick <rh-m>x</rh-m> with <rh-m>e(x)\ne q(x)</rh-m> and replace <rh-m>b</rh-m> by
+<rh-m>b-(e(x)-q(x))^{-1}(bT_x-q(x)b)</rh-m>.
+(iii) <rh-m>\mathbb{T}_D</rh-m> acts off <rh-m>M</rh-m> and <rh-m>\rho_V</rh-m> on <rh-m>M</rh-m>, so they commute (hence <rh-m>\rho_V</rh-m> commutes
+with every <rh-m>T_{w,j}</rh-m> and preserves each <rh-m>\mathcal{P}(V)[p]</rh-m>, while <rh-m>\mathbb{T}_D</rh-m> commutes with
+<rh-m>\rho_V(e_0)</rh-m> and preserves <rh-m>\mathcal{P}^{\mathrm{gd}}(V)=\im\rho_V(e_0)</rh-m>); distinct eigenspaces are
+linearly independent, and simultaneous orthogonal spectral decomposition
+(Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-spec" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-spec" title="Lemma B.13.2: Split spherical Hecke commutativity, adjointness, and spectral decomposition">B.13.2</a>(iii) / <a class="rhm-lib" data-ref="lib:B29.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-5" title="(B29.5): Classical">(B29.5)</a>)
+gives <rh-m>\mathcal{P}(V)=\bigoplus_p\mathcal{P}(V)[p]</rh-m>.</p>
+<p>(c) By Proposition <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(c),(a) (<rh-m>j=1</rh-m>), right-translating <rh-m>\theta_O\Xi</rh-m> by <rh-m>(1,k)</rh-m>
+shifts <rh-m>\Upsilon_O</rh-m> by <rh-m>k</rh-m>, equalling <rh-m>\prod_{w\in M}\psi_w(\det s_w)^{-1}</rh-m> times translating by
+a lift of <rh-m>\beta_M(s)</rh-m> on <rh-m>I_n</rh-m>; moving that lift onto <rh-m>\overline{\mathrm{alg}_{\lambda_O}(\Xi)}</rh-m> and
+conjugating gives <rh-m>\theta_O(\alpha_O(s)\Xi)</rh-m>. For <rh-m>1\le j\le m</rh-m> (<rh-m>O:=O_{\vartheta,j}</rh-m>),
+Propositions <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(ii) and <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(b) make <rh-m>h_O(v^+)</rh-m>
+an edge polynomial from <rh-m>e_{\lambda_W,\varepsilon_{W_j}}</rh-m> to <rh-m>e_{\lambda_O,1}</rh-m>, so <rh-m>\theta_j\Xi</rh-m> has
+type <rh-m>e_{\lambda_W,\varepsilon_{W_j}}</rh-m> on <rh-m>W_j</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(c) and edge-arrow
+property) and is <rh-m>K_{\mathrm{ch}}</rh-m>-invariant (<rh-m>s=1</rh-m>), lying in <rh-m>\mathcal{P}(W_j)</rh-m>; finite-dimensionality
+(Proposition <a class="rhm-ref" data-ref="prop:good-idem" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-good-idem" title="Proposition 11.18: Spaces Y_j, cusp-kernel finite-dimensionality, and properties of e_0">11.18</a>(a)(iii)) yields <rh-m>\theta_j^*</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

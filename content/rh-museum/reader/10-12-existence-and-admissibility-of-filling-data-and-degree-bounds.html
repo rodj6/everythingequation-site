@@ -1,0 +1,152 @@
+<p>We now instantiate the filling framework on admissible data <rh-m>D</rh-m> for parameters <rh-m>P=(N_0,d)</rh-m>
+(§<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a>), writing <rh-m>\mathbf{w}_v</rh-m> for the Harish-Chandra parameter vector at <rh-m>v\in\Phi</rh-m> and
+<rh-m>\mathcal{A}_{\mathrm{pr}}(W)</rh-m> for the space of principal-level forms on <rh-m>W</rh-m> attached to <rh-m>D</rh-m>. Recall from §<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a> and
+§<a class="rhm-ref" data-ref="sec:seesaw" href="/riemann-hypothesis/reader/6-seesaw-identity-admissible-combinations-and-unfolding" title="Seesaw identity, admissible combinations, and unfolding">6</a>: <rh-m>\mathfrak{s}=\mathfrak{s}_D=(\varrho,X_0,k_0)</rh-m> (<rh-m>\varrho=m/2-1</rh-m>, <rh-m>|X_0|=k</rh-m>,
+<rh-m>r=k+m-1=2\varrho+k+1</rh-m>), <rh-m>\varsigma_v(i)=\frac k2-1-i</rh-m> (<rh-m>i&lt;k-1</rh-m>) and <rh-m>h_2-w_{i+2-k}(v)</rh-m>
+(<rh-m>k-1\le i&lt;r</rh-m>), <rh-m>\mathbf{w}_v(i)=2\varsigma_v(\mathfrak{b}_D(i))</rh-m> (where <rh-m>\mathfrak{b}_D</rh-m> is the basis-ordering bijection), column weights <rh-m>\kappa_v</rh-m>
+(<rh-m>\kappa_v(1)=a</rh-m> for <rh-m>v\in\mathrm{tops}</rh-m>, <rh-m>0</rh-m> else), and places <rh-m>W_0,W_1</rh-m> above <rh-m>g_0,g_1</rh-m>
+(<rh-m>g=g_0g_1</rh-m>). Note also the line-multiplier identity used in §<a class="rhm-ref" data-ref="sec:rows" href="/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio" title="Comparison forms, separation, Hecke-value heights, and lift-volume ratios">15</a>: for any stacked determinant
+product <rh-m>F=\Delta_{\mathrm{st}}(\pi,\eta)</rh-m> expanded in the first columns as
+<rh-m>\mathcal{E}_1(F)=\sum_l b_l(X^{(1)})Q_l(X^{(2)})</rh-m> with coordinates <rh-m>Q_l=\mathrm{coord}_1(F)_l</rh-m>,
+specialising <rh-m>X^{(1)}</rh-m> via <rh-m>f</rh-m> and <rh-m>X^{(2)}</rh-m> via <rh-m>g</rh-m> gives
+<rh-m>\mathrm{rename}(f\circ e_{\mathrm{bas}}\oplus g)(F)=\sum_l\mathrm{rename}(f)(P_{\mathrm{let}}(e_l))\,\mathrm{rename}(g)(Q_l)</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-fill-deg" data-label="prop:fill-deg"><p class="rhm-statement-head"><strong>Proposition 10.35</strong> <span class="rhm-statement-title">(Bessel systems for <rh-m>D</rh-m> and degree bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>D</rh-m> be admissible data for parameters <rh-m>P</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Every infinite place <rh-m>v\in\Phi</rh-m> carries a Bessel system <rh-m>B_v</rh-m> for <rh-m>(\mathfrak{s},b,f)</rh-m>
+  of Bessel type <rh-m>(\mathbf{w}_v,\kappa_v)</rh-m> (Definition <a class="rhm-ref" data-ref="def:ds-peak" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#def-ds-peak" title="Definition 8.7: Peaked Bessel function and Bessel type">8.7</a>(b)).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>(N,\pi_D,g_0,g_1,W_0,W_1,\varpi_E,K_{c,0},b,(B_v)_v)</rh-m> defines a filling
+  datum <rh-m>S=S_D</rh-m> for <rh-m>\mathfrak{s}</rh-m> over <rh-m>E</rh-m> with
+  <rh-m>K_{c,0}=K_{\mathrm{col},0}(D)=\iota_H^{-1}(K(g))</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Coordinate and degree bounds: <rh-m>|\mathcal{C}_B|\,((k-1)!)^f\le b^{\frac54 kf}</rh-m> and
+  <rh-d>m(k-1)\sum_{v\in\Phi}\log w(v)
+  \le\log\deg_{\mathrm{B}}+f\sum_{l=k-1}^{r-1}\log(l!)
+  \le mr\sum_{v\in\Phi}\big(\log w(v)+x^{-1}\big).</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-deg"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(a),(b)(i),(c), the signature <rh-m>s_{Y_0}</rh-m> of <rh-m>Y_0</rh-m> has <rh-m>\varrho+1</rh-m> minus
+signs (giving unitary frame <rh-m>p=p_{Y_0}</rh-m>), <rh-m>\mathbf{w}_v</rh-m> has gap <rh-m>h=2r^8</rh-m> (hence large gap
+<rh-m>A:=h-500r^3\ge r^8</rh-m>) with <rh-m>|\mathbf{w}_v(i)|\le L:=3a</rh-m>, and is steep with bound <rh-m>w_0(v)</rh-m>. On <rh-m>X_0</rh-m>, <rh-m>\kappa_v</rh-m> gives
+<rh-m>\mathrm{Sym}^{\kappa_v(1)}(\C^k)</rh-m> with positive-definite Gram matrix <rh-m>G_{\mathrm{Weyl}}=B^*B</rh-m>,
+yielding an irreducible unitary representation <rh-m>\mathrm{rep}(h)=B\,\mathrm{schur}_{\kappa_v}(h)B^{-1}</rh-m>
+(Schur’s lemma <a class="rhm-lib" data-ref="lib:B24.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B24-1" title="(B24.1): Classical">(B24.1)</a>) whose highest-weight matrix coefficient matches the minimal-<rh-m>K</rh-m>-type coefficient <rh-m>c_{\mathrm{min}}</rh-m>.
+From the admissible-data scales (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>: <rh-m>c_P\ge 64</rh-m>, <rh-m>(\log b)^{100}\le x</rh-m>, <rh-m>x^{10^{12}}\le b</rh-m>,
+<rh-m>n=m/2\in[x^{1/2}/2,x^{1/2}]</rh-m>, <rh-m>r\in[x^5,3x^5]</rh-m>, <rh-m>k\in[r/2,r]</rh-m>, <rh-m>f\le e^{c_P}x^{11}(\log b)^{1/5}\le x^{12}\le r^3</rh-m>,
+<rh-m>a\le 2xb</rh-m>, <rh-m>w_0(v)\in[1,2b]</rh-m>), we discharge all thresholds:
+<rh-m>b\ge 2000</rh-m>, <rh-m>8r\le 24x^5\le b</rh-m>, <rh-m>3w_0(v)+\kappa_v(1)\le 6b+2xb\le 2b^2</rh-m>, and <rh-m>8n\le b</rh-m>, so
+Proposition <a class="rhm-ref" data-ref="prop:ds-lagrange" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#prop-ds-lagrange" title="Proposition 8.8: Lagrange Bessel point">8.8</a> yields <rh-m>x_0\in G_1</rh-m> with <rh-m>R(x_0)\le b^{5n}</rh-m> and a two-factor setting;
+with <rh-m>\beta=b^3\ge 10^{12}</rh-m>, <rh-m>r+k+L\le 2r+6xb\le b^3</rh-m>, and
+<rh-m>10^{30}((r+k)^2\log(b^3))^3\le 10^{30}(12r^2\log b)^3\le r^8\le A</rh-m>, Theorem <a class="rhm-ref" data-ref="thm:ds-laplace" href="/riemann-hypothesis/reader/8-3-two-factor-settings-and-laplace-s-method#thm-ds-laplace" title="Theorem 8.4: Laplace’s method">8.4</a> and
+Theorem <a class="rhm-ref" data-ref="thm:ds-bessel" href="/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#thm-ds-bessel" title="Theorem 8.9: Existence of peaked Bessel functions">8.9</a> build a Bessel function <rh-m>Y</rh-m> with a peak of ratio <rh-m>b^{n_0}</rh-m> at <rh-m>x_0</rh-m>, where
+<rh-m>n_0:=8r^2+1+60(r+k)^2&lt;249r^2</rh-m>. Since <rh-m>n_0+99r^2&lt;348r^2\le r^3</rh-m>, <rh-m>r+L+1\le 7xb\le b^4</rh-m>, and
+<rh-m>3r^3f\le 3r^6\le r^7\le A</rh-m>, Theorem <a class="rhm-ref" data-ref="thm:rp-cut" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#thm-rp-cut" title="Theorem 9.7: Derivative Schur bounds and Bessel cut-off">9.7</a>(b) yields a cut pair <rh-m>(F,V)</rh-m> for <rh-m>(b,f,\mathrm{rep})</rh-m>
+with <rh-m>F*(d_{\mathbf{w}_v}\psi_{\mathbf{w}_v}^p)=F</rh-m> and <rh-m>\|F\|_{\bar\mu}^2=|I|</rh-m>; Theorem <a class="rhm-ref" data-ref="thm:rp-cut" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#thm-rp-cut" title="Theorem 9.7: Derivative Schur bounds and Bessel cut-off">9.7</a>(a)
+then gives the derivative Schur bound <rh-m>\mathrm{Sc}^*(F,\mathrm{rep},P,|I|/\deg(B_v))</rh-m> for all <rh-m>P\ge b^5</rh-m>,
+since <rh-m>(r+1)^4(L+r+1+2n^2)=(r+1)^4(3a+r+1+2n^2)\le 1792x^{21}b\le b^5</rh-m>. By Harish-Chandra’s formal degree
+formula <a class="rhm-lib" data-ref="lib:B24.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B24-2" title="(B24.2): New">(B24.2)</a>, <rh-m>\deg(B_v)=\deg_{\mathrm{Weyl}}(\mathbf{w}_v)&gt;0</rh-m> satisfies <rh-m>\deg\cdot\Theta\le b^{4r^2}</rh-m>
+(as <rh-m>3a\le b^3</rh-m>). Moreover, for admissible <rh-m>D</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), <rh-m>\varrho=m/2-1\ge x^{1/2}/2-1\ge 10^8</rh-m>,
+<rh-m>n=\varrho+1=m/2\le x^{1/2}</rh-m>, <rh-m>k\ge x^5/2\ge n^7</rh-m>, <rh-m>s=k-3n-2&gt;10^9 n^3</rh-m>, and <rh-m>\rho=b^{6n+2}\ge 8r</rh-m> (<rh-m>b\ge2</rh-m>),
+so all hypotheses <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a> hold and Theorem <a class="rhm-ref" data-ref="thm:rp-band" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#thm-rp-band" title="Theorem 9.17: Band limits and energy bound">9.17</a> gives band limits. Finally <rh-m>A_v=B^*</rh-m>
+intertwines <rh-m>\mathrm{Weyl}(\kappa_v)</rh-m> with <rh-m>F</rh-m> (a nonzero scalar multiple of <rh-m>Y</rh-m>), and
+<rh-m>F*(d_{\mathbf{w}_v}\psi_{\mathbf{w}_v}^p)=F</rh-m> (via <a class="rhm-lib" data-ref="lib:B24.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B24-2" title="(B24.2): New">(B24.2)</a>) gives the reproducing property under
+<rh-m>e_{\mathbf{w}_v}</rh-m>.</p>
+<p>(b) All field, prime, place, different, trivial-stabiliser (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)), and
+scale inequalities follow directly from §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>; <rh-m>K_{c,0}=\iota_H^{-1}(K(g))</rh-m> is
+Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(a),(b).</p>
+<p>(c) <rh-m>|I_{B_v}|=\binom{\kappa_v(1)+k-1}{k-1}\le(k+a)^k</rh-m> and <rh-m>(k-1)!\le k^k</rh-m> with <rh-m>k(k+a)\le b^{5/4}</rh-m>
+give <rh-m>|\mathcal{C}_B|((k-1)!)^f\le b^{\frac54 kf}</rh-m>. By Harish-Chandra’s formula,
+<rh-m>\deg_{\mathrm{B}}=\prod_{v\in\Phi}\prod_{0\le i&lt;l&lt;r}\frac{\varsigma_v(i)-\varsigma_v(l)}{l-i}</rh-m>.
+Factors with <rh-m>l&lt;k-1</rh-m> equal <rh-m>1</rh-m>; for the remaining <rh-m>m</rh-m> indices <rh-m>l\in\{k-1,\dots,r-1\}</rh-m>, the
+denominator is <rh-m>l!</rh-m>, while <rh-m>1\le\varsigma_v(i)-\varsigma_v(l)\le w_{l+2-k}(v)</rh-m> for all <rh-m>i&lt;l</rh-m> and
+<rh-m>\varsigma_v(i)-\varsigma_v(l)\ge w_0(v)-h_2\ge w(v)</rh-m> for <rh-m>i&lt;k-1</rh-m> (with <rh-m>\log w_j(v)\le\log w(v)+x^{-1}</rh-m>
+from §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>). Taking logarithms proves (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-fillingfwd" data-label="prop:fillingfwd"><p class="rhm-statement-head"><strong>Proposition 10.36</strong> <span class="rhm-statement-title">(Admissibility of <rh-m>S_D</rh-m> and discharge of the filling interface)</span></p><div class="rhm-statement-body"><p>For admissible data <rh-m>D</rh-m>, the filling datum <rh-m>S=S_D</rh-m> satisfies
+<span class="rhm-anchor" id="eq-fill-classcounts"></span><rh-d>\tag{10.16}
+[K_f:K_f\cap\iota_H^{-1}(K)]=(N^k-1)^f,\qquad
+|\mathrm{Cl}|=|\bar{\mathsf{H}}|\,(N^k-1)^f\,\mathrm{mass}(E,k),</rh-d>
+and is admissible. In particular:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>K_{c,0}=K_{\mathrm{col},0}(D)=\iota_H^{-1}(K(g))</rh-m>, <rh-m>S</rh-m> fits
+  <rh-m>(Y_0,\mathbf{w},\kappa,\mathcal{G}_{Y_0},\lambda_0^{-1}I_k)</rh-m> (with <rh-m>\lambda_0</rh-m> the lattice-scale finite idele of <rh-m>Y_0</rh-m>),
+  and <rh-m>\sP=\sP_D\colon\mathcal{M}_{\mathrm{col}}(D)\to\mathcal{A}_{\mathrm{pr}}(Y_0)</rh-m>
+  satisfies unfolding (Theorem <a class="rhm-ref" data-ref="thm:fill-poinc" href="/riemann-hypothesis/reader/10-7-poincar-series-unfolding-and-column-coordinates#thm-fill-poinc" title="Theorem 10.22: Poincaré series, unfolding, Petersson inner product, and column coordinates">10.22</a>(b)–(c));</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>the Bessel series cut by <rh-m>S_D</rh-m> satisfies class-unipotent summation
+  (Theorem <a class="rhm-ref" data-ref="thm:fill-poinc" href="/riemann-hypothesis/reader/10-7-poincar-series-unfolding-and-column-coordinates#thm-fill-poinc" title="Theorem 10.22: Poincaré series, unfolding, Petersson inner product, and column coordinates">10.22</a>(a)), weak approximation on <rh-m>\sU_Y(E)</rh-m> and triviality of the
+  unipotent character on the principal level (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(a)), and
+  double-coset separation on <rh-m>\mathsf{S}(E)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(b)).</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fillingfwd"><p class="rhm-proof-head"><em>Proof.</em></p><p>By Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(a) at <rh-m>p_N=\pi_D</rh-m>, <rh-m>h\in K_f</rh-m> lies in <rh-m>\iota_H^{-1}(K)</rh-m> iff row <rh-m>k_0</rh-m> of
+<rh-m>h-1</rh-m> lies in <rh-m>\pi_D\Ohat_E</rh-m>, i.e. at each of the <rh-m>f</rh-m>
+conjugation-disjoint places <rh-m>w\in P_\pi</rh-m> above <rh-m>N</rh-m> (<rh-m>|\F_w|=N</rh-m>), <rh-m>(h^{\mathsf{T}})^{-1}\in\GL_k(\F_w)</rh-m>
+fixes <rh-m>e_{k_0}</rh-m> (index <rh-m>N^k-1</rh-m>), giving <rh-m>[K_f:K_f\cap\iota_H^{-1}(K)]=(N^k-1)^f</rh-m>. Because
+<rh-m>[K_f\cap\iota_H^{-1}(K):K_{c,0}]=|\bar{\mathsf{H}}|</rh-m> (with <rh-m>K_{c,0}=\iota_H^{-1}(K(g))</rh-m> by
+Lemma <a class="rhm-ref" data-ref="lem:fill-chart" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-chart" title="Lemma 10.5: Marked lattice chart and class sums">10.5</a>(a),(b) at <rh-m>p_N=\pi_D</rh-m>), we have
+<rh-m>[K_f:K_{c,0}]=|\bar{\mathsf{H}}|(N^k-1)^f</rh-m>; since <rh-m>K_{c,0}\le K_{\mathrm{ch}}(I_k)</rh-m> has trivial
+rational stabilisers (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)), the mass-index identity of
+Definition <a class="rhm-ref" data-ref="def:fill-datum" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#def-fill-datum" title="Definition 10.3: Filling datum and admissibility">10.3</a> yields
+<rh-m>|\mathrm{Cl}|=[K_f:K_{c,0}]\,\mathrm{mass}(E,k)=|\bar{\mathsf{H}}|(N^k-1)^f\,\mathrm{mass}(E,k)</rh-m>,
+proving <a class="rhm-ref" data-ref="eq:fill-classcounts" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#eq-fill-classcounts" title="(10.16)">(10.16)</a>.</p>
+<p>We check (A1)–(A6) of Definition <a class="rhm-ref" data-ref="def:fill-datum" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#def-fill-datum" title="Definition 10.3: Filling datum and admissibility">10.3</a>:
+(A1), (A2), (A5) follow from Proposition <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>(b),(c), <a class="rhm-ref" data-ref="eq:fill-classcounts" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#eq-fill-classcounts" title="(10.16)">(10.16)</a>,
+and §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>. For each <rh-m>j\in\{k,\dots,r-1\}</rh-m> (so <rh-m>j\ge 4\varrho+12\ge2</rh-m> and
+<rh-m>8f\le 2^\varrho</rh-m>), apply Lemma <a class="rhm-ref" data-ref="lem:pilotB-onevec" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-onevec" title="Lemma B.13.11: Definite one-vector formula">B.13.11</a> at rank <rh-m>\kappa=j+1\ge3</rh-m>,
+<rh-m>K=K_0(I_{j+1})</rh-m>, <rh-m>\Phi_0=\mathbf{1}_{\Ohat_E^{j+1}}</rh-m>, and <rh-m>\alpha=1</rh-m>. Putting
+<rh-m>M_i:=\mathrm{mass}(E,i)=\mathcal{S}_{\mathrm{cl}}(\Gamma_i,K_0(I_i),1)</rh-m> and embedding
+<rh-m>H=\U(I_j)(\A_{E,f})\hookrightarrow G=\U(I_{j+1})(\A_{E,f})</rh-m> via <rh-m>h\mapsto\diag(h,1)</rh-m>
+(fixing <rh-m>e_{j+1}</rh-m>, with <rh-m>\Gamma_H=\mathrm{Stab}_{\Gamma_{j+1}}(e_{j+1})</rh-m> and
+<rh-m>K_H=\mathrm{Stab}_{K_0(I_{j+1})}(e_{j+1})</rh-m>), Witt extension over <rh-m>E</rh-m> and <rh-m>\Ohat_E</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appA-witt" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-witt" title="Proposition A.11: Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1">A.11</a>(b)) identifies every
+<rh-m>y\in S(g):=\{y\in E^{j+1}:y^*y=1,\,g^{-1}y\in\Ohat_E^{j+1}\}</rh-m> with <rh-m>\gamma e_{j+1}</rh-m> for
+<rh-m>\gamma\in\Gamma_{j+1}</rh-m>, <rh-m>h=\gamma^{-1}gk\in H</rh-m>, giving orbit size
+<rh-m>|\Gamma_{j+1}\cap gK_0(I_{j+1})g^{-1}|/|\Gamma_H\cap hK_H h^{-1}|</rh-m> and hence
+<rh-m>\mathcal{S}_{\mathrm{cl}}(\Gamma_{j+1},K_0(I_{j+1}),|S(\cdot)|)=M_j</rh-m>. On the right-hand
+side of Lemma <a class="rhm-ref" data-ref="lem:pilotB-onevec" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-onevec" title="Lemma B.13.11: Definite one-vector formula">B.13.11</a>, <rh-m>F(z)=\Vol(\Ohat_E)^{j+1}</rh-m> identically on
+<rh-m>\mathrm{codiff}(E,1)</rh-m> (of volume <rh-m>1</rh-m>, as <rh-m>x^*x-1\in\Ohat_{E^+}</rh-m> and <rh-m>c_0+\bar c_0=1</rh-m> in
+<rh-m>\Ohat_E</rh-m>). Since <rh-m>2f\le 2^\varrho</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(d)(iii)
+(parameters <rh-m>(\varrho+1,\varrho,1)</rh-m>) gives <rh-m>\zeta_{\Ohat_E}(2\varrho+5)\le 1+2^{-(\varrho+1)}</rh-m>,
+and <rh-m>j+1\ge 4\varrho+13&gt;2(2\varrho+6)</rh-m> bounds the integral off <rh-m>\mathrm{codiff}(E,1)</rh-m> by
+<rh-m>(\zeta_{\Ohat_E}(2\varrho+5)-1)\Vol(\Ohat_E)^{j+1}\le 2^{-(\varrho+1)}\Vol(\Ohat_E)^{j+1}</rh-m>
+via the Gauss-sum majorant. Thus <rh-m>\int_{\A_{E,f}^{\mathrm{sa}}}F(z)\,dz=\Vol(\Ohat_E)^{j+1}(1+\eta_j)</rh-m>
+with <rh-m>|\eta_j|\le 2^{-(\varrho+1)}\le\frac12</rh-m>. Substituting <rh-m>|D_E|^{1/4}=\mathrm{rd}_E^{f/2}</rh-m>
+and <rh-m>\Vol(\Ohat_E)^{j+1}=(2/\mathrm{rd}_E)^{f(j+1)}</rh-m> gives
+<rh-m>M_j/M_{j+1}=((2\pi)^{j+1}/(\mathrm{rd}_E^{j+1/2}j!))^f(1+\eta_j)</rh-m>, whence
+<rh-m>|\log(M_{j+1}/M_j)-f((j+\frac12)\log\mathrm{rd}_E+\log(j!)-(j+1)\log(2\pi))|=|\log(1+\eta_j)|\le 2|\eta_j|\le 2^{-\varrho}\le 2/2^\varrho</rh-m>
+(discharging <a class="rhm-lib" data-ref="lib:B23.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-5" title="(B23.5): New">(B23.5)</a>). Summing over <rh-m>j\in\{k,\dots,r-1\}</rh-m> (<rh-m>r-k=m-1=2\varrho+1</rh-m> terms) yields
+<span class="rhm-anchor" id="eq-fill-masssum"></span><rh-d>\tag{10.17}
+\Bigg|\log\frac{\mathrm{mass}(E,r)}{\mathrm{mass}(E,k)}
+  -f\sum_{j=k}^{r-1}\Big((j+\tfrac12)\log\mathrm{rd}_E+\log(j!)-(j+1)\log(2\pi)\Big)\Bigg|
+\le\frac{2(m-1)}{2^\varrho}\le\log(1+b^{-9})-\frac{2f}{N},</rh-d>
+while <rh-m>0\le\log(N^{kf}/(N^k-1)^f)=-f\log(1-N^{-k})\le 2f/N^k\le 2f/N</rh-m>.
+<em>For (A6):</em> Substitute <rh-m>a_*=|\bar{\mathsf{S}}|\,U_{\mathrm{ord}}\,|\mathrm{Cl}|\,c_*</rh-m>,
+<rh-m>|\bar{\mathsf{S}}|=|\bar{\mathsf{H}}|\,U_{\mathrm{ord}}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-gltoloc" href="/riemann-hypothesis/reader/10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s#prop-fill-gltoloc" title="Proposition 10.32: Global-to-local filling levels, big-cell expansion, and coset unfolding">10.32</a>(a)),
+<rh-m>\mathsf{d}=|\mathrm{Cl}|^2|\mathcal{C}_B|^2/(\deg_{\mathrm{B}}\,\mathrm{mass}(E,r))</rh-m>,
+<a class="rhm-ref" data-ref="eq:fill-classcounts" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#eq-fill-classcounts" title="(10.16)">(10.16)</a>,
+<rh-m>c_G=\frac{\Vol\U(k)}{\Vol\U(r)}\alpha_k(1)=\frac{2\pi^k}{(k-1)!}\prod_{j=k}^{r-1}\frac{j!}{2\pi^{j+1}}</rh-m>,
+and <rh-m>\nu P_{\mathrm{sc}}=(U_{\mathrm{ord}}/N^{kf})\Vol(\Ohat_E)^{-d_{\mathrm{unip}}}|D_E|^{\varrho/4}</rh-m>
+(as <rh-m>2d_{\mathrm{unip}}+\varrho=\varrho(2k+2\varrho+1)</rh-m>). In the quotient of the LHS by
+<rh-m>\mathsf{d}\deg_{\mathrm{B}}c_G^f\Vol(\Ohat_E)^{-n}(\nu P_{\mathrm{sc}}/|\mathcal{C}_B|)^2</rh-m>, the
+factors <rh-m>|\bar{\mathsf{H}}|^2</rh-m>, <rh-m>U_{\mathrm{ord}}^2</rh-m>, <rh-m>|\mathcal{C}_B|^2</rh-m>, <rh-m>\deg_{\mathrm{B}}</rh-m>,
+<rh-m>\pi^{kf}</rh-m>, and <rh-m>((k-1)!)^f</rh-m> cancel identically, leaving
+<rh-d>\frac{\mathrm{mass}(E,r)}{\mathrm{mass}(E,k)}\cdot\frac{N^{kf}}{(N^k-1)^f}
+\cdot 2^{2\varrho f}\Big(\prod_{j=k}^{r-1}\frac{\pi^{j+1}}{j!}\Big)^f
+\cdot|D_E|^{\frac14-\frac{\varrho}{2}}\Vol(\Ohat_E)^{k+n+2d_{\mathrm{unip}}}.</rh-d>
+(Note that the ratio <rh-m>\mathrm{mass}(E,r)/\mathrm{mass}(E,k)</rh-m> uses the same weighted-genus
+normalisation at both ranks, introducing no stray <rh-m>|\mu_E|</rh-m>, <rh-m>2^f</rh-m>, or volume factors.)
+Substituting the main term of <a class="rhm-ref" data-ref="eq:fill-masssum" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#eq-fill-masssum" title="(10.17)">(10.17)</a>, <rh-m>|D_E|=\mathrm{rd}_E^{2f}</rh-m>, and
+<rh-m>\Vol(\Ohat_E)=2^f\mathrm{rd}_E^{-f}</rh-m> cancels <rh-m>\prod_{j=k}^{r-1}(\pi^{j+1}/j!)^f</rh-m> identically,
+while using <rh-m>r-1=k+2\varrho</rh-m>, <rh-m>n=\varrho+1</rh-m>, and <rh-m>d_{\mathrm{unip}}=\varrho(k+\varrho)</rh-m> gives
+<rh-m>\sum_{j=k}^{r-1}(j+\frac12)=(2\varrho+1)(k+\varrho+\frac12)=2d_{\mathrm{unip}}+2\varrho+k+\frac12</rh-m>
+and <rh-m>\sum_{j=k}^{r-1}(j+1)=(2\varrho+1)(k+\varrho+1)=2d_{\mathrm{unip}}+2\varrho+k+n</rh-m>; hence the net
+exponents of <rh-m>\mathrm{rd}_E^f</rh-m> and <rh-m>2^f</rh-m> both vanish identically:
+<rh-d>\begin{aligned}\mathrm{rd}_E^f:\quad&amp;\sum_{j=k}^{r-1}(j+\tfrac12)+(\tfrac12-\varrho)-(k+n+2d_{\mathrm{unip}})=0,\\
+2^f:\quad&amp;(k+n+2d_{\mathrm{unip}})+2\varrho-\sum_{j=k}^{r-1}(j+1)=0,\end{aligned}</rh-d>
+leaving only <rh-m>\log(N^{kf}/(N^k-1)^f)</rh-m> plus the error of <a class="rhm-ref" data-ref="eq:fill-masssum" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#eq-fill-masssum" title="(10.17)">(10.17)</a>, which sum to at
+most <rh-m>\log(1+b^{-9})</rh-m>.
+<em>For (A4):</em> Clearly <rh-m>\kappa_{\mathrm{cd}}=2(b^{3/2}/g)^{kf}\le 1</rh-m>. Combining
+<rh-m>\log N\in[\lambda_{\mathrm{lev}},\lambda_{\mathrm{lev}}+\sqrt{\log b}]</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>),
+Proposition <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>(c), and <a class="rhm-ref" data-ref="eq:fill-masssum" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#eq-fill-masssum" title="(10.17)">(10.17)</a> cancels <rh-m>mk\sum_v\log w(v)</rh-m>,
+<rh-m>kf(m-1)\log\mathrm{rd}_E</rh-m>, <rh-m>f\sum_{j=k}^{r-1}\log(j!)</rh-m>, and <rh-m>kf(m-2)\log g</rh-m>, leaving
+<rh-d>\log\frac{\mathsf{d}}{\mathsf{d}_1}
+=kf\Big(\log g-\frac{15}{2}\log b\Big)+\log\big(|\mathcal{C}_B|\,((k-1)!)^f\big)+\Delta,</rh-d>
+with <rh-m>|\Delta|+\log 2\le\frac14 kf\log b</rh-m>. Using <rh-m>0\le\log(|\mathcal{C}_B|((k-1)!)^f)\le\frac54 kf\log b</rh-m>
+and <rh-m>\log g\ge19\log b</rh-m> gives <rh-m>\log(\mathsf{d}/\mathsf{d}_1)\ge\frac{45}{4}kf\log b&gt;\log(\tau^{44})</rh-m>
+and <rh-m>\log(\mathsf{d}/\mathsf{d}_1)\le kf(\log g-6\log b)-\log 2=-\log(\tau^{18}\kappa_{\mathrm{cd}})</rh-m>.
+<em>For (A3):</em> Substituting Proposition <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>(c),
+<rh-m>\sum_v\log|\kappa_v|=f\log(g\,\mathrm{rd}_E/(2\pi))</rh-m>, and <rh-m>\log N\ge\lambda_{\mathrm{lev}}</rh-m> into
+<rh-m>\log(\deg_{\mathrm{B}}\prod_v\Theta b^{7k}(|\kappa_v|^{2\varrho+1}/(gN))^{k-n^7})</rh-m> cancels the
+three dominant terms and leaves <rh-m>\le kf(7+\frac{15}{2}+\frac14+1-19)\log b=-\frac{13}{4}kf\log b&lt;0</rh-m>.
+Clauses (a)–(b) follow from Proposition <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>(b), Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(a),(b),
+and Theorem <a class="rhm-ref" data-ref="thm:fill-poinc" href="/riemann-hypothesis/reader/10-7-poincar-series-unfolding-and-column-coordinates#thm-fill-poinc" title="Theorem 10.22: Poincaré series, unfolding, Petersson inner product, and column coordinates">10.22</a>(a)–(c); in particular, for Definition <a class="rhm-ref" data-ref="def:fill-fits" href="/riemann-hypothesis/reader/10-7-poincar-series-unfolding-and-column-coordinates#def-fill-fits" title="Definition 10.21: Fitting datum and principal level">10.21</a>(iii) at
+<rh-m>p_N=\pi_D</rh-m>, <rh-m>u=\lambda_0\in\U(1)(\Af)</rh-m>, and <rh-m>\eta=\lambda_0^{-1}I_k</rh-m>, left multiplication by
+<rh-m>\lambda_0\jmath_H(\lambda_0^{-1}I_k)</rh-m> acts as <rh-m>I_{X_0}</rh-m> on <rh-m>X_0</rh-m> and as <rh-m>\lambda_0</rh-m> on the string
+<rh-m>(e_a,z,e_a^*)</rh-m>, sending column <rh-m>k_0</rh-m> of <rh-m>B_{\mathrm l}(\pi_D)</rh-m> to
+<rh-m>\bar\pi_D^{-1}x_{k_0}+\lambda_0(\pi_D\bar\pi_D)^{-1}z</rh-m> and hence giving
+<rh-m>\lambda_0\jmath_H(\lambda_0^{-1}I_k)B_{\mathrm l}(\pi_D)=B^{\mathrm{gr}}(e_0,a_D,\pi_D,\lambda_0)</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:gradings-arrow" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#def-gradings-arrow" title="Definition 6.11: Gradings, string maps, shifts, constant terms, arrow pairs, and glued lattices">6.11</a>(e)), so
+<rh-m>x_{Y_0,f}=\lambda_0\jmath_H(\lambda_0^{-1}I_k)B_{\mathrm l}(\pi_D)k_0</rh-m> with <rh-m>k_0\equiv I</rh-m> at
+<rh-m>W_0\sqcup W_1</rh-m> (§<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

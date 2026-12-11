@@ -1,0 +1,82 @@
+<div class="rhm-statement rhm-definition" id="def-lift-windows" data-label="def:lift-windows"><p class="rhm-statement-head"><strong>Definition 13.7</strong> <span class="rhm-statement-title">(Weight windows, lift ideals, and cokernel killers)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\eta,b,W,n\in\N</rh-m> and <rh-m>\varepsilon\in\{\pm1\}</rh-m>.
+(a) The <em>jump window</em> is <rh-m>\cJ(\eta,\varepsilon,b,W):=[-\eta,\eta]\cup\varepsilon[b,b+W]\subset\Z</rh-m>;
+a finite <rh-m>U\subset\Z</rh-m> lies in this window iff
+<rh-m>U\subset\cJ(\eta,\varepsilon,b,W)</rh-m>.
+(b) Set <rh-m>\cB_n(c):=[-n,n]\cup[c-n,c+n]\subset\Z</rh-m> (<rh-m>c\in\Z</rh-m>), and write <rh-m>\mathrm{NMN}_p(n,b)</rh-m>
+if <rh-m>p</rh-m> divides no nonzero integer in
+<rh-m>\cB_n(b)\cup\cB_n(-b)</rh-m>.
+(c) For a pairing side <rh-m>S=(Y,C,\alpha)</rh-m> over <rh-m>(k,O)</rh-m>, <rh-m>i\in\mathcal{I}</rh-m>, <rh-m>r,l\in\N</rh-m>, define the
+<rh-m>\Z_p</rh-m>-linear map <rh-m>\mathfrak{c}_i\colon C\to\cW(S_0)</rh-m>, <rh-m>c\mapsto\pi_i(1\otimes c)</rh-m>, and the
+<rh-m>A_{\inf}</rh-m>-ideal <rh-m>J_{r,l}^S(i):=(r)+(\pr_2(\mathcal{E}_i(\widetilde{S},\mathrm{std}_l)):\pi_i(A_{\inf}C))\subset A_{\inf}</rh-m>
+(omitting <rh-m>S</rh-m> when fixed). Say <rh-m>p^\kappa E^s</rh-m> <em>kills the cokernel of <rh-m>S</rh-m> at <rh-m>i</rh-m></em> if
+<rh-m>p^\kappa E^s\in J_{0,0}^S(i)</rh-m>.</p></div></div><div class="rhm-statement rhm-lemma" id="lem-lift-twowin" data-label="lem:lift-twowin"><p class="rhm-statement-head"><strong>Lemma 13.8</strong> <span class="rhm-statement-title">(Two-window valuation sum and cyclotomic <rh-m>\tau</rh-m>-bound)</span></p><div class="rhm-statement-body"><p>(a) If <rh-m>n,m,H,d_0\in\N</rh-m>, <rh-m>c\in\Z</rh-m>, <rh-m>n\le pm</rh-m>, and <rh-m>|c|+n\le H</rh-m>, then
+<rh-m>\sum_{y\in\cB_n(c)}(v_p(y)+d_0)\le(4m+2)\lfloor\log_p\max(H,1)\rfloor+(4n+2)d_0</rh-m>.
+(b) If <rh-m>L</rh-m> is a jump lattice over <rh-m>(k,O)</rh-m> on which <rh-m>\Gamma</rh-m> acts via <rh-m>\chi^c</rh-m> (<rh-m>c\in\N</rh-m>),
+<rh-m>i\in\mathcal{I}</rh-m>, and <rh-m>x\in\mathcal{E}_i(L,\mathrm{std}_0)</rh-m>, then <rh-m>\tau^c x\in A_{\inf}Y</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:lift-twowin"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <rh-m>|\cB_n(c)|\le 4n+2</rh-m>; every nonzero <rh-m>y\in\cB_n(c)</rh-m> has
+<rh-m>1\le|y|\le H\Rightarrow v_p(y)\le\lfloor\log_p\max(H,1)\rfloor</rh-m> (while <rh-m>v_p(0)=0</rh-m>, so at
+<rh-m>H=0</rh-m> we have <rh-m>\cB_0(0)=\{0\}</rh-m> and the valuation sum is <rh-m>0</rh-m>); multiples <rh-m>pk\in\cB_n(c)</rh-m> have
+<rh-m>k\in\cB_m(\lfloor c/p\rfloor)</rh-m> (<rh-m>n\le pm</rh-m>), at most <rh-m>4m+2</rh-m> in number.
+(b) Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d) gives <rh-m>x\in\mathcal{M}</rh-m>; since all jumps equal <rh-m>-c</rh-m>,
+<rh-m>h_L\le c</rh-m> and the frame theorem yields <rh-m>\tau^c x\in A_{\inf}Y</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-lift-ideals" data-label="prop:lift-ideals"><p class="rhm-statement-head"><strong>Proposition 13.9</strong> <span class="rhm-statement-title">(Lift-ideal calculus, derivation rule, and unramified cokernel killers)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S=(Y,C,\alpha)</rh-m> be a pairing side over <rh-m>(k,O)</rh-m>, <rh-m>i\in\mathcal{I}</rh-m>, <rh-m>r,l,a,b,c,n,\kappa\in\N</rh-m>,
+<rh-m>s\in A_{\inf}</rh-m>, and <rh-m>f\in\cS</rh-m>.
+(a) <em>Basic operations:</em>
+(i) <rh-m>s\in J_{r,l}(i)</rh-m> iff <rh-m>\exists t\in A_{\inf}</rh-m> lifting <rh-m>(s-rt)\mathfrak{c}_i(c_0)</rh-m> to
+<rh-m>\mathcal{E}_i(\widetilde{S},\mathrm{std}_l)</rh-m> (<rh-m>\forall c_0\in C</rh-m>); if <rh-m>f\in\cS\cap J_{r,l}(i)</rh-m>,
+then <rh-m>\exists t\in\cS</rh-m> lifting <rh-m>(f-rt)y</rh-m> from <rh-m>\mathcal{N}_i^{(l)}(S_0)</rh-m> to
+<rh-m>\mathcal{N}_i^{(l)}(\widetilde{S})</rh-m>.
+(ii) <rh-m>(\forall u\in U_Y(i),\,u\le n)</rh-m> and <rh-m>s\in J_{r,0}(i)\implies sE^n\in J_{r,1}(i)</rh-m>.
+(iii) <em>Nakayama:</em> <rh-m>p^c\in J_{p^{c+1},l}(i)\implies J_{p^{c+1},l}(i)\le J_{0,l}(i)</rh-m>.
+(iv) <em>Frobenius transport:</em> <rh-m>\varphi^l(s)\in J_{r,l}(\sigma^l i)\iff s\in J_{r,0}(i)</rh-m>; in
+particular <rh-m>p^c z^{pa}\in J_{r,1}(\sigma i)\iff p^c z^a\in J_{r,0}(i)</rh-m>.
+(b) <em>Derivation rule:</em> If <rh-m>f\in\cS\cap J_{r,1}(i)</rh-m> and <rh-m>z\tau E(s+\beta f)=\alpha(gf-f)</rh-m> in
+<rh-m>A_{\inf}</rh-m> (<rh-m>\alpha,\beta\in A_{\inf}</rh-m>, <rh-m>g\in\Gamma'</rh-m>), then <rh-m>s\in J_{r,1}(i)</rh-m>.
+(c) <em><rh-m>z</rh-m>-power descent and <rh-m>E</rh-m>-to-<rh-m>z</rh-m> conversion:</em>
+(i) If <rh-m>pa\le n</rh-m>, <rh-m>p^c z^n\in J_{r,1}(\sigma i)</rh-m>, and <rh-m>c+v_p(n!)\le\kappa+v_p((pa)!)</rh-m>, then
+<rh-m>p^\kappa z^a\in J_{r,0}(i)</rh-m>.
+(ii) If <rh-m>p^c z^a E^n\in J_{r,1}(i)</rh-m>, <rh-m>c+dn+v_p(n!)\le b</rh-m>, and <rh-m>a+n\le\kappa</rh-m>, then
+<rh-m>p^b z^\kappa\in J_{r,1}(i)</rh-m>.
+(d) <em>Minimal <rh-m>z</rh-m>-power and unramified killer:</em>
+(i) If <rh-m>u\le n</rh-m> (<rh-m>\forall i\in\mathcal{I},u\in U_Y(i)</rh-m>), then for every <rh-m>\kappa\in\N</rh-m> there is
+<rh-m>a\in\N</rh-m> with <rh-m>(p-1)a\le e(n+\kappa)</rh-m> and <rh-m>z^a\in J_{p^\kappa,0}(i)</rh-m> (<rh-m>\forall i</rh-m>).
+(ii) If <rh-m>k</rh-m> is unramified, <rh-m>p\ge5</rh-m>, <rh-m>s_0,t_0\in\N</rh-m>, and <rh-m>u\le(p-3)(s_0+t_0)</rh-m> (<rh-m>\forall i,u\in U_Y(i)</rh-m>),
+then <rh-m>p^{s_0}E^{t_0}\in J_{0,0}(i)</rh-m> (<rh-m>\forall i</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:lift-ideals"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) (i) Unpack the colon ideal; for <rh-m>f\in\cS\cap J_{r,l}(i)</rh-m>, <rh-m>\Pi_0</rh-m>
+(Propositions <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(c), <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d)) replaces <rh-m>t</rh-m> by
+<rh-m>\lambda_0(t)\in\cS</rh-m> and lifts all <rh-m>y\in\mathcal{N}_i^{(l)}(S_0)</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:lift-twowin" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#lem-lift-twowin" title="Lemma 13.8: Two-window valuation sum and cyclotomic τ-bound">13.8</a>(b)
+at <rh-m>c=0</rh-m> puts <rh-m>y\in A_{\inf}C</rh-m>). (ii) Multiply by <rh-m>E^n</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(a)).
+(iii) Since <rh-m>p\in J(A_{\inf})</rh-m>, <rh-m>(p^c)\le p(p^c)+J_{0,l}(i)</rh-m> gives <rh-m>p^c\in J_{0,l}(i)</rh-m> by Nakayama.
+(iv) Apply <rh-m>\varphi^l</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d), <rh-m>\varphi(z)=z^p</rh-m>).</p>
+<p>(b) By (a)(i), choose <rh-m>t\in\cS</rh-m> lifting <rh-m>(f-rt)\mathfrak{c}_i(c_0)</rh-m> to
+<rh-m>x\in\mathcal{N}_i^{(1)}(\widetilde{S})</rh-m>, and write <rh-m>gt-t=z\tau Ev</rh-m> <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>. By
+Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(b), <rh-m>(z\tau)^{-1}(gx-x)\in\mathcal{E}_i(\widetilde{S},\mathrm{std}_1)</rh-m>,
+with <rh-m>\mu^{(0)}</rh-m>-value improved to <rh-m>\mathrm{Fil}^1</rh-m> by the value-field filtration lemma <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>
+(<rh-m>E\mid(g-1)</rh-m> on <rh-m>\cS</rh-m>). Then <rh-m>x':=\alpha E^{-1}(z\tau)^{-1}(gx-x)-\beta x\in\mathcal{E}_i(\widetilde{S},\mathrm{std}_1)</rh-m>
+has <rh-m>z\tau E\pr_2(x')=z\tau E(s-r(\alpha v-\beta t))\mathfrak{c}_i(c_0)</rh-m>; cancelling
+<rh-m>z\tau E\in W(\Cp^\flat)^\times</rh-m> gives <rh-m>s\in J_{r,1}(i)</rh-m>.</p>
+<p>(c)(i) Induct downward on <rh-m>n\ge pa</rh-m> (<rh-m>n=pa</rh-m> from <rh-m>c\le\kappa</rh-m> and (a)(iv)). For <rh-m>n+1&gt;pa</rh-m>, pick
+<rh-m>g\in\Gamma'</rh-m> with <rh-m>gz=[\varepsilon]z</rh-m> and <rh-m>\alpha,\beta\in A_{\inf}</rh-m> with
+<rh-m>\tau E(p^{v_p(n+1)}+\beta z)=\alpha([\varepsilon]^{n+1}-1)</rh-m> <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>; multiplying by
+<rh-m>p^c z^{n+1}</rh-m> gives <rh-m>z\tau E(p^{c+v_p(n+1)}z^n+\beta p^c z^{n+1})=\alpha(g-1)(p^c z^{n+1})</rh-m>, so (b)
+yields <rh-m>p^{c+v_p(n+1)}z^n\in J_{r,1}(\sigma i)</rh-m>.
+(c)(ii) Induct on <rh-m>n</rh-m> (<rh-m>n=0</rh-m> trivial). For <rh-m>n+1</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:lift-depthsteps" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-depthsteps" title="Proposition 13.4: Galois depth steps at E_a">13.4</a>(a) at
+<rh-m>(0,n+1)</rh-m> gives <rh-m>g,\omega,\upsilon,X</rh-m> with <rh-m>gE=\omega E</rh-m>, <rh-m>\upsilon X-p^{\mathrm{cost}(0,n+1)}=b_0 E</rh-m>,
+<rh-m>z\tau X=\omega^{n+1}-1</rh-m>. Writing <rh-m>gz-z=z\tau Ev\Rightarrow gz^a=z^a(1+\tau Evt_0)</rh-m> and setting
+<rh-m>f=p^c z^a E^{n+1}</rh-m>, we have <rh-m>gf-f=f(z\tau X+\omega^{n+1}\tau Evt_0)</rh-m>, whence
+<rh-m>z\tau E(p^{c+\mathrm{cost}(0,n+1)}z^{a+1}E^n+(zb_0+\upsilon vt_0\omega^{n+1})f)=z\upsilon(gf-f)</rh-m>;
+apply (b) and <rh-m>\mathrm{cost}(0,n+1)=d+v_p(n+1)</rh-m>.</p>
+<p>(d)(i) By the frame theorem, <rh-m>\tau^h\in I:=\bigcap_i J_{p^\kappa,0}(i)</rh-m>. As <rh-m>p^\kappa,\tau^h\in I</rh-m>,
+we have <rh-m>(p,\tau)\subset\sqrt{I}</rh-m>; since <rh-m>A_{\inf}/(p)\cong\cO_{\Cp}^\flat</rh-m> is a rank-<rh-m>1</rh-m>
+valuation ring with <rh-m>z,\tau\in\fm^\flat</rh-m>, it follows that <rh-m>z\in\sqrt{I}</rh-m>. Let <rh-m>a\in\N</rh-m> be
+minimal with <rh-m>z^a\in I</rh-m>. Then (a)(ii) gives <rh-m>z^a E^n\in J_{p^\kappa,1}(i)</rh-m>, and
+<rh-m>z^e\in(E,p)\Rightarrow z^{e(n+\kappa)}\in(E^n,p^\kappa)</rh-m> yields <rh-m>z^{a+e(n+\kappa)}\in J_{p^\kappa,1}(i)</rh-m>.
+Part (c)(i) at <rh-m>c=\kappa'=0</rh-m> gives <rh-m>z^{\lfloor(a+e(n+\kappa))/p\rfloor}\in I</rh-m>, so minimality forces
+<rh-m>(p-1)a\le e(n+\kappa)</rh-m>.
+(d)(ii) Here <rh-m>e=1</rh-m>, <rh-m>E=z+p</rh-m>, <rh-m>p\ge5</rh-m>. Applying (i) at <rh-m>n=(p-3)(s_0+t_0)</rh-m>, <rh-m>\kappa=s_0+t_0+1</rh-m>
+gives <rh-m>b\in\N</rh-m> with <rh-m>(p-1)b\le(p-2)(s_0+t_0)+1</rh-m> and <rh-m>z^b\in J_{p^{s_0+t_0+1},0}(i)</rh-m>. We claim
+<rh-m>b+v_p(b!)\le s_0+t_0</rh-m>: for <rh-m>b=0</rh-m> this is trivial; for <rh-m>b=1</rh-m>, <rh-m>(p-1)\le(p-2)(s_0+t_0)+1</rh-m> gives
+<rh-m>s_0+t_0\ge1=b+v_p(b!)</rh-m> (as <rh-m>p\ge5</rh-m>); for <rh-m>b\ge2</rh-m>, Legendre’s bound <rh-m>(p-1)v_p(b!)\le b-1</rh-m> gives
+<rh-m>(p-1)(p-2)(b+v_p(b!))\le(p-2)(pb-1)&lt;(p-1)((p-1)b-1)\le(p-1)(p-2)(s_0+t_0)</rh-m> (since
+<rh-m>(p-1)((p-1)b-1)-(p-2)(pb-1)=b-1&gt;0</rh-m>), whence <rh-m>b+v_p(b!)\le s_0+t_0</rh-m>.
+For <rh-m>0\le m\le t_0</rh-m> and <rh-m>n':=\max(b,m)</rh-m>, (a)(iv) and (c)(i) (<rh-m>c=0</rh-m>, <rh-m>\kappa'=s_0+t_0-m</rh-m>, <rh-m>a=m</rh-m>, as
+<rh-m>v_p((pn')!)-v_p((pm)!)=n'-m+v_p(n'!)-v_p(m!)\le\max(b+v_p(b!)-m,0)\le s_0+t_0-m</rh-m>) yield
+<rh-m>p^{s_0+t_0-m}z^m\in J_{p^{s_0+t_0+1},0}(i)</rh-m>. Nakayama (a)(iii) at <rh-m>m=0</rh-m> puts this in <rh-m>J_{0,0}(i)</rh-m>,
+so <rh-m>p^{s_0}E^{t_0}=\sum_{m=0}^{t_0}\binom{t_0}{m}p^{s_0+t_0-m}z^m\in J_{0,0}(i)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

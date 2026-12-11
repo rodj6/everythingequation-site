@@ -1,0 +1,239 @@
+<p>Throughout §<a class="rhm-ref" data-ref="sub:lift-longgap" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem" title="Deep points, Frobenius walks, Auerbach reduction, and the long-gap lemma">13.4</a>, fix a Kummer chart <rh-m>k</rh-m>, coefficient ring <rh-m>O</rh-m>, and pairing
+sides <rh-m>S=(Y,C,\alpha)</rh-m>, <rh-m>S'=(Y',C',\alpha')</rh-m> over <rh-m>(k,O)</rh-m> (writing <rh-m>U_S:=U_Y</rh-m>, <rh-m>U_{S'}:=U_{Y'}</rh-m>,
+and <rh-m>\widetilde{\mathcal{E}}_i(o):=\mathcal{E}_i(\widetilde{S},o)</rh-m>).</p><div class="rhm-statement rhm-definition" id="def-lift-points" data-label="def:lift-points"><p class="rhm-statement-head"><strong>Definition 13.10</strong> <span class="rhm-statement-title">(Deep elements, points over constants, cuts, and <rh-m>\mathcal{N}_i^{(l,A)}</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>i\in\mathcal{I}</rh-m>, <rh-m>c_0\in C</rh-m>, <rh-m>e,l,A\in\N</rh-m>, and <rh-m>o,o',o_1\colon\N\times\Z\to\Z</rh-m>.
+(a) Equip <rh-m>O(1)</rh-m> with jump set <rh-m>\{-1\}</rh-m> at every letter. Put
+<rh-m>\mathcal{D}_i(S,o):=\{x\in\mathcal{N}(\widetilde{S}):\pr_2(x)\in\im(\mathfrak{c}_i),\,x\in\mathrm{Inv}(\widetilde{\mathcal{E}}_i(o))\}</rh-m>
+and <rh-m>\mathcal{E}_i^{\ker}(S,o):=\widetilde{\mathcal{E}}_i(o)\cap\ker(\pr_2)</rh-m> (omitting <rh-m>S</rh-m> when
+fixed). An additive endomorphism <rh-m>T</rh-m> of <rh-m>\mathcal{N}(\widetilde{S})</rh-m> <em>reaches cost <rh-m>e</rh-m></em> if
+<rh-m>T(x)-p^e x\in\mathcal{E}_i^{\ker}(o)_{\mathcal{N}}</rh-m> (<rh-m>\forall i,o,x\in\mathcal{D}_i(o)</rh-m>).
+(b) The <em>points over <rh-m>p^e c_0</rh-m> at <rh-m>i</rh-m> with exponents <rh-m>o_1</rh-m> and depth <rh-m>o'</rh-m></em> form
+<rh-d>\sP_i(S;c_0,e,o_1,o'):=\big\{x\in\mathcal{N}(\widetilde{S}):\pr_2(x)=p^e\mathfrak{c}_i(c_0),\;
+  x\in\widetilde{\mathcal{E}}_i(o_1)\cap\mathrm{Inv}(\widetilde{\mathcal{E}}_i(o'))\big\}</rh-d>
+(abbreviated <rh-m>\sP_i(c_0,e,o_1,o')</rh-m> when <rh-m>S</rh-m> is fixed).
+Given <rh-m>\mathrm{cut}\colon\mathcal{I}\to\{\mathrm{true},\mathrm{false}\}</rh-m>, <rh-m>l\in\N</rh-m>, families
+<rh-m>o,o',z\colon\mathcal{I}\to\N\times\Z\to\Z</rh-m>, and a proposition <rh-m>Q</rh-m>, write
+<rh-m>\mathrm{DP}(S,S';c_0,i,e,\mathrm{cut},l,o,o',z,Q)</rh-m> if <rh-m>\exists d_0\colon\N\times\Z\to\Z</rh-m> and
+<rh-m>r\in\N</rh-m> with <rh-m>\sP_i(S;c_0,e,o_i,d_0)\ne\emptyset</rh-m>, <rh-m>\mathrm{cut}(\sigma^{-r}i)</rh-m>, and for all
+<rh-m>a\in\N</rh-m>, <rh-m>u\in U_S(\sigma^{-a}i)</rh-m>, <rh-m>v\in U_{S'}(\sigma^{-a}i)</rh-m>,
+<rh-d>\begin{aligned}-z_i(a,-u-v-1)-d_0(a,u)&amp;&lt;\min(-v,\,o'_i(a,v)),\\
+Q\implies\big(\mathrm{std}_l(a,u)\le o_i(a,u)\ &amp;\wedge\
+  -\mathrm{fr}_r(0,z_{\sigma^{-r}i})(a,-u-v-1)-d_0(a,u)\\
+  &amp;&lt;\min(o'_i(a,v),\,\mathrm{fr}_l(0,o'_{\sigma^{-l}i})(a,v))\big).\end{aligned}</rh-d>
+(c) Set <rh-m>(o+\mathbf{1}_{(a,u)})(b,v):=o(b,v)+\mathbf{1}_{b=a\wedge v=u}</rh-m>. For a jump lattice <rh-m>L</rh-m>,
+let <rh-m>m_L(i,u)</rh-m> be the multiplicity of jump <rh-m>u</rh-m> at letter <rh-m>i</rh-m> (<rh-m>m_S:=m_Y</rh-m>) and set
+<rh-m>\mathcal{N}_i^{(l,A)}(L):=\mathcal{N}_i^{(l)}(L)\cap\mathrm{Inv}(\mathcal{E}_i(L,\mathrm{std}_l[A]))</rh-m>.</p></div></div><div class="rhm-statement rhm-proposition" id="prop-lift-strict-reach" data-label="prop:lift-strict-reach"><p class="rhm-statement-head"><strong>Proposition 13.11</strong> <span class="rhm-statement-title">(Strictness, deepening operators on <rh-m>\mathcal{N}</rh-m>, and safe pairs from exponents)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P</rh-m> be a pairing between <rh-m>Y</rh-m> and <rh-m>Y'</rh-m>.
+(a) <em>Form extension and strictness:</em> Every <rh-m>\mu\in\cF(Y)</rh-m> with <rh-m>\mu(1\otimes Y)\subset W</rh-m>
+(<rh-m>W\le B_{\mathrm{dR}}</rh-m> a <rh-m>B_{\mathrm{dR}}^+</rh-m>-submodule) extends along <rh-m>\mathrm{in}_1</rh-m> to
+<rh-m>\nu\in\cF(\widetilde{S})</rh-m> with <rh-m>\nu(A_{\inf}\widetilde{Y})\subset W</rh-m>. Hence every
+<rh-m>w\in\mathcal{E}_i^{\ker}(o)</rh-m> equals <rh-m>\mathrm{in}_1(y)</rh-m> for a unique <rh-m>y\in\mathcal{E}_i(Y,o)</rh-m>,
+with <rh-m>w\in\mathcal{N}(\widetilde{S})\implies y\in\mathcal{N}(Y)</rh-m>.
+(b) <em>Deep points and Frobenius pullback:</em>
+(i) <rh-m>p^\kappa E^s\in J_{0,0}^S(i)\implies\sP_i(c_0,\kappa,\mathrm{std}_0[-s],\mathrm{std}_0[-s])\ne\emptyset</rh-m>
+(<rh-m>\forall c_0\in C</rh-m>).
+(ii) For any finite <rh-m>I\subset\N\times\Z</rh-m>, an additive endomorphism <rh-m>T</rh-m> of <rh-m>\mathcal{N}(\widetilde{S})</rh-m>
+reaches cost <rh-m>\sum_{(a,n)\in I}\mathrm{cost}(a,n)</rh-m> and sends <rh-m>\mathcal{D}_i(c)\to\mathcal{D}_i(c')</rh-m>
+whenever <rh-m>I</rh-m> contains all <rh-m>(a,n)</rh-m> with <rh-m>c(a,u)\le n&lt;c'(a,u)</rh-m> (<rh-m>u\in U_S(\sigma^{-a}i)</rh-m>); thus
+<rh-m>\sP_i(c_0,e,o_1,o)\ne\emptyset\implies\sP_i(c_0,e',\mathrm{imp}(o_1,o'),o')\ne\emptyset</rh-m> for
+<rh-m>e'\ge e+\sum_{(a,n)\in I}\mathrm{cost}(a,n)</rh-m>.
+(iii) <rh-m>w\in\sP_{\sigma^{-l}i}(c_0,e,o,o')\implies\varphi^l w\in\sP_i(c_0,e,\mathrm{fr}_l(0,o),\mathrm{fr}_l(1,o'))</rh-m>.
+(c) <em>Safety from exponent positivity:</em>
+(i) If <rh-m>u_i\in\cW_i(\widetilde{S}),v_i\in\cW_i(\widetilde{S}')</rh-m> are <rh-m>\kappa</rh-m>-safe for <rh-m>P</rh-m>
+(<rh-m>\forall i\in\mathcal{I}</rh-m>), so is <rh-m>(\sum_i u_i,\sum_i v_i)</rh-m>.
+(ii) If <rh-m>n_3\in\sP_{\sigma^{-l}i}(S_P;1,\kappa,o_2,o_3)</rh-m> (<rh-m>o_2(a,\cdot)</rh-m> antitone),
+<rh-m>w\in\mathcal{E}_i^{\ker}(S,o)</rh-m>, <rh-m>y\in\mathcal{E}_i^{\ker}(S',o')</rh-m>, and
+<rh-m>\mathrm{fr}_l(0,o_2)(a,-u-u'-1)+o(a,u)+o'(a,u')&gt;0</rh-m> (<rh-m>\forall a,u\in U_S(\sigma^{-a}i),u'\in U_{S'}(\sigma^{-a}i)</rh-m>),
+then <rh-m>(z\tau w,y)</rh-m> and <rh-m>(w,z\tau y)</rh-m> are <rh-m>\kappa</rh-m>-safe; consequently
+<rh-m>x\in\sP_i(c_0,e,o_1,o)\implies(gx-x,gy)</rh-m> is <rh-m>\kappa</rh-m>-safe (<rh-m>\forall g\in\Gamma'</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:lift-strict-reach"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Extend <rh-m>\mu|_{1\otimes Y}</rh-m> to <rh-m>\Gamma'</rh-m>-equivariant <rh-m>B_{\mathrm{cris}}</rh-m>-linear
+<rh-m>\Lambda\colon B_{\mathrm{cris}}\otimes_{\Z_p}Y\to B_{\mathrm{dR}}</rh-m>. For <rh-m>c_0\in C</rh-m>, pick
+<rh-m>v(c_0)\in B_{\mathrm{cris}}\otimes Y</rh-m> with <rh-m>(g-1)v(c_0)=1\otimes\alpha(c_0)(g)</rh-m>; then
+<rh-m>(g-1)\Lambda(v(c_0))\in W</rh-m>, so Tate–Sen gives <rh-m>a(c_0)\in K'</rh-m> with <rh-m>\Lambda(v(c_0))-a(c_0)\in W</rh-m>.
+Extending <rh-m>c_0\mapsto\Lambda(v(c_0))-a(c_0)</rh-m> on a <rh-m>\Z_p</rh-m>-basis of <rh-m>C</rh-m> to <rh-m>\nu_C\in\cW(S_0)^*</rh-m>
+yields <rh-m>\nu:=\mu\circ\pr_1+\nu_C\circ\pr_2\in\cF(\widetilde{S})</rh-m>. Exactness of
+<rh-m>W(\Cp^\flat)\otimes_{\Z_p}(-)</rh-m> (as <rh-m>W(\Cp^\flat)</rh-m> is <rh-m>\Z_p</rh-m>-flat) on
+<rh-m>0\to Y\to\widetilde{Y}\to C\to0</rh-m> gives unique <rh-m>y</rh-m> with
+<rh-m>w=\mathrm{in}_1(y)</rh-m>; form extension pulls back <rh-m>\mathcal{M}_{\mathrm{loc}}</rh-m> and
+<rh-m>\mathcal{E}_i(\cdot,o)</rh-m>, and <rh-m>\Pi_0</rh-m> pulls back <rh-m>\mathcal{N}</rh-m>.</p>
+<p>(b)(i) Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(i) lifts <rh-m>p^\kappa E^s\mathfrak{c}_i(c_0)</rh-m> to
+<rh-m>x_0\in\mathcal{N}_i^{(0)}(\widetilde{S})</rh-m>; take <rh-m>E^{-s}x_0</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(a)).
+(b)(ii) First note that for any <rh-m>y_0=\sum_j r_j w_j\in\mathcal{M}_{\mathrm{loc}}(\widetilde{S})</rh-m>
+(<rh-m>r_j\in A_{\inf},w_j\in\mathcal{N}(\widetilde{S})</rh-m>), <rh-m>\mu\in\cF(\widetilde{S})</rh-m>, <rh-m>a\in\N</rh-m>, <rh-m>m\in\Z</rh-m>,
+and <rh-m>v\in\mathcal{K}_a</rh-m>, if <rh-m>\mu^{(a)}(y_0)-v\in\mathrm{Fil}^m B_{\mathrm{dR}}</rh-m>, then writing
+<rh-m>\phi_a^{-1}(1)(-v)+\sum_j\phi_a^{-1}(r_j)\mu^{(a)}(w_j)\in\mathrm{Fil}^m B_{\mathrm{dR}}</rh-m> (with
+<rh-m>-v,\mu^{(a)}(w_j)\in\mathcal{K}_a</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(c)) and applying
+value-field linearity (Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(a)(iii), <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>) at <rh-m>f=\lambda_0</rh-m>
+(using <rh-m>\lambda_0(1)=1</rh-m> and <rh-m>\Pi_0(y_0)=\sum_j\lambda_0(r_j)w_j</rh-m>) gives
+<rh-m>\mu^{(a)}(\Pi_0(y_0))-v\in\mathrm{Fil}^m B_{\mathrm{dR}}</rh-m>.</p>
+<p>Now induct on <rh-m>I</rh-m> (<rh-m>I=\emptyset</rh-m>: <rh-m>T=\mathrm{id}</rh-m>), peeling off <rh-m>(a,n)\in I</rh-m> with <rh-m>n</rh-m> maximal.
+Given <rh-m>A</rh-m> on <rh-m>I\smallsetminus\{(a,n)\}</rh-m>, take <rh-m>(t_l,\upsilon)</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(b) and
+set <rh-m>B(w):=p^{\mathrm{cost}(a,n)}w+\sum_l\Pi_0(\upsilon(z\tau)^{-1}(t_l w-w))</rh-m>. For any
+<rh-m>w\in\mathcal{D}_i(c_1')</rh-m>, <rh-m>t_l w-w\in\mathcal{E}_i^{\ker}(c_1')</rh-m> (as <rh-m>\pr_2(w)\in\im(\mathfrak{c}_i)</rh-m>
+is <rh-m>\Gamma'</rh-m>-fixed), so Propositions <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(b)–(c) and <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d)
+show <rh-m>B</rh-m> reaches cost <rh-m>\mathrm{cost}(a,n)</rh-m> and preserves <rh-m>\mathcal{D}_i(c_1')</rh-m>; hence <rh-m>T:=B\circ A</rh-m>
+reaches cost <rh-m>\sum_I\mathrm{cost}</rh-m>. Given <rh-m>x\in\mathcal{D}_i(c)</rh-m>, set
+<rh-m>c_1(b,v):=c'(b,v)-\mathbf{1}_{b=a\wedge c'(b,v)=n+1}</rh-m>; maximality of <rh-m>n</rh-m> in <rh-m>I</rh-m> keeps all steps from
+<rh-m>c</rh-m> to <rh-m>c_1</rh-m> inside <rh-m>I\smallsetminus\{(a,n)\}</rh-m>, so <rh-m>y:=A(x)\in\mathcal{D}_i(c_1)</rh-m> and
+<rh-m>B(y)\in\mathcal{D}_i(c_1)</rh-m>. At any <rh-m>v\in U_S(\sigma^{-a}i)</rh-m> with <rh-m>c'(a,v)=n+1</rh-m> (so <rh-m>c_1(a,v)=n</rh-m>)
+and <rh-m>\mu\in\cF_{\sigma^{-a}i}^v(\widetilde{S})</rh-m>, Tate–Sen <a class="rhm-lib" data-ref="lib:B34.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-4" title="(B34.4): Classical">(B34.4)</a> gives
+<rh-m>\mu^{(a)}(y)\in K'+\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m>. Setting
+<rh-m>z_0:=p^{\mathrm{cost}(a,n)}y+\sum_l\upsilon(z\tau)^{-1}(t_l y-y)\in\mathcal{M}_{\mathrm{loc}}(\widetilde{S})</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(b) gives <rh-m>\gamma_0\in K'\subset\mathcal{K}_a</rh-m> with
+<rh-m>\mu^{(a)}(z_0)-\gamma_0\in\mathrm{Fil}^{n+1}B_{\mathrm{dR}}</rh-m>; since <rh-m>B(y)=\Pi_0(z_0)</rh-m>
+(<rh-m>\Pi_0|_{\mathcal{N}}=\mathrm{id}</rh-m>), the <rh-m>\Pi_0</rh-m>-shift property above yields
+<rh-m>\mu^{(a)}(B(y))-\gamma_0\in\mathrm{Fil}^{n+1}B_{\mathrm{dR}}</rh-m>, and applying <rh-m>g-1</rh-m> (<rh-m>g\in\Gamma'</rh-m>)
+kills <rh-m>\gamma_0\in K'</rh-m>, putting <rh-m>B(y)\in\mathcal{D}_i(c')</rh-m>. Finally, for <rh-m>x\in\sP_i(c_0,e,o_1,o)</rh-m> and
+<rh-m>e'=e+s+\sum_I\mathrm{cost}</rh-m> (<rh-m>s\ge0</rh-m>), <rh-m>p^s x\in\mathcal{D}_i(o)\cap\mathcal{D}_i(o_1)</rh-m> gives
+<rh-m>T(p^s x)\in\sP_i(c_0,e',\mathrm{imp}(o_1,o'),o')</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(a).
+(b)(iii) Immediate from Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d) and
+<rh-m>(g-1)\varphi^l w=\varphi^l(z\tau)\varphi^l((z\tau)^{-1}(gw-w))</rh-m> (<rh-m>E_a\mid\varphi^l\tau</rh-m> for
+<rh-m>a&lt;l</rh-m>, <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>).</p>
+<p>(c)(i) For <rh-m>j\ne i</rh-m>, <rh-m>\omega(j)-\omega(i)\in A_{\inf}^\times</rh-m>, and <rh-m>\zeta</rh-m>-multiplication is
+self-adjoint for <rh-m>b_W</rh-m>, so distinct letter parts are <rh-m>b_W</rh-m>-orthogonal.
+(c)(ii) By (a), write <rh-m>w=\mathrm{in}_1(w_0)</rh-m>, <rh-m>y=\mathrm{in}_1(y_0)</rh-m>. By (b)(iii),
+<rh-m>n':=\varphi^l n_3</rh-m> lifts <rh-m>p^\kappa\mathfrak{c}_i(1)</rh-m> with exponents <rh-m>o_2':=\mathrm{fr}_l(0,o_2)</rh-m>.
+Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(e) applied to <rh-m>Y\times Y'\to Y\otimes_O Y'</rh-m> (exponents
+<rh-m>1-o_2'(a,-v-1)</rh-m> via antitonicity of <rh-m>o_2</rh-m>) and then to the <rh-m>\Gamma</rh-m>-equivariant enlarged pairing
+<rh-m>\psi_3\colon\widetilde{S}_P\times(Y\otimes_O Y')\to O(1)</rh-m> (<a class="rhm-lib" data-ref="lib:B35.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-1" title="(B35.1): New">(B35.1)</a>, exponents <rh-m>\mathrm{std}_0(a,-1)=1</rh-m>)
+plus Lemma <a class="rhm-ref" data-ref="lem:lift-twowin" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#lem-lift-twowin" title="Lemma 13.8: Two-window valuation sum and cyclotomic τ-bound">13.8</a>(b) yields <rh-m>\tau\psi_{3,W}(n',w_0\otimes y_0)\in A_{\inf}O(1)</rh-m>.
+Applying <rh-m>z\cdot(1\otimes(\bmod\,p^m\circ f))</rh-m> lands in <rh-m>\mathfrak{s}_m</rh-m> (<rh-m>z=[\varpi^\flat]</rh-m>,
+<rh-m>\varpi^\flat\in\fm^\flat</rh-m>) and evaluates to <rh-m>z\tau p^\kappa b_W(w_0,y_0)</rh-m> (<rh-m>p^m\equiv0</rh-m> on the
+kernel, <rh-m>\pr_2(n')=p^\kappa\mathfrak{c}_i(1)</rh-m>), giving <rh-m>\kappa</rh-m>-safety of <rh-m>(z\tau w,y)</rh-m> and
+<rh-m>(w,z\tau y)</rh-m>. The last clause applies this to <rh-m>(z\tau)^{-1}(gx-x)</rh-m> and <rh-m>gy</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-lift-walk" data-label="thm:lift-walk"><p class="rhm-statement-head"><strong>Theorem 13.12</strong> <span class="rhm-statement-title">(The Frobenius walk and opposite-window cup-product vanishing)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P</rh-m> be a pairing of <rh-m>Y,Y'</rh-m>, <rh-m>c_0\in C</rh-m>, <rh-m>c'_0\in C'</rh-m>.
+(a) <em>Frobenius walk:</em> Let <rh-m>\mathrm{cut},Q\colon\mathcal{I}\to\{\mathrm{true},\mathrm{false}\}</rh-m>
+be such that every <rh-m>\sigma</rh-m>-orbit in <rh-m>\mathcal{I}</rh-m> contains at least one letter with
+<rh-m>\mathrm{cut}=\mathrm{true}</rh-m> (equivalently, for every <rh-m>i\in\mathcal{I}</rh-m> there exists <rh-m>a&gt;0</rh-m>
+with <rh-m>\mathrm{cut}(\sigma^{-a}i)=\mathrm{true}</rh-m>), and let <rh-m>l(i)</rh-m> be the least <rh-m>a&gt;0</rh-m> with
+<rh-m>\mathrm{cut}(\sigma^{-a}i)</rh-m>. If <rh-m>e,e',\kappa\in\N</rh-m> and
+<rh-m>o,o',z,z'</rh-m> satisfy, at every cut <rh-m>i</rh-m>, <rh-m>\mathrm{DP}(S,S';c_0,i,e,\mathrm{cut},l(i),o,o',z,Q(i))</rh-m>,
+<rh-m>\mathrm{DP}(S',S;c'_0,i,e',\mathrm{cut},l(i),o',o,z,\neg Q(i))</rh-m>,
+<rh-m>\sP_i(S_P;1,\kappa,z_i,z'_i)\ne\emptyset</rh-m>, and <rh-m>z_i(a,\cdot)</rh-m> antitone (<rh-m>\forall a</rh-m>), then
+<rh-m>\mathrm{SCB}_P(E;c_0,c'_0)</rh-m> holds for every <rh-m>E\ge e+e'+\kappa</rh-m>.
+(b) <em>No-multiple-near deepening:</em> If <rh-m>\mathrm{NMN}_p(n,b)</rh-m>, <rh-m>\sP_i(c_0,\kappa,\mathrm{lo},o)\ne\emptyset</rh-m>,
+and every <rh-m>(a,y)</rh-m> with <rh-m>o(a,u)\le y&lt;\mathrm{hi}(a,u)</rh-m> (<rh-m>u\in U_S(\sigma^{-a}i)</rh-m>) has <rh-m>a=0</rh-m> and
+<rh-m>y\in\cB_n(b)\cup\cB_n(-b)</rh-m>, then
+<rh-m>\sP_i(c_0,\kappa+(8n+4)d,\mathrm{imp}(\mathrm{lo},\mathrm{hi}),\mathrm{hi})\ne\emptyset</rh-m>.
+(c) <em>Opposite-window vanishing:</em> Let <rh-m>a,\kappa,\eta,H,W\in\N</rh-m>, <rh-m>b\colon\mathcal{I}\to\N</rh-m>,
+<rh-m>\varepsilon\colon\mathcal{I}\to\{\pm1\}</rh-m>. Assume that for all <rh-m>i\in\mathcal{I}</rh-m>:
+(i) <rh-m>p^\kappa E^a\in J_{0,0}(i)</rh-m> for <rh-m>S_P,S,S'</rh-m>;
+(ii) <rh-m>\mathrm{NMN}_p(6(a+\eta+W),b(i))</rh-m>;
+(iii) <rh-m>U_S(i)\subset\cJ(\eta,-\varepsilon(i),b(i),W)</rh-m> and <rh-m>U_{S'}(i)\subset\cJ(\eta,\varepsilon(i),b(i),W)</rh-m>;
+(iv) either <rh-m>(U_S(i)\cup U_{S'}(i))\cap[-a,0)=\emptyset</rh-m> (<rh-m>\forall i</rh-m>), or (<rh-m>k</rh-m> unramified,
+<rh-m>p\ge5</rh-m>, <rh-m>\eta\ge1</rh-m>, <rh-m>U_{S'}(i)\subset[-\eta,0]</rh-m> <rh-m>\forall i</rh-m>).
+Then <rh-m>\mathrm{SCB}_P(H;c_0,c'_0)</rh-m> holds for all <rh-m>H\ge 3(\kappa+(48(a+\eta+W)+4)d)</rh-m>.</p></div></div><div class="rhm-proof" data-proves="thm:lift-walk"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) At each cut <rh-m>i</rh-m>, pick <rh-m>x_i\in\sP_i(S;c_0,e,o_i,d_i)</rh-m> (lag <rh-m>r_i</rh-m>),
+<rh-m>x'_i\in\sP_i(S';c'_0,e',o'_i,d'_i)</rh-m> (lag <rh-m>r'_i</rh-m>), <rh-m>n_i\in\sP_i(S_P;1,\kappa,z_i,z'_i)</rh-m>. For a
+predicate <rh-m>R</rh-m> on <rh-m>\mathcal{I}</rh-m>, set <rh-m>d_R(i):=0</rh-m> if <rh-m>R(i)\wedge\mathrm{cut}(i)</rh-m> else <rh-m>l(i)</rh-m>, and
+<rh-m>i_R:=\sigma^{-d_R(i)}i</rh-m> (always a cut, with <rh-m>d_\bot(i)=d_\top(\sigma^{-1}i)+1</rh-m>). Put
+<rh-d>x:=\sum_{i\in\mathcal{I}}\varphi^{d_\top(i)}x_{i_\top},\quad
+w:=\sum_{i\in\mathcal{I}}\varphi^{d_Q(i)}x_{i_Q},\quad
+x':=\sum_{i\in\mathcal{I}}\varphi^{d_\top(i)}x'_{i_\top}.</rh-d>
+Then <rh-m>\pr_2(x)=\pr_2(w)=p^e(1\otimes c_0)</rh-m>, <rh-m>\pr_2(x')=p^{e'}(1\otimes c'_0)</rh-m>, and
+<rh-m>\varphi x=\sum_i\varphi^{d_\bot(i)}x_{i_\bot}</rh-m> (similarly <rh-m>\varphi x'</rh-m>). By
+Theorem <a class="rhm-ref" data-ref="thm:lift-cupbound" href="/riemann-hypothesis/reader/13-1-kummer-charts-pairing-sides-and-the-cup-product-criterion#thm-lift-cupbound" title="Theorem 13.2: Cup-product vanishing from safe W(C_p^flat)-lifts">13.2</a> and Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(iii), (c)(i)–(ii),
+we check <rh-m>\kappa</rh-m>-safety at each letter <rh-m>i</rh-m>:
+(1) <rh-m>(gx-x,g(hx'-x'))</rh-m>: uses <rh-m>n_{i_\top}</rh-m>, needing
+<rh-m>z_{i_\top}(a-d_\top(i),-u-v-1)+d_{i_\top}(a-d_\top(i),u)+\min(-v,o'_{i_\top}(a-d_\top(i),v))&gt;0</rh-m>
+for <rh-m>a\ge d_\top(i)</rh-m> (first inequality of <rh-m>\mathrm{DP}</rh-m> for <rh-m>S</rh-m>) and <rh-m>0+1+1&gt;0</rh-m> for <rh-m>a&lt;d_\top(i)</rh-m>.
+(2) <rh-m>(w-x,gx'-x')</rh-m>: vanishes unless <rh-m>\mathrm{cut}(i)\wedge\neg Q(i)</rh-m>, where <rh-m>w-x</rh-m> has exponents
+<rh-m>\min(o_i,\mathrm{fr}_{l(i)}(0,o_{\sigma^{-l(i)}i}))</rh-m>, covered by the switched-<rh-m>Q</rh-m> inequality of
+<rh-m>\mathrm{DP}</rh-m> for <rh-m>S'</rh-m> at lag <rh-m>r'_i</rh-m>.
+(3) <rh-m>(gw-w,g(\varphi x'-x'))</rh-m>: if <rh-m>\neg\mathrm{cut}(i)</rh-m>, <rh-m>d_\top(i)=l(i)=d_\bot(i)</rh-m> kills the
+letter-<rh-m>i</rh-m> part of <rh-m>\varphi x'-x'</rh-m>; at a cut <rh-m>i</rh-m>, <rh-m>Q(i)</rh-m> gives <rh-m>d_Q(i)=0</rh-m> (<rh-m>\mathrm{DP}</rh-m> for <rh-m>S</rh-m>
+at lag <rh-m>r_i</rh-m>), while <rh-m>\neg Q(i)</rh-m> gives <rh-m>d_Q(i)=l(i)</rh-m> (<rh-m>n_{\sigma^{-l(i)}i}</rh-m> and <rh-m>\neg Q(i)</rh-m>-clause
+of <rh-m>\mathrm{DP}</rh-m> for <rh-m>S'</rh-m>, giving <rh-m>\mathrm{std}_{l(i)}\le o'_i</rh-m>).
+(4) <rh-m>(\varphi x-w,g\varphi x'-\varphi x')</rh-m>: vanishes unless <rh-m>\mathrm{cut}(i)\wedge Q(i)</rh-m>, where
+<rh-m>n_{\sigma^{-l(i)}i}</rh-m> and the <rh-m>Q(i)</rh-m>-clause of <rh-m>\mathrm{DP}</rh-m> for <rh-m>S</rh-m> apply.</p>
+<p>(b) Every <rh-m>y\in I_0:=\cB_n(b)\cup\cB_n(-b)</rh-m> has <rh-m>y=0</rh-m> or <rh-m>p\nmid y</rh-m>, so <rh-m>\mathrm{cost}(0,y)=d</rh-m>;
+as <rh-m>|I_0|\le 8n+4</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(ii) on <rh-m>\{0\}\times I_0</rh-m> yields
+cost <rh-m>\le\kappa+(8n+4)d</rh-m>.</p>
+<p>(c) Put <rh-m>D:=\mathrm{std}_0[2a+\eta]</rh-m>, <rh-m>\mathrm{cut}\equiv\top</rh-m>, <rh-m>l\equiv1</rh-m>, and on <rh-m>S_P</rh-m> take the
+point from Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(i) with <rh-m>z_i=z'_i:=\mathrm{std}_0[-a]</rh-m>
+(antitone in <rh-m>u</rh-m>, cost <rh-m>\kappa_3=\kappa</rh-m>). By
+Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(i) and (b), <rh-m>S</rh-m> deepens from <rh-m>\mathrm{std}_0[-a]</rh-m> to
+depth <rh-m>d_i=D</rh-m> and exponents <rh-m>o_i:=\mathrm{imp}(\mathrm{std}_0[-a],D)</rh-m> at cost
+<rh-m>e:=\kappa+(48(a+\eta+W)+4)d</rh-m> (all <rh-m>y\in[-a-u,2a+\eta-u)</rh-m> lie within <rh-m>6(a+\eta+W)</rh-m> of
+<rh-m>0,\pm b(i)</rh-m>), with lag <rh-m>r_i=0</rh-m>. For <rh-m>S'</rh-m>, in the first branch of (iv), deepen identically to
+<rh-m>d'_i=D</rh-m> and <rh-m>o'_i:=\mathrm{imp}(\mathrm{std}_0[-a],D)</rh-m> with
+<rh-m>Q(i):=(\varepsilon(i)=1)</rh-m>, <rh-m>r'_i=0</rh-m>, <rh-m>e'=e</rh-m>: at <rh-m>a'=0</rh-m>, opposite far windows give
+<rh-m>-u-v-1\in[-W-1,W-1]</rh-m> and <rh-m>-z_i(0,-u-v-1)=a-u-v-1</rh-m>, while <rh-m>\mathrm{imp}(\mathrm{std}_0[-a],D)</rh-m>
+is <rh-m>D</rh-m> (<rh-m>u&lt;-a</rh-m>) or <rh-m>\min(D,0)</rh-m> (<rh-m>u\ge0</rh-m>, since <rh-m>[-a,0)</rh-m> is missed), checking <rh-m>\mathrm{DP}</rh-m> at
+<rh-m>a'=0</rh-m> and <rh-m>a'\ge1</rh-m>. In the second branch
+(<rh-m>k</rh-m> unramified, <rh-m>p\ge5</rh-m>, <rh-m>\eta\ge1</rh-m>, <rh-m>U_{S'}(i)\subset[-\eta,0]</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(d)(ii) at <rh-m>(0,0)</rh-m> gives <rh-m>1\in J_{0,0}^{S'}(i)</rh-m>; deepen at
+<rh-m>\sigma^{-1}i</rh-m> from <rh-m>\mathrm{std}_0</rh-m> to <rh-m>D</rh-m> (cost <rh-m>0</rh-m>), pull forward by <rh-m>\varphi</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(iii)), and deepen at <rh-m>a'=0</rh-m> to depth
+<rh-m>d'_i(a',v):=D(\max(a'-1,0),v)</rh-m> and exponents
+<rh-m>o'_i:=\mathrm{imp}(\mathrm{fr}_1(0,\mathrm{imp}(\mathrm{std}_0,D)),d'_i)</rh-m> (cost <rh-m>0\le e</rh-m>);
+taking <rh-m>Q\equiv\mathrm{false}</rh-m> and lag <rh-m>r'_i=\mathbf{1}_{\varepsilon(i)=1}</rh-m> checks <rh-m>\mathrm{DP}</rh-m>
+(at <rh-m>a'=0</rh-m>, <rh-m>r'_i=1</rh-m> cancels <rh-m>-u</rh-m> when <rh-m>\varepsilon(i)=1</rh-m>, while <rh-m>r'_i=0</rh-m> gives <rh-m>-a-\eta-u-1&lt;o_i(0,u)</rh-m>
+when <rh-m>\varepsilon(i)=-1</rh-m>). Apply (a) (<rh-m>e'=e</rh-m>, <rh-m>\kappa_3=\kappa\le e</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-lift-auerbach-longgap" data-label="prop:lift-auerbach-longgap"><p class="rhm-statement-head"><strong>Proposition 13.13</strong> <span class="rhm-statement-title">(Auerbach jump combination, <rh-m>E</rh-m>-expansion extraction, and the long-gap lemma)</span></p><div class="rhm-statement-body"><p>Let <rh-m>L</rh-m> be a jump lattice over <rh-m>(k,O)</rh-m>.
+(a) <em>Auerbach jump combination:</em> Assume <rh-m>k</rh-m> is unramified. Let <rh-m>b\in\N</rh-m>,
+<rh-m>l_0,i\in\mathcal{I}</rh-m> with <rh-m>\sigma^{-b}l_0=i</rh-m>, <rh-m>u\in\Z</rh-m>, <rh-m>m_L(i,u)\le n</rh-m>, and
+<rh-m>o\colon\N\times\Z\to\Z</rh-m> with <rh-m>o(b,u)&lt;o(b,v)</rh-m> (<rh-m>\forall v\in U_L(i),v&lt;u</rh-m>). For any
+<rh-m>x_0,\dots,x_{fn}\in\mathcal{E}_{l_0}(L,o)_{\mathcal{N}}</rh-m>, there exist <rh-m>c_0,\dots,c_{fn}\in\Z_p</rh-m>
+(some <rh-m>c_{j_0}=1</rh-m>) with
+<rh-m>\sum_{j=0}^{fn}c_j x_j\in\mathcal{E}_{l_0}(L,o+\mathbf{1}_{a=0})_{\mathcal{N}}+\mathcal{E}_{l_0}(L,o+\mathbf{1}_{(b,u)})_{\mathcal{N}}</rh-m>.
+(b) <em><rh-m>E</rh-m>-expansion extraction:</em> Let <rh-m>l&gt;0</rh-m>, <rh-m>A\in\N</rh-m>, <rh-m>i\in\mathcal{I}</rh-m>, and
+<rh-m>w\colon\cS\to\Lambda</rh-m>, <rh-m>t\colon\cS\to\cS</rh-m> satisfy <rh-m>s-w(s)=Et(s)</rh-m> (<rh-m>\forall s\in\cS</rh-m>). If
+<rh-m>v_1,\dots,v_m,c_1\in\mathcal{N}_i^{(l,A)}(L)</rh-m>, <rh-m>s_1,\dots,s_m\in\cS</rh-m>, <rh-m>f\in\Z[X]</rh-m>,
+<rh-m>\tilde o\le A</rh-m>, and <rh-m>\sum_a s_a v_a-f(E)c_1\in\mathcal{E}_i(L,\mathrm{std}_l[\tilde o])</rh-m>, then
+for every <rh-m>N\in\N</rh-m> (with <rh-m>f_N</rh-m> the <rh-m>X^N</rh-m>-coefficient of <rh-m>f</rh-m>),
+<rh-d>d_N:=\sum_{a=1}^m w(t^N(s_a))v_a-f_N c_1
+  \in\mathcal{N}_i^{(l,A)}(L)\cap\mathcal{E}_i\big(L,\mathrm{std}_l[u\mapsto A\mathbf{1}_{\tilde o(u)&gt;N}]\big).</rh-d>
+Moreover, if <rh-m>x\in(\varphi^l\mathcal{M})_{\mathcal{K}_0}</rh-m> has
+<rh-m>(g-1)\mu(x)\in\mathrm{Fil}^A B_{\mathrm{dR}}</rh-m> (<rh-m>\forall\mu\in\cF(L),g\in\Gamma'</rh-m>), then
+<rh-m>\pi_i(x)\in\mathcal{N}_i^{(l,A)}(L)</rh-m>.
+(c) <em>Long-gap lemma:</em> Assume <rh-m>k</rh-m> is unramified and <rh-m>l&gt;0</rh-m>. If <rh-m>i\in\mathcal{I}</rh-m> and
+<rh-m>\kappa,s,g,\delta_0,N,A\in\N</rh-m> satisfy <rh-m>p^\kappa\in J_{0,0}^S(\sigma^{-l}i)</rh-m>,
+<rh-m>E^s\in J_{0,0}^S(i)</rh-m>,
+<rh-m>N=s+g\sum_{t=0}^{l-1}p^t&lt;A</rh-m>, <rh-m>u\le g</rh-m> (<rh-m>\forall 0\le t&lt;l,u\in U_S(\sigma^{-t}i)</rh-m>), <rh-m>3e\le p^l</rh-m>,
+and <rh-m>eA\le p^l\delta_0</rh-m>, then for every <rh-m>c_0\in C</rh-m>,
+<rh-m>\sP_i(c_0,\kappa+4\delta_0,\mathrm{std}_l[u\mapsto\min(A,-u-N)],\mathrm{std}_l[A])\ne\emptyset</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:lift-auerbach-longgap"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By the graded-form spanning bound <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>, <rh-m>r\le m_L(i,u)\le n</rh-m> forms
+<rh-m>\nu_1,\dots,\nu_r\in\cF_i^u(L)</rh-m> span <rh-m>\cF_i^u(L)/\cF_i^{u-1}(L)</rh-m> over <rh-m>K'</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(d) and <rh-m>o(b,u)&lt;o(b,v)</rh-m> (<rh-m>v&lt;u</rh-m>),
+<rh-m>\nu_m^{(b)}(x_j)=t^{o(b,u)}t_{j,m}</rh-m> (<rh-m>t_{j,m}\in B_{\mathrm{dR}}^+</rh-m>). Let <rh-m>U\le\Cp^{fn+1}</rh-m> be the
+column span of <rh-m>(\theta(t_{j,m}))</rh-m> (<rh-m>\dim_{\Cp}U\le r\le n</rh-m>). Auerbach’s lemma <a class="rhm-lib" data-ref="lib:B36.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B36-1" title="(B36.1): Classical">(B36.1)</a> on
+<rh-m>(\mathrm{proj}_j|_U)</rh-m> yields indices <rh-m>s_1,\dots,s_{\dim U}\in\{0,\dots,fn\}</rh-m> and a dual basis
+<rh-m>(z_q)_{q=1}^{\dim U}</rh-m> with <rh-m>|(z_q)_j|\le1</rh-m>; lift <rh-m>(z_q)_j\in\cO_{\Cp}</rh-m> to <rh-m>A_{j,q}\in A_{\inf}</rh-m> so
+<rh-m>\theta(t_{j,m}-\sum_q A_{j,q}t_{s_q,m})=0</rh-m> (<rh-m>1\le m\le r</rh-m>).</p>
+<p>Weierstrass division (<rh-m>e=1</rh-m>) writes <rh-m>\lambda_0(\varphi^b A_{j,q})=w_{j,q}+Ey_{j,q}</rh-m>
+(<rh-m>w_{j,q}\in\Lambda,y_{j,q}\in\cS</rh-m>). Since <rh-m>\mathrm{rk}_{\Z_p}(\Lambda^{\dim U})\le fn&lt;fn+1</rh-m>,
+dividing a nontrivial <rh-m>\Z_p</rh-m>-relation by a minimal-valuation entry gives <rh-m>c_j\in\Z_p</rh-m> (some <rh-m>c_{j_0}=1</rh-m>)
+with <rh-m>\sum_j c_j w_{j,q}=0</rh-m> (<rh-m>\forall q</rh-m>). Setting
+<rh-m>T_j:=x_j-\sum_q(\varphi^b A_{j,q})x_{s_q}\in\mathcal{M}_{\mathrm{loc}}</rh-m>, we have
+<rh-m>\Pi_0(T_j)=x_j-\sum_q w_{j,q}x_{s_q}-E\sum_q y_{j,q}x_{s_q}</rh-m>, so
+<rh-m>\sum_j c_j x_j=E\sum_j c_j\sum_q y_{j,q}x_{s_q}+\sum_j c_j\Pi_0(T_j)</rh-m>. The first sum lies in
+<rh-m>\mathcal{E}_{l_0}(L,o+\mathbf{1}_{a=0})_{\mathcal{N}}</rh-m>. For the second, writing
+<rh-m>\mu\in\cF_i^u(L)</rh-m> as <rh-m>\sum_m\alpha_m\nu_m+\mu'</rh-m> (<rh-m>\alpha_m\in K'\subset B_{\mathrm{dR}}^+</rh-m>,
+<rh-m>\mu'\in\cF_i^{u-1}(L)</rh-m>), Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(d)
+gives <rh-m>\mu'^{(b)}(T_j)\in\mathrm{Fil}^{o(b,u)+1}B_{\mathrm{dR}}</rh-m>, and
+<rh-m>\theta(t_{j,m}-\sum_q A_{j,q}t_{s_q,m})=0</rh-m> gives the same for <rh-m>\nu_m^{(b)}(T_j)</rh-m> (hence for
+<rh-m>\alpha_m\nu_m^{(b)}(T_j)</rh-m>); thus
+<rh-m>T_j,\Pi_0(T_j)\in\mathcal{E}_{l_0}(L,o+\mathbf{1}_{(b,u)})</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d)).</p>
+<p>(b) Induct on <rh-m>N</rh-m>. At <rh-m>N=0</rh-m>, <rh-m>s_a=w(s_a)+Et(s_a)</rh-m> and <rh-m>f(E)=f_0+E\tilde f(E)</rh-m> give
+<rh-m>d_0=(\sum_a s_a v_a-f(E)c_1)-E(\sum_a t(s_a)v_a-\tilde f(E)c_1)</rh-m> of exponents
+<rh-m>\mathrm{std}_l[\min(1,\tilde o)]</rh-m>; as <rh-m>\Lambda</rh-m> is <rh-m>\Gamma'</rh-m>-fixed, <rh-m>d_0\in\mathcal{N}_i^{(l,A)}(L)</rh-m>,
+so Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(a) raises its exponents to <rh-m>\mathrm{std}_l[u\mapsto A\mathbf{1}_{\tilde o(u)&gt;0}]</rh-m>.
+For <rh-m>N+1</rh-m>, subtract <rh-m>d_0</rh-m> and divide by <rh-m>E</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(a)) to shift
+<rh-m>(\tilde o,s_a,f)\mapsto(\tilde o-1,t(s_a),\tilde f)</rh-m>. The final claim is immediate from
+Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d) (<rh-m>\mathrm{std}_l(0,u)=0</rh-m>).</p>
+<p>(c) By Proposition <a class="rhm-ref" data-ref="prop:lift-strict-reach" href="/riemann-hypothesis/reader/13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem#prop-lift-strict-reach" title="Proposition 13.11: Strictness, deepening operators on N, and safe pairs from exponents">13.11</a>(b)(i), <rh-m>E^s\in J_{0,0}^S(i)</rh-m> gives
+<rh-m>y\in\sP_i(c_0,0,\mathrm{std}_0[-s],\mathrm{std}_0[-s])</rh-m>. Starting from <rh-m>X^s</rh-m> and multiplying for
+<rh-m>t&lt;l</rh-m> by <rh-m>((X-p)^{p^t}+p)^g</rh-m> gives monic <rh-m>f\in\Z[X]</rh-m> of degree <rh-m>N</rh-m> with
+<rh-m>f(E)=E^s\prod_{t=0}^{l-1}E_t^g</rh-m> (<rh-m>E=z+p</rh-m>). Then <rh-m>f(E)y\in\widetilde{\mathcal{E}}_i(a'\mapsto g\mathbf{1}_{a'&lt;l}-u)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(a)), and <rh-m>u\le g</rh-m> (<rh-m>t&lt;l</rh-m>) puts
+<rh-m>f(E)y\in(\varphi^l\mathcal{M}(\widetilde{S}))_{\mathcal{K}_0}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:lift-hodge-exp" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-hodge-exp" title="Proposition 13.6: Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity">13.6</a>(d)).
+By the near-invariant spanning clause of the frame theorem (by <a class="rhm-lib" data-ref="lib:B34.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-2" title="(B34.2): New">(B34.2)</a>, as <rh-m>3e\le p^l</rh-m> and
+<rh-m>eA\le p^l\delta_0</rh-m>), write <rh-m>p^{4\delta_0}f(E)y=\sum_a r_a v_a</rh-m> (<rh-m>r_a\in\cS</rh-m>,
+<rh-m>v_a\in(\varphi^l\mathcal{M}(\widetilde{S}))_{\mathcal{K}_0}</rh-m> <rh-m>\Gamma'</rh-m>-invariant mod
+<rh-m>\mathrm{Fil}^A B_{\mathrm{dR}}</rh-m>), so <rh-m>\pi_i(v_a)\in\mathcal{N}_i^{(l,A)}(\widetilde{S})</rh-m> by (b).
+With Weierstrass division <rh-m>s=w(s)+Et(s)</rh-m> (<rh-m>e=1</rh-m>), apply (b) at degree <rh-m>N</rh-m>:
+(i) to <rh-m>\sum_a r_a\pi_i(v_a)=p^{4\delta_0}f(E)y</rh-m> (<rh-m>\tilde o(u)=\min(A,g-u)</rh-m>), giving
+<rh-m>b_N:=\sum_a w(t^N(r_a))\pi_i(v_a)\in\mathcal{N}_i^{(l,A)}(\widetilde{S})\cap\widetilde{\mathcal{E}}_i(\mathrm{std}_l[u\mapsto A\mathbf{1}_{\min(A,g-u)&gt;N}])</rh-m>;
+(ii) to <rh-m>\sum_a r_a\pr_2(\pi_i(v_a))-p^{4\delta_0}f(E)\mathfrak{c}_i(c_0)=0</rh-m> (<rh-m>\tilde o\equiv A,f_N=1</rh-m>),
+putting <rh-m>a_N:=\pr_2(b_N)-p^{4\delta_0}\mathfrak{c}_i(c_0)\in\mathcal{N}_i^{(l,A)}(S_0)\cap\mathcal{E}_i(S_0,\mathrm{std}_l[A])</rh-m>
+(<rh-m>A&gt;N</rh-m>).
+Hence <rh-m>E^{-A}a_N\in\mathcal{N}_i^{(l)}(S_0)</rh-m>. Proposition <a class="rhm-ref" data-ref="prop:lift-ideals" href="/riemann-hypothesis/reader/13-3-weight-windows-lift-ideals-and-cokernel-killers#prop-lift-ideals" title="Proposition 13.9: Lift-ideal calculus, derivation rule, and unramified cokernel killers">13.9</a>(a)(iv), (a)(i)
+and <rh-m>p^\kappa\in J_{0,0}^S(\sigma^{-l}i)</rh-m> give <rh-m>p^\kappa\in J_{0,l}^S(i)</rh-m>, lifting <rh-m>p^\kappa E^{-A}a_N</rh-m>
+to <rh-m>v\in\mathcal{N}_i^{(l)}(\widetilde{S})</rh-m>. Then <rh-m>x:=p^\kappa b_N-E^A v\in\mathcal{N}(\widetilde{S})</rh-m>
+satisfies <rh-m>\pr_2(x)=p^{\kappa+4\delta_0}\mathfrak{c}_i(c_0)</rh-m>, has depth <rh-m>\mathrm{std}_l[A]</rh-m>, and
+has exponents <rh-m>\mathrm{std}_l[u\mapsto\min(A,-u-N)]</rh-m> (<rh-m>-u-N&gt;0\Rightarrow\min(A,g-u)&gt;N</rh-m>, giving
+exponent <rh-m>A</rh-m> for <rh-m>b_N</rh-m> at <rh-m>a=0</rh-m>; else <rh-m>\ge0\ge\min(A,-u-N)</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

@@ -1,0 +1,163 @@
+<p>We now prove the bordered-determinant and link-pairing bounds invoked in
+§§<a class="rhm-ref" data-ref="sub:fill-schur" href="/riemann-hypothesis/reader/10-5-energy-schur-test-averaging-and-thin-double-coset-classes" title="Energy, Schur-test averaging, and thin double-coset classes">10.5</a>–<a class="rhm-ref" data-ref="sub:fill-crude" href="/riemann-hypothesis/reader/10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy" title="Discriminant sums, pair weights, block bounds, and crude energy">10.6</a>; this subsection uses only
+§§<a class="rhm-ref" data-ref="sub:fill-setup" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data" title="Eichler flags, abstract sieve systems, and filling data">10.1</a>–<a class="rhm-ref" data-ref="sub:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing" title="Link geometry, agreeing frames, box partitions, and frame packing">10.3</a>, so the logical dependency graph is acyclic.</p><div class="rhm-statement rhm-lemma" id="lem-fill-linklifts" data-label="lem:fill-linklifts"><p class="rhm-statement-head"><strong>Lemma 10.23</strong> <span class="rhm-statement-title">(Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S</rh-m> be a filling datum for <rh-m>\mathfrak{s}</rh-m> over a CM field <rh-m>E</rh-m>, <rh-m>c,c'\in\mathrm{Cl}</rh-m>,
+<rh-m>j\in\{0,\dots,n\}</rh-m>, and <rh-m>\gamma\in G(E)</rh-m> with <rh-m>\mathrm{Lv}_j(\gamma)</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Bordered Gram determinant:</em> Let <rh-m>P=(m_{\mathrm{sub}}\mid s_{\mathrm{sub}}\mid p_{\mathrm{top}})</rh-m>
+  over <rh-m>E</rh-m> have columns <rh-m>m_{\mathrm{sub}}=(e_a\ (a&lt;\varrho),\,\gamma e_a\ (a&lt;j_0))</rh-m>,
+  <rh-m>s_{\mathrm{sub}}=(e_a^*\ (j\le a&lt;\varrho))</rh-m>, <rh-m>p_{\mathrm{top}}=(z,\gamma z)</rh-m>, and set
+  <rh-m>M:=P^*J_{\mathrm r}P+\diag(0_{m_{\mathrm{sub}}},N\cdot 1_{s_{\mathrm{sub}}\sqcup p_{\mathrm{top}}})</rh-m>.
+  Then <rh-m>\mathrm{ind}(\det M_f)=(N^{2f}D_j(\gamma))^2</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Integral link lifts:</em> Assume <rh-m>E</rh-m> is stably unramified, <rh-m>\gamma\in\cT(c,t,c')</rh-m>, and
+  <rh-m>v\in M_{(V_\varrho\oplus V_\varrho)\times\tau}(E)</rh-m> is a basis of <rh-m>\mathrm{lk}(\gamma)</rh-m>. Put
+  <rh-m>k:=k_{c,c'}(\gamma)</rh-m> and <rh-m>w:=i_j(k)i_j(k^{-1})\mathfrak{d}(k)</rh-m>. Then <rh-m>w\ne0</rh-m> and some
+  <rh-m>e\in\GL_\tau(\Af)</rh-m> satisfies <rh-m>\mathrm{IL}_{c,\gamma}(v_fe)</rh-m> and
+  <rh-m>\Delta_{\mathrm{lk}}^2(v,e)\,w^2\le D_j(\gamma)^2</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Lift matrix and orthogonal splitting:</em> If <rh-m>\mathrm{IL}_{c,\gamma}(m)</rh-m> holds, then
+  for <rh-m>k=k_{c,c'}(\gamma)</rh-m> some <rh-m>n\in M_{I_{\mathfrak{s}}\times\tau}(\Ohat_E)</rh-m> satisfies
+  <rh-m>L_z(T_{\mathrm l})M_{\mathrm{lk}}(k)n=(L_z(T_{\mathrm r}))_fm</rh-m>, <rh-m>X_k^*J_{\mathrm l}n=0</rh-m>, and
+  when <rh-m>m</rh-m> has first <rh-m>V_\varrho</rh-m>-block <rh-m>\binom{p}{0}</rh-m>, <rh-m>n_{V_\varrho}=x_cp</rh-m>. Moreover, if <rh-m>E</rh-m> is stably
+  unramified, <rh-m>m_1^*Q_1m_2=0</rh-m>, and <rh-m>\mathrm{IL}_{c,\gamma}((m_1\mid m_2)_ff)</rh-m> (<rh-m>f\in\GL(\Af)</rh-m>),
+  then some invertible <rh-m>a,v</rh-m> and adelic <rh-m>z</rh-m> satisfy <rh-m>\mathrm{IL}_{c,\gamma}((m_1)_fa)</rh-m>,
+  <rh-m>\mathrm{IL}_{c,\gamma}((m_1)_fz+(m_2)_fv)</rh-m>, and
+  <rh-m>\Delta_{\mathrm{lk}}^2(m_1,a)\Delta_{\mathrm{lk}}^2(m_2,v)=\Delta_{\mathrm{lk}}^2((m_1\mid m_2),f)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Link vector realising <rh-m>\mathsf{g}(\gamma)</rh-m>:</em> There exist <rh-m>a\in E^\kappa</rh-m> and
+  <rh-m>y\in E</rh-m> with <rh-m>(a,-1;0,y)\in\mathrm{lk}(\gamma)</rh-m> and
+  <rh-m>\mathsf{g}(\gamma)=D_j(Z(\gamma))\overline{D_j(Z(\gamma))}(1-\bar yy)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:fill-linklifts"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Reorder the <rh-m>2n</rh-m> columns of <rh-m>P</rh-m> into <rh-m>F=(e_0,\dots,e_{\varrho-1},z)</rh-m> and
+<rh-m>F'=(\gamma e_a\ (a&lt;j_0),\,e_a^*\ (j\le a&lt;\varrho),\,\gamma z)</rh-m>. Since <rh-m>F^*J_{\mathrm r}F=\diag(0_\varrho,-N)</rh-m>
+cancels the <rh-m>+N</rh-m> on <rh-m>z</rh-m>, the <rh-m>(F,F)</rh-m>-block of <rh-m>M</rh-m> vanishes, while the <rh-m>(F',F)</rh-m>-block is the matrix
+<rh-m>A\in M_n(E)</rh-m> obtained from <rh-m>P_j(Z(\gamma^{-1}))</rh-m> by replacing row <rh-m>\varrho</rh-m> with row <rh-m>\varrho</rh-m> of
+<rh-m>Z(\gamma^{-1})</rh-m>. By Hermitian symmetry, swapping the two row blocks turns <rh-m>M</rh-m> into
+<rh-m>\begin{pmatrix}A&amp;*\\0&amp;A^*\end{pmatrix}</rh-m>, giving <rh-m>|\Nm_{E/\Q}\det M|=|\Nm_{E/\Q}\det A|^2</rh-m>.
+If <rh-m>j=n</rh-m>, <rh-m>A=Z(\gamma^{-1})</rh-m> has <rh-m>|\Nm_{E/\Q}\det A|=N^{2f}D_n(\gamma)</rh-m>. If <rh-m>j\le\varrho</rh-m>,
+<rh-m>P_j(Z(\gamma^{-1}))</rh-m> is invertible (Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(c) on <rh-m>\gamma^{-1}</rh-m>) and
+Cramer’s rule gives <rh-m>\det A=(Z(\gamma^{-1})x)_\varrho D_j(Z(\gamma^{-1}))</rh-m> where
+<rh-m>x=P_j(Z(\gamma^{-1}))^{-1}e_\varrho</rh-m> satisfies <rh-m>x_\varrho=1</rh-m> and <rh-m>\gamma^{-1}Fx=Fw</rh-m> for some
+<rh-m>w\in E^n</rh-m>; then <rh-m>Z(\gamma^{-1})x=-Nw_\varrho e_\varrho</rh-m> with <rh-m>w_\varrho\bar w_\varrho=x_\varrho\bar x_\varrho=1</rh-m>,
+so <rh-m>|\Nm_{E/\Q}\det A|=N^{2f}D_j(\gamma)</rh-m>.</p>
+<p>(b) Put <rh-m>q_0=(\varrho-j)_+</rh-m>. Build <rh-m>u\in M_{I_{\mathfrak{s}}\times(\{j\le a&lt;\varrho\}\sqcup\tau)}(E)</rh-m>
+with <rh-m>X_\gamma^*J_{\mathrm r}u=0</rh-m>, <rh-m>M_{\mathrm{lk}}(\gamma)u=(0\mid v)</rh-m>, and
+<rh-m>s_{\mathrm{sub}}^*J_{\mathrm r}u=(1_{q_0}\mid 0)</rh-m> (adjusting <rh-m>e_a</rh-m>-rows for <rh-m>a\ge j</rh-m> via
+Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c) on <rh-m>\mathrm{NF}_j(\gamma^{-1})</rh-m>). Since <rh-m>B_c^{-1}u_f</rh-m> has a left
+inverse, primitive block factorisation <a class="rhm-lib" data-ref="lib:B20.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-1" title="(B20.1): Classical">(B20.1)</a> yields <rh-m>a\in\GL_{q_0}(\Af)</rh-m>,
+<rh-m>e\in\GL_\tau(\Af)</rh-m>, and <rh-m>z</rh-m> making <rh-m>n:=B_c^{-1}u_f\begin{pmatrix}a&amp;z\\0&amp;e\end{pmatrix}</rh-m> primitive
+over <rh-m>\Ohat_E</rh-m>; its right <rh-m>\tau</rh-m>-block witnesses <rh-m>\mathrm{IL}_{c,\gamma}(v_fe)</rh-m>.</p>
+<p>Apply Jacobi’s perpendicular discriminant identity <a class="rhm-lib" data-ref="lib:B20.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-2" title="(B20.2): New">(B20.2)</a> over <rh-m>\Ohat_E</rh-m> to unimodular
+<rh-m>J_{\mathrm l}</rh-m>, primitive <rh-m>n</rh-m>, <rh-m>F_{\mathrm{sub}}:=((e_a)_{a&lt;\varrho}\mid(ke_a)_{a&lt;j_0})</rh-m>
+(complementary to <rh-m>n</rh-m> since <rh-m>\dim_E\mathrm{lk}(\gamma)=k+1</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(b)),
+auxiliary columns <rh-m>B_c^{-1}(s_{\mathrm{sub}}\mid p_{\mathrm{top}})_f</rh-m>, and scalar <rh-m>N</rh-m>
+(<rh-m>\mathrm{ind}(N)=N^{2f}</rh-m>). With <rh-m>Q:=(s_{\mathrm{sub}}^*J_{\mathrm r};p_{\mathrm{top}}^*J_{\mathrm r})u</rh-m>,
+we have <rh-m>Q=\diag(1_{q_0},L_z(T_{\mathrm r})v)</rh-m> and (by Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(b),
+<rh-m>a_0=\frac12,c_0=-\frac12</rh-m>) <rh-m>u^*J_{\mathrm r}u+N^{-1}Q^*Q=\diag(N^{-1}1_{q_0},v^*Q_1v)</rh-m>.
+Substituting (a) cancels <rh-m>N^{\pm 2fq_0}</rh-m> and <rh-m>N^{4f}</rh-m>, giving
+<rh-m>\ker(n^*J_{\mathrm l})\subset\Span_{\mathrm c}(F_{\mathrm{sub}})</rh-m> and
+<span class="rhm-anchor" id="eq-fill-lp-jacobi"></span><rh-d>\tag{10.11}
+\Delta_{\mathrm{lk}}^2(v,e)\,\mathrm{ind}(\det a)^2\,[\Lambda^\sharp(F_{\mathrm{sub}}):\Ohat_E^{\mathrm{cols}(F_{\mathrm{sub}})}]^2
+=D_j(\gamma)^2.</rh-d>
+We bound the two index factors from below:
+(1) The <rh-m>(e_{\ge j},q_0)</rh-m>-block of <rh-m>n</rh-m> is <rh-m>a</rh-m>, so <rh-m>a</rh-m> is integral and <rh-m>\mathrm{ind}(\det a)\ge1</rh-m>.
+Writing <rh-m>u_1</rh-m> for the left <rh-m>q_0</rh-m>-block of <rh-m>u</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(c) gives
+<rh-m>Z(k)_{&lt;\varrho}^*(-(u_1)_e)=0</rh-m>, so <rh-m>x\mapsto Z(k)_{I_j}^*(-(u_1)_{e_{&lt;j}}x)</rh-m> maps <rh-m>a\Ohat_E^{q_0}</rh-m>
+into <rh-m>\Lambda_{\mathrm c}(Z(k)_{I_j}^*)</rh-m> and <rh-m>\Ohat_E^{q_0}</rh-m> onto the remaining columns of
+<rh-m>Z(k)_{&lt;\varrho}^*</rh-m>, proving <rh-m>1\le i_j(k)\mid\mathrm{ind}(\det a)</rh-m>.
+(2) From <rh-m>X_k^*J_{\mathrm l}n=0</rh-m> and <rh-m>\ker(n^*J_{\mathrm l})\subset\Span_{\mathrm c}(F_{\mathrm{sub}})</rh-m>
+we get <rh-m>\Span_{\mathrm c}(F_{\mathrm{sub}})=\Span_{\mathrm c}(X_k)</rh-m>, so <rh-m>F_{\mathrm{sub}}</rh-m> maps
+<rh-m>\Lambda^\sharp(F_{\mathrm{sub}})</rh-m> onto <rh-m>\Ohat_E^{I_{\mathfrak{s}}}\cap\Span_{\mathrm c}(X_k)</rh-m> and
+<rh-m>\Ohat_E^{\mathrm{cols}(F_{\mathrm{sub}})}</rh-m> onto <rh-m>\Lambda_{\mathrm c}(F_{\mathrm{sub}})\le\Lambda_{\mathrm c}(X_k)</rh-m>.
+Hence <rh-m>\mathfrak{d}(k)[\Lambda_{\mathrm c}(X_k):\Lambda_{\mathrm c}(F_{\mathrm{sub}})]</rh-m> divides
+<rh-m>[\Lambda^\sharp(F_{\mathrm{sub}}):\Ohat_E^{\mathrm{cols}(F_{\mathrm{sub}})}]</rh-m>; applying
+<rh-m>F^*J_{\mathrm l}</rh-m> gives <rh-m>i_j(k^{-1})\mid[\Lambda_{\mathrm c}(X_k):\Lambda_{\mathrm c}(F_{\mathrm{sub}})]</rh-m>.
+Since <rh-m>D_j(\gamma)&gt;0</rh-m>, <rh-m>1\le i_j(k^{-1})\mathfrak{d}(k)\le[\Lambda^\sharp(F_{\mathrm{sub}}):\Ohat_E^{\mathrm{cols}(F_{\mathrm{sub}})}]</rh-m>.
+Inserting (1)–(2) into <a class="rhm-ref" data-ref="eq:fill-lp-jacobi" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#eq-fill-lp-jacobi" title="(10.11)">(10.11)</a> proves (b).</p>
+<p>(c) Unpacking <rh-m>\mathrm{IL}_{c,\gamma}(m)</rh-m> with <rh-m>n:=B_c^{-1}t_fw</rh-m> via <a class="rhm-ref" data-ref="eq:fill-latgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-latgram" title="(10.1)">(10.1)</a>
+proves the first claim. For splitting, primitive block factorisation <a class="rhm-lib" data-ref="lib:B20.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-1" title="(B20.1): Classical">(B20.1)</a> of <rh-m>f^{-1}</rh-m> yields
+<rh-m>h=\begin{pmatrix}a&amp;z\\0&amp;v\end{pmatrix}</rh-m> with <rh-m>V:=f^{-1}h</rh-m> unimodular over <rh-m>\Ohat_E</rh-m> (so <rh-m>fV=h</rh-m>,
+right-multiplying the integral lift by <rh-m>V</rh-m> preserves integrality and gives lifts of <rh-m>(m_1)_fa</rh-m> and
+<rh-m>(m_1)_fz+(m_2)_fv</rh-m>, and <rh-m>\mathrm{ind}(\det a)\mathrm{ind}(\det v)=\mathrm{ind}(\det h)=\mathrm{ind}(\det f)</rh-m>),
+and <rh-m>m_1^*Q_1m_2=0</rh-m> factors <rh-m>\det((m_1\mid m_2)^*Q_1(m_1\mid m_2))</rh-m>.</p>
+<p>(d) For <rh-m>j=n</rh-m>, take <rh-m>x=(N/\det Z(\gamma))Z(\gamma)^{\mathrm{adj}}e_\varrho</rh-m>: then
+<rh-m>Z(\gamma)x=Ne_\varrho</rh-m> puts <rh-m>((\gamma Fx)_{X_0},-1;0,x_\varrho)\in\mathrm{lk}(\gamma)</rh-m> with
+<rh-m>x_\varrho=ND_\varrho(Z(\gamma))/\det Z(\gamma)</rh-m> and <rh-m>|\det Z(\gamma)|^2(1-\bar x_\varrho x_\varrho)=\mathsf{g}(\gamma)</rh-m>.
+For <rh-m>j\le\varrho</rh-m> (<rh-m>\mathsf{g}(\gamma)=0</rh-m>), Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c) on <rh-m>\mathrm{NF}_j(\gamma^{-1})</rh-m>
+gives <rh-m>Fy_1=\gamma Fx</rh-m> with <rh-m>(y_1)_\varrho=-1</rh-m>, yielding <rh-m>(0,-1;0,x_\varrho)\in\mathrm{lk}(\gamma)</rh-m>
+with <rh-m>x_\varrho\bar x_\varrho=1</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-lemma" id="lem-fill-zblock" data-label="lem:fill-zblock"><p class="rhm-statement-head"><strong>Lemma 10.24</strong> <span class="rhm-statement-title">(<rh-m>z</rh-m>-block discriminant lower bound)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified, <rh-m>S</rh-m> a filling datum, <rh-m>c,c'\in\mathrm{Cl}</rh-m>, <rh-m>j\in\{0,\dots,n\}</rh-m>,
+<rh-m>s\in\sG_{\mathrm r}</rh-m> agreeing and fixing norm at least <rh-m>x</rh-m>, and <rh-m>\gamma\in\cT(c,s,c')</rh-m> with
+<rh-m>\mathrm{Lv}_j(\gamma)</rh-m>. Let <rh-m>y\in M_{(V_\varrho\oplus V_\varrho)\times r}(E)</rh-m> have
+<rh-m>\Span_{\mathrm c}(y)\le\mathrm{lk}(\gamma)</rh-m> and <rh-m>L_z(T_{\mathrm r})y</rh-m> left-invertible, and let
+<rh-m>w</rh-m> satisfy <rh-m>\mathrm{IL}_{c,\gamma}(w)</rh-m> with <rh-m>(L_z(T_{\mathrm r}))_fw=(L_z(T_{\mathrm r})y)_fv</rh-m>
+(<rh-m>v\in\GL_r(\Af)</rh-m>). If <rh-m>i\in\N</rh-m> satisfies
+<rh-m>i=0\implies\dim_E(\mathrm{lk}(\gamma)\cap\ker L_z(T_{\mathrm r}))+r=\dim_E\mathrm{lk}(\gamma)</rh-m>,
+then <rh-m>r\le 1+(j-\varrho)_+</rh-m>, and with <rh-m>x'=x</rh-m> if <rh-m>j=n,i=0</rh-m> and <rh-m>x'=1</rh-m> otherwise,
+<rh-d>(x'\,D_j(\gamma))^2\le\Delta_{\mathrm{lk}}^2(y,v)\,\max\big(\delta_{\mathrm{tm}}(\gamma),\,N^fD_j(\gamma)\big)^2.</rh-d></p></div></div><div class="rhm-proof" data-proves="lem:fill-zblock"><p class="rhm-proof-head"><em>Proof.</em></p><p>Lemma <a class="rhm-ref" data-ref="lem:fill-linklifts" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-linklifts" title="Lemma 10.23: Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector">10.23</a>(d) on <rh-m>\gamma</rh-m> and <rh-m>\gamma^{-1}</rh-m> supplies
+<rh-m>(a,-1;0,u),(0,u';a',-1)\in\mathrm{lk}(\gamma)</rh-m> with
+<rh-m>\mathsf{g}(\gamma)=|D_j(Z(\gamma))|^2(1-\bar uu)</rh-m>, forming the two columns of <rh-m>\varepsilon</rh-m>. For
+any <rh-m>w'</rh-m> with <rh-m>\Span_{\mathrm c}(w')\le\mathrm{lk}(\gamma)</rh-m>, Lagrangian isotropy
+<rh-m>\varepsilon^*Q_{\mathrm{lk}}w'=0</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(c)) gives
+<rh-m>\varepsilon^*Q_1w'=L_z(T_{\mathrm r})w'</rh-m>, and in particular
+<rh-m>\varepsilon^*Q_1\varepsilon=L_z(T_{\mathrm r})\varepsilon=N\begin{pmatrix}1&amp;-\bar u\\-u&amp;1\end{pmatrix}</rh-m>
+(as <rh-m>u'=\bar u</rh-m>).</p>
+<p>Choose <rh-m>\rho\colon\{0,\dots,r-1\}\hookrightarrow\{0,1\}</rh-m> with
+<rh-m>\det((\varepsilon_{\cdot,\rho})^*Q_1y)=\det((L_z(T_{\mathrm r})y)_{\rho,\cdot})\ne0</rh-m>. Letting
+<rh-m>n\in M_{I_{\mathfrak{s}}\times r}(\Ohat_E)</rh-m> be the integral lift of <rh-m>w</rh-m> from
+Lemma <a class="rhm-ref" data-ref="lem:fill-linklifts" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-linklifts" title="Lemma 10.23: Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector">10.23</a>(c), <rh-m>J_{\mathrm l}n</rh-m> is integral, <rh-m>X_k^*(J_{\mathrm l}n)=0</rh-m>, and
+<rh-m>((\varepsilon_{\cdot,\rho})^*Q_1y)_fv=((F\mid kF)_z^*(J_{\mathrm l}n))_{\rho,\cdot}</rh-m> is integral,
+so its determinant <rh-m>\delta\in\Ohat_E\cap\Af^\times</rh-m> has <rh-m>\mathrm{ind}(\delta)\ge1</rh-m>; when <rh-m>j=n,i=0</rh-m>,
+<rh-m>\det(L_z\varepsilon)=N^2(1-\bar uu)\ne0</rh-m> forces <rh-m>r=2</rh-m> (via Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(a)) and
+<rh-m>\rho</rh-m> bijective, so Theorem <a class="rhm-ref" data-ref="thm:fill-agree" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-agree" title="Theorem 10.10: Agreeing frames force shared vectors and determinant divisibility">10.10</a> applied to <rh-m>J_{\mathrm l}n</rh-m> gives
+<rh-m>\mathrm{ind}(\delta)\ge x</rh-m>. Applying Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(a) to
+<rh-m>(\varepsilon_{\cdot,\rho},y,1,v)</rh-m> with <rh-m>Q_1</rh-m>: for <rh-m>r=0</rh-m> the bound is trivial; for <rh-m>r=1</rh-m>,
+<rh-m>|\Nm_{E/\Q}\det(\varepsilon_\rho^*Q_1\varepsilon_\rho)|=N^{2f}</rh-m> gives
+<rh-m>D_j(\gamma)^2\le\Delta_{\mathrm{lk}}^2(y,v)(N^fD_j(\gamma))^2</rh-m>; for <rh-m>r=2</rh-m>,
+<rh-m>\det(\varepsilon^*Q_1\varepsilon)=N^2(1-\bar uu)\ne0</rh-m> forces <rh-m>\mathsf{g}(\gamma)\ne0</rh-m> (hence
+<rh-m>j=n</rh-m>, proving <rh-m>r\le 1+(j-\varrho)_+</rh-m> in all cases) with norm
+<rh-m>N^{4f}\delta_{\mathrm{tm}}(\gamma)^2/|\Nm_{E/\Q}D_n(Z(\gamma))|^2=\delta_{\mathrm{tm}}(\gamma)^2/D_n(\gamma)^2</rh-m>,
+yielding <rh-m>(x'D_n(\gamma))^2\le\Delta_{\mathrm{lk}}^2(y,v)\,\delta_{\mathrm{tm}}(\gamma)^2</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-linkpairingfwd" data-label="prop:linkpairingfwd"><p class="rhm-statement-head"><strong>Proposition 10.25</strong> <span class="rhm-statement-title">(Link pairing and discriminant gain)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified, <rh-m>S</rh-m> a filling datum over <rh-m>E</rh-m>, <rh-m>j\in\{0,\dots,n\}</rh-m>,
+<rh-m>c,c'\in\mathrm{Cl}</rh-m>, <rh-m>s\in\sG_{\mathrm r}</rh-m>, and <rh-m>\gamma\in\cT(c,s,c')</rh-m> with <rh-m>\mathrm{Lv}_j(\gamma)</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Non-vanishing indices:</em> With <rh-m>k=k_{c,c'}(\gamma)</rh-m>, <rh-m>i_j(k)\ge1</rh-m>, <rh-m>\mathfrak{d}(k)\ge1</rh-m>,
+  and <rh-m>\mathsf{g}_j^*(c,c',\gamma)&gt;0</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Common-link positivity and orthogonal link split:</em> If <rh-m>s</rh-m> agrees and fixes norm
+  at least <rh-m>x</rh-m>, then for any <rh-m>\gamma'\in G(E)</rh-m>, setting <rh-m>L:=\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')</rh-m>
+  and <rh-m>i:=k+1-\dim_E L</rh-m>: we have <rh-m>d_c(T^\circ(\gamma,\gamma'))&gt;0</rh-m>,
+  <rh-m>o_c(k,1,T^\circ(\gamma,\gamma'))\ge1</rh-m>, <rh-m>k\le\dim_E T^\circ(\gamma,\gamma')+i+(j-\varrho)_+</rh-m>,
+  and <rh-m>i=0\implies L=\mathrm{lk}(\gamma)</rh-m>; moreover some basis <rh-m>m</rh-m> of <rh-m>L</rh-m>, complement
+  <rh-m>y\in M_{(V_\varrho\oplus V_\varrho)\times i}(E)</rh-m> (<rh-m>\Span_{\mathrm c}(m\mid y)=\mathrm{lk}(\gamma)</rh-m>,
+  <rh-m>\Span_{\mathrm c}(y)\cap L=\{0\}</rh-m>), <rh-m>v\in\GL_i(\Af)</rh-m>, and adelic <rh-m>z</rh-m> satisfy
+  <rh-m>\mathrm{IL}_{c,\gamma}(m_fz+y_fv)</rh-m> and
+  <rh-m>(\mathfrak{p}_{c,c'}(\gamma,\gamma')\,x')^2\Delta_{\mathrm{lk}}^2(y,v)\le\mathsf{g}_j^*(c,c',\gamma)^2</rh-m>,
+  where <rh-m>x'=x</rh-m> if <rh-m>j=n,i=0</rh-m> and <rh-m>x'=1</rh-m> otherwise.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Discriminant gain:</em> If in addition <rh-m>s</rh-m> agrees, fixes norm at least <rh-m>x</rh-m>, and
+  <rh-m>\gamma'\in\cT(c,s,c')</rh-m> has level <rh-m>j</rh-m>, then some <rh-m>i\in\N</rh-m> satisfies
+  <rh-m>k\le\dim_E T^\circ(\gamma,\gamma')+i+(j-\varrho)_+</rh-m>, <rh-m>i=0\implies\mathrm{lk}(\gamma)=\mathrm{lk}(\gamma')</rh-m>,
+  and
+  <rh-d>\mathfrak{p}_{c,c'}(\gamma,\gamma')\,\mathfrak{p}_{c,c'}(\gamma',\gamma)\cdot(x')^2
+  \le\Big(\frac{2}{g}\Big)^{2if}\mathsf{g}_j^*(c,c',\gamma)\,\mathsf{g}_j^*(c,c',\gamma'),</rh-d>
+  where <rh-m>x'=x</rh-m> if <rh-m>j=n,i=0</rh-m> and <rh-m>x'=1</rh-m> otherwise.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:linkpairingfwd"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Immediate from Lemma <a class="rhm-ref" data-ref="lem:fill-linklifts" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-linklifts" title="Lemma 10.23: Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector">10.23</a>(b) and <rh-m>D_j(\gamma)&gt;0</rh-m>.</p>
+<p>(b) Let <rh-m>m_0</rh-m> be a basis of <rh-m>L_0:=L\cap\ker L_z(T_{\mathrm r})</rh-m> with first <rh-m>X_0</rh-m>-block <rh-m>p</rh-m>
+(<rh-m>\Span_{\mathrm c}(p)=T^\circ(\gamma,\gamma')</rh-m>). Since <rh-m>m_0\in\ker L_z</rh-m> and <rh-m>m_0^*Q_{\mathrm{lk}}m_0=0</rh-m>,
+<rh-m>m_0^*Q_1m_0=p^*p</rh-m> (invertible, so <rh-m>\dim_E L_0=\dim_E T^\circ</rh-m>). Applying
+Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(a) twice for <rh-m>Q_1</rh-m> extends <rh-m>m_0</rh-m> orthogonally to a basis
+<rh-m>m=(m_0\mid u)</rh-m> of <rh-m>L</rh-m> (<rh-m>u</rh-m> of size <rh-m>r_0</rh-m>) and to <rh-m>(m\mid y)</rh-m> of <rh-m>\mathrm{lk}(\gamma)</rh-m> (<rh-m>y</rh-m> of
+size <rh-m>i=k+1-\dim_E L</rh-m>). Lemma <a class="rhm-ref" data-ref="lem:fill-linklifts" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-linklifts" title="Lemma 10.23: Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector">10.23</a>(b) gives <rh-m>f</rh-m> with
+<rh-m>\mathrm{IL}_{c,\gamma}((m\mid y)_ff)</rh-m> and <rh-m>\Delta_{\mathrm{lk}}^2((m\mid y),f)w^2\le D_j(\gamma)^2</rh-m>
+(<rh-m>w=i_j(k)i_j(k^{-1})\mathfrak{d}(k)\ne0</rh-m>), which Lemma <a class="rhm-ref" data-ref="lem:fill-linklifts" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-linklifts" title="Lemma 10.23: Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector">10.23</a>(c) splits twice
+into <rh-m>(a,g_0,v,z_0,z)</rh-m> with <rh-m>\mathrm{IL}_{c,\gamma}((m_0)_fa)</rh-m>,
+<rh-m>\mathrm{IL}_{c,\gamma}((m_0)_fz_0+u_fg_0)</rh-m>, <rh-m>\mathrm{IL}_{c,\gamma}(m_fz+y_fv)</rh-m>, and
+<span class="rhm-anchor" id="eq-fill-lp-split"></span><rh-d>\tag{10.12}
+\Delta_{\mathrm{lk}}^2(m_0,a)\,\Delta_{\mathrm{lk}}^2(u,g_0)\,\Delta_{\mathrm{lk}}^2(y,v)\,w^2\le D_j(\gamma)^2.</rh-d>
+For the first factor, the lift <rh-m>n_1</rh-m> of <rh-m>(m_0)_fa</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:fill-linklifts" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-linklifts" title="Lemma 10.23: Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector">10.23</a>(c)) has
+<rh-m>V_\varrho</rh-m>-block <rh-m>x_cp_fa</rh-m> (integral) and satisfies <rh-m>F_{\mathrm m}(k)^*T_{\mathrm l}x_cp_fa=Z(k)_{&lt;\varrho}^*(-(n_1)_e)</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(c)), so Lemma <a class="rhm-ref" data-ref="lem:fill-gramlink" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#lem-fill-gramlink" title="Lemma 10.6: Kernel extension, sublattice index bound, and link properties">10.6</a>(b) gives <rh-m>d_c(T^\circ)&gt;0</rh-m>,
+<rh-m>o_c(k,1,T^\circ)\ge1</rh-m>, and <rh-m>(d_c(T^\circ)o_c(k,1,T^\circ))^2\le\Delta_{\mathrm{lk}}^2(m_0,a)</rh-m>.
+For the second factor, <rh-m>L_z(T_{\mathrm r})u</rh-m> is left-invertible and
+<rh-m>L_z((m_0)_fz_0+u_fg_0)=(L_zu)_fg_0</rh-m>; Lemma <a class="rhm-ref" data-ref="lem:fill-zblock" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#lem-fill-zblock" title="Lemma 10.24: z-block discriminant lower bound">10.24</a> gives <rh-m>r_0\le 1+(j-\varrho)_+</rh-m>
+(hence <rh-m>k=\dim L_0+r_0+i-1\le\dim_E T^\circ+i+(j-\varrho)_+</rh-m>) and
+<rh-m>(x'D_j(\gamma))^2\le\Delta_{\mathrm{lk}}^2(u,g_0)\max(\delta_{\mathrm{tm}}(\gamma),N^fD_j(\gamma))^2</rh-m>.
+Multiplying into <a class="rhm-ref" data-ref="eq:fill-lp-split" href="/riemann-hypothesis/reader/10-8-link-pairing-and-discriminant-gain#eq-fill-lp-split" title="(10.12)">(10.12)</a> and dividing by <rh-m>(D_j(\gamma)i_j(k)i_j(k^{-1}))^2&gt;0</rh-m>
+gives (b).</p>
+<p>(c) Apply (b) to <rh-m>(\gamma,\gamma')</rh-m> and <rh-m>(\gamma',\gamma)</rh-m>, getting the same <rh-m>i</rh-m> and complements
+<rh-m>(m,y,v,z)</rh-m>, <rh-m>(m',y',v',z')</rh-m>. With <rh-m>Q:=\diag(2\cdot1_\kappa,-2,-2\cdot1_\kappa,2)</rh-m> we have
+<rh-m>Q_1Q=Q_{\mathrm{lk}}</rh-m> and <rh-m>Q^*Q_{\mathrm{lk}}=4Q_1</rh-m>, so
+<rh-m>|\Nm_{E/\Q}\det((Qy')^*Q_1(Qy'))|=2^{4if}|\Nm_{E/\Q}\det((y')^*Q_1y')|</rh-m>. Check the hypotheses of
+Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(a) for <rh-m>(g^{-1}y,Qy',v,v')</rh-m> with <rh-m>Q_1</rh-m>:
+(1) if <rh-m>y^*Q_{\mathrm{lk}}y't=0</rh-m>, then <rh-m>y't\in\mathrm{lk}(\gamma')</rh-m> is <rh-m>Q_{\mathrm{lk}}</rh-m>-orthogonal
+to <rh-m>\mathrm{lk}(\gamma)=\Span_{\mathrm c}(m\mid y)</rh-m>, so the Lagrangian property places
+<rh-m>y't\in L</rh-m> and forces <rh-m>t=0</rh-m>, giving <rh-m>\det(g^{-1}y^*Q_{\mathrm{lk}}y')\ne0</rh-m>;
+(2) letting <rh-m>n,n'</rh-m> be the integral lifts of <rh-m>M=m_fz+y_fv</rh-m>, <rh-m>M'=m'_fz'+y'_fv'</rh-m>, <rh-m>Q_{\mathrm{lk}}</rh-m>-orthogonality
+of <rh-m>L</rh-m> and Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(b) (<rh-m>a_0=c_0=1</rh-m>) give
+<rh-m>v^*(g^{-1}y^*Q_{\mathrm{lk}}y')_fv'=-n^*J_{\mathrm l}(g^{-1}(k_{c,c'}(\gamma)k_{c,c'}(\gamma')^{-1}-1))n'</rh-m>,
+which is integral since <rh-m>k_{c,c'}(\gamma)k_{c,c'}(\gamma')^{-1}\in K(g)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c)),
+so its determinant has <rh-m>\mathrm{ind}\ge1</rh-m>. Lemma <a class="rhm-ref" data-ref="lem:fill-linkgeom" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-linkgeom" title="Lemma 10.9: Liouville Gram inequality and link identities">10.9</a>(a) therefore yields
+<rh-m>1\le(2/g)^{4if}\Delta_{\mathrm{lk}}^2(y,v)\Delta_{\mathrm{lk}}^2(y',v')</rh-m>; multiplying by the two
+inequalities of (b) and taking square roots proves (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

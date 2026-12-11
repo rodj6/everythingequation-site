@@ -1,0 +1,134 @@
+<div class="rhm-statement rhm-definition" id="def-ch6-weil" data-label="def:ch6-weil"><p class="rhm-statement-head"><strong>Definition 6.1</strong> <span class="rhm-statement-title">(Characters, Weil projections, named operators, vacuum data, and <rh-m>\Delta_f</rh-m>)</span></p><div class="rhm-statement-body"><p>Retain the ambient CM field <rh-m>E</rh-m> and Weil data <rh-m>(j_E,\alpha_E,\upsilon)</rh-m> above.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Finite Heisenberg operators and Fock vectors:</em>
+  Set <rh-m>\psi_0(z):=\psi_f(j_E\alpha_E\bar\alpha_E z)</rh-m> on <rh-m>\A_{E,f}</rh-m> (so <rh-m>\Ohat_E</rh-m> is self-dual for <rh-m>\psi_0</rh-m>),
+  <rh-m>\mathrm{sc}_0(x):=\psi_0(\frac{c_0}{2}x^{\mathsf{H}}x)</rh-m>, <rh-m>\mathrm{fv}(x):=(0,\alpha_E x)\in\A_E^n</rh-m>, and
+  <rh-m>\mathrm{fc}(y):=\alpha_E^{-1}y_f</rh-m> (<rh-m>x\in\A_{E,f}^n</rh-m>). On the Weil representation space <rh-m>\cS(V)</rh-m> (finite
+  part <rh-m>\cW_f(V):=\Span_\C\{\varrho_f(x)\mathrm{vac}:x\in\A_{E,f}^n\}</rh-m>), define the finite Heisenberg
+  operator <rh-m>\varrho_f(x):=\mathrm{sc}_0(x)\,\varrho(\mathrm{fv}(x))</rh-m>. For a polynomial <rh-m>P\in\C[X_\iota]</rh-m>
+  and signs <rh-m>\varepsilon\colon\iota\to\{\pm1\}</rh-m>, write <rh-m>v_{\varepsilon,P}(x):=P(\zeta_\varepsilon(x))e^{-\|x\|_2^2/2}</rh-m>
+  in Bargmann–Fock space (where <rh-m>\zeta_\varepsilon(x)_i=\bar x_i</rh-m> if <rh-m>\varepsilon_i=1</rh-m> and <rh-m>x_i</rh-m> if <rh-m>\varepsilon_i=-1</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Automorphic characters and dual-pair Weil action:</em>
+  Let <rh-m>\mathcal{X}_{\mathrm{aut}}(E)</rh-m> be the group of continuous characters of <rh-m>\U(1)(\A_E)/\U(1)(E)</rh-m>.
+  For <rh-m>a,b\in\mathcal{X}_{\mathrm{aut}}(E)</rh-m>, <rh-m>k\in\N</rh-m>, and a finite set <rh-m>n</rh-m>, define:
+  <rh-d>\begin{aligned}a^{\mathrm{BC}}(x)&amp;:=a(x/\bar x), &amp;
+  \chi_{a,k}(x)&amp;:=a^{\mathrm{BC}}(x)\,\upsilon(x)^{-k} \quad (x\in\A_E^\times),\\
+  a^{[n]}&amp;:=a\,\upsilon_{\U(1)}^{\lfloor|n|/2\rfloor}\in\mathcal{X}_{\mathrm{aut}}(E), &amp;
+  \chi^{\mathrm{pr}}_{a,b}(g,h)&amp;:=a(\det h)\,b(\det g)^{-1}.\end{aligned}</rh-d>
+  For Hermitian spaces <rh-m>S,T</rh-m>, let <rh-m>\mathrm{on}(g,h)\in G(\Hom(S,T))</rh-m> act on matrices by <rh-m>X\mapsto hXg^{-1}</rh-m>,
+  and define the pair-Weil action <rh-m>\omega_{a,b}(g,h):=\chi^{\mathrm{pr}}_{a,b}(g,h)\,\omega_{\Hom(S,T)}(\mathrm{on}(g,h))</rh-m>
+  on <rh-m>\cS(\Hom(S,T))</rh-m> (finite restriction <rh-m>\omega_{a,b,f}</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Vacuum projections, named operators, and vacuum data:</em>
+  For <rh-m>S\subset\Omega_{E,f}</rh-m>, set <rh-m>I_S(n):=\{x\in\A_{E,f}^n:\mathbf{1}_S x_i\in\Ohat_E\;\forall i\}</rh-m> and
+  define the vacuum projection <rh-m>\pr_S:=\int_{\Ohat_E^n}\varrho_f(\mathbf{1}_{S\cup\bar S}y)\,dy</rh-m> on <rh-m>\cS(V)</rh-m>
+  (normalised Haar measure on <rh-m>\Ohat_E^n</rh-m>; <rh-m>\pr_{\mathrm{all}}:=\pr_{\Omega_{E,f}}</rh-m>). For conjugate-disjoint
+  <rh-m>S\subset\Omega_{E,f}</rh-m> (<rh-m>S\cap\bar S=\emptyset</rh-m>) and a Schwartz–Bruhat function <rh-m>\Psi</rh-m> on <rh-m>\A_{E,f}^n</rh-m>
+  supported on <rh-m>S</rh-m>-coordinates, define the <em>named operator</em>
+  <rh-m>\mathrm{nm}_S(\Psi):=\sum_y c_y\,\varrho(\mathrm{fv}(\mathbf{1}_{S\cup\bar S}y))\circ\pr_S</rh-m>
+  where the finite coefficients <rh-m>c_y</rh-m> invert the Schrödinger action
+  <rh-m>\sum_y c_y\,\psi_0(\frac12 y^{\mathsf{H}}\mathbf{1}_S(2x+y))\mathbf{1}_{I_S(n)}(x+y)=\Psi(x)</rh-m>
+  (unique on <rh-m>\pr_S\cS(V)</rh-m> since the Schrödinger model intertwines <rh-m>\varrho(\mathrm{fv}(\mathbf{1}_{S\cup\bar S}y))</rh-m>
+  with that translation-phase formula). For a split modulus <rh-m>\fm</rh-m> with place set <rh-m>S_{\fm}</rh-m> and
+  <rh-m>\Psi\colon M_{n'\times n}(\cO_E/\fm)\to\C</rh-m>, define its <em>vacuum datum</em>
+  <rh-m>\mathrm{vac}_{S,T}(\fm,\Psi):=\mathrm{nm}_{S_{\fm}}(\tilde\Psi_{\fm})\mathrm{vac}\in\cW_f(\Hom(S,T))</rh-m>,
+  where <rh-m>\tilde\Psi_{\fm}(x):=\Psi(x\bmod\fm)</rh-m> for <rh-m>x\in I_{S_{\fm}}</rh-m> and <rh-m>0</rh-m> otherwise.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Local finite Weil multiplier <rh-m>\Delta_f</rh-m>:</em>
+  Set <rh-m>\chi_{\mathrm{fin}}(x):=\upsilon_f(x)|x|_f^{-1/2}</rh-m> on <rh-m>\A_{E,f}^\times</rh-m>. For <rh-m>g\in\GL_n(\A_{E,f})</rh-m>,
+  set <rh-m>L_g:=\Ohat_E^n\cap g^{-1}\Ohat_E^n</rh-m>, choose <rh-m>u\in\GL_n(\A_{E,f})</rh-m> with <rh-m>u\Ohat_E^n=L_g</rh-m> (equivalently
+  <rh-m>u,gu\in M_n(\Ohat_E)</rh-m> and <rh-m>u^{-1}=l+mg</rh-m> for <rh-m>l,m\in M_n(\Ohat_E)</rh-m>), and define
+  <rh-d>\Delta_f(g):=\chi_{\mathrm{fin}}(\det u)=\upsilon_f(\det u)\,|\det u|_f^{-1/2}
+  =\prod_{w\in\Omega_{E,f}}\big(\upsilon(\varpi_w)\sqrt{q_w}\big)^{\ord_w(\det u_w)}\in\C^\times.</rh-d>
+  For <rh-m>g\in\U(I_n)(\A_{E,f})</rh-m> the finite Weil operator is <em>defined</em> from <rh-m>\Delta_f</rh-m> by
+  <rh-m>\omega_f(g)v:=\Delta_f(g)\int_{\A_{E,f}^n}\langle\varrho_f(y)\mathrm{vac},v\rangle\varrho_f(gy)\mathrm{vac}\,dy</rh-m>;
+  Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(a)(v) proves that <rh-m>\omega_f</rh-m> is a unitary
+  representation and that the combined adelic Weil action <rh-m>\omega_V:=\omega_0\otimes\omega_f</rh-m>
+  preserves rational theta functionals. For stably unramified <rh-m>E</rh-m> every place <rh-m>w=\bar w</rh-m> is odd
+  with <rh-m>\upsilon(\varpi_w)=-1</rh-m>, so there the factor is <rh-m>(-\sqrt{q_w})^{\ord_w(\det u_w)}</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Algebraic forms, class sums, and frame Gram matrices:</em>
+  For definite <rh-m>I_n</rh-m> and dominant weight <rh-m>(\kappa,e)</rh-m>, write <rh-m>I_{\mathrm{W}}(n,\kappa)</rh-m> for the Weyl
+  tableau index set, <rh-m>\mathcal{A}^{\mathrm{alg}}(n;\kappa,e)</rh-m> for smooth algebraic forms
+  <rh-m>\varphi\colon G_f(E,n)\to\C^{I_{\mathrm{W}}(n,\kappa)}</rh-m> with <rh-m>\varphi(\gamma g)=\rho^*_{\kappa,e}(\gamma)\varphi(g)</rh-m>
+  (<rh-m>\gamma\in\U(I_n)(E)</rh-m>, conjugate Weyl representation <rh-m>\rho^*_{\kappa,e}</rh-m> acting via <rh-m>\Phi_\tau(\bar\gamma)</rh-m>),
+  <rh-m>\tau_{n,\kappa,e}</rh-m> for right translation, <rh-m>\mathcal{A}(K,\chi;\kappa,e)\le\mathcal{A}^{\mathrm{alg}}(n;\kappa,e)</rh-m>
+  for <rh-m>(K,\chi)</rh-m>-isotypic forms (omitting <rh-m>\chi</rh-m> when <rh-m>\chi=1</rh-m>), <rh-m>\mathrm{Cl}(K):=\Gamma_f\backslash G_f/K</rh-m>,
+  <rh-m>\Sigma_K(f):=\sum_{c\in\mathrm{Cl}(K)}|\Gamma_f\cap cKc^{-1}|^{-1}f(c)</rh-m>,
+  <rh-m>\mathcal{I}_{\mathrm{cl}}(\Gamma,K,f):=[K:\mathrm{Stab}_r(f)\cap K]^{-1}\Sigma_{\mathrm{Stab}_r(f)\cap K}(f)</rh-m>,
+  <rh-m>\mathrm{wg}_{\kappa,e,\iota}(g,\xi):=\|\rho_{\kappa,e}((\iota\circ\bar\tau)(g^{-1})_\tau)(\iota\circ\xi)\|_\infty</rh-m>
+  (<rh-m>p</rh-m>-adic Weyl gauge), and <rh-m>\mathrm{alg}_l\colon\mathcal{A}^{\mathrm{alg}}(n;\kappa,e)\xrightarrow{\sim}\mathcal{F}(I_n,l)</rh-m>
+  (inverse <rh-m>\mathrm{alg}_l^{-1}</rh-m>) for the archimedean matrix-coefficient isomorphism (§<a class="rhm-ref" data-ref="sub:aux-pairs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions" title="Stacked determinants, auxiliary pairs, and algebraic-part definitions">11.5</a>).
+  Recall from §<a class="rhm-ref" data-ref="sec:filling" href="/riemann-hypothesis/reader/10-global-sieve-poincar-series-moments-and-proof-of-theorem-b" title="Global sieve, Poincaré series, moments, and proof of Theorem B">10</a> that for a filling system on a frame <rh-m>(f_j)=(e_1,\dots,e_\varrho,z)</rh-m>,
+  its <em>frame Gram matrix</em> at <rh-m>\gamma</rh-m> is <rh-m>Z(\gamma)_{j,l}:=h(f_j,\gamma f_l)</rh-m>.</p></div></li></ul></div></div><div class="rhm-statement rhm-proposition" id="prop-weil-basics" data-label="prop:weil-basics"><p class="rhm-statement-head"><strong>Proposition 6.2</strong> <span class="rhm-statement-title">(Finite Weil multiplier, fixed-line uniqueness, and arrow-product laws)</span></p><div class="rhm-statement-body"><p>Let <rh-m>V,V',V''</rh-m> be Hermitian spaces over <rh-m>E</rh-m> (with <rh-m>E/E^+</rh-m> stably unramified and <rh-m>\varepsilon_0\in\Ohat_E^\times</rh-m>,
+<rh-m>\bar\varepsilon_0\varepsilon_0=-1</rh-m>).</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Local properties of <rh-m>\Delta_f</rh-m> and finite vacuum coset sum:</em>
+  For <rh-m>g\in\U(V)(\A_{E,f})</rh-m>, <rh-m>\Delta_f(g)</rh-m> is independent of <rh-m>u</rh-m>, obeys <rh-m>\Delta_f(k)=1</rh-m> for <rh-m>k\in K_0</rh-m>,
+  <rh-m>\Delta_f(g^{-1})=\overline{\Delta_f(g)}</rh-m>, and <rh-m>I_g:=[\Ohat_E^n:L_g]=|\Delta_f(g)|^2</rh-m>. Moreover,
+  <rh-d>\omega(1,g)\,\mathrm{vac}=\Delta_f(g)\,I_g^{-1}\sum_{y\in\Ohat_E^n/L_g}\varrho_f(gy)\,\mathrm{vac}.</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Uniqueness of the <rh-m>g\Ohat_E^n</rh-m>-fixed line:</em>
+  If <rh-m>f\in\cW_f(V)</rh-m> satisfies <rh-m>\varrho_f(gy)f=f</rh-m> for all <rh-m>y\in\Ohat_E^n</rh-m>, then
+  <rh-m>f=\langle\mathrm{vac},\omega(1,g^{-1})f\rangle\,\omega(1,g)\mathrm{vac}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Arrow-product theta multiplicativity:</em>
+  Let <rh-m>V^-</rh-m> denote <rh-m>V</rh-m> with Gram matrix <rh-m>-J_V</rh-m>, signs <rh-m>-\varepsilon_V</rh-m>, and frame <rh-m>x_{V^-}=\bar u x_V</rh-m> where
+  <rh-m>u=(1,\varepsilon_0\alpha_E/\bar\alpha_E)</rh-m> (<rh-m>u_\infty=1</rh-m> and <rh-m>u_f\bar u_f=\varepsilon_0\bar\varepsilon_0=-1</rh-m>,
+  so <rh-m>x_{V^-,f}^{\mathsf{H}}(-J_V)x_{V^-,f}=I_n</rh-m>). Define the <em>arrow product</em>
+  <rh-m>f_1\diamond f_2:=\mathrm{fl}_{\varepsilon_0}(f_1)\boxtimes f_2\in\cS(\Hom(V',V^-\oplus V''))</rh-m>
+  for <rh-m>f_1\in\cS(\Hom(V,V'))</rh-m> and <rh-m>f_2\in\cS(\Hom(V',V''))</rh-m>, where <rh-m>\mathrm{fl}_{\varepsilon_0}</rh-m> is the
+  unitary coordinate intertwiner induced by the symplectic isomorphism
+  <rh-m>\varphi(x)=u\tilde\varepsilon_{V'}x^{\mathsf{H}}\tilde\varepsilon_V</rh-m>, with
+  <rh-m>\tilde\varepsilon_V:=(\diag(\varepsilon_V),I_n)\in\GL_n(\A_E)</rh-m> denoting the adelic standard form of <rh-m>V</rh-m>
+  (so <rh-m>x_V^{\mathsf{H}}J_V x_V=\tilde\varepsilon_V</rh-m> adelically, and similarly <rh-m>\tilde\varepsilon_{V'}</rh-m>).
+  Then there exists <rh-m>z_0\in S^1</rh-m> (depending only on <rh-m>V,V',\varepsilon_0</rh-m>) such that
+  <rh-m>\theta(f_1\diamond f_2)=z_0\,\theta(f_1)\theta(f_2)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Arrow-product Heisenberg equivariance:</em>
+  For all <rh-m>w\in\Hom(V,V')(\A_E)</rh-m>, <rh-m>w'\in\Hom(V',V'')(\A_E)</rh-m>, <rh-m>f\in\cS(\Hom(V,V'))</rh-m>, and <rh-m>f'\in\cS(\Hom(V',V''))</rh-m>,
+  <rh-m>\varrho((w^*;w'))(f\diamond f')=\varrho(w)f\diamond\varrho(w')f'</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:weil-basics"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) If <rh-m>u_1\Ohat_E^n=u_2\Ohat_E^n=L_g</rh-m>, then <rh-m>u_1^{-1}u_2\in\GL_n(\Ohat_E)</rh-m>, so <rh-m>\det(u_1^{-1}u_2)\in\Ohat_E^\times</rh-m>
+and <rh-m>\chi_{\mathrm{fin}}(\Ohat_E^\times)=1</rh-m> (since <rh-m>\upsilon</rh-m> is unramified on <rh-m>\Ohat_E^\times</rh-m> and
+<rh-m>|\Ohat_E^\times|_f=1</rh-m>), proving well-definedness. For <rh-m>k\in K_0=\U(I_n)(\Ohat_E)</rh-m>, <rh-m>L_k=\Ohat_E^n</rh-m> allows
+<rh-m>u=I_n</rh-m>, giving <rh-m>\Delta_f(k)=1</rh-m>. For <rh-m>g\in\U(I_n)(\A_{E,f})</rh-m> (so <rh-m>g^{\mathsf{H}}=g^{-1}</rh-m>), we have
+<rh-m>L_{g^{-1}}=gL_g=(gu)\Ohat_E^n</rh-m>, so we may take <rh-m>u'=gu</rh-m>. Passing to the <rh-m>\Ohat_E</rh-m>-dual lattice
+<rh-m>L_g^\vee:=\{x\in\A_{E,f}^n:x^{\mathsf{H}}L_g\subset\Ohat_E\}</rh-m> yields
+<rh-m>L_g^\vee=(u^{\mathsf{H}})^{-1}\Ohat_E^n=(\Ohat_E^n)^\vee+(g^{-1}\Ohat_E^n)^\vee=\Ohat_E^n+g^{-1}\Ohat_E^n</rh-m>
+(since <rh-m>g^{\mathsf{H}}=g^{-1}</rh-m> makes <rh-m>g^{-1}\Ohat_E^n</rh-m> self-dual). The split exact sequence of free
+<rh-m>\Ohat_E</rh-m>-modules
+<rh-d>0\longrightarrow L_g\xrightarrow{\;v\mapsto(v,-v)\;}\Ohat_E^n\oplus g^{-1}\Ohat_E^n
+\xrightarrow{\;(v_1,v_2)\mapsto v_1+v_2\;} L_g^\vee\longrightarrow 0</rh-d>
+gives, upon comparing top exterior powers (determinant <rh-m>\Ohat_E</rh-m>-ideals),
+<rh-m>(\det u)\overline{\det u}^{-1}\Ohat_E=(\det g)^{-1}\Ohat_E</rh-m>, i.e. <rh-m>\det(gu)\in\overline{\det u}\,\Ohat_E^\times</rh-m>.
+Since <rh-m>|\bar x|_f=|x|_f</rh-m> and <rh-m>\upsilon_f(\bar x)=\upsilon_f(x)^{-1}=\overline{\upsilon_f(x)}</rh-m> on <rh-m>\A_{E,f}^\times</rh-m>,
+it follows that <rh-m>|\det(gu)|_f=|\det u|_f</rh-m> and <rh-m>\upsilon_f(\det(gu))=\overline{\upsilon_f(\det u)}</rh-m>, whence
+<rh-m>\Delta_f(g^{-1})=\chi_{\mathrm{fin}}(\det(gu))=\overline{\Delta_f(g)}</rh-m>. Furthermore
+<rh-m>I_g=[\Ohat_E^n:u\Ohat_E^n]=|\det u|_f^{-1}=|\Delta_f(g)|^2</rh-m> because <rh-m>|\upsilon_f(\det u)|=1</rh-m>.
+Let <rh-m>\pr_\infty</rh-m> be orthogonal projection onto the archimedean vacuum line <rh-m>\C\cdot\mathrm{vac}_\infty</rh-m>.
+Because <rh-m>\omega(1,g^{-1})</rh-m> acts trivially at <rh-m>\infty</rh-m>, it commutes with <rh-m>\pr_\infty</rh-m>, and
+<rh-m>\pr_\infty\pr_{\mathrm{all}}h=\langle\mathrm{vac},h\rangle\mathrm{vac}</rh-m> for all <rh-m>h\in\cS(V)</rh-m>.
+Directly from the defining formula
+<rh-m>\omega_f(g)v=\Delta_f(g)\int_{\A_{E,f}^n}\langle\varrho_f(y)\mathrm{vac},v\rangle\varrho_f(gy)\mathrm{vac}\,dy</rh-m>
+of Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(a)(v) (which takes no matrix coefficient as input, so
+there is no cycle with that proposition), <rh-m>\langle\varrho_f(y)\mathrm{vac},\mathrm{vac}\rangle=\mathbf{1}_{\Ohat_E^n}(y)</rh-m>,
+and the triviality of <rh-m>\omega(1,g)</rh-m> at <rh-m>\infty</rh-m>, we obtain
+<rh-d>\omega(1,g)\,\mathrm{vac}=\Delta_f(g)\int_{\Ohat_E^n}\varrho_f(gy)\,\mathrm{vac}\,dy.</rh-d>
+For any <rh-m>z\in L_g</rh-m>, both <rh-m>gz\in\Ohat_E^n</rh-m> and <rh-m>\langle gz,gy\rangle=\langle z,y\rangle\in\Ohat_E</rh-m> (by unitarity of <rh-m>g</rh-m>);
+since <rh-m>\bar c_0\in\cO_E</rh-m>, <rh-m>\psi_0(\bar c_0\langle gz,gy\rangle)=1</rh-m> and <rh-m>\varrho_f(gz)\mathrm{vac}=\mathrm{vac}</rh-m>, so
+<rh-m>\varrho_f(gy+gz)\mathrm{vac}=\psi_0(\bar c_0\langle gz,gy\rangle)^{-1}\varrho_f(gy)\varrho_f(gz)\mathrm{vac}=\varrho_f(gy)\mathrm{vac}</rh-m>.
+Splitting the integral over the <rh-m>I_g</rh-m> cosets of <rh-m>L_g</rh-m> in <rh-m>\Ohat_E^n</rh-m> (each of Haar measure <rh-m>I_g^{-1}</rh-m>) proves (a).</p>
+<p>(b) Put <rh-m>f':=\omega(1,g^{-1})f\in\cW_f(V)</rh-m> (so <rh-m>\pr_\infty f'=f'</rh-m>). For every <rh-m>y\in\Ohat_E^n</rh-m>,
+<rh-m>\varrho_f(y)f'=\omega(1,g^{-1})\varrho_f(gy)f=\omega(1,g^{-1})f=f'</rh-m>; integrating over <rh-m>\Ohat_E^n</rh-m> yields
+<rh-m>\pr_{\mathrm{all}}f'=f'</rh-m>. Hence <rh-m>f'=\pr_\infty\pr_{\mathrm{all}}f'=\langle\mathrm{vac},f'\rangle\mathrm{vac}</rh-m>,
+and applying <rh-m>\omega(1,g)</rh-m> gives <rh-m>f=\langle\mathrm{vac},\omega(1,g^{-1})f\rangle\,\omega(1,g)\mathrm{vac}</rh-m>.</p>
+<p>(c) On the orthogonal direct sum <rh-m>W:=\Hom(V',V^-\oplus V'')\cong\Hom(V',V^-)\oplus\Hom(V',V'')=:W_1\oplus W_2</rh-m>
+(equipped with the direct-sum frame and tensor-normalised theta functional,
+Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(b)), the defining rational-lattice sum over
+<rh-m>W(E)=W_1(E)\oplus W_2(E)</rh-m> factors term-by-term on pure Schwartz–Bruhat/Fock tensors <rh-m>h_1\boxtimes h_2</rh-m>
+(equivalently, via the polarised theta–Poisson sum
+<rh-m>\theta_W(h_1\boxtimes h_2)\overline{\theta_W(h'_1\boxtimes h'_2)}=\sum_{(\gamma_1,\gamma_2)\in W_1(E)\oplus W_2(E)}\langle h'_1,\varrho(\gamma_1)h_1\rangle\langle h'_2,\varrho(\gamma_2)h_2\rangle</rh-m>
+of Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(c) and tensor normalisation), giving
+<rh-m>\theta(h_1\boxtimes h_2)=\theta(h_1)\theta(h_2)</rh-m> on pure tensors and hence on all of <rh-m>\cS</rh-m> by continuity.
+Next, a direct check using <rh-m>x_{V^-}=\bar u x_V</rh-m> shows that <rh-m>\varphi</rh-m> maps rational frame coordinates
+<rh-m>x_{V^-}^{-1}N x_{V'}</rh-m> bijectively to rational frame coordinates <rh-m>x_{V'}^{-1}(J_{V'}^{-1}N^{\mathsf{H}}J_V)x_V</rh-m>
+while preserving the symplectic pairing; hence <rh-m>\theta_{\Hom(V',V^-)}\circ\mathrm{fl}_{\varepsilon_0}</rh-m> satisfies
+the theta-functional axioms on <rh-m>\Hom(V,V')</rh-m>. By uniqueness of the theta functional up to a unit scalar <a class="rhm-lib" data-ref="lib:B11.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B11-2" title="(B11.2): Classical">(B11.2)</a>,
+there exists <rh-m>z_0\in S^1</rh-m> (depending only on <rh-m>V,V',\varepsilon_0</rh-m>) with
+<rh-m>\theta_{\Hom(V',V^-)}(\mathrm{fl}_{\varepsilon_0}(f_1))=z_0\,\theta_{\Hom(V,V')}(f_1)</rh-m>, giving
+<rh-m>\theta(f_1\diamond f_2)=\theta(\mathrm{fl}_{\varepsilon_0}(f_1))\theta(f_2)=z_0\,\theta(f_1)\theta(f_2)</rh-m>.</p>
+<p>(d) In frame coordinates of <rh-m>\Hom(V',V^-\oplus V'')</rh-m>, <rh-m>(w^*;w')</rh-m> corresponds to
+<rh-m>(y_1,y_2)=(x_{V^-}^{-1}w^*x_{V'},\,x_{V''}^{-1}w'x_{V'})</rh-m>. By box-product factorisation of <rh-m>\varrho</rh-m> and
+the intertwining <rh-m>\varrho(y_1)\mathrm{fl}_{\varepsilon_0}(f)=\mathrm{fl}_{\varepsilon_0}(\varrho(\varphi(y_1))f)</rh-m>,
+<rh-m>\varrho((w^*;w'))(f\diamond f')=\mathrm{fl}_{\varepsilon_0}(\varrho(\varphi(y_1))f)\boxtimes\varrho(y_2)f'</rh-m>.
+Since <rh-m>x_{V^-}=\bar u x_V</rh-m>, we have <rh-m>x_{V^-}^{-1}=\bar u^{-1}x_V^{-1}</rh-m> and therefore
+<rh-m>(x_{V^-}^{-1})^{\mathsf{H}}=\overline{\bar u^{-1}}(x_V^{-1})^{\mathsf{H}}=u^{-1}(x_V^{-1})^{\mathsf{H}}</rh-m>;
+substituting <rh-m>w^*=J_V^{-1}w^{\mathsf{H}}J_{V'}</rh-m>, <rh-m>x_{V'}^{\mathsf{H}}J_{V'}=\tilde\varepsilon_{V'}x_{V'}^{-1}</rh-m>, and
+<rh-m>J_V^{-1}(x_V^{-1})^{\mathsf{H}}=x_V\tilde\varepsilon_V</rh-m> (since <rh-m>\tilde\varepsilon_V^2=I</rh-m>, <rh-m>\tilde\varepsilon_{V'}^2=I</rh-m>) yields
+<rh-d>\varphi(y_1)=u\tilde\varepsilon_{V'}(x_{V^-}^{-1}J_V^{-1}w^{\mathsf{H}}J_{V'}x_{V'})^{\mathsf{H}}\tilde\varepsilon_V
+=u u^{-1}\,\tilde\varepsilon_{V'}^2\,x_{V'}^{-1}w x_V\,\tilde\varepsilon_V^2
+=x_{V'}^{-1}w x_V,</rh-d>
+which is the frame coordinate of <rh-m>w</rh-m> in <rh-m>\Hom(V,V')</rh-m>. Hence
+<rh-m>\varrho((w^*;w'))(f\diamond f')=\varrho(w)f\diamond\varrho(w')f'</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

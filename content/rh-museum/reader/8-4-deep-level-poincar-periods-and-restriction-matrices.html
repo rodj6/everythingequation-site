@@ -1,0 +1,109 @@
+<div class="rhm-statement rhm-proposition" id="prop-ds-poinc" data-label="prop:ds-poinc"><p class="rhm-statement-head"><strong>Proposition 8.5</strong> <span class="rhm-statement-title">(Deep-level Poincaré period)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be a stably unramified CM field with <rh-m>f</rh-m> infinite places (<rh-m>\Phi_w\colon E\hookrightarrow\C</rh-m>),
+<rh-m>V</rh-m> a Hermitian space over <rh-m>E</rh-m> of signature <rh-m>s\colon n\to\{\pm1\}</rh-m>, <rh-m>Z=V\oplus\langle1\rangle</rh-m> on
+<rh-m>n_+=n\sqcup\{\star\}</rh-m> (<rh-m>s_+=s\oplus1</rh-m>), and <rh-m>j\colon\U(V)(\A_E)\hookrightarrow\U(Z)(\A_E)</rh-m>,
+<rh-m>h\mapsto h\oplus1</rh-m>. Let <rh-m>F\colon\U(V)(\A_E)\to\C</rh-m> be automorphic (continuous, left
+<rh-m>\Gamma_V</rh-m>-invariant, right <rh-m>K_V(a)</rh-m>-invariant) with <rh-m>\sup|F|\le S</rh-m> and <rh-m>a\in\cO_E\smallsetminus\{0\}</rh-m>
+satisfying <rh-m>|\Phi_w(a)|\ge R\ge0</rh-m> (<rh-m>\forall w</rh-m>). Let <rh-m>A\in\N</rh-m>, <rh-m>d\in\R</rh-m>, <rh-m>x\in\U(V)(\A_E)</rh-m>,
+<rh-m>\alpha,\omega\in\U(Z)(E_\infty)</rh-m>, and <rh-m>l_w\in\Z^{n_+}</rh-m> satisfy:
+(a) <rh-m>2f(|n|+1)+2\le A</rh-m>, <rh-m>8(|n|+1)^2&lt;A</rh-m>, and each <rh-m>l_w</rh-m> has large gap <rh-m>2A</rh-m>;
+(b) <rh-m>d\ge\max(f,10)</rh-m> and <rh-m>d^2\le R\,\lambda_1(V_x)</rh-m>, where <rh-m>V_x:=V\cdot x</rh-m> (the right <rh-m>x</rh-m>-translate of the framed space <rh-m>V</rh-m>, multiplying its finite and archimedean frames on the right by <rh-m>x</rh-m>) and
+<rh-m>\lambda_1\in(0,1]</rh-m> is its capped first minimum.
+Put <rh-m>\varphi(g_\infty)=\prod_w\overline{\psi_{l_w}(\alpha_w^{-1}g_w\omega_w)}</rh-m>,
+<rh-m>\psi_g(r)=\varphi(g(r\oplus1))</rh-m>, <rh-m>v=\Vol(K_V(a))</rh-m>, <rh-m>X(\gamma,h)=j(x)^{-1}\gamma j(h)</rh-m>,
+<rh-m>K(\gamma,h)=\varphi(X(\gamma,h)_\infty)1_{K_Z(a)}(X(\gamma,h)_f)</rh-m>, and
+<rh-m>L=\prod_w\Bigl((2\|\alpha_w\|_{\mathrm{op}}^2\|\omega_w\|_{\mathrm{op}}^2)^A\cdot16^A\Vol\{r\in\U(J_s):\|r-1\|_{\mathrm{op}}\le1\}\Bigr)</rh-m>.
+Then <rh-m>\psi_1\in L^1(\U(V)(E_\infty))</rh-m>, <rh-m>\sum_{\gamma\in\Gamma_Z}K(\gamma,h)</rh-m> converges absolutely
+for almost every <rh-m>h\in\Gamma_V\backslash\U(V)(\A_E)</rh-m>, and
+<rh-d>\Big|\int_{\Gamma_V\backslash\U(V)(\A_E)}\Big(\sum_{\gamma\in\Gamma_Z}K(\gamma,h)\Big)F(h)\,dh
+-v\int_{\U(V)(E_\infty)}\psi_1(r)\,F\big(x(r,1)\big)\,dr\Big|
+\le\frac{10vLS}{d}.</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:ds-poinc"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1 (decay of <rh-m>\psi_g</rh-m>).</em> Let <rh-m>g\in\U(Z)(E_\infty)</rh-m> and <rh-m>t&gt;0</rh-m> satisfy
+<rh-m>\prod_w\|g_w(r_w\oplus1)\|_{\mathrm{op}}\ge t</rh-m> (<rh-m>\forall r\in\U(V)(E_\infty)</rh-m>). Since <rh-m>l_w</rh-m> has
+gap <rh-m>\ge2A</rh-m>, (F1)(h) and <rh-m>\|\alpha_w^{-1}M\omega_w\|_{\mathrm{op}}\ge\|\alpha_w\|_{\mathrm{op}}^{-1}\|\omega_w\|_{\mathrm{op}}^{-1}\|M\|_{\mathrm{op}}</rh-m>
+give
+<rh-d>|\psi_g(r)|\le\prod_w\Big(\frac{2\|\alpha_w\|_{\mathrm{op}}\|\omega_w\|_{\mathrm{op}}}{\|g_w(r_w\oplus1)\|_{\mathrm{op}}}\Big)^{2A}
+\le t^{-A}\prod_w\big(2\|\alpha_w\|_{\mathrm{op}}^2\|\omega_w\|_{\mathrm{op}}^2\big)^A
+\Big(\frac{2}{\|(r_w^{-1}\oplus1)g_w^{-1}\|_{\mathrm{op}}}\Big)^A.</rh-d>
+As <rh-m>r_w\mapsto r_w\oplus1</rh-m> is proper with <rh-m>\|(r_w\oplus1)-1\|_{\mathrm{op}}=\|r_w-1\|_{\mathrm{op}}</rh-m>,
+<rh-m>A&gt;8(|n|+1)^2</rh-m>, and Haar measure is inversion-invariant, (F3)(b) per place <rh-m>w</rh-m> yields
+<rh-m>\psi_g\in L^1(\U(V)(E_\infty))</rh-m> and <rh-m>\int|\psi_g(r)|\,dr\le Lt^{-A}&lt;\infty</rh-m>. Taking <rh-m>t=1</rh-m>
+(<rh-m>n_+\ne\emptyset\implies\|g_w(r_w\oplus1)\|_{\mathrm{op}}\ge1</rh-m>) gives <rh-m>\psi_g\in L^1</rh-m> (<rh-m>\forall g</rh-m>).</p>
+<p><em>Step 2 (coset separation).</em> Pick countable left coset representatives <rh-m>C\subset\Gamma_Z</rh-m> of
+<rh-m>j(\Gamma_V)\le\Gamma_Z</rh-m> with <rh-m>o:=1\in C</rh-m>, set
+<rh-m>W=\{\gamma\in C:\exists k\in\U(V)(\A_E),\,X(\gamma,k)_f\in K_Z(a)\}</rh-m>, and pick <rh-m>k_\gamma</rh-m> for
+<rh-m>\gamma\in W</rh-m> with <rh-m>k_o=x</rh-m>. Whenever <rh-m>X(u,k)_f\in K_Z(a)</rh-m>, <rh-m>X(u,kh)=X(u,k)j(h)</rh-m> gives
+<span class="rhm-anchor" id="eq-ds-key"></span><rh-d>\tag{8.2}
+K(u,kh)=\psi_{X(u,k)_\infty}(h_\infty)\,1_{K_V(a)}(h_f).</rh-d>
+For <rh-m>\gamma\in\Gamma_Z</rh-m>, let <rh-m>y_\gamma=\gamma_{\mathrm{rat}}e_\star\in E^{n_+}</rh-m>, let
+<rh-m>\iota_\infty(w)\in\C^{f(|n|+1)}</rh-m> denote the archimedean coordinate vector of <rh-m>w</rh-m> in the translated framed space
+<rh-m>Z_x:=Z\cdot j(x)</rh-m>, and set <rh-m>f(\gamma)=\iota_\infty(y_\gamma)</rh-m>. At <rh-m>\gamma=o</rh-m>, <rh-m>y_o=e_\star</rh-m> gives
+<rh-m>\|f(o)\|_2=\sqrt f\le f\le d</rh-m>. For distinct <rh-m>\gamma,\gamma'\in W</rh-m>, put
+<rh-m>w=a^{-1}(y_\gamma-y_{\gamma'})\in E^{n_+}</rh-m> (<rh-m>a\ne0</rh-m>): (i) <rh-m>w\ne0</rh-m> (else <rh-m>(\gamma^{-1}\gamma')_{\mathrm{rat}}e_\star=e_\star</rh-m>,
+so <rh-m>\gamma^{-1}\gamma'\in j(\Gamma_V)</rh-m>); (ii) <rh-m>X(\gamma,k_\gamma)_f,X(\gamma',k_{\gamma'})_f\in K_Z(a)</rh-m>
+forces their <rh-m>\star</rh-m>-columns to satisfy
+<rh-m>j(x)_f^{-1}y_\gamma\equiv j(x)_f^{-1}y_{\gamma'}\equiv e_\star\pmod{a\Ohat_E}</rh-m>
+(as <rh-m>j(k_\gamma)_fe_\star=e_\star</rh-m>), so <rh-m>j(x)_f^{-1}w=a^{-1}(j(x)_f^{-1}y_\gamma-j(x)_f^{-1}y_{\gamma'})\in\Ohat_E^{n_+}</rh-m>
+and <rh-m>w</rh-m> lies in the base lattice of <rh-m>Z_x</rh-m>; (iii) <rh-m>\lambda_1(Z_x)\ge\min(\lambda_1(V_x),\lambda_1(\langle1\rangle))=\lambda_1(V_x)</rh-m>
+gives <rh-m>\|\iota_\infty(w)\|_2\ge\lambda_1(V_x)</rh-m>. Multiplying by <rh-m>a</rh-m> (<rh-m>|\Phi_w(a)|\ge R\ge0</rh-m>) yields
+<rh-m>\|f(\gamma)-f(\gamma')\|_2\ge R\lambda_1(V_x)\ge d^2</rh-m>, hence <rh-m>\|f(\gamma)\|_2\ge d^2-d\ge d^2/2</rh-m>
+for <rh-m>\gamma\in W\smallsetminus\{o\}</rh-m> (<rh-m>d\ge10</rh-m>). Since <rh-m>\dim_\R\C^{f(|n|+1)}=2f(|n|+1)</rh-m> and
+<rh-m>A\ge2f(|n|+1)+2</rh-m>, separated-point packing <a class="rhm-lib" data-ref="lib:B17.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-1" title="(B17.1): New">(B17.1)</a> gives
+<rh-m>\sum_{\gamma\in W\smallsetminus\{o\}}\|f(\gamma)\|_2^{-A}\le(5/(d^2/2))^A=(10/d^2)^A</rh-m>.</p>
+<p><em>Step 3 (unfolding and tail).</em> Since <rh-m>K_V(a)</rh-m> is compact open, <rh-m>v&lt;\infty</rh-m>, and <a class="rhm-ref" data-ref="eq:ds-key" href="/riemann-hypothesis/reader/8-4-deep-level-poincar-periods-and-restriction-matrices#eq-ds-key" title="(8.2)">(8.2)</a>
+with Step 1 makes <rh-m>h\mapsto K(\gamma,h)</rh-m> integrable on <rh-m>\U(V)(\A_E)</rh-m> for each <rh-m>\gamma\in W</rh-m>
+(with <rh-m>\int_{\U(V)(\A_E)}|K(o,h)|\,dh\le vL</rh-m>). For <rh-m>\gamma\in W\smallsetminus\{o\}</rh-m> and
+<rh-m>r\in\U(V)(E_\infty)</rh-m>, <rh-m>\iota_\infty(y_\gamma)=X(\gamma,k_\gamma(r,1))_{\mathrm{mat}}\iota_\infty(y_o)</rh-m>
+gives <rh-m>\|f(\gamma)\|_2\le d\prod_w\|X(\gamma,k_\gamma(r,1))_w\|_{\mathrm{op}}</rh-m>. Translating
+<rh-m>h\mapsto k_\gamma h</rh-m> via <a class="rhm-ref" data-ref="eq:ds-key" href="/riemann-hypothesis/reader/8-4-deep-level-poincar-periods-and-restriction-matrices#eq-ds-key" title="(8.2)">(8.2)</a> and Step 1 (<rh-m>t=\|f(\gamma)\|_2/d&gt;0</rh-m>) yields
+<rh-m>\int_{\U(V)(\A_E)}|K(\gamma,h)|\,dh\le vLd^A\|f(\gamma)\|_2^{-A}</rh-m>, summing over
+<rh-m>W\smallsetminus\{o\}</rh-m> to <rh-m>\le vL(10/d)^A\le10vL/d&lt;\infty</rh-m> (<rh-m>d\ge10,A\ge1</rh-m>). Writing
+<rh-m>\Gamma_Z=\bigsqcup_{\gamma\in C}\gamma j(\Gamma_V)</rh-m> (<rh-m>\gamma\notin W</rh-m> vanishes, and
+<rh-m>K(\gamma j(\delta),h)=K(\gamma,\delta h)</rh-m> for <rh-m>\delta\in\Gamma_V</rh-m>) and unfolding via
+Tonelli (the <rh-m>F\equiv1,S=1</rh-m> case) gives
+<rh-m>\int_{\Gamma_V\backslash\U(V)(\A_E)}\sum_{\gamma\in\Gamma_Z}|K(\gamma,h)|\,dh=\sum_{\gamma\in W}\int_{\U(V)(\A_E)}|K(\gamma,h)|\,dh&lt;\infty</rh-m>,
+so <rh-m>\sum_{\gamma\in\Gamma_Z}K(\gamma,h)</rh-m> converges absolutely for almost every
+<rh-m>h\in\Gamma_V\backslash\U(V)(\A_E)</rh-m>. Since <rh-m>|F|\le S</rh-m>, multiplying by <rh-m>F(h)</rh-m> keeps
+<rh-m>K(\gamma,h)F(h)</rh-m> integrable with
+<rh-m>\sum_{\gamma\in W\smallsetminus\{o\}}\int_{\U(V)(\A_E)}|K(\gamma,h)F(h)|\,dh\le10vLS/d</rh-m>;
+unfolding via Fubini–Tonelli and evaluating <rh-m>\gamma=o</rh-m> by <rh-m>h\mapsto xh</rh-m> and right
+<rh-m>K_V(a)</rh-m>-invariance of <rh-m>F</rh-m> gives <rh-m>\int K(1,h)F(h)\,dh=v\int\psi_1(r)F(x(r,1))\,dr</rh-m>; the
+triangle inequality concludes.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>For <rh-m>(n,\varepsilon)</rh-m>, set <rh-m>n_+=n\sqcup\{\star\}</rh-m>, <rh-m>\varepsilon_+=\varepsilon\oplus1</rh-m>
+(<rh-m>\varepsilon_+(\star)=1</rh-m>), <rh-m>J_+=\diag(\varepsilon_+)=J\oplus1</rh-m>, <rh-m>s\oplus1=\diag(s,1)\in\U(J_+)</rh-m>,
+and <rh-m>A\oplus0\in M_{n_+}(\C)</rh-m> for zero-bordering.</p><div class="rhm-statement rhm-proposition" id="prop-ds-restrict" data-label="prop:ds-restrict"><p class="rhm-statement-head"><strong>Proposition 8.6</strong> <span class="rhm-statement-title">(Restriction matrix)</span></p><div class="rhm-statement-body"><p>Let <rh-m>n,X</rh-m> be finite, <rh-m>\varepsilon\colon n\to\{\pm1\}</rh-m>, <rh-m>B\ge1</rh-m>, <rh-m>h\in\R</rh-m>, <rh-m>M\in\N</rh-m> even,
+<rh-m>l\in\Z^n</rh-m>, <rh-m>l_+\in\Z^{n_+}</rh-m> (gap <rh-m>h</rh-m>), and <rh-m>e\colon X\sqcup\{0,\dots,M-1\}\xrightarrow{\sim}n</rh-m>,
+<rh-m>e_+\colon X\sqcup\{0,\dots,M\}\xrightarrow{\sim}n_+</rh-m> with <rh-m>(l,B,e)</rh-m> and <rh-m>(l_+,B,e_+)</rh-m> steep.
+Then some <rh-m>\omega\in\U(J_+)</rh-m> satisfies, for <rh-m>j(s)=(s,\omega^{-1}(s\oplus1)\omega)</rh-m>:
+(1) <rh-m>\|\omega\|_{\mathrm{op}}\le(|n|+1)^2(6B)^{2M+1}</rh-m>;
+(2) <rh-m>(l,-l_+,j,e_+|_X,B,e,0)</rh-m> is a two-factor setting on <rh-m>S=\U(J)</rh-m> with signs <rh-m>\varepsilon_+</rh-m>
+and phase <rh-m>0</rh-m> (second parameter <rh-m>l':=-l_+</rh-m>, lowest <rh-m>K</rh-m>-type <rh-m>-\Lambda_+</rh-m>);
+(3) <rh-m>\omega^{-1}(s\oplus1)\omega-1=\omega^{-1}((s-1)\oplus0)\omega</rh-m> (<rh-m>\forall s\in\U(J)</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:ds-restrict"><p class="rhm-proof-head"><em>Proof.</em></p><p>Let <rh-m>\Lambda,\Lambda_+</rh-m> be the lowest <rh-m>K</rh-m>-types of <rh-m>l,l_+</rh-m>; by (F1)(f), <rh-m>-l_+</rh-m> has lowest <rh-m>K</rh-m>-type
+<rh-m>-\Lambda_+</rh-m>. Set <rh-m>x_a=-\Lambda_{+,e_+(M-a)}</rh-m> (<rh-m>0\le a\le M</rh-m>) and <rh-m>x_{M+1+k}=\Lambda_{e(k)}</rh-m>
+(<rh-m>0\le k&lt;M</rh-m>). By steepness and <rh-m>B\ge1</rh-m>, <rh-m>x_0&gt;\dots&gt;x_M\ge B&gt;-B\ge x_{M+1}&gt;\dots&gt;x_{2M}</rh-m> (vacuously if <rh-m>M=0</rh-m>)
+with <rh-m>|x_y-x_z|\le6B</rh-m>, and <rh-m>c_y:=((-1)^y\prod_{z\ne y}(x_y-x_z))^{1/2}\ge1</rh-m>. Lagrange interpolation
+of <rh-m>P\in\R[T]</rh-m> (<rh-m>\deg P\le2M</rh-m>) gives <rh-m>[T^{2M}]P=\sum_{y=0}^{2M}(-1)^yP(x_y)/c_y^2</rh-m>. Put
+<rh-d>d_a=\frac{(-1)^a}{c_a}\prod_{k=0}^{M-1}(x_a-x_{M+1+k}),\qquad
+R_{y,a}=\frac{d_a}{c_y}\prod_{\substack{0\le b\le M\\b\ne a}}(x_y-x_b)
+\qquad(0\le a\le M,\ 0\le y\le2M),</rh-d>
+so <rh-m>R_{b,a}=\delta_{a,b}</rh-m> for <rh-m>0\le a,b\le M</rh-m>. Extend <rh-m>e</rh-m> to
+<rh-m>f\colon(X\sqcup\{0,\dots,M-1\})\sqcup\{\star\}\to n_+</rh-m> (<rh-m>f(\star)=\star</rh-m>), and define
+<rh-m>\omega\in M_{n_+}(\C)</rh-m> by reindexing along <rh-m>(f,e_+)</rh-m> the real block matrix
+<rh-m>W_0=\bigl(\begin{smallmatrix}I_X&amp;0\\0&amp;A\\0&amp;v^{\top}\end{smallmatrix}\bigr)</rh-m> with
+<rh-m>A_{k,a}=R_{M+1+k,M-a}</rh-m> and <rh-m>v_a=d_{M-a}</rh-m>. Applying the Lagrange identity to
+<rh-m>P_{a,b}(T)=\prod_{j\ne a}(T-x_j)\prod_{j\ne b}(T-x_j)</rh-m> (<rh-m>0\le j\le M</rh-m>) and multiplying by <rh-m>d_ad_b</rh-m>
+gives <rh-m>d_ad_b=\sum_{y=0}^{2M}(-1)^yR_{y,a}R_{y,b}</rh-m>. Splitting <rh-m>y\le M</rh-m> (<rh-m>(-1)^a\delta_{a,b}</rh-m>) from
+<rh-m>y=M+1+k</rh-m> (<rh-m>(-1)^{M+1+k}=-(-1)^k</rh-m> as <rh-m>M</rh-m> is even) and replacing <rh-m>a,b</rh-m> by <rh-m>M-a,M-b</rh-m> gives
+<rh-m>\sum_{k=0}^{M-1}(-1)^kA_{k,a}A_{k,b}+v_av_b=(-1)^a\delta_{a,b}</rh-m>. By steepness, the signs in
+<rh-m>(f,e_+)</rh-m>-coordinates are <rh-m>\diag(I_X,((-1)^k),1)</rh-m> and <rh-m>\diag(I_X,((-1)^a))</rh-m>, so
+<rh-m>\omega^*J_+\omega=J_+</rh-m> (<rh-m>\omega\in\U(J_+)</rh-m>).</p>
+<p>Since <rh-m>c_y\ge1</rh-m> and <rh-m>|x_y-x_z|\le6B\ge6</rh-m>, every entry satisfies <rh-m>|\omega_{ij}|\le(6B)^{2M}\le(6B)^{2M+1}</rh-m>,
+giving (1); (3) is immediate from <rh-m>(s\oplus1)-1=(s-1)\oplus0</rh-m>. For (2), let <rh-m>\omega_{\mathrm{top}}</rh-m>
+(rows in <rh-m>n</rh-m>) and <rh-m>\omega_\star</rh-m> (row <rh-m>\star</rh-m>) be the row blocks of <rh-m>\omega</rh-m>, and set
+<rh-m>w_{e(p)}=0</rh-m> (<rh-m>p\in X</rh-m>), <rh-m>w_{e(k)}=-c_{M+1+k}^{-1}\prod_{j=0}^M(x_{M+1+k}-x_j)</rh-m> (<rh-m>k&lt;M</rh-m>). Entrywise
+at <rh-m>(e(p),e_+(q))</rh-m>, <rh-m>\omega_{\mathrm{top}}\diag(-\Lambda_+)=\diag(\Lambda)\omega_{\mathrm{top}}+w\omega_\star</rh-m>
+(only <rh-m>q=a\le M,p=k&lt;M</rh-m> is non-trivial: <rh-m>b=M-a,y=M+1+k</rh-m> give
+<rh-m>w_{e(k)}d_b=-(x_y-x_b)R_{y,b}</rh-m> and <rh-m>x_yR_{y,b}-(x_y-x_b)R_{y,b}=x_bR_{y,b}</rh-m>). Multiplying by
+<rh-m>\omega^{-1}</rh-m> shows the top-left <rh-m>n\times n</rh-m> block of <rh-m>\omega\diag(-\Lambda_+)\omega^{-1}</rh-m> is
+<rh-m>\diag(\Lambda)</rh-m>, so (3), (F1)(f), and trace cyclicity give (T1). Condition (T2) follows from (3);
+(T3)–(T4) are trivial; (T5)–(T6) follow from steepness of <rh-m>l_+</rh-m>, <rh-m>B\ge1</rh-m>, (F1)(f). For (T7), let
+<rh-m>e_{+,X}=e_+|_X</rh-m>; for <rh-m>u\in\U(X)</rh-m> take <rh-m>s\in\U(J)</rh-m> with <rh-m>s-1=I_{e_X}(u-1)I_{e_X}^*</rh-m>; then
+<rh-m>\diag(u-1,0_M,0)W_0=W_0\diag(u-1,0_{M+1})</rh-m> yields <rh-m>((s-1)\oplus0)\omega=\omega I_{e_{+,X}}(u-1)I_{e_{+,X}}^*</rh-m>,
+hence <rh-m>g'_s-1=I_{e_{+,X}}(u-1)I_{e_{+,X}}^*</rh-m> by (3).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

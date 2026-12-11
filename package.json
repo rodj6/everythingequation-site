@@ -29,10 +29,15 @@
     "convert:continuity-note": "python3 scripts/convert-continuity-note.py",
     "verify:continuity-note": "node scripts/verify-continuity-note.mjs",
     "postbuild": "node scripts/security-headers.mjs",
+    "convert:rh-museum": "node scripts/convert-rh-museum.mjs",
+    "test:rh-museum": "node --test scripts/rh-museum-numerics.test.mjs scripts/rh-museum-manuscript.test.mjs",
     "typecheck": "tsc --noEmit",
     "verify:metadata": "node scripts/verify-external-metadata.mjs",
     "verify:security": "node scripts/security-headers.mjs --verify",
-    "test:security-headers": "node --test scripts/security-headers.test.mjs"
+    "test:security-headers": "node --test scripts/security-headers.test.mjs",
+    "coverage:rh-museum": "node scripts/build-rh-museum-coverage.mjs",
+    "check:rh-museum-axiom": "node scripts/check-rh-museum-axiom.mjs",
+    "verify:rh-museum": "node scripts/verify-rh-museum-http.mjs"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.0",

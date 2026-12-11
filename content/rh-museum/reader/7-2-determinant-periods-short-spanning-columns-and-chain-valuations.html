@@ -1,0 +1,110 @@
+<p><strong class="rhm-run-in">Determinant theta periods.</strong> 
+For a CM field <rh-m>E</rh-m>, finite <rh-m>n</rh-m>, character <rh-m>\alpha\in\mathcal{X}_{\mathrm{aut}}(E)</rh-m> of weight <rh-m>-c\colon\Phi\to-\N</rh-m>
+and tame part <rh-m>\psi</rh-m>, split modulus <rh-m>\fm</rh-m> (place set <rh-m>S_{\fm}</rh-m>), and <rh-m>\Psi</rh-m> on <rh-m>M_n(\cO_E/\fm)</rh-m>, define the
+<em>determinant kernel</em> and <em>determinant period</em> (consumed in §<a class="rhm-ref" data-ref="sec:exchange2" href="/riemann-hypothesis/reader/12-squares-row-ladders-crude-rows-label-rigidity-and-good-form-transfer" title="Squares, row ladders, crude rows, label rigidity, and good-form transfer">12</a>–§<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>,
+Definition <a class="rhm-ref" data-ref="def:det-period" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#def-place-over" title="Definition 12.16: Places over v, tame labelling, and determinant periods">12.16</a>) by
+<rh-d>K^{\det}_{n,\alpha,c,\fm}(\Psi;h):=\mathcal{K}^{I_n,I_n}_{\alpha,\alpha}\Big(\fm,\Psi,\prod_{\tau\in\Phi}\det(X_\tau)^{c_\tau};\,1,h\Big),</rh-d>
+(where <rh-m>\mathcal{K}^{I_n,I_n}_{\alpha,\alpha}</rh-m> is the modular theta kernel of Definition <a class="rhm-ref" data-ref="def:exch-fock-weil" href="/riemann-hypothesis/reader/11-2-equivariant-lifts-vanishing-off-negative-definite-forms-and-low-ran#def-exch-fock-weil" title="Definition 11.4: Fock spaces, Weil data, modular theta kernels, real slices, and centre coefficients">11.4</a>(ii))
+and <rh-m>P^{\det}(n,\alpha,c,\fm,\psi):=\Sigma_{K_0}(K^{\det}_{n,\alpha,c,\fm}(\chi_{\fm,\psi}\circ\det))</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-detperiod" data-label="prop:detperiod"><p class="rhm-statement-head"><strong>Proposition 7.3</strong> <span class="rhm-statement-title">(Determinant theta periods and Euler factor on inserting a prime)</span></p><div class="rhm-statement-body"><p>Suppose <rh-m>\alpha</rh-m> has weight <rh-m>-c</rh-m> and tame part <rh-m>\psi</rh-m> trivial outside <rh-m>S_{\fm}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Left rational invariance:</em> <rh-m>K^{\det}_{n,\alpha,c,\fm}(\Psi;\iota_f(\gamma)h)=K^{\det}_{n,\alpha,c,\fm}(\Psi;h)</rh-m>
+  for all <rh-m>\Psi</rh-m>, <rh-m>\gamma\in\U(I_n)(E)</rh-m>, and <rh-m>h\in\U(I_n)(\A_{E,f})</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Twist-free expansion:</em>
+  <rh-m>P^{\det}(n,\alpha,c,\fm,\psi)=\Sigma_{K_0}\big(g\mapsto\sum_{y\in\GL_n(\cO_E/\fm)}K^{\det}_{n,\alpha,c,\fm}(\mathbf{1}_{I_n};\,g\,\tilde y_{\fm})\big)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Prime insertion:</em> if <rh-m>\fm'</rh-m> has place set <rh-m>S_{\fm'}=S_{\fm}\cup\{v\}</rh-m> (<rh-m>v\notin S_{\fm}</rh-m>), then
+  <rh-d>P^{\det}(n,\alpha,c,\fm',\psi)
+  =\Big(\prod_{l=0}^{|n|-1}\big(1-q_v^l\,\mathrm{fr}_\alpha(n,v)^{-1}\big)\Big)\,
+  P^{\det}(n,\alpha,c,\fm,\psi).</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:detperiod"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By rational automorphy of <rh-m>\theta_{\alpha,\alpha}</rh-m> on <rh-m>(I_n,I_n)</rh-m>, left-translating by <rh-m>\gamma</rh-m> multiplies
+by <rh-m>\prod_\tau\Phi_\tau(\det\gamma)^{c_\tau}</rh-m> and sends <rh-m>X_\tau\mapsto\Phi_\tau(\gamma^{-1})X_\tau</rh-m> in
+<rh-m>\prod_\tau\det(X_\tau)^{c_\tau}</rh-m>, cancelling identically.
+(b) Expand <rh-m>\chi_{\fm,\psi}(\det S)=\sum_{y\in\GL_n(\cO_E/\fm)}\chi_{\fm,\psi}(\det y)\mathbf{1}_{S=y}</rh-m>
+(non-units vanish); right-translating by <rh-m>\tilde y_{\fm}\in K_0</rh-m> shifts <rh-m>\mathbf{1}_{S=I_n}</rh-m> to
+<rh-m>\mathbf{1}_{S=y}</rh-m> and extracts <rh-m>\alpha_f(\det\tilde y_{\fm})=\chi_{\fm,\psi}(\det y)</rh-m> (<rh-m>\psi</rh-m> trivial off <rh-m>S_{\fm}</rh-m>).
+(c) Here <rh-m>v\ne\bar v</rh-m>, <rh-m>v\notin\bar S_{\fm}</rh-m>, and <rh-m>\psi_v=1</rh-m>, so <rh-m>\alpha</rh-m> is unramified at <rh-m>v</rh-m> with
+<rh-m>\mathrm{fr}_\alpha(n,v)\ne0</rh-m>. Put <rh-m>F(g):=K^{\det}_{n,\alpha,c,\fm}(\chi_{\fm,\psi}\circ\det;g)</rh-m>
+(right <rh-m>K_0</rh-m>-invariant on <rh-m>\Gamma_n\backslash\U(I_n)(\A_{E,f})</rh-m>) and <rh-m>X:=\mathrm{fr}_\alpha(n,v)^{-1}</rh-m>.
+Applying Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-datum" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-datum" title="Lemma B.13.3: Kernel-indexed left cosets and datum-level split spherical Hecke identity">B.13.3</a>(ii) (<a class="rhm-lib" data-ref="lib:B15.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B15-1" title="(B15.1): Classical">(B15.1)</a>) on <rh-m>(I_n,I_n)</rh-m> at <rh-m>X</rh-m> evaluates
+<rh-m>H_{\mathrm{triv}}(q_v,|n|-\mathrm{rk}(x\bmod v),1)=\mathbf{1}_{\GL_{|n|}(\F_v)}(x\bmod v)=\psi_v(\det(x\bmod v))</rh-m>,
+converting the datum for <rh-m>\fm</rh-m> into <rh-m>\fm'</rh-m> and expressing <rh-m>F'(g):=K^{\det}_{n,\alpha,c,\fm'}(\chi_{\fm',\psi}\circ\det;g)</rh-m>
+as <rh-m>F'(g)=\sum_{j=0}^{|n|}(-X)^j q_v^{\binom{j}{2}}(T_{v,j}F)(g)</rh-m>, where
+<rh-m>(T_{v,j}F)(g):=\sum_{U\le\F_v^{|n|},\,\dim U=j}F(g\,r_U^{\mathsf T})</rh-m> is right <rh-m>K_0</rh-m>-invariant
+because <rh-m>\{r_U^{\mathsf T}:\dim U=j\}</rh-m> represents <rh-m>D_{v,j}/K_v</rh-m> bijectively
+(Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-datum" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-datum" title="Lemma B.13.3: Kernel-indexed left cosets and datum-level split spherical Hecke identity">B.13.3</a>(i)). Since <rh-m>\Vol(K_0)=1</rh-m>, decomposing
+<rh-m>\Gamma_n\backslash\U(I_n)(\A_{E,f})</rh-m> into right <rh-m>K_0</rh-m>-orbits identifies
+<rh-m>\Sigma_{K_0}(\phi)=\int_{\Gamma_n\backslash\U(I_n)(\A_{E,f})}\phi(g)\,dg</rh-m> for every right
+<rh-m>K_0</rh-m>-invariant <rh-m>\phi</rh-m>; right Haar invariance of <rh-m>dg</rh-m> (by unimodularity of <rh-m>\U(I_n)(\A_{E,f})</rh-m>)
+therefore gives
+<rh-d>\Sigma_{K_0}(T_{v,j}F)
+=\sum_{\substack{U\le\F_v^{|n|}\\\dim U=j}}\int_{\Gamma_n\backslash\U(I_n)(\A_{E,f})}F(g\,r_U^{\mathsf T})\,dg
+=\binom{|n|}{j}_{q_v}\int_{\Gamma_n\backslash\U(I_n)(\A_{E,f})}F(g)\,dg
+=\binom{|n|}{j}_{q_v}\Sigma_{K_0}(F).</rh-d>
+Summing over <rh-m>0\le j\le|n|</rh-m> with weights <rh-m>(-X)^j q_v^{\binom{j}{2}}</rh-m> and applying the <rh-m>q</rh-m>-binomial
+identity (Proposition <a class="rhm-ref" data-ref="prop:appA-weil-model" href="/riemann-hypothesis/reader/a-5-weil-representation-siegel-weil-rallis-inner-product-theta-towers-an#prop-appA-weil-model" title="Proposition A.32: Weil representation, Bargmann–Fock model, seesaw dual pairs, matrix Gauss sums, and finite Fourier / q-binomial identities">A.32</a>(c)(ii) with <rh-m>T=-X</rh-m>) yields
+<rh-m>P^{\det}(n,\alpha,c,\fm',\psi)=\Sigma_{K_0}(F')=(\prod_{l=0}^{|n|-1}(1-q_v^l X))\,\Sigma_{K_0}(F)</rh-m>,
+proving (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Short integral forms and spanning of ramified columns.</strong> 
+Call <rh-m>\varphi\in\mathcal{A}^{\mathrm{alg}}(n;\kappa,e)</rh-m> <em><rh-m>B</rh-m>-short</em> (<rh-m>B\in\R</rh-m>) if: (i) <rh-m>\|\varphi\|_{1,\iota}\le1</rh-m>
+for every prime <rh-m>p</rh-m> and <rh-m>\iota\colon\C\to\Cp</rh-m>; and (ii) <rh-m>\|\sigma(\varphi(g))\|_{\mathrm{Weyl}}^2\le B</rh-m> for
+every <rh-m>\sigma\in\Aut(\C)</rh-m> and <rh-m>g\in\U(I_n)(\A_{E,f})</rh-m>. If <rh-m>\varphi</rh-m> is <rh-m>B</rh-m>-short and <rh-m>k\in K_0</rh-m>, then
+<rh-m>\varphi-k\cdot\varphi</rh-m> is <rh-m>4B</rh-m>-short (ultrametricity and <rh-m>\|u-v\|^2\le 2\|u\|^2+2\|v\|^2</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-shortspan" data-label="prop:shortspan"><p class="rhm-statement-head"><strong>Proposition 7.4</strong> <span class="rhm-statement-title">(Short spanning forms and codimension of ramified columns)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Short basis spanning:</em> let <rh-m>E</rh-m> be a CM field with <rh-m>f</rh-m> infinite places, <rh-m>n\ne\emptyset</rh-m>
+  finite, <rh-m>K\le K_0(I_n)=\U(I_n)(\Ohat_E)</rh-m> compact open with trivial rational stabilisers, <rh-m>0\ne N_0\in\N</rh-m> in
+  <rh-m>\mathfrak{D}_{E/\Q}</rh-m>, and <rh-m>R=6N_0(f|n|)^2</rh-m>. If <rh-m>|n|f+\mathrm{boxes}(\kappa,|n|)\le M</rh-m> and <rh-m>R^{6M}\le B</rh-m>,
+  then the <rh-m>B</rh-m>-short forms span <rh-m>\mathcal{A}(K;\kappa,e)</rh-m> over <rh-m>\C</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Ramifying codimension and shortness:</em> for every <rh-m>s\subset P_\pi</rh-m> and subspace <rh-m>V\le\mathcal{C}</rh-m>,
+  <rh-d>\dim_\C\big(Z_s^{-1}(V)\big)\le\dim_\C V+\frac{|s|}{N-1}\dim_\C\mathcal{C},</rh-d>
+  and <rh-m>Z_s</rh-m> maps every <rh-m>B</rh-m>-short column to a <rh-m>4^{|s|}B</rh-m>-short column.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Short spanning of ramified columns:</em> <rh-m>\mathcal{C}_{\mathrm{ram}}</rh-m> is spanned over <rh-m>\C</rh-m> by
+  <rh-m>\{\varphi\in\mathcal{C}_{\mathrm{ram}}:\varphi\text{ is }e^{\cB}\text{-short}\}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:shortspan"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Trivial stabilisers give <rh-m>\mathcal{A}(K;\kappa,e)\cong\bigoplus_{c\in\mathrm{Cl}(K)}\C^{W_\kappa(n)}</rh-m>
+at chosen <rh-m>g_c\in c</rh-m>; we span each <rh-m>c</rh-m>-summand. By short-basis transference <a class="rhm-lib" data-ref="lib:B6.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B6-3" title="(B6.3): New">(B6.3)</a>, each <rh-m>g</rh-m> admits
+<rh-m>Y(g)\in\GL_n(E)</rh-m> with <rh-m>g^{-1}Y(g)\in M_n(\Ohat_E)</rh-m> and <rh-m>|\eta(Y(g)_{ab})|\le R</rh-m> for all <rh-m>\eta\colon E\hookrightarrow\C</rh-m>.
+For a ring map <rh-m>h\colon\C\to R_0</rh-m>, put
+<rh-m>A(h):=(\prod_{\tau\in\Phi}\det Y(g_c^{e_\tau})_{h\circ\bar\tau})\,\rho_{\kappa,0}(Y(g_c)_{h\circ\bar\tau})</rh-m>.
+Since <rh-m>A(\mathrm{id})</rh-m> is invertible and roots of unity are Zariski-dense in <rh-m>\C</rh-m>, the delta forms
+<rh-m>\delta_c(A(\mathrm{id})\,\mathrm{ev}_{n,\kappa}(y))</rh-m> (as <rh-m>y</rh-m> ranges over tuples of roots of unity)
+span the <rh-m>c</rh-m>-summand. Each is <rh-m>B</rh-m>-short: on any <rh-m>g=\gamma g_c k\in\Gamma_n g_c K</rh-m>, left
+<rh-m>\Gamma_n</rh-m>-equivariance and right translation by <rh-m>k\in K\le K_0(I_n)</rh-m> preserve the <rh-m>p</rh-m>-adic Weyl
+gauge at every <rh-m>(p,\iota)</rh-m> (while <rh-m>\gamma\in\U(I_n)(E)</rh-m> preserves <rh-m>\|\cdot\|_{\mathrm{Weyl}}</rh-m>),
+reducing both bounds to <rh-m>g=g_c</rh-m>. At <rh-m>g_c</rh-m>, <rh-m>\mathrm{ev}_{n,\kappa}(\iota\circ y)</rh-m>
+is <rh-m>\C_\iota</rh-m>-integral and <rh-m>\rho_{\kappa,e}(g_c^{-1})</rh-m> pairs <rh-m>g_c^{-1}</rh-m> with <rh-m>Y(g_c)</rh-m> (and <rh-m>g_c^{-e_\tau}</rh-m>
+with <rh-m>Y(g_c^{e_\tau})</rh-m>), both <rh-m>\Ohat_E</rh-m>-integral, giving Weyl gauge <rh-m>\le1</rh-m>; under <rh-m>\sigma\in\Aut(\C)</rh-m>,
+<rh-m>Y(g)_{\sigma\circ\bar\tau}</rh-m> has <rh-m>L^2</rh-m>-norm <rh-m>\le|n|R\le R^2</rh-m>, giving <rh-m>|\det|^2\le R^{4|n|}</rh-m> per <rh-m>\tau</rh-m>
+(product <rh-m>\le R^{4f|n|}</rh-m>), while Weyl–Schur <a class="rhm-lib" data-ref="lib:B10.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B10-2" title="(B10.2): New">(B10.2)</a> bounds each row norm by <rh-m>|n|^2R\le R^3</rh-m> (squared
+<rh-m>\le R^6</rh-m>), contributing <rh-m>\le R^{6\,\mathrm{boxes}(\kappa,|n|)}</rh-m> for total norm squared <rh-m>\le R^{6M}\le B</rh-m>.</p>
+<p>(b) For <rh-m>w\in P_\pi</rh-m>, <rh-m>K:=K_{c,0}\vee\langle\underline{\nu}_w\rangle\le K_{\mathrm{ch}}(X_0)</rh-m> (<rh-m>w\mid N</rh-m>
+is not chosen) is compact open with trivial stabilisers (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)). Because
+<rh-m>\underline{\nu}_w</rh-m> is a central scalar matrix in <rh-m>\U(I_{X_0})(\A_{E,f})</rh-m>, it normalises <rh-m>K_{c,0}</rh-m>,
+so <rh-m>K_{c,0}\trianglelefteq K</rh-m> and <rh-m>K/K_{c,0}</rh-m> is cyclic of order <rh-m>i=[K:K_{c,0}]</rh-m>, where <rh-m>i\ge1</rh-m> is
+the order of <rh-m>\underline{\nu}_w</rh-m> modulo <rh-m>K_{c,0}</rh-m>. Since the <rh-m>w</rh-m>-component <rh-m>\nu_{w,w}\in\cO_w^\times</rh-m>
+was chosen to reduce to a generator of <rh-m>\F_w^\times</rh-m> (of order <rh-m>\Nm(w)-1=N-1</rh-m>) and
+<rh-m>\underline{\nu}_w^i\in K_{c,0}</rh-m> implies <rh-m>\nu_{w,w}^i\equiv1\pmod w</rh-m>, we have <rh-m>N-1\mid i</rh-m> and hence
+<rh-m>N-1\le[K:K_{c,0}]</rh-m>. Triviality of rational stabilisers for <rh-m>K\le K_{\mathrm{ch}}(X_0)</rh-m> ensures that
+<rh-m>K/K_{c,0}</rh-m> acts freely by right multiplication on <rh-m>\mathrm{Cl}(K_{c,0})</rh-m> with quotient <rh-m>\mathrm{Cl}(K)</rh-m>,
+so <rh-m>|\mathrm{Cl}(K)|=|\mathrm{Cl}(K_{c,0})|/[K:K_{c,0}]</rh-m>. Every <rh-m>\varphi\in\ker(1-z_w)</rh-m> is <rh-m>K</rh-m>-invariant,
+giving <rh-m>\dim_\C\ker(1-z_w)\le\dim_\C\mathcal{A}(K;\kappa,0)=|\mathrm{Cl}(K)|\,|W_\kappa(X_0)|=\dim_\C\mathcal{C}/[K:K_{c,0}]\le\dim_\C\mathcal{C}/(N-1)</rh-m>.
+Inducting on <rh-m>|s|</rh-m> via <rh-m>\dim((1-z_w)^{-1}W)\le\dim W+\dim\ker(1-z_w)</rh-m> and <rh-m>4B</rh-m>-shortness proves (b).</p>
+<p>(c) Apply (a) to <rh-m>K=K_{c,0}</rh-m> ((C1)), <rh-m>N_0=N_1 d\in\mathfrak{D}_{E/\Q}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(c)),
+<rh-m>M=kf+fa</rh-m> (<rh-m>\mathrm{boxes}(\kappa,k)=\sum_\tau\kappa_\tau(1)\le fa</rh-m>), and <rh-m>B=e^\cB/4^f</rh-m>: since
+<rh-m>f,N_1 d\le x^{11.1}</rh-m> and <rh-m>k\le 3x^5\le x^6</rh-m>, we have <rh-m>R=6N_1 d(fk)^2\le 6x^{45.3}\le x^{46}</rh-m>,
+<rh-m>kf+fa\le 2fa</rh-m>, and <rh-m>6(kf+fa)\log R+f\log 4\le 554fa\log x\le fa(\log b)^3=\cB</rh-m>
+(as <rh-m>\log x\le 10^{-12}\log b</rh-m> and <rh-m>\log b\ge 10^{12}c_P</rh-m> by §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>). Pushing forward by
+<rh-m>Z_{P_\pi}\colon\mathcal{C}\twoheadrightarrow\mathcal{C}_{\mathrm{ram}}</rh-m> using (b) (<rh-m>|P_\pi|=f</rh-m>) gives (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Good-datum chains and stagewise valuation bounds.</strong> 
+Write <rh-m>\mathcal{R}_j(d,d',r):=\mathcal{R}_{k_{\vartheta,j}}(d,d',r)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:stddata" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-stddata" title="Proposition 5.10: Standard data, transfer from theta products, and kernel gauges">5.10</a>(c)),
+meaning <rh-m>\mathrm{wg}_{\kappa,e_{j+1},\iota}(hd',\mathcal{J}_{\vartheta,j}(\omega_{\vartheta,j}(g,h)\Phi)v)\le\max(r,0)\,\mathrm{wg}_{\kappa,e_j,\iota}(gd,v)</rh-m>
+for all <rh-m>g,h,v</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-chainval" data-label="prop:chainval"><p class="rhm-statement-head"><strong>Proposition 7.5</strong> <span class="rhm-statement-title">(Plain-sum expansion, standardness, and additive chain valuations)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\vartheta</rh-m> be a twist and <rh-m>\Psi</rh-m> finitely supported on translations.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Plain-sum chain bound:</em> suppose <rh-m>(\mathrm{supp}(\Psi),\Psi\cdot\mathrm{id},\Phi)</rh-m> is
+  jointly invariant of length <rh-m>m</rh-m> for <rh-m>k_\vartheta</rh-m>, <rh-m>N_j\colon\U(I_{X_j})(\A_{E,f})\times\C^{W_\kappa(X_j)}\to\R</rh-m>
+  and <rh-m>r_j\ge0</rh-m> satisfy <rh-m>N_{j+1}(h,\mathcal{J}_{\vartheta,j}(\omega_{\vartheta,j}(g,h)\Phi_{x,j})v)\le r_jN_j(g,v)</rh-m>
+  (<rh-m>\forall x\in\mathrm{supp}(\Psi),j&lt;m,g,h,v</rh-m>), and <rh-m>\varphi\in\mathcal{C}</rh-m> has <rh-m>N_0(g,\varphi(g))\le B</rh-m>
+  (<rh-m>\forall g</rh-m>). For each <rh-m>g\in\U(I_{X_m})(\A_{E,f})</rh-m> and <rh-m>C_{\mathrm{cl}}:=\prod_{j=0}^{m-1}\#\mathrm{Cl}(K_{c,j})</rh-m>,
+  there exist linear <rh-m>\beta_1,\dots,\beta_{C_{\mathrm{cl}}}\colon\bigotimes_{j&lt;m}\cW_f(H_j)\to\C^{W_\kappa(X_m)}</rh-m>
+  with <rh-m>N_m(g,\beta_i(\bigotimes_{j&lt;m}\Phi_{x,j}))\le B\prod_{j&lt;m}r_j</rh-m> (<rh-m>\forall i,x\in\mathrm{supp}(\Psi)</rh-m>)
+  and <rh-m>(\mathsf{C}_\vartheta(\Psi,\Phi,m)\varphi)(g)=\sum_{i=1}^{C_{\mathrm{cl}}}\sum_{x\in\mathrm{supp}(\Psi)}\Psi(x)\beta_i(\bigotimes_{j&lt;m}\Phi_{x,j})</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Standardness away from <rh-m>N</rh-m>:</em> if <rh-m>\Psi</rh-m> is a good datum for <rh-m>\vartheta</rh-m>, <rh-m>p\ne N</rh-m> is prime
+  with <rh-m>\gcd(p,q_\vartheta)=1</rh-m>, <rh-m>x\in\mathrm{supp}(\Psi)</rh-m>, <rh-m>j\in\N</rh-m>, and either <rh-m>\delta=\pi_g</rh-m> or <rh-m>p\nmid g_0g_1</rh-m>,
+  then <rh-m>\mathbf{v}_{x,j}\in\mathrm{Std}_\delta(H_j)</rh-m> at every <rh-m>p</rh-m>-adic place <rh-m>\iota</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Additive chain valuations:</em> let <rh-m>\Psi</rh-m> be good for <rh-m>\vartheta</rh-m>, <rh-m>p</rh-m> prime with
+  <rh-m>\gcd(p,q_\vartheta)=1</rh-m>, <rh-m>\iota\colon\C\to\Cp</rh-m>, and <rh-m>t_j\in\End_\C(\cW_f(H_j))</rh-m> commute with
+  <rh-m>\omega_{\vartheta,j}(a,b)</rh-m> on <rh-m>\mathbf{v}_{x,j}</rh-m> for all <rh-m>x\in\mathrm{supp}(\Psi)</rh-m> and
+  <rh-m>(a,b)\in K_{c,j}\times K_{c,j+1}</rh-m>. If <rh-m>d_j\in\U(I_{X_j})(\A_{E,f})</rh-m> and <rh-m>r_j\in\R</rh-m> satisfy
+  <rh-m>t_j(\mathbf{v}_{x,j})\in\mathcal{R}_j(d_j,d_{j+1},p^{r_j})</rh-m> (<rh-m>\forall x\in\mathrm{supp}(\Psi),j&lt;m</rh-m>),
+  then for every <rh-m>\varphi\in\mathcal{C}</rh-m> with <rh-m>\|\varphi\|_{d_0,\iota}\le1</rh-m>,
+  <rh-d>\big\|\mathsf{C}_\vartheta\big(\Psi,x\mapsto(t_j(\mathbf{v}_{x,j}))_j,m\big)\varphi\big\|_{d_m,\iota}
+  \le p^{\sum_{j=0}^{m-1}r_j}.</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:chainval"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Immediate from Proposition <a class="rhm-ref" data-ref="prop:jointinv" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-jointinv" title="Proposition 6.7: Jointly invariant chains as plain class sums">6.7</a> ((C1) gives trivial stabilisers) with
+<rh-m>P_j(g,v):=(N_j(g,v)\le B\prod_{i&lt;j}r_i)</rh-m>.
+(b) Since <rh-m>x\in\cT(q_\vartheta N)</rh-m>, <rh-m>\pi_gx_j</rh-m> is integral at all <rh-m>w\nmid q_\vartheta N</rh-m>, hence at <rh-m>w\mid p</rh-m>
+(<rh-m>p\ne N,\gcd(p,q_\vartheta)=1</rh-m>); if <rh-m>p\nmid g_0g_1</rh-m>, <rh-m>\bar w</rh-m> is not chosen so <rh-m>\pi_g</rh-m> is a unit at <rh-m>w</rh-m> and
+<rh-m>x_j</rh-m> is integral at <rh-m>w</rh-m>. Thus <rh-m>\mathbf{v}_{x,j}=\varrho_f(x_j)\theta^\circ\in\mathrm{Std}_\delta(H_j)</rh-m>.
+(c) Commutation transfers joint invariance to <rh-m>x\mapsto(t_j(\mathbf{v}_{x,j}))_j</rh-m>. Applying (a) with
+<rh-m>N_j(g,v)=\mathrm{wg}_{\kappa,e_j,\iota}(gd_j,v)</rh-m>, <rh-m>r_j=p^{r_j}</rh-m>, <rh-m>B=1</rh-m>, and using ultrametricity plus
+<rh-m>|\iota(\Psi(x))|_p\le1</rh-m> (as <rh-m>\gcd(p,q_\vartheta)=1</rh-m> and <rh-m>\Psi</rh-m> has denominator <rh-m>1</rh-m> away from <rh-m>q_\vartheta</rh-m>)
+gives the bound.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

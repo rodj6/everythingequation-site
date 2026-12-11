@@ -1,0 +1,82 @@
+<p>We prove the lower-bound companion to Theorem <a class="rhm-ref" data-ref="thm:schurjet" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#thm-schurjet" title="Theorem 5.13: Schur-jet divisibility at non-split primes">5.13</a> (used in §<a class="rhm-ref" data-ref="sec:rows" href="/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio" title="Comparison forms, separation, Hecke-value heights, and lift-volume ratios">15</a>). For
+<rh-m>s,p\in\N</rh-m> and <rh-m>n,i,y\colon\Phi\to\N</rh-m>, call <rh-m>(i,y)</rh-m> a <em>Frobenius packing</em> for <rh-m>(p,n)</rh-m>, written
+<rh-m>\mathrm{FP}_p(n;i,y)</rh-m>, if: (1) <rh-m>y_\sigma\ne0\implies2\nmid i_\sigma</rh-m>
+and <rh-m>\chi_K(p)=-1</rh-m>; (2) <rh-m>y_\sigma,y_t\ne0</rh-m> and odd <rh-m>j&lt;i_\sigma\implies\pr_j(t)\ne\pr_{i_\sigma}(\sigma)</rh-m>;
+(3) <rh-m>p^{i_t}y_t+\sum_{\pr_{i_\sigma}(\sigma)=t}y_\sigma\le n_t</rh-m> (<rh-m>\forall t\in\Phi</rh-m>). For
+admissible data <rh-m>D</rh-m>, put <rh-m>c_{\mathrm{dp}}:=\lceil60b/k\rceil</rh-m> and
+<rh-m>\Delta_{\mathrm{dp}}(n):=(\prod_{j=1}^{c_{\mathrm{dp}}}(\max(n-c_{\mathrm{dp}},0)+j))^2</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-frobpack" data-label="prop:frobpack"><p class="rhm-statement-head"><strong>Proposition 5.14</strong> <span class="rhm-statement-title">(Existence of Frobenius packings)</span></p><div class="rhm-statement-body"><p>Let <rh-m>D</rh-m> be admissible data, <rh-m>p</rh-m> prime with <rh-m>\chi_K(p)\ne1</rh-m>, and <rh-m>n\colon\Phi\to\N</rh-m> satisfy
+<rh-m>w(\sigma)\le n_\sigma\le w(\sigma)+x^{42}</rh-m> (<rh-m>\forall\sigma\in\Phi</rh-m>). With
+<rh-m>L:=F(p)+\sum_{\sigma\in\Phi}v_p(\Delta_{\mathrm{dp}}(n_\sigma))</rh-m>, some <rh-m>(i,y)</rh-m> satisfies
+<rh-m>\mathrm{FP}_p(n;i,y)</rh-m> and either (a) <rh-m>\chi_K(p)=-1,i\equiv1</rh-m>,
+<rh-m>\sum_\sigma(v_p(n_\sigma!)-y_\sigma)\le L</rh-m>, or (b)
+<rh-m>\sum_\sigma((\frac{1}{p-1}-\rho_p)n_\sigma+4b_2-y_\sigma)\le L</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:frobpack"><p class="rhm-proof-head"><em>Proof.</em></p><p>Here <rh-m>p\ge13</rh-m>, <rh-m>p\nmid N_1</rh-m>, and <rh-m>c:=c_{\mathrm{dp}}=\lceil60b/k\rceil\ge x^{42}</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>).</p>
+<p><em>Case 1: <rh-m>p&gt;k</rh-m>.</em> Since <rh-m>k\ge r/2\gg d</rh-m>, <rh-m>p\ne d</rh-m> (<rh-m>\chi_K(p)=-1</rh-m>). As <rh-m>n_\sigma\le2b</rh-m>,
+<rh-m>q_\sigma:=\lfloor(n_\sigma-c)/p\rfloor^+=\lfloor\max(n_\sigma-c,0)/p\rfloor\le2b/k\le c</rh-m>. Set <rh-m>i\equiv1</rh-m> and
+<rh-m>y_\sigma=\min(n_{\pr_1(\sigma)},q_\sigma)\ge0</rh-m>; then <rh-m>\mathrm{FP}_p(n;i,y)</rh-m> holds since
+<rh-m>py_t+y_{\pr_1^{-1}(t)}\le(n_t-c)+c=n_t</rh-m> when <rh-m>n_t\ge c</rh-m> and <rh-m>py_t+y_{\pr_1^{-1}(t)}=y_{\pr_1^{-1}(t)}\le n_t</rh-m> when <rh-m>n_t&lt;c</rh-m>.
+Moreover, when <rh-m>n_\sigma\ge c</rh-m> we have <rh-m>n_\sigma!\mid(n_\sigma-c)!\prod_{j=1}^c(n_\sigma-c+j)</rh-m> and
+<rh-m>q_\sigma!\mid c!\mid\prod_{j=1}^c(n_\sigma-c+j)</rh-m>, while when <rh-m>n_\sigma&lt;c</rh-m> we have <rh-m>q_\sigma=0</rh-m> and
+<rh-m>n_\sigma!\mid c!\mid\Delta_{\mathrm{dp}}(n_\sigma)=(c!)^2</rh-m>; in both cases
+<rh-m>v_p(n_\sigma!)\le q_\sigma+v_p(\Delta_{\mathrm{dp}}(n_\sigma))</rh-m>.
+From <rh-m>\max(n_\sigma-c,0)\le w(\sigma)</rh-m> and <rh-m>n_{\pr_1(\sigma)}\ge w(\pr_1(\sigma))</rh-m>,
+<rh-m>q_\sigma-y_\sigma=(q_\sigma-n_{\pr_1(\sigma)})^+\le(w(\sigma)/p-w(\pr_1(\sigma)))^+\le A_p(w(\sigma),\sigma)</rh-m>,
+giving (a).</p>
+<p><em>Case 2: <rh-m>p\le k</rh-m>.</em> Write <rh-m>\phi_p(\sigma)=\mathrm{pl}(-p)\sigma</rh-m>. By Behrend (D3)
+(Definition <a class="rhm-ref" data-ref="def:data" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#def-data" title="Definition 2.3: Admissible data">2.3</a>) and LTE at <rh-m>2</rh-m> (<rh-m>|q_0|&gt;1,o&gt;0,q_0^o\equiv1\pmod{2^{s+1}}\implies2^s\le(|q_0|+1)o</rh-m>),
+no <rh-m>\sigma\in\mathrm{thick}</rh-m> has <rh-m>\phi_p^i(\sigma),\phi_p^j(\sigma)\in\mathrm{thick}</rh-m> with
+<rh-m>0&lt;i&lt;j\le324s</rh-m> (else <rh-m>2^s\le(p+1)i\le(k+1)\cdot324s\ll x^{11}\le2^s</rh-m>). Also for <rh-m>p=d</rh-m> and <rh-m>e\ge0</rh-m>,
+<rh-m>d\equiv N_0/2-1\pmod{N_0}</rh-m> forces <rh-m>-d^e\not\equiv1\pmod{N_0}</rh-m>, so
+<rh-m>\mathrm{cl}_{N_0}(\pr_e(\sigma))\ne\mathrm{cl}_{N_0}(\sigma)</rh-m>. Set
+<rh-m>Q(\sigma,e)\iff(e&lt;s,\,2\nmid e,\,p\ne d,\,\sigma,\pr_e(\sigma)\in\mathrm{thick})</rh-m> (note
+<rh-m>\pr_e=\phi_p^e</rh-m> for odd <rh-m>e</rh-m>). By the exclusion, at most one <rh-m>e</rh-m> satisfies <rh-m>Q(\sigma,e)</rh-m>; set
+<rh-m>(i_\sigma,y_\sigma)=(e,\lfloor n_\sigma/p^e\rfloor)</rh-m> if it exists and <rh-m>(0,0)</rh-m> else. Then
+<rh-m>\mathrm{FP}_p(n;i,y)</rh-m> holds: (2) fails only if <rh-m>\phi_p^{i_\sigma-j}(\sigma)</rh-m> and
+<rh-m>\phi_p^{i_\sigma}(\sigma)</rh-m> are both thick, impossible; in (3), if <rh-m>\pr_{i_\sigma}(\sigma)=t</rh-m> with
+<rh-m>y_\sigma&gt;0</rh-m>, <rh-m>\sigma</rh-m> is unique, <rh-m>y_t=0</rh-m> (else <rh-m>0&lt;i_\sigma&lt;i_\sigma+i_t&lt;2s\le324s</rh-m> gives three
+thick places), and <rh-m>y_\sigma\le n_\sigma/13&lt;a/x\le n_t</rh-m> (<rh-m>n_\sigma\le a/x+x^{42}\le2a/x,t\in\mathrm{thick}</rh-m>).</p>
+<p>We verify (b) term-by-term. By §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a> (<rh-m>p\le k\le3x^5</rh-m>, <rh-m>x^{11}\le2^s\le2^{22}x^{11}</rh-m>,
+<rh-m>x_1\ge x^{10^6}</rh-m>, so <rh-m>4k^2\le36x^{10}\le60\cdot2^s</rh-m>),
+<span class="rhm-anchor" id="eq-dpbound"></span><rh-d>\tag{5.4}
+2\Big(b_2+\frac{a}{x_1}\Big)\le\frac{c}{2p\cdot2^e}\quad(e\le s),\qquad
+\frac{2b}{4^e}\le\frac{2b}{2^s\cdot2^e}\le\frac{c}{2p\cdot2^e}\quad(e\ge s).</rh-d>
+For <rh-m>e\ge1</rh-m> (<rh-m>2\nmid e</rh-m> or <rh-m>p=d</rh-m>): if <rh-m>e\ge s</rh-m>, <rh-m>n_\sigma/p^e\le2b/4^e\le\frac{c}{p}2^{-e-1}</rh-m>; if
+<rh-m>e&lt;s,Q(\sigma,e)</rh-m>, <rh-m>e=i_\sigma</rh-m> and <rh-m>n_\sigma/p^e\le y_\sigma+1\le y_\sigma+\frac{c}{p}2^{-e-1}</rh-m>;
+if <rh-m>e&lt;s,\neg Q(\sigma,e)</rh-m>, one of <rh-m>\sigma,\pr_e(\sigma)</rh-m> lies outside <rh-m>\mathrm{thick}</rh-m> (<rh-m>p=d</rh-m>
+cannot preserve <rh-m>\mathrm{thick}</rh-m>), so <rh-m>n_\sigma-w(\sigma)\le x^{42}\le a/x_1</rh-m> and <a class="rhm-ref" data-ref="eq:dpbound" href="/riemann-hypothesis/reader/5-5-frobenius-packings-and-large-splits#eq-dpbound" title="(5.4)">(5.4)</a>
+give <rh-m>n_\sigma/p^e\le(w(\sigma)/p^e-w(\pr_e(\sigma)))^++\frac{c}{p}2^{-e-1}</rh-m>. Summing via
+<a class="rhm-ref" data-ref="eq:livesum" href="/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#eq-livesum" title="(5.3)">(5.3)</a> and multiplying by <rh-m>\omega_p\in\{\frac12,1\}</rh-m> (<rh-m>y_\sigma=0</rh-m> if <rh-m>\omega_p=\frac12</rh-m>)
+gives <rh-m>(\frac{1}{p-1}-\rho_p)n_\sigma\le A_p(w(\sigma),\sigma)+y_\sigma+\frac{c}{p}</rh-m>. Since
+<rh-m>v_p(\Delta_{\mathrm{dp}}(n_\sigma))\ge2v_p(c!)\ge2\lfloor c/p\rfloor&gt;2c/p-2</rh-m> and
+<rh-m>4b_2+2\le4(b_2+a/x_1)\le c/p</rh-m> (<rh-m>a/x_1\ge1</rh-m>, <a class="rhm-ref" data-ref="eq:dpbound" href="/riemann-hypothesis/reader/5-5-frobenius-packings-and-large-splits#eq-dpbound" title="(5.4)">(5.4)</a> at <rh-m>e=0</rh-m>), (b) follows.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>For <rh-m>N\colon(\Phi\to\N)\to\R_{\ge0}</rh-m>, say <rh-m>D\colon\Phi\to\N</rh-m> has a <em>large <rh-m>k</rh-m>-split of size
+<rh-m>r</rh-m></em>, <rh-m>\mathrm{LS}_k(N;D,r)</rh-m>, if <rh-m>D=\sum_{j=1}^k\alpha_j</rh-m> with
+<rh-m>\prod_{j=1}^k N(\alpha_j)\ge r</rh-m>; <rh-m>k</rh-m> copies <em>carry</em> <rh-m>H\in\Cp[[z_\Phi]]</rh-m>,
+<rh-m>\mathrm{Carried}(N,k,H)</rh-m>, if <rh-m>\mathrm{LS}_k(N;\alpha,|H_\alpha|_p)</rh-m> holds for all <rh-m>\alpha</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-largesplit" data-label="prop:largesplit"><p class="rhm-statement-head"><strong>Proposition 5.15</strong> <span class="rhm-statement-title">(Large splits from Frobenius packings)</span></p><div class="rhm-statement-body"><p>Let <rh-m>p</rh-m> be prime (<rh-m>\chi_K(p)\ne1</rh-m>), <rh-m>\iota\colon\C\to\Cp</rh-m>, <rh-m>N\colon(\Phi\to\N)\to\R_{\ge0}</rh-m>, and
+<rh-m>\Theta\in\cT_s(1,1,\{0\})</rh-m> with <rh-m>\Theta(0)=1</rh-m>, <rh-m>\mathrm{Carried}(N,1,\Theta)</rh-m>,
+<rh-m>\mathrm{Carried}(N,5,\Theta^{-1})</rh-m>. If <rh-m>\mathrm{FP}_p(n;i,y)</rh-m> holds for <rh-m>n\colon\Phi\to\N</rh-m>, then
+some <rh-m>\tau\le b\le n</rh-m> have <rh-m>|b|=\sum_\sigma y_\sigma(p^{i_\sigma}+1)</rh-m>, <rh-m>|\tau|=\sum_\sigma y_\sigma</rh-m>,
+and <rh-m>\mathrm{LS}_6\big(N;b,p^{(1-\frac{1}{p-1})|\tau|+\rho_p|b|+\sum_\sigma v_p(\tau_\sigma!)}\big)</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:largesplit"><p class="rhm-proof-head"><em>Proof.</em></p><p>Take <rh-m>\varpi</rh-m> (<rh-m>|\varpi|_p=p^{-\rho_p}</rh-m>) from Theorem <a class="rhm-ref" data-ref="thm:thetanorm" href="/riemann-hypothesis/reader/5-2-formal-parameters-theta-product-normal-form-and-katz-divisibility#thm-thetanorm" title="Theorem 5.8: Normal form of theta products at non-split primes">5.8</a>, set
+<rh-m>F(z)=\Theta(\varpi z)</rh-m>, <rh-m>t_\sigma=\pr_{i_\sigma}(\sigma)</rh-m>, and <rh-m>\mathrm{wt}(\sigma)=p^{\max i}</rh-m>
+(<rh-m>y_\sigma=0</rh-m>) or <rh-m>1</rh-m> (<rh-m>y_\sigma&gt;0</rh-m>). Inductively over finite <rh-m>S_0\subset\Sigma_\sigma\{1,\dots,y_\sigma\}</rh-m>
+(with <rh-m>\tau(S_0)=\sum_{x\in S_0}e_{t_{x.1}},m(S_0)=\sum_{x\in S_0}p^{i_{x.1}}e_{x.1}</rh-m>), build
+<rh-m>Q_{S_0}\in\cO_p[[z_\Phi]]</rh-m> and <rh-m>0\ne u_{S_0}\in k_p</rh-m> with: (i) <rh-m>\overline{Q_{S_0}}</rh-m> has lowest
+<rh-m>\mathrm{wt}</rh-m>-weight term <rh-m>u_{S_0}z^{m(S_0)}</rh-m>; (ii) <rh-m>p^{(1-1/(p-1))|\tau(S_0)|}|\mathrm{jet}(P,Q_{S_0}F)|_p=|\mathrm{jet}(Pz^{\tau(S_0)},F)|_p</rh-m>
+for every polynomial <rh-m>P</rh-m>. Start at <rh-m>Q_\emptyset=1,u_\emptyset=1</rh-m>. Adding <rh-m>x=(\sigma,r)</rh-m>
+(<rh-m>y_\sigma&gt;0\implies\chi_K(p)=-1,2\nmid i_\sigma</rh-m>), Theorem <a class="rhm-ref" data-ref="thm:thetanorm" href="/riemann-hypothesis/reader/5-2-formal-parameters-theta-product-normal-form-and-katz-divisibility#thm-thetanorm" title="Theorem 5.8: Normal form of theta products at non-split primes">5.8</a>(b) gives
+<rh-m>F=\exp(\kappa\Psi)V</rh-m> with <rh-m>|\kappa|_p=p^{1-1/(p-1)}&gt;1</rh-m> (<rh-m>p\ge13</rh-m>), <rh-m>\Psi(0)=0</rh-m>, <rh-m>V(0)=1</rh-m>
+(<rh-m>\partial_{t_\sigma}V=VG,G\in\cO_p[[z]]</rh-m>). Then <rh-m>\partial_{t_\sigma}(Q_{S_0}F)=\kappa RF</rh-m> with
+<rh-m>R=(\partial_{t_\sigma}\Psi)Q_{S_0}+\kappa^{-1}(\partial_{t_\sigma}Q_{S_0}+Q_{S_0}G)\in\cO_p[[z]]</rh-m>,
+preserving (ii). As <rh-m>|\kappa^{-1}|_p&lt;1</rh-m>, <rh-m>\overline{R}=(\partial_{t_\sigma}\overline{\Psi})\overline{Q_{S_0}}</rh-m>.
+By Theorem <a class="rhm-ref" data-ref="thm:thetanorm" href="/riemann-hypothesis/reader/5-2-formal-parameters-theta-product-normal-form-and-katz-divisibility#thm-thetanorm" title="Theorem 5.8: Normal form of theta products at non-split primes">5.8</a>(b), the nonzero monomials of <rh-m>\partial_{t_\sigma}\overline{\Psi}</rh-m> are
+<rh-m>z_{\sigma'}^{p^j}</rh-m> (<rh-m>2\nmid j,\pr_j(\sigma')=t_\sigma</rh-m>). Every term other than <rh-m>(\sigma,i_\sigma)</rh-m>
+(weight <rh-m>p^{i_\sigma}</rh-m>) has strictly larger <rh-m>\mathrm{wt}</rh-m>-weight: <rh-m>p^{j+\max i}&gt;p^{i_\sigma}</rh-m> if <rh-m>y_{\sigma'}=0</rh-m>,
+and <rh-m>j&gt;i_\sigma</rh-m> by <rh-m>\mathrm{FP}_p</rh-m> (2) if <rh-m>y_{\sigma'}&gt;0</rh-m>. Hence <rh-m>\overline{R}</rh-m> has lowest
+<rh-m>\mathrm{wt}</rh-m>-weight term of exponent <rh-m>m(S_0)+p^{i_\sigma}e_\sigma</rh-m> with nonzero coefficient.</p>
+<p>At <rh-m>S_0=\top</rh-m>, put <rh-m>Q=Q_\top,m=m(\top),\tau=\tau(\top),b=m+\tau</rh-m>; by <rh-m>\mathrm{FP}_p</rh-m> (3),
+<rh-m>\tau\le b\le n</rh-m>. Since <rh-m>|Q_m|_p=1</rh-m> and <rh-m>Q=\Theta^{-1}(\varpi\cdot)(QF)</rh-m>, the ultrametric inequality
+gives <rh-m>\gamma+\beta=m</rh-m> with <rh-m>|(\Theta^{-1}(\varpi\cdot))_\gamma|_p|(QF)_\beta|_p\ge1</rh-m>. Applying (ii)
+to <rh-m>P=z^\beta</rh-m> gives <rh-m>|\beta!|_p|(QF)_\beta|_p=p^{-(1-1/(p-1))|\tau|}|(\beta+\tau)!|_p|F_{\beta+\tau}|_p</rh-m>,
+so <rh-m>|(QF)_\beta|_p\le p^{-(1-1/(p-1))|\tau|}|\tau!|_p|F_{\beta+\tau}|_p</rh-m> (<rh-m>\binom{\beta+\tau}{\tau}\in\N</rh-m>).
+As <rh-m>|\gamma|+|\beta+\tau|=|b|</rh-m> and <rh-m>|F_\alpha|_p=|\varpi|_p^{|\alpha|}|\Theta_\alpha|_p</rh-m>,
+<rh-m>|(\Theta^{-1})_\gamma|_p|\Theta_{\beta+\tau}|_p\ge p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_\sigma v_p(\tau_\sigma!)}</rh-m>.
+Combining <rh-m>\mathrm{Carried}(N,5,\Theta^{-1})</rh-m> at <rh-m>\gamma</rh-m> and <rh-m>\mathrm{Carried}(N,1,\Theta)</rh-m> at
+<rh-m>\beta+\tau</rh-m> yields the <rh-m>6</rh-m>-split for <rh-m>b=\gamma+(\beta+\tau)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

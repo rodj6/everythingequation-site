@@ -1,0 +1,42 @@
+<div class="rhm-statement rhm-proposition" id="prop-window" data-label="prop:window"><p class="rhm-statement-head"><strong>Proposition 3.3</strong> <span class="rhm-statement-title">(A good second scale in every long window)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E,E'\colon\R\to\R</rh-m> be polar functions. Then for all sufficiently large <rh-m>t</rh-m> and every
+<rh-m>X\in[0,e^t]</rh-m>, there exists <rh-m>u\in[t,t^2]</rh-m> such that <rh-m>E(u)-XE'(u)\le e^{-t}</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> Given any two polar functions <rh-m>E,E'</rh-m>, every sufficiently long logarithmic interval <rh-m>[t,t^2]</rh-m> contains a scale <rh-m>u</rh-m> at which <rh-m>E(u)-XE'(u)\le e^{-t}</rh-m>, uniformly for <rh-m>X\in[0,e^t]</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:grh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh" title="Theorem 1.1: GRH, half-plane form">1.1</a>.</p><div class="rhm-proof" data-proves="prop:window"><p class="rhm-proof-head"><em>Proof.</em></p><p>First, for any polar <rh-m>E</rh-m> with Laplace transform <rh-m>\Phi</rh-m> analytic on <rh-m>\{\re s\ge1\}</rh-m>, the closed disk
+<rh-m>\overline{B}(4,3)</rh-m> lies in <rh-m>\{\re s\ge1\}</rh-m>, so <rh-m>\Phi</rh-m> is analytic on an open disk <rh-m>B(4,R_0)</rh-m> for
+some <rh-m>R_0&gt;3</rh-m>. Fix any <rh-m>R\in(3,R_0)</rh-m>. Differentiating <rh-m>\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv</rh-m>
+under the integral sign on <rh-m>\re s&gt;2</rh-m> (justified by <rh-m>|E(v)|\le Ce^v</rh-m>) gives
+<rh-m>\Phi^{(k)}(4)=(-1)^k\int_0^\infty v^k e^{-3v}E(v)\,dv</rh-m>. Since the Taylor series of <rh-m>\Phi</rh-m> at <rh-m>4</rh-m>
+converges absolutely at <rh-m>4+R</rh-m>, we have <rh-m>|\Phi^{(k)}(4)|/k!\cdot R^k\le M_0</rh-m> for all <rh-m>k\ge0</rh-m>, whence
+for all <rh-m>t\ge\max(C,M_0)</rh-m>: <rh-m>|E(v)|\le te^v</rh-m> (<rh-m>v\ge0</rh-m>) and
+<rh-m>\big|\int_0^\infty v^k e^{-3v}E(v)\,dv\big|\le k!\,t/R^k</rh-m> for all <rh-m>k\ge0</rh-m>.</p>
+<p>Choose <rh-m>R\in(3,4)</rh-m> so this holds for both <rh-m>E</rh-m> and <rh-m>E'</rh-m>, and let <rh-m>t\ge\max(9,\,99/\log(R/3))</rh-m> be
+large enough for both. Set <rh-m>k=\lceil t^2/9\rceil</rh-m>, fix <rh-m>X\in[0,e^t]</rh-m>, and suppose for contradiction
+that <rh-m>E(v)-XE'(v)&gt;e^{-t}</rh-m> for all <rh-m>v\in[t,t^2]</rh-m>. Consider the integral
+<rh-d>I:=\int_0^\infty v^k\Big(e^{-Rv}e^{7t}+e^{-v}e^{2t-t^2}+e^{-3v}\big(E(v)-XE'(v)-e^{-t}\big)\Big)\,dv.</rh-d>
+We claim the integrand is <rh-m>\ge0</rh-m> for all <rh-m>v&gt;0</rh-m>: on <rh-m>[t,t^2]</rh-m> this holds by assumption; for
+<rh-m>v\notin[t,t^2]</rh-m>, using <rh-m>|E(v)-XE'(v)-e^{-t}|\le e^v(t+tX+1)\le e^{v+2t}</rh-m> (since <rh-m>t+te^t+1\le e^{2t}</rh-m>
+for <rh-m>t\ge9</rh-m>), the negative part has size <rh-m>\le e^{-2v+2t}</rh-m>, which is dominated by <rh-m>e^{-Rv+7t}</rh-m> when
+<rh-m>0&lt;v&lt;t</rh-m> (as <rh-m>(R-2)v&lt;2t&lt;5t</rh-m>) and by <rh-m>e^{-v+2t-t^2}</rh-m> when <rh-m>v&gt;t^2</rh-m> (as <rh-m>v&gt;t^2</rh-m>). Hence <rh-m>I\ge0</rh-m>.
+On the other hand, using <rh-m>\int_0^\infty v^ke^{-\alpha v}\,dv=k!\,\alpha^{-k-1}</rh-m> (<rh-m>\alpha&gt;0</rh-m>) and
+the moment bounds for <rh-m>E,E'</rh-m>:
+<rh-d>\frac{I}{k!}\le\frac{e^{7t}}{R^{k+1}}+\frac{e^{2t-t^2}}{1}+\frac{t+tX}{R^k}-\frac{e^{-t}}{3^{k+1}}
+\le\frac{e^{7t}}{R^{k+1}}+e^{2t-t^2}+\frac{e^{2t}}{R^k}-\frac{e^{-t}}{3^{k+1}}.</rh-d>
+Since <rh-m>k\ge t^2/9</rh-m> and <rh-m>t\ge 99/\log(R/3)</rh-m>, we have <rh-m>(R/3)^k\ge e^{11t}</rh-m>, so each of the first
+three positive terms is strictly less than <rh-m>\frac13\cdot e^{-t}/3^{k+1}</rh-m> (checking logarithms:
+for the middle term, <rh-m>2t-t^2&lt;-t-(k+1)\log 3-\log 3</rh-m> because <rh-m>t^2/9\cdot\log 3&lt;0.13\,t^2</rh-m>). Thus
+<rh-m>I&lt;0</rh-m>, a contradiction.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-onesided" data-label="thm:onesided"><p class="rhm-statement-head"><strong>Theorem 3.4</strong> <span class="rhm-statement-title">(One-sided criterion)</span></p><div class="rhm-statement-body"><p>Let <rh-m>M\ge1</rh-m>, <rh-m>\beta&gt;\frac12</rh-m>, and <rh-m>a\in(\Z/M\Z)^\times</rh-m> be such that every prime <rh-m>d\equiv a\pmod M</rh-m>
+satisfies <rh-m>d\equiv7\pmod8</rh-m>, <rh-m>\gcd(M,d)=1</rh-m>, and <rh-m>R_M(x)\le x^{\beta-1}</rh-m> for all sufficiently large
+<rh-m>x</rh-m>. Then for every Dirichlet character <rh-m>\chi</rh-m> modulo <rh-m>M</rh-m> and every <rh-m>\rho\in\C</rh-m> with <rh-m>\re\rho&gt;\beta</rh-m>,
+<rh-m>\tilde L(\rho,\chi)\ne0</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> If a one-sided upper bound <rh-m>R_M(x)\le x^{\beta-1}</rh-m> holds for every prime <rh-m>d</rh-m> in an admissible congruence class modulo <rh-m>M</rh-m>, then every <rh-m>\tilde L(s,\chi)</rh-m>, <rh-m>\chi\bmod M</rh-m> (<rh-m>L(s,\chi)</rh-m> with the pole at <rh-m>s=1</rh-m> removed), is zero-free on <rh-m>\re s&gt;\beta</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:grh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh" title="Theorem 1.1: GRH, half-plane form">1.1</a>.</p><div class="rhm-proof" data-proves="thm:onesided"><p class="rhm-proof-head"><em>Proof.</em></p><p>Fix <rh-m>\chi\bmod M</rh-m> and <rh-m>\rho</rh-m> with <rh-m>\re\rho&gt;\beta</rh-m>. If <rh-m>\re\rho\ge1</rh-m>, then <rh-m>\tilde L(\rho,\chi)\ne0</rh-m>
+immediately by <a class="rhm-lib" data-ref="lib:B1.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B1-3" title="(B1.3): Classical">(B1.3)</a>; hence we may assume <rh-m>\beta&lt;\re\rho&lt;1</rh-m> (in particular <rh-m>\rho\ne1</rh-m>). By
+the zero-free quadratic twist theorem <a class="rhm-lib" data-ref="lib:B2.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B2-1" title="(B2.1): New">(B2.1)</a>,
+there exists a prime <rh-m>d\equiv a\pmod M</rh-m> such that <rh-m>\tilde L(s,\xi\chi_d)\ne0</rh-m> for all
+<rh-m>\xi\bmod M</rh-m> and all <rh-m>s\in\C</rh-m> with <rh-m>\re s&gt;\beta</rh-m> and <rh-m>|\mathrm{Im}\,s|\le|\mathrm{Im}\,\rho|</rh-m>.
+By hypothesis, <rh-m>d\equiv7\pmod8</rh-m>, <rh-m>\gcd(M,d)=1</rh-m>, and <rh-m>R_M(e^v)\le e^{(\beta-1)v}</rh-m> for all large <rh-m>v</rh-m>.
+By Proposition <a class="rhm-ref" data-ref="prop:polar" href="/riemann-hypothesis/reader/3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms#prop-polar" title="Proposition 3.2">3.2</a>, <rh-m>E(v)=R_M(e^v)</rh-m> is polar with residue function <rh-m>r(s)</rh-m> having no
+zero of any <rh-m>\tilde L(\cdot,\xi\chi_d)</rh-m> in <rh-m>\{\re s&gt;\beta,\,|\mathrm{Im}\,s|\le|\mathrm{Im}\,\rho|\}</rh-m>.
+In particular, on the real interval <rh-m>(\beta,1)</rh-m> every simple pole has residue
+<rh-m>r(\sigma)=\frac{1}{\varphi(M)\sigma(1-\sigma)}\sum_\xi\ord_\sigma\tilde L(\cdot,\xi)\ge0</rh-m>, while
+for real <rh-m>\sigma\ge1</rh-m> we have <rh-m>r(\sigma)=0\ge0</rh-m> by analyticity of <rh-m>\Phi</rh-m> on <rh-m>\{\re s\ge1\}</rh-m>; thus
+<rh-m>r(\sigma)\ge0</rh-m> for all real <rh-m>\sigma&gt;\beta</rh-m>. Applying Landau’s lemma with non-negative real poles
+<a class="rhm-lib" data-ref="lib:B2.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B2-2" title="(B2.2): New">(B2.2)</a> shows that <rh-m>r(\rho)=0</rh-m>; since <rh-m>\rho\ne1</rh-m>, <rh-m>\ord_\rho\tilde L(\cdot,\xi\chi_d)=0</rh-m> for
+all <rh-m>\xi</rh-m>, and <rh-m>\ord_\rho\tilde L(\cdot,\xi)\ge0</rh-m>, we must have <rh-m>\ord_\rho\tilde L(\cdot,\chi)=0</rh-m>,
+i.e. <rh-m>\tilde L(\rho,\chi)\ne0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

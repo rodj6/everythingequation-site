@@ -1,0 +1,242 @@
+<p>To bound local Bessel pairings simultaneously over <rh-m>\C</rh-m> (§<a class="rhm-ref" data-ref="sub:rp-complex" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits" title="Complex place specialisation, shell summation, and band limits">9.5</a>) and finite
+semilocal places (§10), we work over a <em>place</em> <rh-m>A</rh-m>: a locally compact Polish commutative
+ring with continuous involution <rh-m>\star</rh-m>, Haar measure <rh-m>\Vol</rh-m>, <rh-m>\tau</rh-m> (<rh-m>\tau+\bar\tau=1</rh-m>), skew
+unit <rh-m>\delta\in A^\times</rh-m> (<rh-m>\bar\delta=-\delta</rh-m>), Haar measure <rh-m>\nu_{\mathrm{sk}}</rh-m> on
+<rh-m>A^-=\{x:\bar x=-x\}</rh-m> with <rh-m>(p_1,p_2)\mapsto\tau\delta^{-1}p_1+p_2</rh-m> sending
+<rh-m>\nu_{\mathrm{sk}}\otimes\nu_{\mathrm{sk}}\to\Vol</rh-m>, multiplicative modulus <rh-m>|\cdot|_A\colon A\to[0,\infty]</rh-m>
+(<rh-m>\mathrm{md}</rh-m> in §10) scaling matrix action by <rh-m>|\det M|_A^{-1}</rh-m> with <rh-m>A^\times</rh-m> full measure and <rh-m>|\cdot|_A^{-1/2}</rh-m> locally integrable,
+unitary continuous additive character <rh-m>\psi\colon A\to\C</rh-m>, and Plancherel constant <rh-m>c_A</rh-m> (a
+continuous integrable <rh-m>G\ge0</rh-m> with <rh-m>G(0)=1</rh-m> and <rh-m>\int|\widehat G|\le c_A</rh-m>, yielding
+<rh-m>\int_{A^\iota}|\int_{A^\iota}\psi(\xi x^*\cdot w)f(w)\,dw|^2\,dx\le(c_A/|\xi|_A)^{|\iota|}\int|f|^2</rh-m>
+for <rh-m>\xi\in A^\times</rh-m>, <a class="rhm-lib" data-ref="lib:B19.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B19-1" title="(B19.1): Classical">(B19.1)</a>).</p>
+<p>Given <rh-m>\mathfrak{s}</rh-m> and invertible Hermitian <rh-m>T\in M_{\kappa\sqcup\{\star\}}(A)</rh-m> on
+<rh-m>V_\varrho=X_0\oplus Az</rh-m>, form the split Hermitian form <rh-m>J_T</rh-m> on <rh-m>V=A^{I_{\mathfrak{s}}}</rh-m> and
+<rh-m>G=\U(J_T)</rh-m>, with <rh-m>\mathrm{fl}(e_a)=\mathrm{fl}(e_a^*)=a</rh-m>, <rh-m>\mathrm{fl}(z)=\varrho</rh-m>,
+<rh-m>\mathrm{fl}(x_j)=\varrho+1</rh-m>. Define: <rh-m>H_l=\{g\in G:g\text{ fixes }e_a,e_a^*\ (a&lt;l),\ z\ (l&gt;\varrho),\ \text{all }(l&gt;\varrho+1)\}</rh-m>
+with <rh-m>\mathsf{H}:=H_{\varrho+1}</rh-m>;
+<rh-m>\mathcal{N}_{&lt;l}</rh-m> block unitriangular on <rh-m>(e_0,\dots,e_{l-1},V_l,e_{l-1}^*,\dots,e_0^*)</rh-m>
+(<rh-m>=\sU</rh-m> for <rh-m>l\ge\varrho</rh-m>); <rh-m>\mathcal{N}_l=H_l\cap\mathcal{N}_{&lt;l+1}</rh-m>, parametrised for <rh-m>l&lt;\varrho</rh-m>
+by Heisenberg Eichler elements <rh-m>\nu_l(v,\beta)</rh-m> (<rh-m>v\in V_{l+1},\beta\in A^-</rh-m>) with Haar measure
+<rh-m>\eta_l</rh-m> (<rh-m>\delta_1</rh-m> for <rh-m>l\ge\varrho</rh-m>); <rh-m>Q_l</rh-m> unitriangular on <rh-m>f_0,\dots,f_{l-1}</rh-m> (<rh-m>l\le n</rh-m>,
+and <rh-m>\sU</rh-m> for <rh-m>l&gt;n</rh-m>); and Weyl elements <rh-m>w_l(c)</rh-m> (<rh-m>e_l\mapsto ce_l^*</rh-m>, <rh-m>e_l^*\mapsto\bar c^{-1}e_l</rh-m>,
+<rh-m>l&lt;\varrho,c\in A^\times</rh-m>), <rh-m>w_p=w_p^{(j)}:=\prod_{a&lt;j}w_a(p_a)</rh-m>, and <rh-m>\mathfrak{t}_j(p,q)=w_q^{-1}w_p</rh-m>.
+For measures <rh-m>(\sigma_l)</rh-m> on <rh-m>G</rh-m>, write <rh-m>\sigma_{[a,b]}:=\sigma_b*\cdots*\sigma_a</rh-m> (<rh-m>\delta_1</rh-m> if
+<rh-m>b&lt;a</rh-m>). Set <rh-m>\mathfrak{o}_b(g):=g^{-1}f_b</rh-m> (<rh-m>0\le b\le\varrho</rh-m>). A <em>hyperbolic basis</em> of
+<rh-m>V_\varrho</rh-m> is a volume-preserving basis with Gram matrix equal to <rh-m>m+1</rh-m> hyperbolic planes plus
+<rh-m>I_\iota</rh-m> (<rh-m>k+1=|\iota|+2m+2</rh-m>, <rh-m>|\det T|_A=1</rh-m>); adjoining <rh-m>(e_a,e_a^*)</rh-m> (<rh-m>a\ge b</rh-m>) gives a basis
+<rh-m>E_b</rh-m> of <rh-m>V_b</rh-m> with orthonormal columns <rh-m>E_\perp</rh-m> and Leray quadric measure
+<rh-m>\delta^{(b)}:=\delta_{\delta h(f_b,f_b)}</rh-m> on <rh-m>\{v\in V_b:h(v,v)=h(f_b,f_b)\}</rh-m> from the
+weakly continuous Radon disintegration of <rh-m>\mu_b</rh-m> along <rh-m>\delta h(v,v)\in A^-</rh-m> with respect
+to <rh-m>\nu_{\mathrm{sk}}</rh-m> (using local integrability of <rh-m>|\cdot|_A^{-1/2}</rh-m>; Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(i), <a class="rhm-lib" data-ref="lib:B19.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B19-2" title="(B19.2): Classical">(B19.2)</a>).</p><div class="rhm-statement rhm-definition" id="def-rp-lg" data-label="def:rp-lg"><p class="rhm-statement-head"><strong>Definition 9.8</strong> <span class="rhm-statement-title">(Size, level, pairing kernel, and gauge)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>A <em>size</em> <rh-m>S=(B_i)_{i\in\N}</rh-m> for <rh-m>T</rh-m> is a filtration of subsets of <rh-m>A</rh-m> containing
+  <rh-m>0,1</rh-m>, stable under <rh-m>-</rh-m> and <rh-m>\star</rh-m>, with <rh-m>B_iB_j\subset B_{i+j}</rh-m>, sums of <rh-m>\le r+1</rh-m> elements of
+  <rh-m>B_i</rh-m> in <rh-m>B_{i+1}</rh-m>, and <rh-m>J_T,J_T^{-1}\in B_1</rh-m>. We also write <rh-m>v\in B_i</rh-m> or <rh-m>X\in B_i</rh-m> (size <rh-m>i</rh-m>;
+  <rh-m>B_i(S)</rh-m> when varying <rh-m>S</rh-m>) when all entries lie in <rh-m>B_i</rh-m>. A
+  sequence <rh-m>p\colon\N\to A^\times</rh-m> is an <em><rh-m>S</rh-m>-head of length <rh-m>j</rh-m></em> if
+  <rh-m>(\prod_{a&lt;l}p_a)^{-1}\in B_1</rh-m> for all <rh-m>l\le j</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>A <em>level</em> <rh-m>F</rh-m> consists of a hyperbolic basis of <rh-m>V_\varrho</rh-m>, <rh-m>s</rh-m>-finite measures
+  <rh-m>\theta</rh-m> on <rh-m>H_\varrho</rh-m> (<rh-m>(\mathfrak{o}_\varrho)_*\theta=\delta^{(\varrho)}</rh-m>) and
+  <rh-m>\mu_{\mathsf{H}}\ne0</rh-m> on <rh-m>\mathsf{H}</rh-m> (right <rh-m>\mathsf{H}</rh-m>-invariant with
+  <rh-m>\mu_{\mathsf{H}}\{h:\exists u\in\sU,\,uhg\in\cB\}\le1</rh-m>), a Hermitian unit <rh-m>g_F\in A^\times</rh-m>,
+  open <rh-m>0\in\mathfrak{B}\subset V</rh-m> with compact closure, compact <rh-m>\cB\subset G</rh-m>, and measurable
+  <rh-m>\cT\subset G</rh-m>. Put <rh-m>\mathsf{w}_l:=(w_l(\cdot)^{-1})_*(|c|_A^{k+1+2(\varrho-l-1)}\,dc)</rh-m>,
+  <rh-m>\theta_l:=\mathsf{w}_l*\eta_l</rh-m> (<rh-m>l&lt;\varrho</rh-m>), <rh-m>\theta_\varrho:=\theta</rh-m>,
+  <rh-m>\theta_{\varrho+1}:=\mu_{\mathsf{H}}</rh-m>, <rh-m>\theta_l:=\delta_1</rh-m> (<rh-m>l&gt;\varrho+1</rh-m>);
+  stack measures <rh-m>\mathsf{m}_{l,i}:=(\eta_{l+i-1}*\theta_{l+i-1})*\cdots*(\eta_l*\theta_l)</rh-m>,
+  <rh-m>\mathsf{m}_j:=\mathsf{m}_{0,j}</rh-m>, group measure
+  <rh-m>\mathsf{M}:=\mathsf{m}_{0,\varrho+2}</rh-m>, upper measures
+  <rh-m>\theta_{[l,\varrho+1]}</rh-m>, and <rh-m>\bar\theta:=\theta_{[0,\varrho+1]}</rh-m>; call <rh-m>g\in Q_j\cB</rh-m> <em>near
+  at <rh-m>j</rh-m></em>; close pairs <rh-m>\cW:=\{(u_1,u_2)\in V^2:u_1\in\mathfrak{B},\,g_F^{-1}(u_1-u_2)\in\mathfrak{B}\}</rh-m>;
+  <rh-m>\mathfrak{g}_a(x,xy):=\{w_{e_a^*}:(x^{-1}w,(xy)^{-1}w)\in\cW,\,w_{e_b^*}=0\ \forall b&lt;a\}</rh-m>
+  (<rh-m>a&lt;\varrho</rh-m>); <rh-m>s_F:=\max(0,|\iota|-(3n+1+m))</rh-m>;
+  <rh-m>\wp_j(x,xy):=\prod_{a&lt;j}\Vol(\mathfrak{g}_a(x,xy))^{s_F}</rh-m>; and
+  <rh-m>\mathrm{fl}_l(u):=|u|_A^{k+1+2(\varrho-(l+1))+1/2}</rh-m> (default <rh-m>u=g_F</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Write <rh-m>\mathrm{FM}_j(K,c)</rh-m> if <rh-m>\int_{\sigma g\in Q_{j+1}\cB}c(\sigma g)\,d\theta_j(\sigma)\le K</rh-m>
+  (<rh-m>\forall g\in G</rh-m>). For <rh-m>k\colon G^2\to\C</rh-m>, put <rh-m>k_j(g,y):=\int k(\sigma g,\sigma y)\,d\theta_{[j,\varrho+1]}(\sigma)</rh-m>.
+  A measurable <rh-m>k</rh-m> is a <em>pairing kernel at <rh-m>j</rh-m> twisted by <rh-m>w</rh-m></em> if <rh-m>w</rh-m> commutes with <rh-m>H_j</rh-m>,
+  <rh-m>\sup_{g,y}\int|k(\sigma g,\sigma y)|\,d\theta_{[l,\varrho+1]}&lt;\infty</rh-m> (<rh-m>\forall l</rh-m>),
+  <rh-m>k_{l+1}(u_1g,u_2y)=\psi(g_F^{-1}(\sigma(wu_2w^{-1})-\sigma(u_1)))k_{l+1}(g,y)</rh-m>
+  (<rh-m>u_1,u_2\in\mathcal{N}_{&lt;l}</rh-m>), and <rh-m>k_l(g,y)\ne0\implies g\in Q_l\cB</rh-m>. Put
+  <rh-m>\wp_j^-(x,z):=\mathbf{1}_{Q_j\cB}(z)\wp_j(z,zx)^{-1}</rh-m>,
+  <rh-m>\mathsf{P}_l(k;g,y):=\int|k_{l+1}(\sigma g,\sigma y)|\,d\theta_l(\sigma)</rh-m>,
+  <rh-m>\mathsf{A}_j(g):=\wp_j(g,gx)|k_{j+1}(g,gx)|^2</rh-m>,
+  <rh-m>\mathsf{b}_j(g):=\mathbf{1}_{j&lt;n}\int(\mathsf{A}_j+\mathsf{b}_{j+1})(\sigma g)\,d\theta_j(\sigma)</rh-m>,
+  and <rh-m>\mathsf{Z}_j(x):=\int\mathsf{b}_j(g)\,d\theta_{[0,j-1]}(g)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>A <em>gauge</em> <rh-m>\Gamma=((B_j),\Lambda)</rh-m> for <rh-m>F</rh-m> is a size of compact sets with
+  <rh-m>\Lambda\ge2</rh-m> such that <rh-m>m\le9n</rh-m>, <rh-m>c_A\ge1</rh-m>, <rh-m>g_F,\tau\delta^{-1}\in B_1</rh-m>, <rh-m>F</rh-m>’s basis matrix
+  and <rh-m>\cB</rh-m> lie in <rh-m>B_1</rh-m>, <rh-m>\mathfrak{B}\subset B_1</rh-m>, <rh-m>|u|_A\le\Lambda^j</rh-m> (<rh-m>u\in B_j\cap A^\times</rh-m>),
+  <rh-m>\Vol(B_j)\le\Lambda^{j+1}</rh-m>, and:
+  <em>(Cone mass)</em> for <rh-m>m\le|\sigma|\le m+\varrho</rh-m>, the <rh-m>0</rh-m>-quadric Leray measure <rh-m>\delta_0</rh-m>
+  (disintegrated with respect to <rh-m>\nu_{\mathrm{sk}}</rh-m>) of the split Gram matrix
+  <rh-m>J_{\mathrm{hyp}}(\sigma):=\bigl(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\bigr)\oplus\bigl(\begin{smallmatrix}0&amp;I_\sigma\\I_\sigma&amp;0\end{smallmatrix}\bigr)</rh-m>
+  (<rh-m>1+|\sigma|\in[m+1,m+\varrho+1]</rh-m> hyperbolic planes) gives <rh-m>B_j^{2(1+|\sigma|)}</rh-m> mass <rh-m>\le\Lambda^{99n(j+1)}</rh-m>;
+  <em>(Complement volume)</em> for <rh-m>x\in\cB</rh-m>, <rh-m>y\in\cT</rh-m>, <rh-m>v\in M_{\varrho\times\iota}(A)</rh-m>, with
+  <rh-m>W=\{w\in A^\iota:vw=0,\,(x^{-1}E_\perp w,(xy)^{-1}E_\perp w)\in\cW\}</rh-m>, some measurable
+  <rh-m>\varphi\colon A^\iota\to[0,\infty]</rh-m> satisfies <rh-m>\Vol((u^*\cdot)W)^{-1}\le\varphi(u)</rh-m>,
+  <rh-m>\Vol\{c\in A:\forall w\in W,\,\exists z,z'\in\cW,\,(cu)^*\cdot w=g_F^{-1}(h(z_1,z'_1)-h(z_2,z'_2))\}\le\varphi(u)</rh-m>,
+  and <rh-m>\int_{B_j}\varphi(u)^{s_F}\,du\le\Lambda^{99n(j+1)}</rh-m> (<rh-m>\forall j</rh-m>).
+  Put <rh-m>\sP(\Gamma):=\{x\in\cT:g_F^{-1}(x-1)\in B_1(\Gamma)\}</rh-m>.</p></div></li></ul></div></div><div class="rhm-statement rhm-proposition" id="prop-rp-size" data-label="prop:rp-size"><p class="rhm-statement-head"><strong>Proposition 9.9</strong> <span class="rhm-statement-title">(Size calculus, back substitution, and minor bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S=(B_i)</rh-m> be a size for <rh-m>T</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>If <rh-m>Z\in M_j(A)\cap B_7</rh-m> (<rh-m>j\le\varrho</rh-m>) then <rh-m>\det Z\in B_{8j}</rh-m>. If <rh-m>J_TX=Y^*J_T</rh-m>
+  and every row <rh-m>m</rh-m> of <rh-m>Y</rh-m> with <rh-m>(J_T)_{mb}\ne0</rh-m> lies in <rh-m>B_i</rh-m>, then <rh-m>X_{ab}\in B_{i+4}</rh-m> (hence
+  <rh-m>x\in G\cap B_i\implies x^{-1}\in B_{i+4}</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Back substitution:</em> Let <rh-m>u\in\mathcal{N}_{&lt;j}</rh-m>, <rh-m>r\in A^\times</rh-m> with <rh-m>\bar r=r\in B_1</rh-m>.
+  If each <rh-m>a&lt;\min(j,\varrho)</rh-m> admits <rh-m>w\in B_c</rh-m> with <rh-m>w_{e_b^*}=\delta_{ab}</rh-m> (<rh-m>b\le a</rh-m>) and
+  <rh-m>r^{-1}(1-u)w\in B_c</rh-m>, then <rh-m>r^{-1}(1-u^{-1})\in B_{c+4+(2c+8)j}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Minors and heads:</em> Let <rh-m>K\subset G\cap B_1</rh-m>, <rh-m>j\le\varrho</rh-m>, <rh-m>s\in Q_j</rh-m>, <rh-m>sg\in K</rh-m>,
+  and <rh-m>Q_jw_p^{-1}g\cap K\ne\emptyset</rh-m>. Then <rh-m>(\prod_{b\le a}p_b)s_{i,e_a^*}\in B_{9n}</rh-m> (<rh-m>a&lt;j</rh-m>,
+  <rh-m>i\in I_{\mathfrak{s}}</rh-m>) and <rh-m>\prod_{b&lt;l}p_b\in B_{9n}</rh-m> (<rh-m>l\le j</rh-m>). If <rh-m>p</rh-m> is an <rh-m>S</rh-m>-head of
+  length <rh-m>j</rh-m>, then <rh-m>p_a,p_a^{-1},s_{i,e_a^*}\in B_{10n}</rh-m> (<rh-m>a&lt;j</rh-m>); if also <rh-m>s\in\mathcal{N}_{&lt;j}</rh-m>,
+  then <rh-m>g\in B_{60n^2}</rh-m> and <rh-m>w_p^{-1}g\in B_{99n^2}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-size"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Cofactor induction gives <rh-m>\det Z\in B_{8j}</rh-m>, and <rh-m>X=J_T^{-1}Y^*J_T</rh-m> gives <rh-m>X_{ab}\in B_{i+4}</rh-m>.</p>
+<p>(b) For any <rh-m>X</rh-m> and row <rh-m>m</rh-m>, if <rh-m>X_{mk}\in B_d</rh-m> whenever <rh-m>\mathrm{fl}(k)\ge j</rh-m> or <rh-m>\mathrm{lev}(k)\le\varrho</rh-m>,
+and each <rh-m>a&lt;\min(j,\varrho)</rh-m> admits <rh-m>w\in B_c</rh-m> with <rh-m>w_{e_b^*}=\delta_{ab}</rh-m> (<rh-m>b\le a</rh-m>) and <rh-m>Xw\in B_d</rh-m>, then
+induction on <rh-m>i</rh-m> via <rh-m>X_{m,e_a^*}=(Xw)_m-\sum_{k\ne e_a^*}X_{mk}w_k</rh-m> (remaining <rh-m>\mathrm{lev}(k)&gt;\varrho</rh-m>
+terms have <rh-m>\mathrm{fl}(k)&gt;a</rh-m>) yields <rh-m>X_{mk}\in B_{d+(c+3)i}</rh-m> whenever <rh-m>\mathrm{fl}(k)+i\ge j</rh-m>
+or <rh-m>\mathrm{lev}(k)\le\varrho</rh-m>. For any column <rh-m>k'</rh-m> with <rh-m>\mathrm{fl}(k')\ge j</rh-m> or
+<rh-m>\mathrm{lev}(k')\le\varrho</rh-m>, every row <rh-m>m</rh-m> with <rh-m>(J_T)_{mk'}\ne0</rh-m> satisfies <rh-m>\mathrm{fl}(m)\ge j</rh-m>
+or <rh-m>\mathrm{lev}(m)\ge\varrho</rh-m> (as <rh-m>J_T</rh-m> pairs <rh-m>e_a\leftrightarrow e_a^*</rh-m> and preserves <rh-m>V_\varrho</rh-m>),
+hence <rh-m>(1-u)_{mk}=0</rh-m> whenever <rh-m>\mathrm{fl}(k)\ge j</rh-m> or <rh-m>\mathrm{lev}(k)\le\varrho</rh-m> (as
+<rh-m>u\in\mathcal{N}_{&lt;j}</rh-m>); applying the row induction (<rh-m>i=j</rh-m>) to <rh-m>X=r^{-1}(1-u)</rh-m> on such rows <rh-m>m</rh-m>
+puts those rows in <rh-m>B_{c+(c+3)j}</rh-m>, whence <rh-m>J_T(r^{-1}(1-u^{-1}))=(r^{-1}(1-u))^*J_T</rh-m> (as <rh-m>\bar r=r</rh-m>)
+and (a) put <rh-m>(r^{-1}(1-u^{-1}))_{ik'}\in B_{c+4+(c+3)j}</rh-m> for all <rh-m>i</rh-m> and all <rh-m>k'</rh-m> with
+<rh-m>\mathrm{fl}(k')\ge j</rh-m> or <rh-m>\mathrm{lev}(k')\le\varrho</rh-m>; a second pass with <rh-m>uw\in B_{c+2}</rh-m> (satisfying
+<rh-m>(uw)_{e_b^*}=\delta_{ab}</rh-m> for <rh-m>b\le a</rh-m> and <rh-m>r^{-1}(1-u^{-1})uw=-r^{-1}(1-u)w</rh-m>) proves (b).</p>
+<p>(c) Pick <rh-m>\eta\in Q_j</rh-m> with <rh-m>\eta w_p^{-1}g\in K</rh-m>, so <rh-m>M:=(sg)(\eta w_p^{-1}g)^{-1}=sw_p\eta^{-1}\in B_7</rh-m>
+by (a). On rows <rh-m>(e_0^*,\dots,e_{a-1}^*,i)</rh-m> and columns <rh-m>(e_0,\dots,e_a)</rh-m> (<rh-m>a&lt;j</rh-m>), right
+multiplication by <rh-m>\eta^{-1}\in Q_j</rh-m> is upper unitriangular (<rh-m>\det=1</rh-m>), leaving the lower
+triangular submatrix of <rh-m>sw_p</rh-m> with diagonal <rh-m>p_0,\dots,p_{a-1},p_as_{i,e_a^*}</rh-m>. By (a),
+<rh-m>(\prod_{b\le a}p_b)s_{i,e_a^*}\in B_{8(a+1)}\subset B_{9n}</rh-m>; <rh-m>i=e_a^*</rh-m> gives <rh-m>\prod_{b\le a}p_b\in B_{9n}</rh-m>.
+For a head <rh-m>p</rh-m>, multiplying by <rh-m>(\prod_{b\le a}p_b)^{-1},(\prod_{b&lt;a}p_b)^{-1}\in B_1</rh-m> puts
+<rh-m>p_a,p_a^{-1},s_{i,e_a^*}\in B_{10n}</rh-m>. When <rh-m>s\in\mathcal{N}_{&lt;j}</rh-m>, (b) (<rh-m>r=1,w=e_a^*,c=10n+1</rh-m>)
+bounds <rh-m>s^{-1}</rh-m>, and multiplying by <rh-m>sg\in K</rh-m> and <rh-m>w_p^{-1}</rh-m> gives <rh-m>g\in B_{60n^2}</rh-m>, <rh-m>w_p^{-1}g\in B_{99n^2}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-rp-tower" data-label="prop:rp-tower"><p class="rhm-statement-head"><strong>Proposition 9.10</strong> <span class="rhm-statement-title">(Tower measures, invariance, and Weyl-ratio scaling)</span></p><div class="rhm-statement-body"><p>Let <rh-m>F</rh-m> be a level.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For <rh-m>0\le b\le\varrho</rh-m> and <rh-m>s\in H_b</rh-m>, both <rh-m>\sigma\mapsto\mathfrak{o}_b(\sigma)</rh-m> and
+  <rh-m>\sigma\mapsto s\,\mathfrak{o}_b(\sigma)</rh-m> push <rh-m>\theta_b</rh-m> to <rh-m>\delta^{(b)}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For <rh-m>j\le\varrho</rh-m> and measurable <rh-m>\Phi\colon G\to[0,\infty]</rh-m>,
+  <rh-m>\int\Phi(\mathfrak{t}_j(p,q)x)\,d\bar\theta(x)=(\prod_{a&lt;j}|p_a/q_a|_A^{k+2(\varrho-a)})\int\Phi\,d\bar\theta</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>If <rh-m>H_l\le S\le G</rh-m> and <rh-m>f\ge0</rh-m> is measurable and left <rh-m>(Q_{l+1}\cap S)</rh-m>-invariant, then
+  <rh-m>\int f(xs)\,d\theta_l(x)=\int f\,d\theta_l</rh-m> (<rh-m>s\in Q_l\cap S</rh-m>). Hence for <rh-m>l+i=\varrho+2</rh-m>,
+  <rh-m>\mathsf{m}_{l,i}</rh-m> is right <rh-m>H_l</rh-m>-invariant (<rh-m>\mathsf{M}</rh-m> is right-invariant),
+  <rh-m>\mathsf{m}_j=\eta_{&lt;j}*\theta_{[0,j-1]}</rh-m>, and <rh-m>\mathsf{m}_{l,i}\ne0</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>If <rh-m>\mathsf{M}</rh-m> is Haar, then for <rh-m>j\le\varrho+2</rh-m>, <rh-m>p\colon\N\to A^\times</rh-m>, and
+  measurable left <rh-m>H_j</rh-m>-invariant <rh-m>\Phi\ge0</rh-m>, <rh-m>\int\Phi(w_p^{-1}g)\,d\mathsf{m}_j(g)=\int\Phi\,d\mathsf{m}_j</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-tower"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) For <rh-m>b=\varrho</rh-m>, <rh-m>(\mathfrak{o}_\varrho)_*\theta_\varrho=\delta^{(\varrho)}</rh-m> by definition.
+For <rh-m>b&lt;\varrho</rh-m>, <rh-m>\mathfrak{o}_b(w_b(c)^{-1}\nu_b(v,\beta))=\nu_b(-v,-\beta)w_b(c)e_b=\mathrm{fc}_0(c,-cv,-\beta)</rh-m>
+with <rh-m>|c|_A^{k+1+2(\varrho-b-1)}\,dc\,dv\,d\nu_{\mathrm{sk}}(\beta)</rh-m> pushing forward to <rh-m>dt\,dw\,d\nu_{\mathrm{sk}}(a)</rh-m>,
+so <rh-m>(\mathfrak{o}_b)_*\theta_b=\delta_0=\delta^{(b)}</rh-m> directly by Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(i).
+Moreover, for every <rh-m>0\le b\le\varrho</rh-m> and <rh-m>s\in H_b</rh-m>, <rh-m>s</rh-m> preserves <rh-m>\mu_b</rh-m> and <rh-m>h</rh-m> (<rh-m>|\det(s|_{V_b})|_A=1</rh-m>),
+so <rh-m>r\mapsto s_*\delta_r</rh-m> is also a weakly continuous Radon disintegration of <rh-m>\mu_b</rh-m> along <rh-m>\delta h(v,v)</rh-m>
+with respect to <rh-m>\nu_{\mathrm{sk}}</rh-m>; uniqueness of weakly continuous Radon disintegrations
+(Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(i)) forces <rh-m>s_*\delta_r=\delta_r</rh-m> for
+<em>every</em> <rh-m>r\in A^-</rh-m> (not merely a.e. <rh-m>r</rh-m>), in particular <rh-m>s_*\delta^{(b)}=\delta^{(b)}</rh-m>.</p>
+<p>(b) Induct on <rh-m>j</rh-m>: commute <rh-m>\mathsf{w}_j</rh-m> past <rh-m>H_{j+1}</rh-m> to the front of <rh-m>\theta_{[j,\varrho+1]}</rh-m>,
+where left multiplication by <rh-m>\mathfrak{t}_{j+1}(p,q)</rh-m> sends <rh-m>c\mapsto(q_j/p_j)c</rh-m> and scales
+<rh-m>|c|_A^{k+1+2(\varrho-j-1)}\,dc</rh-m> by <rh-m>|p_j/q_j|_A^{k+2(\varrho-j)}</rh-m>.</p>
+<p>(c) For <rh-m>l&gt;\varrho+1</rh-m>, <rh-m>Q_l=Q_{l+1}=\sU</rh-m> and <rh-m>\theta_l=\delta_1</rh-m>, giving the claim directly. For
+<rh-m>l\le\varrho+1</rh-m>, factor <rh-m>s=\gamma\nu</rh-m> (<rh-m>\gamma\in H_l\le S</rh-m>, <rh-m>\nu\in\mathcal{N}_{&lt;l}\cap S</rh-m>);
+conjugating <rh-m>\nu</rh-m> past <rh-m>x\in H_l</rh-m> lands in <rh-m>\mathcal{N}_{&lt;l}\cap S\le Q_{l+1}\cap S</rh-m> and drops out.
+For <rh-m>l\le\varrho</rh-m>, left <rh-m>(Q_{l+1}\cap H_l)</rh-m>-invariance descends <rh-m>f</rh-m> to <rh-m>(Q_{l+1}\cap H_l)\backslash H_l</rh-m>,
+hence measurably through the continuous injection <rh-m>\mathfrak{o}_l</rh-m> into Polish <rh-m>V_l</rh-m> (Lusin–Suslin),
+so <rh-m>\gamma</rh-m> drops out by (a); for <rh-m>l=\varrho+1</rh-m>, <rh-m>\mathsf{H}=H_{\varrho+1}</rh-m> and right <rh-m>\mathsf{H}</rh-m>-invariance
+of <rh-m>\theta_{\varrho+1}=\mu_{\mathsf{H}}</rh-m> eliminate <rh-m>\gamma</rh-m>. Induction on <rh-m>i</rh-m> (using
+<rh-m>\delta_h*\eta_l=\eta_l*\delta_h</rh-m> for <rh-m>h\in H_{l+1}</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(iii))
+gives right <rh-m>H_l</rh-m>-invariance of <rh-m>\mathsf{m}_{l,i}</rh-m>; commuting <rh-m>\theta_a</rh-m> past <rh-m>\eta_{&lt;a}</rh-m> gives
+<rh-m>\mathsf{m}_j=\eta_{&lt;j}*\theta_{[0,j-1]}</rh-m>; and <rh-m>\mu_{\mathsf{H}},\delta^{(b)}\ne0</rh-m> gives <rh-m>\mathsf{m}_{l,i}\ne0</rh-m>.</p>
+<p>(d) Write <rh-m>\mathsf{M}=\rho*\nu</rh-m> with <rh-m>\rho=\mathsf{m}_{j,\varrho+2-j}</rh-m> (supported on <rh-m>H_j</rh-m>, right
+<rh-m>H_j</rh-m>-invariant by (c), commuting with <rh-m>\delta_{w_p^{-1}}</rh-m>) and <rh-m>\nu=\mathsf{m}_j</rh-m>. For <rh-m>f&gt;0</rh-m>
+with <rh-m>\int f\,d\mathsf{M}&lt;\infty</rh-m>, Fubini gives
+<rh-m>\int\Phi\,d\nu=\int(\Phi(x)/\int f(yx)\,d\rho(y))f(x)\,d\mathsf{M}(x)</rh-m> for left <rh-m>H_j</rh-m>-invariant
+<rh-m>\Phi</rh-m>; left-invariance of <rh-m>\mathsf{M}</rh-m> and <rh-m>\delta_{w_p^{-1}}*\mathsf{M}=\rho*(\delta_{w_p^{-1}}*\nu)</rh-m>
+yield (d).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-rp-flatcharts" data-label="prop:rp-flatcharts"><p class="rhm-statement-head"><strong>Proposition 9.11</strong> <span class="rhm-statement-title">(Flat-chart fibre bounds and gauge estimates)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\Gamma=((B_j),\Lambda)</rh-m> be a gauge for <rh-m>F</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>Q_j\cB</rh-m> is measurable; if <rh-m>\mathrm{FM}_b(V,1)</rh-m> holds for all <rh-m>b\le\varrho</rh-m>, then
+  <rh-m>\theta_{[l,\varrho+1]}\{g:gc\in Q_{\varrho+2}\cB\}\le V^{n-l}</rh-m>. Moreover
+  <rh-m>\{((x,y),c):c\in\mathfrak{g}_a(x,xy)\}</rh-m> is open, <rh-m>\mathfrak{g}_a(\xi x,\xi y)=\mathfrak{g}_a(x,y)</rh-m>
+  (<rh-m>\xi\in Q_{a+1}</rh-m>), <rh-m>0&lt;\Vol(\mathfrak{g}_a(x,xy))&lt;\infty</rh-m>, and <rh-m>\wp_j</rh-m> is measurable, finite,
+  nonzero, and diagonally left <rh-m>Q_j</rh-m>-invariant (<rh-m>\wp_j(\xi x,\xi y)=\wp_j(x,y)</rh-m> for <rh-m>\xi\in Q_j</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Fibre bounds:</em> Write <rh-m>\sigma_b:=\{0,\dots,m-1\}\sqcup\{a:b\le a&lt;\varrho\}</rh-m>
+  (<rh-m>|\sigma_b|=m+\varrho-b\in[m,m+\varrho]</rh-m>) for the further hyperbolic pairs of <rh-m>E_b</rh-m>
+  and <rh-m>P_b:=A\times A^{\sigma_b}</rh-m>, so that in <rh-m>E_b</rh-m>-coordinates
+  <rh-m>k=((k_0,p_1);(p_2,w,k_1))</rh-m> with base <rh-m>p=(p_1,p_2)\in P_b</rh-m>, orthonormal block
+  <rh-m>w\in A^\iota</rh-m>, and fibre coordinates <rh-m>(k_0,k_1)\in A\times A^{\sigma_b}</rh-m>, the Gram matrix is
+  <rh-m>E_b^*J_TE_b=\bigl(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\bigr)\oplus\bigl(\begin{smallmatrix}0&amp;0&amp;I_{\sigma_b}\\0&amp;I_\iota&amp;0\\I_{\sigma_b}&amp;0&amp;0\end{smallmatrix}\bigr)</rh-m>.
+  Say a positive measure <rh-m>q</rh-m> on <rh-m>V_b</rh-m> has <em>fibre bound <rh-m>M</rh-m> at size <rh-m>j</rh-m></em> if there exist
+  an <rh-m>s</rh-m>-finite measure space <rh-m>(Z,\zeta)</rh-m>, a measurable parametrisation
+  <rh-m>K\colon(P_b\times A^\iota)\times Z\to A^{2+2|\sigma_b|+|\iota|}</rh-m> whose
+  <rh-m>(p_1,p_2,w)</rh-m>-coordinates equal <rh-m>(p,w)</rh-m> with <rh-m>(E_b\circ K)_*(dp\,dw\,d\zeta)=q</rh-m>, and a
+  measurable <rh-m>\mu\colon P_b\to[0,\infty]</rh-m> satisfying
+  <rh-m>\zeta(\{z\in Z:K((p,w),z)\in B_{j+4}\})\le\mu(p)</rh-m> uniformly in <rh-m>w\in A^\iota</rh-m> and
+  <rh-m>\int_{P_b}\mu(p)\,dp\le M</rh-m>. If <rh-m>q</rh-m> has fibre bound <rh-m>M</rh-m> at size <rh-m>j</rh-m>, then for any
+  measurable <rh-m>\Phi\ge0</rh-m> on <rh-m>V_b</rh-m> and <rh-m>G\colon P_b\times A^\iota\to[0,\infty]</rh-m> with
+  <rh-m>\Phi(E_bk)\le G(p(k),w(k))</rh-m> (<rh-m>\forall k\in B_{j+4}</rh-m>) and
+  <rh-m>\int_{A^\iota}G(p,w)\,dw\le K_0</rh-m> (<rh-m>\forall p\in P_b</rh-m>), one has
+  <rh-m>\int_{B_j}\Phi(v)\,dq(v)\le MK_0</rh-m>; in particular, for measurable <rh-m>\varphi\ge0</rh-m> on <rh-m>A^\iota</rh-m>,
+  <rh-m>\int_{B_j}\varphi(E_\perp^*J_Tx)\,dq(x)\le M\int_{B_{j+4}}\varphi(w)\,dw</rh-m>.
+  For every <rh-m>b\le\varrho</rh-m> and <rh-m>j\in\N</rh-m>, both <rh-m>\delta^{(b)}</rh-m> and <rh-m>\mu_b</rh-m> have fibre bound
+  <rh-m>\Lambda^{99n(j+6)}</rh-m> at size <rh-m>j</rh-m> on <rh-m>V_b</rh-m> (in particular <rh-m>\Lambda^{99n(i_0+12)}</rh-m> at <rh-m>j=i_0+6</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Heisenberg integral bound:</em> Let <rh-m>a&lt;\varrho</rh-m>, <rh-m>u\in A^\times</rh-m>, <rh-m>\Phi,\Psi\ge0</rh-m>
+  measurable. If <rh-m>\Phi(\nu_a(v,\beta))\ne0</rh-m> implies <rh-m>\Phi(\nu_a(v,\beta))\le C\Psi(u^{-1}v)</rh-m> and
+  <rh-m>u^{-1}((\nu'\nu_a(v,\beta)^{-1}-1)_{e_a^*})\in B_j</rh-m> for some <rh-m>\nu'\in\mathcal{N}_{&lt;a}</rh-m>, then
+  <rh-m>\int\Phi\,d\eta_a\le C\,\mathrm{fl}_a(u)\Lambda^{j+2}\int_{B_j}\Psi\,d\mu_{a+1}</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Size transfer:</em> If <rh-m>g\in\cB</rh-m> and <rh-m>x,y\in\sP(\Gamma)</rh-m>, then
+  <rh-m>g_F^{-1}(gx(gy)^{-1}-1)\in B_{14}</rh-m>. If <rh-m>\sigma\in H_b</rh-m> (<rh-m>b\le\varrho</rh-m>), <rh-m>g\in B_i</rh-m>, and
+  <rh-m>\sigma g\in Q_{b+1}\cB</rh-m>, then <rh-m>\mathfrak{o}_b(\sigma)\in B_{i+6}</rh-m>. If <rh-m>p</rh-m> is a <rh-m>\Gamma</rh-m>-head of
+  length <rh-m>j\le\varrho</rh-m> and <rh-m>g,w_p^{-1}g\in Q_j\cB</rh-m>, then some <rh-m>\sigma\in H_j</rh-m> gives
+  <rh-m>\sigma g\in B_{60n^2}</rh-m> and <rh-m>\sigma w_p^{-1}g\in B_{99n^2}</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Close-position criterion:</em> Let <rh-m>S</rh-m> be another gauge for <rh-m>F</rh-m>, <rh-m>j\le\varrho</rh-m>, <rh-m>p,q</rh-m>
+  be <rh-m>S</rh-m>-heads of length <rh-m>j</rh-m>, and if <rh-m>j\ne0</rh-m> suppose <rh-m>B_{10n}(S)\subset g_FB_1(\Gamma)</rh-m>. If
+  <rh-m>ux,vxy\in\cB</rh-m> (<rh-m>u,v\in\sU</rh-m>), <rh-m>g_F^{-1}(vxy-ux)\in B_2(\Gamma)</rh-m>, <rh-m>w_p^{-1}x,w_q^{-1}xy\in Q_j\cB</rh-m>,
+  and every <rh-m>\mathfrak{g}_a(x,xy)</rh-m> (<rh-m>j\le a&lt;\varrho</rh-m>) contains <rh-m>c\in A^\times</rh-m> with
+  <rh-m>c^{-1}\in B_1(\Gamma)</rh-m>, then <rh-m>g_F^{-1}(y-1)\in B_{99n}(\Gamma)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-flatcharts"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Closedness of <rh-m>Q_j</rh-m> and compactness of <rh-m>\cB</rh-m> give measurability; induction on <rh-m>n-l</rh-m> (using
+<rh-m>\mu_{\mathsf{H}}</rh-m>-mass <rh-m>\le1</rh-m> at <rh-m>l=n</rh-m>) gives the <rh-m>\theta_{[l,\varrho+1]}</rh-m>-bound; openness of
+<rh-m>\mathfrak{B}\ni0</rh-m> and compactness of <rh-m>\overline{\mathfrak{B}}</rh-m> give openness/finiteness of <rh-m>\mathfrak{g}_a</rh-m>.</p>
+<p>(b) Since <rh-m>J_{\mathrm{std}}:=E_b^*J_TE_b=\bigl(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\bigr)\oplus\bigl(\begin{smallmatrix}0&amp;0&amp;I_{\sigma_b}\\0&amp;I_\iota&amp;0\\I_{\sigma_b}&amp;0&amp;0\end{smallmatrix}\bigr)</rh-m>
+is a permutation involution (<rh-m>J_{\mathrm{std}}^2=I</rh-m>), we have <rh-m>E_b^{-1}v=J_{\mathrm{std}}(E_b^*J_Tv)</rh-m>.
+As <rh-m>E_b^*\in B_1</rh-m> and <rh-m>J_T\in B_1</rh-m> (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(a),(d)), the size-filtration product
+and sum axioms give <rh-m>E_b^*J_T\in B_3</rh-m> and hence <rh-m>v\in B_j\implies E_b^{-1}v\in B_{j+4}</rh-m>. If
+<rh-m>q=(E_b\circ K)_*(dp\,dw\,d\zeta)</rh-m> has fibre bound <rh-m>M</rh-m> at size <rh-m>j</rh-m> with majorant <rh-m>\mu(p)</rh-m>, then
+<rh-m>E_bK((p,w),z)\in B_j\implies K((p,w),z)\in B_{j+4}</rh-m>, so Tonelli yields
+<rh-d>\begin{aligned}\int_{B_j}\Phi(v)\,dq(v)
+&amp;\le\int_{P_b}\int_{A^\iota}G(p,w)\,\zeta\bigl(\{z\in Z:K((p,w),z)\in B_{j+4}\}\bigr)\,dw\,dp\\
+&amp;\le\int_{P_b}\mu(p)\!\left(\int_{A^\iota}G(p,w)\,dw\right)dp
+\le MK_0.\end{aligned}</rh-d>
+Taking <rh-m>\Phi(v)=\varphi(E_\perp^*J_Tv)</rh-m> and <rh-m>G(p,w)=\mathbf{1}_{B_{j+4}}(w)\varphi(w)</rh-m> (since
+<rh-m>E_\perp^*J_TE_bk=w(k)</rh-m>) gives <rh-m>\int_{B_j}\varphi(E_\perp^*J_Tx)\,dq(x)\le M\int_{B_{j+4}}\varphi(w)\,dw</rh-m>.</p>
+<p>For <rh-m>\delta^{(b)}</rh-m>, put <rh-m>\Gamma_b:=h(f_b,f_b)</rh-m> (<rh-m>\delta\Gamma_b\in A^-</rh-m>). By Leray disintegration
+<a class="rhm-lib" data-ref="lib:B19.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B19-2" title="(B19.2): Classical">(B19.2)</a> (Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(i)) and coordinate shuffling,
+<rh-m>\delta^{(b)}=(E_b\circ K_{\Gamma_b})_*(dp'\,dw'\,d\zeta'(z'))</rh-m>, where
+<rh-m>p'=(t,x_1)\in P_b=A\times A^{\sigma_b}</rh-m>, <rh-m>w'\in A^\iota</rh-m>, <rh-m>z'=(y_1,a)\in Z':=A^{\sigma_b}\times A^-</rh-m>
+with <rh-m>s</rh-m>-finite Haar measure <rh-m>\zeta':=\mathrm{vol}_{A^{\sigma_b}}\otimes\nu_{\mathrm{sk}}</rh-m>, and
+<rh-m>K_{\Gamma_b}((p',w'),(y_1,a))=((k_0,t);(x_1,w',y_1))</rh-m> with
+<rh-d>k_0(p',w',y_1,a)=\bar t^{-1}\tau\bigl(\Gamma_b-w'^*w'-x_1^*y_1-y_1^*x_1\bigr)+ta</rh-d>
+for <rh-m>t\in A^\times</rh-m> (a full-measure set). Fix <rh-m>(p',w')\in P_b\times A^\iota</rh-m> and set
+<rh-m>Z_{p',w'}:=\{(y_1,a)\in Z':K_{\Gamma_b}((p',w'),(y_1,a))\in B_{j+4}\}</rh-m>. If <rh-m>Z_{p',w'}=\emptyset</rh-m>,
+then <rh-m>\zeta'(Z_{p',w'})=0</rh-m>. Otherwise pick a basepoint <rh-m>(\tilde y_1,\tilde a)\in Z_{p',w'}</rh-m>; then
+<rh-m>t,x_1\in B_{j+4}\subset B_{j+5}</rh-m>, and for every <rh-m>(y_1,a)\in Z_{p',w'}</rh-m> subtracting the basepoint
+cancels the fibre-constant quadratic term <rh-m>\bar t^{-1}\tau(\Gamma_b-w'^*w')</rh-m> identically:
+<rh-d>k_0(p',w',y_1,a)-k_0(p',w',\tilde y_1,\tilde a)
+=\bar t^{-1}\tau\bigl(-x_1^*(y_1-\tilde y_1)-(y_1-\tilde y_1)^*x_1\bigr)+t(a-\tilde a)
+=k_0^{(0)}(p',0,y_1-\tilde y_1,a-\tilde a).</rh-d>
+Since <rh-m>B_{j+4}-B_{j+4}\subset B_{j+5}</rh-m> (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(a)), both
+<rh-m>k_0^{(0)}(p',0,y_1-\tilde y_1,a-\tilde a)</rh-m> and <rh-m>y_1-\tilde y_1</rh-m> lie in <rh-m>B_{j+5}</rh-m>, so the shifted
+fibre <rh-m>Z_{p',w'}-(\tilde y_1,\tilde a)</rh-m> is contained in the <rh-m>(w',\Gamma_b)</rh-m>-independent <rh-m>0</rh-m>-quadric
+cone fibre
+<rh-d>Z^{(0)}_{p',0}(j+5):=\bigl\{(y_1,a)\in Z':K_0^{\mathrm{hyp}}(p',y_1,a)\in B_{j+5}\bigr\},</rh-d>
+where <rh-m>K_0^{\mathrm{hyp}}(p',y_1,a)=((k_0^{(0)}(p',0,y_1,a),t);(x_1,y_1))</rh-m> is the <rh-m>0</rh-m>-quadric flat
+chart for <rh-m>J_{\mathrm{hyp}}(\sigma_b)=\bigl(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\bigr)\oplus\bigl(\begin{smallmatrix}0&amp;I_{\sigma_b}\\I_{\sigma_b}&amp;0\end{smallmatrix}\bigr)</rh-m>
+(<rh-m>1+|\sigma_b|\in[m+1,m+\varrho+1]</rh-m> hyperbolic planes, corresponding to <rh-m>\iota=\emptyset</rh-m>
+and <rh-m>\Gamma=0</rh-m>). Translation invariance of the Haar measure <rh-m>\zeta'</rh-m> on the additive group
+<rh-m>Z'=A^{\sigma_b}\times A^-</rh-m> therefore gives the uniform bound
+<rh-d>\zeta'(Z_{p',w'})\le\zeta'\bigl(Z^{(0)}_{p',0}(j+5)\bigr)=:\mu'(p')
+\qquad(\forall\,w'\in A^\iota).</rh-d>
+Here <rh-m>\mu'</rh-m> is measurable by Tonelli, and integrating <rh-m>\mu'(p')</rh-m> over <rh-m>p'\in P_b</rh-m> recovers the
+<rh-m>0</rh-m>-quadric Leray measure <rh-m>\delta_0</rh-m> of <rh-m>B_{j+5}^{2(1+|\sigma_b|)}</rh-m> for <rh-m>J_{\mathrm{hyp}}(\sigma_b)</rh-m>; since
+<rh-m>m\le|\sigma_b|=m+\varrho-b\le m+\varrho</rh-m> (covering all <rh-m>0\le b\le\varrho</rh-m>, including <rh-m>b=0</rh-m> with
+<rh-m>1+|\sigma_0|=m+\varrho+1</rh-m> planes), the cone-mass axiom (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(d)) gives
+<rh-m>\int_{P_b}\mu'(p')\,dp'\le\Lambda^{99n((j+5)+1)}=\Lambda^{99n(j+6)}</rh-m> (hence <rh-m>\Lambda^{99n(i_0+12)}</rh-m>
+at <rh-m>j=i_0+6</rh-m>).</p>
+<p>For <rh-m>\mu_b</rh-m>, since <rh-m>E_b</rh-m> is volume-preserving, <rh-m>\mu_b=(E_b\circ K_{\mathrm{vol}})_*(dp\,dw\,d\zeta_{\mathrm{vol}})</rh-m>
+with <rh-m>Z_{\mathrm{vol}}=A\times A^{\sigma_b}</rh-m>, <rh-m>\zeta_{\mathrm{vol}}=\mathrm{vol}_{A\times A^{\sigma_b}}</rh-m>,
+and <rh-m>K_{\mathrm{vol}}((p,w),(v_0,y_1))=((v_0,p_1);(p_2,w,y_1))</rh-m>. Containment in <rh-m>B_{j+4}</rh-m> forces
+<rh-m>p\in B_{j+4}\times B_{j+4}^{\sigma_b}</rh-m> and <rh-m>(v_0,y_1)\in B_{j+4}\times B_{j+4}^{\sigma_b}</rh-m>, so
+<rh-m>\zeta_{\mathrm{vol}}(\{z:K_{\mathrm{vol}}((p,w),z)\in B_{j+4}\})\le\mathbf{1}_{B_{j+4}\times B_{j+4}^{\sigma_b}}(p)\Vol(B_{j+4})^{1+|\sigma_b|}=:\mu(p)</rh-m>
+uniformly in <rh-m>w</rh-m>, with
+<rh-m>\int_{P_b}\mu(p)\,dp=\Vol(B_{j+4})^{2(1+|\sigma_b|)}\le\Lambda^{(j+5)\cdot 2(1+m+\varrho)}\le\Lambda^{99n(j+6)}</rh-m>
+(as <rh-m>m\le 9n</rh-m> and <rh-m>\varrho=n-1</rh-m> give <rh-m>2(1+m+\varrho)\le 20n\le 99n</rh-m>).</p>
+<p>(c) For <rh-m>\nu'\in\mathcal{N}_{&lt;a}</rh-m>, column <rh-m>e_a^*</rh-m> of <rh-m>\nu'\nu_a(v,\beta)^{-1}-1</rh-m> is <rh-m>-v</rh-m> on
+<rh-m>\mathrm{fl}&gt;a</rh-m> and <rh-m>-\beta-\tau h(v,v)</rh-m> at <rh-m>e_a</rh-m>, forcing <rh-m>u^{-1}v,u^{-1}(\beta+\tau h(v,v))\in B_j</rh-m>.
+Scaling <rh-m>v\mapsto uv</rh-m> multiplies <rh-m>dv</rh-m> by <rh-m>|u|_A^{k+1+2(\varrho-(a+1))}</rh-m>, while for fixed <rh-m>v</rh-m>,
+<rh-m>u^{-1}(\tau\delta^{-1}(\beta_1-\beta_2)+(\beta_3-\beta_4))\in B_{j+3}</rh-m> bounds the <rh-m>\beta</rh-m>-measure
+by <rh-m>|u|_A^{1/2}\Vol(B_{j+3})^{1/2}\le|u|_A^{1/2}\Lambda^{j+2}</rh-m>, giving <rh-m>\mathrm{fl}_a(u)\Lambda^{j+2}</rh-m>.</p>
+<p>(d) The first two claims follow from Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(a) and block-triangularity of
+<rh-m>Q_b</rh-m>; for the third, factor <rh-m>\xi\in Q_j</rh-m> (<rh-m>\xi g\in\cB</rh-m>) as <rh-m>\sigma\nu</rh-m> (<rh-m>\sigma\in H_j,\nu\in\mathcal{N}_{&lt;j}</rh-m>)
+and apply Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) to <rh-m>(\sigma\nu\sigma^{-1})(\sigma g)\in\cB</rh-m>.</p>
+<p>(e) Apply Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(b) to <rh-m>u_0=vu^{-1}\in\sU=\mathcal{N}_{&lt;\varrho}</rh-m>
+(<rh-m>r=g_F,c=6</rh-m>). For <rh-m>a&lt;j</rh-m>, take <rh-m>w=ue_a^*</rh-m>: Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) in <rh-m>S</rh-m> gives
+<rh-m>u_{i,e_a^*},v_{i,e_a^*}\in B_{10n}(S)</rh-m>, so <rh-m>g_F^{-1}(1-u_0)w=g_F^{-1}(u-v)e_a^*\in B_2(\Gamma)\subset B_6(\Gamma)</rh-m>.
+For <rh-m>j\le a&lt;\varrho</rh-m>, pick <rh-m>c\in\mathfrak{g}_a(x,xy)\cap A^\times</rh-m> (<rh-m>c^{-1}\in B_1(\Gamma)</rh-m>)
+witnessed by <rh-m>w_0</rh-m>, and set <rh-m>w=c^{-1}uw_0</rh-m>; then <rh-m>w_{e_b^*}=\delta_{ab}</rh-m> (<rh-m>b\le a</rh-m>),
+<rh-m>w\in B_6(\Gamma)</rh-m>, and
+<rh-m>g_F^{-1}(1-u_0)w=c^{-1}[(vxy)(g_F^{-1}(x^{-1}w_0-(xy)^{-1}w_0))-g_F^{-1}(vxy-ux)(x^{-1}w_0)]\in B_6(\Gamma)</rh-m>.
+Thus <rh-m>g_F^{-1}(1-u_0^{-1})\in B_{10+20\varrho}(\Gamma)</rh-m>, and multiplying <rh-m>u_0^{-1}(vxy)-ux=u(xy-x)</rh-m>
+by <rh-m>(ux)^{-1}</rh-m> gives <rh-m>g_F^{-1}(y-1)\in B_{99n}(\Gamma)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

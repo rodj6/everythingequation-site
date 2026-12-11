@@ -1,0 +1,269 @@
+<p><strong class="rhm-run-in">Tables, divided splitting, and comparison forms.</strong> 
+Fix <rh-m>j\in\{1,\dots,m\}</rh-m>, set <rh-m>\mathfrak{H}_j:=\mathfrak{h}(k^-_j,|\mathsf{M}|)\in\Z_{&gt;0}</rh-m>
+<a class="rhm-lib" data-ref="lib:B30.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-2" title="(B30.2): New">(B30.2)</a>, and define the Hilbert space of <em>tables</em>
+<rh-m>\cT_j:=\bigoplus_{(i,c)\in\mathsf{I}_j\times\mathcal{C}_{\mathsf{M}}}\mathsf{W}_{k^-_j}(\mathsf{M})</rh-m>.
+For a place <rh-m>\varphi</rh-m> above a prime <rh-m>\ell</rh-m>, call <rh-m>\zeta\in\cT_j</rh-m> <em><rh-m>\varphi</rh-m>-integral</em> if
+<rh-m>\mathrm{wg}_{k^-_j,\varphi^c}(h_c,\overline{\zeta_{i,c}})\le1</rh-m> (<rh-m>\forall i,c</rh-m>). As
+<rh-m>|\mathsf{N}_j|+|\mathsf{M}|=(r+9m+1)+(t-9m-1)=r+t=|V_j|</rh-m> and <rh-m>k^+_j,k^-_j</rh-m> vanish beyond
+<rh-m>|\mathsf{N}_j|,|\mathsf{M}|</rh-m>, the bijection <rh-m>\mathsf{N}_j\oplus\mathsf{M}\xrightarrow{\sim}R\oplus[t]</rh-m>
+(matching <rh-m>\iota_1\colon R\hookrightarrow\mathsf{M}</rh-m> with <rh-m>\iota_1\colon R\hookrightarrow R\oplus[t]</rh-m>),
+<rh-m>e_{\mathrm{f}}:=\iota_1\circ\iota_1</rh-m>, and <rh-m>e_{\mathrm{d}}\colon\mathsf{A}\hookrightarrow\mathsf{N}_j</rh-m>
+(<rh-m>3m\le r+9m+1</rh-m>) form a divided splitting <rh-m>V_{j,\vartheta}</rh-m> of <rh-m>O_{j,\vartheta}</rh-m>; put
+<rh-m>\delta_j:=\mathrm{loss}(V_{j,1})</rh-m>. For <rh-m>s\in M_{\mathsf{A}\times\mathsf{N}_j}(\cO_E/\bar\pi_g^2)</rh-m>,
+<rh-m>J_s:=J_{\tilde s,e_{\mathrm{f}}}\le K_M(\mathsf{N}_j)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rows-glued" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-glued" title="Proposition 15.2: Glued lattices and theta descent of product forms">15.2</a>(a))
+has trivial rational stabilisers (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c), <rh-m>|\mathsf{N}_j|\le 6r\le n_m</rh-m>).
+For each <rh-m>i\in\mathsf{I}_j</rh-m>, fix a divided lattice <rh-m>L_i</rh-m> glued for <rh-m>i_1</rh-m> at <rh-m>V_{j,1}</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:rows-glued" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-glued" title="Proposition 15.2: Glued lattices and theta descent of product forms">15.2</a>(b)), viewed also at <rh-m>V_{j,\vartheta}</rh-m> (<rh-m>\beta_{L_i}\in\C^\times</rh-m>
+independent of <rh-m>\vartheta</rh-m>). With <rh-m>\beta_1\in\C^\times</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:line-arith" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-line-arith" title="Proposition 12.3: Line-coordinate norm, denominator, and multiplier arithmetic">12.3</a>(c),
+define the <rh-m>\C</rh-m>-linear <em>comparison-form map</em> <rh-m>\phi_\vartheta\colon\cT_j\to\cF(O_{j,\vartheta})</rh-m>
+by
+<rh-d>\begin{aligned}\phi_\vartheta(\zeta)
+&amp;:=g^{\delta_j}\sum_{(i,c)\in\mathsf{I}_j\times\mathcal{C}_{\mathsf{M}}}\\
+&amp;\qquad\cS_{J_{i_1}}\!\Big(h\mapsto\Pi_{V_{j,\vartheta},L_i}(h,h_c)\big(\overline{\beta_1\,\mathbf{m}_{\vartheta,j,i}(h)},\,\zeta_{i,c}\big)\Big).\end{aligned}</rh-d></p><div class="rhm-statement rhm-theorem" id="thm-rows-comp" data-label="thm:rows-comp"><p class="rhm-statement-head"><strong>Theorem 15.11</strong> <span class="rhm-statement-title">(Comparison forms)</span></p><div class="rhm-statement-body"><p>For <rh-m>j\in\{1,\dots,m\}</rh-m>, there exist <rh-m>\gamma_\vartheta\in\C^\times</rh-m>, a surjective <rh-m>\C</rh-m>-linear
+<rh-m>A\colon\cT_j\twoheadrightarrow\cF_j</rh-m>, and <rh-m>\C</rh-m>-linear <rh-m>\phi_\vartheta\colon\cT_j\to\cF(O_{j,\vartheta})</rh-m>
+such that for every twist <rh-m>\vartheta</rh-m>:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(C1)</span> <div class="rhm-item-body"><p><rh-m>\gamma_\vartheta\ne0</rh-m>, <rh-m>\Gamma_j(\vartheta)\ne0</rh-m>, and
+  <rh-m>|\gamma_\vartheta/\gamma_1|^2=\Gamma_j(\vartheta)/\Gamma_j(1)</rh-m>;</p></div></li><li><span class="rhm-item-label">(C2)</span> <div class="rhm-item-body"><p><rh-m>u_{j,\vartheta}^*\circ\phi_\vartheta=\gamma_\vartheta A</rh-m>;</p></div></li><li><span class="rhm-item-label">(C3)</span> <div class="rhm-item-body"><p><rh-m>A</rh-m> is surjective;</p></div></li><li><span class="rhm-item-label">(C4)</span> <div class="rhm-item-body"><p><rh-m>\phi_\vartheta(A^*y)</rh-m> is tested for <rh-m>(e_0,(\im u_{j,\vartheta})^\perp)</rh-m> (<rh-m>\forall y\in\cF_j</rh-m>);</p></div></li><li><span class="rhm-item-label">(C5)</span> <div class="rhm-item-body"><p>for every prime <rh-m>\ell\nmid N_\vartheta</rh-m>, <rh-m>\varphi\colon\C\to\Cl</rh-m>, and
+  <rh-m>\varphi</rh-m>-integral <rh-m>\zeta\in\cT_j</rh-m>, <rh-m>\phi_\vartheta(\zeta)\in\cF_\varphi(O_{j,\vartheta})</rh-m>;</p></div></li><li><span class="rhm-item-label">(C6)</span> <div class="rhm-item-body"><p>at <rh-m>\vartheta=1</rh-m>, <rh-m>\mathfrak{H}_j\,\|\phi_1(\zeta)\|_\sigma^2\le\exp(2rB_0)\sum_{i,c}\|\sigma\circ\zeta_{i,c}\|^2</rh-m>
+  (<rh-m>\forall\zeta\in\cT_j,\sigma\in\Aut(\C)</rh-m>).</p></div></li></ul></div></div><p class="rhm-inwords"><em>In words.</em> At each stage <rh-m>j\in\{1,\dots,m\}</rh-m>, there exists a family of comparison forms <rh-m>\phi_\vartheta</rh-m> satisfying <rh-m>u_{j,\vartheta}^*\circ\phi_\vartheta=\gamma_\vartheta A</rh-m> for a surjective map <rh-m>A</rh-m>, obeying the testedness condition (C4) of Theorem <a class="rhm-ref" data-ref="thm:rows-comp" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#thm-rows-comp" title="Theorem 15.11: Comparison forms">15.11</a>, preserving integrality at all primes <rh-m>\ell\nmid N_\vartheta</rh-m>, and satisfying an explicit untwisted <rh-m>L^2</rh-m> bound scaled by <rh-m>\mathfrak{H}_j</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:liftvol" href="/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol" title="Proposition 15.17: Lift-volume height ratios">15.17</a>.</p><div class="rhm-proof" data-proves="thm:rows-comp"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1: Adjoint formula.</em>
+Suppose <rh-m>F^\natural_{j,i}=\kappa\,\mathcal{K}^{\mathrm{cos}}(\tilde\imath_1,\iota_1\circ\iota_1,\mathbf{m}_{\vartheta,j,i})</rh-m>
+(<rh-m>\forall i\in\mathsf{I}_j</rh-m>). As <rh-m>k-1=r-m</rh-m> (<rh-m>m</rh-m> even),
+<rh-m>\mu^{\mathrm{ln}}_{\vartheta,j}b^\circ_j=\mu_j^0\vartheta\upsilon^{(j+\lfloor(t+k-1)/2\rfloor)+(m/2-j)}=\mu_j^0\vartheta\upsilon^{\lfloor(r+t)/2\rfloor}=b_{O_{j,\vartheta}}</rh-m>.
+For <rh-m>F\in\cF_j</rh-m> and <rh-m>\zeta\in\cT_j</rh-m>, <rh-m>\langle F,u_{j,\vartheta}^*\phi_\vartheta\zeta\rangle=\langle F,\theta_{O_{j,\vartheta}}(\phi_\vartheta\zeta)\rangle_{\mathrm{Pet}}</rh-m>
+and Proposition <a class="rhm-ref" data-ref="prop:rows-glued" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-glued" title="Proposition 15.2: Glued lattices and theta descent of product forms">15.2</a>(c) give
+<rh-m>\bar\kappa\langle F,u_{j,\vartheta}^*\phi_\vartheta\zeta\rangle=g^{\delta_j}\bar\beta_1\sum_{i,c}\bar\beta_{L_i}\sum_{Y\in\Gamma_{V_{j,1}}}\int_{[W_j]}\overline{F(x)F^\natural_{j,i}(x\tilde Y)}\,\overline{\mathcal{K}^{\mathrm{I}}(\mathbf{1}_{1_{\iota_1}},\cL_{-1}(\bar\zeta_{i,c});x\tilde Y,h_c)}\,dx</rh-m>
+(integrable by Theorem <a class="rhm-ref" data-ref="thm:rows-line-sep" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#thm-rows-line-sep" title="Theorem 15.10: Twisted theta forms lie on one line, regularity of F^natural_j,i, and separation">15.10</a>(b) and rapid decay). As <rh-m>\tilde Y\in K_M(r)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:rows-glued" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-glued" title="Proposition 15.2: Glued lattices and theta descent of product forms">15.2</a>(a)) fixes <rh-m>F</rh-m>, substituting <rh-m>x\mapsto x\tilde Y^{-1}</rh-m> equalises
+the <rh-m>Y</rh-m>-summands and summing over <rh-m>c</rh-m> gives
+<span class="rhm-anchor" id="eq-comp-inner"></span><rh-d>\tag{15.4}
+\begin{aligned}
+\bar\kappa\,\big\langle F,\,u_{j,\vartheta}^*\phi_\vartheta\zeta\big\rangle
+&amp;=|\Gamma_{V_{j,1}}|\,g^{\delta_j}\,\bar\beta_1\sum_{i\in\mathsf{I}_j}\bar\beta_{L_i}\\
+&amp;\qquad\qquad\times\int_{[W_j]}\overline{F(x)F^\natural_{j,i}(x)}\,\theta^\circ_j(\zeta_{i,\cdot})(x)\,dx,
+\end{aligned}</rh-d>
+independent of <rh-m>\vartheta</rh-m>.</p>
+<p><em>Step 2: Integrality (C5).</em>
+Fix <rh-m>\ell\nmid N_\vartheta</rh-m>, <rh-m>\varphi\colon\C\to\Cl</rh-m>, and <rh-m>\varphi</rh-m>-integral <rh-m>\zeta\in\cT_j</rh-m>.
+Stabilisers at <rh-m>J_{i_1}</rh-m> are trivial, so by <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a>, Proposition <a class="rhm-ref" data-ref="prop:rows-cartan" href="/riemann-hypothesis/reader/15-2-period-vanishing-member-orthogonality-and-cartan-integrality#prop-rows-cartan" title="Proposition 15.5: Cartan-product gauge bound at a glued lattice">15.5</a>(b)
+(<rh-m>M_0=g\in M</rh-m>), and Proposition <a class="rhm-ref" data-ref="prop:line-arith" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-line-arith" title="Proposition 12.3: Line-coordinate norm, denominator, and multiplier arithmetic">12.3</a>(c)(i), each
+<rh-m>\Pi_{V_{j,\vartheta},L_i}(h,h_c)(\overline{\beta_1\mathbf{m}_{\vartheta,j,i}(h)},\zeta_{i,c})</rh-m>
+has <rh-m>\varphi</rh-m>-gauge <rh-m>\le|g|_\ell^{-\delta_j}\mathrm{wg}_{k^+_j,\varphi}(h,\overline{\beta_1\mathbf{m}_{\vartheta,j,i}(h)})\mathrm{wg}_{k^-_j,\varphi^c}(h_c,\overline{\zeta_{i,c}})\le|g|_\ell^{-\delta_j}</rh-m>;
+multiplying by <rh-m>g^{\delta_j}</rh-m> gives <rh-m>\phi_\vartheta(\zeta)\in\cF_\varphi(O_{j,\vartheta})</rh-m>.</p>
+<p><em>Step 3: Archimedean size (C6).</em>
+At <rh-m>\vartheta=1</rh-m>, put <rh-m>\Sigma:=\sum_{i,c}\|\sigma\circ\zeta_{i,c}\|^2</rh-m>. By <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a>
+(delta-form bound with <rh-m>K_{O_j}</rh-m>-stabilisers on <rh-m>V_j</rh-m> of order <rh-m>\le M_k</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c),
+and trivial stabilisers at <rh-m>J_{i_1}</rh-m>), <a class="rhm-lib" data-ref="lib:B46.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B46-4" title="(B46.4): New">(B46.4)</a> (Cartan norm, commuting with <rh-m>\sigma</rh-m>),
+and Proposition <a class="rhm-ref" data-ref="prop:line-arith" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-line-arith" title="Proposition 12.3: Line-coordinate norm, denominator, and multiplier arithmetic">12.3</a>(c)(ii)
+(<rh-m>Q=\emptyset</rh-m>: <rh-m>\|\sigma\circ\overline{\beta_1\mathbf{m}_{1,j,i}}\|^2\le e^{rB_0}</rh-m>), each delta-form summand has pointwise squared
+<rh-m>\sigma</rh-m>-norm <rh-m>\le M_k^2 e^{rB_0}\Sigma</rh-m>. With class numbers <rh-m>c_V,c_J,|\mathcal{C}_{\mathsf{M}}|,c_\flat</rh-m>
+for <rh-m>K_{O_j}</rh-m> on <rh-m>V_j</rh-m>, <rh-m>J_{i_1}</rh-m> on <rh-m>I_{\mathsf{N}_j}</rh-m>, <rh-m>K(\bar\pi_g^2)</rh-m> on <rh-m>I_{\mathsf{M}}</rh-m>, and <rh-m>K(\bar\pi_g^2)</rh-m>
+on <rh-m>I_{6m+1}</rh-m>,
+<rh-m>\mathfrak{H}_j\|\phi_1(\zeta)\|_\sigma^2\le\mathfrak{H}_j c_V g^{2\delta_j}(|\mathsf{I}_j||\mathcal{C}_{\mathsf{M}}|c_J M_k)^2 e^{rB_0}\Sigma</rh-m>.
+Every level contains <rh-m>K(g^2)</rh-m> of rank <rh-m>\le 6r\le n_m</rh-m>, so Proposition <a class="rhm-ref" data-ref="prop:sizebook" href="/riemann-hypothesis/reader/7-1-column-levels-size-bookkeeping-and-allowed-losses#prop-sizebook" title="Proposition 7.2: Size bookkeeping, class counts, and sum of allowed losses">7.2</a>(c)
+gives <rh-m>\log c_V,\log c_J,\log|\mathcal{C}_{\mathsf{M}}|,\log c_\flat\le x^{29}(1+2\log g)</rh-m>;
+Lemma <a class="rhm-ref" data-ref="lem:crude-mod" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#lem-crude-mod" title="Lemma 12.1: Chosen ideal, residue ring size, and vacuum-datum admissibility">12.1</a>(b) (<rh-m>|\cO_E/\bar\pi_g^2|\le g^{4f}</rh-m>) gives
+<rh-m>|\mathsf{I}_j|=|\cO_E/\bar\pi_g^2|^{3m|\mathsf{N}_j|}c_\flat(6m+1)^{2mfh'}</rh-m> (<rh-m>h'\le h_2=r^8</rh-m>);
+Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c) gives <rh-m>\log M_k\le x^{32}</rh-m>; <a class="rhm-lib" data-ref="lib:B30.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-2" title="(B30.2): New">(B30.2)</a> gives
+<rh-m>\mathfrak{H}_j\le L^{3L}</rh-m> (<rh-m>L:=f|\mathsf{M}|^2h\le 25fr^2h</rh-m>, <rh-m>k^-_j\le h=2r^8</rh-m>); and
+Proposition <a class="rhm-ref" data-ref="prop:line-arith" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-line-arith" title="Proposition 12.3: Line-coordinate norm, denominator, and multiplier arithmetic">12.3</a>(a) (<rh-m>b_1+b_2+(m+1)h\le 2b</rh-m>) gives
+<rh-m>\delta_j\le f(3m(b_1+b_2+(m+1)h)+|\mathsf{M}|^2h)\le 6fmb+25fr^2h</rh-m>. As <rh-m>\log g\le 22\log b</rh-m>,
+<rh-m>r\le 3x^5</rh-m>, <rh-m>m\le 2x^{1/2}</rh-m>, <rh-m>f\le x^{12}</rh-m>, and <rh-m>h=2r^8\le x^{41}</rh-m>, we get
+<rh-m>2\delta_j\log g\le 264fmb\log b+2200fr^{10}\log b</rh-m> and all other terms <rh-m>\le x^{63}\log b</rh-m>, so the
+prefactor logarithm is <rh-m>\le 264fmb\log b+x^{64}\log b\le rB_0</rh-m>, since
+<rh-m>rB_0=\frac{rfa(\log b)^3}{mk}\ge\frac{fxb(\log b)^3}{m}\ge\frac14 fmb(\log b)^3</rh-m> (<rh-m>r\ge k</rh-m>,
+<rh-m>a\ge xb</rh-m>, <rh-m>m^2\le 4x</rh-m>) with <rh-m>(\log b)^2\gg 2112</rh-m> and <rh-m>b\gg x^{64}</rh-m>.</p>
+<p><em>Step 4: Orthogonality.</em>
+Let <rh-m>\Xi\in e_0\cF(O_{j,\vartheta})\cap\ker H_w(X_w)\cap(\im u_{j,\vartheta})^\perp</rh-m> for split
+<rh-m>w\notin S_{O_{j,\vartheta}}^{\mathrm{c}}</rh-m>. Then <rh-m>\Xi</rh-m> satisfies (NL1)–(NL3) for <rh-m>O_{j,\vartheta}</rh-m>:
+<rh-m>O_{j,\vartheta}</rh-m> on <rh-m>(R,V_j)</rh-m> (<rh-m>|R|=r\ge1</rh-m>) fits <rh-m>\lambda_W</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(ii)),
+<rh-m>\psi_v\ne1</rh-m> on <rh-m>Q(\vartheta)</rh-m>, reflection sums kill <rh-m>\Xi=e_0\Xi</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:good-idem" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-good-idem" title="Proposition 11.18: Spaces Y_j, cusp-kernel finite-dimensionality, and properties of e_0">11.18</a>(c), as <rh-m>\omega_i^{jM_\omega}=1</rh-m> on <rh-m>M</rh-m>),
+<rh-m>H_w(X_w)\Xi=0</rh-m>, and <rh-m>\|\theta_{O_{j,\vartheta}}\Xi\|_{\mathrm{Pet}}^2=\langle\tilde u_{j,\vartheta}(e_0\theta_{O_{j,\vartheta}}\Xi),\Xi\rangle=0</rh-m>
+(<rh-m>e_0^*=e_0</rh-m>, <rh-m>\sG</rh-m>-equivariance of <rh-m>\tilde u_{j,\vartheta}</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:selmer-rowvol-helpers" href="/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#lem-selmer-rowvol-helpers" title="Lemma 14.38: Scaled adjoint determinant and good-lift generation">14.38</a>(b)(ii),
+<rh-m>\tilde u_{j,\vartheta}(e_0\theta\Xi)\in\im u_{j,\vartheta}\perp\Xi</rh-m>). For
+<rh-m>i\in\mathsf{I}_j,g\in G(W_j)</rh-m>, let <rh-m>t\in\cT_j</rh-m> be supported on <rh-m>\{i\}\times\mathcal{C}_{\mathsf{M}}</rh-m>
+with <rh-m>t_{i,c}:=\overline{\mathsf{k}_{O_j,b^\circ_j,\fm(1,2),\mathbf{1}_{1_{\iota_1}},k^-_j}(g,h_c)}</rh-m>
+(identical for <rh-m>O_{j,\vartheta}</rh-m>, which shares <rh-m>(W_j,a_j,k^-_j)</rh-m>). Expanding
+<rh-m>\cL_{-1}(\bar\zeta_{i,c})=\sum_l(G_{k^-_j}\bar\zeta_{i,c})_l\cL^{\mathrm{F}}_{-1}(\nabla_{k^-_j,l})</rh-m>
+with real symmetric <rh-m>G_{k^-_j}</rh-m> identifies
+<rh-m>\theta^\circ_j(\zeta_{i,\cdot})(g)=\sum_c\langle t_{i,c},\zeta_{i,c}\rangle=\langle t,\zeta\rangle</rh-m>, so
+<rh-m>\theta^\circ_j((\phi_\vartheta^*\Xi)_{i,\cdot})(g)=\langle\phi_\vartheta t,\Xi\rangle</rh-m> is
+<rh-m>g^{\delta_j}</rh-m> times the <rh-m>J_{i_1}</rh-m>-class sum over <rh-m>h</rh-m> of
+<rh-m>\cS_{K(\bar\pi_g^2)}(h'\mapsto\langle\Pi_{V_{j,\vartheta},L_i}(h,h')(\cdot,\overline{\mathsf{k}(g,h')}),\Xi\rangle)</rh-m>
+(trivial stabilisers at <rh-m>K(\bar\pi_g^2)</rh-m> on <rh-m>I_{\mathsf{M}}</rh-m>); each inner sum vanishes by
+Proposition <a class="rhm-ref" data-ref="prop:rows-orth" href="/riemann-hypothesis/reader/15-2-period-vanishing-member-orthogonality-and-cartan-integrality#prop-rows-orth" title="Proposition 15.4: Vanishing descents and theta-period orthogonality">15.4</a>(c) (<rh-m>r\ne\emptyset</rh-m>, <rh-m>2r+2|\mathsf{N}_j|+3=4r+18m+5&lt;6r=|V_j|</rh-m>, <rh-m>k\ge 100m</rh-m>),
+so <rh-m>\theta^\circ_j((\phi_\vartheta^*\Xi)_{i,\cdot})=0</rh-m>.</p>
+<p><em>Step 5: Assembly.</em>
+Theorem <a class="rhm-ref" data-ref="thm:rows-line-sep" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#thm-rows-line-sep" title="Theorem 15.10: Twisted theta forms lie on one line, regularity of F^natural_j,i, and separation">15.10</a>(a) (<rh-m>a=\mathsf{A}\oplus\mathsf{N}_j,u=(I_{3m}\mid 0),w=\tilde\imath_1</rh-m>)
+gives <rh-m>C\ge0</rh-m> and <rh-m>\kappa_\vartheta\in\C</rh-m> with <rh-m>|\kappa_\vartheta|^2=C/\Gamma_j(\vartheta)</rh-m>
+satisfying Step 1. Necessarily <rh-m>\kappa_\vartheta\ne0</rh-m>, else <rh-m>F^\natural_{j,i}\equiv0</rh-m> forces
+<rh-m>\cF_j=\{0\}</rh-m> (Theorem <a class="rhm-ref" data-ref="thm:rows-line-sep" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#thm-rows-line-sep" title="Theorem 15.10: Twisted theta forms lie on one line, regularity of F^natural_j,i, and separation">15.10</a>(c)), contradicting <rh-m>\dim_\C\cF_j=d_R&gt;0</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:gridfwd" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#prop-gridfwd" title="Proposition 12.20: Good-form dimension transfer">12.20</a>, Theorem <a class="rhm-ref" data-ref="thm:fill-main" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-fill-main" title="Theorem 10.38: Abstract filling theorem, row dimension, and Filling Theorem for D">10.38</a>(c)). Hence <rh-m>C&gt;0</rh-m>, <rh-m>\Gamma_j(\vartheta)\ne0</rh-m>;
+putting <rh-m>\gamma_\vartheta:=\overline{\kappa_1/\kappa_\vartheta}\in\C^\times</rh-m> and
+<rh-m>A:=u_{j,1}^*\circ\phi_1</rh-m> yields: (C1) via <rh-m>|\gamma_\vartheta/\gamma_1|^2=|\kappa_1/\kappa_\vartheta|^2=\Gamma_j(\vartheta)/\Gamma_j(1)</rh-m>;
+(C2) from <a class="rhm-ref" data-ref="eq:comp-inner" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#eq-comp-inner" title="(15.4)">(15.4)</a>; (C3) as <rh-m>F\in(\im A)^\perp</rh-m> kills <a class="rhm-ref" data-ref="eq:comp-inner" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#eq-comp-inner" title="(15.4)">(15.4)</a> at
+<rh-m>\vartheta=1</rh-m> for all single-<rh-m>i</rh-m> tables, forcing <rh-m>F=0</rh-m> (Theorem <a class="rhm-ref" data-ref="thm:rows-line-sep" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#thm-rows-line-sep" title="Theorem 15.10: Twisted theta forms lie on one line, regularity of F^natural_j,i, and separation">15.10</a>(c)) after
+cancelling <rh-m>|\Gamma_{V_{j,1}}|,g^{\delta_j},\bar\beta_1,\bar\beta_{L_i}\ne0</rh-m>; and (C4) via
+<rh-m>\langle\Xi,\phi_\vartheta(A^*y)\rangle=\langle A(\phi_\vartheta^*\Xi),y\rangle=0</rh-m> by
+<a class="rhm-ref" data-ref="eq:comp-inner" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#eq-comp-inner" title="(15.4)">(15.4)</a> at <rh-m>\vartheta=1</rh-m> and Step 4.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Hecke-value height bounds.</strong> 
+For <rh-m>q\in\sP</rh-m> flat on <rh-m>[m_0]</rh-m> (witness <rh-m>H</rh-m>), twist <rh-m>\vartheta</rh-m>, <rh-m>L</rh-m>-value datum <rh-m>X</rh-m>,
+and <rh-m>F\colon\U(I_{m_0})(\Af)\to\cF(O_X)</rh-m>, set <rh-m>K_q:=K_{O_{X_{q,\vartheta}}}</rh-m> and define the
+<em>flat <rh-m>\Xi</rh-m>-sum</em>
+<rh-m>\mathrm{xs}_{H,\vartheta}(F):=M_k\,\cS_{K_q}(h\mapsto(\Delta_q/\Nm(Q(\vartheta))^{m_0-1})\langle 1,\Delta_q\Xi_{q,\vartheta}(h)\rangle F(h))\in\cF(O_X)</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-rows-hecke-tools" data-label="lem:rows-hecke-tools"><p class="rhm-statement-head"><strong>Lemma 15.12</strong> <span class="rhm-statement-title">(Fourier pigeonhole, multiplicative pigeonhole, and <rh-m>\mathrm{xs}_{H,\vartheta}</rh-m>)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Let <rh-m>E</rh-m> be CM, <rh-m>w\colon\kappa\to S</rh-m> finite places, <rh-m>\ell</rh-m> prime, <rh-m>\iota\colon\C\to\Cl</rh-m>,
+  <rh-m>s\colon\U(1)(\Af)\to\C</rh-m>, and <rh-m>K\le\U(1)(\Af)</rh-m> contain <rh-m>K_w(1)</rh-m> with trivial rational
+  stabilisers (<rh-m>N_K:=\cS_K(1)</rh-m>). Then some <rh-m>z\in\U(1)(\Af)</rh-m> and weight-<rh-m>0</rh-m> tame character <rh-m>\chi</rh-m>
+  on <rh-m>S</rh-m> obey <rh-m>|\iota(s(1))|_\ell\le|\iota(N_K^{-1}\cS_K(g\mapsto\chi(\det(1,gz))s(gz)))|_\ell</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>Let <rh-m>G</rh-m> be a finite group, <rh-m>\iota\colon\C\to F</rh-m> a homomorphism into a normed field,
+  and <rh-m>V\in\C</rh-m>, <rh-m>a,b\colon G\to\C</rh-m> with <rh-m>V^{|G|}=\prod_{\chi\in G}a(\chi)b(\chi)</rh-m>. For every
+  <rh-m>\psi\in G</rh-m>, some <rh-m>\phi,\chi\in G</rh-m> obey <rh-m>\phi\chi=\psi</rh-m> and <rh-m>|\iota(V)|\le|\iota(a(\phi)b(\chi))|</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Let <rh-m>q\in\sP</rh-m> be flat on <rh-m>[m_0]</rh-m> (witness <rh-m>H</rh-m>), <rh-m>\vartheta</rh-m> a twist, and
+  <rh-m>F\colon\U(I_{m_0})(\Af)\to\cF(O_X)</rh-m>.
+  (i) If <rh-m>\ell\nmid N_\vartheta</rh-m> and <rh-m>F(h)\in\mathcal{N}</rh-m> (<rh-m>\forall h</rh-m>) for a <rh-m>\C_\varphi</rh-m>-submodule
+  <rh-m>\mathcal{N}</rh-m> (<rh-m>\varphi\colon\C\to\Cl</rh-m>), then <rh-m>\mathrm{xs}_{H,\vartheta}(F)\in\mathcal{N}</rh-m>.
+  (ii) If <rh-m>\Lambda\colon\cF(O_X)\to\C</rh-m> is continuous conjugate-linear with
+  <rh-m>\Lambda(F(h))=BA\,\mathsf{k}_{X_{q,\vartheta}}(g)(h)_i</rh-m> (<rh-m>\forall h</rh-m>, unique Weyl index <rh-m>i</rh-m>),
+  then with <rh-m>N_1:=\cS_{K_M(I_1)}(1)</rh-m>,
+  <rh-m>N_1\kappa_0^{m_0}\Lambda(\mathrm{xs}_{H,\vartheta}(F))=B\,\mathcal{A}_{q,H}(\vartheta)\,A</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:rows-hecke-tools"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Every character of <rh-m>A:=\U(1)(E)\backslash\U(1)(\Af)/K</rh-m> (order <rh-m>N_K</rh-m>) lifts to a weight-<rh-m>0</rh-m>
+tame character <rh-m>\chi</rh-m> on <rh-m>S</rh-m> <a class="rhm-lib" data-ref="lib:B42.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B42-3" title="(B42.3): Classical">(B42.3)</a>. Taking <rh-m>z</rh-m> inverse to the representative of <rh-m>1\in A</rh-m>,
+character orthogonality gives <rh-m>s(1)=N_K^{-1}\sum_{\chi\in\widehat A}\sum_{g\in A}\chi(gz)s(gz)</rh-m>;
+apply the ultrametric inequality.</p>
+<p>(b) Reindex <rh-m>\chi\mapsto\psi\chi^{-1}</rh-m>: <rh-m>|\iota(V)|^{|G|}=\prod_\chi|\iota(a(\psi\chi^{-1})b(\chi))|</rh-m>;
+maximise over <rh-m>\chi</rh-m> and set <rh-m>\phi:=\psi\chi^{-1}</rh-m>.</p>
+<p>(c) (i) Stabiliser orders at <rh-m>K_q</rh-m> divide <rh-m>M_k</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c), <rh-m>m_0\le t\le 2n_m</rh-m>),
+<rh-m>\Nm(Q(\vartheta))</rh-m> is an <rh-m>\ell</rh-m>-adic unit, and <rh-m>\langle 1,\Delta_q\Xi_{q,\vartheta}(h)\rangle\in\C_\varphi</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(a)(i), <rh-m>\kappa_q=0</rh-m>); apply <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a>.
+(ii) Put <rh-m>Y:=X_{q,\vartheta}</rh-m>. Since <rh-m>\dim\mathsf{W}_{\kappa_q}(m_0)=1</rh-m> and
+<rh-m>\Xi_{q,\vartheta}=\kappa_0^{m_0}\xi_Y</rh-m> (<rh-m>d_Y=0</rh-m>),
+<rh-m>\Lambda(\mathrm{xs}_{H,\vartheta}(F))=BA(M_k\Delta_q^2/\Nm(Q(\vartheta))^{m_0-1})\overline{\kappa_0^{m_0}}\langle\xi_Y,\mathsf{k}_Y(g)\rangle</rh-m>.
+By Propositions <a class="rhm-ref" data-ref="prop:selmer-rankone" href="/riemann-hypothesis/reader/14-5-apt-tuples-hecke-stable-subspaces-hecke-strings-and-rank-one-denomi#prop-selmer-rankone" title="Proposition 14.17: Twisted central averaging and rank-one denominator bound">14.17</a>(a) and <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(i),(iii),
+<rh-m>\langle\xi_Y,\mathsf{k}_Y(g)\rangle</rh-m> is independent of <rh-m>g</rh-m>, so
+<rh-m>N_1\langle\xi_Y,\mathsf{k}_Y(g)\rangle=\|\xi_Y\|^2</rh-m>; multiplying by <rh-m>N_1\kappa_0^{m_0}</rh-m> gives
+<rh-m>B\,\mathcal{A}_{q,H}(\vartheta)\,A</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-rows-testform" data-label="prop:rows-testform"><p class="rhm-statement-head"><strong>Proposition 15.13</strong> <span class="rhm-statement-title">(Test form for a rank-one <rh-m>L</rh-m>-value datum)</span></p><div class="rhm-statement-body"><p>Let <rh-m>j\in\{1,\dots,m\}</rh-m>, <rh-m>p\in\sP</rh-m> rank-one at <rh-m>j</rh-m> (witness <rh-m>h_E</rh-m>), <rh-m>\vartheta</rh-m> a twist,
+<rh-m>X:=X_{p,\vartheta}</rh-m> on <rh-m>n=([12]\oplus[4]\oplus[4])\oplus[2z_p-20]</rh-m>,
+<rh-m>\ell\nmid N_\vartheta</rh-m> prime, <rh-m>q_1,q_2,q_3\in\sP</rh-m> flat on <rh-m>[2z_p-20],[4],[4]</rh-m>
+(witnesses <rh-m>H_1,H_2,H_3</rh-m>), <rh-m>\alpha\colon\Phi\times[12]\to\N</rh-m> with
+<rh-m>\sum_{i=0}^{11}\alpha(\tau,i)=d_X(\tau)</rh-m>, <rh-m>x_0\in M_{12\times 1}(\cO_E/\fm(1,1))</rh-m>, and <rh-m>b</rh-m> a
+character with <rh-m>b\cdot b_{q_2,\vartheta}\cdot b_{q_3,1}\cdot b_{q_1,1}=b_X</rh-m>. With
+<rh-m>N_1:=\cS_{K_M(I_1)}(1)</rh-m>, some test form <rh-m>\Xi\in\cF(O_X)</rh-m> at <rh-m>\ell</rh-m> obeys, for all <rh-m>g\in\U(1)(\Af)</rh-m>,
+<rh-d>\begin{aligned}N_1^3\,\kappa_0^{2z_p-12}\,\langle\Xi,\,\mathsf{k}_X(g)\rangle
+&amp;=\frac{\prod_{\tau\in\Phi}d_X(\tau)!}{\prod_{\tau,i}\alpha(\tau,i)!}\,
+  \mathcal{A}_{q_1,H_1}(1)\,\mathcal{A}_{q_3,H_3}(1)\,\mathcal{A}_{q_2,H_2}(\vartheta)\\
+&amp;\qquad\times\mathcal{K}_{I_1,I_{12},1,b,\fm(1,1)}(\mathbf{1}_{x_0},X^\alpha;(1,g),(1,1)).\end{aligned}</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:rows-testform"><p class="rhm-proof-head"><em>Proof.</em></p><p>Proposition <a class="rhm-ref" data-ref="prop:rows-monomvec" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-monomvec" title="Proposition 15.3: Flat conjugate bound and monomial-reading vector">15.3</a>(b) at <rh-m>e\colon[12]\hookrightarrow n</rh-m> gives
+<rh-m>v\colon I_{\mathrm{W}}(n,\kappa_X)\to\Z</rh-m> with
+<rh-m>\mathcal{H}_{O_X}(v)=(\prod_\tau d_X(\tau)!/\alpha!)\,e_*(X^\alpha)</rh-m>, fixed by every <rh-m>g\colon\Phi\to\GL_n</rh-m>
+whose first <rh-m>12</rh-m> columns are those of <rh-m>I_n</rh-m>. For
+<rh-m>(h_1,h_2,h_3)\in\U(I_{2z_p-20})(\Af)\times\U(I_4)(\Af)^2</rh-m>, set
+<rh-m>F(h_1,h_2,h_3):=\mathrm{pt}_{O_X}(\diag(1,h_2,h_3,h_1),Y_{x_0},e_2)(v)</rh-m> (<rh-m>Y_{x_0}</rh-m> stacking <rh-m>x_0</rh-m>
+at <rh-m>M</rh-m> over the three flat-block inclusions; <rh-m>e_2</rh-m> into the <rh-m>q_2</rh-m>-block at <rh-m>Q(\vartheta)</rh-m>) and
+<rh-m>\Xi:=\mathrm{xs}_{H_2,\vartheta}(h_2\mapsto\mathrm{xs}_{H_3,1}(h_3\mapsto\mathrm{xs}_{H_1,1}(h_1\mapsto F(h_1,h_2,h_3))))\in\cF(O_X)</rh-m>.</p>
+<p><em>Pairing:</em> By Propositions <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(iii) and <a class="rhm-ref" data-ref="prop:member-kernels" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-member-kernels" title="Proposition 12.2: Weight recovery, rational automorphy, crude theta-kernel bounds, and point forms">12.2</a>(d),
+<rh-m>\langle F(h_1,h_2,h_3),\mathsf{k}_X(g)\rangle=\overline{(\theta_X F(h_1,h_2,h_3))(1,g)}</rh-m> is the
+<rh-m>(I_1,I_n)</rh-m>-kernel at <rh-m>((1,g),(1,\diag(1,h_2,h_3,h_1)))</rh-m> with <rh-m>(1,b_X)</rh-m>, mod <rh-m>M^2Q</rh-m>,
+<rh-m>\Psi_{Y_{x_0},e_2}</rh-m>, and <rh-m>(\prod_\tau d_X(\tau)!/\alpha!)\,e_*(X^\alpha)</rh-m>. Splitting across
+<rh-m>I_{12}\oplus I_4\oplus I_4\oplus I_{2z_p-20}</rh-m> via <rh-m>b\cdot b_{q_2,\vartheta}\cdot b_{q_3,1}\cdot b_{q_1,1}=b_X</rh-m>
+factors it into <rh-m>\mathcal{K}_{I_1,I_{12},1,b,\fm(1,1)}(\mathbf{1}_{x_0},X^\alpha;(1,g),(1,1))</rh-m>
+times the three flat kernel forms at <rh-m>h_2,h_3,h_1</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(ii),
+<rh-m>d=0</rh-m>). Three applications of Lemma <a class="rhm-ref" data-ref="lem:rows-hecke-tools" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#lem-rows-hecke-tools" title="Lemma 15.12: Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ">15.12</a>(c)(ii) multiply by
+<rh-m>N_1^3\kappa_0^{2z_p-12}</rh-m>.</p>
+<p><em><rh-m>\ell</rh-m>-integrality:</em> Since <rh-m>O_X</rh-m> has <rh-m>k^-=0</rh-m> and <rh-m>e_{O_X}=0</rh-m> (Definition <a class="rhm-ref" data-ref="def:algpart-scales" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#def-algpart-scales" title="Definition 11.22: Auxiliary pairs O_ϑ,j, L-value data, vacuum/jet scales, and integral algebraic parts">11.22</a>(ii)),
+at any <rh-m>\ell</rh-m>-adic <rh-m>\varphi</rh-m>, <rh-m>F(h_1,h_2,h_3)</rh-m> is <rh-m>\varphi</rh-m>-integral
+(delta-form gauge bound <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a> and fixedness of <rh-m>v</rh-m> under <rh-m>\rho_{\kappa_X,0}(\diag(1,h_2,h_3,h_1)^{-1})</rh-m>);
+Lemma <a class="rhm-ref" data-ref="lem:rows-hecke-tools" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#lem-rows-hecke-tools" title="Lemma 15.12: Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ">15.12</a>(c)(i) (<rh-m>\ell\nmid N_\vartheta</rh-m>, thrice) gives <rh-m>\Xi\in\cF_\varphi(O_X)</rh-m>.</p>
+<p><em>Testedness:</em> For split <rh-m>w\notin S_{O_X}^{\mathrm{c}}</rh-m> and <rh-m>y\in\ker H_w(X_w)\cap\ker\theta_{O_X}</rh-m>
+in the image of the <rh-m>1</rh-m>-tuple idempotent for <rh-m>X-1</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:rows-hecke-tools" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#lem-rows-hecke-tools" title="Lemma 15.12: Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ">15.12</a>(c)(i)
+(<rh-m>y^\perp</rh-m> a <rh-m>\C_\varphi</rh-m>-submodule) reduces <rh-m>\Xi\perp y</rh-m> to
+<rh-m>\mathrm{xs}_{H_1,1}(h_1\mapsto F(h_1,h_2,h_3))\perp y</rh-m>. Expanding
+<rh-m>\Xi_{q_1,1}=\kappa_0^{2z_p-20}\cS_{K_M(I_1)}(g'\mapsto\mathsf{k}_{X_1}(g'))</rh-m> (<rh-m>X_1:=X_{q_1,1}</rh-m>,
+level <rh-m>K_1</rh-m>) and pulling scalars from the conjugate-linear first slot of <rh-m>\langle\cdot,y\rangle</rh-m>
+reduces to
+<rh-m>\cS_{K_1}(h_1\mapsto\langle\mathsf{k}_{X_1}(g')(h_1),1\rangle\langle F(h_1,h_2,h_3),y\rangle)=0</rh-m>
+(<rh-m>\forall g'</rh-m>). Apply Proposition <a class="rhm-ref" data-ref="prop:rows-orth" href="/riemann-hypothesis/reader/15-2-period-vanishing-member-orthogonality-and-cartan-integrality#prop-rows-orth" title="Proposition 15.4: Vanishing descents and theta-period orthogonality">15.4</a>(b) to <rh-m>O_X</rh-m> (rank <rh-m>|r|=1\ne0</rh-m>) and <rh-m>y</rh-m>: <rh-m>O_X</rh-m> fits <rh-m>0</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:grid-moduli" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#lem-grid-moduli" title="Lemma 12.5: Grid moduli, Hecke annihilation, comparison weights, and pair finiteness">12.5</a>(a)), <rh-m>\psi_v\ne1</rh-m> on <rh-m>Q(\vartheta)</rh-m>, reflection sums kill <rh-m>y</rh-m>
+(by <a class="rhm-lib" data-ref="lib:B27.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-3" title="(B27.3): New">(B27.3)</a> and Proposition <a class="rhm-ref" data-ref="prop:selmer-apt-basic" href="/riemann-hypothesis/reader/14-5-apt-tuples-hecke-stable-subspaces-hecke-strings-and-rank-one-denomi#prop-selmer-apt-basic" title="Proposition 14.14: Level bookkeeping, lattice dictionary, and aptness of auxiliary pairs">14.14</a>(d)), and <rh-m>\theta_{O_X}y=0=H_w(X_w)y</rh-m>.
+Split <rh-m>n=N_{\mathrm{blk}}\oplus[2z_p-20]</rh-m> (<rh-m>|N_{\mathrm{blk}}|=20</rh-m>, <rh-m>2\cdot 1+2\cdot 20+3=45&lt;2z_p</rh-m> as
+<rh-m>z_p&gt;m\ge10^4</rh-m>, <rh-m>e_2</rh-m> in <rh-m>N_{\mathrm{blk}}</rh-m>) with <rh-m>x=1</rh-m>, <rh-m>h_{\mathrm{blk}}=(1,h_2,h_3)</rh-m>, <rh-m>K=K_1</rh-m>, <rh-m>\kappa'=0</rh-m>,
+<rh-m>\fm=M^2</rh-m>, the residue determinant datum <rh-m>\delta_{\mathrm{res},X_1}</rh-m> of <rh-m>X_1</rh-m> (for which
+<rh-m>\mathsf{k}_{O_X,b_{X_1},M^2,\delta_{\mathrm{res},X_1},0}(g',h_1)=\overline{\mathsf{k}_{X_1}(g')(h_1)}</rh-m>),
+and <rh-m>C(\zeta):=\langle\zeta,1\rangle v</rh-m> (so
+<rh-m>C(\overline{\mathsf{k}_{X_1}(g')(h_1)})=\mathsf{k}_{X_1}(g')(h_1)v</rh-m>, equivariant by
+Proposition <a class="rhm-ref" data-ref="prop:rows-monomvec" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-monomvec" title="Proposition 15.3: Flat conjugate bound and monomial-reading vector">15.3</a>(b) and <rh-m>k^-=0\Rightarrow e_{O_X}=0</rh-m>). Every <rh-m>k\in K_1</rh-m> fixes
+<rh-m>\delta_{\mathrm{res},X_1}</rh-m> and <rh-m>\diag(1,k)</rh-m> fixes <rh-m>Y_{x_0}</rh-m> on <rh-m>M</rh-m>, giving <rh-m>\Xi\perp y</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-rows-hecke-height" data-label="thm:rows-hecke-height"><p class="rhm-statement-head"><strong>Theorem 15.14</strong> <span class="rhm-statement-title">(Hecke-value height bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>(\theta_\iota)_{\iota\in\Isos}</rh-m> be a fit family (Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>) and
+<rh-m>j\in\{1,\dots,m\}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For every <rh-m>p\in\sP</rh-m> rank-one at <rh-m>j</rh-m>, <rh-m>\HL(6B_0-\sU,(\mathfrak{r}_p(\theta_\iota^j,1)^{-1})_\iota)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>\HL(10mx^{999}+k(6B_0-\sU),(\Gamma_j(\theta_\iota^j)/\Gamma_j(1))_\iota^{-1})</rh-m>.</p></div></li></ul></div></div><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:liftvol" href="/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol" title="Proposition 15.17: Lift-volume height ratios">15.17</a>.</p><div class="rhm-proof" data-proves="thm:rows-hecke-height"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Let <rh-m>G</rh-m> be the finite abelian group of weight-<rh-m>0</rh-m> tame characters on <rh-m>M</rh-m>.
+Proposition <a class="rhm-ref" data-ref="prop:rows-flat-height" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#prop-rows-flat-height" title="Proposition 15.9: Existence of flat pairs and untwisted rank-one height">15.9</a>(a) gives flat <rh-m>q_2</rh-m> on <rh-m>[4]</rh-m> for
+<rh-m>(\chi,\omega)</rh-m> (ramified, Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(a)), and for each <rh-m>\chi'\in G</rh-m>, flat
+<rh-m>q_1(\chi')</rh-m> on <rh-m>[2z_p-20]</rh-m> and <rh-m>q_3(\chi')</rh-m> on <rh-m>[4]</rh-m> with rank twist
+<rh-m>\chi'</rh-m>. As <rh-m>w(\tau)\le m_\tau:=c_{p,\tau}-z_p\le w(\tau)+x^{42}</rh-m> (rank-one:
+<rh-m>w_j(\tau)+r-t\le c_{p,\tau}\le w_j(\tau)</rh-m>, <rh-m>w(\tau)\le w_j(\tau)-h_2</rh-m>, <rh-m>w_j(\tau)\le w(\tau)+x^{42}</rh-m>),
+Theorem <a class="rhm-ref" data-ref="thm:rows-depthjet" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#thm-rows-depthjet" title="Theorem 15.1: Sharp p-adic lower bound for indicator-datum jets">15.1</a> gives <rh-m>t\in\C^\times</rh-m> (<rh-m>|\sigma(t)|\le\exp(\frac{fm}{k}b)</rh-m>) and
+the jet bound for <rh-m>m_\tau</rh-m>. Pick <rh-m>V\in\C^\times</rh-m> with
+<rh-m>V^{|G|}=\prod_{\chi'\in G}\mathcal{A}_{q_3(\chi')}(1)\mathcal{A}_{q_1(\chi')}(1)t\mathcal{A}_{q_2}(1)</rh-m>
+(nonzero, Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(a)(iii)), and set
+<rh-m>N:=|\mathrm{Cl}(K_M(I_1))|=\cS_{K_M(I_1)}(1)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)).</p>
+<p><em>Step 1: Archimedean bound.</em>
+For <rh-m>\sigma\in\Aut(\C)</rh-m>, Lemma <a class="rhm-ref" data-ref="lem:rows-hecke-tools" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#lem-rows-hecke-tools" title="Lemma 15.12: Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ">15.12</a>(b) (<rh-m>\psi=1</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:rows-monomvec" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#prop-rows-monomvec" title="Proposition 15.3: Flat conjugate bound and monomial-reading vector">15.3</a>(a), and Theorem <a class="rhm-ref" data-ref="thm:rows-depthjet" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#thm-rows-depthjet" title="Theorem 15.1: Sharp p-adic lower bound for indicator-datum jets">15.1</a>(a) yield
+<rh-m>|\sigma(V)|\le\exp(3x^{34}+\frac{fm}{k}b)\le e^{B_0}</rh-m>
+(<rh-m>\frac{fm}{k}b=B_0\frac{m^2b}{a(\log b)^3}\le\frac{4B_0}{(\log b)^3}\le\frac12 B_0</rh-m>,
+<rh-m>3x^{34}\le\frac12 B_0</rh-m>, §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), so <rh-m>H:=V\bar V\in\C^\times</rh-m> obeys
+<rh-m>|\sigma(H)|\le e^{2B_0}</rh-m>.</p>
+<p><em>Step 2: Local <rh-m>\ell</rh-m>-adic bound.</em>
+Fix <rh-m>\kappa=(\ell,\iota)\in\Isos</rh-m>, <rh-m>\vartheta:=\theta_\kappa^j</rh-m> (<rh-m>\ell\nmid N_\vartheta</rh-m>,
+Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>(i)), <rh-m>X:=X_{p,\vartheta}</rh-m> (<rh-m>d_X(\tau)=m_\tau</rh-m>), and
+<rh-m>\varphi\colon\C\to\Cl</rh-m>. We build a test form <rh-m>\Xi\in\cF(O_X)</rh-m> at <rh-m>\ell</rh-m> with
+<span class="rhm-anchor" id="eq-hecke-local-test"></span><rh-d>\tag{15.5}
+|\varphi(V)|_\ell\,\ell^{-F(\ell)}
+\le\Big|\varphi\Big(\frac{N^2\,\langle\Xi,\,\Xi_{p,\vartheta}\rangle}{\mathfrak{r}_{q_2}(\vartheta,1)}\Big)\Big|_\ell.</rh-d>
+Theorem <a class="rhm-ref" data-ref="thm:rows-depthjet" href="/riemann-hypothesis/reader/15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors#thm-rows-depthjet" title="Theorem 15.1: Sharp p-adic lower bound for indicator-datum jets">15.1</a>(b) at <rh-m>\fm=\fm(1,1)</rh-m> (ideal <rh-m>(\bar\pi_g)</rh-m>; <rh-m>\tau_g=\bar\pi_g\mathrm{per}</rh-m>)
+yields <rh-m>\alpha,x_0</rh-m> with <rh-m>\sum_{i=0}^{11}\alpha(\tau,i)=d_X(\tau)</rh-m> and
+<rh-m>\ell^{-F(\ell)}\le|\varphi(\frac{\kappa_0^{12}}{t}(\prod_\tau d_X(\tau)!)[T_{\tau_g}\mathcal{D}(\fm(1,1),\mathbf{1}_{x_0},\mathrm{vac})]_\alpha)|_\ell</rh-m>.
+Put <rh-m>b_0:=b_X/b_{q_2,\vartheta}</rh-m> and <rh-m>s(g):=\mathcal{K}_{I_1,I_{12},1,b_0,\fm(1,1)}(\mathbf{1}_{x_0},X^\alpha;(1,g),(1,1))</rh-m>;
+at <rh-m>g=1</rh-m>, homogeneity of <rh-m>X^\alpha</rh-m> and <rh-m>\mathrm{jet}(X^\alpha,\cdot)=\alpha![\cdot]_\alpha</rh-m> give
+<rh-m>\tau_g^{\sum d_X}(\prod_\tau d_X(\tau)!/\alpha!)s(1)=(\prod_\tau d_X(\tau)!)[T_{\tau_g}\mathcal{D}(\fm(1,1),\mathbf{1}_{x_0},\mathrm{vac})]_\alpha</rh-m>.
+Lemma <a class="rhm-ref" data-ref="lem:rows-hecke-tools" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#lem-rows-hecke-tools" title="Lemma 15.12: Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ">15.12</a>(a) gives <rh-m>z\in\U(1)(\Af)</rh-m> and <rh-m>\psi\in G</rh-m> with
+<rh-m>|\varphi(s(1))|_\ell\le|\varphi(N^{-1}\cS_{K_M(I_1)}(g\mapsto\psi(\det(1,gz))s(gz)))|_\ell</rh-m>, and
+Lemma <a class="rhm-ref" data-ref="lem:rows-hecke-tools" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#lem-rows-hecke-tools" title="Lemma 15.12: Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ">15.12</a>(b) gives <rh-m>\psi_3\psi_1=\psi</rh-m> with
+<rh-m>|\varphi(V)|_\ell\le|\varphi(\mathcal{A}_{q_3(\psi_3)}(1)\mathcal{A}_{q_1(\psi_1)}(1)t\mathcal{A}_{q_2}(1))|_\ell</rh-m>.
+Since <rh-m>b_{q_3(\psi_3),1}=(\psi_3\upsilon^{-2})\upsilon^2=\psi_3</rh-m> and
+<rh-m>b_{q_1(\psi_1),1}=(\psi_1\upsilon^{-(z_p-10)})\upsilon^{z_p-10}=\psi_1</rh-m> with <rh-m>\psi_3\psi_1=\psi</rh-m>,
+we have <rh-m>(b_0/\psi)b_{q_2,\vartheta}b_{q_3(\psi_3),1}b_{q_1(\psi_1),1}=b_X</rh-m> and
+<rh-m>\mathcal{K}_{1,b_0/\psi}((1,g),(1,1))=\psi(\det(1,g))s(g)</rh-m>, so Proposition <a class="rhm-ref" data-ref="prop:rows-testform" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#prop-rows-testform" title="Proposition 15.13: Test form for a rank-one L-value datum">15.13</a>
+yields a test form <rh-m>\Xi</rh-m> at <rh-m>\ell</rh-m> with
+<rh-m>N^3\kappa_0^{2z_p-12}\langle\Xi,\mathsf{k}_X(gz)\rangle=(\prod_\tau d_X(\tau)!/\alpha!)\mathcal{A}_{q_1(\psi_1)}(1)\mathcal{A}_{q_3(\psi_3)}(1)\mathcal{A}_{q_2}(\vartheta)\psi(\det(1,gz))s(gz)</rh-m>.
+Summing <rh-m>g</rh-m> over <rh-m>K_M(I_1)</rh-m>-classes (<rh-m>\cS_{K_M(I_1)}(g\mapsto\langle\Xi,\mathsf{k}_X(gz)\rangle)=\langle\Xi,\xi_X\rangle</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(i),(iii)), dividing by <rh-m>N</rh-m>, writing
+<rh-m>\mathcal{A}_{q_2}(\vartheta)=\mathfrak{r}_{q_2}(\vartheta,1)\mathcal{A}_{q_2}(1)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(a)(iii), <rh-m>\mathfrak{r}_{q_2}(\vartheta,1)\in\R^\times</rh-m>), and
+multiplying by <rh-m>\kappa_0^{12}\tau_g^{\sum d_X}/\mathfrak{r}_{q_2}(\vartheta,1)</rh-m> gives
+<rh-m>N^2\langle\Xi,\Xi_{p,\vartheta}\rangle/\mathfrak{r}_{q_2}(\vartheta,1)</rh-m> on the left
+(<rh-m>\kappa_0^{2z_p}\tau_g^{\sum d_X}\xi_X=\Xi_{p,\vartheta}</rh-m>), while inserting <rh-m>1=t\cdot t^{-1}</rh-m> on
+the right splits it into factors of <rh-m>\varphi</rh-m>-norms <rh-m>\ge|\varphi(V)|_\ell</rh-m> and <rh-m>\ge\ell^{-F(\ell)}</rh-m>,
+proving <a class="rhm-ref" data-ref="eq:hecke-local-test" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#eq-hecke-local-test" title="(15.5)">(15.5)</a>.</p>
+<p><em>Step 3: Height assembly.</em>
+Let <rh-m>\gamma\colon\N\to\R</rh-m> (<rh-m>\sum_{\ell\in T}\gamma_\ell\le B_0</rh-m>) come from
+Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>(ii) for <rh-m>j</rh-m>. For <rh-m>\kappa=(\ell,\iota)\in\Isos</rh-m> and
+<rh-m>\vartheta:=\theta_\kappa^j</rh-m>, applying <a class="rhm-ref" data-ref="eq:hecke-local-test" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#eq-hecke-local-test" title="(15.5)">(15.5)</a> at <rh-m>j_\iota</rh-m> and <rh-m>j_\iota\circ c</rh-m>
+gives test forms <rh-m>\Xi_1,\Xi_2</rh-m>. Multiplying
+(<rh-m>\langle\Xi_1,\Xi_{p,\vartheta}\rangle\langle\Xi_{p,\vartheta},\Xi_2\rangle=\|\Xi_{p,\vartheta}\|^2\langle\Xi_1,\pr_{\C\xi_X}(\Xi_2)\rangle</rh-m>)
+and applying Proposition <a class="rhm-ref" data-ref="prop:selmer-rankone" href="/riemann-hypothesis/reader/14-5-apt-tuples-hecke-stable-subspaces-hecke-strings-and-rank-one-denomi#prop-selmer-rankone" title="Proposition 14.17: Twisted central averaging and rank-one denominator bound">14.17</a>(b) (Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>(ii)) yields
+<rh-d>\begin{aligned}|j_\iota(V\bar V)|_\ell\,\ell^{-2F(\ell)}
+&amp;\le\Big|j_\iota\Big(\frac{N^3\|\Xi_{p,\vartheta}\|^2}{\mathfrak{r}_{q_2}(\vartheta,1)^2}\cdot N\langle\Xi_1,\pr_{\C\xi_X}(\Xi_2)\rangle\Big)\Big|_\ell\\
+&amp;\le\Big|j_\iota\Big(\frac{N^3\|\Xi_{p,\vartheta}\|^2}{\mathfrak{r}_{q_2}(\vartheta,1)^2}\Big)\Big|_\ell e^{\gamma_\ell},\end{aligned}</rh-d>
+so <rh-m>|j_\iota(H\mathfrak{r}_{q_2}(\vartheta,1)^2/(N^3\|\Xi_{p,\vartheta}\|^2))|_\ell\le\exp(\gamma_\ell+2F(\ell)\log\ell)</rh-m>.
+As <rh-m>\sum_{\ell&lt;U}2F(\ell)\log\ell=\sum_\sigma\mathrm{Ask}(w(\sigma),\sigma)</rh-m> (<rh-m>U\ge\lceil x_1\rceil</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:sizebook" href="/riemann-hypothesis/reader/7-1-column-levels-size-bookkeeping-and-allowed-losses#prop-sizebook" title="Proposition 7.2: Size bookkeeping, class counts, and sum of allowed losses">7.2</a>(a)), this gives
+<rh-m>\HL(3B_0+\sum_\sigma\mathrm{Ask}(w(\sigma),\sigma),(\mathfrak{r}_{q_2}(\theta_\iota^j,1)^2/(N^3\|\Xi_{p,\theta_\iota^j}\|^2))_\iota)</rh-m>.
+Multiplying by <rh-m>\HL(B_0-\sum_\sigma\mathrm{js}(w_0(\sigma)),\|\Xi_{p,1}\|^2)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:rows-flat-height" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#prop-rows-flat-height" title="Proposition 15.9: Existence of flat pairs and untwisted rank-one height">15.9</a>(b)) and <rh-m>\HL(2x^{999},\mathfrak{r}_{q_2}(\theta_\iota^j,1)^{-2})</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>(iii) for ramified <rh-m>q_2</rh-m>, squared), using
+<rh-m>\sum_\sigma(\mathrm{Ask}(w(\sigma),\sigma)-\mathrm{js}(w_0(\sigma)))=-\sU</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:data" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#def-data" title="Definition 2.3: Admissible data">2.3</a>) and <rh-m>4B_0+2x^{999}\le 6B_0</rh-m>, gives
+<rh-m>\HL(6B_0-\sU,(\|\Xi_{p,1}\|^2/(N^3\|\Xi_{p,\theta_\iota^j}\|^2))_\iota)</rh-m>. Since
+<rh-m>\mathfrak{r}_p(\vartheta,1)^{-1}=\mathcal{A}_p(1)/\mathcal{A}_p(\vartheta)=\Nm(Q(\vartheta))^{2z_p-1}N^3\cdot\|\Xi_{p,1}\|^2/(N^3\|\Xi_{p,\vartheta}\|^2)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(a)(iii)) with <rh-m>|\iota(\Nm(Q(\vartheta)))|_\ell=1</rh-m> and
+<rh-m>|N^3|_\ell\le1</rh-m>, monotonicity (Proposition <a class="rhm-ref" data-ref="prop:height" href="/riemann-hypothesis/reader/1-2-conventions-heights-and-the-product-formula#prop-height" title="Proposition 1.4: Height calculus and product formula">1.4</a>(a)) proves (a).</p>
+<p>(b) Write <rh-m>p_{j,a}^{(z')}</rh-m> for the lower point of <rh-m>p_{j,a}</rh-m> at <rh-m>z'</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(b)(ii), for <rh-m>(\ell,\iota)\in\Isos</rh-m> and <rh-m>\vartheta:=\theta_\iota^j</rh-m>,
+<rh-m>(\Gamma_j(\vartheta)/\Gamma_j(1))^{-1}=\Nm(Q(\vartheta))^{-\sum_a z_{j,a}^2}\prod_a\prod_{z'=1}^{z_{j,a}}\mathfrak{r}_{p_{j,a}^{(z')}}(\vartheta,s(a))^{-2}</rh-m>.
+Splitting <rh-m>a=\mathrm{none}</rh-m> (<rh-m>1\le z'\le\mathfrak{e}=7(m/2)+k/2</rh-m>) at <rh-m>7(m/2)</rh-m>, the <rh-m>k/2</rh-m> terms
+<rh-m>7(m/2)&lt;z'\le\mathfrak{e}</rh-m> are rank-one at <rh-m>j</rh-m> (<rh-m>m&lt;7(m/2)&lt;z'\le r</rh-m> as <rh-m>5m+2\le k</rh-m>,
+<rh-m>\psi_{j,\mathrm{none}}=\omega^j</rh-m>, <rh-m>j+\lfloor(t-11m-1)/2\rfloor\le 4r=t-r</rh-m>), contributing
+<rh-m>k(6B_0-\sU)</rh-m> by (a) squared; the remaining <rh-m>7(m/2)+m+m/2=5m</rh-m> terms are ramified
+(Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(a), <rh-m>0&lt;|sj|\le m\le 8m</rh-m>), contributing <rh-m>10mx^{999}</rh-m> by
+Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>(iii) squared. Multiplying and absorbing
+<rh-m>\Nm(Q(\vartheta))^{-\sum_a z_{j,a}^2}</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(b)(i) gives (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

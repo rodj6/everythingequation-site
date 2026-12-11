@@ -1,0 +1,52 @@
+<div class="rhm-statement rhm-definition" id="def-admcomb" data-label="def:admcomb"><p class="rhm-statement-head"><strong>Definition 6.3</strong> <span class="rhm-statement-title">(Away-integrality, weighted translations, and admissible combinations)</span></p><div class="rhm-statement-body"><p>Let <rh-m>q\in\N</rh-m>.
+(a) <rh-m>\C_{(q)}=\{z\in\C:\forall\text{ prime }\ell\nmid q,\,\forall\iota\colon\C\to\Cl,\,|\iota(z)|_\ell\le1\}</rh-m>
+(numbers <em>integral away from <rh-m>q</rh-m></em>).
+(b) For finite <rh-m>\iota</rh-m> and <rh-m>d\colon\iota\to\A_{E,f}</rh-m>, the <em>weighted translations</em> are
+<rh-m>\mathrm{WT}_q(d)=\{x\in\A_{E,f}^\iota:\forall i,\forall w\nmid q,\,v_w(d_ix_i)\le1\}</rh-m>, and
+<rh-m>\mathrm{Tr}_q(\iota,d_0):=\mathrm{WT}_q(d_0)</rh-m>.
+(c) For <rh-m>A\subset\alpha</rh-m>, <rh-m>d\in\N</rh-m>, proposition <rh-m>P_0</rh-m>, <rh-m>B\in\R</rh-m>, and finitely supported <rh-m>r\colon\alpha\to\C</rh-m>,
+write <rh-m>r\in\mathcal{A}_0(A,q,d,P_0,B)</rh-m> if <rh-m>\mathrm{supp}(r)\subset A</rh-m>, <rh-m>dr(x)\in\C_{(q)}</rh-m> (<rh-m>\forall x</rh-m>), and
+<rh-m>(P_0\implies\forall\sigma\in\Aut(\C),\sum_x|\sigma(r(x))|\le B)</rh-m>. For <rh-m>v\colon\alpha\to Z</rh-m>, write
+<rh-m>z\in\mathcal{A}(v;A,q,d,P_0,B)</rh-m> (<em>admissible combination</em>) if
+<rh-m>z=\sum_x r(x)v(x)</rh-m> for some <rh-m>r\in\mathcal{A}_0(A,q,d,P_0,B)</rh-m>.
+(d) <rh-m>(P,N,\pi)</rh-m> (finite <rh-m>P</rh-m>, <rh-m>N\in E</rh-m>, <rh-m>\pi\in\A_{E,f}^\times</rh-m>) is <em>split squarefree</em> if <rh-m>N=\pi\bar\pi</rh-m>
+in <rh-m>\A_{E,f}</rh-m>, <rh-m>P\cap\bar P=\emptyset</rh-m>, and <rh-m>v_w(\pi)=e^{-1}</rh-m> (<rh-m>w\in P</rh-m>), <rh-m>1</rh-m> (<rh-m>w\notin P</rh-m>).</p></div></div><p>For places <rh-m>S</rh-m> of <rh-m>E</rh-m>, put <rh-m>\cL_n(S)=\{g\in\U(I_n)(\A_{E,f}):\forall w\in S,\,g_w\in\GL_n(\cO_{E,w})\}</rh-m>,
+<rh-m>\cL_n(\ell):=\cL_n(\{w:\ell\in w\})</rh-m>, and <rh-m>\cL_n^{\neg q}:=\cL_n(\{w:q\notin w\})</rh-m>. Immediately:
+(I1) <rh-m>c\mid dq^k</rh-m> (<rh-m>c\ge1</rh-m>) <rh-m>\implies d/c\in\C_{(q)}</rh-m> (<rh-m>|\iota(q)|_\ell=1</rh-m> for <rh-m>\ell\nmid q</rh-m>);
+(I2) <rh-m>\gcd(\ell,q)=1\implies\cL_n^{\neg q}\le\cL_n(\ell)</rh-m>;
+(I3) for prime <rh-m>\ell</rh-m>, <rh-m>\iota\colon\C\to\Cl</rh-m>, <rh-m>g\in\cL_n(\ell)</rh-m>, and any algebraic unitary character <rh-m>a</rh-m> of
+<rh-m>\U(1)(\A_E)</rh-m> (with weight and tame part), <rh-m>|\iota(\Delta_f(g))|_\ell=|\iota(a(\det_f g))|_\ell=1</rh-m>
+(by <a class="rhm-lib" data-ref="lib:B9.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-2" title="(B9.2): New">(B9.2)</a> and Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(d), since <rh-m>g_w\in\GL_n(\cO_{E,w})</rh-m> for <rh-m>w\mid\ell</rh-m>, allowing <rh-m>u_w=I_n</rh-m>).</p><div class="rhm-statement rhm-lemma" id="lem-admcalc" data-label="lem:admcalc"><p class="rhm-statement-head"><strong>Lemma 6.4</strong> <span class="rhm-statement-title">(Admissible-combination calculus and moved vacua)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Closure:</em> <rh-m>\sum_{i\in s}c_iv_i\in\mathcal{A}(v;s,q,d,P_0,B)</rh-m> whenever <rh-m>dc_i\in\C_{(q)}</rh-m>
+  and <rh-m>(P_0\implies\sum_i|\sigma(c_i)|\le B)</rh-m>; <rh-m>v(x)\in\mathcal{A}(v;A,q,d,P_0,1)</rh-m> (<rh-m>x\in A</rh-m>); <rh-m>\mathcal{A}</rh-m>
+  commutes with linear and bilinear maps (multiplying <rh-m>dd'</rh-m> and <rh-m>B|B'|</rh-m>); scaling by <rh-m>c\in\C_{(q)}</rh-m> with
+  <rh-m>(P_0\implies|\sigma(c)|\le1)</rh-m> (e.g. <rh-m>0</rh-m> or roots of unity) preserves <rh-m>(d,B)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Composition:</em> <rh-m>z\in\mathcal{A}(v;A,q,d,P_0,B)</rh-m> and <rh-m>v(x)\in\mathcal{A}(v';A',q,d',P_0,B')</rh-m>
+  (<rh-m>\forall x\in A</rh-m>) imply <rh-m>z\in\mathcal{A}(v';A',q,e,P_0,C)</rh-m> when <rh-m>dd'\mid e</rh-m> and <rh-m>(P_0\implies B|B'|\le C)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Pure tensors:</em> <rh-m>f_i\in\mathcal{A}(v_i;A_{2i}\times A_{2i+1},q,d,P_0,B)</rh-m> (<rh-m>0\le i&lt;m</rh-m>, <rh-m>A_j</rh-m>
+  additive subgroups) implies <rh-m>\bigotimes_{i&lt;m}f_i\in\mathcal{A}(y\mapsto\bigotimes_{i&lt;m}v_i(y_{2i},y_{2i+1});\prod_j A_j,q,d^m,P_0,|B|^m)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Membership and rescaling:</em> <rh-m>z\in\mathcal{A}(v;A,q,d,P_0,B)</rh-m>, <rh-m>\gcd(\ell,q)=1</rh-m>, and a
+  <rh-m>\C_\iota</rh-m>-submodule <rh-m>M\supset v(A)</rh-m> give <rh-m>dz\in M</rh-m>. If <rh-m>d\ge1</rh-m>, <rh-m>C,a\in\C</rh-m>, and
+  <rh-m>z\in\mathcal{A}(C\cdot v;A,q,d,P_0,B)</rh-m>, then for <rh-m>u=(aC/d)^{-1}</rh-m> (<rh-m>aC\ne0</rh-m>) or <rh-m>u=1</rh-m> (<rh-m>aC=0</rh-m>),
+  <rh-m>uaz\in\mathcal{A}(v;A,q,1,P_0,dB)</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Moved vacuum:</em> for <rh-m>V</rh-m> of rank <rh-m>|n|</rh-m>, <rh-m>g\in\U(V)(\A_{E,f})</rh-m>, <rh-m>x\in\A_{E,f}^n</rh-m>,
+  <rh-m>cC=\Delta_f(g)</rh-m>, <rh-m>g(x+\Ohat_E^n)\subset A</rh-m>, <rh-m>dc/|\Delta_f(g)|^2\in\C_{(q)}</rh-m>, and
+  <rh-m>(P_0\implies\forall\sigma,|\sigma(c)|\le1)</rh-m>,
+  <rh-m>\omega(1,g)\varrho_f(x)\mathrm{vac}\in\mathcal{A}(C\varrho_f(\cdot)\mathrm{vac};A,q,d,P_0,1)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:admcalc"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)–(c) and membership in (d) follow from finite-sum substitution and triangle inequalities (<rh-m>\C_{(q)}</rh-m> is
+a subring containing <rh-m>\Z</rh-m> and roots of unity; in (c), induct on <rh-m>m</rh-m>). For rescaling in (d),
+<rh-m>z=\sum_x r_x(Cv_x)</rh-m> gives <rh-m>uaz=\sum_x(\zeta dr_x)v_x</rh-m> with <rh-m>\zeta:=uaC/d\in\{0,1\}</rh-m> (avoiding division by <rh-m>0</rh-m>).
+For (e), Proposition <a class="rhm-ref" data-ref="prop:weil-basics" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#prop-weil-basics" title="Proposition 6.2: Finite Weil multiplier, fixed-line uniqueness, and arrow-product laws">6.2</a>(a) gives
+<rh-m>\omega(1,g)\mathrm{vac}=\Delta_f(g)I_g^{-1}\sum_{y\in\Ohat_E^n/L_g}\varrho_f(gy)\mathrm{vac}</rh-m>
+with <rh-m>I_g=|\Delta_f(g)|^2\ge1</rh-m> (<rh-m>\Delta_f(g)\ne0</rh-m>).
+Using <rh-m>\omega(1,g)\varrho_f(x)=\varrho_f(gx)\omega(1,g)</rh-m> and <rh-m>\varrho_f(gx)\varrho_f(gy)=\psi_0(\cdot)\varrho_f(g(x+y))</rh-m>
+gives <rh-m>I_g</rh-m> terms <rh-m>\psi_0(\cdot)(c/I_g)\cdot C\varrho_f(g(x+y))\mathrm{vac}</rh-m> with <rh-m>g(x+y)\in A</rh-m>,
+<rh-m>dc/I_g\in\C_{(q)}</rh-m>, and total <rh-m>\sigma</rh-m>-modulus <rh-m>|\sigma(c)|\le1</rh-m> under <rh-m>P_0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-fockdecay" data-label="prop:fockdecay"><p class="rhm-statement-head"><strong>Proposition 6.5</strong> <span class="rhm-statement-title">(Degree-uniform decay of Fock Heisenberg coefficients)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\iota\ne\emptyset</rh-m> be finite, <rh-m>\varepsilon\colon\iota\to\{\pm1\}</rh-m>, <rh-m>\sigma\in\U(\varepsilon)</rh-m>,
+<rh-m>P\in\C[X_\iota]</rh-m> real-homogeneous of degree <rh-m>d\in\N</rh-m> (<rh-m>P(cx)=c^dP(x)</rh-m> for <rh-m>c\in\R</rh-m>),
+<rh-m>v=v_{\varepsilon,P}</rh-m> in Bargmann–Fock space, <rh-m>A,n\in\N</rh-m> (<rh-m>A\ge d+|\iota|\ge1</rh-m>), and
+<rh-m>y\in\C^\iota</rh-m> (<rh-m>\|y\|_2&gt;0</rh-m>). With <rh-m>\ell^2</rh-m>-norm <rh-m>\|\sigma\|</rh-m>,
+<rh-d>|\langle v,\,\varrho(y)\omega(\sigma)v\rangle|
+\le \|\sigma\|^{|\iota|+2n}\,\langle v,v\rangle\,(4(A+n))^n\,\|y\|_2^{-2n}.</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:fockdecay"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>c=\sqrt{n/A+1}\ge1</rh-m>. In Bargmann–Fock <a class="rhm-lib" data-ref="lib:B11.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B11-3" title="(B11.3): New">(B11.3)</a>, <rh-m>v(x)=P(\zeta_\varepsilon(x))e^{-\|x\|_2^2/2}\in L^2</rh-m>,
+<rh-m>|\Delta(\sigma)|=|\overline{\det(\sigma_{--})}|\le\|\sigma\|^{|\iota|}</rh-m>, and <rh-m>x\mapsto\sigma x+y</rh-m> preserves
+measure (<rh-m>|\det\sigma|=1</rh-m>), so <rh-m>|\langle v,\varrho(y)\omega(\sigma)v\rangle|\le\|\sigma\|^{|\iota|}\int|v(x)|\,|v(\sigma x+y)|\,dx</rh-m>.
+By homogeneity and <rh-m>1-c^{-2}=n/(n+A)</rh-m>, <rh-m>|v(c^{-1}x)|=|v(x)|c^{-d}\exp(\frac{n\|x\|_2^2}{2(n+A)})</rh-m>, giving
+<rh-m>|v(x)|\,|v(\sigma x+y)|=|v(c^{-1}x)|\,|v(c^{-1}(\sigma x+y))|c^{2d}\exp(-\frac{n(\|x\|_2^2+\|\sigma x+y\|_2^2)}{2(n+A)})</rh-m>.
+Since <rh-m>\|\sigma\|\ge1</rh-m> (<rh-m>\iota\ne\emptyset</rh-m>), <rh-m>\|y\|_2\le\|\sigma\|(\|x\|_2+\|\sigma x+y\|_2)</rh-m> yields
+<rh-m>\|x\|_2^2+\|\sigma x+y\|_2^2\ge\frac12\|y\|_2^2/\|\sigma\|^2</rh-m>, bounding the Gaussian by <rh-m>e^{-nt}</rh-m> for
+<rh-m>t=\|y\|_2^2/(4(A+n)\|\sigma\|^2)&gt;0</rh-m>. AM–GM and integration (real Jacobian <rh-m>c^{2|\iota|}</rh-m>) yield
+<rh-m>c^{2|\iota|}\langle v,v\rangle</rh-m>; since <rh-m>c^{2(d+|\iota|)}\le(1+n/A)^A\le e^n</rh-m> and <rh-m>e^{1-t}\le t^{-1}</rh-m>,
+<rh-m>c^{2(d+|\iota|)}e^{-nt}\le t^{-n}</rh-m>, proving the claim (consumed in §<a class="rhm-ref" data-ref="sec:rows" href="/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio" title="Comparison forms, separation, Hecke-value heights, and lift-volume ratios">15</a>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

@@ -1,0 +1,217 @@
+<p><strong class="rhm-run-in">Tail vectors, integral places, and standard levels.</strong> 
+For a commutative star-ring <rh-m>A</rh-m>, <rh-m>\pi\in A^\times</rh-m>, <rh-m>t\in A</rh-m>, <rh-m>x\in A^\kappa</rh-m>, define the
+<em>tail vector</em> <rh-m>\mathrm{tv}_\pi(t,x):=B_{\mathrm l}(\pi)^{-1}(0,(x,-(\pi\bar\pi)^{-1}t),0)\in A^{I_{\mathfrak{s}}}</rh-m>.
+When <rh-m>\pi\bar\pi=N</rh-m>, <a class="rhm-ref" data-ref="eq:fill-latgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-latgram" title="(10.1)">(10.1)</a> gives
+<span class="rhm-anchor" id="eq-fill-tailvec"></span><rh-d>\tag{10.13}
+\mathrm{tv}_\pi(t,x)^*J_{T_{\mathrm l}(N)}\mathrm{tv}_\pi(t,x)=x^*x-(\pi\bar\pi)^{-1}t\bar t,
+\qquad
+\big(J_{T_{\mathrm l}(N)}\mathrm{tv}_\pi(t,x)\big)_z=t.</rh-d></p><div class="rhm-statement rhm-lemma" id="lem-fill-slab" data-label="lem:fill-slab"><p class="rhm-statement-head"><strong>Lemma 10.28</strong> <span class="rhm-statement-title">(Quadric slab mass)</span></p><div class="rhm-statement-body"><p>Let <rh-m>A</rh-m> be a place (§<a class="rhm-ref" data-ref="sub:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts" title="Abstract tower setup: places, sizes, levels, gauges, and flat charts">9.3</a>), <rh-m>\pi\in A^\times</rh-m> with <rh-m>\pi\bar\pi=N</rh-m>, <rh-m>F</rh-m> a hyperbolic
+basis for <rh-m>T_{\mathrm l}(N)</rh-m> with invertible Hermitian <rh-m>J_{T_{\mathrm l}(N)}</rh-m>,
+<rh-m>\Phi\colon A^{I_{\mathfrak{s}}}\to\R_{\ge0}</rh-m> continuous of compact support, and
+<rh-m>c&gt;\int\Phi\,d\delta^{(\varrho)}</rh-m> (<rh-m>\delta^{(\varrho)}=\delta_{-\delta N}</rh-m> the Leray measure on <rh-m>h(e,e)=-N</rh-m>). Then
+for all sufficiently small measurable neighbourhoods <rh-m>S\ni0</rh-m> in <rh-m>A</rh-m>,
+<rh-d>\int_A\int_{\{y\in A^\kappa:\,y^*y-(\pi\bar\pi)^{-1}\tau\bar\tau+N\in S\}}\Phi(\mathrm{tv}_\pi(\tau,y))\,dy\,d\tau
+\le\mathrm{md}(\pi)\,\nu_{\mathrm{sk}}(\{\Gamma\in A^-:\delta^{-1}\Gamma\in S\})\,c.</rh-d></p></div></div><div class="rhm-proof" data-proves="lem:fill-slab"><p class="rhm-proof-head"><em>Proof.</em></p><p>By weak continuity of <rh-m>b\mapsto\int\Phi\,d\delta_b</rh-m> at <rh-m>-\delta N</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(i)), <rh-m>\int\Phi\,d\delta_{\Gamma-\delta N}\le c</rh-m>
+for <rh-m>\delta^{-1}\Gamma\in S</rh-m> (<rh-m>S</rh-m> small). The change of variables <rh-m>(y,\tau)\mapsto\mathrm{tv}_\pi(\tau,y)</rh-m>
+has determinant <rh-m>-\pi^{-1}</rh-m> (Jacobian <rh-m>\mathrm{md}(\pi)^{-1}</rh-m>); disintegrating
+<rh-m>d\mathrm{vol}_{V_\varrho}=d\nu_{\mathrm{sk}}(\Gamma)\,d\delta_{\Gamma-\delta N}</rh-m> (with
+<rh-m>h(v,v)=\delta^{-1}\Gamma-N</rh-m>) via <a class="rhm-ref" data-ref="eq:fill-tailvec" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#eq-fill-tailvec" title="(10.13)">(10.13)</a> proves the bound.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>An <em>integral place</em> is a semilocal star-field <rh-m>A</rh-m> with place structure and compact open
+subring <rh-m>R=\cO_A\subset A</rh-m> of volume <rh-m>1</rh-m> such that <rh-m>\tau,\delta,\delta^{-1}\in R</rh-m>, <rh-m>c_A=1</rh-m>,
+<rh-m>\nu_{\mathrm{sk}}(R\cap A^-)=1</rh-m>, <rh-m>R</rh-m> is <rh-m>\psi</rh-m>-self-dual, and <rh-m>\mathrm{md}(x)=\mathrm{ind}(x)^{-1}</rh-m>.
+For a level <rh-m>F</rh-m> on <rh-m>T</rh-m> over <rh-m>A</rh-m>, put <rh-m>K(g):=K_R(g,J_T):=\{k\in\U(J_T)(R):k\equiv I\pmod{gR}\}</rh-m> and <rh-m>K:=K(1)</rh-m>. Call
+<rh-m>F</rh-m> a <em>lattice level</em> if <rh-m>J_T</rh-m> is unimodular over <rh-m>R</rh-m>, the hyperbolic basis matrix <rh-m>M_F</rh-m> of <rh-m>F</rh-m> is integral,
+<rh-m>g_F\in R\cap A^\times</rh-m> is self-adjoint, <rh-m>\cB=K</rh-m>, <rh-m>\theta(K)\ge\Vol(R^\times)</rh-m>,
+<rh-m>\mu_{\mathsf{H}}(K)=1</rh-m>, <rh-m>\mathfrak{B}=R^{I_{\mathfrak{s}}}</rh-m>,
+<rh-m>\mathrm{positions}=\{y^{-1}uy:u\in\sU\}K(g_F)</rh-m>, and some <rh-m>u\in A^{I_{\mathfrak{s}}}</rh-m> has
+<rh-m>u^*J_T=e_z^{\mathsf{T}}</rh-m>, <rh-m>u_z=0</rh-m>. A lattice level <rh-m>F</rh-m> with <rh-m>m_{\mathrm{lvl}}:=m+1</rh-m> further
+hyperbolic pairs (i.e. <rh-m>m+2</rh-m> hyperbolic planes in <rh-m>V_\varrho</rh-m>, so <rh-m>k=|\iota|+2(m+1)+1=|\iota|+2m+3</rh-m>)
+is a <em>standard level</em> (with zeta parameter <rh-m>m\in\N</rh-m>) if <rh-m>\zeta_R(m)^n\le 1+2^{-n}</rh-m>
+(<rh-m>\zeta_R(m)=\sum_{[R:I]&lt;\infty}[R:I]^{-m}</rh-m>), <rh-m>m&lt;9n</rh-m> (so <rh-m>m_{\mathrm{lvl}}\le 9n</rh-m>),
+<rh-m>13n\le|\iota|</rh-m>, and <rh-m>\U(J_T)</rh-m> is unimodular.</p><div class="rhm-statement rhm-proposition" id="prop-fill-stdlevel" data-label="prop:fill-stdlevel"><p class="rhm-statement-head"><strong>Proposition 10.29</strong> <span class="rhm-statement-title">(Construction of lattice levels, gauges, and box masses)</span></p><div class="rhm-statement-body"><p>Let <rh-m>A</rh-m> be an integral place with ring of integers <rh-m>R</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Lattice level existence:</em> If <rh-m>N\in R</rh-m> and <rh-m>g\in R\cap A^\times</rh-m> are self-adjoint
+  and <rh-m>k=|\iota|+2m_0+1</rh-m>, then <rh-m>T_{\mathrm l}(N)</rh-m> carries a lattice level <rh-m>F</rh-m> with <rh-m>m_0</rh-m> further
+  hyperbolic pairs (<rh-m>m_0+1</rh-m> hyperbolic planes in <rh-m>V_\varrho</rh-m>) and <rh-m>g_F=g</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Depth-<rh-m>\alpha</rh-m> gauges:</em> For a standard level <rh-m>F</rh-m> (<rh-m>m+1</rh-m> further hyperbolic pairs,
+  zeta parameter <rh-m>m</rh-m>) and self-adjoint <rh-m>\alpha\in R\cap A^\times</rh-m>, setting
+  <rh-m>B_j=\{x\in A:\alpha^jx\in R\}</rh-m> and <rh-m>\Lambda=2/\mathrm{md}(\alpha)</rh-m> defines a gauge
+  <rh-m>\Gamma_\alpha</rh-m> for <rh-m>F</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Heisenberg unfolding and Haar mass:</em> For a standard level <rh-m>F</rh-m> and self-adjoint
+  <rh-m>g\in R\cap A^\times</rh-m>: <rh-m>\eta_a(\{y:\exists u\in S,\,uy\in K(g)\})=\mathrm{fl}_a(g)</rh-m> for
+  <rh-m>a&lt;\varrho</rh-m> and <rh-m>S\le\mathcal{N}_{&lt;a}</rh-m>; for <rh-m>s</rh-m>-finite <rh-m>\theta</rh-m> and <rh-m>c\in\U(J_T)</rh-m>,
+  <rh-m>(\eta_{&lt;\varrho}*\theta)(K(g)c^{-1})=(\prod_{l&lt;\varrho}\mathrm{fl}_l(g))\,\theta(\{y:\exists u\in\sU,\,uyc\in K(g)\})</rh-m>;
+  <rh-m>\mathsf{M}(K)\le 1+2^{-n}</rh-m>, <rh-m>\mu_{\mathrm{st},l}^{(i+2)}(K)\ge\Vol(R^\times)^{i+1}</rh-m>
+  (<rh-m>l+i=\varrho</rh-m>, writing <rh-m>\mu_{\mathrm{st},l}^{(j)}:=\mathsf{m}_{l,j}</rh-m>), and
+  <rh-m>\mathsf{M}=\mathsf{M}_F</rh-m> is a Haar measure on <rh-m>\U(J_T)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-stdlevel"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Pick <rh-m>c\in R^\times</rh-m> with <rh-m>c\bar c=-1</rh-m> <a class="rhm-lib" data-ref="lib:B13.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B13-1" title="(B13.1): Classical">(B13.1)</a>. Send <rh-m>(x_{k_0},z)</rh-m> via
+<rh-m>\begin{pmatrix}-1&amp;-N\tau\\0&amp;1\end{pmatrix}</rh-m> to the distinguished hyperbolic pair and split the remaining
+<rh-m>|\iota|+2m_0</rh-m> coordinates into <rh-m>m_0</rh-m> further hyperbolic pairs (via <rh-m>c,\tau</rh-m>) plus orthonormal <rh-m>\iota</rh-m>,
+forming an integral unimodular hyperbolic basis <rh-m>F_0</rh-m>. Take <rh-m>x=-e_{x_{k_0}}</rh-m>, push the flat-chart
+measure forward via the Eichler orbit-point map <a class="rhm-lib" data-ref="lib:B22.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-3" title="(B22.3): New">(B22.3)</a> to obtain <rh-m>\theta</rh-m> on <rh-m>H_\varrho</rh-m>
+with <rh-m>\theta(K)\ge\Vol(R^\times)</rh-m>, and normalise <rh-m>\mu_{\mathsf{H}}(\mathsf{H}\cap K)=1</rh-m>.</p>
+<p>(b) The ring/ball/size axioms are immediate, with <rh-m>m_{\mathrm{lvl}}:=m+1\le 9n</rh-m> (from <rh-m>m&lt;9n</rh-m>),
+<rh-m>c_A=1</rh-m>, <rh-m>\Lambda=2/\mathrm{md}(\alpha)\ge2</rh-m>, and <rh-m>\Vol(B_j)=\mathrm{md}(\alpha)^{-j}\le\Lambda^{j+1}</rh-m>.
+For cone mass (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(d)), <rh-m>|\sigma|</rh-m> ranges over
+<rh-m>[m_{\mathrm{lvl}},m_{\mathrm{lvl}}+\varrho]=[m+1,m+1+\varrho]</rh-m> (so <rh-m>|\sigma|\ge m+1</rh-m> at <rh-m>b=\varrho</rh-m>
+and <rh-m>2|\sigma|+1\le 2(9n+\varrho)+1=20n-1&lt;99n</rh-m> at <rh-m>b=0</rh-m>); since <rh-m>\zeta_R(m)^n\le 1+2^{-n}</rh-m> gives
+<rh-m>\zeta_R(m)\le 2</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(d)(ii) (<a class="rhm-lib" data-ref="lib:B22.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-4" title="(B22.4): New">(B22.4)</a>,
+<rh-m>\mu=m</rh-m>, <rh-m>\beta=\alpha^j</rh-m>) yields
+<rh-m>\delta_0(B_j^{2(1+|\sigma|)})\le\zeta_R(m)\,\mathrm{md}(\alpha)^{-j(2|\sigma|+1)}\le\Lambda^{99n(j+1)}</rh-m>.
+For complement-volume, given <rh-m>x\in K</rh-m>, <rh-m>y=(z^{-1}uz)k</rh-m> (<rh-m>u\in\sU,k\in K(g_F)</rh-m>), and
+<rh-m>v\in M_{\varrho\times\iota}(A)</rh-m>, put <rh-m>N:=(zx^{-1})E_\perp</rh-m>. By Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(b)
+for <rh-m>m_{\mathrm{lvl}}=m+1</rh-m> further hyperbolic pairs (<rh-m>n=\varrho+1</rh-m>, <rh-m>13n\le|\iota|</rh-m>, <rh-m>m&lt;9n</rh-m>),
+<rh-m>s_F=|\iota|-(3n+1+m_{\mathrm{lvl}})=|\iota|-(3\varrho+m+5)</rh-m>, so <rh-m>|\iota|=3\varrho+s_F+m+5</rh-m>.
+Column-clearing <a class="rhm-lib" data-ref="lib:B23.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-1" title="(B23.1): Classical">(B23.1)</a> on the <rh-m>3\varrho</rh-m> rows of <rh-m>(v;\,N_{e^*};\,((u^{-1}-1)N)_e)</rh-m> yields
+<rh-m>V\in\GL_\iota(R)</rh-m> whose last <rh-m>s_F+m+5</rh-m> columns <rh-m>Y</rh-m> kill all three blocks. Strict block
+upper-triangularity of <rh-m>u^{-1}-1</rh-m> together with <rh-m>(NY)_{e^*}=0</rh-m> and <rh-m>((u^{-1}-1)NY)_e=0</rh-m> forces
+<rh-m>(u^{-1}-1)NY=0</rh-m>, whence <rh-m>(1-y^{-1})x^{-1}E_\perp Y=(1-k^{-1})x^{-1}E_\perp Y\in g_F M(R)</rh-m> and
+<rh-m>Y(R^{s_F+m+5})\subset W</rh-m>. Setting <rh-m>\varphi(u):=\mathrm{ci}_0(Y^*u)</rh-m> when <rh-m>(Y^*u)_0\in A^\times</rh-m>
+(and <rh-m>\infty</rh-m> on the null complement), Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(d)(ii)
+(<a class="rhm-lib" data-ref="lib:B22.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-4" title="(B22.4): New">(B22.4)</a>) gives <rh-m>t\in A^\times,r\in R^{s_F+m+5}</rh-m> with <rh-m>r\cdot(Y^*u)=t</rh-m>, so
+<rh-m>Y(R\bar r)\subset W</rh-m> gives <rh-m>\bar tR\subset(u^*\cdot)W</rh-m> and
+<rh-m>\Vol((u^*\cdot)W)^{-1}\le\mathrm{md}(t)^{-1}=\varphi(u)</rh-m>, while <rh-m>R</rh-m>-integrality of <rh-m>J_T</rh-m> puts
+<rh-m>g_F^{-1}(h(z_1,z'_1)-h(z_2,z'_2))\in R</rh-m> (<rh-m>z,z'\in\cW</rh-m>), forcing <rh-m>\bar cY^*u\in R^{s_F+m+5}</rh-m> of
+volume <rh-m>\le\varphi(u)</rh-m>. Moreover, Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(d)(ii)
+(<a class="rhm-lib" data-ref="lib:B22.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-4" title="(B22.4): New">(B22.4)</a>, <rh-m>|n_{\mathrm{set}}|=3\varrho</rh-m>, <rh-m>k_{\mathrm{set}}=m+5\ge m=\mu</rh-m>,
+<rh-m>d=|\iota|-s_F=3n+m+2\le 12n+1&lt;99n</rh-m>) yields
+<rh-m>\int_{\alpha^ju\in R^\iota}\varphi(u)^{s_F}\,du\le\zeta_R(m)\mathrm{md}(\alpha)^{-j(|\iota|-s_F)}\le\Lambda^{99n(j+1)}</rh-m>.</p>
+<p>(c) Under the Heisenberg parametrisation, the preimage of <rh-m>S\cdot K(g)</rh-m> is
+<rh-m>(gR^{\mathcal{E}_a})\times(gR\cap A^-)</rh-m> of measure <rh-m>\mathrm{fl}_a(g)</rh-m>; inducting via
+ascending-convolution unfolding <a class="rhm-lib" data-ref="lib:B22.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-3" title="(B22.3): New">(B22.3)</a> gives the unfolding identity. For
+<rh-m>\mathsf{M}(K)\le 1+2^{-n}</rh-m>, take the trivial gauge <rh-m>\Gamma_1</rh-m> (<rh-m>\alpha=1</rh-m> in (b)), where
+<rh-m>B_j=R</rh-m> for all <rh-m>j</rh-m> and <rh-m>\Vol(R)=1</rh-m>. For every <rh-m>b\le\varrho</rh-m>, <rh-m>|\sigma_b|=(m+1)+\varrho-b\ge m+1</rh-m>,
+so in the basepoint-shifted flat chart of Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) (cancelling
+<rh-m>h(f_b,f_b)-w'^*w'</rh-m> to reduce <rh-m>\delta^{(b)}</rh-m> to <rh-m>\delta_0</rh-m> on <rh-m>J_{\mathrm{hyp}}(\sigma_b)</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(d)(ii) (<a class="rhm-lib" data-ref="lib:B22.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-4" title="(B22.4): New">(B22.4)</a>, <rh-m>\beta=1</rh-m>, <rh-m>\mu=m</rh-m>)
+bounds <rh-m>\delta_0(R^{2(1+|\sigma_b|)})\le\zeta_R(m)</rh-m>, giving <rh-m>\delta^{(b)}</rh-m> sharp fibre bound
+<rh-m>\zeta_R(m)</rh-m> at size <rh-m>7</rh-m> in <rh-m>\Gamma_1</rh-m>. Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(a) (<rh-m>\Vol(B_{11})^{|\iota|}=1</rh-m>)
+therefore yields <rh-m>\mathrm{FM}_b(\zeta_R(m),1)</rh-m> for all <rh-m>b\le\varrho</rh-m> (note that <rh-m>\mathrm{FM}_b</rh-m>
+depends only on <rh-m>F</rh-m>, not on <rh-m>\alpha</rh-m>). Using <rh-m>\mathsf{M}=\eta_{&lt;\varrho}*\bar\theta</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c)), the unfolding identity at <rh-m>g=1,c=1</rh-m> (<rh-m>\mathrm{fl}_l(1)=1</rh-m>,
+<rh-m>Q_{\varrho+2}=\sU</rh-m>, <rh-m>\cB=K</rh-m>), and Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(a) (<rh-m>l=0,c=1</rh-m>) gives
+<rh-m>\mathsf{M}(K)=\bar\theta(Q_{\varrho+2}\cB)\le\zeta_R(m)^n\le 1+2^{-n}</rh-m>. Induction using
+<rh-m>(\sigma*\tau)(K)\ge\sigma(K)\tau(K)</rh-m> gives <rh-m>\mu_{\mathrm{st},l}^{(i+2)}(K)\ge\Vol(R^\times)^{i+1}</rh-m>.
+Finally, right-invariance (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c)), <rh-m>0&lt;\mathsf{M}(K)&lt;\infty</rh-m>, and
+unimodularity identify <rh-m>\mathsf{M}</rh-m> as Haar measure.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Finite Bessel vectors, shells, and top-floor unfolding.</strong> 
+Fix an integral place <rh-m>A</rh-m> with standard level <rh-m>F</rh-m> on <rh-m>T</rh-m> (<rh-m>g=g_F</rh-m>). Define the <em>finite phase</em>
+<rh-m>\chi_g(z):=\psi(g^{-1}\sigma(u))</rh-m> if <rh-m>u^{-1}z\in K(g)</rh-m> (<rh-m>u\in\sU</rh-m>) and <rh-m>0</rh-m> otherwise
+(well-defined by <rh-m>\psi</rh-m>-self-duality of <rh-m>R</rh-m>, continuous, right <rh-m>K(g)</rh-m>-invariant, left
+<rh-m>(\sU,\psi(g^{-1}\sigma(\cdot)))</rh-m>-equivariant). For an intermediate group <rh-m>K(g)\le Z\le K</rh-m>, put
+<rh-m>Q_Z:=K(g)\backslash Z</rh-m>, <rh-m>v_F:=\prod_{l&lt;\varrho}\mathrm{fl}_l(g)&gt;0</rh-m>,
+<rh-m>\mu_{\mathrm{rat}}(Z):=\mathsf{M}(Z)\mathsf{M}(K(g))/v_F^2&gt;0</rh-m>,
+<rh-m>\varkappa(Z):=\int_{\U(J_T)}|\int_Z\chi_g(yxy^{-1})\,d\mathsf{M}(y)|^2\,d\mathsf{M}(x)</rh-m>, and
+<rh-m>W_Z(y)_c:=\chi_g(yc^{-1})\in\ell^2(Q_Z)</rh-m>. Writing
+<rh-m>\cB_\mu(W,g)_{ij}:=\int_{\U(J_T)}W(y)_i\overline{W(g^{-1}y)_j}\,d\mu(y)</rh-m> for the <rh-m>\mu</rh-m>-correlation matrix, define for <rh-m>p,q\colon\N\to A^\times</rh-m>, measurable
+<rh-m>L\subset A</rh-m>, finite <rh-m>R\in M_{j_0}(\C)</rh-m>, <rh-m>\omega\colon j_0\to(\N\to A^\times)</rh-m>, and
+<rh-m>e\in A^{I_{\mathfrak{s}}}</rh-m>:
+<rh-d>\begin{aligned}\cJ_Z(p,l)&amp;:=\kappa_\varrho(p,1)\,\cB_{\mathsf{M}}(W_Z,w_p^{(\varrho)}l^{-1})\in\ell^2(Q_Z^2),\\
+K_{\mathrm{top},L}(Z;p,q)&amp;:=\int_{\{l:\,Z(l^{-1})_{\varrho\varrho}-p_\varrho\in L\}}
+  \langle\cJ_Z(p,l),\,\cJ_Z(q,l)\rangle\,d\mu_{\mathrm{st},\varrho}^{(2)}(l),\\
+E_Z(R,\omega;e)&amp;:=\inf_{\substack{l\in H_\varrho\\l^{-1}z=e}}
+  \int_{\mathsf{H}}\sum_{x\in Q_Z^2}\big(\re(v(h,l)_x^*Rv(h,l)_x)\big)^+\,d\mu_{\mathsf{H}}(h),\end{aligned}</rh-d>
+where <rh-m>v(h,l)_x(a):=\cJ_Z(\omega_a,hl)_x</rh-m> (<rh-m>\inf=\infty</rh-m> if empty).</p><div class="rhm-statement rhm-proposition" id="prop-fill-topbounds" data-label="prop:fill-topbounds"><p class="rhm-statement-head"><strong>Proposition 10.30</strong> <span class="rhm-statement-title">(Finite Bessel shells, frequency bounds, and sharp bottom value)</span></p><div class="rhm-statement-body"><p>Let <rh-m>A</rh-m> be an integral place, <rh-m>F</rh-m> a standard level on <rh-m>T</rh-m> (<rh-m>m+1</rh-m> further hyperbolic pairs, zeta parameter <rh-m>m</rh-m>), and
+<rh-m>K(g)\le Z\le K</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Basic identities:</em> <rh-m>W_Z</rh-m> is cut for <rh-m>F</rh-m>,
+  <rh-m>v_F\langle W_Z(y),W_Z(yx)\rangle=\int_{\sU}\mathbf{1}_Z(uy)\chi_g(uyx(uy)^{-1})\,d\eta_{&lt;\varrho}(u)</rh-m>,
+  <rh-m>\mathsf{N}(W_Z,W_Z)\,v_F\le\mu_{\mathrm{rat}}(Z)</rh-m>,
+  <rh-m>|\int_Z\chi_g(yxy^{-1})\,d\mathsf{M}(y)|=v_F\,|k_0(1,x)|</rh-m>
+  (where <rh-m>k:=k^{(1)}_{W_Z,W_Z}</rh-m> and <rh-m>k_0(1,x)=\int\langle W_Z(y),W_Z(yx)\rangle\,d\bar\theta(y)</rh-m>), and
+  <rh-m>\int_{K(g)}|\int_Z\chi_g(yxy^{-1})\,d\mathsf{M}(y)|^2\,d\mathsf{M}(x)=\mathsf{M}(Z)^2\mathsf{M}(K(g))</rh-m>. If
+  <rh-m>\Vol(R\smallsetminus R^\times)\le B^{-1}</rh-m> (<rh-m>B\ge2</rh-m>), then <rh-m>\mathsf{M}(K)\ge 2^{-n}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Finite shell summation:</em> Let <rh-m>j\le\varrho</rh-m>, <rh-m>t+10^8n^4\le k</rh-m>, <rh-m>e\ge0</rh-m>, <rh-m>\Gamma=\Gamma_\alpha</rh-m>,
+  <rh-m>p,q</rh-m> be <rh-m>\Gamma</rh-m>-heads of length <rh-m>j</rh-m> with <rh-m>j\ne0\implies g^{-1}\in B_1(\Gamma)</rh-m>, and
+  <rh-m>0\le f\le\mathcal{I}_j^+(W_Z,W_Z;\cdot)</rh-m> satisfy
+  <rh-m>f(x)^2\le e^{2s_F}\mathsf{D}_j(\Gamma,W_Z,W_Z;x)</rh-m> on <rh-m>\mathrm{positions}</rh-m> whenever <rh-m>e&lt;1</rh-m>. Then
+  <rh-m>\kappa_j(p,q)\int f\,d\mathsf{M}\le\min(1,e)^t\mu_{\mathrm{rat}}(Z)\Lambda^{10^9n^4}</rh-m>. In
+  particular <rh-m>\int\mathcal{I}_j^+(W_Z,W_Z;x)\,d\mathsf{M}(x)&lt;\infty</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Frequency and off-diagonal bounds:</em> Let <rh-m>j\le\varrho</rh-m>, <rh-m>t+10^{10}n^4\le k</rh-m>,
+  <rh-m>K\ge10^{10}n^4</rh-m>, <rh-m>\xi\in A^\times</rh-m>. If either <rh-m>\omega(x)=\psi(\xi Z(x)_{jj})</rh-m> or
+  (<rh-m>j=i+1\ge1</rh-m>, <rh-m>\omega=1</rh-m>, <rh-m>\xi=g^{-1}(p_i^{-1}-q_i^{-1})</rh-m>), then
+  <rh-d>|\mathcal{I}_j(p,q,W_Z;\omega)|
+  \le\mu_{\mathrm{rat}}(Z)\,\mathrm{ind}(\xi)^{t/2}\,\mathrm{den}_R(\xi)^{-6}\,
+    (2/\mathrm{md}(g))^K\,\mathsf{h}_K^{\mathrm{fin}}(j,p)\,\mathsf{h}_K^{\mathrm{fin}}(j,q).</rh-d></p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Sharp bottom value:</em> For <rh-m>t+10^{10}n^4\le k</rh-m>,
+  <rh-m>\varkappa(Z)\le\mathsf{M}(Z)\mathsf{M}(K(g))(\mathsf{M}(Z)+\Vol(R\smallsetminus R^\times)^{t+1}2^{-n})</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-topbounds"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Cutness is immediate from <rh-m>\mathrm{supp}(W_Z)\subset\sU Z\subset\sU K</rh-m> and <rh-m>|\chi_g|\le1</rh-m>.
+Unfolding over <rh-m>Q_Z</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:fill-stdlevel" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-stdlevel" title="Proposition 10.29: Construction of lattice levels, gauges, and box masses">10.29</a>(c) (<rh-m>\eta_{&lt;\varrho}(K(g)c^{-1})=v_F</rh-m>)
+gives the two-variable inner-product identity and the <rh-m>\mathsf{N}(W_Z,W_Z)</rh-m> bound. Disintegrating
+<rh-m>\mathsf{M}=\eta_{&lt;\varrho}*\bar\theta</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c) at <rh-m>j=\varrho+2</rh-m>,
+since <rh-m>\eta_l=\delta_1</rh-m> for <rh-m>l\ge\varrho</rh-m> and <rh-m>\bar\theta=\theta_{[0,\varrho+1]}</rh-m> by
+Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(b)) and applying Fubini to the bounded compactly supported integrand
+<rh-m>\mathbf{1}_Z(z)\chi_g(zxz^{-1})</rh-m> integrates the two-variable identity against <rh-m>d\bar\theta(y)</rh-m> to
+yield <rh-m>\int_Z\chi_g(yxy^{-1})\,d\mathsf{M}(y)=v_F\,k_0(1,x)</rh-m>, hence the stated modulus identity. On
+<rh-m>K(g)\trianglelefteq K</rh-m>, <rh-m>\chi_g(yxy^{-1})=1</rh-m> for <rh-m>y\in Z</rh-m>, giving <rh-m>\mathsf{M}(Z)^2\mathsf{M}(K(g))</rh-m>.
+Finally <rh-m>\Vol(R^\times)\ge\frac12</rh-m> and Proposition <a class="rhm-ref" data-ref="prop:fill-stdlevel" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-stdlevel" title="Proposition 10.29: Construction of lattice levels, gauges, and box masses">10.29</a>(c) yield
+<rh-m>\mathsf{M}(K)\ge 2^{-n}</rh-m>.</p>
+<p>(b) Whenever <rh-m>\langle W_Z(x),W_Z(z)\rangle\ne0</rh-m>: (i) some <rh-m>u,v\in\sU</rh-m> have <rh-m>ux,vz\in K</rh-m> and
+<rh-m>g^{-1}(vz-ux)</rh-m> integral; (ii) for <rh-m>a&lt;\varrho</rh-m>, primitive triangularisation of
+<rh-m>(x^{-1};g^{-1}(x^{-1}-(xy)^{-1}))</rh-m> gives <rh-m>c\in R\cap\mathfrak{g}_a(x,xy)</rh-m> with
+<rh-m>\Vol(\mathfrak{g}_a(x,xy))\le\mathrm{md}(c)</rh-m>. Partition <rh-m>\mathrm{positions}</rh-m> by content ideal
+<rh-m>I(x):=\{\varepsilon\in R:\varepsilon(1,g^{-1}(x-1))\in R\}=cR</rh-m> <a class="rhm-lib" data-ref="lib:B22.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-4" title="(B22.4): New">(B22.4)</a> (<rh-m>[R:I(x)]=\mathrm{md}(c)^{-1}</rh-m>).
+On each shell <rh-m>S(I)</rh-m> (<rh-m>I=cR</rh-m>), set <rh-m>\Gamma'=\Gamma_{\bar cc}</rh-m> (<rh-m>\Lambda'=2/\mathrm{md}(c)^2</rh-m>) and
+<rh-m>\sigma^{400n^2}:=\mathrm{md}(c)\Lambda^{(10n+1)99n}</rh-m>. We claim
+<rh-m>f(x)^2\le(\min(\sigma,1,e)^{s_F}\Lambda^{9999n})^2\mathsf{D}_j(\Gamma,W_Z,W_Z;x)</rh-m> on <rh-m>S(I)</rh-m>:
+if <rh-m>e&lt;\min(\sigma,1)</rh-m> this is assumed; else apply Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(d) with cap
+<rh-m>\min(\sigma,1)^2</rh-m> and <rh-m>\mathrm{FM}_j(\zeta_R(m),1)</rh-m> (<rh-m>\zeta_R(m)\le 2\le\Lambda^{9999n}</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:fill-stdlevel" href="/riemann-hypothesis/reader/10-10-finite-place-standard-levels-and-top-floor-unfolding#prop-fill-stdlevel" title="Proposition 10.29: Construction of lattice levels, gauges, and box masses">10.29</a>(c)). Indeed, if <rh-m>\sigma&lt;1</rh-m> and every <rh-m>\mathfrak{g}_a</rh-m> (<rh-m>j\le a&lt;\varrho</rh-m>) had
+volume <rh-m>&gt;\sigma^2</rh-m>, picking <rh-m>d_a\in R\cap\mathfrak{g}_a</rh-m> via (ii) and setting <rh-m>C=\prod_{j\le a&lt;\varrho}d_a</rh-m>
+(<rh-m>r=\varrho-j&lt;n</rh-m> factors) would give <rh-m>\mathrm{md}(C)^{198n}\ge\sigma^{396rn}&gt;\sigma^{400n^2}</rh-m>,
+whereas Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(e) in <rh-m>\Gamma_{\alpha^{10n+1}\bar CC}</rh-m> forces
+<rh-m>c^{-1}\alpha^{(10n+1)99n}(\bar CC)^{99n}\in R</rh-m>, giving
+<rh-m>\mathrm{md}(C)^{198n}\le\mathrm{md}(c)\Lambda^{(10n+1)99n}=\sigma^{400n^2}</rh-m>, contradiction.
+Integrating <rh-m>S(I)</rh-m> via Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(c) and summing over <rh-m>I</rh-m> via the ideal-zeta bound
+<a class="rhm-lib" data-ref="lib:B22.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B22-5" title="(B22.5): New">(B22.5)</a> (<rh-m>\zeta_R(m)\le2</rh-m>, <rh-m>400n^2\cdot200000n^2+t\le s_F</rh-m>) proves (b); finiteness of
+<rh-m>\int\mathcal{I}_j^+</rh-m> follows at <rh-m>e=1</rh-m> using step 1 of (c) below.</p>
+<p>(c) Assume <rh-m>\mathcal{I}_j^+\not\equiv0</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) in <rh-m>\Gamma_1</rh-m>, all
+partial products <rh-m>\prod_{a&lt;l}p_a,\prod_{a&lt;l}q_a</rh-m> (<rh-m>l\le j</rh-m>) lie in <rh-m>R</rh-m>. Setting
+<rh-m>\beta=\prod_{l\le j}\prod_{a&lt;l}p_a</rh-m>, <rh-m>\gamma=\prod_{l\le j}\prod_{a&lt;l}q_a</rh-m>, and
+<rh-m>\alpha=g(\beta\gamma)^*(\beta\gamma)</rh-m> defines <rh-m>\Gamma=\Gamma_\alpha</rh-m> where <rh-m>p,q</rh-m> are heads of
+length <rh-m>j</rh-m>, <rh-m>g^{-1}</rh-m> (<rh-m>j&gt;0</rh-m>) and <rh-m>p_i^{-1}-q_i^{-1}</rh-m> (<rh-m>i&lt;j</rh-m>) lie in <rh-m>B_1(\Gamma)</rh-m>, and
+<rh-m>\Lambda^E\le(2/\mathrm{md}(g))^K\mathsf{h}_K^{\mathrm{fin}}(j,p)\mathsf{h}_K^{\mathrm{fin}}(j,q)</rh-m>
+for <rh-m>4E\le K</rh-m>. Set <rh-m>\beta_0=\alpha^{200n^2}</rh-m>. In the off-diagonal case, Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(f)
+gives <rh-m>\mathsf{F}_j(x;1)^2\le\mathrm{md}(\xi)^{-|\iota|}\mathsf{D}_j</rh-m> (take <rh-m>\eta=\xi,w=\beta_0</rh-m>).
+In the character case, pick <rh-m>x_0\in R</rh-m> via the valuation pair <rh-m>(R,A)</rh-m> so
+<rh-m>\eta:=\xi+(1-x_0)\beta_0\in A^\times</rh-m> has <rh-m>\xi\eta^{-1}\in R</rh-m> and <rh-m>w:=\eta^{-1}\beta_0\in R</rh-m> with
+<rh-m>\xi w\in R</rh-m>; then <rh-m>\psi(\eta z)=\psi(\xi z)</rh-m> on <rh-m>B_{200n^2}(\Gamma)</rh-m> and Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(e)
+gives <rh-m>\mathsf{F}_j(x;\omega)^2\le\mathrm{md}(\eta)^{-|\iota|}\mathsf{D}_j</rh-m>. In both cases
+<rh-m>\min(1,\mathrm{ind}(\eta)^{1/2})^2\le\mathrm{md}(w)\mathrm{md}(\beta_0)^{-1}</rh-m> with
+<rh-m>\mathrm{md}(w)\le\mathrm{den}_R(\xi)^{-1}</rh-m>; applying (b) with exponent <rh-m>t+12</rh-m> and
+<rh-m>e=\mathrm{ind}(\eta)^{1/2}\le\mathrm{ind}(\xi)^{1/2}</rh-m> proves (c).</p>
+<p>(d) Split <rh-m>\varkappa(Z)=\int_{K(g)}+\int_{K(g)^c}</rh-m>. The <rh-m>K(g)</rh-m>-part is <rh-m>\mathsf{M}(Z)^2\mathsf{M}(K(g))</rh-m>
+by (a); on <rh-m>K(g)^c</rh-m>, part (a), the factorisation <rh-m>\bar\theta=\theta_{[1,\varrho+1]}*\theta_0</rh-m>
+giving <rh-m>k_0(1,x)=\int k_1(\sigma,\sigma x)\,d\theta_0(\sigma)</rh-m>, and the triangle inequality yield
+<rh-m>|\int_Z\chi_g(yxy^{-1})\,d\mathsf{M}(y)|^2=v_F^2|k_0(1,x)|^2\le v_F^2\mathsf{P}_0(k;1,x)^2=v_F^2\mathcal{I}_0^+(W_Z,W_Z;x)</rh-m>. Put
+<rh-m>e:=\min(\Vol(R\smallsetminus R^\times),\frac12)</rh-m>. On <rh-m>x\in\mathrm{positions}\smallsetminus K(g)</rh-m>,
+whenever <rh-m>\langle W_Z(g_0),W_Z(g_0x)\rangle\ne0</rh-m> some <rh-m>a&lt;\varrho</rh-m> has <rh-m>\Vol(\mathfrak{g}_a(g_0,g_0x))\le e</rh-m>:
+else <rh-m>u_a\in R\cap\mathfrak{g}_a</rh-m> from (b)(ii) satisfies <rh-m>\mathrm{md}(u_a)&gt;e</rh-m>, forcing <rh-m>u_a\in R^\times</rh-m>
+and hence <rh-m>x\in K(g)</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(e) in <rh-m>\Gamma_1</rh-m>, contradiction.
+Applying Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(a)(i) and (b) at <rh-m>j=0</rh-m> in <rh-m>\Gamma_1</rh-m> (<rh-m>\Lambda=2</rh-m>) with
+exponent <rh-m>t+1+n+10^9n^4</rh-m> bounds <rh-m>\int_{K(g)^c}</rh-m> by
+<rh-m>\mathsf{M}(Z)\mathsf{M}(K(g))\Vol(R\smallsetminus R^\times)^{t+1}2^{-n}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-fill-topfloor" data-label="prop:fill-topfloor"><p class="rhm-statement-head"><strong>Proposition 10.31</strong> <span class="rhm-statement-title">(Top-floor local constancy, packet energy, unfolding, and positivity)</span></p><div class="rhm-statement-body"><p>Let <rh-m>A</rh-m> be an integral place, <rh-m>F</rh-m> a standard level on <rh-m>T</rh-m>, and <rh-m>K(g)\le Z\le K</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Local constancy:</em> For <rh-m>p\colon\N\to A^\times</rh-m>, all <rh-m>(p',l')</rh-m> near <rh-m>(p,1)</rh-m>
+  (<rh-m>l'\in H_\varrho</rh-m>) satisfy <rh-m>\cJ_Z(p',ll')=\cJ_Z(p,l)</rh-m> for all <rh-m>l\in H_\varrho</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Packet energy lower bound:</em> Assume <rh-m>A^\times</rh-m> is open in <rh-m>A</rh-m> and inversion is
+  continuous at <rh-m>1</rh-m>. Let <rh-m>(l_\theta)_{\theta\in I_0}</rh-m> be nonempty finite in <rh-m>H_\varrho</rh-m> with
+  <rh-m>l_\theta^{-1}z=e</rh-m>, and <rh-m>n_\theta\in Q_Z^2</rh-m> satisfy
+  <rh-m>(l_\theta l_{\theta'}^{-1}\in K(g)\land n_\theta=n_{\theta'})\implies\theta=\theta'</rh-m>. Putting
+  <rh-m>v_\theta(a):=\cJ_Z(\omega_a,l_\theta)_{n_\theta}</rh-m>, for all <rh-m>x</rh-m> near <rh-m>e</rh-m>, every
+  <rh-m>k\in\mathsf{H}\cap K(g)</rh-m> and <rh-m>y</rh-m> with <rh-m>ky=x</rh-m> satisfy
+  <rh-m>\mu_{\mathsf{H}}(K(g))\sum_{\theta\in I_0}(\re(v_\theta^*Rv_\theta))^+\le E_Z(R,\omega;y)</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Top-floor unfolding:</em> For <rh-m>\xi\in A</rh-m> and <rh-m>\varphi(x)=\psi(\xi Z(x)_{\varrho\varrho})</rh-m>,
+  <rh-m>l\mapsto\varphi(l^{-1})\langle\cJ_Z(p,l),\cJ_Z(q,l)\rangle</rh-m> is <rh-m>\mu_{\mathrm{st},\varrho}^{(2)}</rh-m>-integrable
+  with integral <rh-m>\mathcal{I}_\varrho(p,q,W_Z;\varphi)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Energy domination and continuity:</em> If <rh-m>L\subset A</rh-m> is open, <rh-m>R\succeq0</rh-m>, and
+  <rh-m>\omega_a(\varrho)=t</rh-m> for all <rh-m>a</rh-m>, then
+  <rh-m>Q:=\sum_{a,b}R_{ab}K_{\mathrm{top},L}(Z;\omega_a,\omega_b)\in\R_{\ge0}</rh-m> satisfies
+  <rh-m>\int_{(J_Te)_z-t\in L}E_Z(R,\omega;e)\,d\delta^{(\varrho)}(e)\le Q</rh-m>. If <rh-m>L\le A</rh-m> is an open
+  additive subgroup, then <rh-m>K_{\mathrm{top},L}(Z;\cdot,\cdot)</rh-m> is jointly continuous on <rh-m>(A^\times)^\N\times(A^\times)^\N</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-topfloor"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Pick <rh-m>\alpha\in R\cap A^\times</rh-m> so <rh-m>\Gamma=\Gamma_{\bar\alpha\alpha}</rh-m> makes <rh-m>p'</rh-m> near <rh-m>p</rh-m>
+heads of length <rh-m>\varrho</rh-m> with constant <rh-m>\mathrm{md}(p'_j)</rh-m> (<rh-m>j&lt;\varrho</rh-m>). By compactness of
+<rh-m>\{y:y\in B_{60n^2}(\Gamma)\}</rh-m> and openness of <rh-m>K(g)</rh-m>, for <rh-m>(p',l')</rh-m> near
+<rh-m>(p,1)</rh-m> we have <rh-m>y^{-1}w_p^{(\varrho)}l'(w_{p'}^{(\varrho)})^{-1}y\in K(g)</rh-m> on this compact set;
+Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) and normality of <rh-m>K(g)\trianglelefteq K</rh-m> yield (a).</p>
+<p>(b) Fix <rh-m>\theta_0\in I_0</rh-m> and <rh-m>u</rh-m> with <rh-m>u^*J_T=e_z^{\mathsf{T}},u_z=0</rh-m>. For <rh-m>x</rh-m> near <rh-m>e</rh-m>, the
+Eichler orbit-point map <rh-m>g(x)\in\U(J_T)</rh-m> sending <rh-m>l_{\theta_0}x\mapsto z</rh-m> is continuous with
+<rh-m>g(e)=1</rh-m>, placing <rh-m>m(x):=l_{\theta_0}^{-1}g(x)l_{\theta_0}\in H_\varrho</rh-m> in the neighbourhood from
+(a) for all <rh-m>\omega_a</rh-m>. Given <rh-m>k\in\mathsf{H}\cap K(g)</rh-m>, <rh-m>ky=x</rh-m>, and <rh-m>z_0\in H_\varrho</rh-m> with
+<rh-m>z_0^{-1}z=y</rh-m>, we have <rh-m>b_\theta:=z_0(l_\theta m(x)k)^{-1}\in\mathsf{H}</rh-m>. Whenever
+<rh-m>hb_\theta\in K(g)</rh-m>, <rh-m>h_0=hb_\theta\in\mathsf{H}\cap K(g)</rh-m> fixes <rh-m>W_Z</rh-m> on the left, while <rh-m>m(x)</rh-m>
+drops out by (a) and <rh-m>k</rh-m> by left-invariance of <rh-m>\mathsf{M}</rh-m>, giving
+<rh-m>\cJ_Z(\omega_a,hz_0)=\cJ_Z(\omega_a,l_\theta)</rh-m>. The distinctness hypothesis makes
+<rh-m>(\theta,n_\theta)\mapsto n_\theta</rh-m> injective over <rh-m>\{hb_\theta\in K(g)\}</rh-m>; right-invariance of
+<rh-m>\mu_{\mathsf{H}}</rh-m> gives (b).</p>
+<p>(c) Choosing a common head gauge <rh-m>\Gamma</rh-m> for <rh-m>p,q</rh-m>, the 3-fold integrand under
+<rh-m>\mu_{\mathrm{st},\varrho}^{(2)}\otimes\mathsf{M}^{\otimes2}</rh-m> matches the 6-fold unfolding
+integrand in <rh-m>\mathcal{I}_\varrho(p,q,W_Z;\varphi)</rh-m> by right-invariance of <rh-m>\mathsf{M}</rh-m> and
+<rh-m>\mathsf{H}</rh-m>-translation; compact support (Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c)) and
+<rh-m>\int\mathsf{b}_\varrho\,d\theta_\varrho&lt;\infty</rh-m> allow Fubini.</p>
+<p>(d) For each <rh-m>l</rh-m>, <rh-m>\sum_{a,b}R_{ab}\langle\cJ_Z(\omega_a,l),\cJ_Z(\omega_b,l)\rangle=\sum_x v(1,l)_x^*Rv(1,l)_x\ge0</rh-m>
+is integrable by (c) (<rh-m>\xi=0</rh-m>). Unfolding <rh-m>\mu_{\mathrm{st},\varrho}^{(2)}=\mu_{\mathsf{H}}*\theta_\varrho</rh-m>
+and pushing <rh-m>\theta_\varrho</rh-m> to <rh-m>\delta^{(\varrho)}</rh-m> via <rh-m>l\mapsto l^{-1}z</rh-m> bounds the
+<rh-m>\delta^{(\varrho)}</rh-m>-integral of <rh-m>E_Z</rh-m> by <rh-m>Q</rh-m>. Joint continuity follows from (a) and openness of <rh-m>L</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

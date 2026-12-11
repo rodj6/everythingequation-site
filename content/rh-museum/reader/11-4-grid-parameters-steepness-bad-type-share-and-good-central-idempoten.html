@@ -1,0 +1,234 @@
+<p>Fix admissible data <rh-m>D</rh-m> (§<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a>), dropping the subscript <rh-m>D</rh-m> when unambiguous throughout
+§<a class="rhm-ref" data-ref="sub:grid-idem" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten" title="Grid parameters, steepness, bad-type share, and good central idempotents">11.4</a>. Recall <rh-m>k=r+1-m</rh-m> (even), <rh-m>m=2\varrho+2</rh-m> (even, <rh-m>\varrho\ge0</rh-m>), <rh-m>t=5r</rh-m> (odd),
+<rh-m>h_2=r^8</rh-m>, <rh-m>h=2h_2</rh-m>, <rh-m>r^+_j:=k+j-1</rh-m> (positive rank at stage <rh-m>j</rh-m>),
+<rh-m>\varsigma_\tau(p)=\frac k2-1-p</rh-m> (<rh-m>p&lt;k-1</rh-m>) and <rh-m>h_2-w_{p+2-k}(\tau)</rh-m> (<rh-m>p\ge k-1</rh-m>), and
+<rh-m>\varepsilon_{\mathrm{en}}(o,j,a):=(-1)^{o+a+\min((a-o)^+,j)}</rh-m>.</p><div class="rhm-statement rhm-definition" id="def-grid-data" data-label="def:grid-data"><p class="rhm-statement-head"><strong>Definition 11.15</strong> <span class="rhm-statement-title">(Grid index sets, parameters, correspondence, Green labels, and spaces <rh-m>Y_j,W_j</rh-m>)</span></p><div class="rhm-statement-body"><p>(i) <em>The two grids.</em> Let <rh-m>I_{\mathrm{row}}</rh-m> be the Bessel row index set of size <rh-m>r</rh-m> with
+numbering <rh-m>\mathfrak{b}_D\colon I_{\mathrm{row}}\simeq\{0,\dots,r-1\}</rh-m> (matching §<a class="rhm-ref" data-ref="sub:fill-setup" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data" title="Eichler flags, abstract sieve systems, and filling data">10.1</a>),
+writing <rh-m>\mathrm{idx}:=\mathfrak{b}_D</rh-m>. For <rh-m>z\in\{0,1\}</rh-m> (<rh-m>0</rh-m> for <rh-m>V_{i,j}</rh-m>, <rh-m>1</rh-m> for <rh-m>Z_{j,i}</rh-m>)
+and <rh-m>o,i,j\in\N</rh-m>, define the <em>grid index set</em>
+<rh-d>I_z(i,j):=\big((I_{\mathrm{row}}\oplus\{\star\}^z)\oplus(\{0,\dots,i-1\}\times\{0,\dots,t+z-1\})\big)\oplus(\{0,\dots,j-1\}\times\{0,\dots,t-z-1\})</rh-d>
+of cardinality <rh-m>r+z+i(t+z)+j(t-z)</rh-m> (its base <rh-m>r+z</rh-m> elements numbered <rh-m>\{0,\dots,r+z-1\}</rh-m> via
+<rh-m>\nu_z</rh-m>, extending <rh-m>\mathrm{idx}</rh-m> by <rh-m>\star\mapsto r</rh-m>). Define the <em>grid signs</em>
+<rh-m>\varepsilon_{z,o}(i,j)</rh-m> to be <rh-m>\varepsilon_{\mathrm{en}}(o,j,(p+1-k)^+)</rh-m> on base <rh-m>p&lt;r+z</rh-m> and <rh-m>+1</rh-m>
+on all added blocks, and the doubled <em>grid Harish-Chandra parameters</em>
+<rh-m>\lambda_{z,o}(i,j;\tau)</rh-m> by setting <rh-m>y(p)=2\varsigma_\tau(p)</rh-m> on base <rh-m>p&lt;r+z</rh-m>,
+<rh-m>y(l,b)=2w_{l+1}(\tau)+t-1-2b</rh-m> on <rh-m>i</rh-m>-blocks (<rh-m>0\le l&lt;i</rh-m>, <rh-m>0\le b&lt;t+z</rh-m>), and
+<rh-m>y(l,b)=t-1-2(w_{l+1+o}(\tau)+z)-2b</rh-m> on <rh-m>j</rh-m>-blocks (<rh-m>0\le l&lt;j</rh-m>, <rh-m>0\le b&lt;t-z</rh-m>), then shifting by
+<rh-m>+1</rh-m> (<rh-m>z=1</rh-m>) or <rh-m>-((i+j)\bmod 2)</rh-m> (<rh-m>z=0</rh-m>). On <rh-m>Y_j:=I_0(0,j)</rh-m>, put
+<rh-m>\varepsilon_{Y_j}:=\varepsilon_{0,0}(0,j)</rh-m> and <rh-m>\lambda_{Y_j}:=\lambda_{0,0}(0,j)</rh-m>
+(<rh-m>\lambda_{Y_0}=\lambda_W</rh-m>). For <rh-m>c,d\in\{0,1\}</rh-m>, <rh-m>l\in\N</rh-m>, and finite <rh-m>n</rh-m>, define the
+<em>grid weight</em> <rh-m>\gamma_{c,l}(n,\tau):=\lfloor(|n|+1-c)/2\rfloor-w_{l+1}(\tau)</rh-m>, and let
+<rh-m>\Phi^{\mathrm{gr}}_{o,d,c,l;z}(a,b;i,j)</rh-m> denote the <rh-m>\Phi</rh-m>-product of chosen joint harmonics
+(§<a class="rhm-ref" data-ref="sec:ds" href="/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence" title="Discrete series coefficients, Laplace’s method, and Bessel existence">8</a>) for weights <rh-m>\gamma_{c,l}</rh-m> and parameters <rh-m>(-1)^d\lambda_{z,o}</rh-m>.</p>
+<p>(ii) <em>Gaps and parameter correspondence.</em> For a doubled parameter <rh-m>l\colon n\to\Z</rh-m> and signs
+<rh-m>\varepsilon\colon n\to\{\pm1\}</rh-m>, say that <rh-m>l</rh-m> <em>has gap <rh-m>h</rh-m> for <rh-m>\varepsilon</rh-m></em> if <rh-m>l</rh-m> is
+injective, <rh-m>l_i+|n|-1</rh-m> is even for all <rh-m>i</rh-m>, and <rh-m>|l_i-l_j|\ge 2h</rh-m> whenever <rh-m>\varepsilon_i\ne\varepsilon_j</rh-m>.
+Recall (§<a class="rhm-ref" data-ref="sec:ds" href="/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence" title="Discrete series coefficients, Laplace’s method, and Bessel existence">8</a>) that <em>parameter correspondence</em> <rh-m>\mathrm{corr}(\gamma,\gamma';l,l';s,t)</rh-m>
+means at each <rh-m>\tau\in\Phi</rh-m>, <rh-m>l'_\tau</rh-m> and <rh-m>-l_\tau</rh-m> have gap <rh-m>500(|R|+|C|)^3</rh-m> (<rh-m>R,C</rh-m> target/source),
+and each <rh-m>r'\in R</rh-m> (resp. <rh-m>c'\in C</rh-m>) is either <em>matched</em> with some <rh-m>c'\in C</rh-m> (resp. <rh-m>r'\in R</rh-m>)
+having <rh-m>l'_\tau(r')-2\gamma(\tau)+|C|=l_\tau(c')-2\gamma'(\tau)+|R|</rh-m> and
+<rh-m>t(r')s(c')(l'_\tau(r')-2\gamma(\tau)+|C|)&gt;||R|-|C||</rh-m>, or <em>unmatched</em> with
+<rh-m>|l'_\tau(r')-2\gamma(\tau)+|C||&lt;|R|-|C|</rh-m> (resp. <rh-m>|-l_\tau(c')+2\gamma'(\tau)-|R||&lt;|C|-|R|</rh-m>).</p></div></div><div class="rhm-statement rhm-proposition" id="prop-grid-params" data-label="prop:grid-params"><p class="rhm-statement-head"><strong>Proposition 11.16</strong> <span class="rhm-statement-title">(Grid signs, gaps, interlacing, edge correspondence, and steepness)</span></p><div class="rhm-statement-body"><p>(a) For <rh-m>z\in\{0,1\}</rh-m> and <rh-m>i,j\in\N</rh-m>, <rh-m>n_-(\varepsilon_{z,0}(i,j))=\lfloor((m-j)^++z)/2\rfloor</rh-m> and
+<rh-m>|I_z(i,j)|\equiv 0</rh-m> (<rh-m>z=1</rh-m>), <rh-m>i+j+1</rh-m> (<rh-m>z=0</rh-m>) <rh-m>\pmod2</rh-m>. Thus <rh-m>n_-(\varepsilon_{Y_0})=\varrho+1</rh-m>,
+<rh-m>\varepsilon_{z,0}(i,j)=1</rh-m> for <rh-m>j\ge m</rh-m>; for <rh-m>j\le m</rh-m>, a bijection
+<rh-m>\delta_j\colon I_0(j,j)\oplus\{\star\}\simeq I_1(j,j)</rh-m> (identity at
+<rh-m>j=0</rh-m>) matches signs with <rh-m>(-1)^j</rh-m> on <rh-m>\star</rh-m>; and for <rh-m>i,j\le m</rh-m>, <rh-m>|I_z(i,j)|\le 2n_m</rh-m> and
+<rh-m>|\lambda_{z,0}(i,j;\tau,x)|\le\lceil 20b\rceil\le 3a</rh-m>.</p>
+<p>(b) (i) For <rh-m>o=0</rh-m> or <rh-m>i=0</rh-m>, <rh-m>\lambda_{z,o}(i,j;\tau)</rh-m> has gap <rh-m>h</rh-m> at all <rh-m>\tau\in\Phi</rh-m>.
+(ii) For <rh-m>\tau\in\Phi,x\in\Z</rh-m>,
+<rh-m>\#\{j':x&lt;-\lambda_{1,0}(m,m;\tau,j')\}-\#\{i':x&lt;\lambda_{0,0}(m,m;\tau,i')\}\in\{0,1\}</rh-m>.
+(iii) For <rh-m>d\in\{0,1\}</rh-m> and <rh-m>(c,l,i',j')=(z,i,i+1,j)</rh-m> (<rh-m>d=1</rh-m>) or <rh-m>(1-z,j+o,i,j+1)</rh-m> (<rh-m>d=0</rh-m>) with
+<rh-m>i',j'\le m</rh-m> and <rh-m>o=0\vee i'=0</rh-m>, putting <rh-m>p_d:=(-1)^d\lambda_{z,o}</rh-m>, <rh-m>(i,j)\to(i',j')</rh-m> satisfies
+<rh-m>\mathrm{corr}(\gamma_{c,l},\gamma_{c,l};p_d(i,j),p_d(i',j'))</rh-m>.
+(iv) For <rh-m>i+j&lt;m</rh-m> and <rh-m>\delta(n,\tau):=|I_z(0,n)|-\gamma_{1-z,i}(I_z(0,n),\tau)</rh-m>, both directions
+between <rh-m>(o,i,j)=(i+1,0,j)</rh-m> and <rh-m>(i,0,j+1)</rh-m> with <rh-m>-\lambda_{z,\cdot}</rh-m> satisfy <rh-m>\mathrm{corr}</rh-m> for
+<rh-m>(\delta(j),\delta(j+1))</rh-m> and <rh-m>(\delta(j+1),\delta(j))</rh-m>.</p>
+<p>(c) For <rh-m>z\in\{0,1\}</rh-m>, with initial block <rh-m>I_{\mathrm{init}}(0):=\{0,\dots,k-2\}</rh-m>, some bijection
+<rh-m>e\colon I_{\mathrm{init}}(0)\oplus\{0,\dots,2\varrho+1+z\}\simeq I_z(0,0)</rh-m>
+makes <rh-m>\lambda_{z,0}(0,0;\tau)</rh-m> steep (§<a class="rhm-ref" data-ref="sub:ds-laplace" href="/riemann-hypothesis/reader/8-3-two-factor-settings-and-laplace-s-method" title="Two-factor settings and Laplace’s method">8.3</a>) with bound <rh-m>w_0(\tau)</rh-m> at all <rh-m>\tau\in\Phi</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:grid-params"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) On base <rh-m>p&lt;r+z</rh-m>, <rh-m>a=(p+1-k)^+</rh-m> is <rh-m>0</rh-m> for <rh-m>p&lt;k-1</rh-m> (sign <rh-m>+1</rh-m>) and <rh-m>q=p-(k-1)&lt;m+z</rh-m> else, where
+<rh-m>\varepsilon_{\mathrm{en}}(0,j,q)=(-1)^{q+\min(q,j)}</rh-m> is <rh-m>+1</rh-m> (<rh-m>q\le j</rh-m>) and <rh-m>(-1)^{q+j}</rh-m> (<rh-m>q&gt;j</rh-m>),
+alternating on <rh-m>\{j,\dots,m+z-1\}</rh-m> to give <rh-m>\lfloor((m-j)^++z)/2\rfloor</rh-m> minus signs (none for
+<rh-m>j\ge m</rh-m>). Parity of <rh-m>r+z+i(t+z)+j(t-z)</rh-m> (<rh-m>r,t</rh-m> odd) gives the mod-<rh-m>2</rh-m> congruence. For <rh-m>j\le m</rh-m>,
+<rh-m>I_1(j,j)</rh-m> adds one element and <rh-m>\lfloor(m-j+1)/2\rfloor-\lfloor(m-j)/2\rfloor=\mathbf{1}[2\nmid j]</rh-m>
+minus signs (<rh-m>2\mid m</rh-m>), matching <rh-m>(-1)^j</rh-m> on <rh-m>\star</rh-m> to give <rh-m>\delta_j</rh-m>. For <rh-m>i,j\le m</rh-m>,
+<rh-m>|I_z(i,j)|\le 2(k+m(t+1))=2n_m</rh-m> and <rh-m>|\lambda_{z,0}|\le 10w_{2m}(\tau)\le 20b\le\lceil 20b\rceil\le 3a</rh-m>
+(§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>).</p>
+<p>(b)(i) Since <rh-m>w_{a+1}-w_a=h</rh-m>, <rh-m>w_a+\mathbf{1}[a+1&lt;b]h+h\le w_b</rh-m> (<rh-m>a&lt;b</rh-m>). Entries share the parity
+of <rh-m>|I_z(i,j)|-1</rh-m> by (a); initial base entries <rh-m>2\varsigma_\tau(p)</rh-m> (<rh-m>p&lt;k-1</rh-m>, sign <rh-m>(-1)^o</rh-m>) are
+distinct in <rh-m>[2-k,k-2]</rh-m>, while shifted base entries <rh-m>2(h_2-w_{q+1})</rh-m> (<rh-m>p=k-1+q</rh-m>, <rh-m>0\le q&lt;m+z</rh-m>,
+sign <rh-m>+1</rh-m> on <rh-m>o\le q\le o+j</rh-m>) and <rh-m>j</rh-m>-blocks (sign <rh-m>+1</rh-m>, weight index <rh-m>o+1\le l+1+o\le o+j</rh-m>)
+cluster near <rh-m>-2w_l</rh-m> (spread <rh-m>t\ll h_2</rh-m>), separated from each other and <rh-m>+2w_l</rh-m> <rh-m>i</rh-m>-blocks (sign
+<rh-m>+1</rh-m>, present only when <rh-m>o=0</rh-m>) by <rh-m>\ge 2h_2-t&gt;0</rh-m>. Since <rh-m>o=0</rh-m> or <rh-m>i=0</rh-m>, opposite-sign pairs arise
+only between: two distinct shifted bases <rh-m>k-1\le p_1&lt;p_2</rh-m> (gap <rh-m>\ge 2h</rh-m>); an initial base
+<rh-m>p_1&lt;k-1</rh-m> (of either sign <rh-m>(-1)^o</rh-m>) against a shifted base <rh-m>p_2\ge k-1</rh-m> of opposite sign (gap
+<rh-m>\ge 2(w_1-h_2)-(k-2)\ge 2h</rh-m>, as <rh-m>w_0\gg h</rh-m>) or (when <rh-m>o</rh-m> is odd, so <rh-m>i=0</rh-m>) against a <rh-m>j</rh-m>-block
+<rh-m>(l,b)</rh-m> (gap <rh-m>\ge 2w_1-(k-2)-(t-1)\ge 2h</rh-m>); an <rh-m>i</rh-m>-block (only for <rh-m>o=0</rh-m>) against a negative
+shifted base <rh-m>p_2\ge k-1</rh-m> (gap <rh-m>\ge 4w_1-2h_2-t-1\ge 2h</rh-m>); or a <rh-m>j</rh-m>-block <rh-m>(l,b)</rh-m>
+(<rh-m>o+1\le l+1+o\le o+j</rh-m>) against a negative shifted base <rh-m>k-1+q</rh-m>, where necessarily either
+<rh-m>q&lt;o</rh-m> (<rh-m>q+1\le o</rh-m>, so the base lies above the <rh-m>j</rh-m>-block by
+<rh-m>\ge 2(w_{o+1}-w_o)+2h_2-t+1=2(h+h_2)-t+1\ge 2h</rh-m>) or <rh-m>q&gt;o+j</rh-m> (<rh-m>q+1\ge o+j+2</rh-m>, so the <rh-m>j</rh-m>-block
+lies above the base by <rh-m>\ge 2(w_{o+j+2}-w_{o+j})-2h_2-t+1=3h-t+1\ge 2h</rh-m>).
+(ii) Put <rh-m>\varphi(y):=\mathbf{1}[x&lt;y]</rh-m>, <rh-m>g_n(u):=\max(0,\min(n,\lfloor(u-x)/2\rfloor))</rh-m>, so
+<rh-m>\sum_{b=0}^{n-1}\varphi(A-2b)=g_n(A+1)</rh-m> and <rh-m>\sum_{b=0}^{n-1}\varphi(-1-(A-2b))=g_n(2n-A-2)</rh-m>. At
+<rh-m>(m,m)</rh-m> (<rh-m>2\mid m</rh-m>; shifts <rh-m>0,+1</rh-m>), negating grid <rh-m>1</rh-m> swaps <rh-m>i</rh-m>- and <rh-m>j</rh-m>-blocks; each size-<rh-m>(t-1)</rh-m>
+<rh-m>j</rh-m>-block in <rh-m>-Z_{m,m}</rh-m> plus base <rh-m>2\varsigma_\tau(k-1+l)</rh-m> pairs with the size-<rh-m>t</rh-m> <rh-m>i</rh-m>-block in
+<rh-m>V_{m,m}</rh-m>, telescoping by induction on <rh-m>m</rh-m> into <rh-m>[\varphi(2\varsigma_\tau(r)),\varphi(-1-2\varsigma_\tau(r))]\subset[0,1]</rh-m>
+(<rh-m>\varsigma_\tau(r)&lt;0</rh-m>).
+(iii)–(iv) <rh-m>h=2r^8\ge 500(4n_m)^3</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>) gives the gap via (i). For (iii) with
+<rh-m>d=0</rh-m> (<rh-m>j\to j+1</rh-m>), the parity shift cancels <rh-m>2\lfloor(|C|+z)/2\rfloor-|C|</rh-m> in <rh-m>\gamma_{1-z,j+o}</rh-m>,
+so shared <rh-m>x\in C\hookrightarrow R</rh-m> have centred parameter <rh-m>y(x)+z+2w_{j+1+o}(\tau)</rh-m> whose product
+with <rh-m>s_R(x)s_C(x)</rh-m> is <rh-m>\ge 2h_2-t&gt;t-z=|R|-|C|</rh-m> (for <rh-m>p+1-k&gt;o+j</rh-m>, both <rh-m>y(x)+2w_{j+1+o}\le-2h_2</rh-m>
+and <rh-m>s_Rs_C=-1</rh-m> flip sign), while the <rh-m>t-z</rh-m> new entries have centred parameters <rh-m>t-1-z-2b</rh-m> of
+modulus <rh-m>&lt;t-z</rh-m>. The cases <rh-m>d=1</rh-m> and (iv) (reversing <rh-m>b</rh-m>) are identical.</p>
+<p>(c) Match <rh-m>\{0,\dots,k-2\}</rh-m> with <rh-m>\{0,\dots,k-2\}</rh-m> and <rh-m>\{0,\dots,2\varrho+1+z\}</rh-m> with
+<rh-m>\{k-1,\dots,r+z-1\}</rh-m> via <rh-m>\nu_z^{-1}</rh-m> (<rh-m>N=r+z</rh-m>). At <rh-m>\tau\in\Phi</rh-m>, <rh-m>l(y)=2\varsigma_\tau(\nu_z(y))+z</rh-m>
+strictly decreases in <rh-m>\nu_z(y)</rh-m>, and
+<rh-m>L(y):=l(y)-2\Lambda(y)=\sum_{y'\ne y}\varepsilon(y)\varepsilon(y')\,\mathrm{sgn}(l(y)-l(y'))</rh-m>
+(§<a class="rhm-ref" data-ref="sub:ds-setup" href="/riemann-hypothesis/reader/8-1-setup-domains-of-definition-and-flensted-jensen-inputs" title="Setup, domains of definition, and Flensted–Jensen inputs">8.1</a>) has <rh-m>|L(y)|\le N</rh-m>. For <rh-m>a=\nu_z(y)&lt;k-1</rh-m>, <rh-m>\varepsilon(y)=+1</rh-m> and indices
+<rh-m>\ge k-1</rh-m> alternate <rh-m>+1,-1,\dots</rh-m> summing to <rh-m>(m+z)\bmod 2=z</rh-m> (<rh-m>2\mid m</rh-m>), giving
+<rh-m>L(y)=-a+(k-2-a)+z=l(y)</rh-m> and <rh-m>\Lambda(y)=0</rh-m>. For <rh-m>a=k-1+j</rh-m> (<rh-m>0\le j&lt;2\varrho+2+z</rh-m>),
+<rh-m>\varepsilon(y)=(-1)^j</rh-m> and <rh-m>\Lambda(y)=h_2-w_{j+1}(\tau)+\frac12(z-L(y))\in[-3w_0(\tau),-w_0(\tau)]</rh-m>
+strictly decreases in <rh-m>j</rh-m> (<rh-m>w_0+2h_2\le w_{j+1}\le 2w_0</rh-m>, <rh-m>N\le h_2</rh-m>, <rh-m>w_{j+2}-w_{j+1}=2h_2\gg N</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Green’s labels, bad-type share, and <rh-m>e_0</rh-m>.</strong> 
+Over a finite field <rh-m>k</rh-m> of order <rh-m>q</rh-m>, let <rh-m>\mathrm{mon}_r(k)\subset k[X]</rh-m> be the monic polynomials
+of degree <rh-m>r</rh-m>; a <em>degree-<rh-m>r</rh-m> label</em> is a squarefree <rh-m>c\in\mathrm{mon}_r(k)</rh-m> with <rh-m>c(0)\ne0</rh-m>,
+and it is <em>primitive</em>, written <rh-m>c\in\mathcal{L}^{\mathrm{prim}}_r(k)</rh-m>, if it is irreducible
+with a root <rh-m>\xi\in\bar k</rh-m> of order <rh-m>q^r-1</rh-m>. Fix an injective multiplicative character
+<rh-m>T\colon\bar k^\times\hookrightarrow\C^\times</rh-m> (<rh-m>T(0)=0</rh-m>), giving a group isomorphism
+<rh-m>\eta_T\colon\mathcal{X}_{\mathrm{mul}}(k)\xrightarrow{\sim}k^\times</rh-m> (identifying each character
+<rh-m>\chi</rh-m> of <rh-m>k^\times</rh-m> with the unique <rh-m>a\in k^\times</rh-m> whose <rh-m>T</rh-m>-power restricts to <rh-m>\chi</rh-m>). Each
+degree-<rh-m>r</rh-m> label <rh-m>c</rh-m> (<rh-m>r=|n|</rh-m>) determines via <rh-m>T</rh-m> Green’s character <rh-m>\Xi_c</rh-m> of <rh-m>\GL_n(k)</rh-m> and
+central idempotent
+<rh-m>e_c:=\frac{\Xi_c(1)}{|\GL_n(k)|}\sum_{g\in\GL_n(k)}\overline{\Xi_c(g)}[g]\in\C[\GL_n(k)]</rh-m> (<rh-m>0</rh-m> off
+labels; <a class="rhm-lib" data-ref="lib:B27.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-1" title="(B27.1): Classical">(B27.1)</a>). For finite fields <rh-m>(k_w)_{w\in\iota}</rh-m> and <rh-m>M,r\ge1</rh-m>, put
+<rh-m>e_{\mathrm{tup}}(c):=e_c^{\otimes}:=\bigotimes_w e_{c_w}\in\C[\prod_w\GL_n(k_w)]</rh-m>,
+<rh-d>\mathcal{G}_{\mathrm{tup}}(M,r):=\big\{c\in\prod_w\mathrm{mon}_r(k_w):\forall w,\;c_w\text{ is a label with }c_w(a)\ne0\;(\forall a\in\mu_M(k_w)),\;\exists w,\;c_w\in\mathcal{L}^{\mathrm{prim}}_r(k_w)\big\},</rh-d>
+and <rh-m>c^{[a]}:=a^{\deg c}c(a^{-1}X)</rh-m> (<rh-m>a\in k^\times</rh-m>, scaling roots of <rh-m>c</rh-m> by <rh-m>a</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-bad-share" data-label="prop:bad-share"><p class="rhm-statement-head"><strong>Proposition 11.17</strong> <span class="rhm-statement-title">(Primitive labels, cubic twists of cuspidal characters, and bad-type share)</span></p><div class="rhm-statement-body"><p>(a) Let <rh-m>|k|=q</rh-m> and <rh-m>c\in\mathcal{L}^{\mathrm{prim}}_r(k)</rh-m>. (i) If <rh-m>a\in k^\times</rh-m> has <rh-m>a^M=1</rh-m> with <rh-m>M^2\mid q-1</rh-m>,
+then <rh-m>c^{[a]}\in\mathcal{L}^{\mathrm{prim}}_r(k)</rh-m>. (ii) The product of the roots of <rh-m>c</rh-m> in <rh-m>\bar k</rh-m> is a primitive
+<rh-m>(q-1)</rh-m>-th root of unity, equal to <rh-m>\xi^{(q^r-1)/(q-1)}</rh-m> for every root <rh-m>\xi</rh-m> of <rh-m>c</rh-m>.</p>
+<p>(b) Let <rh-m>|k|=q</rh-m> (<rh-m>9\mid q-1</rh-m>), <rh-m>|n|=r=3^{a+1}</rh-m> (<rh-m>a\in\N</rh-m>), <rh-m>c\in k[X]</rh-m>, and <rh-m>S,T\subset k[X]</rh-m> with
+<rh-m>|S|,|T|\le1</rh-m>. Some <rh-m>P\in k[X]</rh-m> satisfies <rh-m>e_c(g)=e_P(g)</rh-m> whenever <rh-m>g\in\GL_n(k)</rh-m> has reducible
+characteristic polynomial; if <rh-m>c\in\mathcal{L}^{\mathrm{prim}}_r(k)</rh-m>, then <rh-m>P\in\mathcal{L}^{\mathrm{prim}}_r(k)\setminus(S\cup T)</rh-m>.</p>
+<p>(c) Let <rh-m>(k_w)_{w\in\iota}</rh-m> be <rh-m>f=|\iota|</rh-m> fields of order <rh-m>q</rh-m>, <rh-m>|n|=r</rh-m> (<rh-m>1&lt;r&lt;q</rh-m>), <rh-m>M\ge1</rh-m>, and
+<rh-m>\varepsilon,L\in\R</rh-m> satisfy <rh-m>(1+M+2r)/q\le\varepsilon\le1</rh-m> and <rh-m>2r(2r\log q+1)L\le f</rh-m>. For
+<rh-m>e:=\sum_{c\in\mathcal{G}_{\mathrm{tup}}(M,r)}e_c^{\otimes}</rh-m>, <rh-m>\re((1-e)(1))\le f\varepsilon+e^{-L}</rh-m>. For admissible data
+<rh-m>D</rh-m> and <rh-m>i\in\{0,1\}</rh-m>, taking <rh-m>q=g_i\in[b^{10},b^{11}]</rh-m>, <rh-m>M=M_\omega</rh-m>, <rh-m>\varepsilon=b^{-9}</rh-m>,
+<rh-m>L=9\log b</rh-m> gives <rh-m>\re((1-g_i)(1))\le\frac12 b^{-8}</rh-m> for
+<rh-m>g_i:=\sum_{c\in\mathcal{G}_{\mathrm{tup}}(M_\omega,r)}e_c^{\otimes}\in\C[\sG_i]</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:bad-share"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) Root scaling preserves irreducibility and sends a root <rh-m>\xi</rh-m> of order <rh-m>q^r-1</rh-m> to <rh-m>a\xi</rh-m>; any
+prime <rh-m>p\mid\ord(a)</rh-m> divides <rh-m>M</rh-m>, so <rh-m>p^2\mid q-1\mid\ord(\xi)</rh-m>, giving <rh-m>p\ord(a)\mid\ord(\xi)</rh-m> and
+<rh-m>\ord(a\xi)=q^r-1</rh-m>. (ii) The Frobenius orbit <rh-m>\{\xi^{q^j}:0\le j&lt;r\}</rh-m> multiplies to
+<rh-m>\xi^{(q^r-1)/(q-1)}</rh-m> of exact order <rh-m>q-1</rh-m>.</p>
+<p>(b) Take <rh-m>P=c</rh-m> unless <rh-m>c\in\mathcal{L}^{\mathrm{prim}}_r(k)</rh-m> with root <rh-m>\xi</rh-m>. Since <rh-m>9\mid q-1</rh-m>, <rh-m>|\mu_3(k)|=3</rh-m>.
+<rh-m>x\mapsto c^{[x]}</rh-m> is injective on <rh-m>\mu_3(k)</rh-m>: cubing <rh-m>y\xi=(x\xi)^{q^l}</rh-m> (<rh-m>0\le l&lt;r</rh-m>) gives
+<rh-m>\xi^3=\xi^{3q^l}</rh-m>, so <rh-m>(q^r-1)/(q^d-1)\mid 3</rh-m> (<rh-m>d=\gcd(l,r)\mid 3^{a+1}</rh-m>), forcing <rh-m>d=r</rh-m>
+(<rh-m>q^{2r/3}+q^{r/3}+1&gt;3</rh-m>), hence <rh-m>l=0,x=y</rh-m>. Pick <rh-m>x\in\mu_3(k)</rh-m> with <rh-m>P:=c^{[x]}\notin S\cup T</rh-m>
+(primitive by (a)(i)); writing <rh-m>x=\eta_T(\chi)</rh-m> (<rh-m>\chi^3=1</rh-m>), Green’s determinant-twist
+formula <a class="rhm-lib" data-ref="lib:B27.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-2" title="(B27.2): Classical">(B27.2)</a> gives <rh-m>\Xi_P(g)=\Xi_c(g)\chi(\det g)</rh-m>. If <rh-m>\mathrm{charpoly}(g)</rh-m> is reducible
+and <rh-m>\Xi_c(g)\ne0</rh-m>, cuspidality <a class="rhm-lib" data-ref="lib:B27.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-2" title="(B27.2): Classical">(B27.2)</a> forces <rh-m>\mathrm{charpoly}(g)=Q^j</rh-m> (<rh-m>Q</rh-m> irreducible,
+<rh-m>j\mid 3^{a+1},j&gt;1</rh-m>), so <rh-m>3\mid j</rh-m>, <rh-m>\det g=(-Q(0)^{j/3})^3</rh-m> is a cube, and <rh-m>\chi(\det g)=1</rh-m>.</p>
+<p>(c) Put <rh-m>m:=(1-r/q)/q^r\in(0,q^{-r}]</rh-m>. For <rh-m>N\ge1</rh-m> with primes <rh-m>p_1&lt;\dots&lt;p_k</rh-m>, <rh-m>p_j\ge j+1</rh-m> and
+<rh-m>2^k\le N</rh-m> give <rh-m>N/\varphi(N)\le k+1\le 2\log N+1</rh-m>. Thus
+<rh-m>|\mathcal{L}^{\mathrm{prim}}_r(k_w)|/q^r\ge\varphi(q^r-1)/(rq^r)\ge(2r(2r\log q+1))^{-1}\ge L/f</rh-m>
+(<rh-m>q^r\le 2(q^r-1)</rh-m>), giving <rh-m>|\mathrm{mon}_r(k_w)\setminus\mathcal{L}^{\mathrm{prim}}_r(k_w)|m\le 1-L/f</rh-m>.
+Non-labels or polynomials with a root in <rh-m>\mu_M(k_w)</rh-m> lie in <rh-m>A_w\cup B_w</rh-m> with
+<rh-m>|A_w|\le(1+M)q^{r-1}</rh-m> (roots in <rh-m>\{0\}\cup\mu_M</rh-m>) and
+<rh-m>B_w=\{Q^2R\in\mathrm{mon}_r(k_w):Q,R\in k_w[X]\text{ monic},\,\deg Q\ge1,\,2\deg Q+\deg R=r\}</rh-m>
+(<rh-m>|B_w|\le\sum_{e=1}^{\lfloor r/2\rfloor}q^e q^{r-2e}=\sum_{e=1}^{\lfloor r/2\rfloor}q^{r-e}\le 2q^{r-1}\le rq^{r-1}</rh-m>,
+as <rh-m>1&lt;r&lt;q</rh-m>), so
+<rh-m>|\mathrm{mon}_r(k_w)\setminus(A_w\cup B_w)|m\ge(1-\frac{1+M+r}{q})(1-\frac{r}{q})\ge 1-\varepsilon\ge0</rh-m>.
+Taking <rh-m>f</rh-m>-fold products yields <rh-m>|\mathcal{G}_{\mathrm{tup}}(M,r)|m^f\ge(1-\varepsilon)^f-(1-L/f)^f\ge 1-f\varepsilon-e^{-L}</rh-m>;
+Green’s degree bound <a class="rhm-lib" data-ref="lib:B27.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-1" title="(B27.1): Classical">(B27.1)</a> (<rh-m>\re(e_c^{\otimes}(1))\ge m^f</rh-m>) gives
+<rh-m>\re((1-e)(1))\le f\varepsilon+e^{-L}</rh-m>. For <rh-m>D</rh-m>, we have <rh-m>c_P\ge N_0+2d+6</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>)
+and <rh-m>10^{12}c_P\le\log\log b</rh-m>, <rh-m>100\log\log b\le\log x</rh-m>, <rh-m>(\log x_1)^6\le\log b</rh-m> by (D1) together
+with <rh-m>s\le32\log x</rh-m> by (D2), giving
+<rh-m>\log M_\omega=(s+6)\log(N_0d)\le 2(32\log x+6)\log c_P\le 70(\log x)(\log\log b)\le(\log x)^2\le(\log b)^{1/3}\ll\log b</rh-m>,
+so <rh-m>M_\omega\le b^{1/2}</rh-m>; together with <rh-m>g_i\in[b^{10},b^{11}]</rh-m> and <rh-m>r\le 3x^5\ll b^{1/2}</rh-m>, this gives
+<rh-m>(1+M_\omega+2r)/g_i\le b^{-9}=\varepsilon</rh-m> and
+<rh-m>2r(2r\log g_i+1)(9\log b)\le x^{11}\le f</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), so
+<rh-m>\re((1-g_i)(1))\le(f+1)b^{-9}\le\frac12 b^{-8}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Spaces <rh-m>Y_j,W_j</rh-m>, cusp kernels, and <rh-m>e_0</rh-m>.</strong> 
+For tame <rh-m>\vartheta</rh-m>, let <rh-m>S(\vartheta):=M\sqcup Q(\vartheta)</rh-m> (<rh-m>\gcd(gN,\Nm Q)=1</rh-m>) be its level
+place set, and <rh-m>\fm(\vartheta,c,b):=M^cQ</rh-m> (<rh-m>b=1</rh-m>) or <rh-m>M^c</rh-m> (<rh-m>b=0</rh-m>). Let <rh-m>\alpha_{\mathrm{ch}}\in\A_{E,f}^\times</rh-m>
+generate <rh-m>(\bar\pi_g)</rh-m> at <rh-m>M</rh-m> (<rh-m>1</rh-m> off <rh-m>M</rh-m>), <rh-m>\alpha_A:=\alpha_E/\overline{\alpha_{\mathrm{ch}}}</rh-m>,
+<rh-m>\alpha_\pi</rh-m> the principal finite idele of <rh-m>\pi</rh-m> (supported on the <rh-m>f</rh-m> primes <rh-m>S_\pi</rh-m> dividing <rh-m>\pi</rh-m>),
+<rh-m>\alpha_{\mathrm{lat}}(j):=(\alpha_A/\overline{\alpha_A})^{\lfloor(m-j+1)/2\rfloor}</rh-m>, and
+<rh-m>\iota_{Y,j}\colon X_j\oplus\{0,\dots,2\varrho-j\}\simeq Y_j</rh-m> (<rh-m>j&lt;m</rh-m>; Bessel-shape bijection at
+<rh-m>j=0</rh-m>). Recall that a <em>framed Hermitian space</em> of signature <rh-m>s\colon I\to\{\pm1\}</rh-m> over <rh-m>E</rh-m> is
+a pair <rh-m>V=(J,x)</rh-m> with Hermitian <rh-m>J\in\GL_I(E)</rh-m> and adelic frame <rh-m>x=(x_\infty,x_f)\in\GL_I(\A_E)</rh-m>
+satisfying <rh-m>x_w^*\Phi_w(J)x_w=\diag(s)</rh-m> for all <rh-m>w\in\infty_E</rh-m> and <rh-m>x_f^*Jx_f=I_{|I|}</rh-m> in
+<rh-m>M_I(\A_{E,f})</rh-m>; in particular, every framed Hermitian space of rank <rh-m>r</rh-m> is isometric to <rh-m>(E_w^r,I_r)</rh-m>
+at every finite place <rh-m>w</rh-m> via <rh-m>x_w</rh-m>, identifying <rh-m>\U(J)(\A_{E,f})</rh-m> with the common group
+<rh-m>G_f=\U(I_r)(\A_{E,f})</rh-m>. Let <rh-m>W_j</rh-m> be the framed diagonal Hermitian space of signature
+<rh-m>\varepsilon_{W_j}</rh-m> on <rh-m>I_{\mathrm{row}}</rh-m> (<rh-m>-1</rh-m> for <rh-m>\mathrm{idx}(i)\ge k+j-1</rh-m>, <rh-m>+1</rh-m> else), given by
+<rh-m>J_{W_j}=\diag(\varepsilon_{W_j})</rh-m>, <rh-m>x_{W_j,\infty}=I_r</rh-m>, and
+<rh-m>x_{W_j,f}=\diag(1\text{ if }\varepsilon_{W_j,i}=+1,\;u_-\text{ if }\varepsilon_{W_j,i}=-1)</rh-m>
+where <rh-m>u_-\in\Ohat_E^\times</rh-m> satisfies <rh-m>u_-\bar u_-=-1</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appA-witt" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-witt" title="Proposition A.11: Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1">A.11</a>(a), as <rh-m>E</rh-m>
+is stably unramified), so <rh-m>x_{W_j,f}^*J_{W_j}x_{W_j,f}=I_r</rh-m> (in particular, the standard
+negative-definite diagonal space <rh-m>I_n^-</rh-m> carries the unit-negated frame <rh-m>x_{I_n^-}=(1,u_-)I_n</rh-m> of
+Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W2), distinct from the flip-opposite frame
+<rh-m>(1,\overline{u_-\alpha_E/\bar\alpha_E})x_U</rh-m> of Definition <a class="rhm-ref" data-ref="def:exch-cone" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#def-exch-cone" title="Definition 11.10: Determinant vectors, cone integrand, opposite spaces, and square law">11.10</a>(iii) used in
+dual-pair flips). For any framed space <rh-m>V</rh-m> on
+<rh-m>I_{\mathrm{row}}</rh-m> of signs <rh-m>s</rh-m>, write <rh-m>\mathcal{F}(V,e)</rh-m> for the space of bounded automorphic forms
+on <rh-m>G(V)</rh-m> of archimedean type <rh-m>e</rh-m> (right regular <rh-m>G_f</rh-m>-action <rh-m>\pi_{V,e}</rh-m>), and set
+<rh-d>\mathcal{P}(V):=\mathcal{A}_{\mathrm{pr}}(V):=\mathcal{F}(V,e_{\lambda_W,s})^{K_{\mathrm{ch}}}</rh-d>
+with <rh-m>\sG</rh-m>-action <rh-m>\rho_V:=\rho_{\mathrm{pr}}(V)</rh-m> (matching §<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>), good forms
+<rh-m>\mathcal{P}^{\mathrm{gd}}(V):=\im(\rho_V(e_0))</rh-m>, row space
+<rh-m>\mathcal{M}_{\mathrm{row}}(D):=\mathcal{P}^{\mathrm{gd}}(Y_0)</rh-m>, and <rh-m>d_R:=\dim_\C\mathcal{M}_{\mathrm{row}}(D)</rh-m>.
+For <rh-m>i\in M</rh-m>, character <rh-m>\chi</rh-m> of <rh-m>\F_i^\times</rh-m>, and row <rh-m>l\in\F_i^r</rh-m>, define the
+<em>reflection sum</em>
+<rh-m>R(\chi,l):=\sum_{h=I_r+ul^\top\in\GL_r(\F_i)}\chi(\det h)^{-1}[h]\in\C[\GL_r(\F_i)]</rh-m>
+(so <rh-m>R(\chi,0)=[I_r]</rh-m>), and let <rh-m>\mathcal{G}^{\mathrm{fam}}_D:=\mathcal{G}_{\mathrm{tup}}(M_\omega,r)_0\times\mathcal{G}_{\mathrm{tup}}(M_\omega,r)_1</rh-m>
+be the product over <rh-m>i\in\{0,1\}</rh-m> so <rh-m>e_0=\sum_{c\in\mathcal{G}^{\mathrm{fam}}_D}e_c^\otimes</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-good-idem" data-label="prop:good-idem"><p class="rhm-statement-head"><strong>Proposition 11.18</strong> <span class="rhm-statement-title">(Spaces <rh-m>Y_j</rh-m>, cusp-kernel finite-dimensionality, and properties of <rh-m>e_0</rh-m>)</span></p><div class="rhm-statement-body"><p>(a) (i) For each <rh-m>j\in\N</rh-m>, some framed Hermitian space <rh-m>Y_j</rh-m> of signs <rh-m>\varepsilon_{Y_j}</rh-m>
+is standard definite (<rh-m>J=I,x=I</rh-m>) for <rh-m>j\ge m</rh-m>, and for <rh-m>j&lt;m</rh-m> has graded Gram matrix
+<rh-m>J^{\mathrm{gr}}(\iota_{Y,j},N)</rh-m> (Definition <a class="rhm-ref" data-ref="def:gradings-arrow" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#def-gradings-arrow" title="Definition 6.11: Gradings, string maps, shifts, constant terms, arrow pairs, and glued lattices">6.11</a>(a)) and finite frame
+<rh-m>x_{Y_j,f}=B^{\mathrm{gr}}(\iota_{Y,j},\alpha_A,\alpha_\pi,\alpha_{\mathrm{lat}}(j))\cdot k</rh-m>
+(<rh-m>k\in\GL(\Ohat_E)</rh-m>, <rh-m>k\equiv1</rh-m> at <rh-m>M</rh-m>, with <rh-m>B^{\mathrm{gr}}</rh-m> the graded lattice basis of
+Definition <a class="rhm-ref" data-ref="def:gradings-arrow" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#def-gradings-arrow" title="Definition 6.11: Gradings, string maps, shifts, constant terms, arrow pairs, and glued lattices">6.11</a>(e)) satisfying <rh-m>x_{Y_j,f}^*J_{Y_j}x_{Y_j,f}=I_{|Y_j|}</rh-m>; <rh-m>W_m</rh-m> is
+standard definite. In particular, <rh-m>Y_0</rh-m> and every <rh-m>W_j</rh-m> (<rh-m>1\le j\le m</rh-m>) are framed Hermitian spaces
+of rank <rh-m>r</rh-m>, hence locally isometric to <rh-m>(E_w^r,I_r)</rh-m> (and to each other) at every finite place <rh-m>w</rh-m>.
+(ii) For <rh-m>j\in\N,\tau\in\Phi,p\in\N</rh-m>, <rh-m>\varsigma_\tau(p)+w_j(\tau)\ge h_2</rh-m> if <rh-m>p&lt;k+j-1</rh-m> and
+<rh-m>\le-h_2</rh-m> else; hence <rh-m>\lambda_W</rh-m> has gap <rh-m>h</rh-m> for <rh-m>\varepsilon_{Y_0}</rh-m> and every <rh-m>\varepsilon_{W_j}</rh-m>.
+(iii) Whenever <rh-m>\lambda_W</rh-m> has gap <rh-m>h</rh-m> for <rh-m>s</rh-m> at all <rh-m>v\in\Phi</rh-m> (e.g. <rh-m>Y_0</rh-m> and all <rh-m>W_j</rh-m>),
+<rh-m>e_{\lambda_W,s}</rh-m> is a cusp kernel of order <rh-m>h_2</rh-m>, so <rh-m>\mathcal{P}(V)</rh-m> is finite-dimensional.</p>
+<p>(b) On <rh-m>\sG=\sG_0\times\sG_1</rh-m>, <rh-m>e_0=g_0\otimes g_1</rh-m> and <rh-m>g_i</rh-m> are central orthogonal projectors.
+For all <rh-m>t\in\sG</rh-m> and <rh-m>\ell</rh-m>-adic <rh-m>\iota</rh-m>, <rh-m>|\sG|e_0(t)\in\C_\iota</rh-m> is integral, and for all
+<rh-m>\sigma\in\Aut(\C)</rh-m>, <rh-m>e_0^\sigma</rh-m> is a central orthogonal projector in <rh-m>\C[\sG]</rh-m> (so
+<rh-m>\sum_{t\in\sG}|\sigma(e_0(t))|^2\le1</rh-m> and <rh-m>|\sigma(e_0(t))|\le1</rh-m>).</p>
+<p>(c) For <rh-m>i\in M</rh-m>, <rh-m>\chi</rh-m> on <rh-m>\F_i^\times</rh-m> with <rh-m>\chi^{M_\omega}=1</rh-m>, nonzero <rh-m>l\in\F_i^r</rh-m>, and pure
+tensor <rh-m>x\in\C[\sG]</rh-m> with <rh-m>i</rh-m>-th factor <rh-m>R(\chi,l)</rh-m>, we have <rh-m>x\cdot e_0=0</rh-m>.</p></div></div><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:fill-main" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-fill-main" title="Theorem 10.38: Abstract filling theorem, row dimension, and Filling Theorem for D">10.38</a>, Prop. <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>, Prop. <a class="rhm-ref" data-ref="prop:gridfwd" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#prop-gridfwd" title="Proposition 12.20: Good-form dimension transfer">12.20</a>, Thm. <a class="rhm-ref" data-ref="thm:good-transfer" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#thm-good-transfer" title="Theorem 12.19: Common Rallis operator and equal Hecke traces on good forms">12.19</a>, Thm. <a class="rhm-ref" data-ref="thm:rows-line-sep" href="/riemann-hypothesis/reader/15-4-three-character-pairs-line-matching-and-separation-of-good-forms#thm-rows-line-sep" title="Theorem 15.10: Twisted theta forms lie on one line, regularity of F^natural_j,i, and separation">15.10</a>, Thm. <a class="rhm-ref" data-ref="thm:rows-comp" href="/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#thm-rows-comp" title="Theorem 15.11: Comparison forms">15.11</a>, and 5 further results.</p><div class="rhm-proof" data-proves="prop:good-idem"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) For <rh-m>j\ge m</rh-m>, <rh-m>\varepsilon_{Y_j}=1</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(a)), so take
+<rh-m>I_{|Y_j|}</rh-m> (likewise <rh-m>r^+_m=r\implies\varepsilon_{W_m}=1</rh-m>). For <rh-m>j&lt;m</rh-m>, the graded
+Gram matrix <rh-m>J_{Y_j}</rh-m> has signature <rh-m>\varepsilon_{Y_j}</rh-m> at every infinite place (frame existence
+plus Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(a)), and the graded lattice basis
+<rh-m>B_j:=B^{\mathrm{gr}}(\iota_{Y,j},\alpha_A,\alpha_\pi,\alpha_{\mathrm{lat}}(j))</rh-m> has
+unimodular Hermitian Gram matrix <rh-m>B_j^*J_{Y_j}B_j\in\GL(\Ohat_E)</rh-m>. Since <rh-m>E</rh-m> is stably unramified,
+integral orthonormalisation over <rh-m>\Ohat_E</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appA-witt" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-witt" title="Proposition A.11: Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1">A.11</a>(b) via <a class="rhm-lib" data-ref="lib:B23.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-2" title="(B23.2): Classical">(B23.2)</a>)
+yields <rh-m>l\in\GL(\Ohat_E)</rh-m> with <rh-m>l^*(B_j^*J_{Y_j}B_j)l=I_{|Y_j|}</rh-m>, and multiplying on the right by a
+unitary lift <rh-m>u\in K_f=\U(I_{|Y_j|})(\Ohat_E)</rh-m> reducing to <rh-m>l^{-1}</rh-m> at <rh-m>M</rh-m> (which exists because
+every <rh-m>w\in M</rh-m> splits in <rh-m>E/E^+</rh-m> with <rh-m>\bar w\notin M</rh-m>, so setting
+<rh-m>(u_w,u_{\bar w})=(l_w^{-1},l_w^{\mathsf T})\in\U(I_{|Y_j|})(\cO_{E,v})</rh-m> for <rh-m>w\in M</rh-m> and <rh-m>u_v=I</rh-m>
+elsewhere gives <rh-m>k_w=I</rh-m> while <rh-m>k_{\bar w}=((B_j^{\mathsf H}J_{Y_j}B_j)_w^{-1})^{\mathsf T}</rh-m>) gives
+<rh-m>k:=lu\in\GL(\Ohat_E)</rh-m> with <rh-m>k\equiv I</rh-m> at <rh-m>M</rh-m> and <rh-m>x_{Y_j,f}:=B_jk</rh-m> satisfying
+<rh-m>x_{Y_j,f}^*J_{Y_j}x_{Y_j,f}=u^*I_{|Y_j|}u=I_{|Y_j|}</rh-m>. Thus <rh-m>Y_0</rh-m> and each <rh-m>W_j</rh-m> are framed
+Hermitian spaces of rank <rh-m>r</rh-m>, giving <rh-m>Y_0\otimes_E E_w\cong(E_w^r,I_r)\cong W_j\otimes_E E_w</rh-m> at
+every finite place <rh-m>w</rh-m>.
+(ii) For <rh-m>p&lt;k-1</rh-m>, <rh-m>\varsigma_\tau(p)+w_j(\tau)=\frac k2-1-p+w_j(\tau)\ge w_j(\tau)-r\ge h_2</rh-m>
+(<rh-m>w_j\ge2h_2\ge h_2+r</rh-m>). For <rh-m>p\ge k-1</rh-m> (<rh-m>q=p+2-k\ge1</rh-m>),
+<rh-m>\varsigma_\tau(p)+w_j(\tau)=h_2+w_j(\tau)-w_q(\tau)</rh-m> is <rh-m>\ge h_2</rh-m> (<rh-m>q\le j</rh-m>) and <rh-m>\le-h_2</rh-m>
+(<rh-m>q\ge j+1</rh-m>, <rh-m>w_q-w_j\ge 2h_2</rh-m>). Comparing <rh-m>p_1&lt;k+j-1\le p_2</rh-m> gives gap <rh-m>h</rh-m> for <rh-m>\varepsilon_{W_j}</rh-m>
+(<rh-m>\varepsilon_{Y_0}</rh-m> is Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(b)(i)).
+(iii) <rh-m>h=2h_2\ge 500r^3+h_2</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>) and the cusp-kernel criterion
+(§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a>, Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(iii) / <a class="rhm-lib" data-ref="lib:B24.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B24-2" title="(B24.2): New">(B24.2)</a>) make
+<rh-m>e_{\lambda_W,s}</rh-m> a cusp kernel of order <rh-m>h_2</rh-m>, so <rh-m>K_{\mathrm{ch}}</rh-m> cuts out finite-dimensional
+<rh-m>\mathcal{P}(V)</rh-m>.</p>
+<p>(b) Distinct <rh-m>e_c^{\otimes}</rh-m> are mutually orthogonal central projectors <a class="rhm-lib" data-ref="lib:B27.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-1" title="(B27.1): Classical">(B27.1)</a>, giving the
+same for <rh-m>g_0,g_1,e_0</rh-m>. For any finite group <rh-m>G</rh-m> and central idempotent <rh-m>e=\sum_t e(t)[t]\in\C[G]</rh-m>:
+<rh-m>\sigma\in\Aut(\C)</rh-m> acts as a ring automorphism of <rh-m>\C[G]</rh-m>, so <rh-m>e^\sigma</rh-m> is a central idempotent;
+and <rh-m>t\mapsto|G|e(t^{-1})</rh-m> is the regular-representation character on <rh-m>\C[G]e</rh-m> (a sum of
+irreducible characters, hence of roots of unity), so <rh-m>|G|e(t)</rh-m> is an algebraic integer (integral in
+<rh-m>\C_\iota</rh-m>) and <rh-m>e(t^{-1})=\overline{e(t)}</rh-m>; since each <rh-m>e(t)</rh-m> is a <rh-m>\Q</rh-m>-linear combination of roots
+of unity <rh-m>\zeta\in\mu_{|G|}</rh-m>, every <rh-m>\sigma\in\Aut(\C)</rh-m> obeys
+<rh-m>\sigma(\bar\zeta)=\sigma(\zeta^{-1})=\sigma(\zeta)^{-1}=\overline{\sigma(\zeta)}</rh-m>, so
+<rh-m>e^\sigma(t^{-1})=\sigma(\overline{e(t)})=\overline{\sigma(e(t))}</rh-m> makes <rh-m>e^\sigma</rh-m> self-adjoint.
+Applying <rh-m>\ell^2</rh-m>-contraction <a class="rhm-lib" data-ref="lib:B23.6" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B23-6" title="(B23.6): Classical">(B23.6)</a> to <rh-m>e_0^\sigma</rh-m> on <rh-m>\delta_1</rh-m> gives
+<rh-m>\sum_{t\in\sG}|\sigma(e_0(t))|^2\le1</rh-m>.</p>
+<p>(c) Each <rh-m>c\in\mathcal{G}^{\mathrm{fam}}_D</rh-m> has <rh-m>c_i</rh-m> nowhere zero on <rh-m>\mu_{M_\omega}(\F_i)</rh-m>, while
+<rh-m>\chi^{M_\omega}=1\implies\eta_T(\chi)^{M_\omega}=1</rh-m>, so <rh-m>c_i(\eta_T(\chi))\ne0</rh-m>;
+reflection-sum annihilation <a class="rhm-lib" data-ref="lib:B27.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B27-3" title="(B27.3): New">(B27.3)</a> gives <rh-m>R(\chi,l)e_{c_i}=0</rh-m>, killing <rh-m>x\cdot e_0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

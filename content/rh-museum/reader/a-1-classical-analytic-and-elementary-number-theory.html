@@ -1,0 +1,201 @@
+<p>We collect the analytic and elementary inputs for
+§§<a class="rhm-ref" data-ref="sec:spine" href="/riemann-hypothesis/reader/1-main-results-architecture-and-proof-of-grh-and-rh" title="Main results, architecture, and proof of GRH and RH">1</a>–<a class="rhm-ref" data-ref="sec:endgame" href="/riemann-hypothesis/reader/3-weighted-non-split-prime-sums-and-the-one-sided-criterion" title="Weighted non-split prime sums and the one-sided criterion">3</a>, §<a class="rhm-ref" data-ref="sec:curve" href="/riemann-hypothesis/reader/5-cm-curves-katz-divisibility-tight-frames-and-schur-jets" title="CM curves, Katz divisibility, tight frames, and Schur jets">5</a>,
+§<a class="rhm-ref" data-ref="sec:exchange2" href="/riemann-hypothesis/reader/12-squares-row-ladders-crude-rows-label-rigidity-and-good-form-transfer" title="Squares, row ladders, crude rows, label rigidity, and good-form transfer">12</a>, §<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>, and §<a class="rhm-ref" data-ref="sec:rows" href="/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio" title="Comparison forms, separation, Hecke-value heights, and lift-volume ratios">15</a>.</p><div class="rhm-statement rhm-proposition" id="prop-appA-dirichlet" data-label="prop:appA-dirichlet"><p class="rhm-statement-head"><strong>Proposition A.1</strong> <span class="rhm-statement-title">(Classical Dirichlet <rh-m>L</rh-m>-functions)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\chi</rh-m> be a Dirichlet character modulo <rh-m>N\ge1</rh-m> induced by a primitive
+character <rh-m>\chi^*</rh-m> modulo <rh-m>q\mid N</rh-m>, with parity <rh-m>\mathfrak{a}\in\{0,1\}</rh-m>
+(<rh-m>\chi^*(-1)=(-1)^{\mathfrak{a}}</rh-m>). Set <rh-m>\Gamma_\R(s):=\pi^{-s/2}\Gamma(s/2)</rh-m>
+and define the completed <rh-m>L</rh-m>-function
+<rh-d>\Lambda(s,\chi):=(s(s-1))^{\mathbf{1}_{\chi=1}}\,
+q^{(s+\mathfrak{a})/2}\,\Gamma_\R(s+\mathfrak{a})\,L(s,\chi^*),</rh-d>
+distinct from the uncompleted entire function <rh-m>\tilde L(s,\chi):=(s-1)^{\mathbf{1}_{\chi=1}}L(s,\chi)</rh-m>
+of §<a class="rhm-ref" data-ref="sec:endgame" href="/riemann-hypothesis/reader/3-weighted-non-split-prime-sums-and-the-one-sided-criterion" title="Weighted non-split prime sums and the one-sided criterion">3</a>. Then:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>\Gamma_\R(s)</rh-m> is meromorphic and nowhere vanishing on <rh-m>\C</rh-m>, with
+  simple poles precisely at <rh-m>-2\N=\{0,-2,-4,\dots\}</rh-m>, and <rh-m>\zeta(0)=-\frac12</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>\Lambda(s,\chi)</rh-m> extends to an entire function satisfying
+  <rh-m>\Lambda(1-s,\bar\chi)=\varepsilon(\chi^*)\,\Lambda(s,\chi)</rh-m> with
+  <rh-m>|\varepsilon(\chi^*)|=1</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><rh-m>L(s,\chi)\neq0</rh-m> (<rh-m>s\neq1</rh-m> when <rh-m>\chi=1</rh-m>, in particular for <rh-m>\zeta</rh-m>),
+  <rh-m>\tilde L(s,\chi)\neq0</rh-m>, and <rh-m>\Lambda(s,\chi)\neq0</rh-m>
+  for all <rh-m>s\in\C</rh-m> with <rh-m>\re s\ge1</rh-m>; moreover, on <rh-m>\{\re s&gt;0\}</rh-m>, <rh-m>\tilde L(s,\chi)</rh-m>
+  and <rh-m>\Lambda(s,\chi)</rh-m> have the exact same zeros (with equal multiplicities),
+  since <rh-m>\Gamma_\R(s+\mathfrak{a})\neq0</rh-m> and every local Euler factor
+  <rh-m>1-\chi^*(p)p^{-s}</rh-m> (<rh-m>p\mid N,p\nmid q</rh-m>) is nonvanishing on <rh-m>\{\re s&gt;0\}</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>For <rh-m>\re s&gt;1</rh-m>, the logarithmic derivative admits the absolutely
+  convergent Dirichlet series
+  <rh-m>-L'(s,\chi)/L(s,\chi)=\sum_{n=1}^\infty\Lambda(n)\chi(n)n^{-s}</rh-m>, which
+  relates to the inducing primitive character <rh-m>\chi^*\bmod q</rh-m> (<rh-m>q\mid N</rh-m>) by
+  <rh-d>-\frac{L'}{L}(s,\chi)
+  =-\frac{L'}{L}(s,\chi^*)-\sum_{\substack{p\mid N\\ p\nmid q}}\frac{\chi^*(p)\log p}{p^s-\chi^*(p)}
+  \qquad(\re s&gt;1).</rh-d>
+  Consequently, for <rh-m>\re s&gt;1</rh-m>,
+  <rh-m>-\tilde L'(s,\chi)/\tilde L(s,\chi)=-L'(s,\chi)/L(s,\chi)-\mathbf{1}_{\chi=1}/(s-1)</rh-m>
+  and
+  <rh-d>-\frac{\Lambda'}{\Lambda}(s,\chi)
+  =-\frac{L'}{L}(s,\chi^*)-\mathbf{1}_{\chi=1}\Bigl(\frac1s+\frac{1}{s-1}\Bigr)
+  -\frac12\log\frac{q}{\pi}-\frac12\frac{\Gamma'}{\Gamma}\Bigl(\frac{s+\mathfrak{a}}{2}\Bigr)</rh-d>
+  (so expressing <rh-m>-\Lambda'/\Lambda(s,\chi)</rh-m> in terms of <rh-m>-L'/L(s,\chi)</rh-m> adds
+  <rh-m>+\sum_{p\mid N,\,p\nmid q}\frac{\chi^*(p)\log p}{p^s-\chi^*(p)}</rh-m>).</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appA-dirichlet"><p class="rhm-proof-head"><em>Proof.</em></p><p>All four clauses are classical: (a) follows from Euler’s product and functional
+equation for <rh-m>\Gamma(s)</rh-m> and <rh-m>\zeta(s)</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Ch. 10]; (b) is the
+analytic continuation and functional equation for primitive Dirichlet
+<rh-m>L</rh-m>-functions [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Ch. 10], [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Apo76">Apo76</a>, Ch. 12]; (c) is Hadamard–de la
+Vallée Poussin / Dirichlet non-vanishing on <rh-m>\re s\ge1</rh-m>
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Ch. 6, Ch. 11]; and (d) follows by logarithmic differentiation of
+the Euler product on <rh-m>\re s&gt;1</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Ch. 4].</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appA-sw" data-label="prop:appA-sw"><p class="rhm-statement-head"><strong>Proposition A.2</strong> <span class="rhm-statement-title">(Primes in logarithmic windows in arithmetic progressions)</span></p><div class="rhm-statement-body"><p>Let <rh-m>M\ge1</rh-m> be an integer divisible by <rh-m>4</rh-m> and let <rh-m>A\ge0</rh-m> be an integer. There
+exists <rh-m>W_0=W_0(A)&gt;0</rh-m> such that for all real <rh-m>W\ge W_0</rh-m>, all integers <rh-m>k\ge2</rh-m>
+with <rh-m>M^k\le W^A</rh-m>, and all real <rh-m>U\in[W,W^A]</rh-m>, there exists a prime
+<rh-m>p\equiv1\pmod{M^k}</rh-m> satisfying <rh-m>U\le\log p\le U+W</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:appA-sw"><p class="rhm-proof-head"><em>Bridge from the Siegel–Walfisz theorem [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Cor. 11.19].</em></p><p>If <rh-m>A=0</rh-m> the hypotheses <rh-m>k\ge2</rh-m>, <rh-m>4\mid M</rh-m>, and <rh-m>M^k\le1</rh-m> are vacuous, so
+assume <rh-m>A\ge1</rh-m>. By [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Cor. 11.19], there exist an absolute constant
+<rh-m>c&gt;0</rh-m> and a constant <rh-m>C_A&gt;0</rh-m> such that for all <rh-m>x\ge2</rh-m>, all <rh-m>q\le(\log x)^A</rh-m>,
+and all <rh-m>a</rh-m> coprime to <rh-m>q</rh-m>,
+<rh-d>\Bigl|\psi(x;q,a)-\frac{x}{\varphi(q)}\Bigr|
+\le C_A\,x\exp\bigl(-c\sqrt{\log x}\bigr),
+\qquad \psi(x;q,a)=\sum_{\substack{n\le x\\ n\equiv a\ (q)}}\Lambda(n).</rh-d>
+Fix <rh-m>W\ge4</rh-m>, <rh-m>k</rh-m>, and <rh-m>U</rh-m>, and set <rh-m>q=M^k</rh-m>, <rh-m>y=e^U</rh-m>, <rh-m>x=e^{U+W}</rh-m>. Then
+<rh-m>\log x\ge\log y=U\ge W</rh-m> and <rh-m>q\le W^A\le(\log y)^A\le(\log x)^A</rh-m>, so the
+estimate applies at both <rh-m>x</rh-m> and <rh-m>y</rh-m> with <rh-m>a=1</rh-m>. Since <rh-m>\varphi(q)\le q\le W^A</rh-m>
+and <rh-m>y=xe^{-W}</rh-m>,
+<rh-d>\psi(x;q,1)-\psi(y;q,1)
+\ge\frac{x-y}{\varphi(q)}-2C_A\,x\,e^{-c\sqrt W}
+\ge x\Bigl(\frac{1-e^{-W}}{W^A}-2C_A e^{-c\sqrt W}\Bigr).</rh-d>
+Proper prime powers <rh-m>p^m\le x</rh-m> (<rh-m>m\ge2</rh-m>) occur for at most <rh-m>\log x/\log 2</rh-m>
+exponents, each contributing at most <rh-m>\sqrt x\log x</rh-m>, hence at most
+<rh-m>2\sqrt x\,(\log x)^2</rh-m> in total. Since <rh-m>t\mapsto(\log t)^2/\sqrt t</rh-m> decreases
+on <rh-m>[e^4,\infty)</rh-m> and <rh-m>x\ge e^{2W}\ge e^8</rh-m>, we have
+<rh-m>2\sqrt x\,(\log x)^2\le 8W^2e^{-W}x</rh-m>. Consequently
+<rh-d>\sum_{\substack{y&lt;p\le x\\ p\equiv1\ (q)}}\log p
+\ge x\Bigl(\frac{1-e^{-W}}{W^A}-2C_A e^{-c\sqrt W}-8W^2e^{-W}\Bigr)&gt;0</rh-d>
+for <rh-m>W\ge W_0(A)</rh-m> large enough, yielding a prime <rh-m>p\equiv1\pmod{M^k}</rh-m> with
+<rh-m>U&lt;\log p\le U+W</rh-m>. In §<a class="rhm-ref" data-ref="sub:existdata" href="/riemann-hypothesis/reader/2-3-existence-of-admissible-data" title="Existence of admissible data">2.3</a> (Proposition <a class="rhm-ref" data-ref="prop:existdata" href="/riemann-hypothesis/reader/2-3-existence-of-admissible-data#prop-existdata" title="Proposition 2.5: Existence of admissible data">2.5</a>),
+this is applied with <rh-m>W=\log x_1</rh-m>, <rh-m>\log b=W^6</rh-m>, and
+<rh-m>M_\omega^2=(N_0d)^{2(s+6)}\le W^n</rh-m>, giving <rh-m>p\equiv1\pmod{M_\omega^2}</rh-m> with
+<rh-m>\log p\in[U,U+W]\subset[U,U+\sqrt{\log b}]</rh-m> for every <rh-m>U\in[100W^6,W^n]</rh-m>, and
+in each disjoint window <rh-m>[10W^6+2iW,10W^6+(2i+1)W]</rh-m> (<rh-m>0\le i\le h_K</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appA-pv" data-label="prop:appA-pv"><p class="rhm-statement-head"><strong>Proposition A.3</strong> <span class="rhm-statement-title">(Pólya–Vinogradov inequality with explicit constant)</span></p><div class="rhm-statement-body"><p>For any non-principal Dirichlet character <rh-m>\chi</rh-m> modulo <rh-m>q\ge1</rh-m> and every
+integer <rh-m>X\ge0</rh-m>,
+<rh-d>\Bigl|\sum_{1\le v\le X}\chi(v)\Bigr|\le 2\sqrt q\,(1+\log q).</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:appA-pv"><p class="rhm-proof-head"><em>Bridge from Pólya’s inequality [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Apo76">Apo76</a>, Thm. 8.21].</em></p><p>Let <rh-m>\psi</rh-m> modulo <rh-m>M&gt;1</rh-m> be the primitive character inducing <rh-m>\chi</rh-m>. By
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Apo76">Apo76</a>, Thm. 8.21], <rh-m>|\sum_{1\le m\le x}\psi(m)|&lt;\sqrt M\,\log M</rh-m> for all
+<rh-m>x\ge1</rh-m>. Letting <rh-m>r'</rh-m> be the product of the primes dividing <rh-m>q</rh-m> that do not
+divide <rh-m>M</rh-m>, we have <rh-m>\chi(v)=\psi(v)\sum_{e\mid\gcd(v,r')}\mu(e)</rh-m>, so
+<rh-m>\sum_{1\le v\le X}\chi(v)=\sum_{e\mid r'}\mu(e)\psi(e)\sum_{1\le m\le X/e}\psi(m)</rh-m>.
+Each inner sum has modulus at most <rh-m>\sqrt M\,\log M</rh-m>, and <rh-m>r'</rh-m> has at most
+<rh-m>d(q/M)\le 2\sqrt{q/M}</rh-m> divisors (pairing <rh-m>e</rh-m> with <rh-m>(q/M)/e</rh-m>). Hence
+<rh-d>\Bigl|\sum_{1\le v\le X}\chi(v)\Bigr|
+\le 2\sqrt{q/M}\cdot\sqrt M\,\log M=2\sqrt q\,\log M\le 2\sqrt q\,(1+\log q).</rh-d></p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-remark" id="rem-appA-analytic-routing" data-label="rem:appA-analytic-routing"><p class="rhm-statement-head"><strong>Remark A.4</strong> <span class="rhm-statement-title">(Routing of polar Landau and zero-free twist theorems)</span></p><div class="rhm-statement-body"><p>Neither the polar Landau lemma (extending [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Lemma 15.1] to Laplace
+integrals with real simple poles of non-negative residue on <rh-m>(\beta,1)</rh-m>) nor the
+twisted zero-free quadratic-character theorem (with a <em>fixed</em> extra
+character <rh-m>\xi\bmod M</rh-m>, outside the untwisted scope of [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Jut75">Jut75</a>]) has a
+verbatim published match; both are proved in Appendix <a class="rhm-ref" data-ref="app:libinputs" href="/riemann-hypothesis/reader/b-library-inputs-register-and-auxiliary-proofs" title="Library inputs register and auxiliary proofs">B</a>
+(Propositions <a class="rhm-ref" data-ref="prop:appB-polar-landau" href="/riemann-hypothesis/reader/b-3-custom-analytic-number-theory#prop-appB-polar-landau" title="Proposition B.1: Polar Landau lemma">B.1</a>–<a class="rhm-ref" data-ref="prop:appB-zerofree-twist" href="/riemann-hypothesis/reader/b-3-custom-analytic-number-theory#prop-appB-zerofree-twist" title="Proposition B.2: Zero-free quadratic twists for a fixed modulus">B.2</a>,
+§<a class="rhm-ref" data-ref="appB:analytic" href="/riemann-hypothesis/reader/b-3-custom-analytic-number-theory" title="Custom analytic number theory">B.3</a>; see (B2)).</p></div></div><div class="rhm-statement rhm-proposition" id="prop-appA-genus" data-label="prop:appA-genus"><p class="rhm-statement-head"><strong>Proposition A.5</strong> <span class="rhm-statement-title">(Odd class number for prime discriminant <rh-m>d\equiv7\pmod8</rh-m>)</span></p><div class="rhm-statement-body"><p>For a prime <rh-m>d\equiv7\pmod8</rh-m> and <rh-m>K=\Q(\sqrt{-d})\subset\C</rh-m>, squaring
+<rh-m>c\mapsto c^2</rh-m> is bijective on <rh-m>\mathrm{Cl}(\cO_K)</rh-m> (equivalently, <rh-m>h_K</rh-m> is odd).</p></div></div><div class="rhm-proof" data-proves="prop:appA-genus"><p class="rhm-proof-head"><em>Bridge from genus theory [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Cox89">Cox89</a>, Thms. 3.15, 7.7].</em></p><p>Since <rh-m>-d\equiv1\pmod4</rh-m>, <rh-m>K</rh-m> has fundamental discriminant <rh-m>D=-d</rh-m>, and
+<rh-m>\mathrm{Cl}(\cO_K)\cong C(D)</rh-m> (primitive positive-definite binary forms) by
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Cox89">Cox89</a>, Thm. 7.7]. By [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Cox89">Cox89</a>, Thm. 3.15], <rh-m>C(D)</rh-m> has <rh-m>2^{r-1}=1</rh-m>
+genus (as <rh-m>D</rh-m> has <rh-m>r=1</rh-m> prime factor) and the principal genus is <rh-m>C(D)^2</rh-m>, so
+<rh-m>C(D)=C(D)^2</rh-m>; hence squaring is surjective on the finite group
+<rh-m>\mathrm{Cl}(\cO_K)</rh-m>, thus bijective.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appA-minkowski" data-label="prop:appA-minkowski"><p class="rhm-statement-head"><strong>Proposition A.6</strong> <span class="rhm-statement-title">(Minkowski class-number bound and congruence neatness)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Let <rh-m>F</rh-m> be a number field of degree <rh-m>n=[F:\Q]</rh-m> and discriminant
+  <rh-m>D_F</rh-m>. Then its class number satisfies <rh-m>h_F\le(2^n|D_F|)^{n+1}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>Let <rh-m>E</rh-m> be a CM field with <rh-m>[E:\Q]=2f\ge4</rh-m>, let <rh-m>n\ge1</rh-m>, and let
+  <rh-m>w_1,\dots,w_k</rh-m> be distinct finite places of <rh-m>E</rh-m> satisfying
+  <rh-m>(2n)^{[E:\Q]}&lt;\prod_{i=1}^k q_{w_i}</rh-m>. If <rh-m>K\le\U(I_n)(\Ohat_E)</rh-m> reduces
+  trivially modulo every <rh-m>w_i</rh-m>, then for every <rh-m>g\in\U(I_n)(\A_{E,f})</rh-m> the
+  rational stabiliser <rh-m>\U(I_n)(E)\cap gKg^{-1}</rh-m> is trivial.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appA-minkowski"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Let <rh-m>r_2</rh-m> be the number of complex places of <rh-m>F</rh-m> (<rh-m>2r_2\le n</rh-m>). By
+Minkowski’s ideal-class bound [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Neu99">Neu99</a>, Ch. I, §6], every ideal class of
+<rh-m>F</rh-m> contains a nonzero integral ideal <rh-m>I\subset\cO_F</rh-m> of norm
+<rh-d>\Nm(I)\le\frac{n!}{n^n}\Bigl(\frac{4}{\pi}\Bigr)^{r_2}\sqrt{|D_F|}
+\le 2^{2r_2}|D_F|\le 2^n|D_F|=:B.</rh-d>
+For each <rh-m>1\le a\le B</rh-m>, every ideal of norm <rh-m>a</rh-m> contains <rh-m>a\cO_F</rh-m> and (since
+<rh-m>\cO_F</rh-m> is Dedekind) is generated by <rh-m>a</rh-m> and one element <rh-m>\alpha\in\cO_F</rh-m>
+depending only on <rh-m>\alpha\bmod a\cO_F</rh-m>. Thus
+<rh-m>\bigsqcup_{a=1}^B(\cO_F/a\cO_F)</rh-m> surjects onto <rh-m>\mathrm{Cl}(\cO_F)</rh-m>, giving
+<rh-m>h_F\le\sum_{a=1}^B a^n\le B^{n+1}=(2^n|D_F|)^{n+1}</rh-m>.</p>
+<p>(b) Let <rh-m>\gamma\in\U(I_n)(E)\cap gKg^{-1}</rh-m>. Because
+<rh-m>g^{-1}\gamma g\in\GL_n(\Ohat_E)</rh-m> reduces to <rh-m>I_n</rh-m> modulo each <rh-m>w_i</rh-m>, its trace
+<rh-m>\tr(\gamma-I_n)=\tr(g^{-1}(\gamma-I_n)g)</rh-m> lies in <rh-m>\cO_E\cap\prod_{i=1}^k w_i</rh-m>,
+so <rh-m>\prod_{i=1}^k q_{w_i}</rh-m> divides <rh-m>\Nm_{E/\Q}(\tr(\gamma-I_n))\in\Z</rh-m>. At each
+infinite place <rh-m>v</rh-m> of <rh-m>E</rh-m>, <rh-m>U_v:=\Phi_v(\gamma)\in\U(n)</rh-m> has eigenvalues of
+modulus <rh-m>1</rh-m>, whence <rh-m>|\Phi_v(\tr(\gamma-I_n))|\le 2n</rh-m> and
+<rh-d>|\Nm_{E/\Q}(\tr(\gamma-I_n))|
+=\prod_{v\mid\infty}|\Phi_v(\tr(\gamma-I_n))|^2
+\le(2n)^{2f}&lt;\prod_{i=1}^k q_{w_i}.</rh-d>
+Thus <rh-m>\Nm_{E/\Q}(\tr(\gamma-I_n))=0</rh-m>, so <rh-m>\tr(\gamma)=n</rh-m>. Fixing any infinite
+place <rh-m>v</rh-m>, <rh-m>\tr((U_v-I_n)^*(U_v-I_n))=2n-\tr(U_v)-\overline{\tr(U_v)}=0</rh-m>,
+giving <rh-m>U_v=I_n</rh-m> and hence <rh-m>\gamma=I_n</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appA-euler" data-label="prop:appA-euler"><p class="rhm-statement-head"><strong>Proposition A.7</strong> <span class="rhm-statement-title">(Euler-product tail bound, Legendre’s factorial interval, and elementary <rh-m>p</rh-m>-adic valuations)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Let <rh-m>K</rh-m> be a number field and <rh-m>(a_v)_v</rh-m> complex numbers indexed by
+  the finite places of <rh-m>K</rh-m> with <rh-m>|a_v|\le1</rh-m>. For all real <rh-m>s\ge\sigma\ge2</rh-m>,
+  the Euler product <rh-m>E(s)=\prod_v(1-a_v q_v^{-s})^{-1}</rh-m> converges absolutely to
+  a nonzero value satisfying <rh-m>|\log|E(s)||\le 2[K:\Q]\,2^{2-\sigma}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For every prime <rh-m>p</rh-m> and integers <rh-m>K\ge0</rh-m>, <rh-m>0\le n&lt;p^K</rh-m>, Legendre’s
+  formula <rh-m>v_p(n!)=(n-s_p(n))/(p-1)</rh-m> (where <rh-m>s_p(n)</rh-m> is the sum of the
+  base-<rh-m>p</rh-m> digits of <rh-m>n</rh-m>) gives <rh-m>\frac{n}{p-1}-K\le v_p(n!)\le\frac{n}{p-1}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Lifting the exponent at <rh-m>2</rh-m>:</em> if <rh-m>a,m\ge1</rh-m> are integers with
+  <rh-m>a\equiv1\pmod4</rh-m> (with <rh-m>v_2(0):=\infty</rh-m>), then
+  <rh-m>v_2(a^m-1)=v_2(a-1)+v_2(m)</rh-m>; in particular, if <rh-m>x\in\Z_2^\times</rh-m> satisfies
+  <rh-m>x\equiv1\pmod4</rh-m> and <rh-m>x^{2^t}=1</rh-m> for an integer <rh-m>t\ge0</rh-m>, then <rh-m>x=1</rh-m>, and for
+  integers <rh-m>e\ge2</rh-m> and <rh-m>r\ge0</rh-m> the quotient group
+  <rh-m>(1+2^e\Z_2)/(1+2^{e+r}\Z_2)</rh-m> has exact order <rh-m>2^r</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p>For any prime <rh-m>\ell</rh-m>, the normalised <rh-m>\ell</rh-m>-adic valuation
+  <rh-m>v_\ell(x):=-\log_\ell|x|_\ell</rh-m> on <rh-m>\Qlb</rh-m> (<rh-m>v_\ell(0):=\infty</rh-m>) satisfies
+  <rh-m>v_\ell(\ell)=1</rh-m>, <rh-m>x\mid y</rh-m> in <rh-m>\cO_{\Qlb}</rh-m> if and only if
+  <rh-m>v_\ell(x)\le v_\ell(y)</rh-m>, and for the valuation ring
+  <rh-m>O=\cO_L\subset\cO_{\Qlb}</rh-m> of any finite extension <rh-m>L/\Q_\ell</rh-m> (with
+  uniformiser <rh-m>\varpi_O</rh-m> and additive valuation
+  <rh-m>v_O\colon O\to\N\cup\{\infty\}</rh-m>, <rh-m>v_O(0)=\infty</rh-m>), the normalised length
+  <rh-m>\ell_O\colon\N\cup\{\infty\}\to[0,\infty]</rh-m> defined by
+  <rh-m>\ell_O(k):=k\,v_\ell(\varpi_O)</rh-m> for <rh-m>k\in\N</rh-m> and <rh-m>\ell_O(\infty):=\infty</rh-m>
+  satisfies <rh-m>\ell_O(v_O(x))=v_\ell(x)</rh-m> for all <rh-m>x\in O</rh-m>. Moreover, for every
+  real <rh-m>\rho&gt;0</rh-m>, the weighted Gauss norm
+  <rh-m>g_\rho(\sum_i c_i X^i):=\max_i|c_i|_\ell\rho^i</rh-m> on <rh-m>\Qlb[X]</rh-m> (with
+  <rh-m>g_\rho(0):=0</rh-m>) is a multiplicative ultrametric norm, and for any integer
+  <rh-m>r\ge1</rh-m> and any primitive <rh-m>\ell^r</rh-m>-th root of unity <rh-m>\zeta\in\Qlb</rh-m>,
+  <rh-m>|\zeta-1|_\ell=\ell^{-1/\varphi(\ell^r)}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appA-euler"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) For <rh-m>|z|\le\frac12</rh-m>, <rh-m>|\log(1-z)|\le\sum_{m\ge1}|z|^m/m\le 2|z|</rh-m>. Since
+<rh-m>|a_vq_v^{-s}|\le q_v^{-s}\le\frac12</rh-m> for <rh-m>s\ge2</rh-m>, taking real parts of
+<rh-m>\log E(s)=-\sum_v\log(1-a_vq_v^{-s})</rh-m> gives
+<rh-d>\bigl|\log|E(s)|\bigr|\le 2\sum_v q_v^{-s}
+\le 2\cdot 2^{2-\sigma}\sum_v q_v^{-2}
+\le 2[K:\Q]\,2^{2-\sigma}\sum_{p\text{ prime}}p^{-2}
+\le 2[K:\Q]\,2^{2-\sigma},</rh-d>
+since at most <rh-m>[K:\Q]</rh-m> places lie above each prime <rh-m>p</rh-m> and
+<rh-m>\sum_p p^{-2}&lt;\sum_{m\ge2}m^{-2}=\frac{\pi^2}{6}-1&lt;1</rh-m>.
+(b) Since <rh-m>n&lt;p^K</rh-m>, the base-<rh-m>p</rh-m> expansion of <rh-m>n</rh-m> has at most <rh-m>K</rh-m> digits in
+<rh-m>[0,p-1]</rh-m>, so <rh-m>0\le s_p(n)\le K(p-1)</rh-m>; dividing by <rh-m>p-1</rh-m> yields the interval.
+(c) If <rh-m>a=1</rh-m>, both sides equal <rh-m>\infty</rh-m>. Assume <rh-m>a&gt;1</rh-m> and <rh-m>a\equiv1\pmod4</rh-m>.
+When <rh-m>v_2(m)=0</rh-m> (<rh-m>m</rh-m> odd), <rh-m>a^m-1=(a-1)\sum_{j=0}^{m-1}a^j</rh-m> with
+<rh-m>\sum_{j=0}^{m-1}a^j\equiv m\equiv1\pmod2</rh-m>, so
+<rh-m>v_2(a^m-1)=v_2(a-1)=v_2(a-1)+v_2(m)</rh-m>. Inducting on <rh-m>v_2(m)</rh-m>, for <rh-m>m=2m'</rh-m> we
+have <rh-m>a^2\equiv1\pmod4</rh-m> and <rh-m>a+1\equiv2\pmod4</rh-m>, hence
+<rh-m>v_2(a^2-1)=v_2(a-1)+v_2(a+1)=v_2(a-1)+1</rh-m>, and the induction hypothesis on
+<rh-m>(a^2,m')</rh-m> yields <rh-m>v_2(a^m-1)=v_2(a^2-1)+v_2(m')=v_2(a-1)+v_2(m)</rh-m>. For the first
+consequence, suppose <rh-m>x\in\Z_2^\times</rh-m> satisfies <rh-m>x\equiv1\pmod4</rh-m>, <rh-m>x^{2^t}=1</rh-m>
+(<rh-m>t\ge0</rh-m>), and <rh-m>x\neq1</rh-m>; then <rh-m>k:=v_2(x-1)\ge2</rh-m> is finite. Choosing an integer
+<rh-m>a&gt;1</rh-m> with <rh-m>a\equiv x\pmod{2^{k+t+1}}</rh-m> gives <rh-m>a\equiv1\pmod4</rh-m>, <rh-m>v_2(a-1)=k</rh-m>, and
+<rh-m>a^{2^t}\equiv1\pmod{2^{k+t+1}}</rh-m>, contradicting <rh-m>v_2(a^{2^t}-1)=k+t</rh-m>. For the
+quotient order (<rh-m>e\ge2</rh-m>, <rh-m>r\ge0</rh-m>), every element of <rh-m>1+2^e\Z_2</rh-m> has the form
+<rh-m>1+2^e y</rh-m> (<rh-m>y\in\Z_2</rh-m>), and since <rh-m>1+2^e y'\in\Z_2^\times</rh-m>,
+<rh-m>(1+2^e y)(1+2^e y')^{-1}\in 1+2^{e+r}\Z_2\iff 2^e(y-y')\in 2^{e+r}\Z_2\iff y\equiv y'\pmod{2^r}</rh-m>;
+thus <rh-m>1+2^e y\mapsto y\bmod 2^r</rh-m> is a bijection
+<rh-m>(1+2^e\Z_2)/(1+2^{e+r}\Z_2)\xrightarrow{\sim}\Z/2^r\Z</rh-m> of cardinality <rh-m>2^r</rh-m>.</p>
+<p>(d) From the ultrametric absolute value <rh-m>|\cdot|_\ell</rh-m> on <rh-m>\Qlb</rh-m> (normalised by
+<rh-m>|\ell|_\ell=\ell^{-1}</rh-m>; cf. [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Neu99">Neu99</a>, Ch. II]), we have <rh-m>v_\ell(\ell)=1</rh-m>;
+for <rh-m>x,y\in\cO_{\Qlb}</rh-m>, if <rh-m>x=0</rh-m> then <rh-m>x\mid y\iff y=0\iff\infty\le v_\ell(y)</rh-m>,
+while if <rh-m>x\neq0</rh-m> then <rh-m>x\mid y</rh-m> in
+<rh-m>\cO_{\Qlb}\iff |y/x|_\ell\le1\iff v_\ell(x)\le v_\ell(y)</rh-m>. For the valuation
+ring <rh-m>O=\cO_L</rh-m> of a finite extension <rh-m>L/\Q_\ell</rh-m> with uniformiser <rh-m>\varpi_O</rh-m>,
+we have <rh-m>0&lt;|\varpi_O|_\ell&lt;1</rh-m> (hence <rh-m>v_\ell(\varpi_O)&gt;0</rh-m>): for <rh-m>x=0</rh-m>,
+<rh-m>\ell_O(v_O(0))=\ell_O(\infty)=\infty=v_\ell(0)</rh-m>, while every
+<rh-m>x\in O\setminus\{0\}</rh-m> factors as <rh-m>x=u\varpi_O^k</rh-m> with <rh-m>u\in O^\times</rh-m>
+(<rh-m>|u|_\ell=1</rh-m>, <rh-m>v_\ell(u)=0</rh-m>) and <rh-m>k=v_O(x)\in\N</rh-m>, giving
+<rh-m>v_\ell(x)=k\,v_\ell(\varpi_O)=\ell_O(v_O(x))</rh-m>.
+For <rh-m>\rho&gt;0</rh-m>, ultrametricity <rh-m>g_\rho(P+Q)\le\max(g_\rho(P),g_\rho(Q))</rh-m> is
+immediate coefficientwise. For multiplicativity, if <rh-m>P=0</rh-m> or <rh-m>Q=0</rh-m> both sides
+vanish; otherwise write <rh-m>P=\sum_i a_i X^i</rh-m>, <rh-m>Q=\sum_j b_j X^j</rh-m>, and
+<rh-m>PQ=\sum_k d_k X^k</rh-m> (<rh-m>d_k=\sum_{i+j=k}a_ib_j</rh-m>). By the ultrametric triangle
+inequality, <rh-m>|d_k|_\ell\rho^k\le\max_{i+j=k}(|a_i|_\ell\rho^i)(|b_j|_\ell\rho^j)\le g_\rho(P)g_\rho(Q)</rh-m>,
+so <rh-m>g_\rho(PQ)\le g_\rho(P)g_\rho(Q)</rh-m>. Conversely, let <rh-m>i_0</rh-m> (resp. <rh-m>j_0</rh-m>) be
+the least index attaining <rh-m>|a_{i_0}|_\ell\rho^{i_0}=g_\rho(P)</rh-m>
+(resp. <rh-m>|b_{j_0}|_\ell\rho^{j_0}=g_\rho(Q)</rh-m>). Every pair <rh-m>(i,j)\neq(i_0,j_0)</rh-m>
+with <rh-m>i+j=i_0+j_0</rh-m> has <rh-m>i&lt;i_0</rh-m> or <rh-m>j&lt;j_0</rh-m>, hence
+<rh-m>|a_ib_j|_\ell\rho^{i_0+j_0}&lt;|a_{i_0}b_{j_0}|_\ell\rho^{i_0+j_0}=g_\rho(P)g_\rho(Q)</rh-m>;
+the strict ultrametric triangle inequality therefore forces
+<rh-m>|d_{i_0+j_0}|_\ell\rho^{i_0+j_0}=g_\rho(P)g_\rho(Q)</rh-m>, giving
+<rh-m>g_\rho(PQ)=g_\rho(P)g_\rho(Q)</rh-m>.
+Finally, for <rh-m>r\ge1</rh-m> and a primitive <rh-m>\ell^r</rh-m>-th root of unity <rh-m>\zeta\in\Qlb</rh-m>,
+the <rh-m>\ell^r</rh-m>-th cyclotomic polynomial is
+<rh-m>\Phi_{\ell^r}(X)=(X^{\ell^r}-1)/(X^{\ell^{r-1}}-1)=\sum_{j=0}^{\ell-1}X^{j\ell^{r-1}}
+=\prod_{1\le a&lt;\ell^r,\,\ell\nmid a}(X-\zeta^a)</rh-m>, so
+<rh-m>\ell=\Phi_{\ell^r}(1)=\prod_{1\le a&lt;\ell^r,\,\ell\nmid a}(1-\zeta^a)</rh-m>. For each
+<rh-m>a</rh-m> with <rh-m>\ell\nmid a</rh-m>, writing <rh-m>1-\zeta^a=(1-\zeta)(1+\zeta+\dots+\zeta^{a-1})</rh-m>
+gives <rh-m>|1-\zeta^a|_\ell\le|1-\zeta|_\ell</rh-m> (as <rh-m>|\zeta|_\ell=1</rh-m>); choosing
+<rh-m>b\ge1</rh-m> with <rh-m>ab\equiv1\pmod{\ell^r}</rh-m> gives <rh-m>\zeta=(\zeta^a)^b</rh-m> and the reverse
+inequality <rh-m>|1-\zeta|_\ell\le|1-\zeta^a|_\ell</rh-m>. Hence all <rh-m>\varphi(\ell^r)</rh-m>
+factors share the common norm <rh-m>|\zeta-1|_\ell</rh-m>, yielding
+<rh-m>|\zeta-1|_\ell^{\varphi(\ell^r)}=|\ell|_\ell=\ell^{-1}</rh-m> and
+<rh-m>|\zeta-1|_\ell=\ell^{-1/\varphi(\ell^r)}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

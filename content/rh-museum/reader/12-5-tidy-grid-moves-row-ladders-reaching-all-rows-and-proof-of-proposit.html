@@ -1,0 +1,397 @@
+<p><strong class="rhm-run-in">Tidy grid data, definite end chains, and crossing a square.</strong> 
+For grid nodes <rh-m>p=(z,a,b)\in\{0,1\}\times\N^2</rh-m> (<rh-m>V_{a,b}</rh-m> for <rh-m>z=0</rh-m>, <rh-m>Z_{b,a}</rh-m> for <rh-m>z=1</rh-m>;
+§<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>) and <rh-m>\vartheta\in\mathcal{T}_m</rh-m>, write <rh-m>I(p):=G_{z,a,b}</rh-m>, <rh-m>\Gamma_\vartheta(p)</rh-m>
+for the node level mod <rh-m>\fm_b:=\fm_b(\vartheta)</rh-m> of index <rh-m>\nu_\vartheta(z,a,b)</rh-m>,
+<rh-m>\mathcal{F}_{z,a,b}:=\mathcal{F}(S_{0,z,a,b},e_{-\lambda_{z,0}(a,b),\varepsilon_{z,0}(a,b)})</rh-m>,
+<rh-m>\mathcal{F}_j:=\mathcal{F}_{1,0,j}^{K(\bar\pi_g^{b_1})}</rh-m>,
+<rh-m>\iota^+_\vartheta(z,i)\colon\mathcal{F}_{z,0,m}\to\mathcal{F}_{z,0,i}</rh-m> for the scaled descent chain
+(§<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>), and <rh-m>\mathbf{d}(y),\mathbf{u}(y)</rh-m> for single-matrix descent and lift moves.
+For a bijection <rh-m>e\colon b\oplus a\simeq n</rh-m>, let <rh-m>\iota^{\mathrm{blk}}_e\colon\GL_b(R)\to\GL_n(R)</rh-m>
+embed <rh-m>g\mapsto\diag_e(g,1)</rh-m>. An <em>edge tuple</em> <rh-m>S\in\mathcal{S}_\vartheta</rh-m> assigns to
+each node pair <rh-m>e=(P,P')</rh-m> a matrix <rh-m>S_e\in M_{I(P')\times I(P)}(\cO_E/\fm_b)</rh-m>; a <em>grid datum</em>
+is <rh-m>\Lambda\in\mathcal{D}_\vartheta:=(\mathcal{S}_\vartheta\to\C)^*</rh-m>, with bind
+<rh-m>(\Lambda\triangleright(\kappa,t))(f):=\Lambda(S\mapsto\sum_{x\in X}\kappa(S,x)f(t(S,x)))</rh-m> for
+finite <rh-m>X</rh-m>, <rh-m>\kappa\colon\mathcal{S}_\vartheta\times X\to\C</rh-m>,
+<rh-m>t\colon\mathcal{S}_\vartheta\times X\to\mathcal{S}_\vartheta</rh-m>. Call <rh-m>e=(p,q)</rh-m> a <em><rh-m>\mu</rh-m>-edge</em>
+(writing <rh-m>\mu(e)\in\{0,1\}</rh-m> for its indicator) if <rh-m>(p_1=1)\leftrightarrow(p_{2,1}\ne q_{2,1})</rh-m>, with
+residue character
+<rh-m>\chi_\vartheta(p,q):=\chi_{\fm_b,\psi^{\mathrm{gr}}_\vartheta(\mu(e),\,\mathbf{1}[p_{2,1}=q_{2,1}]p_{2,2}+\mathbf{1}[p_{2,1}\ne q_{2,1}]p_{2,1})}</rh-m>.
+A family <rh-m>g=(g_p)\in\prod_p\GL_{I(p)}(\cO_E/\fm_b)</rh-m> is <em>admissible</em> if
+<rh-m>g_{(z,0,m)}\in\Gamma_\vartheta(z,0,m)</rh-m> (<rh-m>z\in\{0,1\}</rh-m>) and
+<rh-m>g_{(1,a,a)}=\iota^{\mathrm{blk}}_{\delta_a}(g_{(0,a,a)})</rh-m> (<rh-m>\forall a</rh-m>, with diagonal bijection
+<rh-m>\delta_a\colon I_0(a,a)\oplus\{\star\}\simeq I_1(a,a)</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(a));
+it acts by <rh-m>(g\cdot S)_{P,P'}:=g_{P'}^{-1}S_{P,P'}g_P</rh-m>, with character product
+<rh-m>\chi_\vartheta(g,w):=\prod_{e\in w}\chi_\vartheta(e)(\det g_{e_2}/\det g_{e_1})</rh-m>.
+Put <rh-m>T_\vartheta:=|\cO_E/\fm_b|^{(2n_m)^2}</rh-m> (bounding <rh-m>|M_{I(p)\times I(q)}(\cO_E/\fm_b)|</rh-m> for
+<rh-m>p_2,q_2\le(m,m)</rh-m>). Call <rh-m>\Lambda\in\mathcal{D}_\vartheta</rh-m> a <em>short sum of order <rh-m>n</rh-m> on <rh-m>w</rh-m></em>
+if <rh-m>\Lambda(f)=\sum_{x\in W}c_x f(s_x)</rh-m> with <rh-m>|W|\le T_\vartheta^n</rh-m>, every <rh-m>c_x\ne 0</rh-m> a root of
+unity, and <rh-m>s_x(e)</rh-m> left-invertible for every <rh-m>\mu</rh-m>-edge <rh-m>e\in w</rh-m>; <em>tidy of order <rh-m>n</rh-m> on <rh-m>w</rh-m></em>
+if also <rh-m>\Lambda(f\circ(g\cdot))=\chi_\vartheta(g,w)\Lambda(f)</rh-m> for all admissible <rh-m>g</rh-m>; and
+<em>level-tidy</em> if equivariance holds when <rh-m>g_{(z,0,i)}\in\Gamma_\vartheta(z,0,i)</rh-m> (<rh-m>z\in\{0,1\},i\le m</rh-m>).
+Short sums of order <rh-m>n</rh-m> pass under <rh-m>\triangleright(\kappa,t)</rh-m> to order <rh-m>n+k</rh-m> whenever
+<rh-m>|X|\le T_\vartheta^k</rh-m> and nonzero <rh-m>\kappa</rh-m> are roots of unity preserving left-invertibility on
+<rh-m>\mu</rh-m>-edges.</p>
+<p>Set <rh-m>v_z(a,b):=((z,a,b),(z,a,b+1))</rh-m>, <rh-m>r_z(a,b):=((z,a,b),(z,a+1,b))</rh-m>,
+<rh-m>\mathrm{leg}(z,b):=\{v_z(0,i):b\le i&lt;m\}</rh-m>, <rh-m>\mathsf{p}(z,a,b):=\{r_z(i,b):i&lt;a\}\cup\mathrm{leg}(z,b)</rh-m>,
+and <rh-m>\mathsf{p}(n):=\mathsf{p}(0,n,n)\cup\mathsf{p}(1,n,n)</rh-m>. Define the leg descent
+<rh-m>\mathbf{D}_{S,z,b}\colon\mathcal{F}_{z,0,m}\to\mathcal{F}_{z,0,b}</rh-m> composing
+<rh-m>\mathbf{d}(S_{v_z(0,i)})</rh-m> from <rh-m>(0,m)</rh-m> to <rh-m>(0,b)</rh-m>, and
+<rh-m>\mathbf{P}_{S,z,a,b}:=\mathbf{u}(S_{r_z(a-1,b)})\circ\cdots\circ\mathbf{u}(S_{r_z(0,b)})\circ\mathbf{D}_{S,z,b}</rh-m>.
+For <rh-m>j\le m</rh-m> and <rh-m>g\in G_\infty(Z_{j,j})</rh-m>, set
+<rh-m>\mathcal{B}_\vartheta(j,g)(f,F):=\int_{[V_{j,j}]}f(x)F(\mathrm{block}_{\delta_j}(x,(1,u_{\fm_b}^j))(g,1))\,dx</rh-m>
+(<rh-m>u_{\fm_b}=(\bar u/u)I</rh-m> the flip scalar for <rh-m>\fm_b</rh-m>), and for a family <rh-m>\Lambda=(\Lambda_\vartheta)</rh-m> and
+<rh-m>y=(\vartheta,\Xi,\varphi)</rh-m>, define the <em>stage-<rh-m>j</rh-m> grid period</em>
+<rh-d>\mathsf{P}(\Lambda,y,j,g)
+:=\Lambda_\vartheta\!\Big(S\mapsto\mathcal{B}_\vartheta(j,g)\big(\mathbf{P}_{S,0,j,j}(\nu_\vartheta(0,0,m)\Xi),\,\mathbf{P}_{S,1,j,j}\varphi\big)\Big).</rh-d>
+Along the definite last column <rh-m>\hat I_{z,j}:=G_{z,j,m}</rh-m> (<rh-m>j\le m</rh-m>, of rank
+<rh-m>N_j:=|\hat I_{z,j}|</rh-m>; all grid signs are <rh-m>+1</rh-m> for second index <rh-m>\ge m</rh-m>, so
+§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C3) gives archimedean multiplier <rh-m>\Delta\equiv1</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:member-kernels" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-member-kernels" title="Proposition 12.2: Weight recovery, rational automorphy, crude theta-kernel bounds, and point forms">12.2</a>(a)(iii) and Proposition <a class="rhm-ref" data-ref="prop:appB-definite-kernel" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-definite-kernel" title="Proposition B.12: Definite theta kernel and rational equivariance">B.12</a>
+give weights <rh-m>(\hat\kappa_z,\hat e_{z,j})</rh-m> matching <rh-m>-\lambda_{z,0}(j,m)</rh-m> with
+<rh-m>N_j&lt;N_{j+1}</rh-m>, <rh-m>\hat\kappa_z(\tau,h)=0</rh-m> (<rh-m>N_j&lt;h&lt;N_{j+1}</rh-m>), and the exact
+hatted lift-weight relation
+<rh-d>\hat e_{z,j+1}(\tau)=\hat e_{z,j}(\tau)-\hat\kappa_z(\tau,N_j)-\frac{t+z}{2}-\frac{s_{j+1}-s_j}{2},</rh-d>
+where <rh-m>s_j:=+1</rh-m> for <rh-m>z=1</rh-m> and <rh-m>s_j:=-((j+m)\bmod 2)</rh-m> for <rh-m>z=0</rh-m> (matching the grid
+characters <rh-m>\chi^{\mathrm{gr}}_\vartheta(z,j,\cdot)</rh-m> of weight
+<rh-m>\gamma_{z,j}(N)=\lfloor(N+1-z)/2\rfloor-w_{j+1}</rh-m> on <rh-m>(\hat I_{z,j},\hat I_{z,j+1})</rh-m>,
+with rational equivariance given by Proposition <a class="rhm-ref" data-ref="prop:member-kernels" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-member-kernels" title="Proposition 12.2: Weight recovery, rational automorphy, crude theta-kernel bounds, and point forms">12.2</a>(b) and
+Proposition <a class="rhm-ref" data-ref="prop:appB-definite-kernel" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-definite-kernel" title="Proposition B.12: Definite theta kernel and rational equivariance">B.12</a>), with <rh-m>N_j\le 2n_m</rh-m>,
+<rh-m>\mathrm{boxes}(\hat\kappa_z,N_j)\le b_1r^4</rh-m>, and <rh-m>|\hat e_{z,j}(\tau)|\le\lceil 20b\rceil</rh-m>. Set
+<rh-m>\hat K_\vartheta(z,j):=K_{\fm_b}(\Gamma_\vartheta(z,j,m))\le K(\bar\pi_g^{b_1})</rh-m>,
+let <rh-m>\hat{\mathcal{K}}_\vartheta(z,j)</rh-m> be the definite theta kernel on
+<rh-m>\Hom(I_{\hat I_{z,j}},I_{\hat I_{z,j+1}})</rh-m> with grid characters
+<rh-m>(\chi^{\mathrm{gr}}_\vartheta(z,j,\hat I_{z,j}),\chi^{\mathrm{gr}}_\vartheta(z,j,\hat I_{z,j+1}))</rh-m>,
+weight <rh-m>(\hat\kappa_z,\hat e_{z,j},\hat e_{z,j+1})</rh-m>, scale <rh-m>\mathrm{per}</rh-m>, and level <rh-m>\hat K_\vartheta(z,j)</rh-m>,
+<rh-m>\hat\Upsilon(S,z,j):=\kappa_0^{|\hat I_{z,j+1}||\hat I_{z,j}|}\mathrm{vac}(\fm_b,\mathbf{1}_{S_{r_z(j,m)}})</rh-m>,
+<rh-m>\hat{\mathbf{C}}(S,z,j,F):=\mathrm{chain}_{\hat{\mathcal{K}}}(\hat\Upsilon(S,z),j,\hat\alpha_z(F))</rh-m>
+(algebraic-form map <rh-m>\hat\alpha_z</rh-m>), and let <rh-m>\langle\cdot,\cdot\rangle_{\mathrm{br}}</rh-m>
+(<rh-m>B_{\mathrm{br}}\in M(\Z)</rh-m>) be the integral branching pairing at <rh-m>(m,m)</rh-m>
+(Propositions <a class="rhm-ref" data-ref="prop:branchpair" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-branchpair" title="Proposition 6.21: Integral branching pairing and definite period formula">6.21</a> and <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(b)(ii)). For <rh-m>y=(y_0,y_1)</rh-m> fixed by
+<rh-m>\hat K_\vartheta(z,0)</rh-m> (written <rh-m>\widehat{\mathrm{fix}}_\vartheta(y)</rh-m>), put
+<rh-m>\hat\beta_\vartheta(h):=\mathrm{block}_{\delta_m}(h,u_{\fm_b}^m)</rh-m> and
+<rh-d>\widehat{\mathsf{P}}(\Lambda,y)
+:=\Lambda\!\Big(S\mapsto\mathcal{I}_{\hat K_\vartheta(0,m)}\big(h\mapsto\langle\hat{\mathbf{C}}(S,0,m,y_0)(h),\,\hat{\mathbf{C}}(S,1,m,y_1)(\hat\beta_\vartheta(h))\rangle_{\mathrm{br}}\big)\Big).</rh-d></p><div class="rhm-statement rhm-proposition" id="prop-row-ladder" data-label="prop:row-ladder"><p class="rhm-statement-head"><strong>Proposition 12.12</strong> <span class="rhm-statement-title">(Square move, grid square law, and row ladder)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Square move:</em>
+  Let <rh-m>\Lambda\in\mathcal{D}_\vartheta</rh-m> be tidy of order <rh-m>n</rh-m> on <rh-m>w_0:=\{(p,v),(Q,U)\}\cup w</rh-m>,
+  with bijections <rh-m>\tau\colon G_{z,a,b}\xrightarrow{\sim}I(U)</rh-m>,
+  <rh-m>\sigma\colon I(p)\oplus T\xrightarrow{\sim}I(Q)</rh-m>, <rh-m>\rho\colon I(r)\oplus T\xrightarrow{\sim}I(R)</rh-m>,
+  additive character <rh-m>\psi\colon\cO_E/\fm_b\to\C^\times</rh-m>, and <rh-m>(L_i,M_i)_{i\in J}</rh-m> satisfying
+  <rh-m>\mathsf{Sq}(\chi,\varepsilon,C,L_i,M_i)</rh-m>, where
+  <rh-m>\chi=(\chi_\vartheta(p,v)\chi_\vartheta(Q,U))^{-1}</rh-m>,
+  <rh-m>\chi_\vartheta(U,R)=\chi_\vartheta(p,v)</rh-m>, <rh-m>\chi_\vartheta(v,r)=\chi_\vartheta(Q,U)</rh-m>.
+  Assume: (i) every admissible <rh-m>g</rh-m> has <rh-m>g_R=\iota^{\mathrm{blk}}_\rho(g_r)</rh-m> and stays admissible under
+  <rh-m>(g_p,g_Q)\mapsto(k,\iota^{\mathrm{blk}}_\sigma(k))</rh-m> (<rh-m>k\in\GL_p(\cO_E/\fm_b)</rh-m>); (ii) <rh-m>U\ne v</rh-m>, and
+  either <rh-m>(Q,U)</rh-m> is a <rh-m>\mu</rh-m>-edge and <rh-m>(U,R)</rh-m> is not, or <rh-m>(p,v)</rh-m> is a <rh-m>\mu</rh-m>-edge and <rh-m>(v,r)</rh-m> is not;
+  (iii) <rh-m>U,R,v,r</rh-m> have coordinates <rh-m>\le(m,m)</rh-m> avoiding <rh-m>\{p,Q\}</rh-m>, and every <rh-m>e\in w</rh-m> has
+  <rh-m>e_1\notin\{p,Q\}</rh-m>, <rh-m>e_2\notin\{p,Q,R,r\}</rh-m>.
+  Then some <rh-m>\Phi\in\mathcal{D}_\vartheta</rh-m> tidy of order <rh-m>n+2</rh-m> on <rh-m>w_1:=\{(U,R),(v,r)\}\cup w</rh-m>
+  satisfies, for every <rh-m>f\colon\mathcal{S}_\vartheta\times M_{T\times U}(\cO_E/\fm_b)\to J</rh-m>
+  depending only on <rh-m>w</rh-m>, with <rh-m>x_S=(S_{Q,U})_{\tau,\sigma}</rh-m> and <rh-m>y_S=(S_{U,R})_{\rho,\tau}</rh-m>,
+  <rh-d>\Lambda\!\Big(S\mapsto\sum_k\psi(\tr(k x_{S,\cdot,2}))M_{f(S,k)}\binom{S_{p,v}}{x_{S,\cdot,1}}\Big)
+  =C\,\Phi\!\Big(S\mapsto L_{f(S,y_{S,2,\cdot})}(S_{v,r}\mid y_{S,1,\cdot})\Big).</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Grid square law:</em>
+  For <rh-m>z\in\{0,1\}</rh-m> and <rh-m>a,b&lt;m</rh-m>, there exist <rh-m>\kappa\in\C</rh-m>, a bijection <rh-m>\sigma</rh-m>, and
+  <rh-m>c\colon\mathcal{T}_m\to\C^\times</rh-m> with <rh-m>\mathcal{C}_1(c)</rh-m> such that for all <rh-m>\vartheta</rh-m>,
+  <rh-m>F\in\mathcal{F}_{z,a,b+1}</rh-m>, and linear <rh-m>l\colon\mathcal{F}_{z,a+1,b}\to\C</rh-m>,
+  <rh-m>\mathsf{Sq}((\chi_\vartheta(v_z(a,b))\chi_\vartheta(r_z(a,b)))^{-1},\sigma,\kappa/c(\vartheta),x\mapsto l(\mathbf{d}(x_2)\mathbf{u}(x_1)F),y\mapsto l(\mathbf{u}(y_2)\mathbf{d}(y_1)F))</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Row ladder:</em>
+  For <rh-m>a\le b&lt;m</rh-m> and <rh-m>z\in\{0,1\}</rh-m>, there exist <rh-m>\kappa\in\C</rh-m> and <rh-m>c\colon\mathcal{T}_m\to\C^\times</rh-m>
+  with <rh-m>\mathcal{C}_a(c)</rh-m> such that whenever every <rh-m>e\in w</rh-m> avoids grid <rh-m>z</rh-m> or equals <rh-m>r_z(i,b)</rh-m>
+  (<rh-m>i\ge a</rh-m>), every tidy <rh-m>\Lambda</rh-m> of order <rh-m>n</rh-m> on <rh-m>w\cup\mathsf{p}(z,a,b)</rh-m> yields a tidy <rh-m>\Phi</rh-m>
+  of order <rh-m>n+2a</rh-m> on <rh-m>\{v_z(a,b)\}\cup\mathsf{p}(z,a,b+1)\cup w</rh-m> with
+  <rh-m>\Lambda(S\mapsto l(S)(\mathbf{P}_{S,z,a,b}F))=(\kappa/c(\vartheta))\Phi(S\mapsto l(S)(\mathbf{d}(S_{v_z(a,b)})\mathbf{P}_{S,z,a,b+1}F))</rh-m>
+  for all <rh-m>F\in\mathcal{F}_{z,0,m}</rh-m> and <rh-m>l</rh-m> depending only on <rh-m>w</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:row-ladder"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Since <rh-m>\cO_E/\fm_b</rh-m> is a finite product of Artinian local PIRs, Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(b)(ii)
+gives <rh-m>\delta_{\chi,\varepsilon}</rh-m> and orbit selector <rh-m>d</rh-m>. With <rh-m>y(S):=\binom{S_{p,v}}{x_{S,\cdot,1}}</rh-m>
+and <rh-m>t(S,M_1,M_2)</rh-m> agreeing with <rh-m>S</rh-m> on <rh-m>w</rh-m> and assigning <rh-m>M_1,M_2</rh-m> to <rh-m>(U,R),(v,r)</rh-m>, set
+<rh-d>G(d'):=\Lambda\triangleright\Big((S,(M_1,M_2))\mapsto d'(y(S))\delta_{\chi,\varepsilon}\big((M_2\mid(M_{1,\rho,\tau})_{1,\cdot}),y(S)\big)\psi\big(\tr((M_1 S_{Q,U})_{\rho\circ\mathrm{inr},\sigma\circ\mathrm{inr}})\big),\;t\Big).</rh-d>
+For admissible <rh-m>g</rh-m> and <rh-m>k\in\GL_p(\cO_E/\fm_b)</rh-m>, updating <rh-m>(g_p,g_Q)\mapsto(k,\iota^{\mathrm{blk}}_\sigma(k))</rh-m>
+(by (i)), using <rh-m>\Lambda</rh-m>-equivariance, and reindexing
+<rh-m>(M_1,M_2)\mapsto(g_R^{-1}M_1 g_U,g_r^{-1}M_2 g_v)</rh-m> via equivariance of <rh-m>\delta_{\chi,\varepsilon}</rh-m>
+gives <rh-m>G(d'(\diag(g_v,g_U)^{-1}(\cdot)k))(f\circ(g\cdot))=\chi_\vartheta(g,w_1)G(d')(f)</rh-m>.
+Averaging over <rh-m>k</rh-m> at <rh-m>g=1</rh-m> proves <rh-m>G(1)=G(d)</rh-m>. Taking <rh-m>\Phi:=G(1)</rh-m> gives equivariance (<rh-m>d'=1,k=1</rh-m>)
+and short-sum order <rh-m>n+2</rh-m> (via <rh-m>\Phi=G(d)</rh-m>, <rh-m>|M_{R\times U}||M_{r\times v}|\le T_\vartheta^2</rh-m>, and
+Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(b)(ii)); on each nonzero term <rh-m>S</rh-m> of <rh-m>\Lambda</rh-m>, assumption (ii)
+makes <rh-m>S_{p,v}</rh-m> or <rh-m>x_{S,\cdot,1}</rh-m> left-invertible, so
+<rh-m>M_{f(S,k)}(y(S))=C\sum_x\delta_{\chi,\varepsilon}(x,y(S))L_{f(S,k)}(x)</rh-m>, whose <rh-m>k</rh-m>-sum equals
+<rh-m>C\Phi(L_{f(S,y_{S,2,\cdot})}(S_{v,r}\mid y_{S,1,\cdot}))</rh-m>.</p>
+<p>(b) Apply Theorem <a class="rhm-ref" data-ref="thm:one-square" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#thm-one-square" title="Theorem 12.7: One-square exchange law">12.7</a> to <rh-m>(G_{z,a,b+1},G_{z,a+1,b},G_{z,a+1,b+1},G_{z,a,b})</rh-m> with
+<rh-m>e=t</rh-m> (<rh-m>|G_{z,a+1,b+1}|-|G_{z,a,b}|=2t</rh-m>) and ramified pair
+<rh-m>(\mu_{a+1}^0\mu_{b+1}^0,w_{a+1}+w_{b+1},\omega^{a+b+2},t)</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(c) at
+exponent <rh-m>b_1</rh-m> and index <rh-m>\mathbf{1}[z=1](a+1)+\mathbf{1}[z=0](b+1)\in\{1,\dots,m\}</rh-m>; <rh-m>c(\vartheta)\ne 0</rh-m>
+gives strict <rh-m>\mathcal{C}_1(c)</rh-m>).</p>
+<p>(c) Induct on <rh-m>a\le b&lt;m</rh-m>. At <rh-m>a=0</rh-m>, <rh-m>\mathbf{P}_{S,z,0,b}=\mathbf{d}(S_{v_z(0,b)})\circ\mathbf{D}_{S,z,b+1}</rh-m>
+takes <rh-m>\kappa=1,c=1,\Phi=\Lambda</rh-m>. For <rh-m>a+1\le b</rh-m>, apply the induction hypothesis at <rh-m>a</rh-m> (putting
+<rh-m>r_z(a,b)</rh-m> into <rh-m>w</rh-m>), then apply (a) (<rh-m>T=\emptyset,\psi=1</rh-m>) and (b) at <rh-m>(a,b)</rh-m> to slide the descent
+past <rh-m>r_z(a,b)</rh-m>, adding <rh-m>2</rh-m> to the tidy order and <rh-m>1</rh-m> to the cost.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">First-column periods, definite end periods, and reaching all rows.</strong></p><div class="rhm-statement rhm-proposition" id="prop-firstcol-reached" data-label="prop:firstcol-reached"><p class="rhm-statement-head"><strong>Proposition 12.13</strong> <span class="rhm-statement-title">(First-column tidy periods, end-period bounds, and reaching all rows)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Stage-<rh-m>0</rh-m> tidy period:</em>
+  (i) For each <rh-m>j</rh-m>, <rh-m>N_j(0,\vartheta)=C_j\nu_\vartheta(0,0,j)</rh-m> (<rh-m>C_j\in\C</rh-m> independent of <rh-m>\vartheta</rh-m>).
+  (ii) For each <rh-m>g\in G_\infty(Z_{0,0})</rh-m>, there is a <rh-m>\C</rh-m>-linear map
+  <rh-m>r_g\colon\mathcal{F}_0\to\mathcal{P}(Y_0)</rh-m> (independent of <rh-m>\vartheta</rh-m>) with
+  <rh-m>\langle y,r_g\varphi\rangle_{\mathrm{Pet}}=\mathcal{B}_\vartheta(0,g)(\bar y,\varphi)</rh-m> for all
+  <rh-m>\varphi\in\mathcal{F}_0</rh-m>, <rh-m>\vartheta\in\mathcal{T}_m</rh-m>, and <rh-m>y</rh-m> of principal level
+  <rh-m>M\cup Q(\vartheta)</rh-m>.
+  (iii) There exist <rh-m>C\in\C</rh-m> and a family <rh-m>\Lambda=(\Lambda_\vartheta)</rh-m> tidy of order <rh-m>4m</rh-m> on
+  <rh-m>\mathsf{p}(0)</rh-m> with
+  <rh-m>N_m(0,\vartheta)\mathcal{B}_\vartheta(0,g)(\iota^+_\vartheta(0,0)\Xi,\iota^+_1(1,0)\varphi)
+  =C\,\mathsf{P}(\Lambda,(\vartheta,\Xi,\varphi),0,g)</rh-m> (<rh-m>\forall\vartheta,g,\Xi,\varphi</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Terminal period:</em>
+  (i) For any family <rh-m>\Lambda</rh-m> and <rh-m>g\in G_\infty(Z_{m,m})</rh-m>, some <rh-m>\beta\in\C</rh-m> satisfies
+  <rh-m>\mathsf{P}(\Lambda,(\vartheta,\Xi,\varphi),m,g)=\beta\,\widehat{\mathsf{P}}(\Lambda_\vartheta,(\Xi,\varphi))</rh-m>
+  (<rh-m>\forall\vartheta,\Xi,\varphi</rh-m>).
+  (ii) If <rh-m>\Lambda\in\mathcal{D}_\vartheta</rh-m> is tidy of order <rh-m>n</rh-m> on <rh-m>\mathsf{p}(m)</rh-m>,
+  <rh-m>\widehat{\mathrm{fix}}_\vartheta(y)</rh-m> holds (<rh-m>y=(y_0,y_1)</rh-m>), <rh-m>F</rh-m> is a normed field with
+  <rh-m>\sigma\colon\C\to F</rh-m>, <rh-m>M\in\C</rh-m>, <rh-m>R\in\R</rh-m>, and predicates <rh-m>S_{z,j}(g,v)</rh-m> hold for
+  <rh-m>\hat\alpha_z(y_z)(g)</rh-m> at <rh-m>j=0</rh-m>, are preserved by <rh-m>\hat{\mathcal{K}}_\vartheta(z,j)</rh-m> on
+  <rh-m>\hat\Upsilon(x,z,j)</rh-m>, and satisfy <rh-m>|\sigma(M\langle v',v\rangle_{\mathrm{br}})|_F\le R</rh-m> when
+  <rh-m>S_{0,m}(g,v')</rh-m> and <rh-m>S_{1,m}(\hat\beta_\vartheta(g),v)</rh-m> hold, then <rh-m>\widehat{\mathsf{P}}(\Lambda,y)</rh-m>
+  is a sum of <rh-m>N\prod_{z\in\{0,1\}}\prod_{j=0}^{m-1+\mathbf{1}[z=0]}|\mathrm{Cl}(\hat K_\vartheta(z,j))|</rh-m>
+  terms <rh-m>a\in\C</rh-m> (<rh-m>N\le T_\vartheta^n</rh-m>) each with <rh-m>|\sigma(Ma)|_F\le R</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Surjectivity and reaching all rows:</em>
+  (i) For all <rh-m>z,\vartheta</rh-m>, <rh-m>i\le m</rh-m>, and <rh-m>y,\varphi</rh-m>,
+  <rh-m>\int\iota^+_\vartheta(z,i)\varphi\cdot W_{\vartheta,0,i}(y)=\int\iota^+_\vartheta(z,0)\varphi\cdot y</rh-m>,
+  and for <rh-m>i\ge 1</rh-m> both <rh-m>\iota^+_\vartheta(z,i-1)\varphi</rh-m> and <rh-m>W_{\vartheta,0,i}(y)</rh-m> have principal
+  level <rh-m>\fm_z(\vartheta)</rh-m>; hence <rh-m>\iota^+_1(1,0)\colon\mathcal{F}_m\twoheadrightarrow\mathcal{F}_0</rh-m>
+  is surjective.
+  (ii) Some <rh-m>g\in G_\infty(Z_{0,0})</rh-m> ensures that every <rh-m>y\in\mathcal{P}(Y_0)</rh-m> orthogonal to
+  <rh-m>x\mapsto\varphi((x\oplus 1)(g,1))</rh-m> (<rh-m>\forall\varphi\in\mathcal{F}_0</rh-m>) vanishes.</p></div></li></ul></div></div><p class="rhm-inwords"><em>In words.</em> Stage-<rh-m>0</rh-m> row periods rewrite as tidy order-<rh-m>4m</rh-m> stage-<rh-m>0</rh-m> periods, while terminal stage-<rh-m>m</rh-m> periods reduce to definite end periods <rh-m>\widehat{\mathsf{P}}</rh-m> with explicit bounded term sums; moreover, surjectivity of <rh-m>\iota^+_1(1,0)</rh-m> together with the Cusp Lemma guarantees that translated stage-<rh-m>0</rh-m> forms reach all of <rh-m>\mathcal{P}(Y_0)</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Lem. <a class="rhm-ref" data-ref="lem:crude-climb" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#lem-crude-climb" title="Lemma 12.14: Grid climbing and end-period arithmetic">12.14</a>, Prop. <a class="rhm-ref" data-ref="prop:crude" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude" title="Proposition 12.15: Crude rows">12.15</a>.</p><div class="rhm-proof" data-proves="prop:firstcol-reached"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) Since <rh-m>\fm_b=M^{b_1}Q</rh-m> and <rh-m>\fm_0(\vartheta)=MQ</rh-m> share the same primes, <rh-m>\pi_{0,\vartheta}</rh-m>
+is a surjective local homomorphism, so invertibility over <rh-m>\cO_E/\fm_b</rh-m> matches invertibility mod
+<rh-m>MQ</rh-m>, giving <rh-m>|\GL_{Y_j}(\cO_E/MQ)|/|\GL_{Y_j}(\cO_E/\fm_b)|=(|\cO_E/M|/|\cO_E/M^{b_1}|)^{|Y_j|^2}</rh-m>.
+(ii) Since <rh-m>\mathcal{P}(Y_0)</rh-m> is finite-dimensional (Proposition <a class="rhm-ref" data-ref="prop:good-idem" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-good-idem" title="Proposition 11.18: Spaces Y_j, cusp-kernel finite-dimensionality, and properties of e_0">11.18</a>(a)(iii)),
+let <rh-m>r_g\varphi\in\mathcal{P}(Y_0)</rh-m> be the Petersson adjoint of
+<rh-m>y\mapsto\overline{\mathcal{B}_1(0,g)(\bar y,\varphi)}</rh-m>. Averaging over <rh-m>u\in K_{\mathrm{ch}}</rh-m>
+(which fixes <rh-m>r_g\varphi</rh-m>) replaces <rh-m>y</rh-m> by its <rh-m>K_{\mathrm{ch}}</rh-m>-mean; choosing <rh-m>v\in K_0(Y_0)</rh-m>
+supported on <rh-m>M</rh-m> with <rh-m>v\equiv u^{-1}\pmod{\bar\pi_g^{b_1}}</rh-m> makes <rh-m>uv\in K(\bar\pi_g^{b_1})</rh-m> fix
+<rh-m>\varphi</rh-m> while <rh-m>v\in K_{\mathrm{ch}}\cap G_f^{\mathrm{triv}}(Q(\vartheta))</rh-m> fixes <rh-m>y</rh-m>, so the
+integrand is constant and equals <rh-m>\mathcal{B}_\vartheta(0,g)(\bar y,\varphi)</rh-m>.
+(iii) Downward induction on <rh-m>b=m,\dots,0</rh-m> builds level-tidy <rh-m>\Phi_\vartheta</rh-m> of order <rh-m>2(m-b)</rh-m> on
+<rh-m>\mathrm{leg}(0,b)\cup\mathrm{leg}(1,b)</rh-m> matching <rh-m>B(\iota^+_\vartheta(0,b)\Xi,\iota^+_1(1,b)\varphi)</rh-m>
+to <rh-m>(\prod_{i=b}^{m-1}N_i(0,\vartheta)N_i(1,\vartheta))\Phi_\vartheta(S\mapsto B(\mathbf{D}_{S,0,b}\Xi,\mathbf{D}_{S,1,b}\varphi))</rh-m>
+(pulling back <rh-m>\mathbf{1}_{1_{\mathrm{inl}}}\bmod\fm_z</rh-m> along <rh-m>\pi_{z,\vartheta}</rh-m> <a class="rhm-lib" data-ref="lib:B31.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-3" title="(B31.3): New">(B31.3)</a> and
+checking left-invertibility via locality of <rh-m>\pi_{0,\vartheta}</rh-m>). At <rh-m>b=0</rh-m>, binding <rh-m>\Phi_\vartheta</rh-m>
+over <rh-m>\prod_{z,i&lt;m}\GL_{I(z,0,i)}(\cO_E/\fm_b)/\Gamma_\vartheta(z,0,i)</rh-m> (slaving <rh-m>(1,0,0)</rh-m> to
+<rh-m>(0,0,0)</rh-m> via <rh-m>\delta_0</rh-m>, weights <rh-m>\chi_\vartheta(t_x,\mathsf{p}(0))</rh-m>) gives tidy
+<rh-m>\Lambda_\vartheta</rh-m> of order <rh-m>4m</rh-m> on <rh-m>\mathsf{p}(0)</rh-m>, multiplying by
+<rh-m>\prod_{z,i&lt;m}\nu_\vartheta(z,0,i)</rh-m> (<rh-m>z=1</rh-m> is <rh-m>\vartheta</rh-m>-free; <rh-m>z=0</rh-m> matches <rh-m>N_i(0,\vartheta)</rh-m>
+by (i)).</p>
+<p>(b)(i) Inducting on <rh-m>j=0,\dots,m</rh-m> via the definite automorphic-to-algebraic lift comparison
+(Proposition <a class="rhm-ref" data-ref="prop:appB-definite-kernel" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-definite-kernel" title="Proposition B.12: Definite theta kernel and rational equivariance">B.12</a>(c)(2), <a class="rhm-lib" data-ref="lib:B31.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-5" title="(B31.5): New">(B31.5)</a>, scaling each step by
+<rh-m>\beta_j/[K_0(\hat I_{z,j}):\hat K_\vartheta(z,j)]</rh-m>) writes
+<rh-m>\mathbf{P}_{S,z,j,m}F</rh-m> as a multiple (sole <rh-m>\vartheta</rh-m>-factor <rh-m>\nu_\vartheta(z,j,m)/\nu_\vartheta(z,0,m)</rh-m>)
+of <rh-m>\mathrm{alg}(\hat{\mathbf{C}}(S,z,j,F))</rh-m>; Proposition <a class="rhm-ref" data-ref="prop:branchpair" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-branchpair" title="Proposition 6.21: Integral branching pairing and definite period formula">6.21</a>(b) at <rh-m>K=\hat K_\vartheta(0,m)</rh-m>
+(whose index <rh-m>[K_0(\hat I_{0,m}):\hat K_\vartheta(0,m)]=\nu_\vartheta(0,m,m)</rh-m> cancels the numerator
+<rh-m>\nu_\vartheta(0,m,m)</rh-m>, while <rh-m>\nu_\vartheta(0,0,m)</rh-m> cancels its own denominator) converts
+<rh-m>\mathcal{B}_\vartheta(m,g)</rh-m> to <rh-m>\widehat{\mathsf{P}}(\Lambda_\vartheta,(\Xi,\varphi))</rh-m> (all remaining
+<rh-m>\nu_\vartheta</rh-m> factors at <rh-m>z=1</rh-m> or <rh-m>a\ne 0</rh-m> are <rh-m>\vartheta</rh-m>-free, §<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>).
+(ii) Tidiness of <rh-m>\Lambda</rh-m> gives joint invariance of the <rh-m>z=0,1</rh-m> chains under
+<rh-m>\hat K_\vartheta(z,j)\le K(\bar\pi_g^{b_1})\le K_{\mathrm{ch}}</rh-m> (trivial stabilisers,
+Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)); expanding <rh-m>\Lambda</rh-m> into <rh-m>N\le T_\vartheta^n</rh-m> root-of-unity
+terms and decomposing the class integral and chain sums twice yields the representation.</p>
+<p>(c)(i) Adjointness and level invariance follow by induction on <rh-m>i</rh-m>. Since <rh-m>\mathcal{F}_0</rh-m> is
+finite-dimensional (Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(iii), via
+Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(b)(i)), if <rh-m>z\in\mathcal{F}_0</rh-m> is orthogonal to
+<rh-m>\iota^+_1(1,0)(\mathcal{F}_m)</rh-m>, then <rh-m>y:=\bar z\in B_1</rh-m> gives <rh-m>U:=W_{1,0,m}(y)</rh-m> of level
+<rh-m>\fm_1(1)=M^{b_1}</rh-m> with <rh-m>\overline{U}\in\mathcal{F}_m</rh-m> and
+<rh-m>\|U\|^2=\int\overline{U}\cdot U=\int\iota^+_1(1,0)(\overline{U})\cdot\bar z=\langle z,\iota^+_1(1,0)(\overline{U})\rangle=0</rh-m>,
+forcing <rh-m>y=0</rh-m> by Theorem <a class="rhm-ref" data-ref="thm:tri-chains" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#thm-tri-chains" title="Theorem 12.11: Grid triangles and injectivity/norms of ι_ϑ">12.11</a>(b) and Proposition <a class="rhm-ref" data-ref="prop:tri-norms" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#prop-tri-norms" title="Proposition 12.9: Injectivity and Gram determinant of weighted chains in a triangle">12.9</a>(b).</p>
+<p>(c)(ii) Put <rh-m>A:=r^4</rh-m>, <rh-m>L:=\lceil 20b\rceil</rh-m>, <rh-m>\beta:=g^{\lceil x\rceil/2}</rh-m>,
+<rh-m>M_{\mathrm{cut}}:=\beta^{20A(f+1)}</rh-m>, <rh-m>N:=20(2r+1)^2</rh-m>, and <rh-m>C_{\mathrm{cusp}}:=8fr\,\mathrm{rd}_E+48r^6f^2h_2+1</rh-m>.
+By §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>, <rh-m>8(r+1)^2&lt;r^4</rh-m>,
+<rh-m>20(2r+1)^2&lt;r^4</rh-m>, <rh-m>2f(r+1)+2\le r^4</rh-m>, <rh-m>gC_{\mathrm{cusp}}^2\le\beta</rh-m>, <rh-m>2000(r+L+1)^6\le\beta</rh-m>,
+<rh-m>f\le\beta</rh-m>, and <rh-m>M_{\mathrm{cut}}^{3r+2}\le g^{b_1/2}=|\Phi_w(\bar\pi_g^{b_1})|</rh-m>. At each
+<rh-m>w\in\Phi</rh-m>, set <rh-m>l_w:=\lambda_{Y_0,w}</rh-m>, <rh-m>p_w:=\lambda_{1,0}(0,0)_w</rh-m>, and <rh-m>l'_w:=-p_w</rh-m> (the cusp-kernel
+parameter of <rh-m>\mathcal{F}_0</rh-m>); Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(c) gives steepness of <rh-m>l_w</rh-m> and
+<rh-m>p_w</rh-m> (<rh-m>\le 2b</rh-m>), so Proposition <a class="rhm-ref" data-ref="prop:ds-restrict" href="/riemann-hypothesis/reader/8-4-deep-level-poincar-periods-and-restriction-matrices#prop-ds-restrict" title="Proposition 8.6: Restriction matrix">8.6</a> yields
+<rh-m>\omega_w\in\U(Z_{0,0,w})</rh-m> with <rh-m>\|\omega_w\|_{\mathrm{op}}^2\le((r+1)^2(12b)^{2m+1})^2\le\beta</rh-m>
+making <rh-m>(l_w,l'_w,j_w,e_+|_X,w_0(w),e,0)</rh-m> a two-factor setting, and Theorem <a class="rhm-ref" data-ref="thm:ds-laplace" href="/riemann-hypothesis/reader/8-3-two-factor-settings-and-laplace-s-method#thm-ds-laplace" title="Theorem 8.4: Laplace’s method">8.4</a> (<rh-m>h=r^7\ge C_4((2r+1)^2\log\beta)^3</rh-m>) gives
+<rh-d>\Vol\{r_0\in\U(Y_{0,w}):\|r_0-1\|_{\mathrm{op}}\le 1\}
+\le\beta^N\Big|\int_{\U(Y_{0,w})}\psi_{l_w}(r_0)\overline{\psi_{l'_w}(\omega_w^{-1}(r_0\oplus 1)\omega_w)}\,dr_0\Big|.</rh-d>
+Take <rh-m>g:=(\omega_w)_w\in G_\infty(Z_{0,0})</rh-m>, let <rh-m>y\in\mathcal{P}(Y_0)</rh-m> be orthogonal to
+<rh-m>x\mapsto\varphi((x\oplus 1)(g,1))</rh-m> (<rh-m>\forall\varphi\in\mathcal{F}_0</rh-m>), and put <rh-m>S:=\sup|y|&lt;\infty</rh-m>.
+For <rh-m>x\in\U(Y_0)(\A_E)</rh-m>, let <rh-m>L_x:=\{v\in Y_0(E):(x^{-1}v)_f\in\Ohat_E^r\}</rh-m> be the moved lattice
+equipped with the moved majorant norm <rh-m>\|v\|_x:=(\sum_{w\in\infty_E}\|x_w^{-1}v\|^2)^{1/2}</rh-m> and
+first successive minimum <rh-m>\lambda_1(x):=\min_{0\ne v\in L_x}\|v\|_x</rh-m> (matching
+Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)), and compare <rh-m>\lambda_1(x)</rh-m> with <rh-m>\tau_0:=\rho^{-r}</rh-m>
+where <rh-m>\rho:=gC_{\mathrm{cusp}}^2M_{\mathrm{cut}}^2</rh-m>:
+<em>Case 1 (<rh-m>\lambda_1(x)&lt;\tau_0</rh-m>):</em> Let <rh-m>N'\ge1</rh-m> be the least positive integer in <rh-m>\mathfrak{d}_E</rh-m>;
+as <rh-m>E=K(\zeta_{N_1})</rh-m>, <rh-m>N'\mid 4dN_1\le 4c_Px^{12}\le r^3</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>). Since
+<rh-m>C_{\mathrm{cusp}}\ge 48r^6f^2h_2=48r^{14}f^2</rh-m>, we have
+<rh-m>C_{\mathrm{cusp}}^2\ge 2304r^{28}f^4\ge 80N'^2f^4r^4</rh-m>, so
+<rh-m>\rho\ge\max(8f^2N'r,80N'^2f^4r^4g)</rh-m> and the thin-part displacement bound of the Cusp Lemma
+(Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(i)–(ii) / <a class="rhm-lib" data-ref="lib:B32.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B32-1" title="(B32.1): New">(B32.1)</a>, with <rh-m>n=r,\ell=g</rh-m>) satisfies
+<rh-m>\delta:=80N'^2f^4r^4g/\rho\le M_{\mathrm{cut}}^{-2}</rh-m>. Because <rh-m>y_N\equiv 0</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(i) and <rh-m>y</rh-m> is right <rh-m>K(g)</rh-m>-invariant (<rh-m>K_{\mathrm{ch}}\ge K(g)</rh-m>),
+every <rh-m>n\in N(\A_E)</rh-m> decomposes as <rh-m>n=\gamma n_\infty k</rh-m> with
+<rh-m>\|u-1\|_{\mathrm{op}}\le\delta\le M_{\mathrm{cut}}^{-2}</rh-m> for <rh-m>u:=x_\infty^{-1}n_\infty x_\infty</rh-m>,
+giving <rh-m>|y(x)|=|y(x)-y_N(x)|\le\sup_{\|u-1\|_{\mathrm{op}}\le M_{\mathrm{cut}}^{-2}}|y(x(u,1))-y(x)|</rh-m>.
+Since <rh-m>y(x(u,1))-y(x)=\int(e_l(u^{-1}r_0)-e_l(r_0))y(x(r_0,1))\,dr_0</rh-m>, we bound
+<rh-m>\|e_l(u^{-1}\cdot)-e_l\|_{L^1}</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(a)–(b) (<a class="rhm-lib" data-ref="lib:B32.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B32-2" title="(B32.2): New">(B32.2)</a>).
+At each <rh-m>w\in\Phi</rh-m>, (F1)(h) and (F2) (<rh-m>A=r^4&gt;8r^2</rh-m>, <rh-m>2000(r+L+1)^6\le\beta</rh-m>) give
+<rh-m>\|e_{l_w}\|_{L^1}\le 8\beta^{2r^2}2^A\le\beta^A</rh-m>; splitting at <rh-m>R_1:=\beta^{4(f+1)}</rh-m> via
+(F2) Lipschitz (<rh-m>|e_{l_w}(u_w^{-1}r)-e_{l_w}(r)|\le d_{l_w}\beta M_{\mathrm{cut}}^{-2}</rh-m>),
+(F2)(a) plus Schur orthogonality (<rh-m>d_{l_w}\Vol\{\|r\|_{\mathrm{op}}\le R_1\}\le 4(\beta R_1^2)^{2r^2}</rh-m>),
+and (F1)(h) at <rh-m>2A</rh-m> on <rh-m>\|r\|_{\mathrm{op}}&gt;\frac23 R_1</rh-m> (as <rh-m>\|u_w^{\pm1}\|_{\mathrm{op}}\le\frac32</rh-m>)
+gives <rh-m>\|e_{l_w}(u_w^{-1}\cdot)-e_{l_w}\|_{L^1}\le 4\beta(\beta R_1^2)^{2r^2}M_{\mathrm{cut}}^{-2}+16\beta^{2r^2}(6/R_1)^A</rh-m>.
+Telescoping over <rh-m>\Phi</rh-m> (<rh-m>f\beta^{A(f-1)}\le\beta^{Af}</rh-m>, <rh-m>2r^2&lt;A</rh-m>, <rh-m>M_{\mathrm{cut}}=\beta^{20A(f+1)}</rh-m>)
+yields <rh-m>\|e_l(u^{-1}\cdot)-e_l\|_{L^1}\le\frac14+\frac14=\frac12</rh-m>, so <rh-m>|y(x(u,1))-y(x)|\le\frac12 S</rh-m>
+and hence <rh-m>|y(x)|\le\frac12 S</rh-m>.
+<em>Case 2 (<rh-m>\lambda_1\ge\tau_0</rh-m>):</em> For each <rh-m>u\in\U(Y_0)(E_\infty)</rh-m>, set <rh-m>\alpha:=(u\oplus 1)\omega</rh-m>
+and <rh-m>\tilde x:=j(x)(\alpha,1)</rh-m> (<rh-m>j(h):=h\oplus 1</rh-m>); the reproducing kernel form
+<rh-m>k_{\tilde x}\in\mathcal{F}_0</rh-m> of Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(c)(iii) (<a class="rhm-lib" data-ref="lib:B32.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B32-3" title="(B32.3): Classical">(B32.3)</a>,
+level <rh-m>K_Z(\bar\pi_g^{b_1})</rh-m>) is orthogonal to <rh-m>y</rh-m>, and conjugating via (F1)(f) and <rh-m>\gamma\mapsto\gamma^{-1}</rh-m>
+makes <rh-m>\overline{k_{\tilde x}(j(h)(\omega,1))}</rh-m> a positive multiple of the Poincaré sum of
+Proposition <a class="rhm-ref" data-ref="prop:ds-poinc" href="/riemann-hypothesis/reader/8-4-deep-level-poincar-periods-and-restriction-matrices#prop-ds-poinc" title="Proposition 8.5: Deep-level Poincaré period">8.5</a> (<rh-m>a=\bar\pi_g^{b_1}</rh-m>, <rh-m>R=M_{\mathrm{cut}}^{3r+2}</rh-m>, <rh-m>d=M_{\mathrm{cut}}</rh-m>,
+<rh-m>d^2\le R\tau_0\le R\lambda_1</rh-m> since <rh-m>\rho\le\beta M_{\mathrm{cut}}^2</rh-m>). Hence the period vanishes,
+giving (with <rh-m>\psi_u(r_0):=\prod_w\overline{\psi_{l'_w}(\omega_w^{-1}(u_w^{-1}r_{0,w}\oplus 1)\omega_w)}</rh-m>
+and <rh-m>r_0\mapsto ur_0</rh-m>)
+<rh-m>|\int\psi_1(r_0)y(x(ur_0,1))\,dr_0|=|\int\psi_u(r_0)y(x(r_0,1))\,dr_0|\le 10L_u S/M_{\mathrm{cut}}</rh-m>,
+where <rh-m>\|\alpha_w\|_{\mathrm{op}}\le\|u_w\|_{\mathrm{op}}\|\omega_w\|_{\mathrm{op}}</rh-m> and
+<rh-m>\|\omega_w\|_{\mathrm{op}}^2\le\beta</rh-m> give
+<rh-m>L_u\le V_{\mathrm{tot}}(32\beta^2)^{Af}\prod_w\|u_w\|_{\mathrm{op}}^{2A}</rh-m>
+(<rh-m>V_{\mathrm{tot}}:=\prod_w\Vol\{\|r_0-1\|_{\mathrm{op}}\le 1\}</rh-m>). Substituting
+<rh-m>y(x(ur_0,1))=\int e_l(v)y(x(ur_0v,1))\,dv</rh-m>, setting <rh-m>s:=ur_0v</rh-m>, and applying
+Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(a)(ii)
+(<rh-m>d_{l_w}\int\psi_{l_w}(s_w^{-1}u_wr_{0,w})\overline{\psi_{l_w}(u_w)}\,du_w=\psi_{l_w}(s_w^{-1})\psi_{l_w}(r_{0,w})</rh-m>)
+yields <rh-m>\int e_l(u)y(x(ur_0,1))\,du=\psi_l(r_0)y(x)</rh-m>. Multiplying by <rh-m>\psi_1(r_0)</rh-m> and applying Fubini
+against <rh-m>e_l(u)</rh-m> gives <rh-m>|y(x)|\prod_w|I_w|\le(10S/M_{\mathrm{cut}})\int|e_l(u)|L_u\,du</rh-m> (<rh-m>I_w</rh-m> the
+<rh-m>w</rh-m>-th Laplace integral above). By (F1)(h) at <rh-m>3A</rh-m> and (F2) at <rh-m>A</rh-m>,
+<rh-m>\int d_{l_w}|\psi_{l_w}(u_w)|\|u_w\|_{\mathrm{op}}^{2A}\,du_w\le 4^A\cdot 8\beta^{2r^2}2^A</rh-m>;
+combining with the Laplace bound <rh-m>V_{\mathrm{tot}}\le\beta^{fN}\prod_w|I_w|</rh-m> (<rh-m>N,2r^2&lt;A</rh-m>) and dividing
+by <rh-m>\prod_w|I_w|&gt;0</rh-m> gives
+<rh-m>|y(x)|\le 10\beta^{fN}(8\cdot 256^A\beta^{2A+2r^2})^f M_{\mathrm{cut}}^{-1}S\le 10\beta^{5Af}M_{\mathrm{cut}}^{-1}S\le\frac12 S</rh-m>.
+Thus <rh-m>S\le\frac12 S</rh-m>, so <rh-m>y=0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Climbing the grid and proof of Proposition <a class="rhm-ref" data-ref="prop:crude" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude" title="Proposition 12.15: Crude rows">12.15</a>.</strong> 
+For <rh-m>i\le j\le m,k\in\N</rh-m>, write <rh-m>\mathrm{rt}(i,j,k)</rh-m> if some <rh-m>d\colon\mathcal{T}_m\to\C^\times</rh-m>
+with <rh-m>\mathcal{C}_k(d)</rh-m> turns every family <rh-m>\Lambda</rh-m> tidy of order <rh-m>n</rh-m> on <rh-m>\mathsf{p}(i)</rh-m> into a
+family <rh-m>\Phi</rh-m> tidy of order <rh-m>n+k</rh-m> on <rh-m>\mathsf{p}(j)</rh-m> such that whenever for every real <rh-m>g</rh-m> some
+<rh-m>\beta\in\C</rh-m> has <rh-m>\mathsf{P}(\Phi,x,j,g)=\beta T(x)</rh-m> (<rh-m>\forall x=(\vartheta,\Xi,\varphi)</rh-m>), for
+every real <rh-m>g</rh-m> some <rh-m>\beta'\in\C</rh-m> has <rh-m>\mathsf{P}(\Lambda,x,i,g)=\beta'(T(x)/d(\vartheta))</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-crude-climb" data-label="lem:crude-climb"><p class="rhm-statement-head"><strong>Lemma 12.14</strong> <span class="rhm-statement-title">(Grid climbing and end-period arithmetic)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Climbing:</em>
+  (i) There exist <rh-m>\Phi_0</rh-m> tidy of order <rh-m>4m</rh-m> on <rh-m>\mathsf{p}(0)</rh-m>, <rh-m>g\in G_\infty(Z_{0,0})</rh-m>,
+  <rh-m>\alpha\in\C</rh-m>, and a surjection <rh-m>r_{\mathrm{surj}}\colon\mathcal{F}_m\twoheadrightarrow\mathcal{P}(Y_0)</rh-m>
+  (independent of <rh-m>\vartheta</rh-m>) such that for all <rh-m>\vartheta,\Xi,\varphi</rh-m>,
+  <rh-d>[K_0(Y_m):\cJ_{\vartheta,m}]\int_{[Y_m]}\Xi(x)\big(\mathcal{L}^Y_{\vartheta,m}(r_{\mathrm{surj}}\varphi)\big)(x)\,dx
+  =\alpha\,\mathsf{P}(\Phi_0,(\vartheta,\Xi,\varphi),0,g).</rh-d>
+  (ii) <rh-m>\mathrm{rt}(j,j+1,4j+2)</rh-m> holds for <rh-m>j&lt;m</rh-m>; hence <rh-m>\mathrm{rt}(0,j,2j^2)</rh-m> for <rh-m>j\le m</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>End-period bounds:</em>
+  (i) There exists <rh-m>N\in\Z</rh-m> with <rh-m>0&lt;N\le\exp(x^{99}b^2)</rh-m> such that for every <rh-m>\vartheta\in\mathcal{T}_m</rh-m>,
+  tidy <rh-m>\Lambda\in\mathcal{D}_\vartheta</rh-m> on <rh-m>\mathsf{p}(m)</rh-m>, <rh-m>y=(y_0,y_1)</rh-m> with
+  <rh-m>\widehat{\mathrm{fix}}_\vartheta(y)</rh-m>, prime <rh-m>p\nmid N_\vartheta</rh-m>, and <rh-m>p</rh-m>-adic <rh-m>\iota</rh-m>, if
+  <rh-m>\mathrm{wg}_{\hat\kappa_z,\hat e_{z,0}}(g,\hat\alpha_z(y_z)(g))\le 1</rh-m> (<rh-m>\forall z,g</rh-m>), then
+  <rh-m>N\,\widehat{\mathsf{P}}(\Lambda,y)\in\C_\iota</rh-m>.
+  (ii) At <rh-m>\vartheta=1</rh-m>, for tidy <rh-m>\Lambda\in\mathcal{D}_1</rh-m> of order <rh-m>4m+2m^2</rh-m> on <rh-m>\mathsf{p}(m)</rh-m>,
+  <rh-m>y</rh-m> with <rh-m>\widehat{\mathrm{fix}}_1(y)</rh-m>, <rh-m>\sigma\in\Aut(\C)</rh-m>, and <rh-m>B_0,B_1\ge 0</rh-m> with
+  <rh-m>\|\sigma(\hat\alpha_z(y_z)(g))\|_W^2\le B_z</rh-m> (<rh-m>\forall z,g</rh-m>),
+  <rh-m>|\sigma(\widehat{\mathsf{P}}(\Lambda,y))|\le\exp(x^{200}b^2)\sqrt{B_0B_1}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:crude-climb"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) Combine Proposition <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>(c)(ii) (<rh-m>g</rh-m>), (a)(ii)–(iii) (<rh-m>r_g</rh-m>, tidy
+<rh-m>\Phi_0</rh-m> of order <rh-m>4m</rh-m>), and (c)(i) (surjectivity of <rh-m>\iota^+_1(1,0)</rh-m>): set
+<rh-m>r_{\mathrm{surj}}:=r_g\circ\iota^+_1(1,0)|_{\mathcal{F}_m}</rh-m>. Any <rh-m>y\in\mathcal{P}(Y_0)</rh-m>
+orthogonal to <rh-m>\im r_{\mathrm{surj}}</rh-m> is orthogonal to all <rh-m>g</rh-m>-translates of <rh-m>\mathcal{F}_0</rh-m>,
+forcing <rh-m>y=0</rh-m>. Moving <rh-m>\mathcal{L}^Y_{\vartheta,m}</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>(c)(i)
+(<rh-m>[K_0(Y_m):\cJ_{\vartheta,m}]=N_m(0,\vartheta)</rh-m>) and applying <rh-m>r_g</rh-m> and (a)(iii) gives the claim.</p>
+<p>(a)(ii) Fix <rh-m>j&lt;m</rh-m> and tidy <rh-m>\Lambda</rh-m> of order <rh-m>n</rh-m> on <rh-m>\mathsf{p}(j)</rh-m>.
+(1) Proposition <a class="rhm-ref" data-ref="prop:row-ladder" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-row-ladder" title="Proposition 12.12: Square move, grid square law, and row ladder">12.12</a>(c) (<rh-m>z=0,1</rh-m>, <rh-m>a=b=j</rh-m>) pulls both descents to column <rh-m>j</rh-m>,
+giving tidy <rh-m>\Phi_2</rh-m> of order <rh-m>n+4j</rh-m> and <rh-m>c_{1,0},c_{1,1}</rh-m> each costing <rh-m>j</rh-m> squares.
+(2) Since <rh-m>Z_{j+1,j}\cong V_{j+1,j}</rh-m> and <rh-m>Z_{j',j'}\cong V_{j',j'}\oplus\langle(-1)^{j'}\rangle</rh-m>
+(<rh-m>j'\in\{j,j+1\}</rh-m>, §<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>), line-flip (Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W3) / <a class="rhm-lib" data-ref="lib:B31.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-5" title="(B31.5): New">(B31.5)</a>,
+case <rh-m>a\times b=1\times|V_{j+1,j}|</rh-m>) flips <rh-m>\langle(-1)^j\rangle</rh-m>
+across <rh-m>(V_{j+1,j},\langle(-1)^j\rangle)</rh-m>, producing <rh-m>\psi_\vartheta</rh-m> on <rh-m>\cO_E/\fm_b</rh-m> and
+<rh-m>c_{\mathrm{fl}}\in\C^\times</rh-m> with <rh-m>|c_{\mathrm{fl}}|^2=|\cO_E/\fm_b|^{-|V_{j+1,j}|}</rh-m>
+(<rh-m>\mathcal{C}_0(c_{\mathrm{fl}}^{-1})</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(a)).
+(3) Proposition <a class="rhm-ref" data-ref="prop:row-ladder" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-row-ladder" title="Proposition 12.12: Square move, grid square law, and row ladder">12.12</a>(a) (<rh-m>T=\{\star\},\psi_\vartheta</rh-m>) with (b) at <rh-m>(j,j)</rh-m> on
+grid <rh-m>V</rh-m> (factor <rh-m>c_3</rh-m>, cost <rh-m>1</rh-m>) gives tidy <rh-m>\Phi_0</rh-m> of order <rh-m>n+4j+2</rh-m> on <rh-m>\mathsf{p}(j+1)</rh-m>.
+(4) Two seesaw period identities (Proposition <a class="rhm-ref" data-ref="prop:appB-seesaw-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-seesaw-transfer" title="Proposition B.17: Seesaw period transfer">B.17</a> / <a class="rhm-lib" data-ref="lib:B31.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-5" title="(B31.5): New">(B31.5)</a>,
+splitting Fock polynomials on <rh-m>V_{j,j}\oplus\langle(-1)^j\rangle</rh-m> and <rh-m>V_{j+1,j+1}</rh-m> and matching
+via (2)) pull proportionality back to <rh-m>\Lambda</rh-m> with <rh-m>d:=c_{1,0}c_{1,1}c_3 c_{\mathrm{fl}}^{-1}</rh-m>
+costing <rh-m>2j+1\le 4j+2</rh-m> squares.
+Composing <rh-m>i=0,\dots,j-1</rh-m> gives <rh-m>\sum(4i+2)=2j^2</rh-m>.</p>
+<p>(b)(i) Let <rh-m>L_\tau\in\Z</rh-m> be the intertwining exponents of <rh-m>B_{\mathrm{br}}</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:branchpair" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-branchpair" title="Proposition 6.21: Integral branching pairing and definite period formula">6.21</a>(a): <rh-m>|L_\tau|\le b_1r^4+\lceil 20b\rceil</rh-m>). At each stage
+<rh-m>(z,j)</rh-m> (<rh-m>j&lt;m</rh-m>), the ranks satisfy <rh-m>N_j,N_{j+1}\le 2n_m</rh-m>, <rh-m>\Nm(Q)g^{b_1}\in\fm_b</rh-m> with
+<rh-m>p\nmid\Nm(Q)</rh-m>, and <rh-m>\mathrm{boxes}(\hat\kappa_z,N_{j+1})\le b_1r^4</rh-m>; hence
+Lemma <a class="rhm-ref" data-ref="lem:crude-mod" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#lem-crude-mod" title="Lemma 12.1: Chosen ideal, residue ring size, and vacuum-datum admissibility">12.1</a>(c)(i) (at <rh-m>N_0=g^{b_1},q=\Nm(Q)</rh-m>) and the final clause of
+Proposition <a class="rhm-ref" data-ref="prop:stddata" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-stddata" title="Proposition 5.10: Standard data, transfer from theta products, and kernel gauges">5.10</a>(c) (<rh-m>d=d_P</rh-m>, <rh-m>c_0=1</rh-m>) show that the explicit single-stage
+denominator <rh-m>\nu:=g^{2fb_1(2n_m)^2}(g^{b_1}d_P)^{b_1r^4}\in\N_{&gt;0}</rh-m> satisfies
+<rh-m>\nu\,\hat\Upsilon(S,z,j)\in\mathcal{R}_{\hat{\mathcal{K}}_\vartheta(z,j)}(1,1,1)</rh-m>. Put
+<rh-m>N:=(\prod_\tau(g^{b_1}N_1)^{m|L_\tau|})\nu^{2m}</rh-m> and apply
+Proposition <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>(b)(ii) at <rh-m>\sigma=\iota</rh-m> with
+<rh-m>S_{z,j}(g,v):=(\mathrm{wg}_{\hat\kappa_z,\hat e_{z,j}}(g,\nu^jv)\le 1)</rh-m>: each kernel step preserves
+<rh-m>S</rh-m>, and at <rh-m>j=m</rh-m> Proposition <a class="rhm-ref" data-ref="prop:branchpair" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-branchpair" title="Proposition 6.21: Integral branching pairing and definite period formula">6.21</a>(a) converts the <rh-m>u_{\fm_b}^m</rh-m>-shift into
+<rh-m>\prod_\tau u_{\fm_b,\tau}^{mL_\tau}</rh-m>. Since <rh-m>\Nm(Q)g^{b_1}\in\fm_b</rh-m>,
+<rh-m>N_1\alpha_E,\alpha_E^{-1}\in\Ohat_E</rh-m>, and <rh-m>p\nmid\Nm(Q)</rh-m>, <rh-m>(g^{b_1}N_1)u_{\fm_b}^{\pm 1}</rh-m> is
+<rh-m>\iota</rh-m>-integral, so <rh-m>N\langle v',v\rangle_{\mathrm{br}}\in\C_\iota</rh-m> and
+<rh-m>N\,\widehat{\mathsf{P}}(\Lambda,y)\in\C_\iota</rh-m>, with
+<rh-m>\log N\le fm(b_1r^4+\lceil 20b\rceil)\log(g^{b_1}N_1)+2m(2fb_1(2n_m)^2\log g+b_1r^4\log(g^{b_1}d_P))\le x^{99}b^2</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>).</p>
+<p>(b)(ii) Put <rh-m>G:=\exp(x^{99}b^2)</rh-m> and apply Proposition <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>(b)(ii) (<rh-m>M=1</rh-m>)
+with <rh-m>S_{z,j}(g,v):=(\|\sigma(v)\|_W\le G^j\sqrt{B_z})</rh-m>. Each stage <rh-m>j&lt;m</rh-m> multiplies by <rh-m>\le G</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:archbound" href="/riemann-hypothesis/reader/7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds#prop-archbound" title="Proposition 7.12: Conjugate bounds for theta jets and the untwisted chain B_1^Ψ">7.12</a>(a)(ii), Lemma <a class="rhm-ref" data-ref="lem:crude-mod" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#lem-crude-mod" title="Lemma 12.1: Chosen ideal, residue ring size, and vacuum-datum admissibility">12.1</a>(c)(ii)); at <rh-m>j=m</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:branchpair" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-branchpair" title="Proposition 6.21: Integral branching pairing and definite period formula">6.21</a>(a) gives
+<rh-m>|\sigma(\langle v',v\rangle_{\mathrm{br}})|\le(b_1r^4)^{3b_1r^4}G^{2m}\sqrt{B_0B_1}</rh-m>. Since
+<rh-m>|\mathrm{Cl}(\hat K_1(z,j))|\le G</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:sizebook" href="/riemann-hypothesis/reader/7-1-column-levels-size-bookkeeping-and-allowed-losses#prop-sizebook" title="Proposition 7.2: Size bookkeeping, class counts, and sum of allowed losses">7.2</a>(c)) and
+<rh-m>T_1^{4m+2m^2}=g^{fb_1(2n_m)^2(4m+2m^2)}</rh-m>, the total factor is
+<rh-m>\le T_1^{4m+2m^2}G^{4m+1}(b_1r^4)^{3b_1r^4}\le\exp(x^{200}b^2)</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-crude" data-label="prop:crude"><p class="rhm-statement-head"><strong>Proposition 12.15</strong> <span class="rhm-statement-title">(Crude rows)</span></p><div class="rhm-statement-body"><p>There exist <rh-m>c'\colon\mathcal{T}_m\to\C^\times</rh-m> with <rh-m>\mathcal{C}_{2m^2}(c')</rh-m> — that is,
+<rh-m>\HL(4m^2tx^{999},(|c'(\theta_\iota)/c'(1)|^{-2})_\iota)</rh-m> for every fit family <rh-m>(\theta_\iota)</rh-m> —
+such that <rh-m>\mathcal{P}(Y_0)</rh-m> is spanned over <rh-m>\C</rh-m> by forms <rh-m>\psi</rh-m> whose twisted lifts
+<rh-m>(c'(\vartheta)/c'(1))\iota^{\mathrm{lv}}_\vartheta(\psi)</rh-m> (written
+<rh-m>(c'(\vartheta)/c'(1))\Theta_\vartheta(\psi)</rh-m> in §<a class="rhm-ref" data-ref="sec:spine" href="/riemann-hypothesis/reader/1-main-results-architecture-and-proof-of-grh-and-rh" title="Main results, architecture, and proof of GRH and RH">1</a>) are integral at every
+<rh-m>\ell</rh-m>-adic place <rh-m>\iota</rh-m> with <rh-m>\gcd(\ell,N_\vartheta)=1</rh-m>, and whose untwisted lifts satisfy
+<rh-m>\|\sigma((\iota_1\psi)(g))\|_W^2\le\exp(x_1^2b^2)</rh-m> (<rh-m>\forall\sigma\in\Aut(\C)</rh-m>,
+<rh-m>g\in\U(Y_m)(\A_{E,f})</rh-m>). Moreover, for every such <rh-m>\psi</rh-m>, <rh-m>|\sG|e_0</rh-m> preserves <rh-m>\iota</rh-m>-integrality
+of <rh-m>(c'(\vartheta)/c'(1))\Theta_\vartheta(\cdot)</rh-m> and gives
+<rh-m>\|\Theta_1(|\sG|e_0\psi)\|_\sigma^2\le\exp(x^{99}+x_1^2b^2)</rh-m> (<rh-m>\forall\sigma\in\Aut(\C)</rh-m>).</p></div></div><p class="rhm-inwords"><em>In words.</em> The row space <rh-m>\mathcal{P}(Y_0)</rh-m> is spanned by forms whose twisted lifts (rescaled by a single twist-dependent scalar <rh-m>c'(\vartheta)/c'(1)</rh-m> of controlled height) are integral at every prime coprime to <rh-m>N_\vartheta</rh-m> and whose untwisted lifts satisfy <rh-m>\|\sigma((\iota_1\psi)(g))\|_W^2\le\exp(x_1^2b^2)</rh-m>; applying <rh-m>|\sG|e_0</rh-m> preserves the integrality and gives the untwisted bound <rh-m>\|\Theta_1(|\sG|e_0\psi)\|_\sigma^2\le\exp(x^{99}+x_1^2b^2)</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:C" href="/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C" title="Theorem 1.9: Theorem C: integral forms are long">1.9</a>.</p><div class="rhm-proof" data-proves="prop:crude"><p class="rhm-proof-head"><em>Proof.</em></p><p>Take <rh-m>(\Phi_0,g,\alpha,r_{\mathrm{surj}})</rh-m> from Lemma <a class="rhm-ref" data-ref="lem:crude-climb" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#lem-crude-climb" title="Lemma 12.14: Grid climbing and end-period arithmetic">12.14</a>(a)(i),
+<rh-m>0&lt;N\le\exp(x^{99}b^2)</rh-m> from (b)(i), and <rh-m>c'\colon\mathcal{T}_m\to\C^\times</rh-m> (<rh-m>\mathcal{C}_{2m^2}(c')</rh-m>)
+with <rh-m>\Phi=(\Phi_\vartheta)</rh-m> tidy of order <rh-m>4m+2m^2</rh-m> on <rh-m>\mathsf{p}(m)</rh-m> from (a)(ii) at <rh-m>j=m</rh-m>.
+Combining Lemma <a class="rhm-ref" data-ref="lem:crude-climb" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#lem-crude-climb" title="Lemma 12.14: Grid climbing and end-period arithmetic">12.14</a>(a)(i)–(ii) and Proposition <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>(b)(i)
+gives <rh-m>\beta\in\C</rh-m> such that for all <rh-m>\vartheta,\Xi,\varphi</rh-m>,
+<span class="rhm-anchor" id="eq-crude-master-int"></span><rh-d>\tag{12.1}
+[K_0(Y_m):\cJ_{\vartheta,m}]\int_{[Y_m]}\Xi(x)\big(\mathcal{L}^Y_{\vartheta,m}(r_{\mathrm{surj}}\varphi)\big)(x)\,dx
+=\frac{\beta}{c'(\vartheta)}\,\widehat{\mathsf{P}}(\Phi_\vartheta,(\Xi,\varphi)).</rh-d>
+Write <rh-m>\beta=t\varepsilon_\beta</rh-m> (<rh-m>t\in\C^\times</rh-m>, <rh-m>\varepsilon_\beta\in\{0,1\}</rh-m>; in fact
+<rh-m>\beta\ne 0</rh-m> by Theorem <a class="rhm-ref" data-ref="thm:B" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B" title="Theorem 10.39: Theorem B: enough forms">10.39</a> and injectivity of <rh-m>\iota_\vartheta</rh-m>, though the proof is uniform).</p>
+<p>By the integral dual-pairing theorem for opposite Harish-Chandra parameters <a class="rhm-lib" data-ref="lib:B30.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-2" title="(B30.2): New">(B30.2)</a> applied to
+<rh-m>(\kappa_Y,e_m,\lambda_{Y_m})</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(i))
+and <rh-m>(\hat\kappa_0,\hat e_{0,0},-\lambda_{Y_m})</rh-m>, there exist integer matrices <rh-m>A,C\in M(\Z)</rh-m>
+such that: (1) <rh-m>A</rh-m> intertwines <rh-m>\rho_{\hat\kappa_0,\hat e_{0,0}}</rh-m> and
+<rh-m>\rho_{\kappa_Y,e_m}</rh-m>;
+(2) <rh-m>\mathrm{alg}_{-\lambda_{Y_m}}(\xi)(x,g)=\xi(g)\cdot A\rho(x)v^+</rh-m> (<rh-m>\forall\xi</rh-m>);
+(3) <rh-m>CA=\eta_0 I</rh-m> with <rh-m>\eta_0:=H(\hat\kappa_0,|Y_m|)\in\N_{&gt;0}</rh-m>;
+(4) for every complex vector <rh-m>v</rh-m>, some <rh-m>w</rh-m> has <rh-m>\|w\|_W=\|v\|_W</rh-m> and
+<rh-m>u\cdot Av=\langle w,u\rangle_W</rh-m> (<rh-m>\forall u</rh-m>).</p>
+<p>For <rh-m>\vartheta\in\mathcal{T}_m</rh-m>, <rh-m>x\in\U(Y_m)(\A_{E,f})</rh-m>, vector <rh-m>v</rh-m>, and <rh-m>\varphi\in\mathcal{F}_m</rh-m>,
+set <rh-m>\xi_{\vartheta,x,v}:=\delta_{\cJ_{\vartheta,m},1,x}(v)</rh-m> and
+<rh-m>\Xi_{\vartheta,x,v}:=\hat\alpha_0^{-1}(\xi_{\vartheta,x,v})</rh-m> (satisfying
+<rh-m>\widehat{\mathrm{fix}}_\vartheta(\Xi_{\vartheta,x,v},\varphi)</rh-m>). Unfolding the compact quotient
+<rh-m>[Y_m]</rh-m> at level <rh-m>\cJ_{\vartheta,m}\le K_{\mathrm{ch}}</rh-m> (trivial stabilisers,
+Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c), cancelling <rh-m>[K_0(Y_m):\cJ_{\vartheta,m}]</rh-m> via
+Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(c)(ii)) and applying Schur orthogonality on the
+compact group <rh-m>\U(Y_m)_\infty</rh-m> for the irreducible representation <rh-m>V_{\kappa_Y}</rh-m> yields the
+delta-form reproduction identity
+<rh-d>[K_0(Y_m):\cJ_{\vartheta,m}]\int_{[Y_m]}\Xi_{\vartheta,x,v}(z)\,\big(\mathcal{L}^Y_{\vartheta,m}(f)\big)(z)\,dz
+=R\,v\cdot A\big(\iota_\vartheta(f)(x)\big),
+\qquad R:=\frac{1}{\dim_\C(V_{\kappa_Y})}.</rh-d>
+With <rh-m>s:=c'(1)\eta_0 N/(t\dim_\C(V_{\kappa_Y}))\in\C^\times</rh-m> and
+<rh-m>\psi_\varphi:=s\cdot r_{\mathrm{surj}}(\varphi)\in\mathcal{P}(Y_0)</rh-m>, substituting
+<rh-m>f=\psi_\varphi</rh-m> into <a class="rhm-ref" data-ref="eq:crude-master-int" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#eq-crude-master-int" title="(12.1)">(12.1)</a> (multiplied by <rh-m>s\,c'(\vartheta)/c'(1)</rh-m> and
+using <rh-m>\beta=t\varepsilon_\beta</rh-m>, so <rh-m>s\,t/(c'(1)R)=\eta_0 N</rh-m>) yields
+<span class="rhm-anchor" id="eq-crude-delta"></span><rh-d>\tag{12.2}
+v\cdot A\Big(\frac{c'(\vartheta)}{c'(1)}\,\iota_\vartheta(\psi_\varphi)\Big)(x)
+=\eta_0\varepsilon_\beta\Big(N\,\widehat{\mathsf{P}}(\Phi_\vartheta,(\Xi_{\vartheta,x,v},\varphi))\Big).</rh-d>
+By Proposition <a class="rhm-ref" data-ref="prop:shortspan" href="/riemann-hypothesis/reader/7-2-determinant-periods-short-spanning-columns-and-chain-valuations#prop-shortspan" title="Proposition 7.4: Short spanning forms and codimension of ramified columns">7.4</a>(a) on <rh-m>\mathcal{F}_m</rh-m> at level <rh-m>K(\bar\pi_g^{b_1})\le K_{\mathrm{ch}}</rh-m>
+(trivial stabilisers, Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c); <rh-m>N_0=N_1 d\in\mathfrak{D}_{E/\Q}</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(c); <rh-m>|Z_{m,0}|f+\mathrm{boxes}\le 2b_1r^4</rh-m>; since <rh-m>f|Z_{m,0}|\le 2b_1r^4\le x^{21}b</rh-m>
+and <rh-m>N_1 d\le x^{11.1}</rh-m>, <rh-m>6N_1 d(f|Z_{m,0}|)^2\le 6x^{53.1}b^2\le b^3</rh-m> and
+<rh-m>12b_1r^4\cdot 3\log b\le 5832x^{20}b\log b\le x^{99}b^2</rh-m>, so
+<rh-m>(6N_1 d(f|Z_{m,0}|)^2)^{12b_1r^4}\le\exp(x^{99}b^2)</rh-m>, §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), <rh-m>\exp(x^{99}b^2)</rh-m>-short
+forms <rh-m>\varphi</rh-m> span <rh-m>\mathcal{F}_m</rh-m>, so <rh-m>\psi_\varphi</rh-m> span <rh-m>\mathcal{P}(Y_0)</rh-m>. Fix such <rh-m>\varphi</rh-m>:</p>
+<p><em><rh-m>\ell</rh-m>-adic integrality:</em> For prime <rh-m>\ell\nmid N_\vartheta</rh-m>, <rh-m>\ell</rh-m>-adic <rh-m>\iota</rh-m>,
+<rh-m>x\in\mathcal{U}_\ell(Y_m)</rh-m>, and coordinate <rh-m>i</rh-m>, put <rh-m>v_i:=C^{\mathsf{T}}e_i\in\Z^n</rh-m>. Since
+<rh-m>v_i\cdot Au=\eta_0 u_i</rh-m> (<rh-m>\eta_0\ne 0</rh-m>), <a class="rhm-ref" data-ref="eq:crude-delta" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#eq-crude-delta" title="(12.2)">(12.2)</a> gives
+<rh-m>((c'(\vartheta)/c'(1))\iota_\vartheta(\psi_\varphi)(x))_i=\varepsilon_\beta N\,\widehat{\mathsf{P}}(\Phi_\vartheta,(\Xi_{\vartheta,x,v_i},\varphi))</rh-m>.
+Both <rh-m>\xi_{\vartheta,x,v_i}</rh-m> <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a> and <rh-m>\varphi</rh-m> have Weyl gauge <rh-m>\le 1</rh-m>, so
+Lemma <a class="rhm-ref" data-ref="lem:crude-climb" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#lem-crude-climb" title="Lemma 12.14: Grid climbing and end-period arithmetic">12.14</a>(b)(i) gives <rh-m>N\,\widehat{\mathsf{P}}\in\C_\iota</rh-m>, hence
+<rh-m>(c'(\vartheta)/c'(1))\iota^{\mathrm{lv}}_\vartheta(\psi_\varphi)\in\mathcal{M}^{\mathrm{int}}(\iota)</rh-m>.</p>
+<p><em>Conjugate bound:</em> For <rh-m>\sigma\in\Aut(\C)</rh-m> and <rh-m>x\in\U(Y_m)(\A_{E,f})</rh-m>, put
+<rh-m>v_0:=\sigma((\iota_1\psi_\varphi)(x))</rh-m> and pick <rh-m>w</rh-m> by (4) with <rh-m>\|w\|_W=\|v_0\|_W</rh-m> and
+<rh-m>u\cdot Av_0=\langle w,u\rangle_W</rh-m>. Applying <rh-m>\sigma</rh-m> to <a class="rhm-ref" data-ref="eq:crude-delta" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#eq-crude-delta" title="(12.2)">(12.2)</a> at <rh-m>\vartheta=1</rh-m>,
+<rh-m>v=\sigma^{-1}\circ w</rh-m> gives
+<rh-m>\|v_0\|_W^2=w\cdot Av_0=\eta_0\sigma(\varepsilon_\beta)N\,\sigma(\widehat{\mathsf{P}}(\Phi_1,(\Xi_{1,x,\sigma^{-1}\circ w},\varphi)))</rh-m>.
+Trivial stabilisers at <rh-m>\cJ_{1,m}\le K_{\mathrm{ch}}</rh-m> give
+<rh-m>\|\sigma(\xi_{1,x,\sigma^{-1}\circ w}(g))\|_W^2\le\|v_0\|_W^2</rh-m> <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a>, and shortness gives
+<rh-m>\|\sigma(\varphi(g))\|_W^2\le\exp(x^{99}b^2)</rh-m>. By Lemma <a class="rhm-ref" data-ref="lem:crude-climb" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#lem-crude-climb" title="Lemma 12.14: Grid climbing and end-period arithmetic">12.14</a>(b)(ii),
+<rh-m>\eta_0=H(\hat\kappa_0,|Y_m|)\le d^{3d}\le(b_1r^4)^{3b_1r^4}</rh-m> (total box count
+<rh-m>d:=\mathrm{boxes}(\hat\kappa_0,|Y_m|)\le b_1r^4</rh-m> by §<a class="rhm-ref" data-ref="sub:crude-rows" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit" title="Tidy grid moves, row ladders, reaching all rows, and proof of Proposition 12.15">12.5</a> and
+Proposition <a class="rhm-ref" data-ref="prop:appB-weyl-green" href="/riemann-hypothesis/reader/b-4-combinatorial-algebra-fitting-bounds-lattices-weyl-modules-and-green#prop-appB-weyl-green" title="Proposition B.6: Weyl/Schur integral calculus, branching, delta forms, and Green character bounds">B.6</a>(a)(iv) / <a class="rhm-lib" data-ref="lib:B30.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-2" title="(B30.2): New">(B30.2)</a>), <rh-m>|\sigma(\varepsilon_\beta)|\le 1</rh-m>, and
+<rh-m>N\le\exp(x^{99}b^2)</rh-m>, <rh-m>\|v_0\|_W^2\le(b_1r^4)^{3b_1r^4}\exp((x^{200}+\frac32 x^{99})b^2)\|v_0\|_W</rh-m>.
+If <rh-m>\|v_0\|_W&gt;0</rh-m>, dividing and squaring gives
+<rh-m>\|v_0\|_W^2\le(b_1r^4)^{6b_1r^4}\exp((2x^{200}+3x^{99})b^2)\le\exp(x_1^2b^2)</rh-m>
+(<rh-m>6b_1r^4\log(b_1r^4)\ll x^{99}b^2</rh-m>, <rh-m>2x^{200}+4x^{99}\le x_1^2</rh-m>, §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>).</p>
+<p>Finally, Lemma <a class="rhm-ref" data-ref="lem:goodproj" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a#lem-goodproj" title="Lemma 7.13: Integrality and norm stability under |G|e_0s">7.13</a>(a)–(b) (§<a class="rhm-ref" data-ref="sub:thmA" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a" title="Proof of Theorem A">7.5</a>, <rh-m>s=1</rh-m>) yields both claims for <rh-m>|\sG|e_0\psi_\varphi</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

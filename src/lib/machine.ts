@@ -9,6 +9,9 @@ import { agency, listAgencyDocuments } from '@/lib/agency';
 import { alignment, getAlignmentSections } from '@/lib/alignment';
 import { sealedLeaky, listSealedDocuments } from '@/lib/sealed-leaky';
 import { rhChapters, rhChapterUrl, rhFinalAssemblyUrl, rhLiteratureAuditUrl, rhPublication } from '@/lib/riemann-hypothesis';
+import { rhMuseum } from '@/config/rh-museum';
+import { exhibits as museumExhibits } from '@/lib/rh-museum/exhibits';
+import museumChapters from '@/generated/rh-museum/manuscript.json';
 import { ads4Edition, newReadingEditions, readingChapterUrl } from '@/config/new-reading-editions';
 /**
  * MACHINE-READABLE ENDPOINT GENERATORS
@@ -90,6 +93,12 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
       ];
     }),
     { loc: rhPublication.route, lastmod: rhPublication.date, priority: '0.9' },
+    // The Riemann Hypothesis Museum: lobby, rooms and the chaptered reader.
+    { loc: rhMuseum.route, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.9' },
+    ...museumExhibits.map(exhibit => ({ loc: `${rhMuseum.route}/${exhibit.slug}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.8' })),
+    ...['coverage', 'axiom-math/proof-route', 'axiom-math/lean'].map(path => ({ loc: `${rhMuseum.route}/${path}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.6' })),
+    { loc: `${rhMuseum.route}/reader/references`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.4' },
+    ...museumChapters.chapters.map(chapter => ({ loc: `${rhMuseum.route}/reader/${chapter.slug}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.5' })),
     ...rhChapters.map(chapter => ({
       loc: rhChapterUrl(chapter.slug),
       lastmod: rhPublication.date,

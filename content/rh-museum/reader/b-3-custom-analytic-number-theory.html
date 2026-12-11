@@ -1,0 +1,164 @@
+<p>We prove the two analytic lemmas in (B2) invoked by
+Theorem <a class="rhm-ref" data-ref="thm:onesided" href="/riemann-hypothesis/reader/3-2-long-window-bound-and-the-one-sided-criterion#thm-onesided" title="Theorem 3.4: One-sided criterion">3.4</a>: the polar Landau lemma on <rh-m>(\beta,1)</rh-m> and the
+existence of zero-free quadratic twists for a fixed modulus <rh-m>N</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-appB-polar-landau" data-label="prop:appB-polar-landau"><p class="rhm-statement-head"><strong>Proposition B.1</strong> <span class="rhm-statement-title">(Polar Landau lemma)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E\colon\R\to\R</rh-m> be measurable, <rh-m>r\colon\C\to\C</rh-m>, <rh-m>C&gt;0</rh-m>, and <rh-m>\Phi</rh-m> meromorphic
+on <rh-m>\C</rh-m> satisfying:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(i)</span> <div class="rhm-item-body"><p><rh-m>|E(v)|\le Ce^v</rh-m> (<rh-m>v\ge0</rh-m>);</p></div></li><li><span class="rhm-item-label">(ii)</span> <div class="rhm-item-body"><p><rh-m>\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv</rh-m> (<rh-m>\re s&gt;2</rh-m>); and</p></div></li><li><span class="rhm-item-label">(iii)</span> <div class="rhm-item-body"><p>finite <rh-m>\lim_{z\to\rho}(z-\rho)\Phi(z)=r(\rho)\in\C</rh-m> exists
+  (<rh-m>\re\rho&gt;0</rh-m>; hence at most simple poles).</p></div></li></ul><p>(Polar functions of Definition <a class="rhm-ref" data-ref="def:polar" href="/riemann-hypothesis/reader/3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms#def-polar" title="Definition 3.1: Polar functions">3.1</a> satisfy (i)–(iii).) Let <rh-m>\beta&gt;0</rh-m>.
+If <rh-m>\re r(x)\ge0</rh-m> (real <rh-m>x&gt;\beta</rh-m>) and <rh-m>E(v)\le e^{(\beta-1)v}</rh-m> (<rh-m>v\ge Y</rh-m>, some
+<rh-m>Y\in\R</rh-m>), then <rh-m>r(\rho)=0</rh-m> (<rh-m>\re\rho&gt;\beta</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:appB-polar-landau"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>K:=\max(1,Ce^{2\max(Y,0)})</rh-m> and <rh-m>w(v):=Ke^{\beta v}-E(v)e^v</rh-m> on <rh-m>(0,\infty)</rh-m>.
+For <rh-m>v\ge Y</rh-m>, <rh-m>E(v)e^v\le e^{\beta v}\le Ke^{\beta v}</rh-m>; for <rh-m>0&lt;v&lt;Y</rh-m>, (i) and
+<rh-m>\beta&gt;0</rh-m> give <rh-m>E(v)e^v\le Ce^{2v}\le Ce^{2Y}\le K\le Ke^{\beta v}</rh-m>. Thus
+<rh-m>d\mu(v):=w(v)\,dv\ge0</rh-m> defines a measure on <rh-m>(0,\infty)</rh-m>. Put
+<rh-m>\Psi(s):=\frac{K}{s-\beta}-\Phi(s)</rh-m> and <rh-m>L_\mu(s):=\int_0^\infty e^{-sv}\,d\mu(v)</rh-m>;
+for <rh-m>\re s&gt;\max(2,\beta)</rh-m>, (i)–(ii) give absolute convergence and <rh-m>\Psi=L_\mu</rh-m>.</p>
+<p>Let <rh-m>S:=\{\sigma&gt;\beta:\int_0^\infty e^{-\sigma v}\,d\mu(v)&lt;\infty\}</rh-m>,
+upward-closed with <rh-m>(\max(2,\beta),\infty)\subseteq S</rh-m>; thus
+<rh-m>a:=\inf S\in[\beta,\max(2,\beta)]</rh-m> obeys <rh-m>(a,\infty)\subseteq S</rh-m>. For <rh-m>\delta&gt;0</rh-m>,
+<rh-m>a+\delta\in S</rh-m> and <rh-m>(\delta v)^k e^{-\delta v}\le k!</rh-m> give
+<rh-m>|v^k e^{-wv}|\le k!\,\delta^{-k}e^{-(a+\delta)v}\in L^1(\mu)</rh-m> on
+<rh-m>\{\re w\ge a+2\delta\}</rh-m> (<rh-m>k\ge0</rh-m>). Dominated convergence on difference quotients
+over <rh-m>[s,s+h]\subset\{\re w\ge a+2\delta\}</rh-m> shows inductively <rh-m>L_\mu</rh-m> is analytic
+on <rh-m>\{\re s&gt;a\}</rh-m> with <rh-m>L_\mu^{(k)}(s)=(-1)^k\int_0^\infty v^k e^{-sv}\,d\mu(v)</rh-m>.
+Since <rh-m>\Psi</rh-m> is meromorphic with isolated poles <rh-m>P</rh-m> and <rh-m>\Psi=L_\mu</rh-m> on
+<rh-m>\{\re s&gt;\max(2,\beta)\}</rh-m>, the identity theorem on connected
+<rh-m>\{\re s&gt;a\}\smallsetminus P</rh-m> and local boundedness of <rh-m>L_\mu</rh-m> extend <rh-m>\Psi=L_\mu</rh-m>
+and <rh-m>\Phi(s)=\frac{K}{s-\beta}-\Psi(s)</rh-m> analytically to <rh-m>\{\re s&gt;a\}</rh-m>.</p>
+<p>Suppose <rh-m>a&gt;\beta</rh-m> (so <rh-m>\beta&lt;2</rh-m>). For real <rh-m>x&gt;a</rh-m>, <rh-m>(x-a)\Psi(x)=(x-a)L_\mu(x)\ge0</rh-m>;
+letting <rh-m>x\to a^+</rh-m> via <rh-m>(x-a)\frac{K}{x-\beta}\to0</rh-m> and (iii) (<rh-m>a&gt;\beta&gt;0</rh-m>)
+gives <rh-m>-r(a)\in\R_{\ge0}</rh-m>, so <rh-m>\re r(a)\ge0</rh-m> forces <rh-m>r(a)=0</rh-m>. As <rh-m>\Phi</rh-m> is
+meromorphic and <rh-m>(z-a)\Phi(z)\to0</rh-m>, <rh-m>a</rh-m> is removable for <rh-m>\Phi</rh-m>, so <rh-m>\Psi</rh-m>
+extends analytically to <rh-m>\{\re s&gt;a\}\cup B(a,\varepsilon)</rh-m> for some
+<rh-m>\varepsilon\in(0,a-\beta)</rh-m>. Pick <rh-m>z\in(a,a+\varepsilon/2)</rh-m> and
+<rh-m>\sigma\in(z-\varepsilon/2,a)</rh-m>; then <rh-m>z\in S</rh-m>, <rh-m>\sigma\in(\beta,a)\smallsetminus S</rh-m>
+(as <rh-m>a-\varepsilon&gt;\beta</rh-m>), and <rh-m>\sigma\in B(z,\varepsilon/2)\subset B(a,\varepsilon)</rh-m>
+(triangle inequality). Since <rh-m>\Psi^{(k)}(z)=L_\mu^{(k)}(z)</rh-m> and <rh-m>z-\sigma&gt;0</rh-m>,
+Tonelli’s theorem and Taylor expansion of <rh-m>\Psi</rh-m> at <rh-m>z</rh-m> give
+<rh-d>\int_0^\infty e^{-\sigma v}\,d\mu(v)
+=\int_0^\infty\sum_{k=0}^\infty\frac{(z-\sigma)^k v^k}{k!}e^{-zv}\,d\mu(v)
+=\sum_{k=0}^\infty\frac{(\sigma-z)^k}{k!}\Psi^{(k)}(z)=\Psi(\sigma)\in[0,\infty),</rh-d>
+contradicting <rh-m>\sigma\notin S</rh-m>. Thus <rh-m>a=\beta</rh-m>, so <rh-m>\Phi</rh-m> is analytic on
+<rh-m>\{\re s&gt;\beta\}</rh-m> and (iii) gives <rh-m>r(\rho)=0</rh-m> (<rh-m>\re\rho&gt;\beta</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appB-zerofree-twist" data-label="prop:appB-zerofree-twist"><p class="rhm-statement-head"><strong>Proposition B.2</strong> <span class="rhm-statement-title">(Zero-free quadratic twists for a fixed modulus)</span></p><div class="rhm-statement-body"><p>Let <rh-m>N\ge1</rh-m>, <rh-m>\beta&gt;\frac12</rh-m>, <rh-m>y\in\R</rh-m>, and <rh-m>a\in(\Z/N\Z)^\times</rh-m> be such that
+every prime <rh-m>d\equiv a\pmod N</rh-m> satisfies <rh-m>d\equiv7\pmod8</rh-m> and <rh-m>\gcd(N,d)=1</rh-m>.
+Then there exists a prime <rh-m>d\equiv a\pmod N</rh-m> such that the uncompleted
+function <rh-m>\tilde L(s,\xi\chi_d)=(s-1)^{\mathbf{1}_{\xi\chi_d=1}}L(s,\xi\chi_d)</rh-m>
+(§<a class="rhm-ref" data-ref="sec:endgame" href="/riemann-hypothesis/reader/3-weighted-non-split-prime-sums-and-the-one-sided-criterion" title="Weighted non-split prime sums and the one-sided criterion">3</a>) satisfies <rh-m>\tilde L(s,\xi\chi_d)\neq0</rh-m> for every
+Dirichlet character <rh-m>\xi\bmod N</rh-m> and all <rh-m>s\in\C</rh-m> with <rh-m>\re s\ge\beta</rh-m> and
+<rh-m>|\operatorname{Im}s|\le y</rh-m>, where <rh-m>\chi_d(n)=(\frac{n}{d})</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:appB-zerofree-twist"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1: Gaussian theta functions and Mellin inversion.</em>
+For <rh-m>j\in\{0,1\}</rh-m>, set <rh-m>g_j(x):=x^j e^{-\pi x^2}</rh-m> (<rh-m>x\in\R</rh-m>) and
+<rh-m>\Gamma_j(s):=\frac12\Gamma_\R(s+j)=\frac12\pi^{-(s+j)/2}\Gamma(\frac{s+j}{2})</rh-m>.
+For bounded <rh-m>c\colon\N\to\C</rh-m>, put <rh-m>\theta_j(c,t):=\sum_{n\ge1}c(n)g_j(nt)</rh-m> (<rh-m>t&gt;0</rh-m>)
+and <rh-m>I_j(c,r):=\int_r^\infty|\theta_j(c,t)|t^{-1/2}\,dt</rh-m> (<rh-m>r\ge0</rh-m>). For <rh-m>x&gt;0</rh-m>,
+<rh-m>x^j\le e^x</rh-m> and <rh-m>3x-\pi x^2\le\frac{9}{4\pi}&lt;1</rh-m> give <rh-m>g_j(x)&lt;3e^{-2x}</rh-m>, so
+<rh-m>|c|\le1</rh-m> and <rh-m>e^t-e^{-t}\ge2t</rh-m> give
+<rh-m>|\theta_j(c,t)|\le\sum_{n\ge1}g_j(nt)\le\frac{3e^{-t}}{e^t-e^{-t}}\le 3t^{-1}e^{-t}</rh-m>
+(<rh-m>t&gt;0</rh-m>). For <rh-m>\re s&gt;1</rh-m>, Fubini (<rh-m>v=\pi n^2t^2</rh-m>) yields
+<rh-m>\int_0^\infty\theta_j(c,t)t^{s-1}\,dt=\Gamma_j(s)\sum_{n\ge1}c(n)n^{-s}</rh-m>.
+For primitive <rh-m>\chi\neq1\bmod q</rh-m> (<rh-m>q&gt;1</rh-m>) of parity <rh-m>(-1)^j</rh-m>,
+<rh-m>\widehat{g_j(t\cdot)}(u):=\int_\R g_j(tx)e(-xu)\,dx=(-i)^j t^{-1}g_j(u/t)</rh-m>
+(<rh-m>e(x):=e^{2\pi ix}</rh-m>); since <rh-m>\chi(0)=0</rh-m> and <rh-m>\chi(-n)g_j(-nt)=\chi(n)g_j(nt)</rh-m>,
+Poisson summation on <rh-m>y\mapsto g_j(t(b+qy))</rh-m> with
+<rh-m>\sum_{b\bmod q}\chi(b)e(kb/q)=\tau(\chi)\bar\chi(k)</rh-m> (<rh-m>|\tau(\chi)|=\sqrt q</rh-m>)
+and real <rh-m>g_j</rh-m> (so <rh-m>|\theta_j(\bar\chi,u)|=|\theta_j(\chi,u)|</rh-m>) yields
+<rh-d>\theta_j(\chi,t)=\frac{(-i)^j\tau(\chi)}{qt}\,\theta_j\bigl(\bar\chi,(qt)^{-1}\bigr),
+\qquad
+|\theta_j(\chi,t)|=\frac{1}{\sqrt q\,t}\,|\theta_j(\chi,(qt)^{-1})|.</rh-d>
+Hence <rh-m>|\theta_j(\chi,t)|\le 3\sqrt q\,e^{-1/(qt)}</rh-m>, so
+<rh-m>\int_0^\infty\theta_j(\chi,t)t^{s-1}\,dt</rh-m> converges absolutely on <rh-m>\C</rh-m> and equals
+<rh-m>\Gamma_j(s)L(s,\chi)=\frac12 q^{-(s+j)/2}\Lambda(s,\chi)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appA-dirichlet" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-dirichlet" title="Proposition A.1: Classical Dirichlet L-functions">A.1</a>(b)). Setting <rh-m>t=(qu)^{-1}</rh-m> on
+<rh-m>(0,q^{-1/2}]</rh-m> gives <rh-m>I_j(\chi,0)=2I_j(\chi,q^{-1/2})\le 2I_j(\chi,T^{-1})</rh-m>
+for <rh-m>q\le T^2</rh-m> (<rh-m>T&gt;0</rh-m>).</p>
+<p><em>Step 2: Three-lines zero criterion.</em>
+Let <rh-m>\chi\neq1</rh-m> be primitive mod <rh-m>q\le T^2</rh-m> (<rh-m>T\ge1</rh-m>) of parity <rh-m>(-1)^j</rh-m>,
+<rh-m>\eta\in(0,\frac{1}{18}]</rh-m>, <rh-m>L(s,\chi)=0</rh-m> with <rh-m>\frac12+9\eta\le\re s\le1</rh-m>, and
+<rh-m>I_j(\chi,T^{-1})+I_j(\chi\mu,T^{-1})\le T^{2\eta}</rh-m> (<rh-m>\mu</rh-m> the Möbius
+function). Put <rh-m>M_T(z):=\int_{T^{-1}}^\infty\theta_j(\chi\mu,t)t^{z-1}\,dt</rh-m>
+(entire by Step 1) and <rh-m>H(z):=\Gamma_j(z)^2-\Gamma_j(z)L(z,\chi)M_T(z)</rh-m>,
+holomorphic on <rh-m>\{\re z&gt;0\}</rh-m> since <rh-m>\Gamma_j</rh-m> is holomorphic there
+(Proposition <a class="rhm-ref" data-ref="prop:appA-dirichlet" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-dirichlet" title="Proposition A.1: Classical Dirichlet L-functions">A.1</a>(a)) and <rh-m>\Gamma_j L,M_T</rh-m> are
+entire. Set <rh-m>G:=\max_{k\in\{0,1\}}\sup_{\frac12\le\re z\le2}|\Gamma_k(z)|&lt;\infty</rh-m>
+(<rh-m>|\Gamma(w)|\le\Gamma(\re w)</rh-m>). On <rh-m>\frac12\le\re z\le2</rh-m>, <rh-m>|t^{z-1}|\le t^{-1/2}+t</rh-m>
+and Step 1 show <rh-m>\Gamma_j L,M_T</rh-m> (via <rh-m>\int|\theta_j|(t^{-1/2}+t)\,dt&lt;\infty</rh-m>)
+and thus <rh-m>H</rh-m> are bounded. On <rh-m>\re z=\frac12</rh-m>, Step 1 and <rh-m>T\ge1</rh-m> give
+<rh-m>|H(z)|\le G^2+I_j(\chi,0)I_j(\chi\mu,T^{-1})\le G^2+2T^{4\eta}\le(9+G^2)T^{4\eta}=:A</rh-m>.
+On <rh-m>\re z=2</rh-m>, <rh-m>\sum_{n\ge1}\chi(n)\mu(n)n^{-z}=L(z,\chi)^{-1}</rh-m> yields
+<rh-m>\Gamma_j(z)^2=\Gamma_j(z)L(z,\chi)\int_0^\infty\theta_j(\chi\mu,t)t^{z-1}\,dt</rh-m>,
+so <rh-m>H(z)=\Gamma_j(z)L(z,\chi)\int_0^{T^{-1}}\theta_j(\chi\mu,t)t^{z-1}\,dt</rh-m>.
+By Step 1, <rh-m>|\Gamma_j(z)L(z,\chi)|\le\int_0^\infty 3e^{-t}\,dt=3</rh-m> and
+<rh-m>|H(z)|\le 3\int_0^{T^{-1}}3e^{-t}\,dt\le 9/T\le A/T</rh-m>. Hadamard’s three-lines
+theorem on <rh-m>\frac12\le\re z\le2</rh-m> with
+<rh-m>\theta:=\frac23(\re s-\frac12)\in[6\eta,\frac13]</rh-m> and <rh-m>L(s,\chi)=0</rh-m> yields
+<span class="rhm-anchor" id="eq-appB-threelines"></span><rh-d>\tag{B.1}
+|\Gamma_j(s)|^2=|H(s)|\le A^{1-\theta}(A/T)^\theta=AT^{-\theta}
+\le (9+G^2)T^{4\eta-6\eta}=(9+G^2)T^{-2\eta}.</rh-d></p>
+<p><em>Step 3: Jacobi mean-square estimate via Pólya–Vinogradov.</em>
+Extend <rh-m>(\frac{v}{m})</rh-m> completely multiplicatively in <rh-m>m\ge1</rh-m> with factor at <rh-m>2</rh-m>
+principal mod <rh-m>2</rh-m> (<rh-m>1</rh-m> on odd <rh-m>v</rh-m>, <rh-m>0</rh-m> on even <rh-m>v</rh-m>). Then <rh-m>v\mapsto(\frac{v}{m})</rh-m>
+is a character mod <rh-m>m</rh-m>, principal iff the odd part of <rh-m>m</rh-m> is a square (i.e. <rh-m>m</rh-m>
+or <rh-m>2m</rh-m> is a square). Otherwise <rh-m>|(\frac{-1}{m})|=1</rh-m> and
+Proposition <a class="rhm-ref" data-ref="prop:appA-pv" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-pv" title="Proposition A.3: Pólya–Vinogradov inequality with explicit constant">A.3</a> give, for <rh-m>X\in\N</rh-m>,
+<span class="rhm-anchor" id="eq-appB-jacobi-pv"></span><rh-d>\tag{B.2}
+\Bigl|\sum_{v=1}^X \Bigl(\frac{-v}{m}\Bigr)\Bigr|
+=\Bigl|\sum_{v=1}^X \Bigl(\frac{v}{m}\Bigr)\Bigr|
+\le 2\sqrt m\,(1+\log m).</rh-d>
+Fix <rh-m>\eta&gt;0</rh-m>; for <rh-m>l,x&gt;0</rh-m>, <rh-m>ve^{1-v}\le1</rh-m> (<rh-m>v=\frac{2\pi x^2}{j+l}</rh-m>) gives
+<rh-m>g_j(x)\le C_{j,l}x^{-l}</rh-m> with <rh-m>C_{j,l}:=(\frac{j+l}{2\pi e})^{(j+l)/2}</rh-m>. For
+<rh-m>T&gt;0</rh-m>, <rh-m>t\ge T^{-1}</rh-m>, <rh-m>X\in\N</rh-m> (<rh-m>X\le T^2</rh-m>), and <rh-m>|c|\le1</rh-m>, expanding the square
+and swapping sums (<rh-m>(\frac{-v}{n})(\frac{-v}{m})=(\frac{-v}{nm})</rh-m>) gives
+<rh-d>\sum_{v=1}^X \Bigl|\theta_j\Bigl(c(\cdot)\Bigl(\frac{-v}{\cdot}\Bigr),\,t\Bigr)\Bigr|^2
+=\sum_{n,m\ge1} c(n)\overline{c(m)}\,g_j(nt)g_j(mt)
+\sum_{v=1}^X \Bigl(\frac{-v}{nm}\Bigr).</rh-d>
+<em>(i) Square terms (<rh-m>knm=\square</rh-m>, <rh-m>k\in\{1,2\}</rh-m>):</em> writing <rh-m>m=au^2</rh-m> (<rh-m>a</rh-m>
+squarefree) and <rh-m>kn=ab^2</rh-m> (<rh-m>a,b,u\ge1</rh-m>), <rh-m>X\le T^2</rh-m> and
+<rh-m>g_j(x)\le A_1 x^{-1/2-\eta}</rh-m> (<rh-m>A_1:=C_{j,1/2+\eta}</rh-m>) bound each term by
+<rh-m>T^2 A_1^2 k^{1/2+\eta}t^{-1-2\eta}(abu)^{-1-2\eta}</rh-m>, summing over <rh-m>k,a,b,u</rh-m> to
+<rh-m>C_1(j,\eta)T^2 t^{-1-2\eta}</rh-m>.
+<em>(ii) Non-square terms:</em> by <a class="rhm-ref" data-ref="eq:appB-jacobi-pv" href="/riemann-hypothesis/reader/b-3-custom-analytic-number-theory#eq-appB-jacobi-pv" title="(B.2)">(B.2)</a>,
+<rh-m>1+\log(nm)\le(2/\eta)(e\,nm)^{\eta/2}</rh-m> (<rh-m>w\le e^w</rh-m>),
+<rh-m>g_j(x)\le A_2 x^{-3/2-\eta}</rh-m> (<rh-m>A_2:=C_{j,3/2+\eta}</rh-m>), and <rh-m>t^{-2}\le T^2</rh-m>, each
+term is <rh-m>\le A_2^2(nm)^{-3/2-\eta}t^{-3-2\eta}\cdot 2(nm)^{1/2}\frac{2}{\eta}(e\,nm)^{\eta/2}
+\le\frac{4A_2^2 e^{\eta/2}}{\eta}T^2 t^{-1-2\eta}(nm)^{-1-\eta/2}</rh-m>, summing to
+<rh-m>C_2(j,\eta)T^2 t^{-1-2\eta}</rh-m>. Putting <rh-m>C_3=C_3(j,\eta):=C_1(j,\eta)+C_2(j,\eta)</rh-m>,
+Cauchy–Schwarz over <rh-m>1\le v\le X\le T^2</rh-m> and integrating <rh-m>t^{-1-\eta}</rh-m> on
+<rh-m>[T^{-1},\infty)</rh-m> yield
+<span class="rhm-anchor" id="eq-appB-tail-avg"></span><rh-d>\tag{B.3}
+\sum_{v=1}^X I_j\Bigl(c(\cdot)\Bigl(\frac{-v}{\cdot}\Bigr),\,T^{-1}\Bigr)
+\le\int_{T^{-1}}^\infty\sqrt{T^2\cdot C_3 T^2 t^{-1-2\eta}}\,t^{-1/2}\,dt
+=\frac{\sqrt{C_3}}{\eta}\,T^{2+\eta}.</rh-d></p>
+<p><em>Step 4: Zero density and deduction.</em>
+By Proposition <a class="rhm-ref" data-ref="prop:appA-dirichlet" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-dirichlet" title="Proposition A.1: Classical Dirichlet L-functions">A.1</a>(c),(d), for <rh-m>\xi\bmod N</rh-m> and
+<rh-m>\sigma\in(1,2)</rh-m>, integrating <rh-m>-L'(u,\xi)/L(u,\xi)=\sum_{n\ge1}\Lambda(n)\xi(n)n^{-u}</rh-m>
+on <rh-m>[\sigma,2]</rh-m> gives <rh-m>\sum_p\xi(p)p^{-\sigma}+O(1)</rh-m> (prime powers <rh-m>p^k</rh-m>, <rh-m>k\ge2</rh-m>,
+contribute <rh-m>\le\sum_{n\ge2}\frac{1}{n(n-1)}=1</rh-m>), while
+<rh-m>-L'/L=\frac{\mathbf{1}_{\xi=1}}{u-1}-\tilde L'/\tilde L</rh-m> with
+<rh-m>\tilde L(u,\xi)\neq0</rh-m> on <rh-m>[1,2]</rh-m> gives <rh-m>\mathbf{1}_{\xi=1}\log\frac{1}{\sigma-1}+O(1)</rh-m>
+as <rh-m>\sigma\to1^+</rh-m>. Averaging against <rh-m>\overline{\xi(a)}/\varphi(N)</rh-m> yields
+<rh-m>\sum_{p\equiv a\ (N)}p^{-\sigma}=\frac{1}{\varphi(N)}\log\frac{1}{\sigma-1}+O_N(1)\to\infty</rh-m>,
+so <rh-m>\sum_{d\equiv a\ (N)}d^{-1}=\infty</rh-m> (primes <rh-m>d</rh-m>). Assume <rh-m>\frac12&lt;\beta&lt;1</rh-m>
+and <rh-m>y\ge0</rh-m> (replacing <rh-m>y</rh-m> by <rh-m>\max(y,0)</rh-m>, as <rh-m>\tilde L(s,\xi\chi_d)\neq0</rh-m> on
+<rh-m>\{\re s\ge1\}</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:appA-dirichlet" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-dirichlet" title="Proposition A.1: Classical Dirichlet L-functions">A.1</a>(c) settles
+<rh-m>\beta\ge1</rh-m>), and fix <rh-m>\eta\in(0,\frac{1}{18}]</rh-m> with <rh-m>9\eta&lt;\beta-\frac12</rh-m>.
+For <rh-m>\xi\bmod N</rh-m>, let <rh-m>\psi\bmod M</rh-m> (<rh-m>M\mid N</rh-m>) be its inducing primitive
+character and pick <rh-m>j\in\{0,1\}</rh-m> with <rh-m>\psi(-1)=-(-1)^j</rh-m>. For prime
+<rh-m>d\equiv7\pmod8</rh-m> with <rh-m>d\nmid N</rh-m>, <rh-m>\chi_d(-1)=-1</rh-m> and <rh-m>(\frac{2}{d})=1</rh-m>; writing
+<rh-m>n=2^e m</rh-m> (<rh-m>m</rh-m> odd) gives
+<rh-m>(\frac{n}{d})=(\frac{m}{d})=(\frac{-1}{m})(\frac{d}{m})=(\frac{-d}{n})</rh-m>
+(<rh-m>\forall n\ge1</rh-m>, by quadratic reciprocity for <rh-m>d\equiv3\pmod4</rh-m>, as <rh-m>-d</rh-m> is odd).
+By Chinese remaindering (<rh-m>\gcd(M,d)=1</rh-m>), <rh-m>\chi:=\psi\chi_d</rh-m> is primitive
+mod <rh-m>Md&gt;1</rh-m> with <rh-m>\chi(-1)=(-1)^j</rh-m> and induces <rh-m>\xi\chi_d\neq1</rh-m>; hence
+<rh-m>\tilde L(s,\xi\chi_d)=L(s,\xi\chi_d)</rh-m> vanishes on <rh-m>\{\re s&gt;0\}</rh-m> iff <rh-m>L(s,\chi)</rh-m>
+does, and compactness gives
+<rh-m>c_0:=\min_{k\in\{0,1\}}\inf\{|\Gamma_k(s)|^2:\frac12\le\re s\le1,\,|\operatorname{Im}s|\le y\}&gt;0</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appA-dirichlet" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-dirichlet" title="Proposition A.1: Classical Dirichlet L-functions">A.1</a>(a),(c)).
+Put <rh-m>T:=\sqrt{Mx}\ge1</rh-m> (<rh-m>x\ge1</rh-m>), so primes <rh-m>d\le x</rh-m> have <rh-m>Md\le T^2</rh-m>. For
+<rh-m>x&gt;x_0:=((9+G^2)/c_0)^{1/\eta}</rh-m>, <rh-m>(9+G^2)T^{-2\eta}&lt;c_0</rh-m>, so
+<a class="rhm-ref" data-ref="eq:appB-threelines" href="/riemann-hypothesis/reader/b-3-custom-analytic-number-theory#eq-appB-threelines" title="(B.1)">(B.1)</a> forces
+<rh-m>I_j(\psi\chi_d,T^{-1})+I_j(\psi\chi_d\mu,T^{-1})&gt;T^{2\eta}</rh-m> for every bad prime
+<rh-m>d\le x</rh-m> for <rh-m>\xi</rh-m> (<rh-m>d\equiv7\pmod8</rh-m>, <rh-m>d\nmid N</rh-m>, <rh-m>\tilde L(s,\xi\chi_d)=0</rh-m> in
+<rh-m>[\beta,1]\times[-y,y]</rh-m>). Applying <a class="rhm-ref" data-ref="eq:appB-tail-avg" href="/riemann-hypothesis/reader/b-3-custom-analytic-number-theory#eq-appB-tail-avg" title="(B.3)">(B.3)</a> (<rh-m>X=\lfloor x\rfloor\le T^2</rh-m>,
+<rh-m>c=\psi,\psi\mu</rh-m>) bounds their count by
+<rh-m>T^{-2\eta}\frac{2\sqrt{C_3(j,\eta)}}{\eta}T^{2+\eta}
+=\frac{2\sqrt{C_3(j,\eta)}}{\eta}M^{1-\eta/2}x^{1-\eta/2}</rh-m>. Summing over
+<rh-m>\xi\bmod N</rh-m> (adding <rh-m>x_0</rh-m> for <rh-m>x\le x_0</rh-m>) gives <rh-m>O_{N,\eta,y}(x^{1-\eta/2})</rh-m> bad
+primes <rh-m>d\le x</rh-m>, so <rh-m>\sum_{d\text{ bad}}d^{-1}&lt;\infty</rh-m> by partial summation.
+Comparing with <rh-m>\sum_{d\equiv a\ (N)}d^{-1}=\infty</rh-m> leaves a prime
+<rh-m>d\equiv a\pmod N</rh-m> that is not bad.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

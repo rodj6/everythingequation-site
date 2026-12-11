@@ -38,6 +38,7 @@ export const navigation: NavItem[] = [
   { href: "/atlas", label: "Atlas", group: "theory", description: "The architecture as one instrument you can explore." },
   { href: "/quantum-measurement", label: "Quantum Measurement", group: "programmes", description: "Events, the Born rule and physical records." },
   { href: "/consciousness", label: "Consciousness", group: "programmes", description: "Localized perspectives within the readout." },
+  { href: "/riemann-hypothesis", label: "RH Museum", group: "programmes", description: "The Riemann Hypothesis: play with the zeros and see why it is true." },
   { href: "/monograph", label: "TOE Monograph", group: "library", description: "The complete Version 1.0 web edition." },
   { href: "/papers", label: "Papers", group: "library", description: "Every publication, with DOI and status." },
   { href: "/articles", label: "Articles", group: "library", description: "Full-length explanations and notes." },

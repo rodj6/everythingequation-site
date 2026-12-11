@@ -1,0 +1,495 @@
+<div class="rhm-statement rhm-lemma" id="lem-rp-fk" data-label="lem:rp-fk"><p class="rhm-statement-head"><strong>Lemma 9.12</strong> <span class="rhm-statement-title">(Floor-kernel calculus)</span></p><div class="rhm-statement-body"><p>Let <rh-m>k</rh-m> be a pairing kernel at <rh-m>j</rh-m> twisted by <rh-m>w</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For every <rh-m>l</rh-m>, <rh-m>\sigma\mapsto k_{l+1}(\sigma g,\sigma y)</rh-m> is <rh-m>\theta_l</rh-m>-integrable with
+  <rh-m>k_l(g,y)=\int k_{l+1}(\sigma g,\sigma y)\,d\theta_l(\sigma)</rh-m> and <rh-m>|k_l(g,y)|\le\mathsf{P}_l(k;g,y)</rh-m>.
+  For <rh-m>l\ge j</rh-m> and <rh-m>s\in Q_l\cap H_j</rh-m>, <rh-m>k_l(sg,sy)=k_l(g,y)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>\mathsf{A}_j</rh-m> (left <rh-m>Q_{j+1}</rh-m>-invariant, supported on <rh-m>Q_{j+1}\cB</rh-m>) and <rh-m>\mathsf{b}_j</rh-m>
+  (left <rh-m>Q_j</rh-m>-invariant, supported on <rh-m>Q_j\cB</rh-m>) are measurable. For <rh-m>l\le\varrho</rh-m>,
+  <rh-m>\int|k_{l+1}(\sigma g,\sigma gx)|^2\,d\theta_l(\sigma)\le\mathsf{b}_l(g)/\wp_l(g,gx)</rh-m> and
+  <rh-m>\mathsf{Z}_l(x)=\int\mathsf{A}_l\,d\theta_{[0,l]}+\mathsf{Z}_{l+1}(x)</rh-m>, hence
+  <rh-m>\mathsf{Z}_l(x)\le\mathsf{Z}_0(x)</rh-m> (<rh-m>l\le n</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Floor Cauchy–Schwarz:</em> If <rh-m>\mathrm{FM}_l(K,u)</rh-m> and
+  <rh-m>|k_{l+1}(\sigma g,\sigma y)|^2\le u(\sigma g)v(\sigma)</rh-m> (<rh-m>\sigma\in H_l</rh-m>, <rh-m>u,v\ge0</rh-m> measurable),
+  then <rh-m>\mathsf{P}_l(k;g,y)^2\le K\int v\,d\theta_l</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:rp-fk"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Fubini on <rh-m>\theta_{[l,\varrho+1]}=\theta_{[l+1,\varrho+1]}*\theta_l</rh-m> gives the recursion and
+triangle bound; downward induction from <rh-m>l=\varrho+2</rh-m> (<rh-m>s\in\sU\cap H_j</rh-m> commutes with <rh-m>w</rh-m>,
+cancelling characters) via Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c) gives <rh-m>k_l(sg,sy)=k_l(g,y)</rh-m>.
+(b) Factoring <rh-m>s\in Q_{j+1}</rh-m> into <rh-m>H_j\mathcal{N}_{&lt;j}</rh-m> (<rh-m>|\psi|=1</rh-m>) gives left invariance of
+<rh-m>\mathsf{A}_j</rh-m>, downward induction via Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c) gives it for
+<rh-m>\mathsf{b}_j</rh-m>, and <rh-m>\mathsf{A}_l\le\mathsf{A}_l+\mathsf{b}_{l+1}</rh-m> with
+<rh-m>\theta_{[0,l]}=\theta_l*\theta_{[0,l-1]}</rh-m> yields the bounds. (c) Restrict to
+<rh-m>\{\sigma g\in Q_{l+1}\cB\}</rh-m> and apply Cauchy–Schwarz.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-rp-wp" data-label="prop:rp-wp"><p class="rhm-statement-head"><strong>Proposition 9.13</strong> <span class="rhm-statement-title">(Weight integrals and sliced Plancherel)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\Gamma=((B_j),\Lambda)</rh-m> be a gauge for <rh-m>F</rh-m>, <rh-m>K_l:=\mathrm{fl}_l(g_F)c_A^{|\iota|}\Lambda^{4600n}</rh-m>,
+and <rh-m>C_*:=\Lambda^{10^6n^3}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Floor masses:</em> Let <rh-m>b\le\varrho</rh-m> and <rh-m>f\ge0</rh-m> be left <rh-m>Q_{b+1}</rh-m>-invariant. If each
+  <rh-m>g\in\cB</rh-m> admits measurable <rh-m>\Psi\ge0</rh-m> with <rh-m>\int_{B_7}\Psi\,d\delta^{(b)}\le K</rh-m> and
+  <rh-m>f(\sigma g)\le\Psi(\mathfrak{o}_b(\sigma))</rh-m> (<rh-m>\sigma\in H_b</rh-m>), then <rh-m>\mathrm{FM}_b(K,f)</rh-m>. In
+  particular, <rh-m>\mathrm{FM}_b(M\Vol(B_{11})^{|\iota|},1)</rh-m> if <rh-m>\delta^{(b)}</rh-m> has fibre bound <rh-m>M</rh-m> at
+  size <rh-m>7</rh-m>, and <rh-m>\mathrm{FM}_a(\Lambda^{10^4n},g\mapsto\wp_a(g,gx)/\wp_{a+1}(g,gx))</rh-m> (<rh-m>a&lt;\varrho,x\in\cT</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Forward weight:</em> For <rh-m>j\le\varrho</rh-m> and <rh-m>g\in Q_j\cB</rh-m>,
+  <rh-m>\int\mathbf{1}_{\sP(\Gamma)}(g^{-1}\nu y)\,\wp_j(g,\nu y)\,d\eta_{&lt;j}(\nu)\le\prod_{l&lt;j}K_l</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Inverse weight:</em> Let <rh-m>p</rh-m> be a <rh-m>\Gamma</rh-m>-head of length <rh-m>j\le\varrho</rh-m>, <rh-m>x\in\cT</rh-m>,
+  <rh-m>b\ge j</rh-m>, <rh-m>\rho</rh-m> <rh-m>s</rh-m>-finite on <rh-m>G</rh-m>, and <rh-m>\Phi\ge0</rh-m> measurable, left <rh-m>Q_b</rh-m>-invariant, supported
+  on <rh-m>Q_b\cB</rh-m>. Then
+  <rh-m>\int\Phi(g)\wp_j^-(x,w_pg)\,d(\eta_{&lt;j}*\rho)(g)\le(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*\int\Phi\,d\rho</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Sliced Plancherel:</em> Let <rh-m>b\le\varrho</rh-m>, <rh-m>t\in H_b</rh-m>, <rh-m>q\in t\mathcal{N}_{&lt;b}</rh-m>,
+  <rh-m>qx\in B_{i_0}</rh-m>, <rh-m>k</rh-m> a pairing kernel at <rh-m>b</rh-m> twisted by <rh-m>d</rh-m>, and <rh-m>f(\sigma)=k_{b+1}(\sigma x,\sigma y)</rh-m>.
+  Then <rh-m>t\mathfrak{o}_b(\sigma)\in B_{i_0+6}</rh-m> for <rh-m>\theta_b</rh-m>-a.e. <rh-m>\sigma</rh-m> with <rh-m>f(\sigma)\ne0</rh-m>;
+  for <rh-m>\xi\in A^\times</rh-m>, <rh-m>y_0\in V</rh-m>, and <rh-m>q_0</rh-m> with fibre bound <rh-m>M</rh-m> at size <rh-m>i_1</rh-m> on <rh-m>V_b</rh-m>,
+  <rh-d>\begin{aligned}\int_{B_{i_1}}&amp;\Big|\int\psi\big(\xi h(v+y_0,t\mathfrak{o}_b(\sigma))\big)f(\sigma)\,d\theta_b(\sigma)\Big|^2\,dq_0(v)\\
+  &amp;\le M\Lambda^{99n(i_0+12)}\Big(\frac{c_A}{|\xi|_A}\Big)^{|\iota|}\int|f|^2\,d\theta_b.\end{aligned}</rh-d></p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Heisenberg Parseval:</em> Let <rh-m>a&lt;\varrho</rh-m>, <rh-m>\xi,u\in A^\times</rh-m>, <rh-m>\varepsilon\in\N</rh-m>,
+  <rh-m>C\ge0</rh-m>, and <rh-m>k</rh-m> be a pairing kernel at <rh-m>a+1</rh-m> twisted by <rh-m>d</rh-m> with
+  <rh-m>g_F^{-1}(\sigma(dsd^{-1})-\sigma(s^\varepsilon))=\xi\sigma(s)</rh-m> (<rh-m>s\in\mathcal{N}_a</rh-m>). Suppose
+  <rh-m>\Phi\colon G\to[0,\infty]</rh-m> satisfies <rh-m>\Phi(n)\ne0\implies n\in S\land\Phi(n)\le C|k_{a+1}(n^\varepsilon x,ny)|^2</rh-m>
+  (<rh-m>n\in\mathcal{N}_a</rh-m>), and each <rh-m>m\in S</rh-m> admits <rh-m>t\in Q_{a+1}\cap H_a</rh-m>, <rh-m>q\in\mathcal{N}_{&lt;a+1}</rh-m>
+  with <rh-m>tqx\in B_{i_0}</rh-m> such that every <rh-m>n\in S</rh-m> has <rh-m>\nu\in\mathcal{N}_{&lt;a}</rh-m> with
+  <rh-m>u^{-1}((\nu tm(tn)^{-1}-1)_{e_a^*})\in B_{j_0}</rh-m>. Then
+  <rh-d>\int\Phi\,d\eta_a
+  \le C\Big(\frac{c_A}{|\xi u|_A}\Big)^{|\iota|}\mathrm{fl}_a(u)\Lambda^{100n(i_0+j_0+31)}
+  \int|k_{a+2}(\sigma x,\sigma y)|^2\,d\theta_{a+1}(\sigma).</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-wp"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) If <rh-m>g\notin Q_b\cB</rh-m>, then <rh-m>\sigma g\notin Q_{b+1}\cB\subset Q_b\cB</rh-m> for every <rh-m>\sigma\in H_b\le Q_b</rh-m>,
+so the integral is <rh-m>0</rh-m>. Otherwise pick <rh-m>\xi\in Q_b</rh-m> with <rh-m>\xi g\in\cB</rh-m>. Since <rh-m>f</rh-m> and
+<rh-m>\mathbf{1}_{Q_{b+1}\cB}</rh-m> are left <rh-m>Q_{b+1}</rh-m>-invariant, Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c)
+(factoring <rh-m>Q_b=H_b\mathcal{N}_{&lt;b}</rh-m> with <rh-m>\mathcal{N}_{&lt;b}\le Q_{b+1}</rh-m>) shifts <rh-m>g</rh-m> to
+<rh-m>\xi g\in\cB</rh-m>. For <rh-m>\sigma\in H_b</rh-m> with <rh-m>\sigma g\in Q_{b+1}\cB</rh-m> (<rh-m>g\in\cB\subset B_1</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(d) gives <rh-m>\mathfrak{o}_b(\sigma)\in B_{1+6}=B_7</rh-m>; pushing
+<rh-m>\theta_b</rh-m> to <rh-m>\delta^{(b)}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(a)) therefore gives
+<rh-m>\int_{\sigma g\in Q_{b+1}\cB}f(\sigma g)\,d\theta_b(\sigma)\le\int_{B_7}\Psi\,d\delta^{(b)}\le K</rh-m>,
+proving <rh-m>\mathrm{FM}_b(K,f)</rh-m>.
+Taking <rh-m>\Psi\equiv1</rh-m> and applying Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) at size <rh-m>j=7</rh-m> (which
+integrates <rh-m>1</rh-m> over <rh-m>B_{7+4}^\iota=B_{11}^\iota</rh-m> with fibre factor <rh-m>M</rh-m>) gives
+<rh-m>\mathrm{FM}_b(M\Vol(B_{11})^{|\iota|},1)</rh-m>.
+For <rh-m>a&lt;\varrho</rh-m> and <rh-m>x\in\cT</rh-m>, the ratio
+<rh-m>f_a(g):=\wp_a(g,gx)/\wp_{a+1}(g,gx)=\Vol(\mathfrak{g}_a(g,gx))^{-s_F}</rh-m> is left <rh-m>Q_{a+1}</rh-m>-invariant
+(Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(a)). Given <rh-m>g\in\cB</rh-m>, apply the complement-volume axiom of
+<rh-m>\Gamma</rh-m> (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(d)) at <rh-m>(g,x,v=0)</rh-m> to get <rh-m>\varphi\colon A^\iota\to[0,\infty]</rh-m>
+with <rh-m>\Vol((u^*\cdot)W)^{-1}\le\varphi(u)</rh-m> and <rh-m>\int_{B_j}\varphi(u)^{s_F}\,du\le\Lambda^{99n(j+1)}</rh-m>
+(<rh-m>\forall j</rh-m>), and put <rh-m>\Psi(z):=\varphi(E_\perp^*J_Tz)^{s_F}</rh-m>. For every <rh-m>\sigma\in H_a</rh-m> and
+<rh-m>w\in W</rh-m>, the vector <rh-m>\tilde w:=\sigma E_\perp w</rh-m> obeys
+<rh-m>((\sigma g)^{-1}\tilde w,(\sigma gx)^{-1}\tilde w)=(g^{-1}E_\perp w,(gx)^{-1}E_\perp w)\in\cW</rh-m>,
+<rh-m>\tilde w_{e_b^*}=0</rh-m> (<rh-m>b&lt;a</rh-m>, as <rh-m>\sigma\in H_a\le Q_a</rh-m> fixes <rh-m>\mathrm{fl}&lt;a</rh-m>), and
+<rh-m>\tilde w_{e_a^*}=h(e_a,\sigma E_\perp w)=h(\sigma^{-1}e_a,E_\perp w)=(E_\perp^*J_T\mathfrak{o}_a(\sigma))^*\cdot w</rh-m>.
+Thus <rh-m>((E_\perp^*J_T\mathfrak{o}_a(\sigma))^*\cdot)W\subset\mathfrak{g}_a(\sigma g,\sigma gx)</rh-m>,
+yielding <rh-m>f_a(\sigma g)\le\Psi(\mathfrak{o}_a(\sigma))</rh-m>. Applying Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b)
+to <rh-m>\delta^{(a)}</rh-m> at size <rh-m>7</rh-m> (fibre bound <rh-m>\Lambda^{99n(7+6)}=\Lambda^{99\cdot13n}</rh-m>) and the
+complement-volume integral at size <rh-m>7+4=11</rh-m> (bound <rh-m>\Lambda^{99n(11+1)}=\Lambda^{99\cdot12n}</rh-m>) gives
+<rh-d>\int_{B_7}\Psi\,d\delta^{(a)}
+\le\Lambda^{99\cdot13n}\int_{B_{11}}\varphi(u)^{s_F}\,du
+\le\Lambda^{99(13+12)n}=\Lambda^{2475n}\le\Lambda^{10^4n},</rh-d>
+establishing <rh-m>\mathrm{FM}_a(\Lambda^{10^4n},f_a)</rh-m>.</p>
+<p>(b) Pick <rh-m>\xi\in Q_j</rh-m> with <rh-m>\xi g\in\cB</rh-m> and factor <rh-m>\xi=\gamma u_0</rh-m> (<rh-m>\gamma\in H_j</rh-m>,
+<rh-m>u_0\in\mathcal{N}_{&lt;j}</rh-m>). Left <rh-m>Q_j</rh-m>-invariance of <rh-m>\wp_j</rh-m>, left <rh-m>\mathcal{N}_{&lt;j}</rh-m>-invariance of
+<rh-m>\eta_{&lt;j}</rh-m>, and <rh-m>H_j</rh-m>-commutation of <rh-m>\eta_{&lt;j}</rh-m> replace <rh-m>(g,y)</rh-m> by <rh-m>(\xi g,\gamma y)</rh-m>, reducing
+to <rh-m>g\in\cB</rh-m>. Since <rh-m>c_A\ge1</rh-m>, we prove by induction on <rh-m>j\le\varrho</rh-m> that
+<rh-m>\int\mathbf{1}_{\sP(\Gamma)}(g^{-1}\nu y)\,\wp_j(g,\nu y)\,d\eta_{&lt;j}(\nu)\le\prod_{l&lt;j}K_l</rh-m>.
+The base <rh-m>j=0</rh-m> is immediate (<rh-m>\eta_{&lt;0}=\delta_1</rh-m>, <rh-m>\wp_0=1</rh-m>, empty product <rh-m>1</rh-m>).
+For <rh-m>j\to j+1</rh-m> (<rh-m>j&lt;\varrho</rh-m>), assume the integral is positive and pick <rh-m>\tau\in\mathcal{N}_{&lt;j+1}</rh-m>
+with <rh-m>x_0:=g^{-1}\tau y\in\sP(\Gamma)</rh-m> (hence <rh-m>x_0\in\cT</rh-m>). Right-shifting <rh-m>\eta_{&lt;j+1}</rh-m> by <rh-m>\tau</rh-m>
+and splitting <rh-m>\eta_{&lt;j+1}=\eta_{&lt;j}*\eta_j</rh-m> writes the integral as
+<rh-m>\int_{\mathcal{N}_j}\int_{\mathcal{N}_{&lt;j}}\mathbf{1}_{\sP(\Gamma)}(g^{-1}\nu'n\tau y)\wp_{j+1}(g,\nu'n\tau y)\,d\eta_{&lt;j}(\nu')\,d\eta_j(n)</rh-m>.
+Apply the complement-volume axiom at <rh-m>(g,x_0,v=0)</rh-m> to get <rh-m>\varphi\colon A^\iota\to[0,\infty]</rh-m>
+satisfying the second volume bound and <rh-m>\int_{B_{18}}\varphi^{s_F}\le\Lambda^{99\cdot19n}</rh-m>.
+For any <rh-m>n=\nu_j(v,\beta)\in\mathcal{N}_j</rh-m> whose inner <rh-m>\eta_{&lt;j}</rh-m>-integral is nonzero, pick
+<rh-m>\nu'\in\mathcal{N}_{&lt;j}</rh-m> with <rh-m>x_1:=g^{-1}\nu'n\tau y\in\sP(\Gamma)</rh-m>. Since <rh-m>g\in\cB</rh-m> and
+<rh-m>x_0,x_1\in\sP(\Gamma)</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(d) yields
+<rh-m>g_F^{-1}(gx_0(gx_1)^{-1}-1)=g_F^{-1}((\nu'n)^{-1}-1)\in B_{14}</rh-m>; setting
+<rh-m>\nu'':=n^{-1}(\nu')^{-1}n\in\mathcal{N}_{&lt;j}</rh-m> gives <rh-m>g_F^{-1}(\nu''n^{-1}-1)_{e_j^*}\in B_{14}</rh-m>.
+Moreover, for any <rh-m>c\in\mathfrak{g}_j(g,\nu'n\tau y)</rh-m> (witnessed by <rh-m>w_1</rh-m> with <rh-m>(w_1)_{e_b^*}=0</rh-m>
+for <rh-m>b&lt;j</rh-m> and <rh-m>(w_1)_{e_j^*}=c</rh-m>) and any <rh-m>w\in W</rh-m>, setting
+<rh-m>z_1:=g^{-1}w_1</rh-m>, <rh-m>z_2:=(\nu'n\tau y)^{-1}w_1</rh-m>, <rh-m>z'_1:=g^{-1}E_\perp w</rh-m>, <rh-m>z'_2:=(gx_0)^{-1}E_\perp w</rh-m>
+gives <rh-m>(z_1,z_2),(z'_1,z'_2)\in\cW</rh-m> and (since <rh-m>\nu'\in\mathcal{N}_{&lt;j}</rh-m> preserves <rh-m>E_\perp w</rh-m>
+modulo <rh-m>\mathrm{fl}&lt;j</rh-m>, where <rh-m>w_1</rh-m> vanishes on <rh-m>e_b^*</rh-m>)
+<rh-d>g_F^{-1}\big(h(z_1,z'_1)-h(z_2,z'_2)\big)
+=g_F^{-1}h\big(w_1,(1-n)E_\perp w\big)
+=\big(c\,E_\perp^*J_T(g_F^{-1}v)\big)^*\cdot w.</rh-d>
+Hence <rh-m>\mathfrak{g}_j(g,\nu'n\tau y)</rh-m> has volume <rh-m>\le\varphi(E_\perp^*J_T(g_F^{-1}v))</rh-m>,
+giving <rh-m>\wp_{j+1}(g,\nu'n\tau y)\le\wp_j(g,\nu'n\tau y)\,\varphi(E_\perp^*J_T(g_F^{-1}v))^{s_F}</rh-m>.
+By the induction hypothesis at <rh-m>j</rh-m> (applied to <rh-m>y'=n\tau y</rh-m>), the inner <rh-m>\eta_{&lt;j}</rh-m>-integral is at
+most <rh-m>(\prod_{l&lt;j}K_l)\,\varphi(E_\perp^*J_T(g_F^{-1}v))^{s_F}</rh-m>. Integrating <rh-m>n\in\mathcal{N}_j</rh-m>
+via Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(c) with <rh-m>u=g_F</rh-m> at size <rh-m>14</rh-m> (factor
+<rh-m>\mathrm{fl}_j(g_F)\Lambda^{14+2}=\mathrm{fl}_j(g_F)\Lambda^{16}</rh-m>), then applying
+Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) to <rh-m>\mu_{j+1}</rh-m> at size <rh-m>14</rh-m> (fibre factor
+<rh-m>\Lambda^{99n(14+6)}=\Lambda^{99\cdot20n}</rh-m>) and the complement-volume integral on <rh-m>B_{14+4}=B_{18}</rh-m>
+(factor <rh-m>\Lambda^{99\cdot19n}</rh-m>), we obtain total <rh-m>\Lambda</rh-m>-exponent
+<rh-d>16+99\cdot20n+99\cdot19n=16+3861n\le 3877n\le 4600n \qquad(n\ge1),</rh-d>
+yielding factor <rh-m>\mathrm{fl}_j(g_F)\Lambda^{4600n}\le K_j</rh-m> and closing the induction.</p>
+<p>(c) Using left <rh-m>Q_b</rh-m>-invariance of <rh-m>\Phi</rh-m> (since <rh-m>\mathcal{N}_{&lt;j}\le\mathcal{N}_{&lt;b}\le Q_b</rh-m>), Fubini writes
+the integral as <rh-m>\int\Phi(y)\bigl(\int\wp_j^-(x,w_p\nu y)\,d\eta_{&lt;j}(\nu)\bigr)\,d\rho(y)</rh-m>. For
+each <rh-m>y\in Q_b\cB\subset Q_j\cB</rh-m>, pick <rh-m>\xi=\gamma u_0\in Q_j</rh-m> (<rh-m>\gamma\in H_j,u_0\in\mathcal{N}_{&lt;j}</rh-m>)
+with <rh-m>g_0:=\xi y\in\cB</rh-m>. Right <rh-m>\mathcal{N}_{&lt;j}</rh-m>-invariance and <rh-m>H_j</rh-m>-commutation of <rh-m>\eta_{&lt;j}</rh-m>,
+commutation of <rh-m>w_p</rh-m> with <rh-m>H_j</rh-m>, and left <rh-m>Q_j</rh-m>-invariance of <rh-m>\wp_j^-(x,\cdot)</rh-m> reduce the inner
+integral to <rh-m>\int\wp_j^-(x,w_p\nu g_0)\,d\eta_{&lt;j}(\nu)</rh-m> (<rh-m>g_0\in\cB</rh-m>). Since <rh-m>j\le\varrho&lt;n</rh-m>,
+<rh-m>(\Lambda^{10^6n^2})^j\le\Lambda^{10^6n^3}=C_*</rh-m>, so it suffices to prove by induction on <rh-m>j\le\varrho</rh-m>
+that for every <rh-m>g_0\in\cB</rh-m> and every <rh-m>\Gamma</rh-m>-head <rh-m>p</rh-m> of length <rh-m>j</rh-m>,
+<rh-d>\int\wp_j^-(x,w_p\nu g_0)\,d\eta_{&lt;j}(\nu)
+\le\Bigl(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1})\Bigr)\,\Lambda^{10^6n^2j}.</rh-d>
+The base <rh-m>j=0</rh-m> is immediate (<rh-m>\eta_{&lt;0}=\delta_1</rh-m>, <rh-m>\wp_0^-\le1</rh-m>). For <rh-m>a\to a+1</rh-m> (<rh-m>a&lt;\varrho</rh-m>),
+split <rh-m>\eta_{&lt;a+1}=\eta_a*\eta_{&lt;a}</rh-m> (so <rh-m>\nu=n\nu'</rh-m> with <rh-m>n\in\mathcal{N}_a</rh-m>, <rh-m>\nu'\in\mathcal{N}_{&lt;a}</rh-m>)
+and fix <rh-m>\nu'\in\mathcal{N}_{&lt;a}</rh-m>. Apply the complement-volume axiom at
+<rh-m>(g_0,x,v_0:=(\nu'E_\perp)_{\text{rows }0,\dots,\varrho-1})</rh-m> to get <rh-m>\varphi\colon A^\iota\to[0,\infty]</rh-m>
+with <rh-m>\Vol((u^*\cdot)W)^{-1}\le\varphi(u)</rh-m> and <rh-m>\int_{B_s}\varphi^{s_F}\le\Lambda^{99n(s+1)}</rh-m>.
+Put <rh-m>u:=(-\bar p_a)^{-1}\in A^\times</rh-m> (so <rh-m>|u|_A=|p_a^{-1}|_A</rh-m> and <rh-m>\mathrm{fl}_a(u)=\mathrm{fl}_a(p_a^{-1})</rh-m>).
+Suppose <rh-m>n=\nu_a(v,\beta)\in\mathcal{N}_a</rh-m> satisfies <rh-m>w_p^{(a+1)}n\nu'g_0\in Q_{a+1}\cB</rh-m> (so
+<rh-m>\wp_{a+1}^-(x,w_p^{(a+1)}n\nu'g_0)\ne0</rh-m>). Setting <rh-m>s:=(\nu')^{-1}n^{-1}\in Q_{a+1}</rh-m> and
+<rh-m>g':=n\nu'g_0</rh-m>, we have <rh-m>sg'=g_0\in\cB</rh-m> and <rh-m>w_{p^*}^{-1}g'=w_p^{(a+1)}g'\in Q_{a+1}\cB</rh-m> (where
+<rh-m>p^*_b:=\bar p_b</rh-m> is also a <rh-m>\Gamma</rh-m>-head of length <rh-m>a+1</rh-m>). Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) yields
+<rh-m>u^{-1}=-\bar p_a\in B_{10n}</rh-m> and <rh-m>s_{i,e_a^*}\in B_{10n}</rh-m> (<rh-m>\forall i</rh-m>), hence
+<rh-m>(s-1)_{e_a^*}\in B_{10n+1}</rh-m> and
+<rh-m>u^{-1}((\nu')^{-1}n^{-1}-1)_{e_a^*}\in B_{10n+(10n+1)}=B_{20n+1}</rh-m>.
+Furthermore, for any <rh-m>w\in W</rh-m>, setting <rh-m>\tilde w:=w_p^{(a+1)}n\nu'E_\perp w</rh-m> gives
+<rh-m>((w_p^{(a+1)}n\nu'g_0)^{-1}\tilde w,(w_p^{(a+1)}n\nu'g_0x)^{-1}\tilde w)=(g_0^{-1}E_\perp w,(g_0x)^{-1}E_\perp w)\in\cW</rh-m>,
+<rh-m>\tilde w_{e_b^*}=0</rh-m> for <rh-m>b&lt;a</rh-m> (as <rh-m>v_0w=0</rh-m> kills rows <rh-m>e_0,\dots,e_{\varrho-1}</rh-m> of <rh-m>\nu'E_\perp w</rh-m>),
+and <rh-m>\tilde w_{e_a^*}=p_a(n\nu'E_\perp w)_{e_a}=(-p_a)h(v,E_\perp w)=(E_\perp^*J_T(u^{-1}v))^*\cdot w</rh-m>.
+Thus <rh-m>((E_\perp^*J_T(u^{-1}v))^*\cdot)W\subset\mathfrak{g}_a(w_p^{(a+1)}n\nu'g_0,w_p^{(a+1)}n\nu'g_0x)</rh-m>,
+and since <rh-m>w_a(p_a),n\in H_a\le Q_a</rh-m> preserve <rh-m>\wp_a^-</rh-m>, we obtain
+<rh-m>\wp_{a+1}^-(x,w_p^{(a+1)}n\nu'g_0)\le\wp_a^-(x,w_p^{(a)}\nu'g_0)\,\varphi(E_\perp^*J_T(u^{-1}v))^{s_F}</rh-m>.
+Integrating <rh-m>n\in\mathcal{N}_a</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(c) at scale <rh-m>u</rh-m> and size
+<rh-m>j_1:=20n+1</rh-m> (factor <rh-m>\mathrm{fl}_a(p_a^{-1})\Lambda^{j_1+2}=\mathrm{fl}_a(p_a^{-1})\Lambda^{20n+3}</rh-m>),
+then Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) on <rh-m>\mu_{a+1}</rh-m> at size <rh-m>j_1</rh-m> (fibre factor
+<rh-m>\Lambda^{99n(j_1+6)}=\Lambda^{99n(20n+7)}</rh-m>) and complement volume on <rh-m>B_{j_1+4}=B_{20n+5}</rh-m>
+(factor <rh-m>\Lambda^{99n(j_1+5)}=\Lambda^{99n(20n+6)}</rh-m>), gives total <rh-m>\Lambda</rh-m>-exponent
+<rh-d>(20n+3)+99n(20n+7)+99n(20n+6)=3960n^2+1307n+3\le 5270n^2\le 10^6n^2 \qquad(n\ge1),</rh-d>
+so the <rh-m>n</rh-m>-integral is <rh-m>\le\mathrm{fl}_a(p_a^{-1})\Lambda^{10^6n^2}\wp_a^-(x,w_p^{(a)}\nu'g_0)</rh-m>.
+Integrating <rh-m>\nu'</rh-m> by the induction hypothesis at <rh-m>a</rh-m> completes the induction and proves (c).</p>
+<p>(d) For <rh-m>\theta_b</rh-m>-a.e. <rh-m>\sigma\in H_b</rh-m> with <rh-m>f(\sigma)=k_{b+1}(\sigma x,\sigma y)\ne0</rh-m>, we have
+<rh-m>\sigma x\in Q_{b+1}\cB</rh-m>; since <rh-m>t^{-1}q\in\mathcal{N}_{&lt;b}</rh-m> is conjugated by <rh-m>\sigma\in H_b</rh-m> into
+<rh-m>\mathcal{N}_{&lt;b}\le Q_{b+1}</rh-m>, we have <rh-m>(\sigma t^{-1})(qx)=(\sigma t^{-1}q\sigma^{-1})(\sigma x)\in Q_{b+1}\cB</rh-m>.
+As <rh-m>qx\in B_{i_0}</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(d) yields
+<rh-m>t\mathfrak{o}_b(\sigma)=\mathfrak{o}_b(\sigma t^{-1})\in B_{i_0+6}</rh-m>.
+By Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(a), <rh-m>f</rh-m> is left <rh-m>(Q_{b+1}\cap H_b)</rh-m>-invariant and therefore factors
+measurably through <rh-m>\mathfrak{o}_b(\sigma)</rh-m> as <rh-m>f(\sigma)=A(\mathfrak{o}_b(\sigma))</rh-m>. Put
+<rh-m>\tilde f(v'):=\mathbf{1}_{B_{i_0+6}}(v')A(t^{-1}v')</rh-m>. Since <rh-m>\sigma\mapsto t\mathfrak{o}_b(\sigma)</rh-m>
+pushes <rh-m>\theta_b</rh-m> to <rh-m>\delta^{(b)}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(a)) and
+<rh-m>t\mathfrak{o}_b(\sigma)\in B_{i_0+6}</rh-m> for <rh-m>\theta_b</rh-m>-a.e. <rh-m>\sigma</rh-m> with <rh-m>f(\sigma)\ne0</rh-m>, we have
+<rh-m>\int|f|^2\,d\theta_b=\int_{V_b}|\tilde f|^2\,d\delta^{(b)}</rh-m>, <rh-m>\tilde f\in L^1(\delta^{(b)})</rh-m>
+(from the <rh-m>L^1</rh-m> axiom of Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(c)), and
+<rh-d>F(v):=\int\psi\big(\xi h(v+y_0,t\mathfrak{o}_b(\sigma))\big)f(\sigma)\,d\theta_b(\sigma)
+=\int_{V_b}\psi\big(\xi h(v+y_0,v')\big)\tilde f(v')\,d\delta^{(b)}(v').</rh-d>
+Disintegrate <rh-m>\delta^{(b)}=(E_b\circ K_{\Gamma_b})_*(dp'\,dw'\,d\zeta'(z'))</rh-m> via
+Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) at size <rh-m>j=i_0+6</rh-m>, with base <rh-m>P_b=A\times A^{\sigma_b}</rh-m>,
+fibre <rh-m>(Z',\zeta')</rh-m>, and uniform fibre majorant <rh-m>\mu'(p')</rh-m> obeying
+<rh-m>\zeta'(\{z'\in Z':K_{\Gamma_b}((p',w'),z')\in B_{i_0+10}\})\le\mu'(p')</rh-m> (<rh-m>\forall w'\in A^\iota</rh-m>)
+and <rh-m>\int_{P_b}\mu'(p')\,dp'\le\Lambda^{99n(i_0+12)}</rh-m>.</p>
+<p>Write <rh-m>v=E_b\tilde v</rh-m> with <rh-m>\tilde v=((v_0,p_1);(p_2,w_v,v_1))</rh-m> (<rh-m>p=(p_1,p_2)\in P_b</rh-m>, <rh-m>w_v\in A^\iota</rh-m>,
+<rh-m>(v_0,v_1)\in A\times A^{\sigma_b}</rh-m>) and <rh-m>v'=E_bk</rh-m> with
+<rh-m>k=K_{\Gamma_b}((p',w'),z')=((k_0,p'_1);(p'_2,w',k_1))</rh-m> (<rh-m>p'=(p'_1,p'_2)\in P_b</rh-m>, <rh-m>w'\in A^\iota</rh-m>,
+<rh-m>z'=(k_1,a)\in Z'</rh-m>). Using <rh-m>E_b^*J_TE_b=\bigl(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\bigr)\oplus\bigl(\begin{smallmatrix}0&amp;0&amp;I_{\sigma_b}\\0&amp;I_\iota&amp;0\\I_{\sigma_b}&amp;0&amp;0\end{smallmatrix}\bigr)</rh-m>,
+the Hermitian pairing splits identically into three parts retaining both quadratic fibre coordinates
+<rh-m>v_0</rh-m> and <rh-m>k_0</rh-m>:
+<rh-d>h(E_b\tilde v+y_0,E_bk)
+=\bigl(\overline{v_0}\,p'_1+v_1^*p'_2\bigr)
++w_v^*w'
++\bigl(\overline{p_1}\,k_0+p_2^*k_1+h(y_0,E_bk)\bigr).</rh-d>
+Since <rh-m>\tilde f\in L^1(\delta^{(b)})</rh-m> and <rh-m>|\psi|=1</rh-m>, Fubini yields
+<rh-d>F(E_b\tilde v)
+=\int_{P_b}\psi\bigl(\xi(\overline{v_0}\,p'_1+v_1^*p'_2)\bigr)
+\left(\int_{A^\iota}\psi(\xi w_v^*w')\,h_{p,p'}(w')\,dw'\right)dp',</rh-d>
+where the absorbed fibre integral
+<rh-d>h_{p,p'}(w'):=\int_{Z'}\psi\bigl(\xi(\overline{p_1}\,k_0+p_2^*k_1+h(y_0,E_bk))\bigr)
+\tilde f(E_bk)\,d\zeta'(z')</rh-d>
+depends only on <rh-m>(p,p',w')</rh-m> (all quadratic dependence of <rh-m>k_0</rh-m> on <rh-m>w'</rh-m> is absorbed inside
+<rh-m>h_{p,p'}(w')</rh-m>, and by Fubini <rh-m>h_{p,p'}\in L^1(A^\iota)</rh-m> for a.e. <rh-m>p'\in P_b</rh-m>). Applying the
+triangle inequality over <rh-m>p'\in P_b</rh-m> and dropping the unit-modulus factor
+<rh-m>|\psi(\xi(\overline{v_0}\,p'_1+v_1^*p'_2))|=1</rh-m> eliminates all dependence on <rh-m>(v_0,v_1)</rh-m>:
+<rh-d>|F(E_b\tilde v)|\le\int_{P_b}N(p;p',w_v)\,dp',
+\qquad
+N(p;p',w_v):=\left|\int_{A^\iota}\psi(\xi w_v^*w')\,h_{p,p'}(w')\,dw'\right|.</rh-d>
+Because the right-hand side depends only on <rh-m>(p,w_v)</rh-m>, applying the fibre-bound inequality of
+Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) to <rh-m>q_0</rh-m> at size <rh-m>i_1</rh-m> (fibre bound <rh-m>M</rh-m>) gives
+<rh-d>\int_{B_{i_1}}|F(v)|^2\,dq_0(v)
+\le M\cdot\sup_{p\in P_b}\int_{A^\iota}\left(\int_{P_b}N(p;p',w_v)\,dp'\right)^2 dw_v.</rh-d>
+Fix any <rh-m>p\in P_b</rh-m>. Expanding the square by Tonelli and applying Cauchy–Schwarz in <rh-m>w_v</rh-m>
+(Minkowski’s integral inequality on <rh-m>L^2(A^\iota)</rh-m>) yields
+<rh-d>\left(\int_{A^\iota}\left(\int_{P_b}N(p;p',w_v)\,dp'\right)^2 dw_v\right)^{1/2}
+\le\int_{P_b}\left(\int_{A^\iota}N(p;p',w_v)^2\,dw_v\right)^{1/2} dp'.</rh-d>
+For a.e. <rh-m>p'\in P_b</rh-m> (where <rh-m>h_{p,p'}\in L^1(A^\iota)</rh-m>), the Plancherel contraction <a class="rhm-lib" data-ref="lib:B19.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B19-1" title="(B19.1): Classical">(B19.1)</a>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(ii)) in <rh-m>w_v\in A^\iota</rh-m> gives
+<rh-d>\int_{A^\iota}N(p;p',w_v)^2\,dw_v
+\le\Big(\frac{c_A}{|\xi|_A}\Big)^{|\iota|}\int_{A^\iota}|h_{p,p'}(w')|^2\,dw'.</rh-d>
+Since <rh-m>\tilde f(E_bk)=0</rh-m> unless <rh-m>E_bk\in B_{i_0+6}</rh-m>, which forces <rh-m>k\in B_{i_0+10}</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b), the <rh-m>z'</rh-m>-integral defining <rh-m>h_{p,p'}(w')</rh-m> is supported on
+<rh-m>Z_{p',w'}=\{z'\in Z':K_{\Gamma_b}((p',w'),z')\in B_{i_0+10}\}</rh-m> of measure <rh-m>\zeta'(Z_{p',w'})\le\mu'(p')</rh-m>.
+Cauchy–Schwarz in <rh-m>z'</rh-m> (using <rh-m>|\psi|=1</rh-m>) therefore gives
+<rh-d>|h_{p,p'}(w')|^2
+\le\zeta'(Z_{p',w'})\int_{Z'}|\tilde f(E_bK_{\Gamma_b}((p',w'),z'))|^2\,d\zeta'(z')
+\le\mu'(p')\int_{Z'}|\tilde f(E_bK_{\Gamma_b}((p',w'),z'))|^2\,d\zeta'(z').</rh-d>
+Integrating over <rh-m>w'\in A^\iota</rh-m>, taking square roots, integrating over <rh-m>p'\in P_b</rh-m>, and applying
+Cauchy–Schwarz in <rh-m>p'</rh-m> with factor <rh-m>\mu'(p')^{1/2}</rh-m> yields
+<rh-d>\begin{aligned}\int_{P_b}\!\left(\int_{A^\iota}N(p;p',w_v)^2\,dw_v\right)^{1/2}\!dp'
+&amp;\le\Big(\frac{c_A}{|\xi|_A}\Big)^{|\iota|/2}\!\int_{P_b}\!\mu'(p')^{1/2}
+  \left(\iint_{A^\iota\times Z'}|\tilde f\circ E_b\circ K_{\Gamma_b}|^2\,dw'\,d\zeta'\right)^{1/2}\!dp'\\
+&amp;\le\Big(\frac{c_A}{|\xi|_A}\Big)^{|\iota|/2}
+  \left(\int_{P_b}\mu'(p')\,dp'\right)^{1/2}\left(\int_{V_b}|\tilde f|^2\,d\delta^{(b)}\right)^{1/2}.\end{aligned}</rh-d>
+Squaring, substituting <rh-m>\int_{P_b}\mu'(p')\,dp'\le\Lambda^{99n(i_0+12)}</rh-m> and
+<rh-m>\int_{V_b}|\tilde f|^2\,d\delta^{(b)}=\int|f|^2\,d\theta_b</rh-m>, and multiplying by <rh-m>M</rh-m> gives
+<rh-m>M\Lambda^{99n(i_0+12)}(c_A/|\xi|_A)^{|\iota|}\int|f|^2\,d\theta_b</rh-m>.</p>
+<p>(e) Assume <rh-m>\int\Phi\,d\eta_a&gt;0</rh-m> and pick <rh-m>n_0\in S\cap\mathcal{N}_a</rh-m> with its associated
+<rh-m>t_0\in Q_{a+1}\cap H_a</rh-m> and <rh-m>q\in\mathcal{N}_{&lt;a+1}</rh-m> (<rh-m>t_0qx\in B_{i_0}</rh-m>). Factor <rh-m>t_0=tr_0</rh-m> with
+<rh-m>t\in H_{a+1}</rh-m> and <rh-m>r_0\in\mathcal{N}_a</rh-m>. Conjugating by <rh-m>t\in H_{a+1}</rh-m>, left-shifting by
+<rh-m>r_0^{-1}</rh-m>, and right-shifting by <rh-m>r_0n_0</rh-m> (all preserving <rh-m>\eta_a</rh-m>) replaces <rh-m>n\in\mathcal{N}_a</rh-m>
+by <rh-m>n':=r_0^{-1}(t^{-1}nt)r_0n_0=t_0^{-1}nt_0n_0</rh-m>, so <rh-m>t_0n'=nt_0n_0</rh-m> and
+<rh-m>t_0n_0(t_0n')^{-1}=n^{-1}</rh-m>. For <rh-m>n=\nu_a(v,\beta)\in\mathcal{N}_a</rh-m>
+with <rh-m>\Phi(n')\ne0</rh-m>, the hypothesis gives <rh-m>\nu\in\mathcal{N}_{&lt;a}</rh-m> with
+<rh-m>u^{-1}(\nu n^{-1}-1)_{e_a^*}\in B_{j_0}</rh-m>. Writing <rh-m>n'=\nu_a(v',\beta')</rh-m> with <rh-m>v'=t^{-1}v+v_0</rh-m>
+and unfolding <rh-m>k_{a+1}((n')^\varepsilon x,n'y)=\int k_{a+2}(\sigma(n')^\varepsilon x,\sigma n'y)\,d\theta_{a+1}(\sigma)</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(a)), conjugating <rh-m>n'\in\mathcal{N}_a</rh-m> past <rh-m>\sigma\in H_{a+1}</rh-m> produces
+<rh-m>\sigma n'\sigma^{-1}\in\mathcal{N}_a\le\mathcal{N}_{&lt;a+1}</rh-m>; the pairing-kernel twist law and
+<rh-m>g_F^{-1}(\sigma(dsd^{-1})-\sigma(s^\varepsilon))=\xi\sigma(s)</rh-m> pull out the phase
+<rh-m>\psi(\xi\sigma(\sigma n'\sigma^{-1}))=\psi(-\xi h(t^{-1}v+v_0,\mathfrak{o}_{a+1}(\sigma)))=\psi((-\xi\bar u)h(u^{-1}v+y_0,t\mathfrak{o}_{a+1}(\sigma)))</rh-m>
+(with <rh-m>y_0:=u^{-1}tv_0</rh-m>). Applying Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(c) at scale <rh-m>u</rh-m> and size
+<rh-m>j_0</rh-m> (factor <rh-m>C\mathrm{fl}_a(u)\Lambda^{j_0+2}</rh-m>), followed by (d) at <rh-m>b=a+1</rh-m> with
+<rh-m>q':=r_0q\in\mathcal{N}_{&lt;a+1}</rh-m> (<rh-m>tq'x=t_0qx\in B_{i_0}</rh-m>), parameter <rh-m>-\xi\bar u</rh-m>
+(<rh-m>|-\xi\bar u|_A=|\xi u|_A</rh-m>), and <rh-m>q_0=\mu_{a+1}</rh-m> at size <rh-m>j_0</rh-m> (fibre bound
+<rh-m>M=\Lambda^{99n(j_0+6)}</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b)), yields total <rh-m>\Lambda</rh-m>-exponent
+<rh-d>(j_0+2)+99n(j_0+6)+99n(i_0+12)
+=99ni_0+(99n+1)j_0+1782n+2
+\le 100n(i_0+j_0+31)</rh-d>
+(since <rh-m>n\ge1</rh-m> gives <rh-m>99n+1\le100n</rh-m> and <rh-m>1782n+2\le1784n\le3100n</rh-m>), proving (e).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Local Theorem.</strong> 
+For a level <rh-m>F</rh-m>, <rh-m>p,q\colon\N\to A^\times</rh-m>, and <rh-m>W,W'\colon G\to\C^I</rh-m>: set
+<rh-m>\kappa_j(p,q):=\prod_{a&lt;j}|p_aq_a|_A^{\frac12(k+1+2(\varrho-(a+1)))}</rh-m>; call <rh-m>W</rh-m> <em>Bessel of
+frequency <rh-m>\eta\in A^\times</rh-m></em> if it is bounded measurable with <rh-m>W(uy)=\psi(\eta\sigma(u))W(y)</rh-m>
+(<rh-m>u\in\sU</rh-m>), and <em>cut for <rh-m>F</rh-m></em> if it has frequency <rh-m>g_F^{-1}</rh-m> and <rh-m>W(y)\ne0\implies y\in\sU\cB</rh-m>;
+put <rh-m>k^{(d)}_{W,W'}(x,y):=\langle W(x),W'(dy)\rangle</rh-m> and
+<rh-m>\mathsf{N}(W,W'):=\iint|\langle W(x),W'(y)\rangle|^2\,d\bar\theta(x)\,d\bar\theta(y)</rh-m>. With
+<rh-m>k=k^{(1)}_{W,W}</rh-m>, <rh-m>k^{\mathrm{self}}=k^{(\mathfrak{t}_j)}_{W,W}</rh-m>, <rh-m>k'=k^{(\mathfrak{t}_j)}_{W,W'}</rh-m> (<rh-m>\mathfrak{t}_j:=\mathfrak{t}_j(p,q)</rh-m>),
+<rh-m>\mathsf{K}^{(1)}_j(d,w;g):=k_j(g,gx)\overline{(k^{(d)}_{W,W})_j(w^{-1}g,w^{-1}gx)}</rh-m>, and
+<rh-m>\mathsf{F}_j(x;\omega):=\int|\mathsf{K}_j(p,q,x,\omega;g)|\,d\mathsf{m}_j(g)</rh-m>, define
+<rh-d>\begin{aligned}\mathsf{K}_j(p,q,x,\omega;g)&amp;=\iint\omega(\sigma\tau^{-1})\,\mathsf{K}^{(1)}_{j+1}(\mathfrak{t}_j,\sigma w_p\tau^{-1};\sigma g)\,d\theta_j(\tau)\,d\theta_j(\sigma),\\
+\mathcal{I}_j(p,q;\omega)&amp;=\kappa_j(p,q)\iint\mathsf{K}_j(p,q,x,\omega;g)\,d(\mathsf{M}\otimes\mathsf{m}_j)(x,g),\\
+\mathcal{I}_j^+(W,W';x)&amp;=\int\mathsf{P}_j(k;g,gx)\,\mathsf{P}_j(k';w_p^{-1}g,w_p^{-1}gx)\,d\mathsf{m}_j(g),\\
+\mathsf{D}_j(\Gamma,W,W';x)&amp;=\Big(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1})\Big)^2C_*^3\,\mathsf{Z}_0(k,x)\,\mathsf{Z}_j(k',x).\end{aligned}</rh-d>
+Then <rh-m>|\mathcal{I}_j(p,q;\omega)|\le\kappa_j(p,q)\int\mathsf{F}_j(x;\omega)\,d\mathsf{M}(x)</rh-m>, and
+<rh-m>|\omega|\le1\implies\mathsf{F}_j(x;\omega)\le\mathcal{I}_j^+(W,W;x)</rh-m>.</p><div class="rhm-statement rhm-theorem" id="thm-rp-local" data-label="thm:rp-local"><p class="rhm-statement-head"><strong>Theorem 9.14</strong> <span class="rhm-statement-title">(Local Theorem)</span></p><div class="rhm-statement-body"><p>Let <rh-m>\Gamma,\Gamma'</rh-m> be gauges for <rh-m>F</rh-m>, <rh-m>W</rh-m> be cut for <rh-m>F</rh-m>, and <rh-m>W'</rh-m> be Bessel of frequency
+<rh-m>g_F^{-1}</rh-m>. In (c)–(f), assume <rh-m>\mathsf{M}</rh-m> is Haar and <rh-m>j\le\varrho</rh-m>; in the second
+bound of (c) and in (d)–(f), assume also that <rh-m>p</rh-m> is a <rh-m>\Gamma</rh-m>-head of length
+<rh-m>j</rh-m> and <rh-m>x\in\cT</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Capped pivot and self-norm bounds:</em> Let <rh-m>k</rh-m> be a pairing kernel at <rh-m>j\le\varrho</rh-m>
+  twisted by <rh-m>d</rh-m>. (i) If <rh-m>x\in\cT</rh-m> and every <rh-m>\sigma\in H_l</rh-m> with <rh-m>k(\sigma g,\sigma gx)\ne0</rh-m>
+  admits <rh-m>l\le a&lt;\varrho</rh-m> with <rh-m>\Vol(\mathfrak{g}_a(\sigma g,\sigma gx))\le\varepsilon</rh-m>, then
+  <rh-m>\mathsf{P}_l(k;g,gx)^2\le\varepsilon^{s_F}\Lambda^{10^4n(\varrho-l)}\mathsf{b}_l(g)/\wp_l(g,gx)</rh-m>.
+  (ii) If <rh-m>\mathsf{M}</rh-m> is Haar, then
+  <rh-m>\int_{\sP(\Gamma)}\mathsf{Z}_j(k,x)\,d\mathsf{M}(x)\le n(\prod_{l&lt;\varrho}K_l)\iint|k(g,y)|^2\,d\bar\theta(g)\,d\bar\theta(y)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Pairing kernels and descent:</em> <rh-m>k^{(\mathfrak{t}_j)}_{W,W'}</rh-m> is a pairing kernel
+  at <rh-m>j</rh-m> twisted by <rh-m>\mathfrak{t}_j</rh-m>, and <rh-m>\mathsf{K}^{(1)}_j(\mathfrak{t}_j,w_p;g)=\mathsf{K}_j(p,q,x,1;g)</rh-m>.
+  If <rh-m>\int\mathcal{I}_b^+(W,W;x)\,d\mathsf{M}(x)&lt;\infty</rh-m> (<rh-m>b\le\varrho</rh-m>),
+  <rh-m>\theta_b=((v(\cdot)^{-1})_*(\rho\,dc))*\zeta</rh-m> with <rh-m>\zeta</rh-m> carried by <rh-m>Q_{b+1}\cap H_b</rh-m> and
+  <rh-m>\rho&lt;\infty</rh-m> a.e., and
+  <rh-m>\Psi(c)=t\kappa_b(p,q)\rho(c)\psi(\eta Z(v(c))_{bb})\int\mathsf{K}^{(1)}_{b+1}(\mathfrak{t}_b,w_pv(c);g)\,d(\mathsf{M}\otimes(\zeta*\theta_b*\mathsf{m}_b))</rh-m>
+  a.e., then <rh-m>\Psi\in L^1(dc)</rh-m> with <rh-m>\int\Psi(c)\,dc=t\mathcal{I}_b(p,q;\psi(\eta Z(\cdot)_{bb}))</rh-m>.
+  Hence for <rh-m>a&lt;\varrho</rh-m>, <rh-m>c\mapsto\psi(\eta c)t\mathcal{I}_{a+1}((p,c),(q,c);1)</rh-m> is integrable
+  with integral <rh-m>t\mathcal{I}_a(p,q;\psi(\eta Z(\cdot)_{aa}))</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Positions integral and self-norm reduction:</em> If <rh-m>q</rh-m> is a <rh-m>\Gamma</rh-m>-head of length
+  <rh-m>j</rh-m>, <rh-m>e,\Theta_0\ge0</rh-m>, <rh-m>\mathsf{N}(W,W)\mathsf{N}(W,W')\le\Theta_0^2</rh-m>, <rh-m>S\subset\sP(\Gamma')</rh-m>, and
+  <rh-m>f(x)^2\le e^2\mathsf{D}_j(\Gamma,W,W';x)</rh-m> on <rh-m>S</rh-m>, then
+  <rh-d>\kappa_j(p,q)\int_S f(x)\,d\mathsf{M}(x)
+  \le e\Big(\prod_{l&lt;\varrho}\mathrm{fl}_l(g_F)\Big)c_A^{|\iota|\varrho}\Lambda^{1.5\cdot10^6n^3+1}(\Lambda')^{50000n^2}\Theta_0.</rh-d>
+  If <rh-m>f_0\ge0</rh-m> satisfies
+  <rh-m>f_0(g)^2\le KC_*(\mathsf{b}_j(g)/\wp_j(g,gx))(\mathsf{b}'_j(w_p^{-1}g)/\wp_j(w_p^{-1}g,w_p^{-1}gx))</rh-m>
+  where <rh-m>f_0(g)\ne0</rh-m>, then <rh-m>(\int f_0\,d\mathsf{m}_j)^2\le K\mathsf{D}_j(\Gamma,W,W';x)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Majorant bound:</em> Assume <rh-m>\mathrm{FM}_j(V,1)</rh-m> (<rh-m>V\ge1</rh-m>) and
+  <rh-m>W'(y)\ne0\implies y\in Q_j\cB</rh-m>. If <rh-m>\sigma_0\ge1</rh-m>, or if <rh-m>\langle W(y),W(yx)\rangle\ne0</rh-m> with
+  <rh-m>w_p^{-1}y,w_q^{-1}yx\in Q_j\cB</rh-m> forces <rh-m>\Vol(\mathfrak{g}_a(y,yx))\le\sigma_0</rh-m> for some
+  <rh-m>j\le a&lt;\varrho</rh-m>, then <rh-m>\mathcal{I}_j^+(W,W';x)^2\le\sigma_0^{s_F}V^2\mathsf{D}_j(\Gamma,W,W';x)</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Character bound:</em> If <rh-m>\eta\in A</rh-m> and <rh-m>\xi\in A^\times</rh-m> satisfy
+  <rh-m>\psi(\eta z)=\psi(\xi z)</rh-m> on <rh-m>B_{200n^2}</rh-m>, then
+  <rh-m>\mathsf{F}_j(x;\psi(\eta Z(\cdot)_{jj}))^2\le(c_A/|\xi|_A)^{|\iota|}\mathsf{D}_j(\Gamma,W,W;x)</rh-m>.</p></div></li><li><span class="rhm-item-label">(f)</span> <div class="rhm-item-body"><p><em>Unequal-heads bound:</em> If <rh-m>1\le j=i+1\le\varrho</rh-m> and
+  <rh-m>\xi:=g_F^{-1}(p_i^{-1}-q_i^{-1})\in A^\times</rh-m>, then
+  <rh-m>\mathsf{F}_j(x;1)^2\le(c_A/|\xi|_A)^{|\iota|}\mathsf{D}_j(\Gamma,W,W;x)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="thm:rp-local"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) <em>Part (i):</em> Induct on <rh-m>\varrho-l\ge0</rh-m>. At <rh-m>l=\varrho</rh-m>, no <rh-m>a&lt;\varrho</rh-m> satisfies <rh-m>l\le a</rh-m>,
+so the hypothesis forces <rh-m>k(\sigma g,\sigma gx)=0</rh-m> for all <rh-m>\sigma\in H_\varrho</rh-m>, hence
+<rh-m>k_{\varrho+1}(\sigma g,\sigma gx)=0</rh-m> <rh-m>\theta_\varrho</rh-m>-a.e. and <rh-m>\mathsf{P}_\varrho(k;g,gx)=0</rh-m>.
+For <rh-m>l&lt;\varrho</rh-m>, put <rh-m>u(g'):=\wp_l(g',g'x)/\wp_{l+1}(g',g'x)=\Vol(\mathfrak{g}_l(g',g'x))^{-s_F}</rh-m>
+and <rh-m>v(\sigma):=\varepsilon^{s_F}\Lambda^{10^4n(\varrho-(l+1))}(\mathsf{A}_l+\mathsf{b}_{l+1})(\sigma g)/\wp_l(g,gx)</rh-m>.
+By Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(a), <rh-m>\mathrm{FM}_l(\Lambda^{10^4n},u)</rh-m> holds. We verify
+<rh-m>|k_{l+1}(\sigma g,\sigma gx)|^2\le u(\sigma g)v(\sigma)</rh-m> for every <rh-m>\sigma\in H_l</rh-m> (noting
+<rh-m>\wp_l(\sigma g,\sigma gx)=\wp_l(g,gx)</rh-m> since <rh-m>\sigma\in H_l\le Q_l</rh-m>):</p><ul class="rhm-list"><li><div class="rhm-item-body"><p>If <rh-m>\Vol(\mathfrak{g}_l(\sigma g,\sigma gx))\le\varepsilon</rh-m>, then
+  <rh-m>|k_{l+1}(\sigma g,\sigma gx)|^2
+  =u(\sigma g)\Vol(\mathfrak{g}_l(\sigma g,\sigma gx))^{s_F}|k_{l+1}(\sigma g,\sigma gx)|^2
+  \le u(\sigma g)\varepsilon^{s_F}\mathsf{A}_l(\sigma g)/\wp_l(g,gx)
+  \le u(\sigma g)v(\sigma)</rh-m> (as <rh-m>\Lambda\ge1</rh-m> and <rh-m>\mathsf{A}_l\le\mathsf{A}_l+\mathsf{b}_{l+1}</rh-m>).</p></div></li><li><div class="rhm-item-body"><p>If <rh-m>\Vol(\mathfrak{g}_l(\sigma g,\sigma gx))&gt;\varepsilon</rh-m>, then for every <rh-m>\tau\in H_{l+1}</rh-m>
+  with <rh-m>k(\tau\sigma g,\tau\sigma gx)\ne0</rh-m>, since <rh-m>\tau\sigma\in H_l</rh-m> and
+  <rh-m>\mathfrak{g}_l(\tau\sigma g,\tau\sigma gx)=\mathfrak{g}_l(\sigma g,\sigma gx)</rh-m>
+  (Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(a)), the cap hypothesis yields <rh-m>l+1\le a&lt;\varrho</rh-m> with
+  <rh-m>\Vol(\mathfrak{g}_a(\tau\sigma g,\tau\sigma gx))\le\varepsilon</rh-m>. Applying Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(a)
+  and the induction hypothesis at <rh-m>l+1</rh-m> gives
+  <rh-d>\begin{aligned}|k_{l+1}(\sigma g,\sigma gx)|^2
+  &amp;\le\mathsf{P}_{l+1}(k;\sigma g,\sigma gx)^2
+  \le\varepsilon^{s_F}\Lambda^{10^4n(\varrho-(l+1))}\frac{\mathsf{b}_{l+1}(\sigma g)}{\wp_{l+1}(\sigma g,\sigma gx)} \\
+  &amp;=u(\sigma g)\varepsilon^{s_F}\Lambda^{10^4n(\varrho-(l+1))}\frac{\mathsf{b}_{l+1}(\sigma g)}{\wp_l(g,gx)}
+  \le u(\sigma g)v(\sigma).\end{aligned}</rh-d></p></div></li></ul><p>Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(c) now yields
+<rh-m>\mathsf{P}_l(k;g,gx)^2\le\Lambda^{10^4n}\int v\,d\theta_l=\varepsilon^{s_F}\Lambda^{10^4n(\varrho-l)}\mathsf{b}_l(g)/\wp_l(g,gx)</rh-m>.</p>
+<p><em>Part (ii):</em> Put <rh-m>W_l(g,y):=\int\mathbf{1}_{\sP(\Gamma)}(g^{-1}\nu y)\,d\eta_{&lt;l}(\nu)</rh-m>,
+<rh-m>\Phi_l(g,y):=\min(\infty\cdot W_l(g,y),|k_{l+1}(g,y)|^2)</rh-m>, and
+<rh-m>c_0:=(\prod_{a&lt;\varrho}K_a)\iint|k(g,y)|^2\,d\bar\theta(g)\,d\bar\theta(y)</rh-m>, assuming <rh-m>c_0&lt;\infty</rh-m>
+(else (a)(ii) is trivial). By downward induction
+on <rh-m>l\in\{j,j+1,\dots,\varrho+1\}</rh-m>, we construct an <rh-m>s</rh-m>-finite measure <rh-m>\rho_l</rh-m> on <rh-m>G</rh-m> satisfying:
+(1) <rh-m>\mathsf{M}=\eta_{&lt;l}*\rho_l</rh-m>;
+(2) <rh-m>lc_0+\int_{\sP(\Gamma)}\mathsf{Z}_l(k,x)\,d\mathsf{M}(x)\le nc_0</rh-m>; and
+(3) <rh-m>(\prod_{a&lt;l,\,a&lt;\varrho}K_a)\iint\Phi_l(g,y)\,d\rho_l(y)\,d\theta_{[0,l]}(g)\le c_0</rh-m>.
+At the base <rh-m>l=\varrho+1=n</rh-m>, take <rh-m>\rho_{\varrho+1}:=\bar\theta</rh-m>: then <rh-m>\mathsf{M}=\eta_{&lt;\varrho}*\bar\theta</rh-m>
+gives (1), <rh-m>\mathsf{Z}_n=0</rh-m> gives (2) (<rh-m>nc_0\le nc_0</rh-m>), and
+<rh-m>k_{\varrho+2}=k</rh-m>, <rh-m>\Phi_{\varrho+1}\le|k|^2</rh-m>, <rh-m>\theta_{[0,\varrho+1]}=\bar\theta</rh-m> give (3).</p>
+<p>For the step <rh-m>l+1\to l</rh-m> (<rh-m>j\le l\le\varrho</rh-m>), put <rh-m>\rho_l:=\eta_l*\rho_{l+1}</rh-m>, so
+<rh-m>\eta_{&lt;l}*\rho_l=\eta_{&lt;l+1}*\rho_{l+1}=\mathsf{M}</rh-m>, giving (1).
+We first verify (3) at <rh-m>l</rh-m> from (3) at <rh-m>l+1</rh-m>. Write
+<rh-m>\theta_{[0,l+1]}=\theta_{l+1}*\theta_{[0,l]}</rh-m> and <rh-m>\rho_l=\eta_l*\rho_{l+1}</rh-m>. For any
+<rh-m>\sigma\in H_{l+1}</rh-m>, left Haar invariance of <rh-m>\mathsf{M}</rh-m> and
+<rh-m>\delta_\sigma*\eta_{&lt;l+1}=\eta_{&lt;l+1}*\delta_\sigma</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(iii)) give
+<rh-m>\eta_{&lt;l+1}*(\delta_\sigma*\rho_{l+1})=\delta_\sigma*\mathsf{M}=\mathsf{M}=\eta_{&lt;l+1}*\rho_{l+1}</rh-m>.
+Pick strictly positive <rh-m>f\in L^1(G,\mathsf{M})</rh-m> and set <rh-m>A_f(x):=\int f(ux)\,d\eta_{&lt;l+1}(u)</rh-m>
+(left <rh-m>\mathcal{N}_{&lt;l+1}</rh-m>-invariant by right invariance of <rh-m>\eta_{&lt;l+1}</rh-m>, and <rh-m>0&lt;A_f&lt;\infty</rh-m>
+a.e. for both <rh-m>\rho_{l+1}</rh-m> and <rh-m>\delta_\sigma*\rho_{l+1}</rh-m> by Tonelli). For any nonnegative
+measurable left <rh-m>\mathcal{N}_{&lt;l+1}</rh-m>-invariant <rh-m>\Psi</rh-m>, Tonelli gives
+<rh-m>\int\Psi\,d\nu=\int(\Psi/A_f)f\,d\mathsf{M}</rh-m> for <rh-m>\nu\in\{\rho_{l+1},\delta_\sigma*\rho_{l+1}\}</rh-m>,
+hence <rh-m>\int\Psi(y)\,d\rho_{l+1}(y)=\int\Psi(\sigma y)\,d\rho_{l+1}(y)</rh-m>. Since
+<rh-m>y\mapsto\Phi_{l+1}(\sigma g,y)</rh-m> is left <rh-m>\mathcal{N}_{&lt;l+1}</rh-m>-invariant (by right
+<rh-m>\mathcal{N}_{&lt;l+1}</rh-m>-invariance of <rh-m>\eta_{&lt;l+1}</rh-m> in <rh-m>W_{l+1}</rh-m> and the twist law in
+Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(c) with <rh-m>|\psi|=1</rh-m>), applying this identity and integrating over
+<rh-m>d\theta_{l+1}(\sigma)\,d\theta_{[0,l]}(g)</rh-m> yields
+<rh-m>\iint\Phi_{l+1}(g,y)\,d\rho_{l+1}(y)\,d\theta_{[0,l+1]}(g)=\iiint\Phi_{l+1}(\sigma g,\sigma y)\,d\theta_{l+1}(\sigma)\,d\rho_{l+1}(y)\,d\theta_{[0,l]}(g)</rh-m>.
+Fix <rh-m>(g,y)</rh-m>; if <rh-m>W_{l+1}(g,y)=0</rh-m>, then <rh-m>\int\Phi_l(g,ny)\,d\eta_l(n)=0</rh-m> directly. Otherwise
+<rh-m>W_{l+1}(g,y)&gt;0</rh-m>, so <rh-m>\Phi_{l+1}(\sigma g,\sigma y)=|k_{l+2}(\sigma g,\sigma y)|^2</rh-m>:</p><ul class="rhm-list"><li><div class="rhm-item-body"><p>When <rh-m>l=\varrho</rh-m>, <rh-m>\eta_\varrho=\delta_1</rh-m> and <rh-m>\theta_{\varrho+1}=\mu_{\mathsf{H}}</rh-m> satisfies
+  <rh-m>\mathrm{FM}_{\varrho+1}(1,1)</rh-m> (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(b)), so Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(a),(c)
+  give <rh-m>\Phi_\varrho(g,y)\le|k_{\varrho+1}(g,y)|^2\le\int|k_{\varrho+2}(\sigma g,\sigma y)|^2\,d\mu_{\mathsf{H}}(\sigma)</rh-m>,
+  yielding (3) at <rh-m>l=\varrho</rh-m> (as <rh-m>\prod_{a&lt;\varrho}K_a</rh-m> is unchanged).</p></div></li><li><div class="rhm-item-body"><p>When <rh-m>l&lt;\varrho</rh-m>, apply Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(e) at <rh-m>a=l</rh-m> with
+  <rh-m>(\xi,u,\varepsilon,C)=(g_F^{-1},g_F,0,1)</rh-m> to <rh-m>\Phi(n):=\Phi_l(g,ny)</rh-m>: for <rh-m>s\in\mathcal{N}_l\le H_j</rh-m>,
+  <rh-m>dsd^{-1}=s</rh-m> gives <rh-m>g_F^{-1}(\sigma(dsd^{-1})-\sigma(1))=g_F^{-1}\sigma(s)</rh-m>. On the support <rh-m>S</rh-m>
+  where <rh-m>\Phi_l(g,ny)\ne0</rh-m>, we have <rh-m>g\in Q_{l+1}\cB</rh-m> (since <rh-m>k_{l+1}(g,ny)\ne0</rh-m>) and
+  <rh-m>\exists\nu_1\in\mathcal{N}_{&lt;l}</rh-m> with <rh-m>g^{-1}\nu_1ny\in\sP(\Gamma)</rh-m>. Picking <rh-m>\xi_0\in Q_{l+1}</rh-m>
+  with <rh-m>\xi_0 g\in\cB</rh-m> and factoring <rh-m>\xi_0=tq</rh-m> (<rh-m>t\in Q_{l+1}\cap H_l</rh-m>, <rh-m>q\in\mathcal{N}_{&lt;l+1}</rh-m>)
+  gives <rh-m>tqg=\xi_0 g\in\cB\subset B_1</rh-m> (<rh-m>i_0=1</rh-m>); for any <rh-m>m,n\in S</rh-m> with
+  <rh-m>g^{-1}\nu_1my,g^{-1}\mu_1ny\in\sP(\Gamma)</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(d) at
+  <rh-m>\xi_0 g\in\cB</rh-m> gives <rh-m>g_F^{-1}(\xi_0\nu_1mn^{-1}\mu_1^{-1}\xi_0^{-1}-1)\in B_{14}</rh-m>, which
+  conjugates into <rh-m>g_F^{-1}(\nu tm(tn)^{-1}-1)_{e_l^*}\in B_{14}</rh-m> for some <rh-m>\nu\in\mathcal{N}_{&lt;l}</rh-m>
+  (<rh-m>j_0=14</rh-m>). Substituting <rh-m>i_0=1</rh-m>, <rh-m>j_0=14</rh-m>, <rh-m>|\xi u|_A=|g_F^{-1}g_F|_A=1</rh-m>, and
+  <rh-m>100n(1+14+31)=4600n</rh-m> into Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(e) yields
+  <rh-d>\int\Phi_l(g,ny)\,d\eta_l(n)
+  \le c_A^{|\iota|}\mathrm{fl}_l(g_F)\Lambda^{4600n}\int|k_{l+2}(\sigma g,\sigma y)|^2\,d\theta_{l+1}(\sigma)
+  =K_l\int\Phi_{l+1}(\sigma g,\sigma y)\,d\theta_{l+1}(\sigma).</rh-d>
+  Multiplying by <rh-m>\prod_{a&lt;l}K_a</rh-m> and integrating over <rh-m>\rho_{l+1}\otimes\theta_{[0,l]}</rh-m> yields (3)
+  at <rh-m>l</rh-m>.</p></div></li></ul><p>To deduce (2) at <rh-m>l</rh-m>, use Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(b) (<rh-m>\mathsf{Z}_l=\int\mathsf{A}_l\,d\theta_{[0,l]}+\mathsf{Z}_{l+1}</rh-m>).
+By left Haar invariance of <rh-m>\mathsf{M}</rh-m> (<rh-m>x=g^{-1}z</rh-m>), <rh-m>\mathsf{M}=\eta_{&lt;l}*\rho_l</rh-m> (<rh-m>z=\nu y</rh-m>),
+<rh-m>|k_{l+1}(g,\nu y)|=|k_{l+1}(g,y)|</rh-m> (<rh-m>\nu\in\mathcal{N}_{&lt;l}</rh-m>), Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(b),
+and (3) at <rh-m>l</rh-m>:
+<rh-d>\begin{aligned}\int_{\sP(\Gamma)}\int\mathsf{A}_l(g)\,d\theta_{[0,l]}(g)\,d\mathsf{M}(x)
+&amp;=\iint\Bigl(\int\mathbf{1}_{\sP(\Gamma)}(g^{-1}\nu y)\,\wp_l(g,\nu y)\,d\eta_{&lt;l}(\nu)\Bigr)
+  |k_{l+1}(g,y)|^2\,d\rho_l(y)\,d\theta_{[0,l]}(g)\\
+&amp;\le\Bigl(\prod_{a&lt;l,\,a&lt;\varrho}K_a\Bigr)\iint\Phi_l(g,y)\,d\rho_l(y)\,d\theta_{[0,l]}(g)
+ \le c_0.\end{aligned}</rh-d>
+Adding to (2) at <rh-m>l+1</rh-m> cancels <rh-m>c_0</rh-m> against <rh-m>(l+1)c_0</rh-m> to yield (2) at <rh-m>l</rh-m>.
+Evaluating at <rh-m>l=j</rh-m> and dropping <rh-m>jc_0\ge0</rh-m> proves (a)(ii).</p>
+<p>(b) Boundedness of <rh-m>W,W'</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(a), and superdiagonal conjugation
+invariance of <rh-m>\sigma</rh-m> under <rh-m>H_j</rh-m> check the pairing-kernel axioms; Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(a)
+gives <rh-m>\mathsf{K}^{(1)}_j=\mathsf{K}_j(\cdot;1)</rh-m>. In <rh-m>\mathcal{I}_b(p,q;\psi(\eta Z(\cdot)_{bb}))</rh-m>,
+for fixed <rh-m>(x,g,\sigma)</rh-m> the <rh-m>\tau</rh-m>-integrand
+<rh-m>\psi(\eta Z(\sigma\tau^{-1})_{bb})\,\overline{(k^{(\mathfrak{t}_b)}_{W,W})_{b+1}(\tau w_p^{-1}g,\tau w_p^{-1}gx)}</rh-m>
+(and its modulus) is left <rh-m>(Q_{b+1}\cap H_b)</rh-m>-invariant in <rh-m>\tau</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(a) and
+<rh-m>Z(\sigma\tau^{-1})_{bb}=h(\mathfrak{o}_b(\sigma),\mathfrak{o}_b(\tau))</rh-m>. Quotient invariance of
+<rh-m>\theta_b</rh-m> on left <rh-m>(Q_{b+1}\cap H_b)</rh-m>-invariant tests (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c) with
+<rh-m>S=H_b</rh-m>) therefore allows the substitution <rh-m>\tau\mapsto\tau\sigma</rh-m>, turning <rh-m>\sigma\tau^{-1}</rh-m> into
+<rh-m>\tau^{-1}</rh-m> and <rh-m>\tau w_p^{-1}g</rh-m> into <rh-m>\tau w_p^{-1}(\sigma g)</rh-m> (since <rh-m>\sigma\in H_b</rh-m> commutes with
+<rh-m>w_p</rh-m>). Disintegrating <rh-m>\theta_b=((v(\cdot)^{-1})_*(\rho\,dc))*\zeta</rh-m> as <rh-m>\tau=v(c)^{-1}z</rh-m>
+(<rh-m>z\in Q_{b+1}\cap H_b</rh-m>), using <rh-m>Z(z^{-1}v(c))_{bb}=Z(v(c))_{bb}</rh-m>, left <rh-m>(Q_{b+1}\cap H_b)</rh-m>-invariance
+of <rh-m>k_{b+1}</rh-m>, commutation of <rh-m>z\in H_b</rh-m> with <rh-m>w_p</rh-m>, and setting <rh-m>g'=z\sigma g</rh-m> (law
+<rh-m>\zeta*\theta_b*\mathsf{m}_b</rh-m>) identifies the integral with <rh-m>\int\Psi(c)\,dc</rh-m>; the same change of
+variables on the modulus is bounded by <rh-m>\int\mathcal{I}_b^+(W,W;x)\,d\mathsf{M}(x)&lt;\infty</rh-m>, justifying
+Fubini and <rh-m>\Psi\in L^1(dc)</rh-m>. Taking <rh-m>b=a&lt;\varrho</rh-m>, <rh-m>v(c)=w_a(c)</rh-m>, <rh-m>\zeta=\eta_a</rh-m>,
+<rh-m>\rho(c)=|c|_A^{k+1+2(\varrho-a-1)}</rh-m> (<rh-m>Z(w_a(c))_{aa}=c</rh-m>) gives the consequence.</p>
+<p>(c) <em>First bound:</em> On <rh-m>S\subset\sP(\Gamma')</rh-m>, since <rh-m>e\ge0</rh-m>,
+<rh-m>|f(x)|\le e\bigl(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1})\bigr)C_*^{3/2}\mathsf{Z}_0(k,x)^{1/2}\mathsf{Z}_j(k',x)^{1/2}</rh-m>.
+Integrating over <rh-m>S\subset\sP(\Gamma')</rh-m>, squaring, and applying Cauchy–Schwarz yields
+<rh-d>\Bigl(\kappa_j(p,q)\int_S |f|\,d\mathsf{M}\Bigr)^2
+\le e^2\kappa_j(p,q)^2\Bigl(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1})^2\Bigr)C_*^3
+    \Bigl(\int_{\sP(\Gamma')}\mathsf{Z}_0(k,x)\,d\mathsf{M}\Bigr)
+    \Bigl(\int_{\sP(\Gamma')}\mathsf{Z}_j(k',x)\,d\mathsf{M}\Bigr).</rh-d>
+Applying (a)(ii) in gauge <rh-m>\Gamma'</rh-m> (with <rh-m>K'_l=\mathrm{fl}_l(g_F)c_A^{|\iota|}(\Lambda')^{4600n}</rh-m>)
+to both integrals and transforming <rh-m>\iint|k'(g,y)|^2\,d\bar\theta(g)\,d\bar\theta(y)</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(b) produces
+<rh-m>n^2(\prod_{l&lt;\varrho}K'_l)^2(\prod_{a&lt;j}|p_a/q_a|_A^{d_a+1})\mathsf{N}(W,W)\mathsf{N}(W,W')</rh-m>,
+where <rh-m>d_a:=k+1+2(\varrho-(a+1))=k-1+2(\varrho-a)</rh-m> (so <rh-m>d_a+1=k+2(\varrho-a)</rh-m>).
+For each <rh-m>a&lt;j</rh-m>, the <rh-m>p_a,q_a</rh-m>-factors combine as
+<rh-d>\underbrace{|p_aq_a|_A^{d_a}}_{\kappa_j(p,q)^2}
+\cdot\underbrace{|p_a|_A^{-2d_a-1}}_{\mathrm{fl}_a(p_a^{-1})^2}
+\cdot\underbrace{|p_a/q_a|_A^{d_a+1}}_{\text{Prop.~\text{9.10}(b)}}
+=|q_a|_A^{-1}.</rh-d>
+Because <rh-m>q</rh-m> is a <rh-m>\Gamma</rh-m>-head of length <rh-m>j</rh-m>, <rh-m>(\prod_{a&lt;j}q_a)^{-1}\in B_1(\Gamma)\subset B_2(\Gamma)</rh-m>,
+so <rh-m>\prod_{a&lt;j}|q_a|_A^{-1}\le\Lambda^2</rh-m> (Definition <a class="rhm-ref" data-ref="def:rp-lg" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#def-rp-lg" title="Definition 9.8: Size, level, pairing kernel, and gauge">9.8</a>(d)). Thus the <rh-m>\Lambda</rh-m>-factor
+in the squared bound is <rh-m>C_*^3\Lambda^2=\Lambda^{3\cdot10^6n^3+2}=(\Lambda^{1.5\cdot10^6n^3+1})^2</rh-m>.
+For the <rh-m>\Lambda'</rh-m>-factor, since <rh-m>\Lambda'\ge2</rh-m> gives <rh-m>n&lt;2^n\le(\Lambda')^n</rh-m> and <rh-m>\varrho&lt;n</rh-m>, we have
+<rh-d>n^2\Bigl(\prod_{l&lt;\varrho}(\Lambda')^{4600n}\Bigr)^2
+\le(\Lambda')^{2n+9200n\varrho}
+\le(\Lambda')^{9202n^2}
+\le(\Lambda')^{100000n^2}
+=\big((\Lambda')^{50000n^2}\big)^2.</rh-d>
+Combining with <rh-m>\mathsf{N}(W,W)\mathsf{N}(W,W')\le\Theta_0^2</rh-m> and taking square roots (using
+<rh-m>e,\Theta_0\ge0</rh-m> and <rh-m>\int_S f\,d\mathsf{M}\le\int_S|f|\,d\mathsf{M}</rh-m>) yields the first bound of (c).</p>
+<p><em>Second bound:</em> On the support of <rh-m>f_0</rh-m>, both <rh-m>\mathsf{b}_j(g)</rh-m> and <rh-m>\mathsf{b}'_j(w_p^{-1}g)</rh-m>
+are nonzero, so <rh-m>g,w_p^{-1}g\in Q_j\cB</rh-m> and <rh-m>\wp_j^{-1}=\wp_j^-</rh-m>. Swapping the two <rh-m>\wp_j^-</rh-m> factors
+before applying Cauchy–Schwarz on <rh-m>\mathsf{m}_j</rh-m> writes
+<rh-d>f_0(g)^2\le\Bigl(KC_*\,\mathsf{b}_j(g)\,\wp_j^-(x,w_p^{-1}g)\Bigr)
+          \Bigl(\mathsf{b}'_j(w_p^{-1}g)\,\wp_j^-(x,g)\Bigr),</rh-d>
+whence
+<rh-d>\Bigl(\int f_0\,d\mathsf{m}_j\Bigr)^2
+\le KC_*\Bigl(\int\mathsf{b}_j(g)\,\wp_j^-(x,w_p^{-1}g)\,d\mathsf{m}_j(g)\Bigr)
+        \Bigl(\int\mathsf{b}'_j(w_p^{-1}g)\,\wp_j^-(x,g)\,d\mathsf{m}_j(g)\Bigr).</rh-d>
+In the first integral, <rh-m>w_p^{-1}=w_{\bar p}</rh-m> (<rh-m>\bar p</rh-m> is a <rh-m>\Gamma</rh-m>-head of length <rh-m>j</rh-m> with
+<rh-m>|\bar p_a|_A=|p_a|_A</rh-m>) and <rh-m>\mathsf{m}_j=\eta_{&lt;j}*\theta_{[0,j-1]}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c)),
+so Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(c) and Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(b) bound it by
+<rh-m>(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*\mathsf{Z}_j(k,x)\le(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*\mathsf{Z}_0(k,x)</rh-m>.
+In the second integral, <rh-m>g\mapsto\mathsf{b}'_j(g)\wp_j^-(x,w_pg)</rh-m> is left <rh-m>H_j</rh-m>-invariant (both
+factors are left <rh-m>Q_j</rh-m>-invariant and <rh-m>H_j</rh-m> commutes with <rh-m>w_p</rh-m>), so Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(d)
+replaces <rh-m>g</rh-m> by <rh-m>w_pg</rh-m>, turning it into <rh-m>\int\mathsf{b}'_j(g)\wp_j^-(x,w_pg)\,d\mathsf{m}_j(g)</rh-m>,
+which Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(c) bounds by <rh-m>(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*\mathsf{Z}_j(k',x)</rh-m>.
+Multiplying the two bounds together with <rh-m>KC_*</rh-m> produces <rh-m>K\mathsf{D}_j(\Gamma,W,W';x)</rh-m>.</p>
+<p>(d) Apply the second bound of (c) to
+<rh-m>f_0(g):=\mathsf{P}_j(k;g,gx)\mathsf{P}_j(k';w_p^{-1}g,w_p^{-1}gx)</rh-m> with <rh-m>K:=\sigma_0^{s_F}V^2</rh-m>.
+By Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(b)–(c) with <rh-m>u=1</rh-m> (<rh-m>\mathrm{FM}_j(V,1)</rh-m>),
+<rh-m>\mathsf{P}_j(k';w_p^{-1}g,w_p^{-1}gx)^2\le V\mathsf{b}'_j(w_p^{-1}g)/\wp_j(w_p^{-1}g,w_p^{-1}gx)</rh-m>.
+For the first factor: if <rh-m>\sigma_0\ge1</rh-m>, the same bound gives
+<rh-m>\mathsf{P}_j(k;g,gx)^2\le V\mathsf{b}_j(g)/\wp_j(g,gx)\le\sigma_0^{s_F}VC_*\mathsf{b}_j(g)/\wp_j(g,gx)</rh-m>
+(as <rh-m>\sigma_0,C_*\ge1</rh-m>). If <rh-m>\sigma_0&lt;1</rh-m> and <rh-m>f_0(g)\ne0</rh-m>, then some <rh-m>\tau\in H_j</rh-m> satisfies
+<rh-m>k'_{j+1}(\tau w_p^{-1}g,\tau w_p^{-1}gx)\ne0</rh-m>, so for every <rh-m>\sigma\in H_j</rh-m> with
+<rh-m>k(\sigma g,\sigma gx)\ne0</rh-m> we have <rh-m>w_p^{-1}(\sigma g),w_q^{-1}(\sigma gx)\in Q_j\cB</rh-m> (using
+<rh-m>W'(y)\ne0\implies y\in Q_j\cB</rh-m> and commutation of <rh-m>H_j</rh-m> with <rh-m>w_p,w_q</rh-m>); the cap hypothesis gives
+<rh-m>j\le a&lt;\varrho</rh-m> with <rh-m>\Vol(\mathfrak{g}_a(\sigma g,\sigma gx))\le\sigma_0</rh-m>, so (a)(i) yields
+<rh-m>\mathsf{P}_j(k;g,gx)^2\le\sigma_0^{s_F}\Lambda^{10^4n(\varrho-j)}\mathsf{b}_j(g)/\wp_j(g,gx)\le\sigma_0^{s_F}VC_*\mathsf{b}_j(g)/\wp_j(g,gx)</rh-m>
+(since <rh-m>V\ge1</rh-m> and <rh-m>10^4n(\varrho-j)\le 10^4n^2\le 10^6n^3</rh-m>). Multiplying both factors closes (d).</p>
+<p>(e) Setting <rh-m>W'=W</rh-m> (so <rh-m>k'=k^{\mathrm{self}}</rh-m> and <rh-m>\mathsf{b}'_j</rh-m> denotes <rh-m>\mathsf{b}_j</rh-m> for <rh-m>k^{\mathrm{self}}</rh-m>), apply the second bound of (c) to <rh-m>f_0(g):=|\mathsf{K}_j(p,q,x,\psi(\eta Z(\cdot)_{jj});g)|</rh-m>
+with <rh-m>K:=(c_A/|\xi|_A)^{|\iota|}</rh-m>. Where <rh-m>f_0(g)\ne0</rh-m>, both <rh-m>g</rh-m> and <rh-m>w_p^{-1}g</rh-m> lie in <rh-m>Q_j\cB</rh-m>,
+so Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(d) gives <rh-m>t\in H_j</rh-m> with <rh-m>tg\in B_{60n^2}</rh-m> and
+<rh-m>tw_p^{-1}g\in B_{99n^2}</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(d), <rh-m>t\mathfrak{o}_j(\sigma)\in B_{60n^2+6}</rh-m>
+<rh-m>\theta_j</rh-m>-a.e. on <rh-m>\{k_{j+1}(\sigma g,\sigma gx)\ne0\}</rh-m> and
+<rh-m>t\mathfrak{o}_j(\tau)\in B_{99n^2+6}</rh-m> <rh-m>\theta_j</rh-m>-a.e. on
+<rh-m>\{k'_{j+1}(\tau w_p^{-1}g,\tau w_p^{-1}gx)\ne0\}</rh-m>. Since <rh-m>J_T\in B_1</rh-m>,
+<rh-m>J_T(t\mathfrak{o}_j(\tau))\in B_{99n^2+8}</rh-m>, and the Hermitian pairing gives
+<rh-d>Z(\sigma\tau^{-1})_{jj}=h\big(t\mathfrak{o}_j(\sigma),t\mathfrak{o}_j(\tau)\big)
+\in B_{(60n^2+6)+(99n^2+8)+1}=B_{159n^2+15}\subset B_{200n^2} \qquad(n\ge1),</rh-d>
+where <rh-m>\psi(\eta\cdot)=\psi(\xi\cdot)</rh-m>. Applying Cauchy–Schwarz in <rh-m>\sigma</rh-m> over
+<rh-m>\{t\mathfrak{o}_j(\sigma)\in B_{60n^2+6}\}</rh-m>, pushing <rh-m>\theta_j</rh-m> to <rh-m>\delta^{(j)}</rh-m> via
+<rh-m>\sigma\mapsto t\mathfrak{o}_j(\sigma)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(a), fibre bound
+<rh-m>M=\Lambda^{99n(60n^2+12)}</rh-m> at size <rh-m>60n^2+6</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b)), and
+applying Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(d) in <rh-m>\tau</rh-m> at <rh-m>i_0=99n^2</rh-m> with parameter <rh-m>-\xi</rh-m>
+(<rh-m>|-\xi|_A=|\xi|_A</rh-m>) produces total <rh-m>\Lambda</rh-m>-exponent
+<rh-d>99n(60n^2+12)+99n(99n^2+12)=15741n^3+2376n\le 18117n^3\le 10^6n^3,</rh-d>
+so the <rh-m>\Lambda</rh-m>-factor is <rh-m>\le C_*</rh-m>. Applying Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(b) to both <rh-m>\theta_j</rh-m>-integrals
+gives <rh-m>f_0(g)^2\le(c_A/|\xi|_A)^{|\iota|}C_*(\mathsf{b}_j/\wp_j)(g)(\mathsf{b}'_j/\wp_j)(w_p^{-1}g)</rh-m>,
+closing (e) via (c).</p>
+<p>(f) Here <rh-m>j=i+1\le\varrho</rh-m>; setting <rh-m>W'=W</rh-m> (so <rh-m>k'=k^{\mathrm{self}}</rh-m> and <rh-m>\mathsf{b}'_j</rh-m> denotes <rh-m>\mathsf{b}_j</rh-m> for <rh-m>k^{\mathrm{self}}</rh-m>), we have
+<rh-m>\mathsf{K}_j(p,q,x,1;g)=k_j(g,gx)\overline{k'_j(w_p^{-1}g,w_p^{-1}gx)}</rh-m> by (b). Put
+<rh-m>r(g'):=\wp_j(g',g'x)\wp_i^-(x,w_p^{(i)}g')</rh-m> and
+<rh-m>u(g'):=\min(\infty\cdot\wp_j^-(x,w_pg'),\,r(g')|k'_j(g',g'x)|^2)</rh-m>. Where both factors of
+<rh-m>\mathsf{K}_j</rh-m> are nonzero, <rh-m>g,w_p^{-1}g\in Q_j\cB</rh-m> (so <rh-m>g\in Q_i\cB</rh-m>) and
+<rh-m>w_p^{(i)}w_p^{-1}g=w_i(p_i)^{-1}g</rh-m> with <rh-m>w_i(p_i)^{-1}\in H_i\le Q_i</rh-m>, giving
+<rh-m>r(w_p^{-1}g)=\wp_j(w_p^{-1}g,w_p^{-1}gx)\wp_i(g,gx)^{-1}</rh-m> and hence
+<rh-m>|k_j(g,gx)\overline{k'_j(w_p^{-1}g,w_p^{-1}gx)}|^2\le u(w_p^{-1}g)\cdot(\mathsf{A}_i(g)\wp_j^-(x,w_p^{-1}g))</rh-m>.
+Applying Cauchy–Schwarz on <rh-m>\mathsf{m}_j</rh-m>:</p><ul class="rhm-list"><li><div class="rhm-item-body"><p><em>Second integral:</em> <rh-m>\mathsf{A}_i</rh-m> is left <rh-m>Q_j</rh-m>-invariant and supported on <rh-m>Q_j\cB</rh-m>, so
+  Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(c) with <rh-m>\bar p</rh-m> (<rh-m>w_p^{-1}=w_{\bar p}</rh-m>) and Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(b)
+  bound <rh-m>\int\mathsf{A}_i(g)\wp_j^-(x,w_{\bar p}g)\,d\mathsf{m}_j(g)</rh-m> by
+  <rh-m>(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*\mathsf{Z}_i(k,x)\le(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*\mathsf{Z}_0(k,x)</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>First integral:</em> Because <rh-m>u</rh-m> is left <rh-m>H_j</rh-m>-invariant, Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(d)
+  replaces <rh-m>u(w_p^{-1}g)</rh-m> by <rh-m>u(g)</rh-m>. Write <rh-m>\mathsf{m}_j=\eta_i*\eta_{&lt;i}*\theta_{[0,i]}</rh-m> and fix
+  <rh-m>g\in G</rh-m> to bound <rh-m>\int u(ng)\,d\eta_i(n)</rh-m> via Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(e) with
+  <rh-m>a=i</rh-m>, <rh-m>\xi_{\mathrm{par}}=-\xi p_i</rh-m>, <rh-m>u_{\mathrm{par}}=p_i^{-1}</rh-m>, <rh-m>\varepsilon=1</rh-m>, and <rh-m>C=r(g)</rh-m>.
+  On <rh-m>s\in\mathcal{N}_i</rh-m>, <rh-m>\mathfrak{t}_js\mathfrak{t}_j^{-1}</rh-m> scales superdiagonal entry
+  <rh-m>(f_i,f_{i+1})</rh-m> by <rh-m>p_i/q_i</rh-m> while all other superdiagonal entries vanish, giving
+  <rh-m>g_F^{-1}(\sigma(\mathfrak{t}_js\mathfrak{t}_j^{-1})-\sigma(s))=g_F^{-1}(p_i/q_i-1)\sigma(s)=-\xi p_i\sigma(s)</rh-m>
+  and <rh-m>|\xi_{\mathrm{par}}u_{\mathrm{par}}|_A=|\xi|_A</rh-m>. Whenever <rh-m>u(ng)\ne0</rh-m> (<rh-m>n\in\mathcal{N}_i</rh-m>),
+  both <rh-m>ng</rh-m> and <rh-m>w_p(ng)</rh-m> lie in <rh-m>Q_j\cB</rh-m>, so Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(d) supplies
+  <rh-m>\tau_n\in H_j\le Q_j\cap H_i</rh-m> with <rh-m>\tau_n(ng)\in B_{99n^2}</rh-m> (<rh-m>i_0=99n^2</rh-m>, <rh-m>q=n</rh-m>) and
+  Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) gives <rh-m>p_i\in B_{10n}</rh-m>. For any two <rh-m>m,n</rh-m> in the support,
+  <rh-m>(\tau_mmg)(\tau_nng)^{-1}=\tau_mmn^{-1}\tau_n^{-1}\in B_{99n^2+(99n^2+4)+1}=B_{198n^2+5}</rh-m>
+  (Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(a)); since <rh-m>\tau_m,\tau_n\in H_j</rh-m> fix column <rh-m>e_i^*</rh-m>, subtracting
+  <rh-m>1</rh-m> and multiplying by <rh-m>u_{\mathrm{par}}^{-1}=p_i\in B_{10n}</rh-m> gives
+  <rh-m>p_i(\tau_mm(\tau_mn)^{-1}-1)_{e_i^*}\in B_{198n^2+10n+6}</rh-m> (<rh-m>j_0=198n^2+10n+6</rh-m>, <rh-m>\nu=1</rh-m>).
+  Substituting <rh-m>i_0=99n^2</rh-m> and <rh-m>j_0=198n^2+10n+6</rh-m> into Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(e) gives
+  <rh-m>\Lambda</rh-m>-exponent
+  <rh-d>100n(99n^2+198n^2+10n+6+31)=29700n^3+1000n^2+3700n\le 34400n^3\le 10^6n^3,</rh-d>
+  i.e. <rh-m>\Lambda</rh-m>-factor <rh-m>\le C_*</rh-m>. Using Lemma <a class="rhm-ref" data-ref="lem:rp-fk" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#lem-rp-fk" title="Lemma 9.12: Floor-kernel calculus">9.12</a>(b)
+  (<rh-m>\int|k'_{j+1}|^2\,d\theta_j\le\mathsf{b}'_j(g)/\wp_j(g,gx)</rh-m>, cancelling <rh-m>\wp_j</rh-m> in <rh-m>r(g)</rh-m>)
+  yields <rh-m>\int u(ng)\,d\eta_i(n)\le(c_A/|\xi|_A)^{|\iota|}\mathrm{fl}_i(p_i^{-1})C_*\mathsf{b}'_j(g)\wp_i^-(x,w_p^{(i)}g)</rh-m>.
+  Integrating <rh-m>\eta_{&lt;i}*\theta_{[0,i]}</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(c) at length <rh-m>i</rh-m> (<rh-m>b=j&gt;i</rh-m>)
+  gives <rh-m>(c_A/|\xi|_A)^{|\iota|}(\prod_{a&lt;j}\mathrm{fl}_a(p_a^{-1}))C_*^2\mathsf{Z}_j(k',x)</rh-m>.</p></div></li></ul><p>Multiplying the two Cauchy–Schwarz factors gives
+<rh-m>(c_A/|\xi|_A)^{|\iota|}\mathsf{D}_j(\Gamma,W,W;x)</rh-m>, proving (f).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

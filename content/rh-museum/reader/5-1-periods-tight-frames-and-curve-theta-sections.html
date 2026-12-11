@@ -1,0 +1,143 @@
+<p><strong class="rhm-run-in">CM datum and period scales.</strong> 
+A <em>CM datum</em> <rh-m>C</rh-m> for <rh-m>d</rh-m> consists of a lattice <rh-m>\Lambda_C\subset\C</rh-m> (<rh-m>\cO_K\Lambda_C\subset\Lambda_C</rh-m>),
+a <rh-m>2</rh-m>-torsion point <rh-m>t\in\frac12\Lambda_C\smallsetminus\Lambda_C</rh-m> (<rh-m>c_0t,\bar c_0t\notin\Lambda_C</rh-m>,
+<rh-m>g_2(\Lambda_C)=12\wp(t)^2-4</rh-m>), and <rh-m>a_1\in\C</rh-m> (<rh-m>a_1^2=12\wp(t)</rh-m>), with Hermitian form
+<rh-m>H_C(u,v)=\pi\bar uv/\mathrm{area}(\Lambda_C)</rh-m>, normalised theta function
+<rh-m>\theta_C(z)=(U_t\sigma_C)(z)/(U_t\sigma_C)(0)</rh-m> (<rh-m>\sigma_C</rh-m> the reduced Weierstrass
+<rh-m>\sigma</rh-m>-function of Proposition <a class="rhm-ref" data-ref="prop:appB-cm-model" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-model" title="Proposition B.7: Normalised CM elliptic curve model, logarithmic theta, addition, and formal heights">B.7</a>,
+<rh-m>(U^m_y f)(z)=\exp(-m\pi(z\bar y+|y|^2/2)/\mathrm{area}(\Lambda_C))f(z+y)</rh-m>, <rh-m>U_y=U^1_y</rh-m>),
+<rh-m>\xi_C(z)=\wp(z+t)-\wp(t)</rh-m>, and <rh-m>\varphi_C(z)=\frac12(\wp'(z+t)-a_1\xi_C(z))</rh-m>. Fix a CM datum
+<rh-m>\mathcal{E}</rh-m> for <rh-m>d</rh-m> with <rh-m>\Lambda_{\mathcal{E}}=\Omega_0\cO_K</rh-m> (<rh-m>\Omega_0\in\C^\times</rh-m>,
+<rh-m>\mathrm{area}(\mathcal{E})=|\Omega_0|^2\sqrt d/2</rh-m>; <a class="rhm-lib" data-ref="lib:B8.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B8-1" title="(B8.1): New">(B8.1)</a>). Put
+<rh-m>\chi_{\mathrm{fin}}(x)=\upsilon(x)|x|_f^{-1/2}</rh-m> on <rh-m>\A_{E,f}^\times</rh-m>, let <rh-m>u_0\in\C^\times</rh-m> be the
+Chowla–Selberg unit for <rh-m>\mathcal{E}</rh-m> (by <a class="rhm-lib" data-ref="lib:B8.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B8-2" title="(B8.2): New">(B8.2)</a>: <rh-m>|\iota(u_0)|_p=1</rh-m> for all <rh-m>p,\iota</rh-m>, and
+<rh-m>\mathrm{area}(\mathcal{E}^\sigma)|\sigma(u_0)|^2=\pi e^{\ell_d}\cdot2\pi/\sqrt d</rh-m> for
+<rh-m>\sigma\in\Gal(\C/K)</rh-m>), and set (principal <rh-m>f</rh-m>-th root)
+<rh-m>s_0:=\chi_{\mathrm{fin}}(\alpha_E)^{-1/f}</rh-m>, <rh-m>s_1:=s_0/u_0</rh-m>, <rh-m>a_{\mathrm{ar}}:=(2\pi/\sqrt d)^{1/2}</rh-m>,
+<rh-m>\mathrm{per}:=s_1 a_{\mathrm{ar}}/\Omega_0</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-periods" data-label="lem:periods"><p class="rhm-statement-head"><strong>Lemma 5.1</strong> <span class="rhm-statement-title">(Period moduli and <rh-m>p</rh-m>-adic norms)</span></p><div class="rhm-statement-body"><p>Fix <rh-m>s\in\N</rh-m> and <rh-m>N=N_1(s)</rh-m>.
+(a) For all <rh-m>\sigma\in\Gal(\C/K)</rh-m>, <rh-m>|\sigma(s_0)|^2=\mathrm{rd}_E/\sqrt d</rh-m>; hence
+<rh-m>s_0,s_1,\mathrm{per}\ne0</rh-m>.
+(b) For <rh-m>x,y\in E\cap\alpha_E\Ohat_E</rh-m>,
+<rh-m>\sum_{\tau\in\Phi}\Phi_\tau(x)\overline{\Phi_\tau(y)}=\mathrm{Tr}_{E/K}(x\bar y)\in\cO_K</rh-m>.
+(c) For every prime <rh-m>p</rh-m>, <rh-m>\iota\colon\C\to\Cp</rh-m>, and <rh-m>\tau\in\Phi</rh-m>,
+<rh-m>|\iota(s_1)|_p=|(\alpha_E)_{\iota\circ\bar\tau}|_p^{-1}</rh-m> (<rh-m>\iota\circ\bar\tau\colon x\mapsto\iota(\overline{\Phi_\tau(x)})</rh-m>);
+thus <rh-m>|\iota(s_1\overline{\Phi_\tau(y)})|_p\le1</rh-m> for <rh-m>y\in E\cap\alpha_E\Ohat_E</rh-m>, and
+<rh-m>|\iota(s_1)|_p=1</rh-m> when <rh-m>p\nmid N</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:periods"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By class-group finiteness <a class="rhm-lib" data-ref="lib:B9.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-1" title="(B9.1): Classical">(B9.1)</a>, some <rh-m>k\ge1</rh-m> and <rh-m>y\in E^\times</rh-m> satisfy
+<rh-m>v_w(\alpha_E^k)=v_w(y)</rh-m> at all finite <rh-m>w</rh-m> and
+<rh-m>\chi_{\mathrm{fin}}(\alpha_E)^k=\prod_{v\in\Phi}\Phi_v(\bar y)=\Nm_{E/K}(\bar y)\in K^\times</rh-m>.
+As <rh-m>\sigma\in\Gal(\C/K)</rh-m> fixes <rh-m>K</rh-m> and <rh-m>|\upsilon(\alpha_E)|=1</rh-m>,
+<rh-m>|\sigma(s_0)|^{2fk}=|\chi_{\mathrm{fin}}(\alpha_E)^{-k}|^2=|\alpha_E|_f^k</rh-m>. From
+<rh-m>\alpha_E\bar\alpha_E\Phi'_N(\zeta)\in\Ohat_E^\times</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(e)) and the
+product formula <rh-m>|\Phi'_N(\zeta)|_f^{-1}=|\Nm_{E/\Q}(\Phi'_N(\zeta))|=(\mathrm{rd}_E^2/d)^f</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(c)), <rh-m>|\alpha_E|_f=(\mathrm{rd}_E/\sqrt d)^f</rh-m>, so
+<rh-m>|\sigma(s_0)|^2=\mathrm{rd}_E/\sqrt d&gt;0</rh-m>.</p>
+<p>(b) From <rh-m>\alpha_E\bar\alpha_E\Phi'_N(\zeta)\in\Ohat_E^\times</rh-m>, <rh-m>\Phi'_N(\zeta)x\bar y\in\Ohat_E\cap E=\cO_E</rh-m>,
+so <rh-m>x\bar y\in\mathfrak{D}_{E/K}^{-1}</rh-m> and <rh-m>\mathrm{Tr}_{E/K}(x\bar y)\in\cO_K</rh-m>.</p>
+<p>(c) Since <rh-m>|\iota(u_0)|_p=1</rh-m>,
+<rh-m>|\iota(s_1)|_p^f=|\iota(\chi_{\mathrm{fin}}(\alpha_E))|_p^{-1}=\prod_{v\in\Phi}|(\alpha_E)_{\iota\circ\bar v}|_p^{-1}</rh-m>
+<a class="rhm-lib" data-ref="lib:B9.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-2" title="(B9.2): New">(B9.2)</a>. Recall <rh-m>(\alpha_E)_w=\Phi'_N(\zeta)^{-1}</rh-m> if <rh-m>c_0\in w</rh-m> and <rh-m>1</rh-m> else. As <rh-m>c_0\in\cO_K</rh-m>,
+<rh-m>c_0\in w_{\iota\circ\bar v}</rh-m> depends only on <rh-m>\iota\circ c|_K</rh-m>, and <rh-m>\Phi'_N(\zeta)</rh-m> generates
+<rh-m>\mathfrak{D}_{E/K}</rh-m> (fixed up to <rh-m>\cO_E^\times</rh-m> by <rh-m>\Gal(E/K)</rh-m>), so all <rh-m>f</rh-m> factors agree. Taking
+<rh-m>f</rh-m>-th roots gives <rh-m>|\iota(s_1)|_p=|(\alpha_E)_{\iota\circ\bar\tau}|_p^{-1}</rh-m>; the consequences
+follow from <rh-m>\alpha_E^{-1}y\in\Ohat_E</rh-m> and <rh-m>\Phi'_N(\zeta)\mid N</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-definition" id="def-tightframe" data-label="def:tightframe"><p class="rhm-statement-head"><strong>Definition 5.2</strong> <span class="rhm-statement-title">(Tight frames)</span></p><div class="rhm-statement-body"><p>A finite family <rh-m>w\colon I\to E</rh-m> with multiplicities <rh-m>m\colon I\to\N</rh-m> is a <em>tight frame of
+length <rh-m>M\in\N</rh-m></em> if <rh-m>w_i\in E\cap\alpha_E\Ohat_E</rh-m> (<rh-m>\forall i</rh-m>) and
+<rh-m>\sum_{i\in I}m_i\Phi_\sigma(w_i)\overline{\Phi_\tau(w_i)}=M\delta_{\sigma,\tau}</rh-m>
+(<rh-m>\forall\sigma,\tau\in\Phi</rh-m>).</p></div></div><p>For example, <rh-m>(\zeta^i)_{0\le i&lt;N}</rh-m> with multiplicity <rh-m>k</rh-m> is a tight frame of length <rh-m>kN</rh-m>
+(<rh-m>\zeta^i\in\cO_E\subset\alpha_E\Ohat_E</rh-m>, <rh-m>\Phi_\sigma(\zeta)=\Phi_\tau(\zeta)\iff\sigma=\tau</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-tightframe" data-label="prop:tightframe"><p class="rhm-statement-head"><strong>Proposition 5.3</strong> <span class="rhm-statement-title">(Tight frames with a <rh-m>p</rh-m>-adic unit vector)</span></p><div class="rhm-statement-body"><p>Let <rh-m>s\in\N</rh-m>, <rh-m>N=N_1(s)</rh-m>, <rh-m>p</rh-m> prime, <rh-m>\iota\colon\C\to\Cp</rh-m>, and <rh-m>m,R\in\N</rh-m> satisfy
+<rh-m>(dN)^6(R+1)\le m</rh-m>. Then there is a finite tight frame <rh-m>(v_i)_{i\in I}</rh-m> of length <rh-m>m</rh-m> with
+multiplicities <rh-m>c_i\ge R</rh-m> such that for some <rh-m>i_0\in I</rh-m>,
+<rh-m>|\iota(s_1\overline{\Phi_\tau(v_{i_0})})|_p=1</rh-m> (<rh-m>\forall\tau\in\Phi</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:tightframe"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1 (different factor).</em> For each prime <rh-m>l\mid N</rh-m>, write <rh-m>N=lr</rh-m>, <rh-m>r=l^aM_l</rh-m> (<rh-m>l\nmid M_l</rh-m>;
+<rh-m>M_l\le N</rh-m>, and for primes <rh-m>q\mid N</rh-m>, <rh-m>q\mid M_l\iff q\ne l</rh-m>). Substituting <rh-m>X\mapsto X^{l^a}</rh-m> in
+<rh-m>\Phi_{M_l}(X^l)=\Phi_{M_l}(X)\Phi_{lM_l}(X)</rh-m> gives <rh-m>\Phi_{M_l}(X^{l^{a+1}})=\Phi_{M_l}(X^{l^a})\Phi_N(X)</rh-m>;
+differentiating at <rh-m>\zeta</rh-m> yields <rh-m>l^{a+1}\mid\Phi_{M_l}(\zeta^{l^a})\Phi'_N(\zeta)</rh-m> in <rh-m>\cO_E</rh-m>.
+Since <rh-m>\Phi_{M_l}(\zeta^{l^a})\mid\zeta^r-1</rh-m>, <rh-m>N=l^{a+1}M_l\mid\Phi'_N(\zeta)(\zeta^r-1)M_l</rh-m>, say
+<rh-m>\Phi'_N(\zeta)(\zeta^r-1)M_l=NV_l</rh-m> (<rh-m>V_l\in\cO_E</rh-m>). Differentiating <rh-m>(X^r-1)\Phi_N(X)q(X)=X^N-1</rh-m>
+at <rh-m>\zeta</rh-m> and multiplying by <rh-m>\zeta M_l</rh-m> gives <rh-m>NV_lq(\zeta)\zeta=NM_l</rh-m>, so <rh-m>V_l\mid M_l</rh-m>.</p>
+<p><em>Step 2 (frame).</em> Set <rh-m>n=(d+1)/4=\Nm(c_0)</rh-m>. Every prime dividing <rh-m>N</rh-m> divides <rh-m>n</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(a)), so <rh-m>n^N=Nf_0</rh-m> for some <rh-m>f_0\in\N</rh-m>. On <rh-m>\Z/N\Z</rh-m>, <rh-m>n</rh-m> is nilpotent, so
+<rh-m>y\mapsto ny^2+y</rh-m> is injective (<rh-m>(a-b)(1+n(a+b))=0</rh-m>, <rh-m>1+n(a+b)</rh-m> a unit), hence bijective; pick
+<rh-m>z\in\{0,\dots,N-1\}</rh-m> and <rh-m>e\in\N</rh-m> with <rh-m>nz^2+z+1=Ne</rh-m>. Put <rh-m>t=1-c_0+nz=\bar c_0+nz\in\cO_E</rh-m>, so
+<rh-m>t+\bar t=1+2nz</rh-m> and <rh-m>t\bar t=nNe</rh-m>. For each prime <rh-m>l\mid N</rh-m>, put <rh-m>a_l=\zeta^{r_l}</rh-m> (<rh-m>N=lr_l</rh-m>) and,
+for <rh-m>(j,k,i)\in\{0,\dots,r_l-1\}\times\{0,\dots,l-1\}^2</rh-m>,
+<rh-m>u_{l,j,k,i}:=\zeta^j(1_{k=0}a_l^i+\frac{tM_l}{N}(a_l^i-a_l^k))\in E</rh-m>.
+At every finite place <rh-m>v</rh-m>, <rh-m>u_{l,j,k,i}\in\alpha_E\Ohat_E</rh-m>: if <rh-m>c_0\in v</rh-m>,
+<rh-m>\Phi'_N(\zeta)\frac{tM_l}{N}(a_l^i-a_l^k)=tV_l\frac{a_l^i-a_l^k}{a_l-1}\in\cO_E</rh-m>; if <rh-m>c_0\notin v</rh-m>,
+<rh-m>c_0\in\cO_{E,v}^\times</rh-m> and <rh-m>(c_0+nz)\mid c_0^N-(-nz)^N</rh-m>, giving
+<rh-m>c_0^Nt=(c_0^N-(-nz)^N)t+(-z)^Nn^Nt\in N\cO_E</rh-m> (<rh-m>(c_0+nz)t=nNe,n^N=Nf_0</rh-m>). Using
+<rh-m>\sum_{i=0}^{l-1}a_l^i=0</rh-m> and <rh-m>\sum_{j,i}\Phi_\sigma(\zeta^ja_l^i)\overline{\Phi_\tau(\zeta^ja_l^i)}=N\delta_{\sigma,\tau}</rh-m>,
+we get <rh-m>\sum_{j,k,i}\Phi_\sigma(u_{l,j,k,i})\overline{\Phi_\tau(u_{l,j,k,i})}=c_l\delta_{\sigma,\tau}</rh-m>,
+<rh-m>c_l:=N+M_l(1+2n(z+lM_le))</rh-m>.</p>
+<p>Put <rh-m>c=\sum_{l\mid N}c_l</rh-m>. Each prime <rh-m>q\mid N</rh-m> divides <rh-m>n</rh-m> and <rh-m>M_l</rh-m> (<rh-m>l\ne q</rh-m>) but not <rh-m>M_q</rh-m>, so
+<rh-m>c\equiv M_q\not\equiv0\pmod q</rh-m> and <rh-m>\gcd(c,N)=1</rh-m>. Since <rh-m>n+2\le d</rh-m>, <rh-m>z&lt;N</rh-m>, <rh-m>M_l,l\le N</rh-m>,
+<rh-m>e\le nN</rh-m>, and <rh-m>\omega(N)\le N</rh-m>, <rh-m>R(c+N)+(N-1)(c-1)\le(dN)^6(R+1)\le m</rh-m>, so <rh-m>m-R(c+N)=Ac+BN</rh-m>
+(<rh-m>A,B\in\N</rh-m>). Taking <rh-m>(u_{l,j,k,i})</rh-m> (multiplicity <rh-m>A+R</rh-m>) and <rh-m>(\zeta^j)_{0\le j&lt;N}</rh-m> (multiplicity
+<rh-m>B+R</rh-m>) gives a tight frame of length <rh-m>m</rh-m> with multiplicities <rh-m>\ge R</rh-m>.</p>
+<p><em>Step 3 (unit vector).</em> If <rh-m>|\iota(s_1)|_p=1</rh-m>, <rh-m>\zeta^0=1</rh-m> works. Else Lemma <a class="rhm-ref" data-ref="lem:periods" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#lem-periods" title="Lemma 5.1: Period moduli and p-adic norms">5.1</a>(c)
+gives <rh-m>p\mid N</rh-m>, <rh-m>c_0\in\mathfrak{p}</rh-m> (prime of <rh-m>\iota\circ\bar\tau</rh-m>, independent of <rh-m>\tau</rh-m>), and
+<rh-m>|\iota(s_1)|_p=|\iota(\overline{\Phi_\tau(\Phi'_N(\zeta))})|_p</rh-m>. For
+<rh-m>v=u_{p,0,1,0}=\frac{tM_p}{N}(1-a_p)</rh-m>, Step 1 gives <rh-m>\Phi'_N(\zeta)v=-tV_p</rh-m>. Since <rh-m>V_p\mid M_p</rh-m>
+(<rh-m>p\nmid M_p</rh-m>) and <rh-m>t\equiv1\pmod{\mathfrak{p}}</rh-m> (<rh-m>c_0\in\mathfrak{p},p\mid n</rh-m>),
+<rh-m>-tV_p\notin\mathfrak{p}</rh-m>, so <rh-m>|\iota(s_1\overline{\Phi_\tau(v)})|_p=1</rh-m> (<rh-m>\forall\tau\in\Phi</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Fock theta dictionary and frame sections.</strong> 
+Let <rh-m>V=I_n</rh-m> be the definite standard unitary space of rank <rh-m>|n|</rh-m> over <rh-m>E</rh-m>, with finite Weil space
+<rh-m>\cW_f=\cW_f(V):=\Span_\C\{\varrho_f(x)\mathrm{vac}_V:x\in\A_{E,f}^n\}\le\cS(V)</rh-m>, vacuum <rh-m>v_0=\mathrm{vac}_V\in\cW_f</rh-m>, theta functional <rh-m>\theta=\theta_V</rh-m>,
+Heisenberg action <rh-m>\varrho</rh-m>, finite vector <rh-m>j_f(x):=(0,\alpha_E x)\in V(\A_E)</rh-m>, unmodified finite
+Heisenberg shift <rh-m>H_f(x):=\varrho(j_f(x))</rh-m> (obeying <rh-m>H_f(x)H_f(y)=\psi_0(\frac12 y^*x)H_f(x+y)</rh-m>
+and <rh-m>f(j_f(x))=\theta(H_f(x)f)</rh-m>), and semicharacter-twisted finite Heisenberg translation
+<rh-m>\varrho_f(x):=\mathrm{sc}(x)\,H_f(x)</rh-m> with central scalar
+<rh-m>\mathrm{sc}(x):=\psi_0(\frac12 c_0 x^*x)=\psi_f(\frac12 c_0 j_E\alpha_E\bar\alpha_E x^*x)\in S^1</rh-m>
+(<rh-m>x\in\A_{E,f}^n</rh-m>, <rh-m>j_E=-1/\sqrt{-d}</rh-m>; obeying
+<rh-m>\varrho_f(x)\varrho_f(y)=\psi_0(\bar c_0 y^*x)\varrho_f(x+y)</rh-m> and <rh-m>\varrho_f(x)v_0=v_0</rh-m> for
+<rh-m>x\in\Ohat_E^n</rh-m>, with <rh-m>\Span_\C\{H_f(x)v_0\}=\Span_\C\{\varrho_f(x)v_0\}=\cW_f(V)</rh-m>), Fock theta function
+<rh-m>\Theta_f(z)</rh-m> (<rh-m>z\in\C^{\Phi\times n}</rh-m>), and scaled <em>jet series</em><span class="rhm-anchor" id="def-jet-series"></span>
+<rh-m>T_a f\in\C[[z_{\tau,i}]]</rh-m> (<rh-m>a\in\C</rh-m>), defined at multi-index <rh-m>\alpha\colon\Phi\times n\to\N</rh-m> by
+<rh-m>[z^\alpha](T_a f):=\frac{a^{|\alpha|}}{\alpha!}\,\theta_V(\int v_{z^\alpha}(y)\varrho(y_\infty,0)f\,dy)</rh-m>
+(normalised measure <rh-m>dy=\pi^{-f|n|}\,dy_{\mathrm{Leb}}</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(b), <a class="rhm-lib" data-ref="lib:B9.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-3" title="(B9.3): New">(B9.3)</a>; <rh-m>v_{z^\alpha}</rh-m> the Fock vector of <rh-m>z^\alpha</rh-m>). From the Gaussian integral for
+<rh-m>\Theta_f</rh-m>: (i) the Taylor series of <rh-m>u\mapsto\Theta_f(uav)</rh-m> at <rh-m>0</rh-m> is <rh-m>(T_a f)(vu)</rh-m>; (ii) hence
+<rh-m>a\ne0,T_a f=0\implies\Theta_f=0\implies f=0</rh-m>; (iii) if <rh-m>G_i</rh-m> are entire and
+<rh-m>\Theta_f(cz)=\prod_i G_i(\mu_{c,i}\cdot z)</rh-m> (<rh-m>\forall c,z</rh-m>), then <rh-m>\theta(f)=\prod_i G_i(0)</rh-m> and
+<rh-m>T_c f=\prod_i(\mathrm{Tay}_0 G_i)(\mu_{c,i}\cdot z)</rh-m> (on lines <rh-m>z=vu</rh-m>).</p>
+<p>For a CM datum <rh-m>C</rh-m> and <rh-m>(j,k,e)\in\N^3</rh-m>, set <rh-m>m_C(j,k,e)=\theta_C^j\sigma_C^{2k}\phi_C^e</rh-m> (degree
+<rh-m>j+2k+3e</rh-m>, <rh-m>\phi_C=\varphi_C\theta_C^3</rh-m> off <rh-m>t+\Lambda_C</rh-m>). A <em>vacuum expansion</em>
+<rh-m>\mathrm{VE}_V(\delta,N,F)</rh-m> (<rh-m>\delta\in E,N\ge1</rh-m>) consists
+of <rh-m>N^{2f|n|}</rh-m> vectors <rh-m>x_j\in\A_{E,f}^n</rh-m> (<rh-m>\delta x_j\in\Ohat_E^n</rh-m>) and <rh-m>m_0\in\N</rh-m> such that
+<rh-m>\sum_j m_0\ell(H_f(x_j)v_0)H_f(-x_j)F=N^{2f|n|}\ell(F)v_0</rh-m> (<rh-m>\forall\ell\in\cW_f^*</rh-m>)
+<a class="rhm-lib" data-ref="lib:B9.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-3" title="(B9.3): New">(B9.3)</a>.</p><div class="rhm-statement rhm-proposition" id="prop-framesec" data-label="prop:framesec"><p class="rhm-statement-head"><strong>Proposition 5.4</strong> <span class="rhm-statement-title">(Curve theta products in <rh-m>\cW_f</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>V=I_n</rh-m> over <rh-m>E=E_s</rh-m>, <rh-m>(w,m)</rh-m> a tight frame of length <rh-m>M</rh-m>, <rh-m>\delta\in\cO_K</rh-m> with
+<rh-m>\delta\bar\delta=N\ne0</rh-m>, <rh-m>x\colon I\times n\to\N^3</rh-m> with <rh-m>\deg m_C(x_{i,k})=m_i</rh-m>, <rh-m>C</rh-m> a CM datum
+for <rh-m>d</rh-m>, and <rh-m>a\in\Lambda_C</rh-m> with <rh-m>\mathrm{area}(C)=|a|^2M\sqrt d/(2N)</rh-m>. Then some <rh-m>F\in\cW_f</rh-m>
+admits <rh-m>\mathrm{VE}_V(\delta,N,F)</rh-m> and satisfies:</p>
+<p>(a) for all <rh-m>\gamma\in E^n</rh-m> and <rh-m>c\in\C</rh-m>, with
+<rh-m>G_{i,k}=U^{m_i}_{-(a/\bar\delta)\sum_\tau\Phi_\tau(\gamma_k)\overline{\Phi_\tau(w_i)}}m_C(x_{i,k})</rh-m>,
+<rh-m>\theta(H_f(\mathrm{fin}(\gamma))F)=\prod_{i,k}G_{i,k}(0)</rh-m> and
+<rh-d>T_c\big(H_f(\mathrm{fin}(\gamma))F\big)
+=\prod_{i,k}(\mathrm{Tay}_0 G_{i,k})\Big(\frac{ac}{\bar\delta a_{\mathrm{ar}}}\sum_\tau\overline{\Phi_\tau(w_i)}\,z_{\tau,k}\Big)</rh-d>
+(consequently <rh-m>\varrho_f(\mathrm{fin}(\gamma))F=\mathrm{sc}(\mathrm{fin}(\gamma))\,H_f(\mathrm{fin}(\gamma))F</rh-m>
+carries the central scalar <rh-m>\mathrm{sc}(\mathrm{fin}(\gamma))\in S^1</rh-m>);</p>
+<p>(b) <rh-m>|\iota(F(j_f(y)))|_p\le1</rh-m> for every prime <rh-m>p</rh-m>, <rh-m>\iota\colon\C\to\Cp</rh-m>, and <rh-m>y\in\A_{E,f}^n</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:framesec"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>b=a/\bar\delta</rh-m> and <rh-m>A_{i,k}(z)=\frac{b}{a_{\mathrm{ar}}}\sum_\tau\overline{\Phi_\tau(w_i)}\,z_{\tau,k}</rh-m>.
+By tightness of <rh-m>(w,m)</rh-m> and <rh-m>\mathrm{area}(C)=|b|^2M\sqrt d/2</rh-m>, <rh-m>\sum_{i,k}m_iH_C\circ A_{i,k}</rh-m> is
+the standard Hermitian form <rh-m>H_{\mathrm{std}}</rh-m> on <rh-m>\C^{\Phi\times n}</rh-m>, and taking <rh-m>\operatorname{Im}(\cdot)/\pi</rh-m>
+gives <rh-m>\sum_{i,k}m_iE_C(A_{i,k}u,A_{i,k}v)=E_{\mathrm{std}}(u,v)</rh-m>. For <rh-m>\gamma\in E^n</rh-m> with
+<rh-m>\mathrm{fin}(\gamma)=\alpha_E^{-1}\gamma_f\in\Ohat_E^n</rh-m> (i.e. <rh-m>\gamma\in I^n</rh-m>, <rh-m>I:=E\cap\alpha_E\Ohat_E</rh-m>),
+Lemma <a class="rhm-ref" data-ref="lem:periods" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#lem-periods" title="Lemma 5.1: Period moduli and p-adic norms">5.1</a>(b) gives
+<rh-m>\sum_\tau\Phi_\tau(\bar\delta\gamma_k)\overline{\Phi_\tau(w_i)}\in\bar\delta\cO_K</rh-m>, so
+for <rh-m>\lambda:=-\mathrm{arch}_{\mathrm{Fock}}(\bar\delta\gamma)\in L=\bar\delta L_0</rh-m>
+(<rh-m>L_0=-\mathrm{arch}_{\mathrm{Fock}}(I^n)</rh-m>, <rh-m>\mathrm{arch}_{\mathrm{Fock}}(\gamma):=a_{\mathrm{ar}}\mathrm{arch}(\gamma)</rh-m>) we have
+<rh-m>A_{i,k}(\lambda)\in a\cO_K\subset\Lambda_C</rh-m>. By the marked <rh-m>2</rh-m>-torsion multiplier formula
+<rh-m>\chi_C(\mu)=\exp(\pi i\,E_C(\bar\omega_K\mu,\mu))</rh-m> (<rh-m>\mu\in\Lambda_C</rh-m>, <rh-m>\omega_K:=c_0</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-cm-model" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-model" title="Proposition B.7: Normalised CM elliptic curve model, logarithmic theta, addition, and formal heights">B.7</a>(a)),
+<rh-m>\C</rh-m>-linearity of <rh-m>A_{i,k}</rh-m> (so <rh-m>A_{i,k}(\bar\omega_K\lambda)=\bar\omega_K A_{i,k}(\lambda)</rh-m>,
+with <rh-m>\Phi_\tau(\omega_K)=\omega_K</rh-m>), and <rh-m>\sum_{i,k}m_iE_C\circ A_{i,k}=E_{\mathrm{std}}</rh-m>,
+we obtain
+<rh-d>\prod_{i,k}\chi_C\big(A_{i,k}(\lambda)\big)^{m_i}
+=\exp\!\Big(\pi i\sum_{i,k}m_iE_C\big(\bar\omega_K A_{i,k}(\lambda),A_{i,k}(\lambda)\big)\Big)
+=\exp\big(\pi i\,E_{\mathrm{std}}(\bar\omega_K\lambda,\lambda)\big)
+=\chi_{\mathrm{can}}(\lambda).</rh-d>
+Hence <rh-m>S(z)=\prod_{i,k}m_C(x_{i,k})(A_{i,k}(z))</rh-m> lies in <rh-m>\Theta(L,\chi_{\mathrm{can}})</rh-m>; by the
+theta-to-Weil correspondence (Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(b), <a class="rhm-lib" data-ref="lib:B9.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-3" title="(B9.3): New">(B9.3)</a>), <rh-m>S=\Theta_F</rh-m>
+for some <rh-m>F\in\cW_f</rh-m> admitting <rh-m>\mathrm{VE}_V(\delta,N,F)</rh-m>. Since
+<rh-m>\Theta_{H_f(\mathrm{fin}(\gamma))F}=U_{-\mathrm{arch}_{\mathrm{Fock}}(\gamma)}\Theta_F</rh-m>
+with no extra scalar <a class="rhm-lib" data-ref="lib:B9.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-3" title="(B9.3): New">(B9.3)</a>, dictionary property (iii) gives (a) for
+<rh-m>H_f(\mathrm{fin}(\gamma))F</rh-m> (and multiplying by <rh-m>\mathrm{sc}(\mathrm{fin}(\gamma))</rh-m> yields the
+statement for <rh-m>\varrho_f</rh-m>). For (b), by local constancy
+and density of <rh-m>\mathrm{fin}(E^n)</rh-m>, take <rh-m>y=\mathrm{fin}(\gamma)</rh-m> with <rh-m>M_1\mathrm{fin}(\gamma)\in\Ohat_E^n</rh-m>
+(<rh-m>M_1\ge1</rh-m>); then <rh-m>y_{i,k}=-b\sum_\tau\Phi_\tau(\gamma_k)\overline{\Phi_\tau(w_i)}</rh-m> satisfies
+<rh-m>NM_1y_{i,k}\in\Lambda_C</rh-m>, so the pointwise torsion bound of <a class="rhm-lib" data-ref="lib:B8.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B8-3" title="(B8.3): New">(B8.3)</a> (Proposition <a class="rhm-ref" data-ref="prop:appB-cm-model" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-model" title="Proposition B.7: Normalised CM elliptic curve model, logarithmic theta, addition, and formal heights">B.7</a>(a)) gives <rh-m>|\iota(G_{i,k}(0))|_p\le1</rh-m>, hence
+<rh-m>|\iota(F(j_f(y)))|_p=|\iota(\theta(H_f(\mathrm{fin}(\gamma))F))|_p\le1</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

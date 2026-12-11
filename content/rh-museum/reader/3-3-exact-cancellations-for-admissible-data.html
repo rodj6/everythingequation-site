@@ -1,0 +1,54 @@
+<p>For admissible data <rh-m>D</rh-m> (§<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a>), recall <rh-m>h_{\mathrm{main}}=mk\sU</rh-m>,
+<rh-m>\mathrm{Ask}_{\mathrm{main}}:=a\big(\log a-1-\ell_d-\frac1f\sum_{\tau\in\Phi}\log w(\tau)\big)</rh-m>,
+<rh-m>\mathrm{rem}:=\sum_{\tau\in\mathrm{tops}}(\mathrm{Ask}(a,\tau)-\mathrm{Ask}_{\mathrm{main}})</rh-m>, and the
+height per row
+<rh-d>h_0:=h_{\mathrm{main}}+\#\mathrm{tops}\cdot\big(m\,\mathrm{js}(a)-a\log N\big)
+-m\sum_{\tau\in\mathrm{tops}}\mathrm{Ask}(a,\tau)</rh-d></p><div class="rhm-statement rhm-proposition" id="prop-cancel" data-label="prop:cancel"><p class="rhm-statement-head"><strong>Proposition 3.5</strong> <span class="rhm-statement-title">(Level cancellation, crude bound, and remainder identity)</span></p><div class="rhm-statement-body"><p>For all admissible data <rh-m>D</rh-m>:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>h_0\le h_{\mathrm{main}}-m\,\mathrm{rem}+\cB</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>|h_{\mathrm{main}}|+m|\mathrm{rem}|\le b^2x^{99}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><rh-m>\mathrm{rem}=a\big(\#\mathrm{thick}\cdot(R_{N_0}(x)-R_{N_0}(x_1))+\#\mathrm{tops}\cdot R_1(x_1)\big)</rh-m>.</p></div></li></ul></div></div><p class="rhm-inwords"><em>In words.</em> The choice of level prime <rh-m>N</rh-m> cancels the leading main-term contribution in <rh-m>h_0</rh-m> up to <rh-m>\cB</rh-m>, bounds <rh-m>|h_{\mathrm{main}}|+m|\mathrm{rem}|\le b^2x^{99}</rh-m>, and expresses <rh-m>\mathrm{rem}</rh-m> explicitly in terms of <rh-m>R_{N_0}(x)</rh-m>, <rh-m>R_{N_0}(x_1)</rh-m>, and <rh-m>R_1(x_1)</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:star" href="/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-star" title="Theorem 1.10: Main inequality (⋆)">1.10</a>, Thm. <a class="rhm-ref" data-ref="thm:grh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh" title="Theorem 1.1: GRH, half-plane form">1.1</a>, Thm. <a class="rhm-ref" data-ref="thm:A" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A" title="Theorem 7.15: Theorem A: short forms">7.15</a>.</p><div class="rhm-proof" data-proves="prop:cancel"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Put <rh-m>\bar w=\frac1f\sum_{\tau\in\Phi}\log w(\tau)</rh-m> and <rh-m>G=\log(g\,\mathrm{rd}_E/(2\pi))</rh-m>. By
+Stirling’s upper bound <rh-m>\log(a!)\le a\log a-a+1+\frac12\log a</rh-m> (<rh-m>a\ge1</rh-m>) and
+<rh-m>\Omega/g=e^{\ell_d}e^{-G}</rh-m>, we have
+<rh-m>\mathrm{js}(a)-\mathrm{Ask}_{\mathrm{main}}\le a(\bar w+G)+1+\frac12\log a</rh-m>. By choice of the level
+prime <rh-m>N</rh-m>, <rh-m>\log N\ge\lambda_{\mathrm{lev}}=m(\bar w+G)-(G+\frac{15}{2}\log b)</rh-m>. Therefore the
+term <rh-m>ma(\bar w+G)</rh-m> cancels in
+<rh-d>\begin{aligned}h_0-(h_{\mathrm{main}}-m\,\mathrm{rem})
+&amp;=\#\mathrm{tops}\cdot\big(m(\mathrm{js}(a)-\mathrm{Ask}_{\mathrm{main}})-a\log N\big)\\
+&amp;\le\#\mathrm{tops}\cdot\big(m(1+\tfrac12\log a)+a(G+\tfrac{15}{2}\log b)\big)\le\cB,\end{aligned}</rh-d>
+where the last inequality uses <rh-m>G\le24\log b</rh-m>, <rh-m>\#\mathrm{tops}\le f</rh-m>, and
+<rh-m>\cB=fa(\log b)^3</rh-m> with <rh-m>\log b\ge100</rh-m>.</p>
+<p>(b) Since <rh-m>|\lambda_1(\nu)|\le2\Lambda(\nu)\le2\nu</rh-m>, we have <rh-m>|\mathrm{Ask}(y,\sigma)|\le2ay</rh-m> for
+every <rh-m>y\ge0</rh-m>. For each <rh-m>\sigma\in\Phi</rh-m>, <rh-m>w(\sigma)\le w_0(\sigma)\le2b</rh-m> and
+<rh-m>|\log(\Omega/g)|\le24\log b</rh-m> (using <rh-m>g\,\mathrm{rd}_E/(2\pi)\in[b^{20},b^{23}]</rh-m> and
+<rh-m>|\ell_d|\le c_P\ll\log b</rh-m>), so <rh-m>|\mathrm{js}(w_0(\sigma))|\le2b(\log(2b)+24\log b)\le52b\log b</rh-m>
+and <rh-m>|\mathrm{Ask}(w(\sigma),\sigma)|\le4ab</rh-m>. From the scale hierarchy (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>:
+<rh-m>m\le2x^{1/2}</rh-m>, <rh-m>k\le3x^5</rh-m>, <rh-m>f\le x^{12}</rh-m>, <rh-m>a\le2xb</rh-m>, <rh-m>\log b\le x</rh-m>), this gives
+<rh-m>|h_{\mathrm{main}}|=mk|\sU|\le mkf(52b\log b+4ab)\le x^{20}b^2</rh-m>. Likewise
+<rh-m>|\mathrm{Ask}(a,\tau)|\le2a^2</rh-m> and
+<rh-m>|\mathrm{Ask}_{\mathrm{main}}|\le a(\log a+1+|\ell_d|+\log(2b))\le4a\log b\le a^2</rh-m>, so
+<rh-m>m|\mathrm{rem}|\le mf\cdot3a^2\le x^{16}b^2</rh-m>. Hence
+<rh-m>|h_{\mathrm{main}}|+m|\mathrm{rem}|\le(x^{20}+x^{16})b^2\le b^2x^{99}</rh-m>.</p>
+<p>(c) For any <rh-m>\nu\in\{1,\dots,a\}</rh-m> with <rh-m>\gcd(\nu,N_1)=1</rh-m>, since every <rh-m>\sigma\in\mathrm{thick}</rh-m> has
+<rh-m>\mathrm{cl}_{N_0}(\sigma)=-1</rh-m> (by (D3)) and every <rh-m>\tau\in\mathrm{tops}</rh-m> has
+<rh-m>\mathrm{cl}_{N_0}(\tau)=1</rh-m>, the shifted place <rh-m>\mathrm{pl}(-\nu)\tau</rh-m> lies in <rh-m>\mathrm{thick}</rh-m>
+only if <rh-m>-\nu\equiv-1\pmod{N_0}</rh-m>, i.e. <rh-m>\nu\equiv1\pmod{N_0}</rh-m>; conversely, when
+<rh-m>\nu\equiv1\pmod{N_0}</rh-m>, multiplication by <rh-m>\mathrm{pl}(-\nu)</rh-m> maps <rh-m>\mathrm{tops}</rh-m> bijectively onto
+the coset <rh-m>\{\mathrm{cl}_{N_0}=-1\}\supset\mathrm{thick}</rh-m>. Hence for any <rh-m>y</rh-m>,
+<rh-d>\#\{\tau\in\mathrm{tops}:\mathrm{pl}(-\nu)\tau\in\mathrm{thick}\}\cdot\lambda_1(\nu)
+=\#\mathrm{thick}\cdot\lambda_{N_0}(\nu)</rh-d>
+(noting that if <rh-m>\gcd(\nu,N_1)&gt;1</rh-m> and <rh-m>\Lambda(\nu)&gt;0</rh-m>, then the prime dividing <rh-m>\nu</rh-m> divides <rh-m>N_1</rh-m>
+and hence satisfies <rh-m>\chi_d(\nu)=1</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(a), so <rh-m>\lambda_1(\nu)=0=\lambda_{N_0}(\nu)</rh-m>).
+Splitting <rh-m>\Phi</rh-m> into <rh-m>\mathrm{thick}</rh-m> (where <rh-m>w=a/x</rh-m>) and <rh-m>\Phi\smallsetminus\mathrm{thick}</rh-m>
+(where <rh-m>w=a/x_1</rh-m>), swapping sums over <rh-m>\tau\in\mathrm{tops}</rh-m> and <rh-m>\nu\in\{1,\dots,a\}</rh-m>, and
+applying <a class="rhm-ref" data-ref="eq:Rsum" href="/riemann-hypothesis/reader/3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms#eq-Rsum" title="(3.1)">(3.1)</a> with <rh-m>A=a</rh-m> and <rh-m>z=x,x_1\le a</rh-m> together with <rh-m>\re\,\mathcal{L}_1(1)=-1-\ell_d</rh-m>
+gives
+<rh-d>\begin{aligned}\sum_{\tau\in\mathrm{tops}}\mathrm{Ask}(a,\tau)
+&amp;=a\Big(\#\mathrm{thick}\cdot(R_{N_0}(x)-R_{N_0}(x_1))+\#\mathrm{tops}\cdot R_1(x_1)\\
+&amp;\qquad\quad+\#\mathrm{thick}\frac{\log x-\log x_1}{\varphi(N_0)}+\#\mathrm{tops}(\log x_1-1-\ell_d)\Big),\end{aligned}</rh-d>
+where <rh-m>\re\,\mathcal{L}_{N_0}(1)</rh-m> cancels between <rh-m>R_{N_0}(x)</rh-m> and <rh-m>R_{N_0}(x_1)</rh-m>. On the other
+hand, since <rh-m>f=\varphi(N_0)\,\#\mathrm{tops}</rh-m>, expanding <rh-m>\bar w=\frac1f\sum_{\sigma\in\Phi}\log w(\sigma)</rh-m>
+gives directly
+<rh-d>\#\mathrm{tops}\cdot\mathrm{Ask}_{\mathrm{main}}
+=a\Big(\#\mathrm{thick}\frac{\log x-\log x_1}{\varphi(N_0)}+\#\mathrm{tops}(\log x_1-1-\ell_d)\Big).</rh-d>
+Subtracting the two identities proves (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><aside class="rhm-part-note rhm-part-close"><p><em>Summary of this Part.</em> Part I has reduced Theorem <a class="rhm-ref" data-ref="thm:grh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh" title="Theorem 1.1: GRH, half-plane form">1.1</a> and Corollary <a class="rhm-ref" data-ref="cor:rh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#cor-rh" title="Corollary 1.2: Critical line for Dirichlet L-functions and ζ">1.2</a> completely to three
+standalone pillars for admissible data <rh-m>D</rh-m>: Theorem <a class="rhm-ref" data-ref="thm:A" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A" title="Theorem 7.15: Theorem A: short forms">7.15</a> (short forms), Theorem <a class="rhm-ref" data-ref="thm:B" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B" title="Theorem 10.39: Theorem B: enough forms">10.39</a>
+(enough forms), and the four Part IV inputs to Theorem <a class="rhm-ref" data-ref="thm:C" href="/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C" title="Theorem 1.9: Theorem C: integral forms are long">1.9</a> (Propositions <a class="rhm-ref" data-ref="prop:crude" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude" title="Proposition 12.15: Crude rows">12.15</a>,
+<a class="rhm-ref" data-ref="prop:rowvol" href="/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-rowvol" title="Proposition 14.39: Volume factorisation">14.39</a>, <a class="rhm-ref" data-ref="prop:fit" href="/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-fit" title="Proposition 14.40: Existence of fit twists">14.40</a>, and <a class="rhm-ref" data-ref="prop:liftvol" href="/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol" title="Proposition 15.17: Lift-volume height ratios">15.17</a>). Part II
+(§§<a class="rhm-ref" data-ref="sec:twistedhecke" href="/riemann-hypothesis/reader/4-twisted-hecke-operators-and-elementary-divisors" title="Twisted Hecke operators and elementary divisors">4</a>–<a class="rhm-ref" data-ref="sec:columns" href="/riemann-hypothesis/reader/7-chain-valuations-local-divisibility-and-proof-of-theorem-a" title="Chain valuations, local divisibility, and proof of Theorem A">7</a>) now proves Theorem <a class="rhm-ref" data-ref="thm:A" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A" title="Theorem 7.15: Theorem A: short forms">7.15</a>.</p></aside>

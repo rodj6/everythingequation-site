@@ -1,0 +1,149 @@
+<p>Fix <rh-m>k\ge0</rh-m>, <rh-m>N\ge1</rh-m>, <rh-m>\varepsilon_j\in\{\pm1\}</rh-m> (<rh-m>j\in\Z/N\Z</rh-m>), <rh-m>P&gt;1</rh-m>, and <rh-m>q=P^N</rh-m>. For
+<rh-m>\sigma=(\sigma_j)\in S_k^{\Z/N\Z}</rh-m>, define <rh-m>L_\sigma\in\End_\R(\R^{k\times N})</rh-m> by
+<rh-m>(L_\sigma\nu)(b,j)=\varepsilon_j(P\nu(b,j+1)-\nu(\sigma_jb,j))</rh-m> (<rh-m>b\in[k]</rh-m>), and set <rh-m>L=L_1</rh-m>. For
+<rh-m>D\colon\Z/N\Z\to\R</rh-m>, define the bounded <em>slab</em>
+<rh-m>\Sigma(D)=\{\beta\in\R^{k\times N}_{\ge0}:\forall j,\,D_j-1\le\sum_b\beta(b,j)\le D_j\}</rh-m> and
+<em>cone</em> <rh-m>\mathcal{C}=\{\nu\in\R^{k\times N}:\forall j,b&lt;k-1,\,(L\nu)(b^*,j)\le\nu(b,j)-\nu(b+1,j)\}</rh-m>,
+<rh-m>b^*=b+1_{\varepsilon_j=1}</rh-m> (i.e. <rh-m>P\nu(b+1,j+1)\le\nu(b,j)</rh-m> if <rh-m>\varepsilon_j=1</rh-m> and
+<rh-m>\nu(b+1,j)\le P\nu(b,j+1)</rh-m> if <rh-m>\varepsilon_j=-1</rh-m>). For <rh-m>\tau\in S_k</rh-m>, set <rh-m>(R(\tau)u)(b)=u(\tau b)</rh-m>
+and <rh-m>\Delta(\tau)=|\det(1-q^{-1}R(\tau))|&gt;0</rh-m> (<rh-m>q&gt;1</rh-m>, <rh-m>R(\tau)</rh-m> unitary).</p><div class="rhm-statement rhm-proposition" id="prop-cone" data-label="prop:cone"><p class="rhm-statement-head"><strong>Proposition 4.7</strong> <span class="rhm-statement-title">(Cyclic interlacing cone volume)</span></p><div class="rhm-statement-body"><p>For <rh-m>P&gt;1</rh-m>, <rh-m>q=P^N</rh-m>, <rh-m>D\colon\Z/N\Z\to\R</rh-m>, and <rh-m>\Omega=L(\mathcal{C})\subset\R^{k\times N}</rh-m>,
+<rh-d>\Big(\prod_{l=1}^k\frac{q^l-1}{q-1}\Big)\,\Vol(\Omega\cap\Sigma(D))=\Vol(\Sigma(D)).</rh-d></p></div></div><div class="rhm-proof" data-proves="prop:cone"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1 (indicator determinant).</em> For weakly decreasing <rh-m>x,y\in\R^k</rh-m>, <rh-m>M_{bc}=1_{y_c&lt;x_b}</rh-m> has
+<rh-m>\det M=1</rh-m> if <rh-m>x_0&gt;y_0\ge x_1&gt;y_1\ge\dots\ge x_{k-1}&gt;y_{k-1}</rh-m> and <rh-m>0</rh-m> else: induct on <rh-m>k</rh-m> (<rh-m>k=0</rh-m>
+trivial); if <rh-m>y_0&lt;x_b</rh-m> (<rh-m>b\ge1</rh-m>), rows <rh-m>0,b</rh-m> are all <rh-m>1</rh-m>s so <rh-m>\det M=0</rh-m> (and <rh-m>x_1\ge x_b&gt;y_0</rh-m> fails
+the chain); else <rh-m>x_b\le y_0</rh-m> (<rh-m>b\ge1</rh-m>) and expanding column <rh-m>0</rh-m> gives <rh-m>1_{y_0&lt;x_0}</rh-m> times the
+<rh-m>(k-1)</rh-m>-minor.</p>
+<p><em>Step 2 (<rh-m>\det L_\sigma</rh-m>).</em> Write <rh-m>L_\sigma=EPS(1-P^{-1}B)</rh-m> with <rh-m>E</rh-m> diagonal of signs,
+<rh-m>(S\nu)_j=\nu_{j+1}</rh-m>, <rh-m>(B\nu)_j=C_j\nu_{j-1}</rh-m> (<rh-m>C_j=R(\sigma_{j-1})</rh-m>). Splitting
+<rh-m>1-P^{-1}B=\Lambda-X</rh-m> into its block lower-triangular part <rh-m>\Lambda</rh-m> (identity diagonal,
+<rh-m>-P^{-1}C_j</rh-m> subdiagonal for <rh-m>1\le j&lt;N</rh-m>) and corner <rh-m>X_{0,N-1}=P^{-1}C_0</rh-m> gives
+<rh-m>\det(1-P^{-1}B)=\det(1-\Lambda^{-1}X)=\det(1-P^{-N}C_{N-1}\cdots C_0)</rh-m>. Since
+<rh-m>C_{N-1}\cdots C_0=R(\sigma_{N-1}\sigma_0\cdots\sigma_{N-2})</rh-m> is conjugate to <rh-m>R(\pi_\sigma)</rh-m>
+(<rh-m>\pi_\sigma=\sigma_0\cdots\sigma_{N-1}</rh-m>), <rh-m>|\det L_\sigma|=P^{kN}\Delta(\pi_\sigma)&gt;0</rh-m>.</p>
+<p><em>Step 3 (signed sum).</em> For <rh-m>\tau\in S_k^{\Z/N\Z}</rh-m>, put <rh-m>\nu^\tau(b,j)=\nu(\tau_jb,j)</rh-m> and
+<rh-m>S(\sigma,\tau,Y)=\{\nu:\forall j,\,D_j-1\le\sum_b(L\nu)(b,j)\le D_j,\,L_\sigma(\nu^\tau)&gt;0,\,L_\sigma(\nu^\tau)\in Y\}</rh-m>.
+Since <rh-m>\sum_b(L_\sigma\nu^\tau)(b,j)=\sum_b(L\nu)(b,j)</rh-m> and <rh-m>\{\beta(b,j)=0\}</rh-m> is null, Step 2
+gives <rh-m>\Vol(S(\sigma,\tau,Y))=\Vol(Y\cap\Sigma(D))/(P^{kN}\Delta(\pi_\sigma))&lt;\infty</rh-m> (<rh-m>\Sigma(D)</rh-m>
+bounded). We claim that for every <rh-m>\nu</rh-m>,
+<rh-d>\#\{\tau\in S_k^{\Z/N\Z}:\nu\in S(1,\tau,\Omega)\}
+=\sum_{\sigma\in S_k^{\Z/N\Z}}\mathrm{sgn}(\pi_\sigma)\,1_{\nu\in S(\sigma,1,\R^{k\times N})}.</rh-d>
+Assume <rh-m>\sum_b(L\nu)(b,j)\in[D_j-1,D_j]</rh-m> (else both sides vanish). By Leibniz expansion and
+<rh-m>\mathrm{sgn}(\pi_\sigma)=\prod_j\mathrm{sgn}(\sigma_j)</rh-m>, the right side is <rh-m>\prod_j\det M_j</rh-m>,
+<rh-m>(M_j)_{bc}=1_{\varepsilon_j(P\nu(b,j+1)-\nu(c,j))&gt;0}</rh-m>. Since <rh-m>\nu\in S(1,\tau,\Omega)</rh-m> forces
+<rh-m>\nu^\tau_j(b)&gt;\nu^\tau_j(b+1)</rh-m> (<rh-m>b&lt;k-1</rh-m>), both sides vanish if any <rh-m>\nu_j</rh-m> has equal entries
+(<rh-m>M_j</rh-m> gets equal columns). Else let <rh-m>\tau_j</rh-m> uniquely make <rh-m>\nu^\tau_j</rh-m> strictly decreasing.
+Permuting rows of <rh-m>M_j</rh-m> by <rh-m>\tau_{j+1}</rh-m> and columns by <rh-m>\tau_j</rh-m> gives <rh-m>M_j^\tau</rh-m> with
+<rh-m>\prod_j\det M_j=\prod_j\det M_j^\tau</rh-m> (<rh-m>\prod_j\mathrm{sgn}(\tau_{j+1})\mathrm{sgn}(\tau_j)=1</rh-m>).
+Step 1 on <rh-m>M_j^\tau</rh-m> (<rh-m>\varepsilon_j=1</rh-m>, <rh-m>x=P\nu^\tau_{j+1},y=\nu^\tau_j</rh-m>) or <rh-m>(M_j^\tau)^{\top}</rh-m>
+(<rh-m>\varepsilon_j=-1</rh-m>, <rh-m>x=\nu^\tau_j,y=P\nu^\tau_{j+1}</rh-m>) gives <rh-m>\prod_j\det M_j^\tau=1_{\nu\in S(1,\tau,\Omega)}</rh-m>.
+Integrating (<rh-m>\Omega=L(\mathcal{C})</rh-m> closed, finite volumes) and grouping by <rh-m>\pi_\sigma</rh-m> (fibre
+size <rh-m>(k!)^{N-1}</rh-m>) yields <rh-m>\Vol(\Omega\cap\Sigma(D))=c_k(q)\,\Vol(\Sigma(D))</rh-m>,
+<rh-m>c_k(q):=\frac{\Delta(1)}{k!}\sum_{\tau\in S_k}\mathrm{sgn}(\tau)/\Delta(\tau)</rh-m>.</p>
+<p><em>Step 4 (<rh-m>c_k(q)</rh-m>).</em> Take <rh-m>N=1</rh-m>, <rh-m>q</rh-m> for <rh-m>P</rh-m>, <rh-m>\varepsilon_0=1</rh-m>, <rh-m>D=1</rh-m> in Step 3:
+<rh-m>L=(q-1)\cdot1</rh-m>, <rh-m>\mathcal{C}_1=L(\mathcal{C}_1)=\{\beta\in\R^k:q\beta_{b+1}\le\beta_b\}</rh-m>, and
+<rh-m>\Sigma_1=\{\beta\in\R^k_{\ge0}:\sum\beta_b\le1\}</rh-m> has positive finite volume (<rh-m>[0,1/k]^k\subset\Sigma_1</rh-m>
+for <rh-m>k\ge1</rh-m>, volume <rh-m>1</rh-m> for <rh-m>k=0</rh-m>). With <rh-m>d_b=(q^{b+1}-1)/(q-1)</rh-m>, <rh-m>(F\beta)_b=d_b(\beta_b-q\beta_{b+1})</rh-m>
+(<rh-m>\beta_k=0</rh-m>) is upper triangular, <rh-m>\det F=\prod_{b=0}^{k-1}d_b&gt;0</rh-m>, preserves <rh-m>\sum\beta_b</rh-m>
+(<rh-m>d_b-qd_{b-1}=1,d_{-1}=0</rh-m>), and maps <rh-m>\mathcal{C}_1\cap\Sigma_1\xrightarrow{\sim}\Sigma_1</rh-m> (by
+descending induction on <rh-m>b</rh-m>). Thus <rh-m>c_k(q)=(\det F)^{-1}=\prod_{l=1}^k\frac{q-1}{q^l-1}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-deepcost" data-label="prop:deepcost"><p class="rhm-statement-head"><strong>Proposition 4.8</strong> <span class="rhm-statement-title">(Deep-form cost)</span></p><div class="rhm-statement-body"><p>Let <rh-m>T</rh-m> be twisting data for <rh-m>(N,W,K)</rh-m> with <rh-m>K</rh-m> a field of characteristic <rh-m>p</rh-m>. If <rh-m>2r\le k</rh-m>, <rh-m>2r&lt;N</rh-m>,
+<rh-m>d\in\N</rh-m>, and <rh-m>0\ne F\in V_d(k,n,r)</rh-m>, then some <rh-m>\beta\in\cF</rh-m> has <rh-m>F(\beta)\ne0</rh-m> and
+<rh-m>d\le\sum_{(b,s)}\delta_r(b,s)P^{-e(b)}\beta_s(b)</rh-m>, where <rh-m>e(b)=2r</rh-m> for <rh-m>b\ge2r</rh-m> and <rh-m>1</rh-m> for <rh-m>b&lt;2r</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:deepcost"><p class="rhm-proof-head"><em>Proof.</em></p><p>Write <rh-m>k=2r+m</rh-m> (<rh-m>m\ge0</rh-m>), <rh-m>A_K=K[X_v:v\text{ non-deep}]</rh-m>, <rh-m>\F=\mathrm{Frac}(A_K)</rh-m>, and
+<rh-m>\kappa_v=P^{\delta_r(b,s)e(b)}\ge1</rh-m> for <rh-m>v=(b,s)</rh-m> (cost <rh-m>1/\kappa_v</rh-m>); as <rh-m>\mathrm{char}(K)=p</rh-m>,
+<rh-m>\iota_{s+j}(x)=\iota_s(x)^{P^j}</rh-m>.</p>
+<p>Order <rh-m>I=[r]\times[m+1]</rh-m> lexicographically; for <rh-m>t=(t_1,t_2)\in I</rh-m> set <rh-m>\rho(t)=t_1&lt;r</rh-m> and
+<rh-m>\sigma(t)=t_1+r</rh-m> (<rh-m>t_2=0</rh-m>) or <rh-m>k-t_2</rh-m> (<rh-m>t_2\ne0</rh-m>), so <rh-m>\rho(t)&lt;r\le\sigma(t)&lt;k</rh-m>,
+<rh-m>\sigma(t)\ge2r\iff t_2\ne0</rh-m>, and <rh-m>t\mapsto(\rho(t),\sigma(t))</rh-m> is injective. Pick lifts
+<rh-m>\tilde y\in W</rh-m> (<rh-m>y\in k_W</rh-m>) and set <rh-m>z(y)_v:=\sum_{t\in I}c_v(t)\iota_s(\tilde y_t)\in A_K</rh-m>
+(<rh-m>v=(b,s)</rh-m>), where <rh-m>c_{(b,s)}(t)=1_{\sigma(t)=b}X_{(\rho(t),s)}</rh-m> (<rh-m>s</rh-m> even) and
+<rh-m>-1_{\rho(t)=b}X_{(\sigma(t),s)}</rh-m> (<rh-m>s</rh-m> odd). Then <rh-m>z(y)_v=0</rh-m> on non-deep <rh-m>v</rh-m>, <rh-m>c_v(t)</rh-m> involves
+only non-deep variables, and <rh-m>z(y)_v^{P^j}=\sum_t c_v(t)^{P^j}\iota_{s+j}(\tilde y_t)</rh-m>.</p>
+<p><em>Claim:</em> for every <rh-m>i\in\Z/N\Z</rh-m> and <rh-m>u\in\F^I</rh-m>, some <rh-m>G\in\F[X_v:v\text{ deep}]</rh-m> supported on monomials of
+cost <rh-m>&lt;1</rh-m> satisfies <rh-m>G(z(y))=\sum_t u_t\iota_i(\tilde y_t)</rh-m> (<rh-m>\forall y\in k_W^I</rh-m>). Indeed, set
+<rh-m>j_t=0</rh-m> (<rh-m>t_2=0</rh-m>) and pick <rh-m>j_t\in\{2t_1,2t_1+1\}</rh-m> with <rh-m>i-j_t</rh-m> even (<rh-m>t_2\ne0</rh-m>), so <rh-m>j_t&lt;2r&lt;N</rh-m> and
+<rh-m>\lfloor j_t/2\rfloor=t_1</rh-m>. Then <rh-m>v_t=u_{i-j_t}(\rho(t),\sigma(t))</rh-m> is deep, <rh-m>X_{v_t}^{P^{j_t}}</rh-m>
+has cost <rh-m>P^{j_t-e(v_t)}&lt;1</rh-m> (<rh-m>1/P</rh-m> or <rh-m>P^{j_t-2r}</rh-m>), and
+<rh-m>z(y)_{v_t}^{P^{j_t}}=\sum_{t'}M_{t,t'}\iota_i(\tilde y_{t'})</rh-m> with <rh-m>M_{t,t'}=c_{v_t}(t')^{P^{j_t}}</rh-m>.
+Specialising <rh-m>X_{(b,s)}\mapsto 1_{\lfloor\langle i-s\rangle/2\rfloor\le b}</rh-m> sends <rh-m>M</rh-m> to
+<rh-m>1_{t'_2=t_2,\,t_1\le t'_1}</rh-m> (<rh-m>t_2\ne0</rh-m>), <rh-m>1_{t'=t}</rh-m> (<rh-m>t_2=0,i</rh-m> even), and <rh-m>-1_{t'_1=t_1}</rh-m>
+(<rh-m>t_2=0,i</rh-m> odd)—lexicographically upper triangular with <rh-m>\pm1</rh-m> diagonal, so <rh-m>\det M\ne0</rh-m> in <rh-m>\F</rh-m>.
+Take <rh-m>G=\sum_t(uM^{-1})_tX_{v_t}^{P^{j_t}}</rh-m>.</p>
+<p>View <rh-m>f=\mathrm{pol}(F)\ne0</rh-m> in <rh-m>\F[X_v:v\text{ deep}]</rh-m> and check the weighted Combinatorial
+Nullstellensatz with multiplicity <a class="rhm-lib" data-ref="lib:B7.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B7-1" title="(B7.1): New">(B7.1)</a> over <rh-m>\F</rh-m> for weights <rh-m>\kappa_v</rh-m> and points
+<rh-m>(z(y)_v)_{v\text{ deep}}</rh-m> (<rh-m>y\in k_W^I</rh-m>):
+(i) <em>Injectivity:</em> the claim (<rh-m>i=0</rh-m>) recovers <rh-m>\iota_0(\tilde y_t)</rh-m> from <rh-m>z(y)</rh-m>, and
+<rh-m>y_t\ne y'_t\implies\tilde y_t-\tilde y'_t\in W^\times\implies\iota_0(\tilde y_t)\ne\iota_0(\tilde y'_t)</rh-m>.
+(ii) <em>Cardinality:</em> <rh-m>|k_W^I|=q^{r(m+1)}=P^{Nr(m+1)}=\prod_{v\text{ deep}}\kappa_v</rh-m> (using
+<rh-m>\sum_s\delta_r(b,s)=N/2</rh-m>).
+(iii) <em>Power relations:</em> <rh-m>z(y)_v^{\kappa_v}=\sum_t c_v(t)^{\kappa_v}\iota_{s+e(b)}(\tilde y_t)</rh-m>
+equals a polynomial of cost <rh-m>&lt;1</rh-m> at <rh-m>z(y)</rh-m> by the claim.
+(iv) <em>Vanishing order <rh-m>d</rh-m>:</em> for fixed <rh-m>y</rh-m>, <rh-m>A=\sum_t\tilde y_tE_{\rho(t),\sigma(t)}</rh-m> has
+<rh-m>A^2=0</rh-m>, so <rh-m>g=1+A\in\GL_k(W)</rh-m> has <rh-m>g^{-1}=1-A</rh-m> and <rh-m>g^{-1}\cdot X_v=X_v-z(y)_v</rh-m>; thus
+<rh-m>\mathrm{pol}(F)=\sum_\beta(\rho_n(g)F)_\beta\prod_v(X_v-z(y)_v)^{\beta(v)}</rh-m>, where surviving
+terms have <rh-m>d_r(\beta)\ge d</rh-m> (<rh-m>F\in V_d(k,n,r)</rh-m>), lying in the <rh-m>d</rh-m>-th power of the maximal ideal
+at <rh-m>z(y)</rh-m>.
+By <a class="rhm-lib" data-ref="lib:B7.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B7-1" title="(B7.1): New">(B7.1)</a>, <rh-m>f</rh-m> has a deep monomial <rh-m>X^\alpha</rh-m> with <rh-m>\sum_{v\text{ deep}}\alpha(v)/\kappa_v\ge d</rh-m>;
+some <rh-m>\beta\in\cF</rh-m> extending <rh-m>\alpha</rh-m> has <rh-m>F(\beta)\ne0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-definition" id="def-hs" data-label="def:hs"><p class="rhm-statement-head"><strong>Definition 4.9</strong> <span class="rhm-statement-title">(Size conditions)</span></p><div class="rhm-statement-body"><p>For <rh-m>P,d,N,k,n,r,\ell\in\N</rh-m> and <rh-m>\kappa,y,z\in\R</rh-m>, <rh-m>\mathrm{HS}(P,d,N,k,n,r,\ell;\kappa,y,z)</rh-m> asserts:
+<rh-d>\begin{gathered}0&lt;r,\qquad 2r\le k,\qquad \kappa\le1\le y,\qquad 2\ell=N,\qquad Nnk(\ell+2)+n+k&lt;P^\ell,\\
+6\big(2(k+k^2)dN^2+2\big)+2\le y,\qquad \frac{2(N+2)k}{y}\le\kappa,\\
+\big(y+N(k+1)\big)kP^{3r}+k+2\le\frac{n}{y},\qquad Nn\Big(\frac{1}{P^{2r}}+\frac{r^2}{kP}\Big)\le z.\end{gathered}</rh-d></p></div></div><div class="rhm-statement rhm-theorem" id="thm-counting" data-label="thm:counting"><p class="rhm-statement-head"><strong>Theorem 4.10</strong> <span class="rhm-statement-title">(Mod-<rh-m>p</rh-m> dimension bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>T</rh-m> be twisting data for <rh-m>(N,W,K)</rh-m> with <rh-m>K</rh-m> a field of characteristic <rh-m>p</rh-m>, and put
+<rh-m>\mu=|\mathrm{Mon}_n([k])|=\binom{n+k-1}{k-1}</rh-m>.</p>
+<p>(a) If <rh-m>a'=a+1&lt;k</rh-m> and <rh-m>\mathrm{HS}(P,o_0,N,k,n,a',\ell;\kappa,h,z)</rh-m> holds, then
+<rh-m>[\GL_k(W):\sP_{a'}]\dim_K\mathrm{Ex}_{n,a,a'}(0,h)\le(1+\kappa)\mu^N</rh-m>.</p>
+<p>(b) If <rh-m>\mathrm{HS}(P,o_0,N,k,n,r,\ell;\kappa,h,z)</rh-m> holds, then for every <rh-m>M\in\N</rh-m>,
+<rh-m>\sum_{d&lt;M}\dim_K V_d(k,n,r)\le(1+z)\mu^N</rh-m>.</p></div></div><div class="rhm-proof" data-proves="thm:counting"><p class="rhm-proof-head"><em>Proof.</em></p><p>Here <rh-m>w=0</rh-m>, <rh-m>\iota_{s+m}(x)=\iota_s(x)^{P^m}</rh-m>, and <rh-m>F^{(w)}_t</rh-m> is <rh-m>K</rh-m> (<rh-m>t\le0</rh-m>) or <rh-m>0</rh-m> (<rh-m>t&gt;0</rh-m>).
+Put <rh-m>C_a(H)=\{\beta\in\R^{k\times N}:\forall i,b&lt;k-1,\,\mathrm{ex}_{i,b,b+1}\cdot\beta\le 1_{b+1=a}H\}</rh-m>.</p>
+<p><em>Proof of (a).</em> Set <rh-m>V=\mathrm{Ex}_{n,a,a'}(0,h)</rh-m>, <rh-m>H_0=h+N(k+1)</rh-m>, and <rh-m>\Sigma=\Sigma(n+k+1)</rh-m>.</p>
+<p><em>Step 1 (Frobenius amplification):</em> <rh-m>\dim_K V\le[L_{a'}:\mathcal{I}\cap L_{a'}]\,\Vol(C_{a'}(H_0)\cap\Sigma)</rh-m>.
+Since <rh-m>C_{a'}(H_0)\cap\Sigma</rh-m> is bounded and convex (null boundary),
+<rh-m>m^{-kN}\#\Lambda_m\to\Vol(C_{a'}(H_0)\cap\Sigma)</rh-m> as <rh-m>m\to\infty</rh-m>, where
+<rh-m>\Lambda_m=\{\lambda\in C_{a'}(H_0)\cap\Sigma:m\lambda\in\Z^{k\times N}\}</rh-m>. Fix a finite right
+transversal <rh-m>R\subset L_{a'}</rh-m> of <rh-m>\mathcal{I}\cap L_{a'}</rh-m> with <rh-m>1\in R</rh-m>; it suffices that
+<rh-m>m^{kN}\dim_K V\le\#R\cdot\#\Lambda_m</rh-m> for <rh-m>m=q^t</rh-m> (<rh-m>t\ge1</rh-m>). Put <rh-m>U=[m]^{k\times N}</rh-m>,
+<rh-m>\gamma(u)(b,s)=u(b,s)+m1_{b=a}(k-\lfloor\sum_{b'}u(b',s)/m\rfloor)</rh-m> (<rh-m>\gamma(u)\equiv u\pmod m</rh-m>,
+<rh-m>\sum_b\gamma(u)(b,s)\in[mk,m(k+1))</rh-m>), <rh-m>\mathsf{p}(F)=\sum_u X^{\gamma(u)}\mathrm{pol}(F_u)(X^m)</rh-m>
+(<rh-m>F\in V^U</rh-m>), and <rh-m>\Psi\colon V^U\to K^{R\times\Lambda_m}</rh-m>, <rh-m>\Psi(F)(x,\lambda)=[X^{m\lambda}](x\cdot\mathsf{p}(F))</rh-m>.
+To see <rh-m>\Psi</rh-m> is injective, take <rh-m>F\ne0</rh-m>, put <rh-m>c(b,s)=(-1)^{1_{s\text{ odd}}}b</rh-m>, and pick
+<rh-m>(x,\alpha)</rh-m> (<rh-m>x\in R</rh-m>, <rh-m>[X^\alpha](x\cdot\mathsf{p}(F))\ne0</rh-m>; nonempty at <rh-m>x=1</rh-m> as the
+<rh-m>m\beta+\gamma(u)</rh-m> are distinct) minimising <rh-m>c\cdot\alpha</rh-m>. Since <rh-m>m=q^t</rh-m> is a <rh-m>p</rh-m>-power and
+<rh-m>\iota_s(y)^{q^t}=\iota_s(y)</rh-m>, <rh-m>x</rh-m> commutes with <rh-m>X_v\mapsto X_v^m</rh-m>, giving
+<rh-m>x\cdot\mathsf{p}(F)=\sum_u(x\cdot X^{\gamma(u)})\sum_\delta(\rho_n(x)F_u)(\delta)X^{m\delta}</rh-m>.
+Hence <rh-m>\alpha=m\delta+\varepsilon</rh-m> with <rh-m>(\rho_n(x)F_u)(\delta)\ne0</rh-m> and
+<rh-m>[X^\varepsilon](x\cdot X^{\gamma(u)})\ne0</rh-m>. Letter-homogeneity gives
+<rh-m>\sum_b\varepsilon(b,s)\in[mk,m(k+1))</rh-m> and <rh-m>\sum_b\delta_s(b)=n</rh-m>, so <rh-m>\alpha/m\in\Sigma</rh-m>. For
+<rh-m>b=a</rh-m>, <rh-m>x\in L_{a'}</rh-m> and <rh-m>F_u\in V</rh-m> give <rh-m>\mathrm{ex}_{i,a,a'}\cdot\delta\le h</rh-m>, while
+<rh-m>\mathrm{ex}\le1</rh-m> gives <rh-m>\mathrm{ex}_{i,a,a'}\cdot\varepsilon\le\sum_v\varepsilon(v)\le Nm(k+1)</rh-m>,
+so <rh-m>\mathrm{ex}_{i,a,a'}\cdot(\alpha/m)\le H_0</rh-m>. For <rh-m>b\ne a</rh-m> (<rh-m>b+1&lt;k</rh-m>), apply Theorem <a class="rhm-ref" data-ref="thm:root" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#thm-root" title="Theorem 4.5: Root lemma">4.5</a>
+to <rh-m>(b,b+1)</rh-m>, <rh-m>\tau_{a'}</rh-m>, weight <rh-m>c</rh-m> (<rh-m>c(u_s)-c(\bar u_s)=1</rh-m>), <rh-m>f=x\cdot\mathsf{p}(F)</rh-m>, <rh-m>\alpha</rh-m>,
+<rh-m>l=0</rh-m>: for <rh-m>g\in L_{a'}</rh-m>, write <rh-m>g^{-1}x=b_0x'</rh-m> (<rh-m>b_0\in\mathcal{I}\cap L_{a'},x'\in R</rh-m>); minimality
+bounds all monomials of <rh-m>x'\cdot\mathsf{p}(F)</rh-m> below by <rh-m>c\cdot\alpha</rh-m>, and consequence (v) of
+Definition <a class="rhm-ref" data-ref="def:td" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#def-td" title="Definition 4.3: Twisting data and Frobenius action">4.3</a> (<rh-m>p=0</rh-m>) with Lemma <a class="rhm-ref" data-ref="lem:subststep" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#lem-subststep" title="Lemma 4.4: Substitution and Stepanov’s count">4.4</a>(a) preserves this under <rh-m>b_0</rh-m>.
+Theorem <a class="rhm-ref" data-ref="thm:root" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#thm-root" title="Theorem 4.5: Root lemma">4.5</a> gives <rh-m>\mathrm{ex}_{i,b,b+1}\cdot\alpha\le0</rh-m>. Thus <rh-m>\alpha/m\in\Lambda_m</rh-m>
+and <rh-m>\Psi(F)\ne0</rh-m>.</p>
+<p><em>Step 2 (cone translation and volume):</em> let <rh-m>L</rh-m> be the map of Proposition <a class="rhm-ref" data-ref="prop:cone" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#prop-cone" title="Proposition 4.7: Cyclic interlacing cone volume">4.7</a> with
+<rh-m>\varepsilon_j=(-1)^{1_{j\text{ odd}}}</rh-m>. For <rh-m>\beta=L\nu</rh-m> and <rh-m>\Delta_s=\nu(a,s)-\nu(a',s)</rh-m>,
+<rh-m>\beta(\bar u_s)=\beta(u_s)+P\Delta_{s+1}-\Delta_s</rh-m> in both parities; telescoping
+<rh-m>q\,\mathrm{ex}_{i,a,a'}\cdot\beta</rh-m> yields
+<span class="rhm-anchor" id="eq-exL"></span><rh-d>\tag{4.3}
+\mathrm{ex}_{i,a,a'}\cdot L\nu=(1-q^{-1})\big((L\nu)(u_i(a,a'))-(\nu(a,i)-\nu(a',i))\big),</rh-d>
+so <rh-m>C_{a'}(0)=L(\mathcal{C})</rh-m> (<rh-m>q&gt;1</rh-m>). Set <rh-m>y_b=2P^{2(a-b)}1_{b\le a}</rh-m>
+(<rh-m>y_b=P^2y_{b+1}+2\cdot1_{b+1=a'}</rh-m>) and <rh-m>\sigma=L\nu_0</rh-m> with <rh-m>\nu_0(b,s)=y_b</rh-m> (<rh-m>s</rh-m> even) or <rh-m>Py_b</rh-m>
+(<rh-m>s</rh-m> odd). Then <rh-m>\sigma(b,s)=(P^2-1)y_b</rh-m> (<rh-m>s</rh-m> even) or <rh-m>0</rh-m> (<rh-m>s</rh-m> odd) lies in
+<rh-m>[0,2P^{2a+2}]\subset[0,P^{3a'}]</rh-m> (<rh-m>P\ge5</rh-m>), and <a class="rhm-ref" data-ref="eq:exL" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#eq-exL" title="(4.3)">(4.3)</a> gives
+<rh-m>\mathrm{ex}_{i,b,b+1}\cdot\sigma\le-2(1-q^{-1})1_{b+1=a'}\le-1_{b+1=a'}</rh-m>, so <rh-m>\sigma\in C_{a'}(-1)</rh-m>.
+The translation <rh-m>\beta\mapsto\beta+\tau_0</rh-m> (<rh-m>\tau_0:=H_0\sigma</rh-m>) maps <rh-m>C_{a'}(H_0)\cap\Sigma</rh-m> into
+<rh-m>C_{a'}(0)\cap\Sigma(D')</rh-m>, <rh-m>D'_j=n+k+1+\sum_b\tau_0(b,j)</rh-m>.</p>
+<p>As <rh-m>L_{a'},\mathcal{I}\subset\sP_{a'}</rh-m>,
+<rh-m>[\GL_k(W):\sP_{a'}][L_{a'}:\mathcal{I}\cap L_{a'}]\le[\GL_k(W):\mathcal{I}]\le[\GL_k(k_W):B^-(k_W)]=\prod_{l=1}^k\frac{q^l-1}{q-1}</rh-m>
+(from <rh-m>|\GL_k(\F_q)|=\prod_{i=0}^{k-1}(q^k-q^i)</rh-m> and <rh-m>|B^-(\F_q)|=(q-1)^kq^{k(k-1)/2}</rh-m>). By Step 1,
+translation invariance, and Proposition <a class="rhm-ref" data-ref="prop:cone" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#prop-cone" title="Proposition 4.7: Cyclic interlacing cone volume">4.7</a>,
+<rh-m>[\GL_k(W):\sP_{a'}]\dim_K V\le\Vol(\Sigma(D'))=\prod_j\Vol\{y\in\R^k_{\ge0}:D'_j-1\le\sum y_b\le D'_j\}</rh-m>.
+Each factor (empty if <rh-m>D'_j&lt;0</rh-m>, else <rh-m>(D'_j{}^k-\max(D'_j-1,0)^k)/k!\le D'_j{}^{k-1}/(k-1)!</rh-m>) is
+<rh-m>\le(e^{1/h}n)^{k-1}/(k-1)!</rh-m> since <rh-m>\mathrm{HS}</rh-m> gives <rh-m>D'_j\le n+k+1+kH_0P^{3a'}\le n+n/h\le e^{1/h}n</rh-m>.
+Since <rh-m>n^{k-1}/(k-1)!\le\mu</rh-m> (<rh-m>k\ge1</rh-m>) and <rh-m>e^{(k-1)N/h}\le1+2(k-1)N/h\le1+\kappa</rh-m>
+(<rh-m>(k-1)N/h\le\frac12\kappa\le\frac12</rh-m> by <rh-m>\mathrm{HS}</rh-m>), (a) follows.</p>
+<p><em>Proof of (b).</em> By <rh-m>\mathrm{HS}</rh-m>, <rh-m>r\ge1</rh-m>, <rh-m>2r\le k</rh-m>, <rh-m>h\ge1</rh-m>, and <rh-m>P^{3r}\le n/h\le n&lt;P^\ell</rh-m>,
+so <rh-m>3r&lt;\ell</rh-m> and <rh-m>2r&lt;2\ell=N</rh-m>. With <rh-m>\mathrm{cost}(\beta)=\sum_{b,s}\delta_r(b,s)P^{-e(b)}\beta_s(b)</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:deepcost" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#prop-deepcost" title="Proposition 4.8: Deep-form cost">4.8</a> gives <rh-m>\dim_K V_d(k,n,r)\le\#\{\beta\in\cF:d\le\lfloor\mathrm{cost}(\beta)\rfloor\}</rh-m>,
+hence <rh-m>\sum_{d&lt;M}\dim_K V_d(k,n,r)\le\sum_\beta(\lfloor\mathrm{cost}(\beta)\rfloor+1)\le\mu^N+\sum_\beta\mathrm{cost}(\beta)</rh-m>.
+By symmetry of <rh-m>\mathrm{Mon}_n([k])</rh-m>, <rh-m>\sum_\beta\beta_s(b)=n\mu^N/k</rh-m>; using
+<rh-m>\sum_s\delta_r(b,s)=N/2</rh-m> and <rh-m>r\ge1</rh-m>,
+<rh-m>\sum_\beta\mathrm{cost}(\beta)=\frac{n\mu^N}{k}\cdot\frac N2(\frac{2r}{P}+\frac{k-2r}{P^{2r}})\le Nn(\frac{r^2}{kP}+\frac{1}{P^{2r}})\mu^N\le z\mu^N</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

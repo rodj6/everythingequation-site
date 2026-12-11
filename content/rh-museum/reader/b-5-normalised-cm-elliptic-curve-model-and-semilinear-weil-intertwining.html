@@ -1,0 +1,788 @@
+<p>We establish the normalised CM curve, formal-group height, and
+semilinear Weil reciprocity statements in (B8), (B9),
+(B38), and (B46).</p><div class="rhm-statement rhm-proposition" id="prop-appB-cm-model" data-label="prop:appB-cm-model"><p class="rhm-statement-head"><strong>Proposition B.7</strong> <span class="rhm-statement-title">(Normalised CM elliptic curve model, logarithmic theta, addition, and formal heights)</span></p><div class="rhm-statement-body"><p>Let <rh-m>K=\Q(\sqrt{-d})</rh-m> with prime <rh-m>d\equiv7\pmod8</rh-m> and <rh-m>\omega_K:=(1+\sqrt{-d})/2</rh-m>.
+A <em>normalised CM datum</em> <rh-m>C=(\Lambda,t,a_1)</rh-m> for <rh-m>d</rh-m> consists of a lattice
+<rh-m>\Lambda\subset\C</rh-m> with <rh-m>\cO_K\Lambda\subset\Lambda</rh-m> (hence <rh-m>\End(\Lambda)=\cO_K</rh-m>),
+a marked <rh-m>2</rh-m>-torsion point <rh-m>t\in\frac12\Lambda\smallsetminus\Lambda</rh-m> satisfying
+<rh-m>\omega_K t,\bar\omega_K t\notin\Lambda</rh-m>, and <rh-m>a_1\in\C</rh-m> such that
+<rh-m>g_2(\Lambda)=12\wp(t)^2-4</rh-m> and <rh-m>a_1^2=12\wp(t)</rh-m>, giving discriminant
+<rh-m>\Delta(\Lambda):=g_2^3-27g_3^2=a_1^4-64</rh-m>. Set
+<rh-m>H_C(u,v):=\pi\bar u v/\mathrm{area}(\Lambda)</rh-m>,
+<rh-m>E_C(u,v):=\operatorname{Im}(\bar u v)/\mathrm{area}(\Lambda)</rh-m>,
+<rh-m>(U_y^m f)(z):=\exp(-mH_C(y,z)-\frac m2 H_C(y,y))f(z+y)</rh-m> (<rh-m>U_y:=U_y^1</rh-m>),
+<rh-m>\xi(z):=\wp(z+t)-\wp(t)</rh-m>, and <rh-m>\varphi(z):=\frac12(\wp'(z+t)-a_1\xi(z))</rh-m>, so
+<rh-m>\varphi^2+a_1\xi\varphi=\xi^3+\xi</rh-m>, <rh-m>\xi'=2\varphi+a_1\xi</rh-m>, and
+<rh-m>\varphi'=1+3\xi^2-a_1\varphi</rh-m>. Let <rh-m>\sigma(z):=\exp(-\frac12 s_2(\Lambda)z^2)\sigma_{\mathrm{W}}(z;\Lambda)</rh-m>
+be the <em>reduced Weierstrass <rh-m>\sigma</rh-m>-function</em>, where <rh-m>s_2(\Lambda)\in\C</rh-m> is the unique
+constant such that the Weierstrass quasi-period homomorphism <rh-m>\eta\colon\Lambda\to\C</rh-m> obeys
+<rh-m>\eta(\lambda)=s_2(\Lambda)\lambda+\pi\bar\lambda/\mathrm{area}(\Lambda)</rh-m> (<rh-m>\forall\lambda\in\Lambda</rh-m>),
+put <rh-m>\theta:=(U_t\sigma)/(U_t\sigma)(0)</rh-m> and <rh-m>G:=\varphi\theta^3</rh-m>, and write <rh-m>\mathrm{Sec}_m(C)</rh-m>
+(<rh-m>m\ge0</rh-m>) for the space of entire functions <rh-m>f</rh-m> obeying
+<rh-m>f(z+\lambda)=\chi_C(\lambda)^m\exp(mH_C(\lambda,z)+\frac m2 H_C(\lambda,\lambda))f(z)</rh-m>
+(<rh-m>\forall\lambda\in\Lambda</rh-m>), where <rh-m>\chi_C(\lambda):=-\mathrm{sgn}_C(2t+\lambda)</rh-m>
+(<rh-m>\mathrm{sgn}_C(\mu)=+1</rh-m> if <rh-m>\mu\in2\Lambda</rh-m> and <rh-m>-1</rh-m> if <rh-m>\mu\in\Lambda\smallsetminus2\Lambda</rh-m>).
+Let <rh-m>p</rh-m> be any prime (including <rh-m>p=2</rh-m>) with embedding <rh-m>\iota_p\colon\C\hookrightarrow\Cp</rh-m>
+and valuation ring <rh-m>\mathfrak{o}\subset\Cp</rh-m>. Then:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Existence, duplication, good reduction everywhere, and naive-height translation.</em>
+  Every lattice <rh-m>\Lambda'=\mathfrak{a}\Lambda_0</rh-m> (<rh-m>\cO_K\Lambda_0\subset\Lambda_0</rh-m>, <rh-m>\mathfrak{a}</rh-m> a
+  nonzero fractional ideal of <rh-m>K</rh-m>) admits a unique coset <rh-m>t'\in(\frac12\Lambda'\smallsetminus\Lambda')/\Lambda'</rh-m>
+  with <rh-m>\omega_K t',\bar\omega_K t'\notin\Lambda'</rh-m> and a scaling <rh-m>u\in\C^\times</rh-m> making
+  <rh-m>u\Lambda'</rh-m> a normalised CM datum (in particular with <rh-m>\Lambda=\Omega_0\cO_K</rh-m> and
+  <rh-m>\mathrm{area}(\Lambda)=|\Omega_0|^2\sqrt d/2</rh-m>). For any normalised CM datum <rh-m>C</rh-m>,
+  <rh-m>\sigma</rh-m> is odd with <rh-m>\sigma'(0)=1</rh-m> and obeys
+  <rh-m>\sigma(z+\lambda)=\mathrm{sgn}_C(\lambda)\exp(H_C(\lambda,z)+\frac12 H_C(\lambda,\lambda))\sigma(z)</rh-m>,
+  <rh-m>\theta\in\mathrm{Sec}_1(C)</rh-m> is even with <rh-m>\theta(0)=1</rh-m>,
+  <rh-m>\sigma^2=\xi\theta^2\in\mathrm{Sec}_2(C)</rh-m>, <rh-m>G\in\mathrm{Sec}_3(C)</rh-m>, and the duplication laws
+  <rh-m>\theta(2z)=\theta(z)^4-\sigma(z)^4</rh-m> and <rh-m>\sigma(2z)=\theta(z)^4(2\varphi(z)+a_1\xi(z))</rh-m>
+  (hence <rh-m>\sigma(2z)^2=\sigma^2\theta^2(4\sigma^4+a_1^2\sigma^2\theta^2+4\theta^4)</rh-m>) hold.
+  The Appell–Humbert semicharacter obeys
+  <rh-m>\chi_C(\lambda)=(-1)^{E_C(\bar\omega_K\lambda,\lambda)}=\exp(\pi i\,E_C(\bar\omega_K\lambda,\lambda))</rh-m>
+  (<rh-m>\forall\lambda\in\Lambda</rh-m>).
+  The discriminant is a <rh-m>p</rh-m>-adic unit at every prime <rh-m>p</rh-m>:
+  <rh-m>|\iota_p(a_1^4-64)|_p=1</rh-m> (hence <rh-m>|a_1|_p:=|\iota_p(a_1)|_p\le1</rh-m>, with <rh-m>|a_1|_2=1</rh-m>).
+  The naive height <rh-m>h_C(w):=\max(|\iota_p(\theta(w))|_p,|\iota_p(\sigma(w))|_p)&gt;0</rh-m>
+  (<rh-m>w\in\C</rh-m>) satisfies <rh-m>h_C(2w)=h_C(w)^4</rh-m> and <rh-m>|\iota_p(G(w))|_p\le h_C(w)^3</rh-m>.
+  Moreover, for any isogeny <rh-m>a\colon C\to C'</rh-m> of degree <rh-m>N</rh-m> between normalised CM data
+  (<rh-m>a\Lambda_C\subset\Lambda_{C'}</rh-m>, <rh-m>|a|^2\mathrm{area}(\Lambda_C)=N\,\mathrm{area}(\Lambda_{C'})</rh-m>;
+  e.g. <rh-m>C'=C</rh-m>, <rh-m>a\in\cO_K\smallsetminus\{0\}</rh-m>, <rh-m>N=a\bar a</rh-m>), any torsion point
+  <rh-m>y\in\Q\Lambda_{C'}</rh-m> (<rh-m>ny\in\Lambda_{C'}</rh-m> for some <rh-m>n\ge1</rh-m>), and any
+  <rh-m>g\in\mathrm{Sec}_m(C')</rh-m> (<rh-m>m\ge0</rh-m>) obeying <rh-m>|\iota_p(g(w))|_p\le h_{C'}(w)^m</rh-m>
+  (<rh-m>\forall w\in\C</rh-m>), one has <rh-m>|\iota_p((U_y^m g)(az))|_p\le h_C(z)^{mN}</rh-m> for all <rh-m>z\in\C</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Integral parameter, series stability, and integrality principle.</em>
+  The coordinate <rh-m>\varphi(z)=z+\sum_{k\ge2} c_k z^k</rh-m> has <rh-m>\varphi'(0)=1</rh-m>, satisfies
+  <rh-m>\xi\in\varphi^2\mathfrak{o}[[\varphi]]</rh-m> and <rh-m>\varphi'=1+3\xi^2-a_1\varphi\in\mathfrak{o}[[\varphi]]</rh-m>,
+  <rh-m>\frac{d}{dz}</rh-m> preserves <rh-m>\mathfrak{o}[[\varphi]]</rh-m>, and every
+  <rh-m>u\in\mathfrak{o}[[\varphi]]</rh-m> with <rh-m>|u(0)|_p=1</rh-m> is a unit in
+  <rh-m>\mathfrak{o}[[\varphi]]</rh-m>. Moreover, for every <rh-m>f\in\mathrm{Sec}_m(C)</rh-m>
+  satisfying <rh-m>|\iota_p(f(z))|_p\le h_C(z)^m</rh-m> (<rh-m>\forall z\in\C</rh-m>),
+  <rh-m>\iota_p(\mathrm{Tay}_0 f)=\iota_p(\mathrm{Tay}_0\theta)^m H(\varphi)</rh-m> for
+  some <rh-m>H\in\mathfrak{o}[[X]]</rh-m> (and if <rh-m>f</rh-m> is even, <rh-m>H(\varphi)=(\iota_p P)(\xi)</rh-m>
+  for <rh-m>P\in\C[X]</rh-m> with <rh-m>\deg P\le m/2</rh-m> and <rh-m>\iota_p(P)\in\mathfrak{o}[X]</rh-m>, obeying
+  <rh-m>f(t)=P_{m/2}\sigma(t)^m</rh-m> when <rh-m>m</rh-m> is even). In particular, for any isogeny
+  <rh-m>a\colon C\to C'</rh-m> of degree <rh-m>N</rh-m>, integer <rh-m>k\ge1</rh-m>, <rh-m>F\in\mathrm{Sec}_k(C')</rh-m> bounded
+  by <rh-m>h_{C'}^k</rh-m>, and <rh-m>y\in\C</rh-m> satisfying <rh-m>k\,E_{C'}(a\lambda,y)\in\Z</rh-m> for all
+  <rh-m>\lambda\in\Lambda_C</rh-m> (in particular, either (i) <rh-m>y=0</rh-m>, or
+  (ii) <rh-m>C'=C</rh-m>, <rh-m>a=\bar\delta</rh-m> for <rh-m>\delta\in\cO_K\smallsetminus\{0\}</rh-m> with
+  <rh-m>N=\delta\bar\delta</rh-m>, and <rh-m>\delta y\in\Lambda_C</rh-m>), we have <rh-m>(U_y^k F)(a\cdot)\in\mathrm{Sec}_{kN}(C)</rh-m>
+  and <rh-m>\iota_p(\mathrm{Tay}_0((U_y^k F)(a\cdot)))\in\iota_p(\mathrm{Tay}_0\theta_C)^{kN}\mathfrak{o}[[\varphi_C]]</rh-m>
+  (and at <rh-m>y=0</rh-m>, <rh-m>\iota_p(\mathrm{Tay}_0(\varphi_{C'}(a\cdot)))\in\mathfrak{o}[[\varphi_C]]</rh-m>,
+  whence <rh-m>|\iota_p(a)|_p\le1</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Logarithmic theta derivative.</em>
+  There exist <rh-m>L(z)\in\Cp[[z]]</rh-m> and <rh-m>L_2\in\Cp</rh-m> with <rh-m>L(0)=L'(0)=0</rh-m> satisfying
+  <rh-m>\iota_p(\mathrm{Tay}_0\theta)=\exp(-L(z))</rh-m> and
+  <rh-m>L''(z)=L_2+\iota_p(\xi(z))</rh-m> with <rh-m>L_2=-\iota_p(\theta''(0))=\iota_p(s_2(\Lambda)+\wp(t))</rh-m>
+  and <rh-m>|\iota_p(\sqrt{-d})\,L_2|_p\le1</rh-m> at every prime <rh-m>p</rh-m> (including <rh-m>p=2</rh-m>), such
+  that for every <rh-m>(a,N)</rh-m> in the <rh-m>p</rh-m>-adic closure of
+  <rh-m>\{(\iota_p(\alpha),\iota_p(\alpha\bar\alpha)):\alpha\in\cO_K\}</rh-m>, the series
+  <rh-m>\iota_p(\varphi)(az)</rh-m>, <rh-m>\exp(NL(z)-L(az))=\exp(NL(z))\iota_p(\theta)(az)</rh-m>, and
+  <rh-m>(NL(z)-L(az))'</rh-m> lie in <rh-m>\mathfrak{o}[[\varphi]]</rh-m>. Moreover, with <rh-m>q_p:=p</rh-m> if
+  <rh-m>\chi_K(p)\in\{0,1\}</rh-m> and <rh-m>q_p:=p^2</rh-m> if <rh-m>\chi_K(p)=-1</rh-m>, for every <rh-m>\zeta\in\Cp</rh-m>
+  with <rh-m>|\zeta|_p=1</rh-m> and <rh-m>\zeta^{q_p}=\zeta</rh-m>, the pair <rh-m>(\zeta^i,\zeta^{i(p+1)})</rh-m>
+  lies in this <rh-m>p</rh-m>-adic closure for every <rh-m>i\in\Z</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Euler addition formula.</em>
+  The translated coordinate <rh-m>\varphi(z_0+z_1)</rh-m> lies in
+  <rh-m>\mathfrak{o}[[\varphi(z_0),\varphi(z_1)]]</rh-m>.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Complex multiplication, Chowla–Selberg, and formal-group heights.</em>
+  (i) <em>(Simultaneous CM conjugation of translated theta germs)</em> Suppose
+  <rh-m>\Lambda=\Omega_0\cO_K</rh-m> (<rh-m>\Omega_0\in\C^\times</rh-m>). Then for every <rh-m>\sigma\in\Aut(\C/K)</rh-m>,
+  there exist a conjugate normalised CM datum <rh-m>D=\mathcal{E}^\sigma=(\Lambda_D,t_D,\sigma(a_1))</rh-m>
+  for <rh-m>d</rh-m>, a period <rh-m>\Omega_\sigma\in\C^\times</rh-m> with <rh-m>\mathrm{area}(\Lambda_D)=|\Omega_\sigma|^2\sqrt d/2</rh-m>,
+  an integer <rh-m>e_\sigma\in\Z_{&gt;0}</rh-m> with <rh-m>e_\sigma\Omega_\sigma\in\Lambda_D</rh-m>, a finite adele
+  <rh-m>\beta_\sigma\in\A_{K,f}</rh-m>, and for each finite subset <rh-m>S\subset K</rh-m> an element <rh-m>a_S\in K</rh-m> such
+  that the net <rh-m>(a_S)_S</rh-m> (indexed by finite <rh-m>S\subset K</rh-m> under inclusion) clusters at
+  <rh-m>\beta_\sigma</rh-m> in <rh-m>\A_{K,f}</rh-m> and
+  <rh-d>\sigma\bigl(\mathrm{Tay}_0(U_{x\Omega_0}\theta)\bigr)
+  =\mathrm{Tay}_0\bigl(U_{x\Omega_\sigma a_S}\theta_D\bigr)
+  \qquad(\forall x\in S).</rh-d>
+  (ii) <em>(Chowla–Selberg mean-area identity)</em> There exists
+  <rh-m>u\in\C^\times</rh-m> with <rh-m>|\iota_p(u)|_p=1</rh-m> at every prime <rh-m>p</rh-m> and embedding
+  <rh-m>\iota_p</rh-m> such that for all <rh-m>\sigma\in\Aut(\C/K)</rh-m>,
+  <rh-m>\mathrm{area}(\Lambda^\sigma)\cdot|\sigma(u)|^2=\pi\exp\bigl(\gamma-\re\frac{L'}{L}(1,\chi_K)\bigr)\frac{2\pi}{\sqrt d}</rh-m>
+  (<rh-m>\gamma</rh-m> Euler’s constant).
+  (iii) <em>(Non-split coefficient lower bound)</em> If every
+  <rh-m>f\in\mathfrak{o}[[\varphi]]</rh-m> satisfies <rh-m>|\mathrm{coeff}_{p-1}(f')|_p&lt;1</rh-m>,
+  then <rh-m>|\mathrm{coeff}_{p-1}(\iota_p\xi)|_p\ge1</rh-m> and <rh-m>p</rh-m> does not split in <rh-m>K</rh-m>
+  (<rh-m>\chi_K(p)\neq1</rh-m>).
+  (iv) <em>(Unit-coefficient degree bound)</em> Let <rh-m>Z=X+\cdots\in\Cp[[X]]</rh-m>
+  satisfy <rh-m>f(Z)\in\mathfrak{o}[[X]]</rh-m> for all <rh-m>f\in\mathfrak{o}[[\varphi]]</rh-m>, let
+  <rh-m>a\Lambda\subset\Lambda</rh-m> be an isogeny of odd degree <rh-m>q=a\bar a</rh-m>, and let
+  <rh-m>g\in X\mathfrak{o}[[X]]</rh-m> satisfy <rh-m>Z(g)=\iota_p(a)Z</rh-m>. Then <rh-m>g</rh-m> has a unit
+  coefficient (<rh-m>|\mathrm{coeff}_n(g)|_p=1</rh-m>) in some degree <rh-m>1\le n\le q</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appB-cm-model"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Preliminaries (reduced <rh-m>\sigma</rh-m>, <rh-m>\mathrm{Sec}_m</rh-m>, logarithmic derivative, and duplication).</em>
+For any lattice <rh-m>\Lambda=\Z\omega_1+\Z\omega_2\subset\C</rh-m> with
+<rh-m>A:=\operatorname{Im}(\bar\omega_1\omega_2)=\mathrm{area}(\Lambda)&gt;0</rh-m> and
+<rh-m>t\in\frac12\Lambda\smallsetminus\Lambda</rh-m> normalised by <rh-m>g_2=12e_1^2-4</rh-m>, <rh-m>a_1^2=12e_1</rh-m>
+(<rh-m>e_1:=\wp(t)</rh-m>, <rh-m>g_3=4e_1^3-g_2 e_1</rh-m>), shifting <rh-m>X=\wp(z+t)-e_1=\xi(z)</rh-m> gives
+<rh-m>\wp'(z+t)^2=4\xi^3+a_1^2\xi^2+4\xi</rh-m> and <rh-m>\Delta=16(e_1-e_2)^2(e_2-e_3)^2(e_3-e_1)^2=a_1^4-64</rh-m>
+(since <rh-m>(e_1-e_2)(e_1-e_3)=3e_1^2-g_2/4=1</rh-m>, and the roots <rh-m>r_2=e_2-e_1,r_3=e_3-e_1</rh-m> of
+<rh-m>4X^2+a_1^2X+4</rh-m> obey <rh-m>(e_2-e_3)^2=(r_2+r_3)^2-4r_2r_3=(a_1^4-64)/16</rh-m>).
+From <rh-m>\varphi=\frac12(\wp'(z+t)-a_1\xi)</rh-m> and <rh-m>\wp''(z+t)=6\wp(z+t)^2-\frac12 g_2=6\xi^2+a_1^2\xi+2</rh-m>,
+we obtain <rh-m>\xi'=2\varphi+a_1\xi</rh-m>, <rh-m>\varphi^2+a_1\xi\varphi=\xi^3+\xi</rh-m>, <rh-m>\varphi'=1+3\xi^2-a_1\varphi</rh-m>,
+<rh-m>\xi(-z)=\xi(z)</rh-m> (as <rh-m>2t\in\Lambda</rh-m>), <rh-m>\varphi(-z)=-\varphi(z)-a_1\xi(z)</rh-m>, <rh-m>\xi(z)=z^2+O(z^4)</rh-m>
+(as <rh-m>\xi(0)=\xi'(0)=0</rh-m>, <rh-m>\xi''(0)=2</rh-m>), and <rh-m>\varphi(z)=z+O(z^2)</rh-m>.</p>
+<p>For the classical Weierstrass functions <rh-m>\zeta_{\mathrm{W}}=\sigma_{\mathrm{W}}'/\sigma_{\mathrm{W}}</rh-m>
+and <rh-m>\sigma_{\mathrm{W}}(z+\lambda)=\mathrm{sgn}_C(\lambda)\exp(\eta(\lambda)(z+\frac12\lambda))\sigma_{\mathrm{W}}(z)</rh-m>,
+the <rh-m>\R</rh-m>-linear extension of <rh-m>\eta\colon\Lambda\to\C</rh-m> decomposes uniquely as
+<rh-m>\eta(\lambda)=s_2(\Lambda)\lambda+c_2\bar\lambda</rh-m> (<rh-m>s_2(\Lambda),c_2\in\C</rh-m>). Integrating
+<rh-m>\zeta_{\mathrm{W}}</rh-m> counterclockwise around a pole-free shifted fundamental parallelogram gives Legendre’s relation
+<rh-m>\eta(\omega_1)\omega_2-\eta(\omega_2)\omega_1=2\pi i</rh-m>, whence
+<rh-m>2iA c_2=c_2(\bar\omega_1\omega_2-\bar\omega_2\omega_1)=2\pi i</rh-m>, so <rh-m>c_2=\pi/A</rh-m>.
+Hence the reduced function <rh-m>\sigma(z):=e^{-\frac12 s_2(\Lambda)z^2}\sigma_{\mathrm{W}}(z;\Lambda)</rh-m>
+is odd with simple zeros on <rh-m>\Lambda</rh-m>, satisfies <rh-m>\sigma'(0)=1</rh-m>, and obeys
+<rh-d>\sigma(z+\lambda)
+=\mathrm{sgn}_C(\lambda)\exp\bigl((\eta(\lambda)-s_2(\Lambda)\lambda)(z+\tfrac12\lambda)\bigr)\sigma(z)
+=\mathrm{sgn}_C(\lambda)\exp\bigl(H_C(\lambda,z)+\tfrac12 H_C(\lambda,\lambda)\bigr)\sigma(z).</rh-d>
+Comparing <rh-m>\sigma(z+\lambda+\mu)</rh-m> computed directly and in two steps gives the cocycle law
+<rh-m>\mathrm{sgn}_C(\lambda+\mu)=\mathrm{sgn}_C(\lambda)\mathrm{sgn}_C(\mu)(-1)^{E_C(\lambda,\mu)}</rh-m>.
+For <rh-m>\theta:=(U_t\sigma)/(U_t\sigma)(0)</rh-m>, we have
+<rh-m>\theta(z)=e^{-\frac12 s_2(\Lambda)z^2}e^{-\eta(t)z}\sigma_{\mathrm{W}}(z+t)/\sigma_{\mathrm{W}}(t)</rh-m>
+(as <rh-m>H_C(t,z)+s_2(\Lambda)tz=\eta(t)z</rh-m>), <rh-m>\theta(0)=1</rh-m>, simple zeros at <rh-m>-t+\Lambda=t+\Lambda</rh-m>, and
+<rh-m>\theta(z+\lambda)=\chi_C(\lambda)\exp(H_C(\lambda,z)+\frac12 H_C(\lambda,\lambda))\theta(z)</rh-m>
+with <rh-m>\chi_C(\lambda)=\mathrm{sgn}_C(\lambda)e^{H_C(\lambda,t)-H_C(t,\lambda)}=\mathrm{sgn}_C(\lambda)(-1)^{E_C(\lambda,2t)}=-\mathrm{sgn}_C(2t+\lambda)</rh-m>
+(using <rh-m>\mathrm{sgn}_C(2t)=-1</rh-m>); thus <rh-m>\chi_C</rh-m> obeys the same cocycle law and <rh-m>\theta\in\mathrm{Sec}_1(C)</rh-m>.
+Comparing divisors shows <rh-m>\sigma^2/(\xi\theta^2)\in\mathrm{Sec}_0(C)=\C</rh-m>; as both <rh-m>\sigma^2/\theta^2</rh-m>
+and <rh-m>\xi</rh-m> begin <rh-m>z^2+O(z^4)</rh-m> at <rh-m>0</rh-m>, <rh-m>\sigma^2=\xi\theta^2\in\mathrm{Sec}_2(C)</rh-m>, whence
+<rh-m>\theta(-z)^2=\theta(z)^2</rh-m> and <rh-m>\theta(0)=1</rh-m> make <rh-m>\theta</rh-m> even (<rh-m>\theta'(0)=0</rh-m>). Also
+<rh-m>G:=\varphi\theta^3\in\mathrm{Sec}_3(C)</rh-m> (as <rh-m>\theta^3</rh-m> cancels the triple pole of <rh-m>\varphi</rh-m> at <rh-m>-t</rh-m>).
+For any <rh-m>m\ge1</rh-m> and <rh-m>f\in\mathrm{Sec}_m(C)</rh-m>, <rh-m>f/\theta^m</rh-m> is elliptic with poles only at <rh-m>-t+\Lambda</rh-m>
+of order <rh-m>\le m</rh-m>; subtracting linear combinations of <rh-m>\xi^b\varphi^c</rh-m> (<rh-m>2b+3c\le m</rh-m>, pole order <rh-m>2b+3c</rh-m>)
+reduces <rh-m>f/\theta^m</rh-m> to a constant (no elliptic function has a single simple pole), so
+<rh-m>\mathrm{Sec}_m(C)</rh-m> is spanned by the monomials <rh-m>\theta^a(\sigma^2)^b G^c</rh-m> (<rh-m>a+2b+3c=m</rh-m>).
+Furthermore, <rh-m>-(\log\theta)''(z)=s_2(\Lambda)-(\log\sigma_{\mathrm{W}})''(z+t)=s_2(\Lambda)+\wp(z+t)=L_2+\xi(z)</rh-m>
+with <rh-m>L_2:=-\theta''(0)=s_2(\Lambda)+\wp(t)</rh-m>.</p>
+<p>For the two duplication laws, both <rh-m>\sigma(2z)</rh-m> and <rh-m>\theta(2z)</rh-m> lie in <rh-m>\mathrm{Sec}_4(C)</rh-m>
+(since <rh-m>\mathrm{sgn}_C(2\lambda)=1=\chi_C(2\lambda)=\chi_C(\lambda)^4</rh-m> and
+<rh-m>H_C(2\lambda,2z)=4H_C(\lambda,z)</rh-m>). Since <rh-m>\theta^4\xi'</rh-m> lies in <rh-m>\mathrm{Sec}_4(C)</rh-m> with simple zeros
+at <rh-m>\frac12\Lambda/\Lambda</rh-m> (order <rh-m>4-3=1</rh-m> at <rh-m>t</rh-m> and simple zeros of <rh-m>\wp'(z+t)</rh-m> at the other three
+cosets), matching the exact simple zeros of <rh-m>\sigma(2z)</rh-m>, the ratio <rh-m>\sigma(2z)/(\theta^4\xi')\in\C</rh-m>
+equals <rh-m>1</rh-m> by comparing <rh-m>2z+O(z^3)</rh-m> at <rh-m>z=0</rh-m>; thus
+<rh-m>\sigma(2z)=\theta(z)^4\xi'(z)=\theta(z)^4(2\varphi(z)+a_1\xi(z))</rh-m>, and squaring via
+<rh-m>(\xi')^2=4\xi^3+a_1^2\xi^2+4\xi</rh-m> and <rh-m>\sigma^2=\xi\theta^2</rh-m> gives
+<rh-m>\sigma(2z)^2=\sigma^2\theta^2(4\sigma^4+a_1^2\sigma^2\theta^2+4\theta^4)</rh-m>.
+Similarly, since <rh-m>\theta(2z)\in\mathrm{Sec}_4(C)</rh-m> is even, expanding in the monomial basis of
+<rh-m>\mathrm{Sec}_4(C)</rh-m> gives <rh-m>\theta(2z)/\theta(z)^4=c_0+c_1\xi+c_2\xi^2+c_3\varphi</rh-m> (<rh-m>c_i\in\C</rh-m>),
+where evenness forces <rh-m>c_3=0</rh-m> (as <rh-m>\varphi(-z)-\varphi(z)=-\wp'(z+t)\not\equiv0</rh-m>). Integrating <rh-m>-(\log\theta)''=L_2+z^2+O(z^4)</rh-m>
+twice with <rh-m>\theta(0)=1</rh-m>, <rh-m>\theta'(0)=0</rh-m> gives
+<rh-m>-\log\theta(z)=\frac12 L_2 z^2+\frac1{12}z^4+O(z^6)</rh-m>, so
+<rh-m>\theta(2z)/\theta(z)^4=\exp(-4\log\theta(z)+\log\theta(2z))=\exp(-z^4+O(z^6))=1-z^4+O(z^6)</rh-m>.
+Comparing coefficients of <rh-m>1,z^2,z^4</rh-m> with <rh-m>c_0+c_1\xi+c_2\xi^2</rh-m> (<rh-m>\xi=z^2+O(z^4)</rh-m>) yields
+<rh-m>c_0=1,c_1=0,c_2=-1</rh-m>, i.e. <rh-m>\theta(2z)=\theta(z)^4-\sigma(z)^4</rh-m>.</p>
+<p>(a) <em>Step 1 (Existence, semicharacter, and unit discriminant via <rh-m>2</rh-m>-isogenies):</em>
+Since <rh-m>d\equiv7\pmod8</rh-m>, <rh-m>2</rh-m> splits in <rh-m>\cO_K</rh-m> as <rh-m>(2)=\mathfrak{p}_2\bar{\mathfrak{p}}_2</rh-m>
+with <rh-m>\mathfrak{p}_2=(2,\omega_K)</rh-m>, <rh-m>\bar{\mathfrak{p}}_2=(2,\bar\omega_K)</rh-m>,
+<rh-m>\omega_K+\bar\omega_K=1</rh-m>, and <rh-m>\omega_K\bar\omega_K=(d+1)/4\in2\Z</rh-m>.
+For any fractional ideal <rh-m>\mathfrak{a}</rh-m> and <rh-m>\cO_K</rh-m>-lattice <rh-m>\Lambda_0</rh-m>, the lattice
+<rh-m>\Lambda':=\mathfrak{a}\Lambda_0</rh-m> satisfies
+<rh-m>\frac12\Lambda'/\Lambda'\cong\Lambda'/2\Lambda'\cong\cO_K/\mathfrak{p}_2\oplus\cO_K/\bar{\mathfrak{p}}_2</rh-m>,
+giving a unique coset <rh-m>t'\in(\frac12\Lambda'\smallsetminus\Lambda')/\Lambda'</rh-m> with
+<rh-m>\omega_K t',\bar\omega_K t'\notin\Lambda'</rh-m>. Since <rh-m>3\wp_{\Lambda'}(t')^2-g_2(\Lambda')/4=(e_1'-e_2')(e_1'-e_3')\neq0</rh-m>,
+choosing <rh-m>u\in\C^\times</rh-m> with <rh-m>u^4=3\wp_{\Lambda'}(t')^2-g_2(\Lambda')/4</rh-m> makes
+<rh-m>u\Lambda'</rh-m> a normalised CM datum (for <rh-m>\Lambda'=\cO_K</rh-m>, <rh-m>\Omega_0:=u</rh-m> gives
+<rh-m>\Lambda=\Omega_0\cO_K</rh-m> with <rh-m>\mathrm{area}(\Lambda)=|\Omega_0|^2\sqrt d/2</rh-m>).
+For any normalised CM datum <rh-m>C</rh-m>, if <rh-m>2t+\omega_K\lambda\in2\Lambda</rh-m> for some <rh-m>\lambda\in\Lambda</rh-m>,
+multiplying by <rh-m>\bar\omega_K</rh-m> and using <rh-m>\omega_K\bar\omega_K\in2\Z</rh-m> would give <rh-m>\bar\omega_K t\in\Lambda</rh-m>,
+contradiction; symmetrically <rh-m>2t+\bar\omega_K\lambda\notin2\Lambda</rh-m>, so
+<rh-m>\chi_C(\omega_K\lambda)=\chi_C(\bar\omega_K\lambda)=1</rh-m>. By <rh-m>\lambda=\bar\omega_K\lambda+\omega_K\lambda</rh-m>
+and the cocycle law,
+<rh-m>\chi_C(\lambda)=(-1)^{E_C(\bar\omega_K\lambda,\omega_K\lambda)}=(-1)^{E_C(\bar\omega_K\lambda,\lambda)}=\exp(\pi i\,E_C(\bar\omega_K\lambda,\lambda))</rh-m>.</p>
+<p>Set <rh-m>\mathfrak{c}:=\bar{\mathfrak{p}}_2^{-1}=\cO_K+\frac{\omega_K}{2}\cO_K</rh-m>.
+For a normalised CM datum <rh-m>C</rh-m>, put <rh-m>t_1:=t</rh-m>, <rh-m>T:=t_2:=\omega_K t</rh-m>, and <rh-m>t_3:=t-T=\bar\omega_K t</rh-m>
+(representing the three nonzero cosets of <rh-m>\frac12\Lambda/\Lambda</rh-m>, with <rh-m>\bar\omega_K t_2,\omega_K t_3\in\Lambda</rh-m>).
+Write <rh-m>e_i:=\wp(t_i)</rh-m> and <rh-m>D_i:=(e_i-e_j)(e_i-e_k)=3e_i^2-g_2/4</rh-m>, so
+<rh-m>S_4(\Lambda,y):=\sum_{\omega\in\Lambda}(\omega-y)^{-4}=\frac16\wp''(y)=\wp(y)^2-g_2/12</rh-m>
+obeys <rh-m>S_4(\Lambda,t_i)=D_i/3</rh-m>. With <rh-m>b(C):=a_1(C)^4-64=\Delta(\Lambda)\neq0</rh-m>, we have
+<rh-m>D_1=1</rh-m>, <rh-m>12g_2=b(C)+16</rh-m>, <rh-m>D_1+D_2+D_3=\frac34 g_2=\frac{b(C)}{16}+1</rh-m> (so <rh-m>D_2+D_3=b(C)/16</rh-m>),
+and <rh-m>D_1D_2D_3=-\Delta/16=-b(C)/16</rh-m>, whence <rh-m>(D_2+1)(D_3+1)=1</rh-m>, <rh-m>D_3\notin\{0,-1\}</rh-m>,
+<rh-m>D_2=-D_3/(D_3+1)</rh-m>, and <rh-m>b(C)=16D_3^2/(D_3+1)</rh-m>. Define
+<rh-d>v(C):=\frac{240\,G_4(\Lambda)}{S_4(\Lambda,t_3)}-16
+=\frac{(b(C)+16)/3}{D_3/3}-16=\frac{16}{D_3(D_3+1)}\neq0</rh-d>
+(<rh-m>60G_4=g_2</rh-m>). Rescaling <rh-m>\mathfrak{c}\Lambda</rh-m> by <rh-m>u\in\C^\times</rh-m> to a normalised CM datum <rh-m>D</rh-m>
+with <rh-m>\Lambda_D=u\mathfrak{c}\Lambda</rh-m>, since <rh-m>[\mathfrak{c}\Lambda:\Lambda]=2</rh-m> and
+<rh-m>T=\frac{\omega_K}{2}(2t)\in\mathfrak{c}\Lambda\smallsetminus\Lambda</rh-m>, we have
+<rh-m>\Lambda_D=u\Lambda\sqcup u(T+\Lambda)</rh-m>; moreover <rh-m>ut_3\in\frac12\Lambda_D\smallsetminus\Lambda_D</rh-m>
+is killed by <rh-m>\omega_K</rh-m> mod <rh-m>\Lambda_D</rh-m>, so <rh-m>ut_3\equiv\bar\omega_K t_D\pmod{\Lambda_D}</rh-m>.
+Splitting the <rh-m>S_4</rh-m>-sums over the two cosets (using <rh-m>2T\in\Lambda</rh-m>, <rh-m>T-t_3\equiv -t_1\pmod\Lambda</rh-m>) gives
+<rh-m>u^4 G_4(\Lambda_D)=G_4(\Lambda)+S_4(\Lambda,T)=(b(C)+16)/720+D_2/3</rh-m> and
+<rh-m>u^4 S_4(\Lambda_D,\bar\omega_K t_D)=S_4(\Lambda,t_3)+S_4(\Lambda,t_1)=(D_3+1)/3</rh-m>, whence
+<rh-d>v(D)=\frac{b(C)+16+240D_2}{D_3+1}-16=\frac{-256D_3}{(D_3+1)^2},</rh-d>
+and direct substitution gives <rh-m>v(D)=-b(C)v(C)</rh-m> and <rh-m>(48+v(C)+b(C))(-v(D))=4096</rh-m>.</p>
+<p>Fix any prime <rh-m>p</rh-m> and <rh-m>\iota_p\colon\C\hookrightarrow\Cp</rh-m>, and set
+<rh-m>a(C):=|\iota_p(v(C))|_p&gt;0</rh-m>, <rh-m>\beta(C):=|\iota_p(b(C))|_p&gt;0</rh-m>, and <rh-m>c:=|\iota_p(4096)|_p\le1</rh-m>.
+For any fractional ideal <rh-m>\mathfrak{a}</rh-m>, let <rh-m>P(\mathfrak{a})</rh-m> assert that for all normalised
+CM data <rh-m>C,D</rh-m> with <rh-m>\Lambda_D=u\mathfrak{a}\Lambda_C</rh-m>, (i) <rh-m>a(C)=a(D)\implies\beta(C)=1</rh-m>, and
+(ii) <rh-m>(c\le a(D)\text{ and }a(C)\notin(1,a(D)))\iff a(D)\le a(C)\le1</rh-m>.
+For <rh-m>\mathfrak{a}=\mathfrak{c}</rh-m>, <rh-m>a(D)=\beta(C)a(C)</rh-m> and <rh-m>|\iota_p(48+v(C)+b(C))|_p a(D)=c</rh-m>
+immediately give (i) and the (<rh-m>\Leftarrow</rh-m>) direction of (ii) (since <rh-m>a(D)\le a(C)\le1\implies\beta(C)\le1\implies|\iota_p(48+v(C)+b(C))|_p\le1</rh-m>).
+For (<rh-m>\Rightarrow</rh-m>), <rh-m>|\iota_p(48+v(C)+b(C))|_p=c/a(D)\le1</rh-m>; if <rh-m>a(C)&gt;1</rh-m>, then <rh-m>a(C)\notin(1,a(D))</rh-m>
+gives <rh-m>a(D)\le a(C)</rh-m>, so <rh-m>\beta(C)\le1&lt;a(C)</rh-m> and ultrametricity gives
+<rh-m>|\iota_p(48+v(C)+b(C))|_p=a(C)&gt;1</rh-m>, contradiction; hence <rh-m>a(C)\le1</rh-m>, and then <rh-m>a(D)&gt;a(C)</rh-m>
+would give <rh-m>\beta(C)&gt;1\ge\max(|48|_p,a(C))</rh-m>, forcing <rh-m>|\iota_p(48+v(C)+b(C))|_p=\beta(C)&gt;1</rh-m>,
+contradiction; thus <rh-m>a(D)\le a(C)\le1</rh-m>.
+Moreover, <rh-m>P(\mathfrak{a})\land P(\mathfrak{b})\implies P(\mathfrak{a}\mathfrak{b})</rh-m>: given
+<rh-m>C\xrightarrow{\mathfrak{a}}E\xrightarrow{\mathfrak{b}}D</rh-m> (choosing normalised <rh-m>E</rh-m> on <rh-m>\mathfrak{a}\Lambda_C</rh-m>),
+if <rh-m>a(D)\le a(C)\le1</rh-m>, then <rh-m>a(E)&gt;1\ge c</rh-m> would give <rh-m>a(C)\notin(1,a(E))</rh-m> and <rh-m>a(E)\le a(C)\le1</rh-m> by
+<rh-m>P(\mathfrak{a})</rh-m> (contradiction), so <rh-m>a(E)\le1</rh-m>; next <rh-m>a(E)&gt;a(C)\ge a(D)</rh-m> would yield
+<rh-m>c\le a(D)&lt;a(E)</rh-m> by <rh-m>P(\mathfrak{b})</rh-m> and <rh-m>a(E)\le a(C)</rh-m> by <rh-m>P(\mathfrak{a})</rh-m> (contradiction),
+so <rh-m>a(E)\le a(C)\le1</rh-m> and <rh-m>c\le a(E)</rh-m> by <rh-m>P(\mathfrak{a})</rh-m>; finally <rh-m>a(E)&lt;a(D)</rh-m> would give
+<rh-m>c&lt;a(D)</rh-m> and <rh-m>a(E)\notin(1,a(D))</rh-m>, forcing <rh-m>a(D)\le a(E)</rh-m> by <rh-m>P(\mathfrak{b})</rh-m> (contradiction),
+so <rh-m>a(D)\le a(E)\le a(C)\le1</rh-m> and <rh-m>c\le a(D)</rh-m> by <rh-m>P(\mathfrak{b})</rh-m>. Conversely, if <rh-m>c\le a(D)</rh-m> and
+<rh-m>a(C)\notin(1,a(D))</rh-m>, then <rh-m>a(E)\in(1,a(D))</rh-m> would give <rh-m>c\le1&lt;a(E)</rh-m> and <rh-m>a(C)\notin(1,a(E))</rh-m>,
+forcing <rh-m>a(E)\le1</rh-m> by <rh-m>P(\mathfrak{a})</rh-m> (contradiction); thus <rh-m>a(E)\notin(1,a(D))</rh-m>, so
+<rh-m>P(\mathfrak{b})</rh-m> gives <rh-m>a(D)\le a(E)\le1</rh-m>, hence <rh-m>c\le a(E)</rh-m> and <rh-m>a(C)\notin(1,a(E))</rh-m>, and
+<rh-m>P(\mathfrak{a})</rh-m> gives <rh-m>a(E)\le a(C)\le1</rh-m>. For (i), <rh-m>a(C)=a(D)&gt;1</rh-m> would satisfy the LHS of (ii)
+and force <rh-m>a(C)\le1</rh-m> (contradiction), so <rh-m>a(D)=a(C)\le1</rh-m>, giving <rh-m>a(D)\le a(E)\le a(C)</rh-m> as above,
+hence <rh-m>a(E)=a(C)</rh-m> and <rh-m>\beta(C)=1</rh-m> by <rh-m>P(\mathfrak{a})</rh-m>. Since <rh-m>\mathfrak{c}^{h_K}</rh-m> is principal,
+<rh-m>P(\mathfrak{c}^{h_K})</rh-m> on <rh-m>(C,C)</rh-m> gives <rh-m>|\iota_p(a_1^4-64)|_p=1</rh-m> (hence <rh-m>|a_1|_p\le1</rh-m> by
+ultrametricity, and <rh-m>|a_1|_2=1</rh-m> since <rh-m>|64|_2&lt;1</rh-m>).</p>
+<p><em>Step 2 (Naive height and Tate’s doubling trick):</em>
+Since <rh-m>\sigma,\theta</rh-m> have disjoint zero sets <rh-m>\Lambda,t+\Lambda</rh-m>, <rh-m>h_C(w)&gt;0</rh-m>. Pick
+<rh-m>c_0\in\{\iota_p(\sigma(w)),\iota_p(\theta(w))\}</rh-m> with <rh-m>|c_0|_p=h_C(w)</rh-m>, and set
+<rh-m>\tilde\sigma:=\iota_p(\sigma(w))/c_0</rh-m>, <rh-m>\tilde\theta:=\iota_p(\theta(w))/c_0</rh-m>,
+<rh-m>\tilde G:=\iota_p(G(w))/c_0^3</rh-m>, and <rh-m>\tilde x:=\iota_p(\sigma(2w))/c_0^4</rh-m>
+(so <rh-m>\tilde\sigma,\tilde\theta\in\mathfrak{o}</rh-m> and one equals <rh-m>1</rh-m>). From
+<rh-m>G^2+a_1\sigma^2\theta G=\sigma^6+\sigma^2\theta^4</rh-m>, <rh-m>\tilde G</rh-m> is integral over <rh-m>\mathfrak{o}</rh-m>,
+giving <rh-m>|\iota_p(G(w))|_p\le h_C(w)^3</rh-m>. The duplication laws directly give <rh-m>h_C(2w)\le h_C(w)^4</rh-m>.
+Setting <rh-m>w_0:=(\tilde\sigma\tilde\theta)^2\in\mathfrak{o}</rh-m> and <rh-m>B:=\iota_p(a_1)^2-8w_0\in\mathfrak{o}</rh-m>,
+we have <rh-m>\pm\iota_p(\theta(2w))/c_0^4=1-w_0^2</rh-m> and <rh-m>\tilde x^2=w_0(4+\iota_p(a_1)^2 w_0+4w_0^2)</rh-m>,
+which obey the exact polynomial identity
+<rh-d>B\tilde x^2+\bigl(B(B+12w_0)-64\bigr)(1-w_0^2)=\iota_p(a_1^4-64).</rh-d>
+If <rh-m>h_C(2w)&lt;h_C(w)^4</rh-m>, then <rh-m>|\tilde x|_p,|1-w_0^2|_p&lt;1</rh-m>, forcing <rh-m>|\iota_p(a_1^4-64)|_p&lt;1</rh-m>,
+contradicting Step 1; hence <rh-m>h_C(2w)=h_C(w)^4</rh-m>. Now fix an isogeny <rh-m>a\colon C\to C'</rh-m> of degree <rh-m>N</rh-m>,
+<rh-m>y\in\C</rh-m> with <rh-m>ny\in\Lambda_{C'}</rh-m> (<rh-m>n\ge1</rh-m>), and <rh-m>g\in\mathrm{Sec}_m(C')</rh-m> bounded by <rh-m>h_{C'}^m</rh-m>.
+Put <rh-m>r_{C,a,N}(z):=|\iota_p((U_y 1)(az))|_p\,h_{C'}(az+y)/h_C(z)^N</rh-m>, so
+<rh-m>|\iota_p((U_y^m g)(az))|_p\le r_{C,a,N}(z)^m h_C(z)^{mN}</rh-m>. Every section in <rh-m>\mathrm{Sec}_k(C)</rh-m>
+is a finite linear combination of monomials <rh-m>\theta_C^j(\sigma_C^2)^r G_C^e</rh-m> (<rh-m>j+2r+3e=k</rh-m>), each
+bounded by <rh-m>h_C^k</rh-m>, hence is <rh-m>O(h_C^k)</rh-m> under <rh-m>|\iota_p(\cdot)|_p</rh-m>. For any <rh-m>\mu\in\Lambda_{C'}</rh-m>,
+<rh-m>(U_y\theta_{C'})(w+\mu)=\chi_{C'}(\mu)e^{2\pi i E_{C'}(\mu,y)}e^{H_{C'}(\mu,w)+\frac12 H_{C'}(\mu,\mu)}(U_y\theta_{C'})(w)</rh-m>
+(and similarly with <rh-m>\mathrm{sgn}_{C'}(\mu)</rh-m> for <rh-m>U_y\sigma_{C'}</rh-m>); raising to the <rh-m>2n</rh-m>-th power
+at <rh-m>\mu=a\lambda</rh-m> (using <rh-m>ny\in\Lambda_{C'}</rh-m> and <rh-m>H_{C'}(a\lambda,az)=NH_C(\lambda,z)</rh-m>) places
+<rh-m>z\mapsto(U_y\theta_{C'})(az)^{2n}</rh-m> and <rh-m>(U_y\sigma_{C'})(az)^{2n}</rh-m> in <rh-m>\mathrm{Sec}_{2nN}(C)</rh-m>,
+so taking <rh-m>2n</rh-m>-th roots gives <rh-m>S_{C,a,N}:=\sup_{z\in\C}r_{C,a,N}(z)&lt;\infty</rh-m>. Using
+<rh-m>h_C(2z)=h_C(z)^4</rh-m>, <rh-m>h_{C'}(2az+2y)=h_{C'}(az+y)^4</rh-m>, and
+<rh-m>(U_y 1)(2az)(U_y 1)(2az+y)=(U_y 1)(az)^4</rh-m> yields
+<rh-d>r_{C,a,N}(z)^4=r_{C,a,N}(2z)\cdot r_{C',1,1}(2az+y)\qquad(\forall z\in\C).</rh-d>
+At <rh-m>(C',1,1)</rh-m> this gives <rh-m>S_{C',1,1}^4\le S_{C',1,1}^2\implies S_{C',1,1}\le1</rh-m>; substituting back
+gives <rh-m>S_{C,a,N}^4\le S_{C,a,N}\implies S_{C,a,N}\le1</rh-m>, proving
+<rh-m>|\iota_p((U_y^m g)(az))|_p\le h_C(z)^{mN}</rh-m>.</p>
+<p>(b) Since <rh-m>\varphi(0)=0,\varphi'(0)=1</rh-m>, <rh-m>\xi=\sum_{k\ge2}\beta_k\varphi^k\in\Cp[[\varphi]]</rh-m>
+with <rh-m>\beta_2=1</rh-m>; rewriting <rh-m>\xi=\varphi^2+a_1\varphi\xi-\xi^3</rh-m> and equating <rh-m>\varphi^k</rh-m>-coefficients
+recursively (using <rh-m>|a_1|_p\le1</rh-m>) gives <rh-m>\beta_k\in\mathfrak{o}</rh-m> for all <rh-m>k</rh-m>, so
+<rh-m>\xi\in\varphi^2\mathfrak{o}[[\varphi]]</rh-m>. Hence <rh-m>\varphi'=1+3\xi^2-a_1\varphi\in\mathfrak{o}[[\varphi]]</rh-m>,
+and <rh-m>\frac{d}{dz}(H(\varphi))=H'(\varphi)\varphi'</rh-m> preserves <rh-m>\mathfrak{o}[[\varphi]]</rh-m>.
+If <rh-m>u\in\mathfrak{o}[[\varphi]]</rh-m> has <rh-m>|u(0)|_p=1</rh-m>, writing <rh-m>u=u(0)(1-\varphi v)</rh-m> (<rh-m>v\in\mathfrak{o}[[\varphi]]</rh-m>)
+gives <rh-m>u^{-1}=u(0)^{-1}\sum_{k\ge0}(\varphi v)^k\in\mathfrak{o}[[\varphi]]</rh-m>.
+For the integrality principle, let <rh-m>f\in\mathrm{Sec}_m(C)</rh-m> satisfy <rh-m>|\iota_p(f(z))|_p\le h_C(z)^m</rh-m>.
+Expanding <rh-m>f/\theta^m</rh-m> in <rh-m>\xi^k\varphi^e</rh-m> (<rh-m>2k+3e\le m</rh-m>) and reducing via
+<rh-m>\varphi^2=\xi^3+\xi-a_1\xi\varphi</rh-m> (which preserves the <rh-m>(2,3)</rh-m>-weight bound <rh-m>\le m</rh-m>) writes
+<rh-m>f(z)=\theta(z)^m(R_0(\xi(z))+\varphi(z)R_1(\xi(z)))</rh-m> (<rh-m>\theta(z)\neq0</rh-m>) for <rh-m>R_0,R_1\in\C[X]</rh-m>
+with <rh-m>\deg R_0\le m/2</rh-m>. If <rh-m>f</rh-m> is even, comparing <rh-m>z</rh-m> and <rh-m>-z</rh-m> via <rh-m>\varphi(-z)-\varphi(z)=-\wp'(z+t)\not\equiv0</rh-m>
+forces <rh-m>R_1=0</rh-m>, and for even <rh-m>m</rh-m> evaluating <rh-m>\sum_{j=0}^{m/2}(R_0)_j\sigma^{2j}\theta^{m-2j}</rh-m> at <rh-m>z=t</rh-m>
+gives <rh-m>f(t)=(R_0)_{m/2}\sigma(t)^m</rh-m>. Apply Proposition <a class="rhm-ref" data-ref="prop:appA-fischer-auerbach" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-fischer-auerbach" title="Proposition A.8: Fischer–Hadamard, Auerbach, ultrametric evaluation, central-projector contraction, and Newton power-trace recovery">A.8</a>(c)
+(for <rh-m>|\iota_p(\cdot)|_p</rh-m> on <rh-m>\C</rh-m>) to <rh-m>R_0,R_1</rh-m> and <rh-m>F_2(X):=4X^3+a_1^2 X^2+4X</rh-m> to pick <rh-m>x\in\C</rh-m>
+with <rh-m>|\iota_p(x)|_p\le1</rh-m> simultaneously attaining the Gauss norms of <rh-m>R_0,R_1,F_2</rh-m>.
+Choose <rh-m>y_0\in\C</rh-m> with <rh-m>y_0^2=F_2(x)</rh-m>. Since <rh-m>\wp</rh-m> is nonconstant doubly periodic with poles only
+on <rh-m>\Lambda</rh-m>, Liouville’s theorem yields <rh-m>w\in\C\smallsetminus\Lambda</rh-m> with <rh-m>\wp(w)=x+\wp(t)</rh-m>,
+so <rh-m>\wp'(w)^2=F_2(x)=y_0^2</rh-m>; replacing <rh-m>w</rh-m> by <rh-m>-w</rh-m> if needed gives <rh-m>(\wp(w),\wp'(w))=(x+\wp(t),y_0)</rh-m>.
+Put <rh-m>z:=w-t</rh-m>: since <rh-m>2t\in\Lambda</rh-m> and <rh-m>w\notin\Lambda</rh-m>, <rh-m>\pm z+t\notin\Lambda</rh-m> (so <rh-m>\theta(\pm z)\neq0</rh-m>),
+<rh-m>\xi(\pm z)=x</rh-m>, and <rh-m>\varphi(-z)-\varphi(z)=-y_0</rh-m>. Because <rh-m>c_2=a_1^2,c_1=4</rh-m> of <rh-m>F_2</rh-m> satisfy
+<rh-m>c_2^2-16c_1=a_1^4-64</rh-m> of <rh-m>p</rh-m>-adic norm <rh-m>1</rh-m> (including <rh-m>p=2</rh-m>), <rh-m>\max(|c_2|_p,|c_1|_p)\ge1</rh-m>, so
+<rh-m>|\iota_p(y_0)|_p^2=|\iota_p(F_2(x))|_p\ge1</rh-m>. From <rh-m>|\iota_p(x)|_p\le1</rh-m> and <rh-m>\sigma^2=\xi\theta^2</rh-m>,
+<rh-m>h_C(\pm z)=|\iota_p(\theta(\pm z))|_p</rh-m>, and <rh-m>\varphi(\pm z)^2+a_1 x\varphi(\pm z)-(x^3+x)=0</rh-m>
+gives <rh-m>|\iota_p(\varphi(\pm z))|_p\le1</rh-m>. Thus
+<rh-m>|\iota_p(R_0(x)+\varphi(\pm z)R_1(x))|_p=|\iota_p(f(\pm z))|_p/h_C(\pm z)^m\le1</rh-m>.
+Subtracting gives <rh-m>|\iota_p(y_0 R_1(x))|_p\le1</rh-m>, hence <rh-m>|\iota_p(R_1(x))|_p\le1</rh-m> and
+<rh-m>\iota_p(R_1)\in\mathfrak{o}[X]</rh-m>; then <rh-m>|\iota_p(R_0(x))|_p\le\max(1,|\iota_p(\varphi(z)R_1(x))|_p)\le1</rh-m>
+gives <rh-m>\iota_p(R_0)\in\mathfrak{o}[X]</rh-m>, so <rh-m>H(\varphi):=(\iota_p R_0)(\xi)+\varphi(\iota_p R_1)(\xi)\in\mathfrak{o}[[\varphi]]</rh-m>.</p>
+<p>Now let <rh-m>a\colon C\to C'</rh-m> be an isogeny of degree <rh-m>N</rh-m>, <rh-m>k\ge1</rh-m>, <rh-m>F\in\mathrm{Sec}_k(C')</rh-m> bounded
+by <rh-m>h_{C'}^k</rh-m>, and <rh-m>y\in\C</rh-m> satisfy <rh-m>kE_{C'}(a\lambda,y)\in\Z</rh-m> (<rh-m>\forall\lambda\in\Lambda_C</rh-m>).
+Since <rh-m>N\Lambda_{C'}\subset a\Lambda_C</rh-m>, <rh-m>kNE_{C'}(\Lambda_{C'},y)\subset\Z</rh-m>; by unimodularity of
+<rh-m>E_{C'}</rh-m> on <rh-m>\Lambda_{C'}</rh-m>, <rh-m>kNy\in\Lambda_{C'}</rh-m>, so (a) gives
+<rh-m>|\iota_p((U_y^k F)(az))|_p\le h_C(z)^{kN}</rh-m>. Because <rh-m>H_{C'}(au,av)=NH_C(u,v)</rh-m> and
+<rh-m>E_{C'}(au,av)=NE_C(u,v)</rh-m>, part (a)’s semicharacter formula gives
+<rh-m>\chi_{C'}(a\lambda)=\chi_C(\lambda)^N</rh-m>, and substituting <rh-m>z\mapsto z+\lambda</rh-m> shows
+<rh-m>(U_y^k F)(a\cdot)\in\mathrm{Sec}_{kN}(C)</rh-m> (since <rh-m>e^{2\pi ikE_{C'}(a\lambda,y)}=1</rh-m>).
+This holds trivially at <rh-m>y=0</rh-m>, and when <rh-m>C'=C</rh-m>, <rh-m>a=\bar\delta</rh-m>, <rh-m>N=\delta\bar\delta</rh-m>, <rh-m>\delta y\in\Lambda_C</rh-m>,
+since <rh-m>E_C(\bar\delta\lambda,y)=E_C(\lambda,\delta y)\in\Z</rh-m>. Applying the integrality principle
+gives <rh-m>\iota_p(\mathrm{Tay}_0((U_y^k F)(a\cdot)))\in\iota_p(\mathrm{Tay}_0\theta_C)^{kN}\mathfrak{o}[[\varphi_C]]</rh-m>.
+At <rh-m>y=0</rh-m>, taking <rh-m>F=\theta_{C'}</rh-m> (giving a unit <rh-m>u\in\mathfrak{o}[[\varphi_C]]^\times</rh-m> since <rh-m>u(0)=1</rh-m>)
+and <rh-m>F=G_{C'}</rh-m> yields <rh-m>\iota_p(\mathrm{Tay}_0(\varphi_{C'}(a\cdot)))\in\mathfrak{o}[[\varphi_C]]</rh-m>;
+comparing <rh-m>z^1</rh-m>-coefficients (<rh-m>\varphi_{C'}'(0)=\varphi_C'(0)=1</rh-m>) gives <rh-m>|\iota_p(a)|_p\le1</rh-m>.</p>
+<p>(c) Identifying <rh-m>\theta,\xi,\varphi</rh-m> with their <rh-m>\iota_p</rh-m>-Taylor series at <rh-m>0</rh-m>, define
+<rh-m>L\in\Cp[[z]]</rh-m> by <rh-m>L(0)=0</rh-m> and <rh-m>L'=-\theta'/\theta</rh-m>; since <rh-m>\theta</rh-m> is even and <rh-m>\theta(0)=1</rh-m>,
+<rh-m>L'(0)=0</rh-m>, <rh-m>(\theta\exp L)'=0</rh-m>, so <rh-m>\theta=\exp(-L)</rh-m>, and applying <rh-m>\iota_p</rh-m> to
+<rh-m>-(\log\theta)''=L_2+\xi</rh-m> from the Preliminaries gives <rh-m>L''=L_2+\xi</rh-m> with
+<rh-m>L_2=-\iota_p(\theta''(0))=\iota_p(s_2(\Lambda)+\wp(t))</rh-m>. For every <rh-m>\alpha\in\cO_K</rh-m>,
+trivially when <rh-m>\alpha=0</rh-m> and by (b) at <rh-m>y=0</rh-m> when <rh-m>\alpha\neq0</rh-m>,
+<rh-m>v_\alpha(z):=\exp(\alpha\bar\alpha L(z)-L(\alpha z))=\theta(z)^{-\alpha\bar\alpha}\theta(\alpha z)\in\mathfrak{o}[[\varphi]]^\times</rh-m>
+(as <rh-m>v_\alpha(0)=1</rh-m>) and <rh-m>\varphi(\alpha z)\in\mathfrak{o}[[\varphi]]</rh-m>. By <rh-m>\frac{d}{dz}</rh-m>-stability,
+<rh-m>(\alpha\bar\alpha L(z)-L(\alpha z))'=v_\alpha'/v_\alpha\in\mathfrak{o}[[\varphi]]</rh-m>, and differentiating
+again gives <rh-m>\alpha\bar\alpha L''(z)-\alpha^2 L''(\alpha z)\in\mathfrak{o}[[\varphi]]</rh-m>; evaluating at
+<rh-m>z=0</rh-m> yields <rh-m>(\alpha\bar\alpha-\alpha^2)L_2\in\mathfrak{o}</rh-m>. Subtracting the <rh-m>\alpha=\omega_K</rh-m> value
+from the <rh-m>\alpha=\bar\omega_K</rh-m> value (sharing <rh-m>\omega_K\bar\omega_K=(d+1)/4</rh-m>) gives
+<rh-m>(\omega_K^2-\bar\omega_K^2)L_2=(\omega_K-\bar\omega_K)(\omega_K+\bar\omega_K)L_2=\sqrt{-d}\,L_2\in\mathfrak{o}</rh-m>,
+so <rh-m>|\iota_p(\sqrt{-d})\,L_2|_p\le1</rh-m> at every prime <rh-m>p</rh-m> (including <rh-m>p=2</rh-m>).
+Since each <rh-m>z^k</rh-m>-coefficient of <rh-m>\varphi(az)</rh-m>, <rh-m>\exp(NL(z)-L(az))</rh-m>, and <rh-m>(NL(z)-L(az))'</rh-m> is a
+polynomial in <rh-m>(a,N)</rh-m> (as <rh-m>L(0)=0</rh-m>), and membership of <rh-m>F</rh-m> in <rh-m>\mathfrak{o}[[\varphi]]</rh-m> is the closed
+condition <rh-m>|[X^k]F(\varphi^{-1}(X))|_p\le1</rh-m> (<rh-m>\forall k\ge0</rh-m>), all three series remain in
+<rh-m>\mathfrak{o}[[\varphi]]</rh-m> for every <rh-m>(a,N)</rh-m> in the <rh-m>p</rh-m>-adic closure of
+<rh-m>\{(\iota_p(\alpha),\iota_p(\alpha\bar\alpha)):\alpha\in\cO_K\}</rh-m>.
+Finally, let <rh-m>|\zeta|_p=1</rh-m> satisfy <rh-m>\zeta^{q_p}=\zeta</rh-m>; replacing <rh-m>\zeta</rh-m> by <rh-m>\zeta^i</rh-m> (<rh-m>i\in\Z</rh-m>,
+using <rh-m>\zeta^{q_p-1}=1</rh-m>), it suffices to place <rh-m>(\zeta,\zeta^{p+1})</rh-m> in the closure. Let
+<rh-m>\bar\zeta\in\overline{\F}_p^\times</rh-m> be the residue of <rh-m>\zeta\bmod\fm_{\mathfrak{o}}</rh-m>. If <rh-m>q_p=p</rh-m>
+(<rh-m>\chi_K(p)\in\{0,1\}</rh-m>), lift <rh-m>\bar\zeta\in\F_p^\times</rh-m> to <rh-m>\alpha\in\Z\subset\cO_K</rh-m>, so
+<rh-m>\iota_p(\alpha)=\iota_p(\bar\alpha)\equiv\zeta=\zeta^p\pmod{\fm_{\mathfrak{o}}}</rh-m>. If <rh-m>q_p=p^2</rh-m>
+(<rh-m>\chi_K(p)=-1</rh-m>, so <rh-m>p</rh-m> is odd as <rh-m>2</rh-m> splits in <rh-m>K</rh-m>), <rh-m>\iota_p\bmod\fm_{\mathfrak{o}}</rh-m> maps
+<rh-m>\cO_K/p\cO_K\xrightarrow{\sim}\F_{p^2}\ni\bar\zeta</rh-m> with conjugation acting as Frobenius <rh-m>x\mapsto x^p</rh-m>
+(since <rh-m>(\sqrt{-d})^p=(-d)^{(p-1)/2}\sqrt{-d}\equiv\chi_K(p)\sqrt{-d}=-\sqrt{-d}\pmod p</rh-m>), so any
+lift <rh-m>\alpha\in\cO_K</rh-m> of <rh-m>\bar\zeta</rh-m> obeys <rh-m>\iota_p(\alpha)\equiv\zeta</rh-m> and
+<rh-m>\iota_p(\bar\alpha)\equiv\zeta^p\pmod{\fm_{\mathfrak{o}}}</rh-m>. Write <rh-m>\iota_p(\alpha)=\zeta(1+\varepsilon_1)</rh-m>
+and <rh-m>\iota_p(\bar\alpha)=\zeta^p(1+\varepsilon_2)</rh-m> with <rh-m>|\varepsilon_j|_p&lt;1</rh-m>. Since
+<rh-m>|(1+u)^p-1|_p\le|u|_p\max(p^{-1},|u|_p^{p-1})</rh-m> for <rh-m>u\in\fm_{\mathfrak{o}}</rh-m>, induction gives
+<rh-m>(1+\varepsilon_j)^{q_p^r}\to1</rh-m> as <rh-m>r\to\infty</rh-m>, whence
+<rh-m>(\iota_p(\alpha^{q_p^r}),\iota_p((\alpha\bar\alpha)^{q_p^r}))\to(\zeta,\zeta^{p+1})</rh-m>.</p>
+<p>(d) Put <rh-m>x_i:=\xi(z_i)\in\varphi(z_i)^2\mathfrak{o}[[\varphi(z_i)]]</rh-m>, <rh-m>y_i:=\varphi(z_i)</rh-m> (<rh-m>i=0,1</rh-m>),
+<rh-m>m:=x_0x_1</rh-m>, and <rh-m>u:=(1-m)^{-1}\in\mathfrak{o}[[\varphi(z_0),\varphi(z_1)]]^\times</rh-m>. Define
+<rh-d>E(x_0,y_0,x_1,y_1):=u^2\bigl((1+m)(y_0+y_1)-a_1 y_0 y_1\bigr)
++u^3\bigl((3+m)(x_0+x_1)+a_1^2 m\bigr)(x_0 y_1+x_1 y_0+a_1 m).</rh-d>
+Since <rh-m>|a_1|_p\le1</rh-m>, substituting <rh-m>x_i=\xi(z_i)</rh-m> yields
+<rh-m>E_0(y_0,y_1)\in\mathfrak{o}[[y_0,y_1]]</rh-m> with
+<rh-m>E_0(y_0,0)=y_0</rh-m>. Direct differentiation using <rh-m>x_i'=2y_i+a_1 x_i</rh-m>,
+<rh-m>y_i'=1+3x_i^2-a_1 y_i</rh-m>, and <rh-m>y_i^2+a_1 x_i y_i=x_i^3+x_i</rh-m> verifies
+<rh-m>(\partial_{z_0}-\partial_{z_1})E(x_0,y_0,x_1,y_1)=0</rh-m> identically (clearing <rh-m>(1-m)^4</rh-m> reduces to <rh-m>0</rh-m>
+modulo <rh-m>y_i^2+a_1 x_i y_i-x_i^3-x_i</rh-m>). Since a series in <rh-m>\Cp[[z_0,z_1]]</rh-m> killed by
+<rh-m>\partial_{z_0}-\partial_{z_1}</rh-m> is uniquely determined (by induction on <rh-m>z_1</rh-m>-degree) by its
+restriction to <rh-m>z_1=0</rh-m>, we obtain
+<rh-m>\varphi(z_0+z_1)=E_0(y_0,y_1)\in\mathfrak{o}[[\varphi(z_0),\varphi(z_1)]]</rh-m>.</p>
+<p>(e) For (i), we proceed in four steps (notation <rh-m>C=(\Lambda_C,t_C,a_1(C))</rh-m>, <rh-m>\Lambda_C=\Omega_0\cO_K</rh-m>).</p>
+<p><em>Step 1 (Conjugate section transport).</em> Let <rh-m>\sigma\in\Aut(\C)</rh-m> and let <rh-m>C,C'</rh-m> be normalised
+lattice data with <rh-m>a_1(C')=\sigma(a_1(C))</rh-m>. By the ODEs <rh-m>\xi'=2\varphi+a_1\xi</rh-m>,
+<rh-m>\varphi'=1+3\xi^2-a_1\varphi</rh-m> with <rh-m>\xi(0)=\varphi(0)=0</rh-m>, induction on coefficients gives
+<rh-m>\sigma(\mathrm{Tay}_0\xi_C)=\mathrm{Tay}_0\xi_{C'}</rh-m> and <rh-m>\sigma(\mathrm{Tay}_0\varphi_C)=\mathrm{Tay}_0\varphi_{C'}</rh-m>.
+Put <rh-m>q:=\mathrm{Tay}_0(\theta_{C'})/\sigma(\mathrm{Tay}_0\theta_C)\in1+z\C[[z]]</rh-m>, so each monomial
+<rh-m>M=\theta^a(\sigma^2)^b G^c</rh-m> (<rh-m>m=a+2b+3c</rh-m>) satisfies <rh-m>\mathrm{Tay}_0(M_{C'})=q^m\sigma(\mathrm{Tay}_0 M_C)</rh-m>.
+We claim that for every <rh-m>z\in\C</rh-m> there exist <rh-m>y\in\C</rh-m> (<rh-m>y=t_C</rh-m> when <rh-m>\theta_{C'}(z)=0</rh-m>) and
+<rh-m>\mu\in\C^\times</rh-m> such that every <rh-m>f\in\mathrm{Sec}_m(C)</rh-m> admits a unique <rh-m>g\in\mathrm{Sec}_m(C')</rh-m>
+with <rh-m>\mathrm{Tay}_0(g)=q^m\sigma(\mathrm{Tay}_0 f)</rh-m> and <rh-m>g(z)=\mu^m\sigma(f(y))</rh-m>. Indeed, once
+<rh-m>(\theta_{C'}(z),\sigma_{C'}(z)^2,G_{C'}(z))=(\mu\sigma(\theta_C(y)),\mu^2\sigma(\sigma_C(y)^2),\mu^3\sigma(G_C(y)))</rh-m>,
+choosing any monomial representation <rh-m>f=\sum c_{a,b,c}M_{C,a,b,c}</rh-m> and setting
+<rh-m>g:=\sum\sigma(c_{a,b,c})M_{C',a,b,c}\in\mathrm{Sec}_m(C')</rh-m> yields both <rh-m>\mathrm{Tay}_0(g)=q^m\sigma(\mathrm{Tay}_0 f)</rh-m>
+(determining <rh-m>g</rh-m> uniquely) and <rh-m>g(z)=\mu^m\sigma(f(y))</rh-m>. To match the three values: if <rh-m>\theta_{C'}(z)=0</rh-m>,
+take <rh-m>y:=t_C</rh-m>, so <rh-m>G^2=\sigma^6\neq0</rh-m> at both points gives
+<rh-m>\mu:=(G_{C'}(z)/\sigma(G_C(t_C)))(\sigma(\sigma_C(t_C)^2)/\sigma_{C'}(z)^2)\in\C^\times</rh-m>
+satisfying <rh-m>\mu^2=\sigma_{C'}(z)^2/\sigma(\sigma_C(t_C)^2)</rh-m> and <rh-m>\mu^3=G_{C'}(z)/\sigma(G_C(t_C))</rh-m>.
+If <rh-m>\theta_{C'}(z)\neq0</rh-m>, put <rh-m>X_0:=\sigma^{-1}(\xi_{C'}(z))+\wp_C(t_C)</rh-m> and
+<rh-m>Y_0:=\sigma^{-1}(\wp'_{C'}(z+t_{C'}))</rh-m>. Since <rh-m>g_2=\frac1{12}a_1^4-4</rh-m> and
+<rh-m>g_3=\frac13 a_1^2-\frac1{216}a_1^6</rh-m>, <rh-m>(X_0,Y_0)</rh-m> lies on the Weierstrass curve of <rh-m>\Lambda_C</rh-m>;
+Liouville’s theorem produces <rh-m>w\in\C\smallsetminus\Lambda_C</rh-m> with <rh-m>(\wp_C(w),\wp'_C(w))=(X_0,Y_0)</rh-m>,
+and setting <rh-m>y:=w-t_C</rh-m> and <rh-m>\mu:=\theta_{C'}(z)/\sigma(\theta_C(y))\in\C^\times</rh-m> matches all three values.</p>
+<p><em>Step 2 (Existence of <rh-m>D=\mathcal{E}^\sigma</rh-m> and <rh-m>q=1</rh-m>).</em> Fix <rh-m>\sigma\in\Aut(\C/K)</rh-m>. Since
+<rh-m>\sigma(g_2(C))^3-27\sigma(g_3(C))^2=\sigma(\Delta_C)\neq0</rh-m>, the Uniformization Theorem
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Sil09">Sil09</a>, Ch. VI, Thm. 5.1] yields a unique lattice <rh-m>\Lambda_D\subset\C</rh-m> with
+<rh-m>g_2(\Lambda_D)=\sigma(g_2(C))</rh-m>, <rh-m>g_3(\Lambda_D)=\sigma(g_3(C))</rh-m>, and <rh-m>t_D\in\frac12\Lambda_D\smallsetminus\Lambda_D</rh-m>
+with <rh-m>\wp_D(t_D)=\sigma(a_1(C))^2/12</rh-m>, giving a normalised lattice datum <rh-m>D=(\Lambda_D,t_D,\sigma(a_1(C)))</rh-m>.
+For any <rh-m>a\in\cO_K\smallsetminus\{0\}</rh-m> (<rh-m>N:=a\bar a</rh-m>), applying Step 1 at <rh-m>z=t_D</rh-m> (<rh-m>y=t_C</rh-m>) to
+<rh-m>\theta_C(a\cdot)\in\mathrm{Sec}_N(C)</rh-m> and <rh-m>\sigma_C(a\cdot)^2\in\mathrm{Sec}_{2N}(C)</rh-m> yields
+<rh-m>A_1\in\mathrm{Sec}_N(D)</rh-m> (<rh-m>A_1(0)=1</rh-m>) and <rh-m>A_2\in\mathrm{Sec}_{2N}(D)</rh-m> (<rh-m>A_2(0)=0</rh-m>) with
+<rh-m>\mathrm{Tay}_0(A_1)=q^N\sigma(\mathrm{Tay}_0(\theta_C(a\cdot)))</rh-m> and
+<rh-m>\mathrm{Tay}_0(A_2)=q^{2N}\sigma(\mathrm{Tay}_0(\sigma_C(a\cdot)^2))</rh-m>. Comparing Taylor series via
+<rh-m>\sigma^2=\xi\theta^2</rh-m> and <rh-m>\sigma(\mathrm{Tay}_0\xi_C)=\mathrm{Tay}_0\xi_D</rh-m> gives the entire identity
+<rh-m>A_2(w)\theta_D(aw)^2=\sigma_D(aw)^2 A_1(w)^2</rh-m>. At <rh-m>w=\lambda\in\Lambda_D</rh-m>, <rh-m>A_2(\lambda)=0</rh-m> and
+<rh-m>A_1(\lambda)\neq0</rh-m> force <rh-m>\sigma_D(a\lambda)=0</rh-m>, i.e. <rh-m>\cO_K\Lambda_D\subset\Lambda_D</rh-m>. If <rh-m>at_D\in\Lambda_D</rh-m>,
+then <rh-m>\sigma_D(at_D)=0</rh-m> and <rh-m>\theta_D(at_D)\neq0</rh-m> force <rh-m>A_2(t_D)=0</rh-m>, hence <rh-m>\sigma_C(at_C)=0</rh-m>
+(<rh-m>at_C\in\Lambda_C</rh-m>); taking <rh-m>a=\omega_K,\bar\omega_K</rh-m> gives <rh-m>\omega_K t_D,\bar\omega_K t_D\notin\Lambda_D</rh-m>,
+so <rh-m>D</rh-m> is a normalised CM datum and <rh-m>\theta_D(a\cdot)\in\mathrm{Sec}_N(D)</rh-m>. At any zero <rh-m>w</rh-m> of
+<rh-m>\theta_D(aw)</rh-m>, <rh-m>\sigma_D(aw)\neq0</rh-m> forces <rh-m>A_1(w)=0</rh-m>, so <rh-m>A_1/\theta_D(a\cdot)\in\mathrm{Sec}_0(D)=\C</rh-m>;
+evaluating at <rh-m>0</rh-m> gives <rh-m>A_1(w)=\theta_D(aw)</rh-m>, whence <rh-m>q(az)=q(z)^{a\bar a}</rh-m> (<rh-m>\forall a\in\cO_K\smallsetminus\{0\}</rh-m>).
+If <rh-m>q(z)=1+c_n z^n+O(z^{n+1})</rh-m> (<rh-m>n\ge1,c_n\neq0</rh-m>), then <rh-m>a^n=a\bar a</rh-m> for all <rh-m>a\in\cO_K\smallsetminus\{0\}</rh-m>;
+<rh-m>a=2</rh-m> forces <rh-m>n=2</rh-m>, and <rh-m>a=\omega_K</rh-m> then gives <rh-m>\omega_K=\bar\omega_K</rh-m>, contradiction. Hence <rh-m>q=1</rh-m>.</p>
+<p><em>Step 3 (Simultaneous translated theta equality).</em> Fix finite <rh-m>S\subset K</rh-m>, pick <rh-m>n\in\Z_{&gt;0}</rh-m>
+with <rh-m>nx\in\cO_K</rh-m> (<rh-m>\forall x\in S</rh-m>), set <rh-m>u:=\Omega_0/(2n^2)</rh-m>, and apply Step 1 to <rh-m>\sigma^{-1}\colon D\to C</rh-m>
+at <rh-m>z=u</rh-m> to obtain <rh-m>(y,\mu)</rh-m>. Since <rh-m>q=1</rh-m>, for every <rh-m>(f,g)\in\mathrm{Sec}_m(D)\times\mathrm{Sec}_m(C)</rh-m>
+with <rh-m>\mathrm{Tay}_0(g)=\sigma^{-1}(\mathrm{Tay}_0 f)</rh-m> and every <rh-m>a\in\cO_K</rh-m>, uniqueness in Step 1
+applied to <rh-m>f(a\cdot)</rh-m> (trivially for <rh-m>a=0</rh-m>) gives
+<rh-d>g(au)=\mu^{m|a|^2}\sigma^{-1}\bigl(f(ay)\bigr)\qquad(\forall a\in\cO_K).</rh-d>
+At <rh-m>(\sigma_D^2,\sigma_C^2)</rh-m> and <rh-m>a=2n^2</rh-m> (<rh-m>au=\Omega_0\in\Lambda_C</rh-m>), <rh-m>\sigma_D(2n^2y)=0</rh-m>, so
+<rh-m>v_S:=2n^2y\in\Lambda_D</rh-m>. For any <rh-m>x\in S</rh-m>, <rh-m>nxv_S\in\Lambda_D</rh-m> and <rh-m>nx\Omega_0\in\Lambda_C</rh-m> place
+<rh-m>F(z):=(U_{xv_S}\theta_D)(nz)\in\mathrm{Sec}_{n^2}(D)</rh-m> and
+<rh-m>G_0(z):=(U_{x\Omega_0}\theta_C)(nz)\in\mathrm{Sec}_{n^2}(C)</rh-m> by (b). Let <rh-m>g\in\mathrm{Sec}_{n^2}(C)</rh-m>
+satisfy <rh-m>\mathrm{Tay}_0(g)=\sigma^{-1}(\mathrm{Tay}_0 F)</rh-m>. At any zero <rh-m>z</rh-m> of <rh-m>G_0</rh-m>, <rh-m>nz+x\Omega_0+t_C\in\Lambda_C</rh-m>
+gives <rh-m>2n(nz+x\Omega_0)=a\Omega_0</rh-m> (<rh-m>a\in\cO_K</rh-m>), so <rh-m>z=(a-2nx)u</rh-m> and <rh-m>nz+x\Omega_0=nau</rh-m>. The
+evaluation identity for <rh-m>(\theta_D,\theta_C)</rh-m> at <rh-m>na</rh-m> gives <rh-m>\theta_D(nay)=0</rh-m>, hence
+<rh-m>F((a-2nx)y)=0</rh-m> (as <rh-m>n(a-2nx)y+xv_S=nay</rh-m>), and for <rh-m>(F,g)</rh-m> at <rh-m>a-2nx</rh-m> gives <rh-m>g(z)=0</rh-m>. As <rh-m>G_0</rh-m>
+has simple zeros, <rh-m>g=c\,G_0</rh-m> (<rh-m>c\in\C</rh-m>). For any CM datum and <rh-m>z_0\in\C</rh-m>, directly
+<rh-m>(U_{2z_0}\theta)(-z_0)=\theta(z_0)</rh-m>, and if <rh-m>\theta(z_0)=0</rh-m> then <rh-m>2t+2z_0\in2\Lambda</rh-m> gives
+<rh-m>\chi(2z_0)=-1</rh-m> and <rh-m>(U_{2z_0}\theta)(0)=\chi(2z_0)\theta(0)=-1</rh-m>. Applying the evaluation identity
+at <rh-m>a=-nx</rh-m> to both <rh-m>(F,g)</rh-m> and <rh-m>(\theta_D(n\cdot),\theta_C(n\cdot))</rh-m> (using evenness of <rh-m>\theta</rh-m>) gives
+<rh-d>c\,\theta_C(\tfrac12 x\Omega_0)=c\,G_0(-nxu)=g(-nxu)
+=\mu^{n^2|nx|^2}\sigma^{-1}\bigl(\theta_D(\tfrac12 xv_S)\bigr)=\theta_C(\tfrac12 x\Omega_0).</rh-d>
+If <rh-m>\theta_C(\frac12 x\Omega_0)\neq0</rh-m>, cancelling gives <rh-m>c=1</rh-m>; otherwise <rh-m>\theta_D(\frac12 xv_S)=0</rh-m> too,
+so <rh-m>G_0(0)=F(0)=-1</rh-m> and constant terms give <rh-m>-c=\sigma^{-1}(-1)=-1</rh-m>, hence <rh-m>c=1</rh-m>. Dividing
+<rh-m>z^k</rh-m>-coefficients of <rh-m>\sigma(\mathrm{Tay}_0 G_0)=\mathrm{Tay}_0 F</rh-m> by <rh-m>n^k</rh-m> gives
+<rh-m>\sigma(\mathrm{Tay}_0(U_{x\Omega_0}\theta_C))=\mathrm{Tay}_0(U_{xv_S}\theta_D)</rh-m> (<rh-m>\forall x\in S</rh-m>).</p>
+<p><em>Step 4 (Period <rh-m>\Omega_\sigma</rh-m> and cluster point <rh-m>\beta_\sigma</rh-m>).</em> Pick <rh-m>v_0\in\Lambda_D\smallsetminus\{0\}</rh-m>;
+then <rh-m>\mathfrak{a}:=v_0^{-1}\Lambda_D</rh-m> is a fractional ideal of <rh-m>K</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:appA-genus" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-genus" title="Proposition A.5: Odd class number for prime discriminant d≡7mod8">A.5</a>,
+<rh-m>h_K</rh-m> is odd, so squaring is bijective on <rh-m>\mathrm{Cl}(\cO_K)</rh-m>; write <rh-m>\mathfrak{a}=u_0\mathfrak{c}^2</rh-m>
+(<rh-m>u_0\in K^\times</rh-m>, <rh-m>\mathfrak{c}\subset\cO_K</rh-m> integral) and put <rh-m>e_\sigma:=\Nm(\mathfrak{c})\in\Z_{&gt;0}</rh-m>,
+<rh-m>\Omega_\sigma:=u_0 v_0 e_\sigma\in\C^\times</rh-m>. Then
+<rh-m>\mathrm{area}(\Lambda_D)=|u_0 v_0|^2 e_\sigma^2\sqrt d/2=|\Omega_\sigma|^2\sqrt d/2</rh-m>,
+<rh-m>e_\sigma\Omega_\sigma=u_0 v_0 e_\sigma^2\in u_0 v_0\mathfrak{c}^2=\Lambda_D</rh-m>, and every
+<rh-m>a_S:=v_S/\Omega_\sigma</rh-m> lies in the compact set <rh-m>e_\sigma^{-1}\Ohat_K\subset\A_{K,f}</rh-m>, yielding a
+cluster point <rh-m>\beta_\sigma\in\A_{K,f}</rh-m> and proving (i).</p>
+<p>For (ii), <rh-m>E_C\colon Y^2+a_1 XY=X^3+X</rh-m> has uniformisation
+<rh-m>\Phi_C\colon\C/\Lambda\xrightarrow{\sim}E_C(\C)</rh-m>, <rh-m>z\mapsto(\wp(z)-\wp(t),\frac12(\wp'(z)-a_1(\wp(z)-\wp(t))))</rh-m>,
+and nonvanishing holomorphic differential <rh-m>\omega_{E_C}=dX/(2Y+a_1 X)</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Sil09">Sil09</a>, Ch. III, Prop. 1.5]
+with <rh-m>\Phi_C^*\omega_{E_C}=dz</rh-m>; for each <rh-m>\sigma\in\Aut(\C/K)</rh-m>, Step 2 of (i) produces the
+unique conjugate datum <rh-m>C^\sigma=(\Lambda^\sigma,t^\sigma,\sigma(a_1))</rh-m>.
+For each <rh-m>c\in\mathrm{Cl}(\cO_K)</rh-m>, pick a fractional ideal <rh-m>\mathfrak{a}_c</rh-m> representing <rh-m>c</rh-m>, set
+<rh-m>\mathfrak{b}_c:=\mathfrak{a}_{c^2}\mathfrak{a}_c^{-1}</rh-m>, and by (a) choose <rh-m>u_c\in\C^\times</rh-m> making
+<rh-m>\Lambda_{D_c}:=u_c\mathfrak{b}_c\Lambda</rh-m> a normalised CM datum <rh-m>D_c</rh-m>. Choose <rh-m>u\in\C^\times</rh-m> with
+<rh-d>u^{12h_K}=\prod_{c\in\mathrm{Cl}(\cO_K)}u_c^{12}\,\Delta(D_c).</rh-d>
+For any prime <rh-m>p</rh-m> and <rh-m>\iota_p</rh-m>, part (b) gives <rh-m>|\iota_p(\alpha)|_p\le1</rh-m> whenever
+<rh-m>\alpha\Lambda_{C_1}\subset\Lambda_{C_2}</rh-m> for normalised CM data <rh-m>C_1,C_2</rh-m>. Since every
+<rh-m>x_c\in u_c\mathfrak{b}_c</rh-m> obeys <rh-m>x_c\Lambda\subset\Lambda_{D_c}</rh-m> and
+<rh-m>\prod_c\mathfrak{b}_c=(\prod_c\mathfrak{a}_{c^2})(\prod_c\mathfrak{a}_c)^{-1}=\cO_K\ni1</rh-m>
+(bijectivity of <rh-m>c\mapsto c^2</rh-m>), writing <rh-m>1</rh-m> as a finite sum of products in <rh-m>\prod_c\mathfrak{b}_c</rh-m>
+shows <rh-m>\iota_p(\prod_c u_c)\in\mathfrak{o}</rh-m> (ring closure of <rh-m>\mathfrak{o}</rh-m>). The reverse inclusions
+<rh-m>u_c^{-1}\mathfrak{b}_c^{-1}\Lambda_{D_c}=\Lambda</rh-m> similarly give <rh-m>\iota_p(\prod_c u_c^{-1})\in\mathfrak{o}</rh-m>,
+so <rh-m>|\iota_p(\prod_c u_c)|_p=1</rh-m>; combined with <rh-m>|\iota_p(\Delta(D_c))|_p=1</rh-m> from (a), this gives
+<rh-m>|\iota_p(u)|_p=1</rh-m>. Now fix <rh-m>\sigma\in\Aut(\C/K)</rh-m>. Whenever <rh-m>\alpha\Lambda_{C_1}\subset\Lambda_{C_2}</rh-m>
+(<rh-m>\alpha\neq0</rh-m>), multiplication by <rh-m>\alpha</rh-m> induces an algebraic isogeny <rh-m>\phi_\alpha\colon E_{C_1}\to E_{C_2}</rh-m>
+[<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Sil09">Sil09</a>, Ch. VI, Thms. 4.1, 5.3] with <rh-m>\phi_\alpha^*\omega_{E_{C_2}}=\alpha\omega_{E_{C_1}}</rh-m>;
+conjugating by <rh-m>\sigma</rh-m> gives <rh-m>\phi_\alpha^\sigma\colon E_{C_1}^\sigma\to E_{C_2}^\sigma</rh-m> pulling
+<rh-m>\omega_{E_{C_2}^\sigma}</rh-m> back to <rh-m>\sigma(\alpha)\omega_{E_{C_1}^\sigma}</rh-m>, so
+<rh-m>\sigma(\alpha)\Lambda_{C_1^\sigma}\subset\Lambda_{C_2^\sigma}</rh-m>. Applying this in both directions to
+<rh-m>u_c\mathfrak{b}_c\Lambda=\Lambda_{D_c}</rh-m> (since <rh-m>\sigma</rh-m> fixes <rh-m>K</rh-m>) yields
+<rh-m>\Lambda_{D_c^\sigma}=\sigma(u_c)\mathfrak{b}_c\Lambda^\sigma</rh-m>. Write
+<rh-m>\Lambda^\sigma=\Omega_\sigma\mathfrak{a}_\sigma</rh-m> and <rh-m>\mathfrak{c}_c:=\mathfrak{b}_c\mathfrak{a}_\sigma</rh-m>,
+so <rh-m>\Lambda_{D_c^\sigma}=\sigma(u_c)\Omega_\sigma\mathfrak{c}_c</rh-m>, <rh-m>[\mathfrak{c}_c^{-1}]</rh-m> runs
+bijectively over <rh-m>\mathrm{Cl}(\cO_K)</rh-m>, and
+<rh-m>\mathrm{area}(\Lambda_{D_c^\sigma})=|\sigma(u_c)|^2\frac{\Nm(\mathfrak{a}_{c^2})}{\Nm(\mathfrak{a}_c)}\mathrm{area}(\Lambda^\sigma)</rh-m>.
+Applying Proposition <a class="rhm-ref" data-ref="prop:appA-kronecker-cm" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-kronecker-cm" title="Proposition A.22: Kronecker’s first limit formula and CM elliptic-curve background">A.22</a> ([<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Sie61">Sie61</a>, Ch. I, §1, Thm. 1])
+to each <rh-m>\Lambda_{D_c^\sigma}</rh-m> with <rh-m>k:=2/\sqrt d</rh-m> gives <rh-m>F_c(1)=2\pi/\sqrt d</rh-m>,
+<rh-m>F'_{c,+}(1)=\frac{2\pi}{\sqrt d}(2\gamma-\log\frac{\mathrm{area}(\Lambda_{D_c^\sigma})}{\pi\cdot2\pi/\sqrt d}-\frac16\log|\Delta(D_c^\sigma)|)</rh-m>,
+and for <rh-m>1&lt;s&lt;2</rh-m>,
+<rh-m>F_c(s)=(s-1)\sum_{\alpha\in\mathfrak{c}_c\smallsetminus\{0\}}\Nm(\alpha\mathfrak{c}_c^{-1})^{-s}</rh-m>
+(since <rh-m>|l|^2/(k\,\mathrm{area}(\Lambda_{D_c^\sigma}))=\Nm(\alpha\mathfrak{c}_c^{-1})</rh-m> for
+<rh-m>l=\sigma(u_c)\Omega_\sigma\alpha</rh-m>). As <rh-m>d\ge7&gt;3</rh-m>, <rh-m>\cO_K^\times=\{\pm1\}</rh-m>, so summing over <rh-m>c</rh-m> gives
+<rh-m>F(s):=\sum_c F_c(s)=2(s-1)\zeta_K(s)=2(s-1)\zeta(s)L(s,\chi_K)=:G(s)</rh-m> (<rh-m>1&lt;s&lt;2</rh-m>).
+Comparing right-hand limits at <rh-m>s=1</rh-m> gives <rh-m>2L(1,\chi_K)=h_K\frac{2\pi}{\sqrt d}</rh-m>, and comparing
+right-hand derivatives gives
+<rh-m>G'(1)=h_K\frac{2\pi}{\sqrt d}(\gamma+\re\frac{L'}{L}(1,\chi_K))</rh-m> (as <rh-m>(s-1)\zeta(s)=1+\gamma(s-1)+O((s-1)^2)</rh-m>
+and <rh-m>L(s,\chi_K)\in\R</rh-m> on <rh-m>\R_{&gt;0}</rh-m>), while summing <rh-m>F'_{c,+}(1)</rh-m> cancels
+<rh-m>\sum_c\log(\Nm(\mathfrak{a}_{c^2})/\Nm(\mathfrak{a}_c))=0</rh-m> and collects
+<rh-m>\sum_c(\log|\sigma(u_c)|^2+\frac16\log|\sigma(\Delta(D_c))|)=h_K\log|\sigma(u)|^2</rh-m>, giving
+<rh-m>F'_+(1)=h_K\frac{2\pi}{\sqrt d}(2\gamma-\log\frac{\mathrm{area}(\Lambda^\sigma)|\sigma(u)|^2}{\pi\cdot2\pi/\sqrt d})</rh-m>.
+Equating <rh-m>F'_+(1)=G'(1)</rh-m> and exponentiating yields (ii).</p>
+<p>For (iii), <rh-m>p</rh-m> is odd: at <rh-m>p=2</rh-m>, <rh-m>\varphi'=1+3\xi^2-a_1\varphi=1-a_1 z+\cdots</rh-m> has
+<rh-m>|\mathrm{coeff}_1(\varphi')|_2=|a_1|_2=1</rh-m> by (a), violating the hypothesis. Put <rh-m>m:=(p-1)/2</rh-m> and
+<rh-m>x:=\iota_p\xi=z^2+\cdots\in\mathfrak{o}[[\varphi]]</rh-m>. Differentiating <rh-m>(x')^2=4x^3+a_1^2 x^2+4x</rh-m>
+gives <rh-m>x''=6x^2+a_1^2 x+2</rh-m>, whence
+<rh-m>(x^n x')'-(n+1)a_1^2 x^{n+1}-(4n+2)x^n=(4n+6)x^{n+2}</rh-m> (<rh-m>n\ge0</rh-m>).
+If <rh-m>|\mathrm{coeff}_{p-1}(x)|_p&lt;1</rh-m>, strong induction on <rh-m>k\le m</rh-m> (base <rh-m>k=0,1</rh-m>; for <rh-m>0\le n\le m-2</rh-m>,
+<rh-m>x^n x'\in\mathfrak{o}[[\varphi]]</rh-m> by (b), so <rh-m>|\mathrm{coeff}_{p-1}((x^n x')')|_p&lt;1</rh-m>, while <rh-m>4n+6</rh-m> is
+even in <rh-m>[6,2p-4]</rh-m>, hence a <rh-m>p</rh-m>-adic unit) forces <rh-m>|\mathrm{coeff}_{p-1}(x^m)|_p&lt;1</rh-m>, contradicting
+<rh-m>\mathrm{coeff}_{p-1}(x^m)=\mathrm{coeff}_{2m}(z^{2m}+\cdots)=1</rh-m>. Thus <rh-m>|\mathrm{coeff}_{p-1}(x)|_p\ge1</rh-m>.
+Taking <rh-m>y:=\iota_p(\sqrt{-d})\in\mathfrak{o}</rh-m> (<rh-m>y^2=-d</rh-m>), part (c) for <rh-m>(\alpha,\alpha\bar\alpha)=(\sqrt{-d},d)</rh-m>
+places <rh-m>f(z):=(-y^2 L(z)-L(yz))'</rh-m> in <rh-m>\mathfrak{o}[[\varphi]]</rh-m>; its derivative
+<rh-m>f'(z)=y^2(-L''(z)-L''(yz))</rh-m> has <rh-m>z^{p-1}</rh-m>-coefficient <rh-m>y^2(-1-y^{p-1})\mathrm{coeff}_{p-1}(x)</rh-m>
+(since <rh-m>p-1\ge2</rh-m>). If <rh-m>\chi_K(p)=1</rh-m>, then <rh-m>-d\equiv y^2\pmod{\fm_{\mathfrak{o}}}</rh-m> is a nonzero square
+in <rh-m>\F_p^\times</rh-m>, so <rh-m>y^{p-1}\equiv1\pmod{\fm_{\mathfrak{o}}}</rh-m> and <rh-m>y^2(-1-y^{p-1})\equiv-2y^2</rh-m> is a
+<rh-m>p</rh-m>-adic unit, forcing <rh-m>|\mathrm{coeff}_{p-1}(f')|_p=|\mathrm{coeff}_{p-1}(x)|_p\ge1</rh-m>, contradiction;
+hence <rh-m>\chi_K(p)\neq1</rh-m>.</p>
+<p>For (iv), <rh-m>x:=\iota_p(\xi)(Z)\in\mathfrak{o}[[X]]</rh-m> satisfies <rh-m>x=X^2+O(X^3)</rh-m>. Applying the
+even case of (b) to the even section <rh-m>\sigma(a\cdot)^2\in\mathrm{Sec}_{2q}(C)</rh-m> (bounded by <rh-m>h_C^{2q}</rh-m>
+via (a) at <rh-m>y=0</rh-m>) yields <rh-m>Q\in\C[X]</rh-m> (<rh-m>\deg Q\le q</rh-m>, <rh-m>\iota_p(Q)\in\mathfrak{o}[X]</rh-m>) with
+<rh-m>\sigma(az)^2=\theta(z)^{2q}Q(\xi(z))</rh-m> and <rh-m>\sigma(at)^2=Q_q\sigma(t)^{2q}</rh-m>. Since
+<rh-m>\theta(a\cdot),\theta^q\in\mathrm{Sec}_q(C)</rh-m> share the <rh-m>2t</rh-m>-multiplier <rh-m>\chi_C(2t)^q=(-1)^q=-1</rh-m>
+(<rh-m>q</rh-m> odd, <rh-m>\mathrm{sgn}_C(4t)=+1</rh-m>), evaluating the <rh-m>2t</rh-m>-law of <rh-m>\theta(a\cdot)</rh-m> at <rh-m>z=-t</rh-m> (evenness)
+gives <rh-m>\theta(at)=-\theta(at)</rh-m>, so <rh-m>\theta(at)=0</rh-m>, and evaluating both at <rh-m>z=0</rh-m> gives
+<rh-m>\theta(2at)=\theta(2t)^q</rh-m>. By duplication at <rh-m>w=at</rh-m> and <rh-m>w=t</rh-m>,
+<rh-m>-\sigma(at)^4=\theta(2at)=\theta(2t)^q=(-\sigma(t)^4)^q=-\sigma(t)^{4q}</rh-m> (<rh-m>q</rh-m> odd), whence
+<rh-m>Q_q^2=1</rh-m> and <rh-m>|\iota_p(Q_q)|_p=1</rh-m>. Also (b) at <rh-m>y=0</rh-m> gives <rh-m>u\in\mathfrak{o}[[\varphi]]</rh-m> with
+<rh-m>\iota_p(\mathrm{Tay}_0(\theta(a\cdot)))=\iota_p(\mathrm{Tay}_0\theta)^q u</rh-m>; substituting
+<rh-m>\sigma(az)^2=\xi(az)\theta(az)^2</rh-m> into <rh-m>\sigma(az)^2=\theta(z)^{2q}Q(\xi(z))</rh-m> and cancelling
+<rh-m>\theta(z)^{2q}</rh-m> yields <rh-m>\iota_p(\xi)(\iota_p(a)z)u(z)^2=(\iota_p Q)(\iota_p(\xi)(z))</rh-m>. Composing
+with <rh-m>z=Z(X)</rh-m> (using <rh-m>Z(g)=\iota_p(a)Z</rh-m> and <rh-m>v:=u(Z)\in\mathfrak{o}[[X]]</rh-m>) gives
+<rh-m>x(g)v^2=(\iota_p Q)(x)</rh-m> in <rh-m>\mathfrak{o}[[X]]</rh-m>. Reducing modulo <rh-m>\fm_{\mathfrak{o}}</rh-m> into <rh-m>k[[X]]</rh-m>
+(<rh-m>k:=\mathfrak{o}/\fm_{\mathfrak{o}}</rh-m>), <rh-m>\ord_X(\bar x)=2</rh-m> and <rh-m>\bar Q_q\neq0</rh-m> imply
+<rh-m>\ord_X(\bar Q(\bar x))=2\min\{j:\bar Q_j\neq0\}\le2q</rh-m>. If <rh-m>g</rh-m> had no unit coefficient in degree
+<rh-m>\le q</rh-m>, then <rh-m>\ord_X(\bar g)\ge q+1</rh-m> (with <rh-m>\ord_X(0):=\infty</rh-m>), so
+<rh-m>\ord_X(\bar x(\bar g)\bar v^2)\ge2(q+1)&gt;2q</rh-m>, contradicting
+<rh-m>\bar x(\bar g)\bar v^2=\bar Q(\bar x)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-appB-cm-weil" data-label="prop:appB-cm-weil"><p class="rhm-statement-head"><strong>Proposition B.8</strong> <span class="rhm-statement-title">(Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be a CM field of degree <rh-m>2f</rh-m> with CM type <rh-m>\Phi</rh-m>, class number <rh-m>h_E</rh-m>, and Weil data
+<rh-m>(j_E,\alpha_E,\upsilon)</rh-m> (<rh-m>\bar j_E=-j_E</rh-m>, <rh-m>\operatorname{Im}\Phi_\tau(j_E)&gt;0</rh-m>, <rh-m>c_0\in\cO_E</rh-m> with
+<rh-m>c_0+\bar c_0=1</rh-m>, <rh-m>j_E\alpha_E\bar\alpha_E</rh-m> generating <rh-m>\mathfrak{D}_{E/\Q}^{-1}</rh-m>, <rh-m>\upsilon</rh-m> an
+unramified splitting character, Proposition <a class="rhm-ref" data-ref="prop:appA-hecke-char" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-hecke-char" title="Proposition A.19: Algebraic Hecke characters, splitting characters, Hecke L-functions, and Dirichlet S-units">A.19</a>(a)), and let
+<rh-m>G=\U(V)</rh-m> for a nondegenerate rank-<rh-m>n</rh-m> (<rh-m>n\ge0</rh-m>) Hermitian <rh-m>E</rh-m>-space <rh-m>V</rh-m> with adelic Weil
+representation <rh-m>(\omega,\cW)</rh-m> (§<a class="rhm-ref" data-ref="appA:weil" href="/riemann-hypothesis/reader/a-5-weil-representation-siegel-weil-rallis-inner-product-theta-towers-an" title="Weil representation, Siegel–Weil, Rallis inner product, theta towers, and discrete series">A.5</a>, Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>,
+§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C1)).</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Idele-character power law and <rh-m>p</rh-m>-adic norm formulas.</em>
+  (i) Define <rh-m>\chi_{\mathrm{fin}}(x):=\upsilon_f(x)|x|_f^{-1/2}</rh-m> on <rh-m>\A_{E,f}^\times</rh-m>
+  (<rh-m>\upsilon_f</rh-m> restricting <rh-m>\upsilon</rh-m> to finite ideles with archimedean component <rh-m>1</rh-m>,
+  <rh-m>\upsilon_\infty(z)=\prod_{v\in\Phi}z_v/|z_v|</rh-m>). For every <rh-m>x\in\A_{E,f}^\times</rh-m>, there exists
+  <rh-m>y\in E^\times</rh-m> with <rh-m>x^{h_E}y_f^{-1}\in\Ohat_E^\times</rh-m>, and any such <rh-m>y</rh-m> satisfies
+  <rh-m>\chi_{\mathrm{fin}}(x)^{h_E}=\prod_{v\in\Phi}\Phi_v(\bar y)</rh-m>, <rh-m>|\chi_{\mathrm{fin}}(x)|=|x|_f^{-1/2}</rh-m>,
+  and, for every prime <rh-m>p</rh-m> and embedding <rh-m>\iota\colon\C\to\Cp</rh-m>,
+  <rh-m>|\iota(\chi_{\mathrm{fin}}(x))|_p=\prod_{v\in\Phi}|x_{\iota\circ\bar v}|_p</rh-m>.
+  (ii) For every continuous unitary automorphic character
+  <rh-m>\mu\colon\U(1)(\A_E)/\U(1)(E)\to S^1</rh-m> of archimedean weight <rh-m>w\colon\Phi\to\Z</rh-m> (in particular of
+  any finite tame level <rh-m>S</rh-m>) and every <rh-m>u\in\U(1)(\A_{E,f})</rh-m> (extended by <rh-m>1</rh-m> at <rh-m>\infty</rh-m>), there
+  exist <rh-m>m\ge1</rh-m> and <rh-m>\gamma\in\U(1)(E)</rh-m> with <rh-m>u^m\gamma_f\in\Ohat_E^\times</rh-m> and
+  <rh-m>\mu(u)^m=\prod_{\tau\in\Phi}\Phi_\tau(\gamma)^{w(\tau)}</rh-m>; hence <rh-m>|\sigma(\mu(u))|=1</rh-m>
+  (<rh-m>\forall\sigma\in\Aut(\C)</rh-m>) and, for every prime <rh-m>p</rh-m> and <rh-m>\iota\colon\C\to\Cp</rh-m>,
+  <rh-m>|\iota(\mu(u))|_p=\prod_{\tau\in\Phi}|u_{\iota\circ\tau}|_p^{-w(\tau)}=\prod_{\tau\in\Phi}|u_{\iota\circ\bar\tau}|_p^{w(\tau)}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Bargmann–Fock jet integral, theta-to-Weil correspondence, and vacuum expansion.</em>
+  Let <rh-m>V=I_n</rh-m> (<rh-m>n\ge0</rh-m>), equip <rh-m>\C^{\Phi\times n}</rh-m> with normalised measure
+  <rh-m>dw:=\pi^{-fn}\,dw_{\mathrm{Leb}}</rh-m>, put <rh-m>(z_\infty,0):=(\mathfrak{s}_\infty z,0)</rh-m>
+  (<rh-m>\mathfrak{s}_{\infty,\tau}:=(2\pi\operatorname{Im}\Phi_\tau(j_E))^{-1/2}</rh-m>,
+  <rh-m>\varrho_\infty(z):=\varrho(z_\infty,0)</rh-m>), <rh-m>j_f(x):=(0,\alpha_E x)</rh-m>, <rh-m>H_f(x):=\varrho(j_f(x))</rh-m>,
+  <rh-m>\mathrm{sc}(x):=\psi_0(\frac12 c_0 x^*x)</rh-m>, <rh-m>\varrho_f(x):=\mathrm{sc}(x)H_f(x)</rh-m>, and for
+  <rh-m>\gamma\in E^n</rh-m> set <rh-m>\mathrm{fin}(\gamma):=\alpha_E^{-1}\gamma_f\in\A_{E,f}^n</rh-m> (§<a class="rhm-ref" data-ref="sec:curve" href="/riemann-hypothesis/reader/5-cm-curves-katz-divisibility-tight-frames-and-schur-jets" title="CM curves, Katz divisibility, tight frames, and Schur jets">5</a>)
+  and <rh-m>\mathrm{arch}_{\mathrm{Fock}}(\gamma):=(\mathfrak{s}_{\infty,\tau}^{-1}\Phi_\tau(\gamma_k))_{\tau,k}\in\C^{\Phi\times n}</rh-m>.
+  For every <rh-m>\phi\in\cW_f</rh-m>, <rh-m>\Theta_\phi(z):=\theta_V(\varrho(z_\infty,0)\phi)e^{\|z\|^2/2}</rh-m> is
+  entire with
+  <rh-m>\Theta_\phi(z)=\int_{\C^{\Phi\times n}}e^{\sum_p z_p\bar w_p}e^{-\|w\|^2/2}\theta_V(\varrho(w_\infty,0)\phi)\,dw</rh-m>;
+  for every <rh-m>u\in\cF(I_n)</rh-m>, <rh-m>u\otimes\phi=\int_{\C^{\Phi\times n}}u(w)\varrho_\infty(w)\phi\,dw</rh-m>
+  converges in <rh-m>\cS(V)</rh-m>, giving
+  <rh-m>[z^\alpha](T_a\phi)=\frac{a^{|\alpha|}}{\alpha!}\theta_V(\int v_{z^\alpha}(w)\varrho(w_\infty,0)\phi\,dw)</rh-m>
+  (<rh-m>v_P(w):=P(\bar w)e^{-\|w\|^2/2}</rh-m>) and, for all <rh-m>Q\in\C[z_{\Phi\times n}]</rh-m> and <rh-m>a\in\C</rh-m>,
+  <rh-m>\mathrm{jet}(Q,T_a\phi)=\theta_V(v_{Q(a\cdot)}\otimes\phi)=\int_{\C^{\Phi\times n}}Q(a\bar w)e^{-\|w\|^2/2}\theta_V(\varrho(w_\infty,0)\phi)\,dw</rh-m>.
+  Moreover, <rh-m>\phi\mapsto\Theta_\phi</rh-m> is injective on <rh-m>\cW_f</rh-m>
+  (Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(c)) and obeys
+  <rh-m>\Theta_{H_f(\mathrm{fin}(\gamma))\phi}=U_{-\mathrm{arch}_{\mathrm{Fock}}(\gamma)}\Theta_\phi</rh-m>
+  (<rh-m>\forall\gamma\in E^n</rh-m>, <rh-m>(U_r F)(z):=e^{-r^*z-\|r\|^2/2}F(z+r)</rh-m>).
+  Put <rh-m>E_{\mathrm{std}}(u,v):=\operatorname{Im}(u^*v)/\pi</rh-m>, let <rh-m>b\in\End_\C(\C^{\Phi\times n})</rh-m>
+  multiply coordinate <rh-m>(\tau,k)</rh-m> by <rh-m>\overline{\Phi_\tau(c_0)}</rh-m> (<rh-m>b=\bar\omega_K\cdot\mathrm{id}</rh-m>
+  when <rh-m>E=E_s</rh-m>, <rh-m>c_0=\omega_K</rh-m>, <rh-m>\Phi_\tau|_K=\mathrm{id}_K</rh-m>), and set
+  <rh-m>\chi_{\mathrm{can}}(u):=\exp(\pi i\,E_{\mathrm{std}}(bu,u))</rh-m>. Then
+  <rh-m>\mathrm{sc}(\mathrm{fin}(\eta))^{-1}=\chi_{\mathrm{can}}(-\mathrm{arch}_{\mathrm{Fock}}(\eta))</rh-m>
+  (<rh-m>\forall\eta\in E^n</rh-m>). With the fractional ideal <rh-m>I:=E\cap\alpha_E\Ohat_E</rh-m>, the lattice
+  <rh-m>L_0:=\{-\mathrm{arch}_{\mathrm{Fock}}(\gamma):\mathrm{fin}(\gamma)\in\Ohat_E^n\}=-\mathrm{arch}_{\mathrm{Fock}}(I^n)\subset\C^{\Phi\times n}</rh-m>
+  is self-dual for <rh-m>E_{\mathrm{std}}</rh-m>. For any <rh-m>\delta\in\cO_E</rh-m> with <rh-m>\delta\bar\delta=N\ge1</rh-m>
+  (<rh-m>E</rh-m> acting coordinatewise on <rh-m>\C^{\Phi\times n}</rh-m> via <rh-m>\Phi</rh-m>),
+  <rh-m>L:=\bar\delta L_0=\{-\mathrm{arch}_{\mathrm{Fock}}(\bar\delta\gamma):\mathrm{fin}(\gamma)\in\Ohat_E^n\}</rh-m>
+  has dual <rh-m>L^\vee=\delta^{-1}L_0</rh-m>, <rh-m>NL^\vee=L</rh-m>, <rh-m>[L_0:L]=N^{fn}</rh-m>, and <rh-m>|L^\vee/L|=N^{2fn}</rh-m>;
+  <rh-m>\Theta_{\mathrm{vac}}\in\Theta(L_0,\chi_{\mathrm{can}})\subseteq\Theta(L,\chi_{\mathrm{can}})</rh-m>,
+  every entire <rh-m>S\in\Theta(L,\chi_{\mathrm{can}})</rh-m> equals <rh-m>\Theta_F</rh-m> for a unique <rh-m>F\in\cW_f</rh-m>, and
+  <rh-m>F</rh-m> admits vacuum-expansion data <rh-m>\mathrm{VE}_V(\delta,N,F)</rh-m>: a family <rh-m>(x_a)_{a\in L^\vee/L}</rh-m> of
+  size <rh-m>N^{2fn}</rh-m> with <rh-m>\delta x_a\in\Ohat_E^n</rh-m> and <rh-m>m_0:=N^{fn}</rh-m> such that
+  <rh-m>\sum_{a\in L^\vee/L}m_0\ell(H_f(x_a)\mathrm{vac})H_f(-x_a)F=N^{2fn}\ell(F)\mathrm{vac}</rh-m>
+  (<rh-m>\forall\ell\in\cW_f^*</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Weak approximation on unitary groups.</em>
+  For every finite set <rh-m>S</rh-m> of places of <rh-m>E^+</rh-m> (finite or archimedean; <rh-m>E_v:=E\otimes_{E^+}E^+_v</rh-m>),
+  <rh-m>G(E)\hookrightarrow\prod_{v\in S}G(E_v)</rh-m> is dense. Consequently, for every finite set <rh-m>S_f</rh-m> of
+  finite places of <rh-m>E</rh-m>,
+  <rh-m>G(E)\cdot(\{1_\infty\}\times\{h\in G(\A_{E,f}):h_w=1\;\forall w\in S_f\cup\bar S_f\})</rh-m> is dense
+  in <rh-m>G(\A_E)</rh-m>; and for any open compact <rh-m>K\le G(\A_{E,f})</rh-m> and finite set <rh-m>\Sigma</rh-m> of rational
+  primes (or finite places of <rh-m>E</rh-m>), every double coset <rh-m>G(E)gK</rh-m> has a representative <rh-m>\gamma g</rh-m>
+  (<rh-m>\gamma\in G(E)</rh-m>) integral above <rh-m>\Sigma</rh-m> (lying in <rh-m>G(E_v)\cap\GL_n(\cO_{E,v})</rh-m> in frame
+  coordinates, or in any prescribed open neighbourhood of <rh-m>1</rh-m> above <rh-m>\Sigma</rh-m>).</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Semilinear Weil intertwining.</em>
+  Assume <rh-m>E/E^+</rh-m> is stably unramified, let <rh-m>\sigma\in\Aut(\C)</rh-m>, <rh-m>R</rh-m> be a conjugation-disjoint set of
+  finite places of <rh-m>E</rh-m> (<rh-m>R\cap\bar R=\emptyset</rh-m>), <rh-m>b\in\A_{E,f}</rh-m>, and <rh-m>L\colon\cW_f\to\cW_f</rh-m> be a
+  <rh-m>\sigma</rh-m>-semilinear map satisfying <rh-m>\sigma(\psi_0(t))=\psi_0(b\bar b t)</rh-m> (<rh-m>\forall t\in\A_{E,f}</rh-m>)
+  and <rh-m>L(H_f(x)\phi)=H_f(bx)L(\phi)</rh-m> (equivalently <rh-m>L(\varrho_f(x)\phi)=\varrho_f(bx)L(\phi)</rh-m>) for
+  all <rh-m>x\in\A_{E,f}^n</rh-m>, <rh-m>\phi\in\cW_f</rh-m>. Then <rh-m>b\in\A_{E,f}^\times</rh-m>,
+  <rh-d>L(\omega(1,g)\phi)=\frac{\sigma(\Delta_f(g))}{\Delta_f(g)}\,\omega(1,g)(L\phi)
+  \qquad(\forall\phi\in\cW_f,\ g\in G(\A_{E,f})),</rh-d>
+  and there exist <rh-m>c\in\C</rh-m> and <rh-m>z\in\U(1)(\A_{E,f})</rh-m> such that
+  <rh-m>L(\mathrm{vac})=c\,\omega(1,\underline{z}_n)\mathrm{vac}</rh-m> and
+  <rh-m>L(\mathrm{nm}_R(\Psi,\mathrm{vac}))=c\,\omega(1,\underline{z}_n)\mathrm{nm}_R(\sigma\circ\Psi,\mathrm{vac})</rh-m>
+  for every Schwartz–Bruhat function <rh-m>\Psi</rh-m> above <rh-m>R</rh-m> (where <rh-m>\underline{z}_n:=zI_n\in G(\A_{E,f})</rh-m>).</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:appB-cm-weil"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) (i) By class-group finiteness (order <rh-m>h_E</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appA-minkowski" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-minkowski" title="Proposition A.6: Minkowski class-number bound and congruence neatness">A.6</a>(a)),
+some <rh-m>y\in E^\times</rh-m> obeys <rh-m>x^{h_E}y_f^{-1}\in\Ohat_E^\times</rh-m>. Since <rh-m>\upsilon</rh-m> is trivial on
+<rh-m>E^\times</rh-m> and unramified on <rh-m>\Ohat_E^\times</rh-m>,
+<rh-m>\upsilon_f(x)^{h_E}=\upsilon_f(y_f)=\upsilon_\infty(y)^{-1}=\prod_{v\in\Phi}\Phi_v(\bar y)/|\Phi_v(y)|</rh-m>;
+the product formula on totally complex <rh-m>E</rh-m> gives
+<rh-m>|x|_f^{-h_E/2}=|y_f|_f^{-1/2}=|y|_\infty^{1/2}=\prod_{v\in\Phi}|\Phi_v(y)|</rh-m>. Multiplying yields
+<rh-m>\chi_{\mathrm{fin}}(x)^{h_E}=\prod_{v\in\Phi}\Phi_v(\bar y)</rh-m>, while <rh-m>|\upsilon_f(x)|=1</rh-m> gives
+<rh-m>|\chi_{\mathrm{fin}}(x)|=|x|_f^{-1/2}</rh-m>. Since <rh-m>x^{h_E}y_f^{-1}\in\Ohat_E^\times</rh-m>,
+<rh-m>|\iota(\Phi_v(\bar y))|_p=|y_{\iota\circ\bar v}|_p=|x_{\iota\circ\bar v}|_p^{h_E}</rh-m>, so taking
+positive <rh-m>h_E</rh-m>-th roots yields <rh-m>|\iota(\chi_{\mathrm{fin}}(x))|_p=\prod_{v\in\Phi}|x_{\iota\circ\bar v}|_p</rh-m>.
+(ii) By continuity of <rh-m>\mu</rh-m> on <rh-m>\U(1)(\Ohat_E)</rh-m> (and absence of nontrivial subgroups in
+<rh-m>\{z\in S^1:|z-1|&lt;1\}</rh-m>), <rh-m>\mu_f</rh-m> is trivial on an open subgroup <rh-m>U\le\U(1)(\Ohat_E)</rh-m>. Put
+<rh-m>U_E:=\{a\in\Ohat_E^\times:a/\bar a\in U\}</rh-m> (open in <rh-m>\Ohat_E^\times</rh-m>). By local Hilbert 90
+(<rh-m>y_w/\bar y_w=u_w</rh-m> finitely, taking <rh-m>(u_w,1)</rh-m> at split pairs and <rh-m>a_w+u_w\bar a_w\neq0</rh-m> at
+non-split <rh-m>w</rh-m>, units almost everywhere), <rh-m>y\mapsto(1_\infty,y/\bar y)</rh-m> surjects the finite
+ray-class group <rh-m>E^\times\backslash\A_{E,f}^\times/U_E</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appA-minkowski" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-minkowski" title="Proposition A.6: Minkowski class-number bound and congruence neatness">A.6</a>(a)) onto
+<rh-m>\U(1)(\A_E)/(\U(1)(E)\cdot(\U(1)(E_\infty)\times U))</rh-m>, of finite order <rh-m>m\ge1</rh-m>. Thus
+<rh-m>(1_\infty,u)^m=\gamma^{-1}(\gamma_\infty,b)</rh-m> (<rh-m>\gamma\in\U(1)(E)</rh-m>, <rh-m>b\in U\le\Ohat_E^\times</rh-m>),
+giving <rh-m>u^m\gamma_f=b\in\Ohat_E^\times</rh-m> and
+<rh-m>\mu(u)^m=\mu(\gamma^{-1})\mu_\infty(\gamma_\infty)\mu_f(b)=\prod_{\tau\in\Phi}\Phi_\tau(\gamma)^{w(\tau)}</rh-m>.
+As <rh-m>\gamma\bar\gamma=1</rh-m> in CM <rh-m>E</rh-m>, <rh-m>|\sigma(\Phi_\tau(\gamma))|=1</rh-m> (<rh-m>\forall\sigma\in\Aut(\C)</rh-m>),
+so <rh-m>|\sigma(\mu(u))|=1</rh-m>. From <rh-m>u^m\gamma_f\in\Ohat_E^\times</rh-m>,
+<rh-m>|\iota(\Phi_\tau(\gamma))|_p=|u_{\iota\circ\tau}|_p^{-m}</rh-m>, yielding
+<rh-m>|\iota(\mu(u))|_p=\prod_{\tau\in\Phi}|u_{\iota\circ\tau}|_p^{-w(\tau)}</rh-m>; by density of <rh-m>E</rh-m> in
+<rh-m>\A_{E,f}</rh-m>, <rh-m>(\bar u)_{\iota\circ\tau}=u_{\iota\circ\bar\tau}</rh-m>, so <rh-m>u\bar u=1</rh-m> gives
+<rh-m>|u_{\iota\circ\bar\tau}|_p=|u_{\iota\circ\tau}|_p^{-1}</rh-m>.</p>
+<p>(b) At <rh-m>n=0</rh-m>, <rh-m>\cW_f=\C\cdot\mathrm{vac}</rh-m>, <rh-m>L_0=L=L^\vee=\{0\}</rh-m>, <rh-m>|L^\vee/L|=1=m_0</rh-m>, <rh-m>x_0=0</rh-m>, and
+all claims are immediate; assume <rh-m>n\ge1</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(c), <rh-m>x\mapsto\theta_V(\varrho(x)\phi)</rh-m> is
+continuous on <rh-m>V(\A_E)</rh-m> with <rh-m>|\theta_V(\varrho(\gamma+x)\phi)|=|\theta_V(\varrho(x)\phi)|</rh-m>
+(<rh-m>\gamma\in V(E)</rh-m>), so <rh-m>|\theta_V(\varrho_\infty(w)\phi)|</rh-m> is uniformly bounded on <rh-m>\C^{\Phi\times n}</rh-m>
+(compact <rh-m>V(\A_E)/V(E)</rh-m>), while the <rh-m>\cS(V)</rh-m>-Bochner identity gives
+<rh-m>u\otimes\phi=\int_{\C^{\Phi\times n}}u(w)\varrho_\infty(w)\phi\,dw</rh-m> (<rh-m>u\in\cF(I_n)</rh-m>,
+<rh-m>dw=\pi^{-fn}\,dw_{\mathrm{Leb}}</rh-m>) and the vacuum projection
+<rh-m>\phi=\int_{\C^{\Phi\times n}}e^{-\|w\|^2/2}\varrho_\infty(w)\phi\,dw</rh-m>. Applying <rh-m>\varrho_\infty(z)</rh-m>
+via <rh-m>\varrho_\infty(z)\varrho_\infty(u)=e^{(u^*z-z^*u)/2}\varrho_\infty(z+u)</rh-m>, substituting <rh-m>w=z+u</rh-m>,
+multiplying by <rh-m>e^{\|z\|^2/2}</rh-m>, and pulling bounded <rh-m>\theta_V</rh-m> outside yields
+<rh-m>\Theta_\phi(z)=\int_{\C^{\Phi\times n}}e^{\sum_p z_p\bar w_p}e^{-\|w\|^2/2}\theta_V(\varrho_\infty(w)\phi)\,dw</rh-m>.
+Uniform boundedness of <rh-m>|\theta_V(\varrho_\infty(w)\phi)|</rh-m> gives dominated convergence, making
+<rh-m>\Theta_\phi</rh-m> entire and justifying differentiation at <rh-m>z=0</rh-m>:
+<rh-m>[z^\alpha](T_a\phi)=\frac{a^{|\alpha|}}{\alpha!}\theta_V(\int v_{z^\alpha}(w)\varrho_\infty(w)\phi\,dw)</rh-m>,
+and by linearity,
+<rh-m>\mathrm{jet}(Q,T_a\phi)=\theta_V(v_{Q(a\cdot)}\otimes\phi)=\int_{\C^{\Phi\times n}}Q(a\bar w)e^{-\|w\|^2/2}\theta_V(\varrho_\infty(w)\phi)\,dw</rh-m>.
+Injectivity of <rh-m>\phi\mapsto\Theta_\phi</rh-m> is Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(c).
+For <rh-m>\gamma\in E^n</rh-m> and <rh-m>r:=\mathrm{arch}_{\mathrm{Fock}}(\gamma)</rh-m>, the diagonal rational vector
+<rh-m>\gamma_{\A}=(\gamma_\infty,\gamma_f)=(\mathfrak{s}_\infty r,0)+(0,\alpha_E\mathrm{fin}(\gamma))</rh-m>
+(as <rh-m>\alpha_E\mathrm{fin}(\gamma)=\gamma_f</rh-m>) obeys
+<rh-m>\varrho(-\gamma_{\A})=\varrho_\infty(-r)H_f(-\mathrm{fin}(\gamma))</rh-m>; rational invariance of
+<rh-m>\theta_V</rh-m> yields
+<rh-m>\theta_V(\varrho_\infty(z)H_f(\mathrm{fin}(\gamma))\phi)=\theta_V(\varrho_\infty(-r)\varrho_\infty(z)\phi)=e^{(r^*z-z^*r)/2}\theta_V(\varrho_\infty(z-r)\phi)</rh-m>,
+so multiplying by <rh-m>e^{\|z\|^2/2}</rh-m> gives
+<rh-m>\Theta_{H_f(\mathrm{fin}(\gamma))\phi}(z)=e^{r^*z-\|r\|^2/2}\Theta_\phi(z-r)=(U_{-r}\Theta_\phi)(z)</rh-m>.</p>
+<p>Put <rh-m>t_\tau:=\operatorname{Im}\Phi_\tau(j_E)&gt;0</rh-m> (<rh-m>\Phi_\tau(j_E)=it_\tau</rh-m>,
+<rh-m>\Phi_{\bar\tau}(j_E)=-it_\tau</rh-m>). For <rh-m>\gamma,\eta\in E^n</rh-m> with
+<rh-m>u:=-\mathrm{arch}_{\mathrm{Fock}}(\gamma)</rh-m> and <rh-m>v:=-\mathrm{arch}_{\mathrm{Fock}}(\eta)</rh-m>,
+<rh-m>u^*v=2\pi\sum_\tau t_\tau\Phi_\tau(\gamma^*\eta)</rh-m> gives
+<rh-m>E_{\mathrm{std}}(u,v)=2\sum_\tau t_\tau\operatorname{Im}\Phi_\tau(\gamma^*\eta)=-\tr_{E/\Q}(j_E\gamma^*\eta)</rh-m>.
+As <rh-m>\mathrm{fin}(\gamma)\in\Ohat_E^n\iff\gamma\in I^n</rh-m> (<rh-m>I:=E\cap\alpha_E\Ohat_E</rh-m>),
+<rh-m>L_0=-\mathrm{arch}_{\mathrm{Fock}}(I^n)</rh-m> has full <rh-m>\Z</rh-m>-rank <rh-m>2D:=2fn</rh-m> in <rh-m>\C^{\Phi\times n}</rh-m>,
+and <rh-m>E_{\mathrm{std}}</rh-m> is <rh-m>\Q</rh-m>-valued on <rh-m>\Q L_0=-\mathrm{arch}_{\mathrm{Fock}}(E^n)</rh-m>, forcing
+<rh-m>L_0^\vee\subset\Q L_0</rh-m>. Thus <rh-m>-\mathrm{arch}_{\mathrm{Fock}}(\eta)\in L_0^\vee</rh-m> iff
+<rh-m>\tr_{E/\Q}(j_E\bar I\eta_k)\subset\Z</rh-m> (<rh-m>\forall k</rh-m>), iff
+<rh-m>\eta_k\in j_E^{-1}\mathfrak{D}_{E/\Q}^{-1}\bar I^{-1}</rh-m>; locally at every finite place <rh-m>w</rh-m>,
+<rh-m>\mathfrak{D}_{E/\Q,w}^{-1}=(j_E\alpha_E\bar\alpha_E)_w\cO_w</rh-m> and <rh-m>\bar I_w=(\bar\alpha_E)_w\cO_w</rh-m>
+give <rh-m>(j_E^{-1}\mathfrak{D}_{E/\Q}^{-1}\bar I^{-1})_w=\alpha_{E,w}\cO_w=I_w</rh-m>, so <rh-m>L_0^\vee=L_0</rh-m> is
+self-dual. For <rh-m>\delta\in\cO_E</rh-m> with <rh-m>\delta\bar\delta=N\ge1</rh-m>,
+<rh-m>E_{\mathrm{std}}(-\mathrm{arch}_{\mathrm{Fock}}(\bar\delta\gamma),-\mathrm{arch}_{\mathrm{Fock}}(\eta))=-\tr_{E/\Q}(j_E\gamma^*(\delta\eta))</rh-m>
+gives <rh-m>L^\vee=\delta^{-1}L_0=\{-\mathrm{arch}_{\mathrm{Fock}}(\eta):\delta\,\mathrm{fin}(\eta)\in\Ohat_E^n\}</rh-m>,
+<rh-m>NL^\vee=\bar\delta L_0=L</rh-m>, <rh-m>[L_0:L]=\prod_\tau|\Phi_\tau(\bar\delta)|^{2n}=N^{fn}</rh-m>, and
+<rh-m>|L^\vee/L|=|L_0/NL_0|=N^{2fn}</rh-m>. For every <rh-m>\eta\in E^n</rh-m> (<rh-m>u:=-\mathrm{arch}_{\mathrm{Fock}}(\eta)</rh-m>),
+<rh-m>\mathrm{fin}(\eta)=\alpha_E^{-1}\eta_f</rh-m> cancels <rh-m>\alpha_E\bar\alpha_E</rh-m> identically:
+<rh-d>\begin{aligned}\mathrm{sc}(\mathrm{fin}(\eta))
+&amp;=\psi_f\bigl(\tfrac12 c_0 j_E\alpha_E\bar\alpha_E(\alpha_E^{-1}\eta_f)^*(\alpha_E^{-1}\eta_f)\bigr)\\
+&amp;=\psi_f\bigl(\tfrac12 c_0 j_E\eta_f^*\eta_f\bigr)
+ =\psi_\infty\bigl(\tfrac12 c_0 j_E\eta^*\eta\bigr)^{-1}
+ =\exp\bigl(\pi i\tr_{E/\Q}(c_0 j_E\eta^*\eta)\bigr),\end{aligned}</rh-d>
+by global triviality of <rh-m>\psi_{\A}=\psi_\infty\psi_f</rh-m> on <rh-m>\frac12 c_0 j_E\eta^*\eta\in E</rh-m>
+(§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C1)). Since <rh-m>(bu)^*u</rh-m> is
+<rh-m>2\pi\sum_\tau t_\tau\Phi_\tau(c_0)\Phi_\tau(\eta^*\eta)</rh-m>,
+we get <rh-m>E_{\mathrm{std}}(bu,u)=-\tr_{E/\Q}(c_0 j_E\eta^*\eta)</rh-m> and hence
+<rh-m>\mathrm{sc}(\mathrm{fin}(\eta))^{-1}=\chi_{\mathrm{can}}(u)</rh-m>. On <rh-m>L_0</rh-m>,
+<rh-m>\varrho_f(\mathrm{fin}(\gamma))\mathrm{vac}=\mathrm{vac}</rh-m> gives
+<rh-m>H_f(\mathrm{fin}(\gamma))\mathrm{vac}=\mathrm{sc}(\mathrm{fin}(\gamma))^{-1}\mathrm{vac}</rh-m>
+and <rh-m>U_\lambda\Theta_{\mathrm{vac}}=\chi_{\mathrm{can}}(\lambda)\Theta_{\mathrm{vac}}</rh-m>, so
+<rh-m>0\neq\Theta_{\mathrm{vac}}\in\Theta(L_0,\chi_{\mathrm{can}})\subseteq\Theta(L,\chi_{\mathrm{can}})</rh-m>.
+Applying <rh-m>U_l U_m=e^{i\pi E_{\mathrm{std}}(l,m)}U_{l+m}</rh-m> to <rh-m>\Theta_{\mathrm{vac}}</rh-m> confirms the
+cocycle law <rh-m>\chi_{\mathrm{can}}(l+m)=\chi_{\mathrm{can}}(l)\chi_{\mathrm{can}}(m) e^{i\pi E_{\mathrm{std}}(m,l)}</rh-m>
+for <rh-m>l,m\in L_0</rh-m>.</p>
+<p>Pick a symplectic <rh-m>\Z</rh-m>-basis <rh-m>(e_1,\dots,e_D,f_1,\dots,f_D)</rh-m> of self-dual <rh-m>L_0</rh-m>
+(<rh-m>E_{\mathrm{std}}(e_j,f_k)=\delta_{jk}</rh-m>, <rh-m>E_{\mathrm{std}}(e_j,e_k)=E_{\mathrm{std}}(f_j,f_k)=0</rh-m>,
+splitting off <rh-m>\Z e_1\oplus\Z f_1</rh-m> inductively). On <rh-m>M_1:=\bigoplus_j\Z e_j</rh-m>, <rh-m>E_{\mathrm{std}}|_{M_1}=0</rh-m>
+forces <rh-m>\R M_1\cap i\R M_1=\{0\}</rh-m> (<rh-m>E_{\mathrm{std}}(v,iv)=\|v\|^2/\pi</rh-m>), so <rh-m>(e_j)</rh-m> is a <rh-m>\C</rh-m>-basis
+of <rh-m>\C^{\Phi\times n}</rh-m> with real symmetric <rh-m>A_{jk}:=e_j^*e_k</rh-m> and <rh-m>f_k=\sum_j\Omega_{jk}e_j</rh-m>
+satisfying <rh-m>\sum_l(\operatorname{Im}\Omega_{lk})A_{lj}=\pi E_{\mathrm{std}}(e_j,f_k)=\pi\delta_{jk}</rh-m>.
+Write <rh-m>\chi_{\mathrm{can}}(e_j)=e^{2\pi i\alpha_j}</rh-m> (<rh-m>\alpha_j\in\R</rh-m>), set
+<rh-m>q(z):=\frac12 w^{\mathsf T}Aw</rh-m> for <rh-m>z=\sum_j w_je_j</rh-m>, and for <rh-m>S\in\Theta(L_0,\chi_{\mathrm{can}})</rh-m>
+put <rh-m>g(w):=e^{-q(z)-2\pi i\alpha^{\mathsf T}w}S(z)</rh-m>. Then <rh-m>g</rh-m> is entire and <rh-m>\Z^D</rh-m>-periodic, with
+Fourier series <rh-m>g(w)=\sum_{m\in\Z^D}c_m e^{2\pi i m^{\mathsf T}w}</rh-m>. Shifting by <rh-m>f_k</rh-m> gives
+<rh-m>f_k^*z-(q(z+f_k)-q(z)-q(f_k))=-2i\sum_{l,j}(\operatorname{Im}\Omega_{lk})A_{lj}w_j=-2\pi iw_k</rh-m>,
+so <rh-m>g(w+\Omega e_k)=\kappa_k e^{-2\pi iw_k}g(w)</rh-m> (<rh-m>\kappa_k\in\C^\times</rh-m> independent of <rh-m>S</rh-m>);
+comparing coefficients gives <rh-m>\kappa_k c_{m+e_k}=e^{2\pi im^{\mathsf T}\Omega e_k}c_m</rh-m> (<rh-m>\forall m,k</rh-m>),
+fixing <rh-m>S</rh-m> from <rh-m>c_0</rh-m>. Hence <rh-m>\Theta(L_0,\chi_{\mathrm{can}})=\C\cdot\Theta_{\mathrm{vac}}</rh-m>.
+On <rh-m>\Theta(L,\chi_{\mathrm{can}})</rh-m>, <rh-m>\widetilde U_u:=\chi_{\mathrm{can}}(u)^{-1}U_u</rh-m> (<rh-m>u\in L_0</rh-m>)
+obeys <rh-m>\widetilde U_u\widetilde U_v=\widetilde U_{u+v}</rh-m> and fixes <rh-m>L</rh-m>, defining an action of
+<rh-m>H_0:=L_0/L</rh-m> (order <rh-m>N^{fn}</rh-m>) with <rh-m>1</rh-m>-eigenspace <rh-m>\Theta_1=\Theta(L_0,\chi_{\mathrm{can}})</rh-m>.
+For <rh-m>a\in L^\vee</rh-m> and <rh-m>u\in L_0</rh-m>,
+<rh-m>\widetilde U_u U_a=e^{2\pi i E_{\mathrm{std}}(u,a)}U_a\widetilde U_u</rh-m>, and self-duality of <rh-m>L_0</rh-m>
+makes <rh-m>L^\vee/L_0\xrightarrow{\sim}\widehat{H_0}</rh-m>, <rh-m>a\mapsto(u\mapsto e^{2\pi i E_{\mathrm{std}}(u,a)})</rh-m>.
+Thus <rh-m>U_a</rh-m> (<rh-m>a\in L^\vee/L_0</rh-m>) maps <rh-m>\Theta_1</rh-m> onto each <rh-m>H_0</rh-m>-eigenspace <rh-m>\Theta_{\psi_a}</rh-m>,
+yielding <rh-m>\dim_\C\Theta(L,\chi_{\mathrm{can}})=N^{fn}=\sqrt{[L^\vee:L]}</rh-m>, basis
+<rh-m>\{U_a\Theta_{\mathrm{vac}}:a\in L^\vee/L_0\}</rh-m>, and irreducibility under <rh-m>\{U_a:a\in L^\vee\}</rh-m>
+(any nonzero invariant subspace meets some <rh-m>\Theta_{\psi_b}</rh-m>, hence via <rh-m>U_{-b}</rh-m> contains
+<rh-m>\Theta_{\mathrm{vac}}</rh-m>). Lifting each <rh-m>a\in L^\vee/L</rh-m> to <rh-m>-\mathrm{arch}_{\mathrm{Fock}}(\gamma_a)</rh-m>
+(<rh-m>\gamma_a\in E^n</rh-m>, <rh-m>x_a:=\mathrm{fin}(\gamma_a)\in\delta^{-1}\Ohat_E^n</rh-m>, so
+<rh-m>U_a\Theta_{\mathrm{vac}}=\Theta_{H_f(x_a)\mathrm{vac}}</rh-m>) yields unique <rh-m>F\in\cW_f</rh-m> with
+<rh-m>\Theta_F=S</rh-m>. Finally, for <rh-m>f,g\in\Theta(L,\chi_{\mathrm{can}})</rh-m> and fixed <rh-m>z\in\C^{\Phi\times n}</rh-m>,
+<rh-m>Q_z(h):=\sum_{a\in L^\vee/L}(U_{-a}h)(z)\,U_a f</rh-m> is well-defined on <rh-m>L^\vee/L</rh-m>
+(<rh-m>E_{\mathrm{std}}(a,\lambda)\in\Z</rh-m>) and commutes with every <rh-m>U_t</rh-m> (<rh-m>t\in L^\vee</rh-m>; reindexing
+<rh-m>b=t+a</rh-m> via <rh-m>U_{-(t+a)}U_t=e^{i\pi E_{\mathrm{std}}(t,a)}U_{-a}</rh-m> and
+<rh-m>U_t U_a=e^{i\pi E_{\mathrm{std}}(t,a)}U_{t+a}</rh-m>). By Schur’s lemma, <rh-m>Q_z=c_z\cdot\mathrm{id}</rh-m>;
+taking traces (<rh-m>U_{-a}U_a=\mathrm{id}</rh-m>) gives <rh-m>c_z N^{fn}=\tr(Q_z)=N^{2fn}f(z)</rh-m>, whence
+<rh-m>m_0\sum_{a\in L^\vee/L}(U_{-a}g)(z)(U_a f)(w)=N^{2fn}f(z)g(w)</rh-m> (<rh-m>m_0:=N^{fn}</rh-m>). Taking
+<rh-m>f=\Theta_{\mathrm{vac}}</rh-m>, <rh-m>g=\Theta_F</rh-m>, and using injectivity of <rh-m>\phi\mapsto\Theta_\phi</rh-m> in <rh-m>w</rh-m>,
+then applying <rh-m>\ell\in\cW_f^*</rh-m> and using injectivity in <rh-m>z</rh-m>, yields
+<rh-m>\sum_{a\in L^\vee/L}m_0\ell(H_f(x_a)\mathrm{vac})H_f(-x_a)F=N^{2fn}\ell(F)\mathrm{vac}</rh-m>.</p>
+<p>(c) If <rh-m>n=0</rh-m> or <rh-m>S=\emptyset</rh-m>, density is trivial; assume <rh-m>n\ge1</rh-m>, <rh-m>S\neq\emptyset</rh-m>, and let
+<rh-m>J=J^*\in\GL_n(E)</rh-m> be the Gram matrix of <rh-m>V</rh-m>. For <rh-m>c\in\U(1)(E)</rh-m> (<rh-m>c\bar c=1</rh-m>) and <rh-m>A\in M_n(E)</rh-m>
+with <rh-m>Q:=N+\frac{c}{2}(A^*JA-J)</rh-m> invertible (<rh-m>N:=(cI-A^*)J</rh-m>, <rh-m>N^*=J(c^{-1}I-A)</rh-m>), set
+<rh-d>C_c(A):=A+(c^{-1}I-A)(I-Q^{-1}N)=c^{-1}I-J^{-1}N^*Q^{-1}N.</rh-d>
+Direct expansion gives <rh-m>c^{-1}Q+cQ^*=J-c^{-1}A^*J-cJA+A^*JA=(cI-A^*)J(c^{-1}I-A)=NJ^{-1}N^*</rh-m>, so
+<rh-d>C_c(A)^*JC_c(A)=J+N^*Q^{-*}\bigl(-cQ^*-c^{-1}Q+NJ^{-1}N^*\bigr)Q^{-1}N=J,</rh-d>
+placing <rh-m>C_c(A)\in G(E)</rh-m>. For <rh-m>g\in G</rh-m> (over <rh-m>E</rh-m> or <rh-m>E_v</rh-m>) with <rh-m>cI-g^*</rh-m> invertible, <rh-m>g^*Jg=J</rh-m> gives
+<rh-m>Q=N=(cI-g^*)J\in\GL_n</rh-m> and <rh-m>C_c(g)=g</rh-m>. Picking <rh-m>z\in E</rh-m> with <rh-m>z\neq\bar z</rh-m>, <rh-m>m+z\neq0</rh-m> (<rh-m>\forall m\in\Z</rh-m>)
+and the distinct elements <rh-m>c_m:=(m+\bar z)/(m+z)\in\U(1)(E)</rh-m> show <rh-m>\U(1)(E)</rh-m> is infinite. Given
+<rh-m>(g_v)_{v\in S}\in\prod_{v\in S}G(E_v)</rh-m> for finite <rh-m>S</rh-m> (finite or archimedean places of <rh-m>E^+</rh-m>), each
+<rh-m>E_v=E\otimes_{E^+}E^+_v</rh-m> is a field or <rh-m>E_w\times E_{\bar w}</rh-m> (with continuous involution swapping
+factors via <rh-m>\bar{\cdot}\colon E_w\xrightarrow{\sim}E_{\bar w}</rh-m>). Since <rh-m>E\hookrightarrow E_w</rh-m> is
+injective and <rh-m>(g_v^*)_w</rh-m> has <rh-m>\le n</rh-m> eigenvalues in each factor field, at most <rh-m>2n|S|</rh-m> choices of
+<rh-m>c\in\U(1)(E)</rh-m> fail <rh-m>cI-g_v^*\in\GL_n(E_v)</rh-m>; pick <rh-m>c</rh-m> avoiding all of them, so
+<rh-m>Q(g_v)=(cI-g_v^*)J\in\GL_n(E_v)</rh-m> (<rh-m>\forall v\in S</rh-m>). By weak approximation for <rh-m>E</rh-m> across the
+places above <rh-m>S</rh-m>, choose <rh-m>A\in M_n(E)</rh-m> approaching <rh-m>(g_v)_{v\in S}</rh-m> in <rh-m>\prod_{v\in S}M_n(E_v)</rh-m>:
+continuity of <rh-m>*</rh-m> and <rh-m>\det Q</rh-m> makes <rh-m>\det Q(A)\in E_v^\times</rh-m> (hence <rh-m>\neq0</rh-m> in <rh-m>E</rh-m>), so
+<rh-m>C_c(A)\in G(E)</rh-m> is defined and converges to <rh-m>(C_c(g_v))_{v\in S}=(g_v)_{v\in S}</rh-m>, proving density.
+For adelic off-<rh-m>S_f</rh-m> density, given <rh-m>g=(g_\infty,g_f)\in G(\A_E)</rh-m> and open <rh-m>U_\infty\times U_f\ni g</rh-m>,
+let <rh-m>S</rh-m> comprise <rh-m>\infty_{E^+}</rh-m> and all finite places of <rh-m>E^+</rh-m> below <rh-m>S_f':=S_f\cup\bar S_f</rh-m>,
+approximate <rh-m>(g_\infty,g_v)_{v\in S}</rh-m> by <rh-m>\gamma\in G(E)</rh-m>, and set <rh-m>h_v:=1</rh-m> for finite <rh-m>v\in S</rh-m> and
+<rh-m>h_v:=\gamma_v^{-1}g_v</rh-m> off <rh-m>S</rh-m>; then <rh-m>h\in G(\A_{E,f})</rh-m> is trivial on <rh-m>S_f'</rh-m> and
+<rh-m>\gamma(1_\infty,h)\in U_\infty\times U_f</rh-m>. Finally, for open compact <rh-m>K\le G(\A_{E,f})</rh-m>, finite
+<rh-m>\Sigma</rh-m>, and any open neighbourhood <rh-m>U_\Sigma=\prod_{v\mid\Sigma}U_v</rh-m> of <rh-m>1</rh-m> (e.g. <rh-m>U_v=G(E_v)\cap\GL_n(\cO_{E,v})</rh-m>), approximating <rh-m>g_v^{-1}\in U_v g_v^{-1}</rh-m> (<rh-m>v\mid\Sigma</rh-m>) by
+<rh-m>\gamma\in G(E)</rh-m> yields <rh-m>\gamma g\in G(E)gK</rh-m> with <rh-m>(\gamma g)_v\in U_v</rh-m> (<rh-m>\forall v\mid\Sigma</rh-m>).</p>
+<p>(d) Since <rh-m>\mathrm{sc}(x)=\psi_0(\frac12 c_0 x^*x)</rh-m>, <rh-m>\sigma(\psi_0(t))=\psi_0(b\bar b t)</rh-m> gives
+<rh-m>\sigma(\mathrm{sc}(x))=\mathrm{sc}(bx)</rh-m>, making <rh-m>L(H_f(x)\phi)=H_f(bx)L(\phi)</rh-m> equivalent to
+<rh-m>L(\varrho_f(x)\phi)=\varrho_f(bx)L(\phi)</rh-m>. Fix any finite place <rh-m>w</rh-m> of <rh-m>E</rh-m> (split or non-split,
+including <rh-m>w\mid2</rh-m>). Since <rh-m>\psi_{0,w}</rh-m> has conductor <rh-m>\cO_{E,w}</rh-m>
+(§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C1)) and <rh-m>\sigma\in\Aut(\C)</rh-m> is injective with <rh-m>\sigma(1)=1</rh-m>,
+every <rh-m>y\in E_w</rh-m> satisfies <rh-m>y\in\cO_{E,w}\iff\psi_{0,w}(yx)=1</rh-m> (<rh-m>\forall x\in\cO_{E,w}</rh-m>)
+<rh-m>\iff\psi_{0,w}((b\bar b)_w yx)=1</rh-m> (<rh-m>\forall x\in\cO_{E,w}</rh-m>)<rh-m>\iff(b\bar b)_w y\in\cO_{E,w}</rh-m>.
+Testing <rh-m>y=1</rh-m> and <rh-m>y=\varpi_w^{-1}</rh-m> yields <rh-m>\ord_w(b\bar b)=0</rh-m>, i.e. <rh-m>(b\bar b)_w\in\cO_{E,w}^\times</rh-m>
+(<rh-m>|(b\bar b)_w|_w=1</rh-m>) at every finite <rh-m>w</rh-m>, so <rh-m>b\bar b\in\Ohat_{E^+}^\times\subset\Ohat_E^\times</rh-m>.
+Hence <rh-m>b^{-1}:=\bar b(b\bar b)^{-1}\in\A_{E,f}</rh-m> obeys <rh-m>bb^{-1}=1</rh-m>, giving <rh-m>b\in\A_{E,f}^\times</rh-m>
+(at non-split <rh-m>w=\bar w</rh-m>, <rh-m>2\ord_w(b_w)=0</rh-m> gives <rh-m>b_w\in\cO_{E,w}^\times</rh-m>; at split <rh-m>w\neq\bar w</rh-m>,
+<rh-m>b_w\in E_w^\times</rh-m> with <rh-m>\ord_w(b_w)+\ord_{\bar w}(b_{\bar w})=0</rh-m>, and <rh-m>b_w\in\cO_{E,w}^\times</rh-m>
+for almost all <rh-m>w</rh-m> since <rh-m>b,\bar b\in\A_{E,f}</rh-m>). As <rh-m>E/E^+</rh-m> is stably unramified,
+Proposition <a class="rhm-ref" data-ref="prop:appA-witt" href="/riemann-hypothesis/reader/a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln#prop-appA-witt" title="Proposition A.11: Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1">A.11</a>(a) (including <rh-m>w\mid2</rh-m>) yields <rh-m>a_0\in\Ohat_E^\times</rh-m>
+with <rh-m>a_0\bar a_0=b\bar b</rh-m>. Using <rh-m>R\cap\bar R=\emptyset</rh-m>, define <rh-m>a\in\Ohat_E^\times</rh-m> by <rh-m>a_w:=1</rh-m>
+(<rh-m>w\in R</rh-m>), <rh-m>a_w:=(b\bar b)_w</rh-m> (<rh-m>w\in\bar R</rh-m>), and <rh-m>a_w:=a_{0,w}</rh-m> (<rh-m>w\notin R\cup\bar R</rh-m>); then
+<rh-m>a\bar a=b\bar b</rh-m> and <rh-m>z:=ba^{-1}\in\U(1)(\A_{E,f})</rh-m>.</p>
+<p>At <rh-m>n=0</rh-m>, <rh-m>\cW_f=\C\cdot\mathrm{vac}</rh-m>, <rh-m>G=\{1\}</rh-m>, <rh-m>\Delta_f(1)=1</rh-m>, and all claims hold with <rh-m>L(\mathrm{vac})=c\,\mathrm{vac}</rh-m> and <rh-m>\underline{z}_0=1</rh-m>; assume <rh-m>n\ge1</rh-m>. For <rh-m>g\in G(\A_{E,f})</rh-m> and <rh-m>y\in\Ohat_E^n</rh-m>, since <rh-m>a^{-1}y\in\Ohat_E^n</rh-m> fixes <rh-m>\mathrm{vac}</rh-m>,
+applying <rh-m>L</rh-m> to <rh-m>\omega(1,g)\varrho_f(a^{-1}y)\mathrm{vac}=\varrho_f(ga^{-1}y)\omega(1,g)\mathrm{vac}</rh-m>
+shows that <rh-m>L(\omega(1,g)\mathrm{vac})</rh-m> is fixed by <rh-m>\varrho_f(\underline{z}_n gy)</rh-m>. Thus
+<rh-m>f':=\omega(1,(\underline{z}_n g)^{-1}) L(\omega(1,g)\mathrm{vac})\in\cW_f</rh-m> is fixed by
+<rh-m>\varrho_f(\Ohat_E^n)</rh-m> and <rh-m>\pr_\infty</rh-m>, hence <rh-m>f'=\pr_\infty\pr_{\mathrm{all}}f'=\langle\mathrm{vac},f'\rangle\mathrm{vac}</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(c)), giving <rh-m>c(g)\in\C</rh-m> with
+<rh-m>L(\omega(1,g)\mathrm{vac})=c(g)\,\omega(1,\underline{z}_n g)\mathrm{vac}</rh-m>. Put <rh-m>c:=c(1)</rh-m>, so
+<rh-m>L(\mathrm{vac})=c\,\omega(1,\underline{z}_n)\mathrm{vac}</rh-m>. On spanning translates
+<rh-m>\varrho_f(x)\mathrm{vac}</rh-m>, unitarity of <rh-m>\omega(1,\underline{z}_n)</rh-m>, <rh-m>a\in\Ohat_E^\times</rh-m>, and
+<rh-m>\langle\mathrm{vac},\varrho_f(u)\mathrm{vac}\rangle=\mathbf{1}_{\Ohat_E^n}(u)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-period-vanishing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-period-vanishing" title="Proposition B.9: Unitary complex-theta period vanishing and Fock/Weil identities">B.9</a>(c)) give
+<rh-m>\langle\omega(1,\underline{z}_n)\mathrm{vac},L(\varrho_f(x)\mathrm{vac})\rangle
+=c\langle\mathrm{vac},\varrho_f(ax)\mathrm{vac}\rangle=c\,\mathbf{1}_{\Ohat_E^n}(x)
+=c\,\sigma(\langle\mathrm{vac},\varrho_f(x)\mathrm{vac}\rangle)</rh-m>, hence
+<rh-m>\langle\omega(1,\underline{z}_n)\mathrm{vac},L(\phi)\rangle=c\,\sigma(\langle\mathrm{vac},\phi\rangle)</rh-m>
+(<rh-m>\forall\phi\in\cW_f</rh-m>). Evaluating at <rh-m>\phi=\omega(1,g)\mathrm{vac}</rh-m> via
+<rh-m>\langle\mathrm{vac},\omega(1,g)\mathrm{vac}\rangle=\overline{\Delta_f(g)}^{-1}\neq0</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(a)(v)) and
+<rh-m>|\Delta_f(g)|^2=[\Ohat_E^n:\Ohat_E^n\cap g^{-1}\Ohat_E^n]\in\Z_{\ge1}</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(d), part (a)(i), so
+<rh-m>\sigma(\Delta_f(g))\sigma(\overline{\Delta_f(g)})=\Delta_f(g)\overline{\Delta_f(g)}</rh-m>) yields
+<rh-m>c(g)\overline{\Delta_f(g)}^{-1}=c\,\sigma(\overline{\Delta_f(g)}^{-1})</rh-m>, hence
+<rh-m>c(g)=c\,\sigma(\Delta_f(g))/\Delta_f(g)</rh-m> and
+<rh-m>L(\omega(1,g)\mathrm{vac})=(\sigma(\Delta_f(g))/\Delta_f(g))\,\omega(1,g)(L\mathrm{vac})</rh-m>
+(central <rh-m>\underline{z}_n</rh-m>). On spanning translates <rh-m>\varrho_f(x)\mathrm{vac}</rh-m>,
+<rh-d>\begin{aligned}L(\omega(1,g)\varrho_f(x)\mathrm{vac})
+&amp;=\varrho_f(bgx)L(\omega(1,g)\mathrm{vac})\\
+&amp;=\frac{\sigma(\Delta_f(g))}{\Delta_f(g)}\,\omega(1,g)\bigl(\varrho_f(bx)L\mathrm{vac}\bigr)
+ =\frac{\sigma(\Delta_f(g))}{\Delta_f(g)}\,\omega(1,g)L(\varrho_f(x)\mathrm{vac}).\end{aligned}</rh-d>
+Finally, any Schwartz–Bruhat <rh-m>\Psi</rh-m> above <rh-m>R</rh-m> expands as
+<rh-m>\Psi=\sum_y d_y\,\varrho_R^{\mathrm{Sch}}(y)\mathbf{1}_{I_R(n)}</rh-m> (<rh-m>y</rh-m> supported on <rh-m>R\cup\bar R</rh-m>,
+<rh-m>(\varrho_R^{\mathrm{Sch}}(y)\mathbf{1}_{I_R(n)})(x)=\psi_0(\frac12 y^{\mathsf H}\mathbf{1}_R(2x+y))\mathbf{1}_{I_R(n)}(x+y)</rh-m>)
+with <rh-m>\mathrm{nm}_R(\Psi,\mathrm{vac})=\sum_y d_y\,H_f(y)\mathrm{vac}</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(c), unmodified <rh-m>H_f</rh-m>). Since <rh-m>a_w=1</rh-m> and
+<rh-m>(\bar a)_w=\overline{a_{\bar w}}=(b\bar b)_w</rh-m> on <rh-m>R</rh-m>, we have
+<rh-m>\mathbf{1}_{I_R(n)}(x+ay)=\mathbf{1}_{I_R(n)}(x+y)</rh-m> and
+<rh-m>(ay)^{\mathsf H}\mathbf{1}_R(2x+ay)=(b\bar b)\,y^{\mathsf H}\mathbf{1}_R(2x+y)</rh-m>, so
+<rh-m>\sigma\circ(\varrho_R^{\mathrm{Sch}}(y)\mathbf{1}_{I_R(n)})=\varrho_R^{\mathrm{Sch}}(ay)\mathbf{1}_{I_R(n)}</rh-m>.
+Applying <rh-m>L</rh-m> via <rh-m>L(H_f(y)\mathrm{vac})=H_f(zay)c\,\omega(1,\underline{z}_n)\mathrm{vac}=c\,\omega(1,\underline{z}_n)H_f(ay)\mathrm{vac}</rh-m>
+gives <rh-m>L(\mathrm{nm}_R(\Psi,\mathrm{vac}))=\sum_y\sigma(d_y)c\,\omega(1,\underline{z}_n)H_f(ay)\mathrm{vac}
+=c\,\omega(1,\underline{z}_n)\mathrm{nm}_R(\sigma\circ\Psi,\mathrm{vac})</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

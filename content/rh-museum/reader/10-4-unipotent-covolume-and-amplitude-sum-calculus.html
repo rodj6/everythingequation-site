@@ -1,0 +1,101 @@
+<div class="rhm-statement rhm-theorem" id="thm-fill-covol" data-label="thm:fill-covol"><p class="rhm-statement-head"><strong>Theorem 10.13</strong> <span class="rhm-statement-title">(Unipotent covolume)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified and <rh-m>S</rh-m> an admissible filling datum. For every <rh-m>c\in\mathrm{Cl}</rh-m> and
+<rh-m>y\in G_\infty</rh-m>, <rh-m>\int_{\sU_\infty}\beta_c(uy)\,d\mu_{\sU_\infty}(u)=\nu</rh-m> (where
+<rh-m>\mu_{\sU_\infty}=\bigotimes_v\mu_{\sU}</rh-m>).</p></div></div><div class="rhm-proof" data-proves="thm:fill-covol"><p class="rhm-proof-head"><em>Proof.</em></p><p>Let <rh-m>\Gamma:=i_\infty(\sU_c(g))\le\sU_\infty</rh-m>. By the free-entry Haar pushforward <a class="rhm-lib" data-ref="lib:B21.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-3" title="(B21.3): Classical">(B21.3)</a>,
+the free-entry map <rh-m>\Phi_{\mathrm{free}}</rh-m> sending <rh-m>u\in\sU_\infty</rh-m> to <rh-m>(u_{v,e_a,j})_{a&lt;\varrho,\,j\in\mathcal{E}_a}</rh-m>
+and <rh-m>(\mathrm{Im}\,u_{v,e_a,e_a^*})_{a&lt;\varrho}</rh-m> (where <rh-m>\mathcal{E}_a</rh-m> is the set of free column
+indices in row <rh-m>e_a</rh-m>, of size <rh-m>d_a:=2(\varrho-1-a)+k+1</rh-m>, <rh-m>\sum_{a&lt;\varrho}d_a=d_{\mathrm{unip}}</rh-m>)
+is injective and pushes <rh-m>\mu_{\sU_\infty}</rh-m> to Lebesgue measure on
+<rh-m>\prod_{a&lt;\varrho}\C^{\mathcal{E}_a\times\mathrm{Inf}(E)}\times\prod_{a&lt;\varrho}\R^{\mathrm{Inf}(E)}</rh-m>.
+Since <rh-m>B_c=\diag(1_\varrho,M_c,1_\varrho)</rh-m> with <rh-m>\mathrm{ind}(\det M_c)=\mathrm{ind}(\bar p_N)^{-1}=N^{-f}</rh-m>
+and <rh-m>V_\varrho\subset\mathcal{E}_a</rh-m>, each <rh-m>m_a:=((B_c)_{\mathcal{E}_a,\mathcal{E}_a})^{\mathsf{T}}</rh-m>
+has <rh-m>\mathrm{ind}(\det m_a)=N^{-f}</rh-m>.</p>
+<p>Apply the two adelic fundamental-domain constructions <a class="rhm-lib" data-ref="lib:B20.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-5" title="(B20.5): New">(B20.5)</a> for each <rh-m>a&lt;\varrho</rh-m>:
+(1) With <rh-m>t_{a,j,v}:=g\,s_v(j)/s_v(e_a)</rh-m>, a measurable strict fundamental domain
+<rh-m>F_a\subset\C^{\mathcal{E}_a\times\mathrm{Inf}(E)}</rh-m> for
+<rh-m>L_a=\{(t_{a,j,v}\Phi_v(x_j))_{j,v}:x\in E^{\mathcal{E}_a},\,m_ax_f\in\Ohat_E^{\mathcal{E}_a}\}</rh-m>
+has <rh-m>\Vol(F_a)=\frac{\prod_{v,j}|t_{a,j,v}|^2}{\mathrm{ind}(\det m_a)\Vol(\Ohat_E)^{d_a}}
+=\frac{g^{2fd_a}}{\Vol(\Ohat_E)^{d_a}}\prod_v l_{v,a}^{-d_a}</rh-m> (as paired <rh-m>e_b,e_b^*</rh-m> satisfy
+<rh-m>s_v(e_b)s_v(e_b^*)=1</rh-m>, <rh-m>X_0</rh-m> contributes <rh-m>g^{2k}/l_{v,a}^k</rh-m>, and <rh-m>z</rh-m> contributes <rh-m>g^2/(Nl_{v,a})</rh-m>,
+cancelling <rh-m>N^{-f}</rh-m> against <rh-m>\mathrm{ind}(\det m_a)^{-1}=N^f</rh-m>).
+(2) With <rh-m>t'_{a,v}:=g/l_{v,a}</rh-m>, a strict fundamental domain <rh-m>F'_a\subset\R^{\mathrm{Inf}(E)}</rh-m> for
+<rh-m>L'_a=\{(t'_{a,v}\mathrm{Im}\,\Phi_v(s))_v:s\in\cO_E,\,\bar s=-s\}</rh-m> has
+<rh-m>\Vol(F'_a)=|D_E|^{1/4}\prod_v(g/l_{v,a})</rh-m>.</p>
+<p>Assign degree <rh-m>2(\varrho-1-a)</rh-m> to block <rh-m>a</rh-m> of <rh-m>\mathcal{E}_a</rh-m> and <rh-m>2(\varrho-1-a)+1</rh-m> to
+<rh-m>\mathrm{Im}\,u_{e_a,e_a^*}</rh-m>. Both hypotheses of the graded box-domain lemma <a class="rhm-lib" data-ref="lib:B20.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-5" title="(B20.5): New">(B20.5)</a> hold:
+Lemma <a class="rhm-ref" data-ref="lem:fill-eichler-unip" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#lem-fill-eichler-unip" title="Lemma 10.11: Eichler elements in U_c(g) and colouring/integral packing">10.11</a>(b) gives surjectivity onto <rh-m>L_a,L'_a</rh-m> without altering coordinates
+of degree <rh-m>&lt;d_0</rh-m>; and if <rh-m>\gamma\in\sU_c(g)</rh-m> has trivial coordinates of degree <rh-m>&lt;d_0</rh-m>, then
+block triangularity and unitarity make <rh-m>(x-1)(\gamma_\infty-1)</rh-m> vanish in degree <rh-m>d_0</rh-m> (additivity)
+while <rh-m>g^{-1}(\gamma-1)_{e_a,\cdot}B_c\in\Ohat_E^{I_{\mathfrak{s}}}</rh-m> puts the degree-<rh-m>d_0</rh-m>
+coordinate in <rh-m>L_a</rh-m> (or <rh-m>L'_a</rh-m> at <rh-m>e_a^*</rh-m>, since vanishing of lower-degree entries of <rh-m>\gamma</rh-m>
+and unitarity force <rh-m>(\gamma_\infty)_{e_a,e_a^*}</rh-m> to be purely imaginary and
+<rh-m>g^{-1}\gamma_{e_a,e_a^*}\in\cO_E</rh-m> skew, so <rh-m>\mathrm{Im}((x\gamma_\infty)_{e_a,e_a^*})</rh-m> shifts by
+<rh-m>\mathrm{Im}((\gamma_\infty)_{e_a,e_a^*})\in L'_a</rh-m>). Hence
+<rh-m>\mathcal{D}^{-1}</rh-m> (with <rh-m>\mathcal{D}:=\Phi_{\mathrm{free}}^{-1}(\prod_a F_a\times\prod_a F'_a)</rh-m>)
+is a measurable strict left fundamental domain for <rh-m>\Gamma</rh-m> in <rh-m>\sU_\infty</rh-m>. By Tonelli and
+Theorem <a class="rhm-ref" data-ref="thm:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-box" title="Theorem 10.12: Existence of box partitions and frame packing">10.12</a>(a),
+<rh-d>\int_{\sU_\infty}\beta_c(uy)\,du
+=\mu_{\sU_\infty}(\mathcal{D})
+=\prod_{a=0}^{\varrho-1}\Vol(F_a)\Vol(F'_a)
+=\frac{(g^{2d_{\mathrm{unip}}+\varrho}/N^k)^f}{\Vol(\Ohat_E)^{d_{\mathrm{unip}}}}
+  \frac{|D_E|^{\varrho/4}}{P_{\mathrm{sc}}}=\nu</rh-d>
+using <rh-m>d_a+1=k+2(\varrho-a)</rh-m> and <rh-m>\prod_v l_{v,\varrho}^k=N^{-kf}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-fill-amps" data-label="prop:fill-amps"><p class="rhm-statement-head"><strong>Proposition 10.14</strong> <span class="rhm-statement-title">(Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified, <rh-m>S</rh-m> an admissible filling datum, and <rh-m>\sigma\in\{\mathrm{full},\mathrm{cut}\}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Unipotent equivariance and unfolding:</em> For <rh-m>u\in\sU_c(g)</rh-m>, <rh-m>W^\sigma(u_\infty y)=W^\sigma(y)</rh-m>.
+  For <rh-m>u,u'\in\sU(E)</rh-m> and <rh-m>\gamma\in G(E)</rh-m>,
+  <rh-m>K^\sigma_{u\gamma(u')^{-1}}(u_\infty y)=\chi_{\sU}(i_f(u))^{-1}\chi_{\sU}(i_f(u'))K^\sigma_\gamma(y)</rh-m>.
+  For measurable left <rh-m>\sU</rh-m>-invariant <rh-m>w_v\colon G_1\to[0,\infty]</rh-m>,
+  <rh-m>\int_{G_\infty}\beta_c(y)\prod_v w_v(y_v)\,dy=\nu\prod_v\int_{\sU\backslash G_1}w_v\,d\bar\mu</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Convergence and cut-off error:</em> For <rh-m>T\subset G(E)</rh-m>, <rh-m>c\in\mathrm{Cl}</rh-m>,
+  <rh-m>s\in\sG_{\mathrm r}</rh-m>, put <rh-m>X(d):=T\cap\cT(c,s,d)</rh-m>. Then:
+  (i) for each <rh-m>c'\in\mathrm{Cl}</rh-m>, there is <rh-m>M&lt;\infty</rh-m> with
+  <rh-m>\sum_{\gamma\in X(c')}\beta_{c'}(\gamma_\infty^{-1}y)\prod_v\|W_v^\sigma((\gamma_\infty^{-1}y)_v)\|_2\le M</rh-m>
+  for all <rh-m>y</rh-m>, and <rh-m>\sum_{\gamma\in X(c')}\mathrm{amp}_+^\sigma(c,c',\gamma)&lt;\infty</rh-m>;
+  (ii) <rh-m>\sum_{d\in\mathrm{Cl}}\sum_{\gamma\in X(d)}\int_{G_\infty}\beta_c(y)\beta_d(\gamma_\infty^{-1}y)\|K_\gamma^\sigma(y)-K_\gamma^{\mathrm{cut}}(y)\|_2\,dy\le\nu/(2b^{k^3f})</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Change of weight:</em> If <rh-m>T</rh-m> is stable and <rh-m>\varphi\colon G(E)\times G_\infty\to[0,\infty]</rh-m>
+  is measurable in <rh-m>y</rh-m> with <rh-m>\sum_{(u,u')\in\sU_c(g)\times\sU_{c'}(g)}\varphi(u\gamma(u')^{-1},u_\infty y)=1</rh-m>
+  for <rh-m>\gamma\in X(c')</rh-m>, then <rh-m>\varphi(\gamma,y)_{\R}K_\gamma^\sigma(y)</rh-m> is integrable,
+  <rh-m>\sum_{\gamma\in X(c')}\int_{G_\infty}\varphi(\gamma,y)_{\R}K_\gamma^\sigma(y)\,dy=A_T^\sigma(c,s,c')</rh-m>,
+  and <rh-m>\sum_{\gamma\in X(c')}\int_{G_\infty}\varphi(\gamma,y)\|K_\gamma^\sigma(y)-K_\gamma^{\mathrm{cut}}(y)\|_2\,dy\le\nu/(2b^{k^3f})</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Bessel moves and non-agreeing vanishing:</em> If <rh-m>T</rh-m> is stable,
+  <rh-m>\sigma_0\in\mathsf{S}(E)\cap\cT(c,t,c_1)</rh-m>, <rh-m>\sigma'_0\in\mathsf{S}(E)\cap\cT(c',t',c'_1)</rh-m> preserve
+  <rh-m>T</rh-m> under <rh-m>\gamma\mapsto\sigma_0\gamma(\sigma'_0)^{-1}</rh-m>, and continuous linear <rh-m>L</rh-m> satisfies
+  <rh-m>K^\sigma_{\sigma_0\gamma(\sigma'_0)^{-1}}((\sigma_0)_\infty y)=L(K_\gamma^\sigma(y))</rh-m>, then
+  <rh-m>A_T^\sigma(c,ts(t')^{-1},c')=L(A_T^\sigma(c_1,s,c'_1))</rh-m>. In particular, for <rh-m>u,u'\in K\cap\sU(\Af)</rh-m>,
+  <rh-m>A_T^\sigma(c,\mathrm{red}(u)\,s\,\mathrm{red}(u')^{-1},c')=\chi_{\sU}(u)^{-1}\chi_{\sU}(u')\,A_T^\sigma(c,s,c')</rh-m>,
+  so <rh-m>A_T^\sigma(c,s,c')=0</rh-m> unless <rh-m>s</rh-m> agrees.</p></div></li><li><span class="rhm-item-label">(e)</span> <div class="rhm-item-body"><p><em>Identity term:</em> <rh-m>A_{\mathsf{S}(E)}^{\mathrm{full}}(c,1,c')_{i,j}=\delta_{c,c'}\delta_{i,j}\,\nu</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-amps"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Follows from Propositions <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(b) and <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(a) (giving
+<rh-m>\chi_{\sU}(i_f(u))=1</rh-m> on <rh-m>\sU_c(g)</rh-m>), and unfolding <rh-m>dg=d\mu_{\sU}\,d\bar\mu</rh-m> via
+Theorem <a class="rhm-ref" data-ref="thm:fill-covol" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#thm-fill-covol" title="Theorem 10.13: Unipotent covolume">10.13</a>.</p>
+<p>(b) Let <rh-m>(A_v,m_v)</rh-m> be the cut-pair majorant of <rh-m>B_v</rh-m> (§<a class="rhm-ref" data-ref="sub:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian" title="Frame norms, open-cell double-coset section, and Jacobian">9.1</a>): left <rh-m>\sU</rh-m>-invariant,
+<rh-m>\mathbf{1}_{W_v^{\mathrm{full}}\ne W_v^{\mathrm{cut}}}b^{3r^3f}\|W_v^\tau\|_2\le A_v</rh-m>,
+<rh-m>\|W_v^\tau\|_2\le A_v</rh-m>, <rh-m>A_v(z)\le m_v\{h:R(zh)\le b^{6n+2}\}</rh-m>, and
+<rh-m>m_v(G_1)\int_{\sU\backslash G_1}A_v\,d\bar\mu\le b^{2r^3}|I_{B_v}|</rh-m>. Set
+<rh-m>Q(z)=\{h\in G_\infty:\forall v,\,R(z_vh_v)\le b^{6n+2}\}</rh-m> and <rh-m>m=\bigotimes_v m_v</rh-m>. For each
+<rh-m>d,\gamma\in X(d),h\in Q(\gamma_\infty^{-1}y)</rh-m>, Theorem <a class="rhm-ref" data-ref="thm:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-box" title="Theorem 10.12: Existence of box partitions and frame packing">10.12</a>(a) gives
+<rh-m>u\in\sU_d(g)</rh-m> with <rh-m>(\gamma u^{-1})_\infty^{-1}(yh)\in\mathcal{P}_{\mathrm{box}}</rh-m>; applying
+Theorem <a class="rhm-ref" data-ref="thm:fill-box" href="/riemann-hypothesis/reader/10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing#thm-fill-box" title="Theorem 10.12: Existence of box partitions and frame packing">10.12</a>(b) with <rh-m>V=\top</rh-m> (<rh-m>\dim_\R V=2fnr</rh-m>), <rh-m>x=1</rh-m> gives
+<rh-m>\sum_{d,\gamma}\mathbf{1}_{Q(\gamma_\infty^{-1}y)}(h)\beta_d(\gamma_\infty^{-1}y)\le b^{12fn^3r}</rh-m>.
+Integrating over <rh-m>m</rh-m> via Tonelli and using <rh-m>\prod_v A_v(z_v)\le m(Q(z))</rh-m> yields
+<span class="rhm-anchor" id="eq-fill-maj"></span><rh-d>\tag{10.5}
+\sum_{d\in\mathrm{Cl}}\sum_{\gamma\in X(d)}\beta_d(\gamma_\infty^{-1}y)\prod_v A_v((\gamma_\infty^{-1}y)_v)
+\le b^{12fn^3r}\prod_v m_v(G_1)&lt;\infty.</rh-d>
+Multiplying <a class="rhm-ref" data-ref="eq:fill-maj" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#eq-fill-maj" title="(10.5)">(10.5)</a> by <rh-m>\beta_c(y)\prod_v A_v(y_v)</rh-m> and integrating via (a) gives
+<span class="rhm-anchor" id="eq-fill-majint"></span><rh-d>\tag{10.6}
+\sum_{d,\gamma}\int_{G_\infty}\beta_c(y)\beta_d(\gamma_\infty^{-1}y)
+  \Big(\prod_v A_v(y_v)\Big)\Big(\prod_v A_v((\gamma_\infty^{-1}y)_v)\Big)\,dy
+\le \nu\,b^{12fn^3r+2fr^3}|\mathcal{C}_B|.</rh-d>
+Since <rh-m>\|W_v^\sigma\|\le A_v</rh-m>, <a class="rhm-ref" data-ref="eq:fill-maj" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#eq-fill-maj" title="(10.5)">(10.5)</a>–<a class="rhm-ref" data-ref="eq:fill-majint" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#eq-fill-majint" title="(10.6)">(10.6)</a> give (i). Where
+<rh-m>K_\gamma^\sigma(y)\ne K_\gamma^{\mathrm{cut}}(y)</rh-m>, some place has <rh-m>W_v^{\mathrm{full}}\ne W_v^{\mathrm{cut}}</rh-m>
+at <rh-m>y_v</rh-m> or <rh-m>(\gamma_\infty^{-1}y)_v</rh-m>, giving
+<rh-m>\|K_\gamma^\sigma(y)-K_\gamma^{\mathrm{cut}}(y)\|_2\le 2b^{-3r^3f}(\prod_v A_v(y_v))(\prod_v A_v((\gamma_\infty^{-1}y)_v))</rh-m>;
+integrating via <a class="rhm-ref" data-ref="eq:fill-majint" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#eq-fill-majint" title="(10.6)">(10.6)</a> with <rh-m>|\mathcal{C}_B|\le b^{2kf}</rh-m> (A5) and
+<rh-m>1000(2\varrho+2)^9\le k\le f</rh-m> yields <rh-m>2b^{-3r^3f+12fn^3r+2fr^3+2kf}\le\frac12 b^{-k^3f}</rh-m>, proving (ii).</p>
+<p>(c) The measure-preserving action of <rh-m>\Delta=\sU_c(g)\times\sU_{c'}(g)</rh-m> on <rh-m>X(c')\times G_\infty</rh-m>
+fixes <rh-m>K_\gamma^\sigma(y)</rh-m> by (a), and both <rh-m>\beta_c(y)\beta_{c'}(\gamma_\infty^{-1}y)</rh-m> and
+<rh-m>\varphi(\gamma,y)</rh-m> are cutoffs for <rh-m>\Delta</rh-m>. Cutoff independence of orbit-measure integration
+<a class="rhm-lib" data-ref="lib:B21.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-2" title="(B21.2): Classical">(B21.2)</a> and Fubini yield (c).</p>
+<p>(d) Apply (c) with <rh-m>\varphi(\gamma,y)=\beta_c((\sigma_0)_\infty y)\beta_{c'}((\sigma'_0\gamma^{-1})_\infty y)</rh-m>
+(using <rh-m>\sigma_0\sU_{c_1}(g)\sigma_0^{-1}=\sU_c(g)</rh-m>), substitute <rh-m>\gamma\mapsto\sigma_0\gamma(\sigma'_0)^{-1}</rh-m>,
+<rh-m>y\mapsto(\sigma_0)_\infty^{-1}y</rh-m>, and pull <rh-m>L</rh-m> out of the convergent Bochner integrals. For
+<rh-m>u,u'\in K\cap\sU(\Af)</rh-m>, approximate rationally by Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(a) and apply
+(a); non-agreeing vanishing follows immediately.</p>
+<p>(e) By Proposition <a class="rhm-ref" data-ref="prop:fill-near" href="/riemann-hypothesis/reader/10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma#prop-fill-near" title="Proposition 10.8: Strong approximation, freeness, and near-term frame bounds">10.8</a>(b), <rh-m>\mathsf{S}(E)\cap\cT(c,1,c')</rh-m> is empty for <rh-m>c\ne c'</rh-m>
+and equals <rh-m>\sU_c(g)</rh-m> for <rh-m>c=c'</rh-m>. Applying (c) with <rh-m>\varphi(\gamma,y)=\mathbf{1}_{\gamma=1}\beta_c(y)</rh-m>
+leaves <rh-m>A_{\mathsf{S}(E)}^{\mathrm{full}}(c,1,c)_{i,j}=\int_{G_\infty}\beta_c(y)_{\R}W_i^{\mathrm{full}}(y)\overline{W_j^{\mathrm{full}}(y)}\,dy
+=\nu\prod_v\langle W_{v,i_v}^{\mathrm{full}},W_{v,j_v}^{\mathrm{full}}\rangle_{L^2(\bar\mu)}=\delta_{i,j}\nu</rh-m>
+by Theorem <a class="rhm-ref" data-ref="thm:fill-covol" href="/riemann-hypothesis/reader/10-4-unipotent-covolume-and-amplitude-sum-calculus#thm-fill-covol" title="Theorem 10.13: Unipotent covolume">10.13</a> (noting <rh-m>\int\beta_c(uy)\,du=\nu&lt;\infty\implies\beta_c&lt;\infty</rh-m> a.e.)
+and Proposition <a class="rhm-ref" data-ref="prop:rp-cell" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-cell" title="Proposition 9.3: Chart Jacobian, perturbation, and orthonormality">9.3</a>(c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

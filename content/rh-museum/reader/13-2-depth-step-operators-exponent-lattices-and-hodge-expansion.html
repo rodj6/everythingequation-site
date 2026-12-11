@@ -1,0 +1,183 @@
+<p>Throughout §<a class="rhm-ref" data-ref="sub:lift-explat" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion" title="Depth-step operators, exponent lattices, and Hodge expansion">13.2</a>, fix a Kummer chart <rh-m>k</rh-m>, coefficient ring <rh-m>O</rh-m>, and jump lattice
+<rh-m>L</rh-m> over <rh-m>(k,O)</rh-m> (writing <rh-m>U:=U_L</rh-m> and dropping <rh-m>L</rh-m> when clear).</p><div class="rhm-statement rhm-definition" id="def-lift-explat" data-label="def:lift-explat"><p class="rhm-statement-head"><strong>Definition 13.3</strong> <span class="rhm-statement-title">(Step cost, exponent lattices, and standard exponents)</span></p><div class="rhm-statement-body"><p>(a) The <em>cost</em> of <rh-m>n\in\Z</rh-m> at <rh-m>E_a</rh-m> is <rh-m>\mathrm{cost}(a,n):=v_p(n)+d+3a\in\N</rh-m> (<rh-m>v_p(0):=0</rh-m>);
+if <rh-m>k</rh-m> is unramified and (<rh-m>p\mid n\implies n=0</rh-m>), then <rh-m>\mathrm{cost}(a,n)\le 3a</rh-m>.
+(b) For <rh-m>i\in\mathcal{I}</rh-m> and <rh-m>c\colon\N\times\Z\to\Z</rh-m>, the <rh-m>A_{\inf}</rh-m>-submodule of
+<em>exponents <rh-m>c</rh-m> at <rh-m>i</rh-m></em> is
+<rh-d>\mathcal{E}_i(L,c):=\big\{x\in\mathcal{M}_{\mathrm{loc}}\cap\cW_i(L):
+  \forall a\in\N,\,\forall u\in U(\sigma^{-a}i),\,\forall\mu\in\cF_{\sigma^{-a}i}^u(L),\;
+  \mu^{(a)}(x)\in\mathrm{Fil}^{c(a,u)}B_{\mathrm{dR}}\big\}.</rh-d>
+For <rh-m>l\in\N</rh-m>, <rh-m>n\in\Z</rh-m>, and <rh-m>\tilde o\colon\Z\to\Z</rh-m> (or constant <rh-m>t\in\Z</rh-m>), define
+<rh-m>\mathrm{std}_l(a,u):=0</rh-m> (<rh-m>a&lt;l</rh-m>) and <rh-m>-u</rh-m> (<rh-m>a\ge l</rh-m>);
+<rh-m>\mathrm{std}_l[\tilde o](a,u):=\mathrm{std}_l(a,u)+\mathbf{1}_{a=0}\tilde o(u)</rh-m>
+(so <rh-m>\mathrm{std}_0[t](a,u)=t\mathbf{1}_{a=0}-u</rh-m>);
+<rh-m>\mathrm{fr}_l(n,c)(a,u):=n</rh-m> (<rh-m>a&lt;l</rh-m>) and <rh-m>c(a-l,u)</rh-m> (<rh-m>a\ge l</rh-m>); and
+<rh-m>\mathrm{imp}(\mathrm{lo},\mathrm{hi})(a,u):=\min(\mathrm{hi}(a,u),\,\mathbf{1}_{\mathrm{lo}(a,u)&gt;0}\mathrm{hi}(a,u))</rh-m>.
+(c) Set <rh-m>\mathcal{N}_i^{(l)}(L):=\mathcal{N}(L)\cap\mathcal{E}_i(L,\mathrm{std}_l)</rh-m>
+(<rh-m>\cS</rh-m>-module); for any <rh-m>A_{\inf}</rh-m>-submodule <rh-m>Q\le\cW(L)</rh-m>, put <rh-m>Q_{\mathcal{N}}:=\mathcal{N}\cap Q</rh-m>
+and <rh-m>\mathrm{Inv}(Q):=\{x\in\cW(L):\forall g\in\Gamma',\;gx-x\in Q\}</rh-m>.</p></div></div><div class="rhm-statement rhm-proposition" id="prop-lift-depthsteps" data-label="prop:lift-depthsteps"><p class="rhm-statement-head"><strong>Proposition 13.4</strong> <span class="rhm-statement-title">(Galois depth steps at <rh-m>E_a</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>a\in\N</rh-m>.
+(a) <em>Nonzero step:</em> For every <rh-m>n\in\Z\smallsetminus\{0\}</rh-m>, there exist <rh-m>g\in\Gamma'</rh-m>,
+<rh-m>\omega\in A_{\inf}^\times</rh-m>, and <rh-m>\upsilon,X\in A_{\inf}</rh-m> with <rh-m>gE_a=\omega E_a</rh-m>,
+<rh-m>E_a\mid(gs-s)</rh-m> (<rh-m>\forall s\in\cS</rh-m>), <rh-m>E_a\mid(\upsilon X-p^{\mathrm{cost}(a,n)})</rh-m>, and
+<rh-m>z\tau X=\omega^n-1</rh-m>.
+(b) <em>Zero step:</em> There exist <rh-m>t_1,\dots,t_{p^{\mathrm{cost}(a,0)}}\in\Gamma'</rh-m> with
+<rh-m>E_a\mid(g-1)\sum_l t_l s</rh-m> in <rh-m>A_{\inf}</rh-m> (<rh-m>\forall g\in\Gamma',s\in\cS</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:lift-depthsteps"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Pick <rh-m>g\in\Gamma'</rh-m> with <rh-m>gz=[\varepsilon]^{p^a}z</rh-m>; then <rh-m>gE=\omega_0 E</rh-m>
+(<rh-m>\omega_0\in A_{\inf}^\times</rh-m>) <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>, and <rh-m>z\tau E\mid(\omega_0-1)E\Rightarrow z\tau\mid(\omega_0-1)</rh-m>.
+Set <rh-m>\omega:=\varphi^a(\omega_0)\in A_{\inf}^\times</rh-m>, so <rh-m>gE_a=\omega E_a</rh-m>. Since
+<rh-m>\varphi^{-a}(gz-z)=\mu\varphi^{-a}(z)\in(\xi)</rh-m>, we have <rh-m>E_a\mid(gs-s)</rh-m> (<rh-m>\forall s\in\cS</rh-m>)
+<a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>. As <rh-m>z\tau\mid\varphi^a(z\tau)</rh-m> and <rh-m>(\omega_0-1)\mid(\omega_0^n-1)</rh-m>, applying
+<rh-m>\varphi^a</rh-m> yields <rh-m>X\in A_{\inf}</rh-m> with <rh-m>z\tau X=\omega^n-1</rh-m>.</p>
+<p>By surjectivity of <rh-m>\theta</rh-m>, finding <rh-m>\upsilon\in A_{\inf}</rh-m> with <rh-m>E_a\mid(\upsilon X-p^{\mathrm{cost}(a,n)})</rh-m>
+reduces to <rh-m>\theta(\varphi^{-a}X)\mid p^{\mathrm{cost}(a,n)}</rh-m> in <rh-m>\cO_{\Cp}</rh-m> (set
+<rh-m>\upsilon:=\varphi^a(\upsilon_0)</rh-m>), or equivalently (as <rh-m>\theta(\varphi^{-a}(z\tau))\ne0</rh-m>)
+<rh-m>\theta(\omega_0^n-1)\mid p^{\mathrm{cost}(a,n)}\theta(\varphi^{-a}(z\tau))</rh-m>. Writing
+<rh-m>\omega_0-1=z\tau r_0</rh-m>, <rh-m>(1+\theta(\tau))^p=1</rh-m> gives <rh-m>p\theta(\tau)\mid\theta(\tau)^p</rh-m>, hence
+<rh-m>p\theta(\omega_0-1)\theta(z)\mid\theta(\omega_0-1)^p</rh-m>, and lifting the exponent <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>
+yields <rh-m>\theta(\omega_0^n-1)\mid p^{v_p(n)}\theta(\omega_0-1)</rh-m>. Next, pick <rh-m>F\in\Lambda[X]</rh-m> with
+<rh-m>F(z)=EG</rh-m> (<rh-m>G\in\cS</rh-m>) and <rh-m>\theta(F'(z))\mid p^d</rh-m> <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>. Expanding
+<rh-m>F(gz)=F(z)+F'(z)(gz-z)+(gz-z)^2 r</rh-m> with <rh-m>gz-z=z\mu\sum_{j&lt;p^a}[\varepsilon]^j</rh-m> and <rh-m>\mu=uE\tau</rh-m>
+(<rh-m>u\in A_{\inf}^\times</rh-m>), cancelling <rh-m>E</rh-m>, and applying <rh-m>\theta</rh-m> yields
+<rh-m>\theta(\omega_0-1)\theta(G)=\theta(u)\theta(z\tau)p^a\theta(F'(z))</rh-m>. Thus
+<rh-m>\theta(\omega_0^n-1)\mid p^{v_p(n)+d+a}\theta(z\tau)</rh-m>; this settles <rh-m>a=0</rh-m>, while for <rh-m>a\ge1</rh-m>,
+<rh-m>\theta(z),\theta(\tau)\mid p</rh-m> give <rh-m>\theta(z\tau)\mid p^2\mid p^{2a}\theta(\varphi^{-a}(z\tau))</rh-m>.</p>
+<p>(b) For <rh-m>0\le l&lt;p^{\mathrm{cost}(a,0)}</rh-m>, pick <rh-m>t_l\in\Gamma'</rh-m> with <rh-m>t_l z=[\varepsilon]^l z</rh-m>. For
+<rh-m>s\in\cS</rh-m>, Weierstrass division <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a> gives <rh-m>s\equiv\sum_{m&lt;p^a e}w_m z^m\pmod{E_a}</rh-m>
+(<rh-m>w_m\in\Lambda</rh-m>, <rh-m>\Gamma'</rh-m>-fixed). Under <rh-m>\theta\circ\varphi^{-a}</rh-m>, <rh-m>t_l z^m</rh-m> goes to
+<rh-m>\zeta_{p^a}^{lm}\theta(\varphi^{-a}z^m)</rh-m> (<rh-m>\zeta_{p^a}:=\theta(\varphi^{-a}[\varepsilon])</rh-m>
+primitive) and <rh-m>g\in\Gamma'</rh-m> scales <rh-m>z^m</rh-m> by a power of <rh-m>\zeta_{p^a}^m</rh-m>. For <rh-m>p^a\mid m</rh-m>,
+<rh-m>\theta(\varphi^{-a}z^m)=\theta(z)^{m/p^a}</rh-m> is <rh-m>\Gamma'</rh-m>-fixed; for <rh-m>p^a\nmid m</rh-m>,
+<rh-m>\zeta_{p^a}^m\ne1</rh-m> has order dividing <rh-m>p^{\mathrm{cost}(a,0)}</rh-m> (<rh-m>a\le d+3a</rh-m>), so
+<rh-m>\sum_l\zeta_{p^a}^{lm}=0</rh-m>. Hence <rh-m>\theta(\varphi^{-a}((g-1)\sum_l t_l s))=0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-lift-explat-props" data-label="prop:lift-explat-props"><p class="rhm-statement-head"><strong>Proposition 13.5</strong> <span class="rhm-statement-title">(Properties of exponent lattices and the <rh-m>\cS</rh-m>-linear retraction)</span></p><div class="rhm-statement-body"><p>Let <rh-m>F\colon L\to L'</rh-m> be a <rh-m>\Gamma</rh-m>-equivariant <rh-m>O</rh-m>-linear map with extension <rh-m>F_W</rh-m>,
+<rh-m>i\in\mathcal{I}</rh-m>, <rh-m>c,c'\colon\N\times\Z\to\Z</rh-m>, <rh-m>a,b,l\in\N</rh-m>, <rh-m>m\in\Z</rh-m>, and <rh-m>g\in\Gamma'</rh-m>.
+(a) <em>Functoriality, saturation, scaling:</em> <rh-m>F_W</rh-m> preserves <rh-m>\mathcal{M}_{\mathrm{loc}}</rh-m>,
+<rh-m>\mathcal{N}</rh-m>, and (if <rh-m>U_{L'}\le U_L</rh-m>) <rh-m>\mathcal{E}_i(\cdot,c)</rh-m>. Both <rh-m>\mathcal{M}_{\mathrm{loc}}</rh-m>
+and <rh-m>\mathcal{N}</rh-m> are <rh-m>E_a^m</rh-m>-invariant, and <rh-m>\mathcal{M}_{\mathrm{loc}}</rh-m> is <rh-m>\Gamma'</rh-m>-invariant. If <rh-m>r\in A_{\inf}</rh-m> has <rh-m>E_a\nmid r</rh-m>
+(<rh-m>\forall a</rh-m>) and <rh-m>x\in\mathcal{M}_{\mathrm{loc}}</rh-m>, then <rh-m>rx\in\mathcal{E}_i(c)\implies x\in\mathcal{E}_i(c)</rh-m>.
+If <rh-m>c'(a,u)\le c(a,u)+m\mathbf{1}_{b=a}</rh-m> (<rh-m>\forall a,u\in U(\sigma^{-a}i)</rh-m>), then
+<rh-m>E_b^m\mathcal{E}_i(c)\subset\mathcal{E}_i(c')</rh-m>. Also <rh-m>(g-1)\mathcal{E}_i(c)\subset\mathcal{E}_i(c)</rh-m>.
+(b) <em><rh-m>z\tau</rh-m>-divisibility:</em> For <rh-m>x\in\mathcal{N}</rh-m>, <rh-m>(z\tau)^{-1}(gx-x)\in\mathcal{M}_{\mathrm{loc}}</rh-m>;
+if <rh-m>gx-x\in\mathcal{E}_i(c)</rh-m>, then <rh-m>(z\tau)^{-1}(gx-x)\in\mathcal{E}_i(c)</rh-m>.
+(c) <em>Frobenius, generation, value fields, retraction:</em> <rh-m>\varphi^l\mathcal{N}\subset\mathcal{N}</rh-m>,
+<rh-m>A_{\inf}\mathcal{N}=\mathcal{M}_{\mathrm{loc}}</rh-m>, and <rh-m>\mu^{(a)}(x)\in\mathcal{K}_a</rh-m>
+(<rh-m>\mu\in\cF(L),x\in\mathcal{N}</rh-m>). There is an <rh-m>\cS</rh-m>-linear retraction
+<rh-m>\Pi_0\colon\mathcal{M}_{\mathrm{loc}}\to\mathcal{N}</rh-m> with <rh-m>\Pi_0(rx)=\lambda_0(r)x</rh-m>
+(<rh-m>r\in A_{\inf},x\in\mathcal{N}</rh-m>), <rh-m>\Pi_0|_{\mathcal{N}}=\mathrm{id}</rh-m>, commuting with <rh-m>F_W</rh-m>.
+(d) <em>Downward jump induction:</em> If <rh-m>x\in\mathcal{E}_i(c)</rh-m>, <rh-m>\mu\in\cF_{\sigma^{-a}i}^u(L)</rh-m>,
+and <rh-m>W\le B_{\mathrm{dR}}</rh-m> is a <rh-m>B_{\mathrm{dR}}^+</rh-m>-submodule containing <rh-m>\mathrm{Fil}^{c(a,v)}B_{\mathrm{dR}}</rh-m>
+for all <rh-m>v\in U(\sigma^{-a}i)</rh-m> with <rh-m>v\le u</rh-m>, then <rh-m>\mu^{(a)}(x)\in W</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:lift-explat-props"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Functoriality and <rh-m>\Gamma'</rh-m>-invariance of <rh-m>\mathcal{M}_{\mathrm{loc}}</rh-m> follow from
+<rh-m>\Gamma'</rh-m>-invariance of <rh-m>\mathcal{M}</rh-m> and <rh-m>gE_a\sim E_a</rh-m> <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a>; <rh-m>E_a^m</rh-m>-invariance
+of <rh-m>\mathcal{M}_{\mathrm{loc}}</rh-m> is immediate from saturation, and <rh-m>E_a^m</rh-m>-invariance of
+<rh-m>\mathcal{N}=(\mathcal{M}_{\mathrm{loc}})_{\mathcal{K}_0}</rh-m> follows from
+<rh-m>\phi_0^{-1}(E_a)\in\phi_0^{-1}(\cS)\smallsetminus\{0\}\subset\mathcal{K}_0^\times</rh-m>
+<a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>. Saturation and
+<rh-m>E_b^m</rh-m>-scaling follow from the de Rham filtration laws <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>
+(<rh-m>E_a\nmid r\Rightarrow\phi_a^{-1}(r)\in(B_{\mathrm{dR}}^+)^\times</rh-m>,
+<rh-m>\phi_a^{-1}(E_a)^m\in\mathrm{Fil}^m B_{\mathrm{dR}}</rh-m>, <rh-m>E_a\nmid E_b</rh-m> for <rh-m>a\ne b</rh-m>), and <rh-m>g-1</rh-m>
+from <rh-m>\mu^{(a)}(gx-x)=(g-1)\mu^{(a)}(x)</rh-m>.</p>
+<p>(b) Induct on <rh-m>\mathcal{M}_{\mathrm{loc}}=\mathrm{sat}_{\langle E_a\rangle}(\mathcal{M})</rh-m> for
+<rh-m>x\in\mathcal{N}</rh-m>. If <rh-m>x\in\mathcal{N}_0</rh-m>, the frame divisibility criterion <a class="rhm-lib" data-ref="lib:B34.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-2" title="(B34.2): New">(B34.2)</a> applies
+to <rh-m>z\tau</rh-m>: for <rh-m>\mu\in\cF_{\mathrm{cris}}(L)</rh-m>, <rh-m>E^h\mu(x)\in\cS_B</rh-m> gives
+<rh-m>E^{2h}(g-1)\mu(x)\in B^+(z\tau)</rh-m>, so <rh-m>(z\tau)^{-1}(gx-x)\in\mathcal{M}</rh-m>. For <rh-m>E_a y\in\mathcal{N}</rh-m>,
+write <rh-m>gE_a-E_a=z\tau E_a c</rh-m>; then <rh-m>E_a(z\tau)^{-1}(gy-y)=(z\tau)^{-1}(g(E_a y)-E_a y)-cE_a(gy)\in\mathcal{M}_{\mathrm{loc}}</rh-m>.
+Saturation in (a) (<rh-m>E_a\nmid z\tau</rh-m>) finishes (b).</p>
+<p>(c) For <rh-m>\varphi^l\mathcal{N}\subset\mathcal{N}</rh-m>, induct on <rh-m>l</rh-m>: <rh-m>l=1</rh-m> uses <rh-m>E^h\varphi\mathcal{N}_0\subset\mathcal{N}_0</rh-m>
+and <rh-m>\varphi(E_a y)=E_{a+1}\varphi y</rh-m>; likewise <rh-m>A_{\inf}\mathcal{N}_0=\mathcal{M}</rh-m> gives
+<rh-m>A_{\inf}\mathcal{N}=\mathcal{M}_{\mathrm{loc}}</rh-m>. For <rh-m>\mu^{(a)}(x)\in\mathcal{K}_a</rh-m> (<rh-m>x\in\mathcal{N}</rh-m>), pick
+<rh-m>r\in A_{\inf}\smallsetminus\{0\}</rh-m> with <rh-m>r\varphi^{-a}x\in A_{\inf}Y</rh-m> (using <rh-m>\varphi^{-a}(A_{\inf})=A_{\inf}</rh-m>); then
+<rh-m>\tau^h r\varphi^{-a}x\in\mathcal{M}\subset A_{\inf}\mathcal{N}</rh-m>, so writing
+<rh-m>\tau^h r\varphi^{-a}x=\sum_j t_j v_j</rh-m> (<rh-m>t_j\in A_{\inf},v_j\in\mathcal{N}</rh-m>) and applying <rh-m>\varphi^a</rh-m> gives
+the <rh-m>A_{\inf}</rh-m>-linear relation <rh-m>-\varphi^a(\tau^h r)x+\sum_j\varphi^a(t_j)\varphi^a(v_j)=0</rh-m>, whose
+vectors <rh-m>x</rh-m> and <rh-m>\varphi^a(v_j)</rh-m> all lie in <rh-m>\mathcal{N}\subset\cW_{\mathrm{fr}}(L)_{\mathcal{K}_0}</rh-m>
+(by <rh-m>\varphi^a\mathcal{N}\subset\mathcal{N}</rh-m> above). Since <rh-m>\varphi^a(\tau^h r)\ne0</rh-m>, some basis
+coordinate <rh-m>\lambda_\iota</rh-m> satisfies <rh-m>s_0:=\lambda_\iota(\varphi^a(\tau^h r))\ne0</rh-m>; relation
+preservation (Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(c)(1a), <a class="rhm-lib" data-ref="lib:B34.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-2" title="(B34.2): New">(B34.2)</a>) applied directly to
+<rh-m>x,\varphi^a(v_j)\in\cW_{\mathrm{fr}}(L)_{\mathcal{K}_0}</rh-m> yields
+<rh-m>s_0 x=\sum_j\lambda_\iota(\varphi^a(t_j))\varphi^a(v_j)</rh-m>, and applying <rh-m>\mu^{(a)}</rh-m> puts
+<rh-m>\mu^{(a)}(x)=\phi_a^{-1}(s_0)^{-1}\sum_j\phi_a^{-1}(\lambda_\iota(\varphi^a(t_j)))\mu(v_j)\in\mathcal{K}_a</rh-m>.
+Similarly, applying relation preservation at <rh-m>\lambda_0</rh-m> to elements of
+<rh-m>\mathcal{N}\subset\cW_{\mathrm{fr}}(L)_{\mathcal{K}_0}</rh-m> shows
+<rh-m>\ker(A_{\inf}\otimes_{\cS}\mathcal{N}\twoheadrightarrow\mathcal{M}_{\mathrm{loc}})</rh-m> is
+killed by <rh-m>\sum_j r_j\otimes v_j\mapsto\sum_j\lambda_0(r_j)v_j</rh-m>, defining <rh-m>\Pi_0</rh-m> (which commutes
+with <rh-m>F_W</rh-m> since <rh-m>F_W</rh-m> is <rh-m>A_{\inf}</rh-m>-linear and preserves <rh-m>\mathcal{N}</rh-m>).</p>
+<p>(d) If <rh-m>\mu^{(a)}(x)\notin W</rh-m>, downward induction on <rh-m>v\le u</rh-m> (a type-<rh-m>v</rh-m> form has type <rh-m>v-1</rh-m>
+when <rh-m>v</rh-m> is not a jump <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>, while <rh-m>v\in U(\sigma^{-a}i)</rh-m> gives
+<rh-m>\mu^{(a)}(x)\in\mathrm{Fil}^{c(a,v)}B_{\mathrm{dR}}\le W</rh-m>) yields <rh-m>\mu\in\cF_{\sigma^{-a}i}^v(L)</rh-m>
+for all <rh-m>v\le u</rh-m>. Taking <rh-m>r\ne0</rh-m> with <rh-m>rx\in A_{\inf}Y</rh-m> gives
+<rh-m>\mu^{(a)}(rx)\in\bigcap_{m\ge0}\mathrm{Fil}^m B_{\mathrm{dR}}=\{0\}</rh-m>, contradicting
+<rh-m>\phi_a^{-1}(r)\ne0</rh-m> and <rh-m>\mu^{(a)}(x)\ne0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-lift-hodge-exp" data-label="prop:lift-hodge-exp"><p class="rhm-statement-head"><strong>Proposition 13.6</strong> <span class="rhm-statement-title">(Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity)</span></p><div class="rhm-statement-body"><p>Let <rh-m>A,C</rh-m> be jump lattices over <rh-m>(k,O)</rh-m>, <rh-m>i\in\mathcal{I}</rh-m>, <rh-m>a,l\in\N</rh-m>, <rh-m>n\in\Z</rh-m>, and
+<rh-m>c,c',c''\colon\N\times\Z\to\Z</rh-m>.
+(a) <em>Exponent improvement:</em>
+<rh-m>\mathcal{E}_i(\mathrm{lo})\cap\mathrm{Inv}(\mathcal{E}_i(\mathrm{hi}))\subset\mathcal{E}_i(\mathrm{imp}(\mathrm{lo},\mathrm{hi}))</rh-m>.
+(b) <em>One-step deepening:</em> There exist <rh-m>m\in\N</rh-m>, <rh-m>t_1,\dots,t_m\in\Gamma'</rh-m>, and
+<rh-m>\upsilon\in A_{\inf}</rh-m> such that for all <rh-m>x\in\mathcal{N}</rh-m> and <rh-m>\mu\in\cF(L)</rh-m>,
+<rh-m>\mu^{(a)}(x)\in K'+\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m> implies
+<rh-d>\mu^{(a)}\!\Big(p^{\mathrm{cost}(a,n)}x+\sum_{j=1}^m\upsilon(z\tau)^{-1}(t_j x-x)\Big)
+  \in K'+\mathrm{Fil}^{n+1}B_{\mathrm{dR}}.</rh-d>
+(c) <em>Hodge-basis criterion:</em> For <rh-m>x\in\cW_{\mathrm{fr}}(L)</rh-m> and <rh-m>\mu\in\cW(L)^*</rh-m>,
+<rh-m>\mu(x)\in\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m> if <rh-m>D(\mu)\nu(x)\in\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m> for
+all <rh-m>\kappa\in\Z</rh-m>, <rh-m>\nu\in\cF_i^\kappa(L)</rh-m>, and <rh-m>\Gamma'</rh-m>-equivariant <rh-m>B_{\mathrm{dR}}</rh-m>-linear
+<rh-m>D\colon\cW(L)^*\to B_{\mathrm{dR}}</rh-m> with <rh-m>(\forall t,\,\mu'(1\otimes t)\in\mathrm{Fil}^m B_{\mathrm{dR}})\implies D(\mu')\in\mathrm{Fil}^{m+\kappa}B_{\mathrm{dR}}</rh-m>.
+(d) <em>Retraction, Frobenius shift, standard exponents:</em> <rh-m>\Pi_0</rh-m> preserves <rh-m>\mathcal{E}_i(c)</rh-m>;
+<rh-m>\varphi^l\mathcal{E}_{\sigma^{-l}i}(c)\subset\mathcal{E}_i(\mathrm{fr}_l(0,c))</rh-m>; and
+<rh-m>x\in\mathcal{E}_i(\mathrm{std}_l)\iff x\in\varphi^l\mathcal{M}\cap\cW_i(L)</rh-m>, whence
+<rh-m>\pi_i((\varphi^l\mathcal{M})_{\mathcal{K}_0})\subset\mathcal{N}_i^{(l)}(L)</rh-m>.
+(e) <em>Bilinear additivity:</em> For <rh-m>\Gamma</rh-m>-equivariant <rh-m>O</rh-m>-bilinear <rh-m>b\colon A\times L\to C</rh-m>,
+if <rh-m>y\in\mathcal{E}_i(A,c')</rh-m>, <rh-m>x\in\mathcal{E}_i(L,c)</rh-m>, and <rh-m>c''(a,v)\le c(a,u')+c'(a,u)</rh-m> for all
+<rh-m>a\in\N</rh-m> and jumps <rh-m>u\in U_A(\sigma^{-a}i)</rh-m>, <rh-m>u'\in U_L(\sigma^{-a}i)</rh-m>, <rh-m>v\in U_C(\sigma^{-a}i)</rh-m>
+with <rh-m>u+u'\le v</rh-m>, then <rh-m>b_W(y,x)\in\mathcal{E}_i(C,c'')</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:lift-hodge-exp"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) For <rh-m>a</rh-m>, <rh-m>u\in U(\sigma^{-a}i)</rh-m>, <rh-m>\mu\in\cF_{\sigma^{-a}i}^u(L)</rh-m>,
+<rh-m>(g-1)\mu^{(a)}(x)\in\mathrm{Fil}^{\mathrm{hi}(a,u)}B_{\mathrm{dR}}</rh-m> (<rh-m>\forall g\in\Gamma'</rh-m>).
+Tate–Sen splitting <a class="rhm-lib" data-ref="lib:B34.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-4" title="(B34.4): Classical">(B34.4)</a> gives <rh-m>\gamma\in K'\subset B_{\mathrm{dR}}^+</rh-m> with
+<rh-m>\mu^{(a)}(x)-\gamma\in\mathrm{Fil}^{\mathrm{hi}(a,u)}B_{\mathrm{dR}}</rh-m>. If
+<rh-m>\mathrm{lo}(a,u),\mathrm{hi}(a,u)&gt;0</rh-m>, then <rh-m>\gamma\in\mathrm{Fil}^1 B_{\mathrm{dR}}\Rightarrow\gamma=0</rh-m>;
+otherwise <rh-m>\gamma\in\mathrm{Fil}^{\min(\mathrm{hi}(a,u),0)}B_{\mathrm{dR}}</rh-m>.</p>
+<p>(b) Put <rh-m>k_0:=\mathrm{cost}(a,n)</rh-m>. For <rh-m>n\ne0</rh-m>, take <rh-m>(t,\omega,\upsilon,X)</rh-m> from
+Proposition <a class="rhm-ref" data-ref="prop:lift-depthsteps" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-depthsteps" title="Proposition 13.4: Galois depth steps at E_a">13.4</a>(a) (<rh-m>m=1,t_1=t</rh-m>, multiplier <rh-m>-\upsilon</rh-m>). Given
+<rh-m>\mu^{(a)}(x)-c_0\in\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m> (<rh-m>c_0\in K'</rh-m>),
+<rh-m>y_0:=\phi_a^{-1}(E_a)^{-n}(\mu^{(a)}(x)-c_0)\in\mathcal{K}_a\cap B_{\mathrm{dR}}^+</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(c)) satisfies <rh-m>(t-1)y_0\in\mathrm{Fil}^1 B_{\mathrm{dR}}</rh-m>
+by the value-field filtration lemma <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a> (<rh-m>E_a\mid(ts-s)</rh-m> on <rh-m>\cS</rh-m>). Using
+<rh-m>tE_a=\omega E_a</rh-m>, <rh-m>tc_0=c_0</rh-m>, <rh-m>z\tau X=\omega^n-1</rh-m>,
+<rh-d>\phi_a^{-1}(z\tau)\mu^{(a)}\big((z\tau)^{-1}(tx-x)\big)
+  =\phi_a^{-1}(E_a)^n\big(\phi_a^{-1}(\omega)^n(t-1)y_0+\phi_a^{-1}(z\tau X)y_0\big).</rh-d>
+Multiplying by <rh-m>-\phi_a^{-1}(\upsilon)</rh-m> and adding <rh-m>\phi_a^{-1}(z\tau)p^{k_0}(\mu^{(a)}(x)-c_0)</rh-m> yields
+<rh-d>\phi_a^{-1}(z\tau)\Big(\mu^{(a)}\big(p^{k_0}x-\upsilon(z\tau)^{-1}(tx-x)\big)-p^{k_0}c_0\Big)
+  \equiv\phi_a^{-1}(z\tau)\phi_a^{-1}(p^{k_0}-\upsilon X)(\mu^{(a)}(x)-c_0)</rh-d>
+modulo <rh-m>\mathrm{Fil}^{n+1}B_{\mathrm{dR}}</rh-m>, which lies in <rh-m>\mathrm{Fil}^{n+1}B_{\mathrm{dR}}</rh-m> as
+<rh-m>E_a\mid(\upsilon X-p^{k_0})</rh-m>; cancelling the unit <rh-m>\phi_a^{-1}(z\tau)</rh-m> settles <rh-m>n\ne0</rh-m>. For
+<rh-m>n=0</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:lift-depthsteps" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-depthsteps" title="Proposition 13.4: Galois depth steps at E_a">13.4</a>(b) (<rh-m>m=p^{k_0}</rh-m>, <rh-m>\upsilon=z\tau</rh-m>) gives
+<rh-m>\sum_l t_l x</rh-m>, whose <rh-m>\mu^{(a)}</rh-m>-image is <rh-m>\Gamma'</rh-m>-fixed mod <rh-m>\mathrm{Fil}^1 B_{\mathrm{dR}}</rh-m>
+by the value-field filtration lemma <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>,
+hence in <rh-m>K'+\mathrm{Fil}^1 B_{\mathrm{dR}}</rh-m> by Tate–Sen.</p>
+<p>(c) Take a Hodge basis <rh-m>(P,\kappa)</rh-m> on a <rh-m>\Z_p</rh-m>-basis <rh-m>(e_s)</rh-m> of <rh-m>L</rh-m> <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>, set
+<rh-m>A:=P\diag(t^{\kappa_m})\in\GL(B_{\mathrm{dR}})</rh-m>, and extend row <rh-m>m</rh-m> of <rh-m>A^{-1}</rh-m> to
+<rh-m>\nu_m\in\cF_i^{\kappa_m}(L)</rh-m>. On <rh-m>\cW_{\mathrm{fr}}(L)</rh-m>, <rh-m>\mu=\sum_m D_m(\mu)\nu_m</rh-m>, where
+<rh-m>D_m(\mu)</rh-m> is the <rh-m>m</rh-m>-th entry of <rh-m>(\mu(1\otimes e_s))_s A</rh-m>; each <rh-m>D_m</rh-m> meets the hypotheses,
+giving <rh-m>\mu(x)\in\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m>.</p>
+<p>(d) For <rh-m>y=\sum_j r_j v_j\in\mathcal{M}_{\mathrm{loc}}</rh-m> (<rh-m>r_j\in A_{\inf},v_j\in\mathcal{N}</rh-m>),
+<rh-m>\mu^{(a)}(y)=\sum_j\phi_a^{-1}(r_j)\mu^{(a)}(v_j)</rh-m> with <rh-m>\mu^{(a)}(v_j)\in\mathcal{K}_a</rh-m>, so
+value-field linearity (by <a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>, at <rh-m>\lambda_0</rh-m>) shows <rh-m>\Pi_0</rh-m> preserves <rh-m>\mathcal{E}_i(c)</rh-m>.
+The Frobenius shift splits into <rh-m>a&lt;l</rh-m> (saturation induction on <rh-m>E_0\nmid E_{l-a+b}</rh-m>, as <rh-m>l-a+b&gt;0</rh-m>) and <rh-m>a\ge l</rh-m>
+(reindexing). Writing <rh-m>x=\varphi^l y</rh-m>, “<rh-m>\Leftarrow</rh-m>” in the standard-exponent equivalence uses
+the shift formula and <rh-m>y\in\mathrm{sat}_{\tau^\N}(A_{\inf}Y)</rh-m> (<rh-m>E_a\nmid\tau</rh-m>). Conversely, for
+<rh-m>\varphi^l y\in\mathcal{E}_i(\mathrm{std}_l)</rh-m>, induct on <rh-m>\mathrm{sat}_{\langle E_a\rangle}(\mathcal{M})</rh-m>
+to put <rh-m>\varphi^l y\in\mathrm{sat}_{(\varphi^l\tau)^\N}(A_{\inf}Y)</rh-m>: <rh-m>a&lt;l</rh-m> uses <rh-m>E_a\mid\varphi^l\tau</rh-m>,
+while for <rh-m>a\ge l</rh-m>, testing each <rh-m>\Z_p</rh-m>-basis functional <rh-m>\eta_s</rh-m> via (c) and
+Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(d) shows <rh-m>\phi_a^{-1}(E_a)</rh-m> divides the <rh-m>e_s</rh-m>-coefficient,
+cancelling <rh-m>E_a</rh-m>. For every <rh-m>n\ge0</rh-m>, the Frobenius shift formula puts
+<rh-m>\varphi^{n+1}(\varphi^l y)\in\mathcal{E}_{\sigma^{n+1}i}(\mathrm{fr}_{n+1}(0,\mathrm{std}_l))</rh-m>,
+whose level-<rh-m>l</rh-m> exponent vanishes identically (as <rh-m>l&lt;n+1</rh-m> or <rh-m>l-(n+1)&lt;l</rh-m>); hence
+Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(d) yields
+<rh-m>\nu(\varphi^{n+1}y)=\nu^{(l)}(\varphi^{n+1}(\varphi^l y))\in B_{\mathrm{dR}}^+</rh-m> for every
+<rh-m>\kappa\in\Z</rh-m> and <rh-m>\nu\in\cF_{\sigma^{n+1-l}i}^\kappa(L)</rh-m>. Moreover, for every
+<rh-m>\mu\in\cF(L)</rh-m> and <rh-m>\Gamma'</rh-m>-equivariant <rh-m>D</rh-m> as in (c), <rh-m>\Gamma'</rh-m>-equivariance of <rh-m>\mu</rh-m> and
+<rh-m>D</rh-m> makes <rh-m>D(\mu)</rh-m> <rh-m>\Gamma'</rh-m>-invariant, whence <rh-m>D(\mu)\in B_{\mathrm{dR}}^{\Gamma'}=K'\subset B_{\mathrm{dR}}^+</rh-m>
+(<a class="rhm-lib" data-ref="lib:B34.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-3" title="(B34.3): New">(B34.3)</a>) regardless of the sign of <rh-m>\kappa</rh-m> (including <rh-m>\kappa&lt;0</rh-m>). Thus
+<rh-m>D(\mu)\nu(\varphi^{n+1}y)\in B_{\mathrm{dR}}^+</rh-m>, and applying (c) to
+<rh-m>\varphi^{n+1}y=\varphi^{n+1-l}(\varphi^l y)</rh-m> yields <rh-m>\mu(\varphi^{n+1}y)\in B_{\mathrm{dR}}^+</rh-m>
+(<rh-m>\forall n\ge0</rh-m>), hence <rh-m>y\in\mathcal{M}</rh-m>.</p>
+<p>(e) By saturation bilinearity and (c) on <rh-m>L</rh-m>, for <rh-m>m\in\widetilde{\Gamma}</rh-m>, <rh-m>\mu\in\cF(C)</rh-m>, <rh-m>u\in\Z</rh-m>,
+if <rh-m>\sigma(my)\nu(mx)\in\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m> whenever <rh-m>\nu\in\cF_i^\kappa(L)</rh-m> and
+<rh-m>\sigma\in\cF(A)</rh-m> (with <rh-m>\sigma\in\cF_i^{u-\kappa}(A)</rh-m> if <rh-m>\mu\in\cF_i^u(C)</rh-m>), then
+<rh-m>\mu(m\cdot b_W(y,x))\in\mathrm{Fil}^n B_{\mathrm{dR}}</rh-m> (for <rh-m>D</rh-m> as in (c),
+<rh-m>\sigma:=D\circ(y'\mapsto\mu(b_W(y',\cdot)))</rh-m> lies in <rh-m>\cF(A)</rh-m> and drops pole order by <rh-m>\kappa</rh-m>).
+This yields <rh-m>b_W(y,x)\in\mathcal{M}_{\mathrm{loc}}(C)</rh-m> and, by Proposition <a class="rhm-ref" data-ref="prop:lift-explat-props" href="/riemann-hypothesis/reader/13-2-depth-step-operators-exponent-lattices-and-hodge-expansion#prop-lift-explat-props" title="Proposition 13.5: Properties of exponent lattices and the cS-linear retraction">13.5</a>(d)
+on <rh-m>y</rh-m> then <rh-m>x</rh-m>, <rh-m>b_W(y,x)\in\mathcal{E}_i(C,c'')</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

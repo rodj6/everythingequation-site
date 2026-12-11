@@ -1,0 +1,124 @@
+<p>Throughout §<a class="rhm-ref" data-ref="sec:lift" href="/riemann-hypothesis/reader/13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters" title="p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters">13</a>, fix a prime <rh-m>p</rh-m>, a group <rh-m>\Gamma</rh-m> with an open-image homomorphism
+<rh-m>j\colon\Gamma\to G_p:=\Gal(\Qpb/\Q_p)</rh-m>, and the cyclotomic character <rh-m>\chi\colon\Gamma\to\Z_p^\times</rh-m>
+pulled back along <rh-m>j</rh-m>. Set <rh-m>\widetilde{\Gamma}:=\Z\times\Gamma</rh-m>, identifying <rh-m>\Gamma\le\widetilde{\Gamma}</rh-m>
+via <rh-m>g\mapsto(0,g)</rh-m> with <rh-m>\varphi:=(1,1)</rh-m>, acting on <rh-m>A_{\inf}=W(\cO_{\Cp}^\flat)</rh-m> and <rh-m>W(\Cp^\flat)</rh-m>
+by <rh-m>(n,g)\mapsto\varphi^n j(g)</rh-m>. Recall from <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a> the elements
+<rh-m>\varepsilon=(1,\zeta_p,\zeta_{p^2},\dots)\in\cO_{\Cp}^\flat</rh-m>, <rh-m>\tau:=[\varepsilon^{1/p}]-1</rh-m>,
+<rh-m>\mu:=[\varepsilon]-1=\xi\tau</rh-m>, <rh-m>\theta\colon A_{\inf}\to\cO_{\Cp}</rh-m> (<rh-m>\ker\theta=(\xi)</rh-m>), and
+<rh-m>\iota\colon A_{\inf}\hookrightarrow B_{\mathrm{dR}}^+\subset B_{\mathrm{dR}}</rh-m> with <rh-m>\mathrm{Fil}^n B_{\mathrm{dR}}:=t^n B_{\mathrm{dR}}^+</rh-m>.</p>
+<p>A <em>Kummer chart</em> <rh-m>k</rh-m> for <rh-m>\Gamma</rh-m> <a class="rhm-lib" data-ref="lib:B34.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-1" title="(B34.1): New">(B34.1)</a> comprises <rh-m>f\ge1</rh-m>,
+<rh-m>\Lambda:=W(\F_{p^f})\subset A_{\inf}</rh-m> (<rh-m>\F_{p^f}=\{x\in\cO_{\Cp}^\flat:x^{p^f}=x\}</rh-m>), a
+<rh-m>\Lambda</rh-m>-embedding <rh-m>\Lambda[[X]]\hookrightarrow A_{\inf}</rh-m> with image <rh-m>\cS</rh-m> sending <rh-m>X</rh-m> to a
+non-unit Teichmüller lift <rh-m>z=[\varpi^\flat]</rh-m> and <rh-m>E=z^e A+p</rh-m> (<rh-m>e\ge1</rh-m>, <rh-m>A\in\cS^\times</rh-m>) to an
+associate of <rh-m>\xi</rh-m>, and an open subgroup <rh-m>\Gamma'\le\Gamma</rh-m> of index prime to <rh-m>p</rh-m> containing the
+near-<rh-m>1</rh-m> filter of <rh-m>\Gamma</rh-m>, with <rh-m>j(\Gamma')</rh-m> the fixer in <rh-m>G_p</rh-m> of <rh-m>\Lambda</rh-m> and <rh-m>\theta(z)</rh-m>,
+such that <rh-m>\forall l\ge0</rh-m>, <rh-m>\exists g\in\Gamma'</rh-m> with <rh-m>gz=[\varepsilon]^l z</rh-m>. Put
+<rh-m>E_a:=\varphi^a(E)\in\cS</rh-m> (<rh-m>a\in\N</rh-m>) and different exponent <rh-m>d:=0</rh-m> (<rh-m>e=1</rh-m>) or <rh-m>v_p(e)+1</rh-m> (<rh-m>e&gt;1</rh-m>);
+<rh-m>k</rh-m> is <em>unramified</em> if <rh-m>E=z+p</rh-m>, <rh-m>e=1</rh-m>, <rh-m>d=0</rh-m>. Since <rh-m>p\nmid z,\tau,E_a</rh-m> in <rh-m>A_{\inf}</rh-m>, we have
+<rh-m>z\tau,E_a\in W(\Cp^\flat)^\times</rh-m>. Also <rh-m>A_{\inf}</rh-m> has a <rh-m>(p,z)</rh-m>-adic topological basis over <rh-m>\cS</rh-m>
+with <rh-m>\cS</rh-m>-linear <rh-m>0</rh-m>-coordinate <rh-m>\lambda_0\colon A_{\inf}\to\cS</rh-m> (<rh-m>\lambda_0|_{\cS}=\mathrm{id}_{\cS}</rh-m>).
+The <em>letters</em> of <rh-m>k</rh-m> are <rh-m>\mathcal{I}:=\F_{p^f}^\times</rh-m> (order <rh-m>q:=p^f-1\in\Z_p^\times</rh-m>), with
+Frobenius <rh-m>\sigma(i):=i^p</rh-m> (backward step <rh-m>\sigma^{-a}i</rh-m>) and Teichmüller character
+<rh-m>\omega\colon\mathcal{I}\to\cS^\times</rh-m>.</p>
+<p>Let <rh-m>O</rh-m> be the integer ring of a finite extension of <rh-m>\Q_p</rh-m> with <rh-m>\zeta\in O</rh-m>, <rh-m>\zeta^{p^f-1}=1</rh-m>.
+A <em>jump lattice</em> <rh-m>L=(Y,\rho,U,J)</rh-m> over <rh-m>(k,O)</rh-m> is a finite free <rh-m>O</rh-m>-module <rh-m>Y</rh-m> with an
+<rh-m>O</rh-m>-linear <rh-m>\Gamma</rh-m>-representation <rh-m>\rho</rh-m> crystalline on <rh-m>\Gamma'</rh-m>, Hodge–Tate jumps at
+<rh-m>\gamma\colon O\to\Cp</rh-m> contained in <rh-m>J(\gamma)</rh-m>, and finite sets <rh-m>U(i)=U_L(i)\subset\Z</rh-m>
+(<rh-m>i\in\mathcal{I}</rh-m>) containing <rh-m>J(\gamma)</rh-m> whenever <rh-m>\gamma(\zeta)=\theta(\omega(i))</rh-m>. Set
+<rh-m>\cW(L):=W(\Cp^\flat)\otimes_{\Z_p}Y</rh-m> (diagonal <rh-m>\widetilde{\Gamma}</rh-m>-action),
+<rh-m>A_{\inf}Y:=A_{\inf}\cdot(1\otimes Y)</rh-m>, <rh-m>\mathrm{sat}_T(M):=\{x\in\cW(L):\exists t\in T,\,tx\in M\}</rh-m>,
+and <rh-m>\cW_{\mathrm{fr}}(L):=\mathrm{sat}_{A_{\inf}\smallsetminus\{0\}}(A_{\inf}Y)</rh-m>. The
+<em>letter-<rh-m>i</rh-m> projector</em> <rh-m>\pi_i:=q^{-1}\sum_{n=0}^{q-1}(\omega(i)^{-1}\zeta)^n\in\End_{W(\Cp^\flat)}(\cW(L))</rh-m>
+has image <rh-m>\cW_i(L):=\{x\in\cW(L):\zeta x=\omega(i)x\}</rh-m>. Write
+<rh-m>\cW(L)^*:=\Hom_{A_{\inf}}(\cW(L),B_{\mathrm{dR}})</rh-m>, <rh-m>\cF(L)\subset\cW(L)^*</rh-m> for maps
+<rh-m>\Gamma'</rh-m>-equivariant on <rh-m>1\otimes Y</rh-m>,
+<rh-m>\cF_i^u(L):=\{\mu\in\cF(L):\mu(\pi_i(1\otimes Y))\subset\mathrm{Fil}^{-u}B_{\mathrm{dR}}\}</rh-m>,
+and <rh-m>\cF_{\mathrm{cris}}(L):=\{\mu\in\cF(L):\mu(1\otimes Y)\subseteq B_{\mathrm{cris}}\}</rh-m> for crystalline forms (matching Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(c)). For <rh-m>a\in\N</rh-m>, set
+<rh-m>\phi_a^{-1}(r):=\iota(\varphi^{-a}r)</rh-m>, <rh-m>\mu^{(a)}(x):=\mu(\varphi^{-a}x)</rh-m> (<rh-m>\phi_a^{-1}</rh-m>-semilinear),
+let <rh-m>\mathcal{K}_a\subset B_{\mathrm{dR}}</rh-m> be generated over <rh-m>K':=\Qpb^{\Gamma'}</rh-m> by the
+bicommutant <rh-m>\cS_B</rh-m> and <rh-m>\phi_a^{-1}(\cS)</rh-m>, and set
+<rh-m>X_{\mathcal{K}_0}:=\{x\in X:\forall\mu\in\cF(L),\,\mu(x)\in\mathcal{K}_0\}</rh-m>. The Breuil–Kisin
+modules are <rh-m>\mathcal{M}:=\{x\in\mathrm{sat}_{\tau^\N}(A_{\inf}Y):\forall n\ge1,\,\forall\mu\in\cF(L),\,\mu(\varphi^n x)\in B_{\mathrm{dR}}^+\}</rh-m>,
+<rh-m>\mathcal{N}_0:=\mathcal{M}_{\mathcal{K}_0}</rh-m>,
+<rh-m>\mathcal{M}_{\mathrm{loc}}:=\mathrm{sat}_{\langle E_a\rangle_{a\ge0}}(\mathcal{M})</rh-m>,
+<rh-m>\mathcal{N}:=(\mathcal{M}_{\mathrm{loc}})_{\mathcal{K}_0}</rh-m>, and
+<rh-m>\varphi^l\mathcal{M}:=\{x:\varphi^{-l}x\in\mathcal{M}\}</rh-m> (adding <rh-m>(L)</rh-m> when <rh-m>L</rh-m> varies). By the
+frame theorem <a class="rhm-lib" data-ref="lib:B34.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-2" title="(B34.2): New">(B34.2)</a> (Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(c), jump bound <rh-m>h=h_L</rh-m>), <rh-m>\mathcal{M}=A_{\inf}\mathcal{N}_0</rh-m>,
+<rh-m>\tau^h\mathcal{M}\subset A_{\inf}Y</rh-m>, <rh-m>\tau^h(A_{\inf}Y)\subset\mathcal{M}</rh-m>,
+<rh-m>E^h\varphi\mathcal{N}_0\subset\mathcal{N}_0</rh-m>; every <rh-m>\cS</rh-m>-linear <rh-m>A_{\inf}\to\cS</rh-m> preserves linear
+relations in <rh-m>\cW_{\mathrm{fr}}(L)_{\mathcal{K}_0}</rh-m>; <rh-m>\cF_{\mathrm{cris}}(L)</rh-m> tests divisibility
+in <rh-m>\mathcal{M}</rh-m>; and if <rh-m>3e\le p^l</rh-m> and <rh-m>eA\le p^l\delta_0</rh-m>, elements of
+<rh-m>(\varphi^l\mathcal{M})_{\mathcal{K}_0}</rh-m> invariant under <rh-m>\Gamma'</rh-m> modulo <rh-m>\mathrm{Fil}^A B_{\mathrm{dR}}</rh-m>
+span <rh-m>p^{4\delta_0}(\varphi^l\mathcal{M})_{\mathcal{K}_0}</rh-m> over <rh-m>\cS</rh-m>.</p><div class="rhm-statement rhm-definition" id="def-lift-sides" data-label="def:lift-sides"><p class="rhm-statement-head"><strong>Definition 13.1</strong> <span class="rhm-statement-title">(Pairing sides, safe pairs, and scaled cup-product vanishing)</span></p><div class="rhm-statement-body"><p>Fix a Kummer chart <rh-m>k</rh-m> and coefficient ring <rh-m>O</rh-m>.
+(a) A <em>pairing side</em> <rh-m>S=(Y,C,\alpha)</rh-m> consists of a jump lattice <rh-m>Y</rh-m> over <rh-m>(k,O)</rh-m> with
+<rh-m>0\in U_Y(i)</rh-m> (<rh-m>\forall i</rh-m>), a finite free <rh-m>O</rh-m>-lattice <rh-m>C</rh-m> (trivial <rh-m>\Gamma</rh-m>-action), and
+<rh-m>O</rh-m>-linear <rh-m>\alpha\colon C\to Z_f(Y)</rh-m> into crystalline cocycles <a class="rhm-lib" data-ref="lib:B34.6" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-6" title="(B34.6): Classical">(B34.6)</a>. Its
+<em>extension lattice</em> <rh-m>\widetilde{S}</rh-m> is <rh-m>\widetilde{Y}:=Y\oplus C</rh-m> with
+<rh-m>g(y,c)=(\rho_Y(g)y+\alpha(c)(g),c)</rh-m> and jump sets <rh-m>U_Y(i)</rh-m> (crystalline on <rh-m>\Gamma'</rh-m>); its
+<em>trivial lattice</em> <rh-m>S_0</rh-m> is <rh-m>(C,1)</rh-m> with jump sets <rh-m>\{0\}</rh-m>. Write
+<rh-m>\mathrm{in}_1\colon Y\hookrightarrow\widetilde{S}</rh-m>, <rh-m>\pr_2\colon\widetilde{S}\to S_0</rh-m>, and
+<rh-m>\pr_1\colon\cW(\widetilde{S})\to\cW(Y)</rh-m> for the canonical maps (reusing <rh-m>\pr_2</rh-m> on
+<rh-m>\cW(\widetilde{S})</rh-m> and <rh-m>\mathcal{N}(\widetilde{S})</rh-m>).
+(b) Given pairing sides <rh-m>S,S'</rh-m> on <rh-m>Y,Y'</rh-m>, the tensor lattice <rh-m>Y\otimes_O Y'</rh-m> has jump sets
+<rh-m>U_T(i):=U_Y(i)+U_{Y'}(i)</rh-m>. A <em>pairing</em> <rh-m>P=(m,\psi,f,c_3)</rh-m> of <rh-m>Y,Y'</rh-m> <a class="rhm-lib" data-ref="lib:B35.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-1" title="(B35.1): New">(B35.1)</a> comprises
+<rh-m>m\in\N</rh-m>, <rh-m>O</rh-m>-linear <rh-m>\psi\colon Y\otimes_O Y'\to O(1)</rh-m>, <rh-m>\Z_p</rh-m>-linear <rh-m>f\colon O\to\Z_p</rh-m>, and
+<rh-m>c_3\in Z_f((Y\otimes_O Y')^\vee(1))</rh-m> with <rh-m>p^m c_3(g)=g\psi-\psi</rh-m>. Its <em>third side</em> <rh-m>S_P</rh-m>
+has kernel <rh-m>(Y\otimes_O Y')^\vee(1)</rh-m> with jump sets <rh-m>\{0\}\cup(-U_T(i)-1)</rh-m>, <rh-m>C=O</rh-m>, and
+<rh-m>\alpha(o)=o c_3</rh-m>, carrying the enlarged third-side pairing
+<rh-m>\psi_3\colon\widetilde{S}_P\times(Y\otimes_O Y')\to O(1)</rh-m>,
+<rh-m>\psi_3((\lambda,o),u):=p^m\lambda(u)+o\psi(u)</rh-m> (<rh-m>\Gamma</rh-m>-equivariant into <rh-m>O(1)</rh-m> by
+<a class="rhm-lib" data-ref="lib:B35.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-1" title="(B35.1): New">(B35.1)</a>). Put <rh-m>b(y,y'):=f(\psi(y\otimes y'))\bmod p^m\in(\Z/p^m\Z)(1)</rh-m>, with
+<rh-m>W(\Cp^\flat)</rh-m>-bilinear extension <rh-m>b_W\colon\cW(Y)\times\cW(Y')\to W(\Cp^\flat)\otimes(\Z/p^m\Z)(1)</rh-m>.
+(c) Set <rh-m>\mathfrak{s}_m:=W(\fm^\flat)\cdot(1\otimes 1)\le W(\Cp^\flat)\otimes(\Z/p^m\Z)(1)</rh-m>. A
+pair <rh-m>(w,y)\in\cW(\widetilde{S})\times\cW(\widetilde{S}')</rh-m> is <em><rh-m>e</rh-m>-safe</em> for <rh-m>P</rh-m> if
+<rh-m>p^e b_W(\pr_1(w),\pr_1(y))\in\mathfrak{s}_m</rh-m>. For <rh-m>c\in C</rh-m>, <rh-m>c'\in C'</rh-m>, <rh-m>e\in\N</rh-m>, <em>scaled
+cup-product vanishing</em> <rh-m>\mathrm{SCB}_P(e;c,c')</rh-m> (used in §<a class="rhm-ref" data-ref="sec:selmer" href="/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists" title="Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists">14</a>)
+means that for every topology on <rh-m>\Gamma</rh-m> making <rh-m>j\colon\Gamma\to G_p</rh-m> an open embedding, the
+<rh-m>\mu_{p^m}</rh-m>-cocycle <rh-m>(g,h)\mapsto\zeta_{p^m}^{p^e b(\alpha(c)(g),\,g\cdot\alpha'(c')(h))}</rh-m> is the
+coboundary of a continuous <rh-m>1</rh-m>-cochain <rh-m>\Gamma\to\Qpb^\times</rh-m>.</p></div></div><div class="rhm-statement rhm-theorem" id="thm-lift-cupbound" data-label="thm:lift-cupbound"><p class="rhm-statement-head"><strong>Theorem 13.2</strong> <span class="rhm-statement-title">(Cup-product vanishing from safe <rh-m>W(\Cp^\flat)</rh-m>-lifts)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S,S'</rh-m> be pairing sides, <rh-m>P</rh-m> a pairing of <rh-m>Y,Y'</rh-m>, <rh-m>e_1+e_2+e_3\le e</rh-m> in <rh-m>\N</rh-m>, <rh-m>c\in C</rh-m>,
+<rh-m>c'\in C'</rh-m>, and <rh-m>x,w\in\cW(\widetilde{S})</rh-m>, <rh-m>x'\in\cW(\widetilde{S}')</rh-m> satisfy
+<rh-m>\pr_2(x)=\pr_2(w)=p^{e_1}(1\otimes c)</rh-m>, <rh-m>\pr_2(x')=p^{e_2}(1\otimes c')</rh-m>. If for all
+<rh-m>g,h\in\Gamma'</rh-m> the four pairs
+<rh-d>(gx-x,\,g(hx'-x')),\quad (w-x,\,gx'-x'),\quad
+(gw-w,\,g(\varphi x'-x')),\quad (\varphi x-w,\,g\varphi x'-\varphi x')</rh-d>
+are <rh-m>e_3</rh-m>-safe for <rh-m>P</rh-m>, then <rh-m>\mathrm{SCB}_P(e;c,c')</rh-m> holds.</p></div></div><div class="rhm-proof" data-proves="thm:lift-cupbound"><p class="rhm-proof-head"><em>Proof.</em></p><p>Fix any topology on <rh-m>\Gamma</rh-m> making <rh-m>j\colon\Gamma\to G_p</rh-m> an open embedding. Put
+<rh-m>\tilde B:=p^{e_3}b_W</rh-m>, <rh-m>\bar u:=\pr_1(u)</rh-m>, and <rh-m>\mathfrak{s}:=\mathfrak{s}_m\le M:=W(\Cp^\flat)\otimes(\Z/p^m\Z)(1)</rh-m>.
+For <rh-m>n=(k_0,g)\in\widetilde{\Gamma}</rh-m>, <rh-m>\pr_1(nu)=n\pr_1(u)+(1\otimes\alpha(\cdot)(g))(n\pr_2(u))</rh-m>,
+so <rh-m>\pr_1(\varphi u)=\varphi\bar u</rh-m>, while for <rh-m>g\in\Gamma'</rh-m>, <rh-m>\pr_1(gx)=g\bar x+a(g)</rh-m>,
+<rh-m>\pr_1(gw)=g\bar w+a(g)</rh-m>, <rh-m>\pr_1(gx')=g\bar x'+a'(g)</rh-m>, with <rh-m>\varphi</rh-m>-fixed
+<rh-m>a(g):=p^{e_1}(1\otimes\alpha(c)(g))</rh-m> and <rh-m>a'(g):=p^{e_2}(1\otimes\alpha'(c')(g))</rh-m>. By
+mod-<rh-m>p^m</rh-m> equivariance of <rh-m>b</rh-m> and <rh-m>b_W</rh-m> <a class="rhm-lib" data-ref="lib:B35.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B35-1" title="(B35.1): New">(B35.1)</a>, <rh-m>n\tilde B(u,v)=\tilde B(nu,nv)</rh-m>.</p>
+<p>By Artin–Schreier–Witt surjectivity of <rh-m>\varphi-1</rh-m> on <rh-m>M</rh-m> <a class="rhm-lib" data-ref="lib:B34.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-5" title="(B34.5): New">(B34.5)</a>, pick <rh-m>y\in M</rh-m> with
+<rh-m>(\varphi-1)y=\tilde B(\bar w,(\varphi-1)\bar x')</rh-m>. For <rh-m>g\in\Gamma'</rh-m>, define
+<rh-d>\begin{aligned}D(g)&amp;:=\tilde B(\pr_1(gx),g\bar x')-g(\tilde B(\bar x,\bar x')-y)
+  -\tilde B(\bar x,\pr_1(gx'-x'))-y\\
+  &amp;\phantom{:}=\tilde B(a(g),g\bar x')-\tilde B(\bar x,(g-1)\bar x'+a'(g))+(g-1)y.\end{aligned}</rh-d>
+Using <rh-m>\varphi a=a</rh-m>, <rh-m>\varphi a'=a'</rh-m>, and <rh-m>\varphi g=g\varphi</rh-m>, an elementary expansion gives
+<rh-d>\begin{aligned}&amp;(\varphi-1)D(g)=\tilde B(\pr_1(gw-w),\pr_1(g(\varphi x'-x')))\\&amp;\qquad -\tilde B(\pr_1(\varphi x-w),\pr_1(g\varphi x'-\varphi x'))
+  -\tilde B(\pr_1(w-x),\pr_1(gx'-x'))\in\mathfrak{s}\end{aligned}</rh-d>
+by the last three safety hypotheses. By Proposition <a class="rhm-ref" data-ref="prop:appB-kummer-frame" href="/riemann-hypothesis/reader/b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace#prop-appB-kummer-frame" title="Proposition B.20: Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction">B.20</a>(d)(ii)
+<a class="rhm-lib" data-ref="lib:B34.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B34-5" title="(B34.5): New">(B34.5)</a> (trivial for <rh-m>m=0</rh-m>, and for <rh-m>m\ge1</rh-m> by induction on <rh-m>m</rh-m> in
+<rh-m>M\cong W_m(\Cp^\flat)(1)</rh-m> via the Verschiebung <rh-m>V</rh-m>, using perfection of <rh-m>\Cp^\flat</rh-m> and
+<rh-m>\fm^\flat</rh-m> together with <rh-m>x_0^p-x_0\in\fm^\flat\Rightarrow x_0\in\F_p+\fm^\flat</rh-m>), we have
+<rh-m>(M/\mathfrak{s})^{\varphi=1}=1\otimes(\Z/p^m\Z)(1)</rh-m> and
+<rh-m>(1\otimes(\Z/p^m\Z)(1))\cap\mathfrak{s}=\{0\}</rh-m> (as <rh-m>\F_p\cap\fm^\flat=\{0\}</rh-m>); hence there is
+a unique <rh-m>\kappa(g)\in(\Z/p^m\Z)(1)</rh-m> with <rh-m>D(g)-1\otimes\kappa(g)\in\mathfrak{s}</rh-m>.</p>
+<p>Put <rh-m>\beta(g,h):=b(\alpha(c)(g),g\cdot\alpha'(c')(h))</rh-m>. For <rh-m>g,h\in\Gamma'</rh-m>, the cocycle laws for
+<rh-m>a,a'</rh-m> and <rh-m>g(h-1)y-(gh-1)y+(g-1)y=0</rh-m> yield
+<rh-d>gD(h)-D(gh)+D(g)=-\tilde B(\pr_1(gx-x),\pr_1(g(hx'-x')))
+  +p^{e_1+e_2+e_3}(1\otimes\beta(g,h)).</rh-d>
+With <rh-m>r:=p^{e-(e_1+e_2+e_3)}</rh-m>, <rh-m>e_3</rh-m>-safety of <rh-m>(gx-x,g(hx'-x'))</rh-m>, <rh-m>\Gamma'</rh-m>-stability of
+<rh-m>\mathfrak{s}</rh-m>, and <rh-m>(1\otimes(\Z/p^m\Z)(1))\cap\mathfrak{s}=\{0\}</rh-m> give
+<span class="rhm-anchor" id="eq-lift-coboundary"></span><rh-d>\tag{13.1}
+p^e\beta(g,h)=r\big(\chi(g)\kappa(h)-\kappa(gh)+\kappa(g)\big)\qquad(\forall g,h\in\Gamma').</rh-d>
+As <rh-m>Y,Y',\Z/p^m(1)</rh-m> are potentially crystalline and <rh-m>j</rh-m> is an open embedding, the near-<rh-m>1</rh-m> filter
+is <rh-m>\mathcal{N}_1(\Gamma)</rh-m>: an open neighbourhood <rh-m>U\subset\Gamma'</rh-m> of <rh-m>1</rh-m> satisfies
+<rh-m>\alpha(c)(h),\alpha'(c')(h)\equiv0\pmod{p^m}</rh-m>, <rh-m>\tilde B(\bar x,(h-1)\bar x')\in\mathfrak{s}</rh-m>,
+and <rh-m>(h-1)y\in\mathfrak{s}</rh-m> (by continuity of the <rh-m>G_p</rh-m>-action on <rh-m>W_m(\Cp^\flat)</rh-m> for the
+valuation topology on <rh-m>\Cp^\flat</rh-m>, in which <rh-m>W_m(\fm^\flat)</rh-m> is open, together with
+<rh-m>\chi\equiv1\pmod{p^m}</rh-m> on <rh-m>U</rh-m>). Then <rh-m>D(h)\in\mathfrak{s}\Rightarrow\kappa(h)=0</rh-m>
+on <rh-m>U</rh-m>, and <a class="rhm-ref" data-ref="eq:lift-coboundary" href="/riemann-hypothesis/reader/13-1-kummer-charts-pairing-sides-and-the-cup-product-criterion#eq-lift-coboundary" title="(13.1)">(13.1)</a> gives <rh-m>r\kappa(gh)=r\kappa(g)</rh-m> (<rh-m>g\in\Gamma',h\in U</rh-m>). Thus
+<rh-m>g\mapsto\zeta_{p^m}^{r\kappa(g)}</rh-m> is locally constant on <rh-m>\Gamma'</rh-m>, so the cup-product class in
+<rh-m>H^2_{\mathrm{cont}}(\Gamma,\Qpb^\times)</rh-m> vanishes on <rh-m>\Gamma'</rh-m>; since <rh-m>[\Gamma:\Gamma']</rh-m> kills
+<rh-m>\ker(\mathrm{res})</rh-m> (corestriction-restriction), is prime to <rh-m>p</rh-m>, and <rh-m>p^m</rh-m> kills the cocycle,
+it vanishes on <rh-m>\Gamma</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

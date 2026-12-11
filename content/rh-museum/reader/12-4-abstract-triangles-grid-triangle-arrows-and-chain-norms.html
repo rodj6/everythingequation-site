@@ -1,0 +1,246 @@
+<p><strong class="rhm-run-in">Abstract triangles of inner-product spaces.</strong> 
+Let <rh-m>I</rh-m> be an index set, <rh-m>V</rh-m> and <rh-m>F_{i,n}</rh-m> (<rh-m>i,n\in\N</rh-m>) complex inner-product spaces, <rh-m>m\in\N</rh-m>,
+weights <rh-m>w\colon I\times\N\to\N_{&gt;0}</rh-m>, a cost predicate <rh-m>M(d,f)</rh-m> for <rh-m>d\in\N,f\colon I\to\C</rh-m>
+(<rh-m>M^{\mathrm{wk}}(d,f)</rh-m> meaning <rh-m>f\equiv 0</rh-m> or nowhere-zero with <rh-m>M(d,f)</rh-m>), linear maps
+<rh-m>a_{t,i,n}\colon F_{i,n}\to F_{i,n+1}</rh-m> and <rh-m>d_{t,i,n}\colon F_{i,n+1}\to F_{i+1,n}</rh-m>, linear
+isometries <rh-m>j_i\colon V\hookrightarrow F_{i,0}</rh-m>, and a condition <rh-m>G</rh-m>. These form a
+<em>triangle of size <rh-m>m</rh-m></em> if:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(T1)</span> <div class="rhm-item-body"><p><rh-m>M(0,1)</rh-m>, and <rh-m>M(n,c)\wedge M(n',c')\wedge n+n'\le N\implies M(N,cc')</rh-m>.</p></div></li><li><span class="rhm-item-label">(T2)</span> <div class="rhm-item-body"><p>For <rh-m>i+n+1&lt;m</rh-m>, some <rh-m>\lambda\colon I\to\C</rh-m> satisfies
+  <rh-m>w(t,n)\langle z,a_{t,i+1,n}(d_{t,i,n}y)\rangle=\lambda(t)w(t,n+2)\langle z,d_{t,i,n+1}(a_{t,i,n+1}y)\rangle</rh-m>
+  (<rh-m>\forall t\in I,y\in F_{i,n+1},z\in F_{i+1,n+1}</rh-m>), and when <rh-m>G</rh-m> holds: (i) <rh-m>\lambda\equiv 0</rh-m> or
+  <rh-m>\lambda(t)\ne 0</rh-m> (<rh-m>\forall t</rh-m>) with <rh-m>M(1,\bar\lambda^{-1})</rh-m>; (ii) some <rh-m>\kappa\colon I\to\C</rh-m>
+  with <rh-m>M^{\mathrm{wk}}(0,\kappa)</rh-m> ensures that for each <rh-m>t\in I,z\in F_{i,n+2}</rh-m>, some
+  <rh-m>x\in F_{i,n+1}</rh-m> satisfies <rh-m>\langle a_{t,i,n+1}y,z\rangle=\langle y,x\rangle</rh-m> (<rh-m>\forall y\in F_{i,n+1}</rh-m>)
+  and <rh-m>\langle d_{t,i,n}x,y\rangle=\kappa(t)\langle d_{t,i,n+1}z,a_{t,i+1,n}y\rangle</rh-m>
+  (<rh-m>\forall y\in F_{i+1,n}</rh-m>).</p></div></li><li><span class="rhm-item-label">(T3)</span> <div class="rhm-item-body"><p>For <rh-m>i&lt;m,t\in I,y\in V</rh-m>:
+  <rh-m>\langle z,a_{t,i,0}(j_iy)\rangle=\langle d_{t,i,0}z,j_{i+1}y\rangle</rh-m> (<rh-m>\forall z\in F_{i,1}</rh-m>),
+  and <rh-m>d_{t,i,0}(a_{t,i,0}(j_iy))=j_{i+1}v</rh-m> for some <rh-m>v\in V</rh-m> with <rh-m>v=0\implies y=0</rh-m>.</p></div></li></ul><p>Set <rh-m>W_{t,i,n}:=(w(t,n-1)a_{t,i,n-1})\circ\cdots\circ(w(t,0)a_{t,i,0})\colon F_{i,0}\to F_{i,n}</rh-m>
+(<rh-m>W_{t,i,0}=\mathrm{id}</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-tri-norms" data-label="prop:tri-norms"><p class="rhm-statement-head"><strong>Proposition 12.9</strong> <span class="rhm-statement-title">(Injectivity and Gram determinant of weighted chains in a triangle)</span></p><div class="rhm-statement-body"><p>Assume (T1)–(T3) for a triangle of size <rh-m>m</rh-m> with weights <rh-m>w(t,n)\in\N_{&gt;0}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Chain descent:</em>
+  For <rh-m>i+n&lt;m</rh-m>, there exist <rh-m>\lambda,\kappa\colon I\to\C</rh-m> such that for all <rh-m>t\in I,y\in F_{i,0}</rh-m>,
+  <rh-m>W_{t,i+1,n}(d_{t,i,0}(a_{t,i,0}y))=\frac{w(t,n+1)}{w(t,1)w(t,0)}\lambda(t)d_{t,i,n}(W_{t,i,n+1}y)</rh-m>,
+  and under <rh-m>G</rh-m>: (i) <rh-m>\lambda\equiv 0</rh-m> or <rh-m>\kappa\equiv 0</rh-m>, or both are nowhere zero with
+  <rh-m>M(n,\kappa\bar\lambda^{-1})</rh-m>; (ii)
+  <rh-m>\langle z,a_{t,i,n}(W_{t,i,n}(j_iy))\rangle=\kappa(t)\langle d_{t,i,n}z,W_{t,i+1,n}(j_{i+1}y)\rangle</rh-m>
+  (<rh-m>\forall t\in I,y\in V,z\in F_{i,n+1}</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Injectivity:</em>
+  For <rh-m>i+n\le m</rh-m>, <rh-m>t\in I</rh-m>, <rh-m>y\in V</rh-m>, <rh-m>W_{t,i,n}(j_iy)=0\implies y=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Gram factorisation:</em>
+  Under <rh-m>G</rh-m>, let <rh-m>U</rh-m> be a finite-dimensional <rh-m>\C</rh-m>-vector space, <rh-m>s\colon U\to V</rh-m>, and <rh-m>S_{t,i}\in\End_\C(U)</rh-m>
+  (<rh-m>t\in I,i&lt;m</rh-m>) satisfy <rh-m>w(t,0)\langle a_{t,i,0}(j_ix),a_{t,i,0}(j_i(sy))\rangle=\langle x,s(S_{t,i}y)\rangle</rh-m>
+  (<rh-m>\forall x\in V,y\in U</rh-m>). For <rh-m>i+n=m</rh-m>, there exists <rh-m>\kappa\colon I\to\C^\times</rh-m>
+  (<rh-m>\kappa\equiv 1</rh-m> if <rh-m>V=\{0\}</rh-m>) with <rh-m>M(n^2,\kappa)</rh-m> such that for each <rh-m>t\in I</rh-m>, some
+  <rh-m>T_t\in\End_\C(U)</rh-m> has <rh-m>\det T_t=\prod_{k=i}^{m-1}\det S_{t,k}</rh-m> and
+  <rh-d>\langle W_{t,i,n}(j_ix),\,W_{t,i,n}(j_i(sy))\rangle
+  =\kappa(t)\,\frac{w(t,0)w(t,1)^n}{w(t,n)}\,\langle x,s(T_ty)\rangle
+  \qquad(\forall x\in V,y\in U).</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:tri-norms"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Induct on <rh-m>n</rh-m> (<rh-m>n=0</rh-m>: <rh-m>\lambda=\kappa=1</rh-m> by (T1),(T3)). For <rh-m>n\to n+1</rh-m> (<rh-m>i+n+1&lt;m</rh-m>), let
+<rh-m>(\lambda_n,\kappa_n)</rh-m> come from <rh-m>(i,n)</rh-m> and <rh-m>(\lambda_{\mathrm{sq}},\kappa_{\mathrm{sq}})</rh-m> from
+(T2). Composing <rh-m>w(t,n)a_{t,i+1,n}</rh-m> with the induction hypothesis and applying (T2) cancels
+<rh-m>w(t,n+1)&gt;0</rh-m> to give the descent formula with <rh-m>\lambda_{n+1}:=\lambda_n\lambda_{\mathrm{sq}}</rh-m>,
+<rh-m>\kappa_{n+1}:=\kappa_n\kappa_{\mathrm{sq}}</rh-m>; under <rh-m>G</rh-m>, (T1) gives cost <rh-m>n+1</rh-m> for
+<rh-m>\kappa_{n+1}\bar\lambda_{n+1}^{-1}</rh-m>, and picking <rh-m>x\in F_{i,n+1}</rh-m> for <rh-m>z\in F_{i,n+2}</rh-m> by (T2)
+yields
+<rh-d>\begin{aligned}\langle z,a_{t,i,n+1}(W_{t,i,n+1}(j_iy))\rangle
+&amp;=\overline{\langle W_{t,i,n+1}(j_iy),x\rangle}
+ =w(t,n)\langle x,a_{t,i,n}(W_{t,i,n}(j_iy))\rangle\\
+&amp;=\kappa_n(t)w(t,n)\langle d_{t,i,n}x,W_{t,i+1,n}(j_{i+1}y)\rangle
+ =\kappa_{n+1}(t)\langle d_{t,i,n+1}z,W_{t,i+1,n+1}(j_{i+1}y)\rangle.\end{aligned}</rh-d>
+(b) Induct on <rh-m>n</rh-m> (<rh-m>n=0</rh-m>: <rh-m>j_i</rh-m> is isometric). If <rh-m>W_{t,i,n+1}(j_iy)=0</rh-m>, then (a) gives
+<rh-m>W_{t,i+1,n}(d_{t,i,0}(a_{t,i,0}(j_iy)))=0</rh-m> (even if <rh-m>\lambda(t)=0</rh-m>); writing
+<rh-m>d_{t,i,0}(a_{t,i,0}(j_iy))=j_{i+1}v</rh-m> by (T3), induction forces <rh-m>v=0</rh-m>, hence <rh-m>y=0</rh-m>.
+(c) If <rh-m>V=\{0\}</rh-m>, take <rh-m>\kappa\equiv 1</rh-m> and <rh-m>T_t:=\prod_{k=i}^{m-1}S_{t,k}</rh-m>. Otherwise induct on
+<rh-m>n</rh-m> (<rh-m>n=0</rh-m>: <rh-m>\kappa\equiv 1,T_t=\mathrm{id}</rh-m>). For <rh-m>n\to n+1</rh-m>, let <rh-m>(\kappa_{\mathrm{ind}},T^{\mathrm{ind}}_t)</rh-m>
+come from <rh-m>(i+1,n)</rh-m> and <rh-m>(\lambda,\kappa_{\mathrm{adj}})</rh-m> from (a) at <rh-m>(i,n)</rh-m>. For any
+<rh-m>y_0\in V\smallsetminus\{0\}</rh-m>, (T3) and (b) force <rh-m>W_{t,i+1,n}(d_{t,i,0}(a_{t,i,0}(j_iy_0)))\ne 0</rh-m>,
+so <rh-m>\lambda(t)\ne 0</rh-m>; similarly <rh-m>u_0:=w(t,n)^{-1}W_{t,i,n+1}(j_iy_0)\ne 0</rh-m> tested at <rh-m>z=u_0</rh-m>
+in (a)(ii) forces <rh-m>\kappa_{\mathrm{adj}}(t)\ne 0</rh-m>. Thus <rh-m>\beta:=\bar\lambda^{-1}\colon I\to\C^\times</rh-m>
+satisfies <rh-m>M(n,\kappa_{\mathrm{adj}}\beta)</rh-m> by (a)(i). Put
+<rh-m>\kappa:=\kappa_{\mathrm{adj}}\beta\kappa_{\mathrm{ind}}</rh-m> (<rh-m>M((n+1)^2,\kappa)</rh-m> by (T1) since
+<rh-m>n+n^2\le(n+1)^2</rh-m>) and <rh-m>T_t:=S_{t,i}\circ T^{\mathrm{ind}}_t</rh-m>. Writing
+<rh-m>d_{t,i,0}(a_{t,i,0}(j_ix))=j_{i+1}z_t(x)</rh-m> by (T3), we have
+<rh-m>\langle z_t(x),s(y')\rangle=w(t,0)^{-1}\langle x,s(S_{t,i}y')\rangle</rh-m>. Using conjugate-linearity in
+the first slot, <rh-m>W_{t,i,n+1}=w(t,n)a_{t,i,n}W_{t,i,n}</rh-m>, part (a) (dividing by <rh-m>\overline{\lambda(t)}\ne 0</rh-m>),
+and the induction hypothesis at <rh-m>(z_t(x),y)</rh-m> gives
+<rh-d>\begin{aligned}\langle W_{t,i,n+1}(j_ix),W_{t,i,n+1}(j_i(sy))\rangle
+&amp;=w(t,n)\kappa_{\mathrm{adj}}(t)\frac{w(t,1)w(t,0)}{w(t,n+1)\overline{\lambda(t)}}
+  \langle W_{t,i+1,n}(j_{i+1}z_t(x)),W_{t,i+1,n}(j_{i+1}(sy))\rangle\\
+&amp;=\kappa(t)\frac{w(t,0)w(t,1)^{n+1}}{w(t,n+1)}\langle x,s(T_ty)\rangle,\end{aligned}</rh-d>
+with <rh-m>w(t,0)</rh-m> and <rh-m>w(t,n)</rh-m> cancelling.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-definition" id="def-grid-char-moves" data-label="def:grid-char-moves"><p class="rhm-statement-head"><strong>Definition 12.10</strong> <span class="rhm-statement-title">(Grid characters, grid spaces, grid-triangle arrows, and definite-level lifts)</span></p><div class="rhm-statement-body"><p>For <rh-m>z\in\{0,1\}</rh-m>, <rh-m>\vartheta\in\mathcal{T}_m</rh-m>, <rh-m>c\in\{0,1\}</rh-m>, <rh-m>o,l,a,b,i,n\in\N</rh-m>, and finite <rh-m>N</rh-m>:</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(i)</span> <div class="rhm-item-body"><p><em>Grid character:</em> With <rh-m>\mu^0_k:=\mu^\flat(\upsilon^{-h}\chi)^k\in\mathcal{X}_{\mathrm{aut}}(E)</rh-m>
+  (weight <rh-m>-w_k</rh-m>, tame part <rh-m>\omega^k</rh-m>), define
+  <rh-d>\chi^{\mathrm{gr}}_\vartheta(c,l,N):=
+  \begin{cases}
+  \mu^0_{l+1}\vartheta^{l+1}\upsilon^{\lfloor|N|/2\rfloor} &amp; (c=1),\\
+  \mu^0_{l+1}\upsilon^{\lceil|N|/2\rceil} &amp; (c=0),
+  \end{cases}</rh-d>
+  with tame part <rh-m>\psi^{\mathrm{gr}}_\vartheta(c,l):=\omega^{l+1}\vartheta_\psi^{l+1}</rh-m> (<rh-m>c=1</rh-m>) or
+  <rh-m>\omega^{l+1}</rh-m> (<rh-m>c=0</rh-m>), and shorthand <rh-m>\chi^{\mathrm{gr}}_\vartheta(c,l)</rh-m> for the family
+  <rh-m>N\mapsto\chi^{\mathrm{gr}}_\vartheta(c,l,N)</rh-m>.</p></div></li><li><span class="rhm-item-label">(ii)</span> <div class="rhm-item-body"><p><em>Grid spaces and forms:</em> Let <rh-m>G_{z,a,b}:=I_z(a,b)</rh-m> (Definition <a class="rhm-ref" data-ref="def:grid-data" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#def-grid-data" title="Definition 11.15: Grid index sets, parameters, correspondence, Green labels, and spaces Y_j,W_j">11.15</a>(i)),
+  and define the framed Hermitian space <rh-m>S_{o,z,a,b}</rh-m> on <rh-m>G_{z,a,b}</rh-m> of signs <rh-m>\varepsilon_{z,o}(a,b)</rh-m>
+  by <rh-m>S_{0,0,0,j}:=Y_j</rh-m>, <rh-m>S_{0,1,0,0}:=Y_0\oplus\langle 1\rangle</rh-m>, <rh-m>S_{o+1,z,0,0}:=S_{o,z,0,0}^{\mathrm{neg}}</rh-m>
+  (negating the Gram matrix and signs), and the standard signed diagonal space otherwise. Set
+  <rh-m>F_{z,i,n}:=\mathcal{F}(S_{i,z,0,n},e_{\lambda_{z,i}(0,n),\varepsilon_{z,i}(0,n)})</rh-m>,
+  <rh-m>L_{z,\vartheta,i,n}:=L(\chi^{\mathrm{gr}}_\vartheta(\bar z,n+i),\Phi^{\mathrm{gr}},\mathbf{1}_{1_{\mathrm{inl}}}\bmod\fm_z(\vartheta))</rh-m>
+  (with joint harmonic <rh-m>\Phi^{\mathrm{gr}}</rh-m> from Definition <a class="rhm-ref" data-ref="def:grid-data" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#def-grid-data" title="Definition 11.15: Grid index sets, parameters, correspondence, Green labels, and spaces Y_j,W_j">11.15</a>(i)),
+  <rh-m>B_z:=F_{z,0,0}^{K_z}</rh-m> (<rh-m>K_0:=K_{\mathrm{ch}}</rh-m>, so <rh-m>B_0=\mathcal{P}(Y_0)</rh-m>; <rh-m>K_1:=K(\bar\pi_g^{b_1})</rh-m>),
+  and <rh-m>N_n(z,\vartheta):=|\GL_{G_{z,0,n}}(\cO_E/\fm_z(\vartheta))|</rh-m>. Iterating the opposite-space
+  isometry <rh-m>\mathrm{neg}_l\colon\mathcal{F}(S,e_{l,s})\xrightarrow{\sim}\mathcal{F}(S^{\mathrm{neg}},e_{l,-s})</rh-m>
+  (Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(a)(i)) <rh-m>i</rh-m> times yields a <rh-m>G_f</rh-m>-equivariant isometry
+  <rh-m>\eta_{z,i}\colon F_{z,0,0}\xrightarrow{\sim}F_{z,i,0}</rh-m>.</p></div></li><li><span class="rhm-item-label">(iii)</span> <div class="rhm-item-body"><p><em>Chain lift and level restriction on <rh-m>Y_m</rh-m>:</em> For <rh-m>0\le j\le m</rh-m>, let
+  <rh-m>\mathcal{L}^Y_{\vartheta,j}\colon\mathcal{P}(Y_0)\to\mathcal{F}(Y_j,e_{\lambda_{Y_j},\varepsilon_{Y_j}})</rh-m>
+  be the <rh-m>j</rh-m>-stage theta lift along <rh-m>Y_0\to\cdots\to Y_j</rh-m> (each stage scaled by <rh-m>[K_0(Y_i):\cJ_{\vartheta,i}]</rh-m>;
+  §<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>), let <rh-m>H^{\mathrm{last}}_\vartheta\le\prod_{w\in M\cup Q(\vartheta)}\GL_{Y_m}(\F_w)</rh-m>
+  be <rh-m>\{1\}</rh-m> at <rh-m>M</rh-m> and block upper-triangular for the block partition <rh-m>\mathrm{blk}_m\colon Y_m\to\{0,\dots,m\}</rh-m>
+  at <rh-m>Q(\vartheta)</rh-m> with pullback <rh-m>J_m:=K_{H^{\mathrm{last}}_\vartheta}\le K_0(Y_m)</rh-m>, and let
+  <rh-m>\iota^{\mathrm{lv}}_\vartheta:=\mathrm{alg}_{\lambda_{Y_m}}^{-1}\circ\mathcal{L}^Y_{\vartheta,m}</rh-m>
+  be its algebraic-form image on <rh-m>Y_m</rh-m> of level <rh-m>J_m</rh-m> and weight <rh-m>(\kappa_Y,e_m)</rh-m>.</p></div></li></ul></div></div><div class="rhm-statement rhm-theorem" id="thm-tri-chains" data-label="thm:tri-chains"><p class="rhm-statement-head"><strong>Theorem 12.11</strong> <span class="rhm-statement-title">(Grid triangles and injectivity/norms of <rh-m>\iota_\vartheta</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>z\in\{0,1\}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>First-arrow Rallis:</em>
+  For each <rh-m>i&lt;m</rh-m>, some <rh-m>C_i\in\C</rh-m> (independent of <rh-m>\vartheta</rh-m>) satisfies, for all
+  <rh-m>\vartheta\in\mathcal{T}_m</rh-m> and <rh-m>x,y\in B_z</rh-m>, with <rh-m>a_i(y):=L_{z,\vartheta,i,0}(\eta_{z,i}y)</rh-m>:
+  (i) if <rh-m>v\in F_{z,0,0}</rh-m> satisfies <rh-m>\langle v,u\rangle=\langle a_i(y),a_i(u)\rangle</rh-m> (<rh-m>\forall u\in F_{z,0,0}</rh-m>, with <rh-m>a_i(u):=L_{z,\vartheta,i,0}(\eta_{z,i}u)</rh-m>),
+  then <rh-m>v\in B_z</rh-m> and <rh-m>v=0\implies y=0</rh-m>;
+  (ii)
+  <rh-d>\sum_\gamma C_i\,\frac{\mathcal{C}_{|G_{z,0,1}|,\chi^{\mathrm{gr}}_\vartheta(\bar z,i,G_{z,0,1}),(S_{\fm_z(\vartheta)}\cup\overline{S_{\fm_z(\vartheta)}})^c}(x,y,\gamma)}{|\cO_E/\fm_z(\vartheta)|^{|G_{z,0,1}||G_{z,0,0}|}}
+  =N_0(z,\vartheta)\langle a_i(x),a_i(y)\rangle.</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Triangle theorem:</em>
+  There exist linear descents <rh-m>d_{\vartheta,i,n}\colon F_{z,i,n+1}\to F_{z,i+1,n}</rh-m> such that
+  <rh-m>(L_z,d)</rh-m> with weights <rh-m>N_n(z,\vartheta)</rh-m>, cost predicate <rh-m>(n,c)\mapsto\mathcal{C}_n(c)</rh-m> (<rh-m>G=(z=0)</rh-m>), and
+  embeddings <rh-m>\eta_{z,i}|_{B_z}</rh-m> form a triangle of size <rh-m>m</rh-m> satisfying (T1)–(T3).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Level index and injectivity of <rh-m>\iota_\vartheta</rh-m>:</em>
+  (i) There exist <rh-m>C\in\C,k_0\in\Z</rh-m> such that for all <rh-m>\vartheta\in\mathcal{T}_m</rh-m>, with
+  <rh-m>N_n:=N_n(0,\vartheta)</rh-m> and <rh-m>\delta:=\gamma(O_1(\vartheta))</rh-m>,
+  <rh-m>[K_0(Y_m):J_m]=C\,\Nm(Q(\vartheta))^{k_0}\delta^m N_m/(N_0 N_1^m)</rh-m>.
+  (ii) With <rh-m>u_\vartheta:=W_{\vartheta,0,m}</rh-m> for <rh-m>L_0</rh-m>,
+  <rh-m>\langle\iota^{\mathrm{lv}}_\vartheta(x),\iota^{\mathrm{lv}}_\vartheta(y)\rangle
+  =[K_0(Y_m):J_m]\dim(V_{\kappa_Y})\langle u_\vartheta(x),u_\vartheta(y)\rangle</rh-m>
+  (<rh-m>\forall x,y\in\mathcal{P}(Y_0)</rh-m>).
+  (iii) <rh-m>\iota^{\mathrm{lv}}_\vartheta</rh-m> is injective on <rh-m>\mathcal{P}(Y_0)</rh-m> for every
+  <rh-m>\vartheta\in\mathcal{T}_m</rh-m>.</p></div></li></ul></div></div><p class="rhm-inwords"><em>In words.</em> The grid theta lifts and descents satisfy the first-arrow Rallis inner-product formula and assemble into a size-<rh-m>m</rh-m> exchange triangle with controlled square cost; consequently, <rh-m>\iota^{\mathrm{lv}}_\vartheta</rh-m> is injective on <rh-m>\mathcal{P}(Y_0)</rh-m> for every <rh-m>m</rh-m>-fold twist <rh-m>\vartheta</rh-m>, with an explicit Petersson norm comparison.</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:firstcol-reached" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached" title="Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows">12.13</a>, Thm. <a class="rhm-ref" data-ref="thm:label-rigidity" href="/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#thm-label-rigidity" title="Theorem 12.18: Galois label uniqueness and rigidity on W_j and Y_0; former specialist-list item SP-2, closed">12.18</a>, Prop. <a class="rhm-ref" data-ref="prop:rowvol" href="/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-rowvol" title="Proposition 14.39: Volume factorisation">14.39</a>.</p><div class="rhm-proof" data-proves="thm:tri-chains"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Fix <rh-m>i&lt;m</rh-m> and set <rh-m>S_0:=S_{\fm_z(\vartheta)}^\pm</rh-m>,
+<rh-m>e_i:=e_{\lambda_{z,i}(0,0),\varepsilon_{z,i}(0,0)}</rh-m> on <rh-m>S_{i,z,0,0}</rh-m> (so
+<rh-m>F_{z,i,0}=\mathcal{F}(S_{i,z,0,0},e_i)</rh-m>, Definition <a class="rhm-ref" data-ref="def:grid-char-moves" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#def-grid-char-moves" title="Definition 12.10: Grid characters, grid spaces, grid-triangle arrows, and definite-level lifts">12.10</a>(ii)), and
+<rh-m>b:=\chi^{\mathrm{gr}}_\vartheta(\bar z,i,G_{z,0,1})</rh-m> (Definition <a class="rhm-ref" data-ref="def:grid-char-moves" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#def-grid-char-moves" title="Definition 12.10: Grid characters, grid spaces, grid-triangle arrows, and definite-level lifts">12.10</a>(i)).
+By Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(b)(i),(iii) (at <rh-m>o=i</rh-m>, <rh-m>d=0</rh-m>, <rh-m>(0,0)\to(0,1)</rh-m>, valid for
+every <rh-m>i&lt;m</rh-m> as the first grid coordinate is <rh-m>0</rh-m>), <rh-m>\lambda_{z,i}(0,0)</rh-m> and <rh-m>\lambda_{z,i}(0,1)</rh-m>
+have gap <rh-m>h</rh-m> for <rh-m>\varepsilon_{z,i}(0,0)</rh-m> and <rh-m>\varepsilon_{z,i}(0,1)</rh-m> and satisfy
+<rh-m>\mathrm{corr}(\gamma_{\bar z,i},\gamma_{\bar z,i};\lambda_{z,i}(0,0),\lambda_{z,i}(0,1))</rh-m>, so
+<rh-m>L_{z,\vartheta,i,0}</rh-m> is a two-way discrete-series edge from <rh-m>S_{i,z,0,0}</rh-m> to <rh-m>S_{i,z,0,1}</rh-m> with
+target rank <rh-m>|G_{z,0,1}|=r+t&gt;2(r+z)=2|G_{z,0,0}|</rh-m> (<rh-m>t=5r\ge r+3</rh-m>). By sharpness
+(Lemma <a class="rhm-ref" data-ref="lem:appB-sharp" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-sharp" title="Lemma B.15: Sharp data and Lemma S">B.15</a> / <a class="rhm-lib" data-ref="lib:B31.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-3" title="(B31.3): New">(B31.3)</a>), <rh-m>\mathbf{1}_{1_{\mathrm{inl}}}\bmod\fm_z(\vartheta)</rh-m>
+is vacuum off <rh-m>S_0</rh-m> and sharp on <rh-m>K_{\mathrm{loc}}(S_0^c)</rh-m> for <rh-m>J=K(\fm_z(\vartheta))\le K_z</rh-m>
+(since <rh-m>\fm_0(\vartheta)=MQ(\vartheta)</rh-m> with <rh-m>K_0=K_{\mathrm{ch}}=K(M)</rh-m>, and
+<rh-m>\fm_1(\vartheta)=M^{b_1}</rh-m> with <rh-m>K_1=K(\bar\pi_g^{b_1})</rh-m>) with mass
+<rh-m>c=(|\cO_E/\fm_z(\vartheta)|^{|G_{z,0,1}||G_{z,0,0}|}N_0(z,\vartheta))^{-1}&gt;0</rh-m> (the level factor
+<rh-m>N_0(z,\vartheta)^{-1}</rh-m> cancels against the prefactor <rh-m>N_0(z,\vartheta)</rh-m> on the right-hand side
+of (a)(ii)). For <rh-m>x,y\in B_z=F_{z,0,0}^{K_z}</rh-m>, the <rh-m>G_f</rh-m>-equivariant isometry
+<rh-m>\eta_{z,i}\colon F_{z,0,0}\xrightarrow{\sim}F_{z,i,0}</rh-m> of Definition <a class="rhm-ref" data-ref="def:grid-char-moves" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#def-grid-char-moves" title="Definition 12.10: Grid characters, grid spaces, grid-triangle arrows, and definite-level lifts">12.10</a>(ii)
+(iterating Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(a)(i) <rh-m>i</rh-m> times) sends <rh-m>x,y</rh-m> to
+<rh-m>\tilde x:=\eta_{z,i}x</rh-m> and <rh-m>\tilde y:=\eta_{z,i}y</rh-m> in
+<rh-m>F_{z,i,0}^{K_z}=\mathcal{F}(S_{i,z,0,0},e_i)^{K_z}\le\mathcal{F}(S_{i,z,0,0},e_i)^J</rh-m>
+with <rh-m>\langle\tilde x,R(1,g)\tilde y\rangle=\langle x,R(1,g)y\rangle</rh-m> for all <rh-m>g\in G_f</rh-m>, hence
+<rh-m>\mathcal{C}_{|G_{z,0,1}|,b,S_0^c}(\tilde x,\tilde y,\gamma)=\mathcal{C}_{|G_{z,0,1}|,b,S_0^c}(x,y,\gamma)</rh-m>
+for every coset <rh-m>\gamma</rh-m>. The large-gap discrete-series kernel <rh-m>e_i</rh-m> on <rh-m>S_{i,z,0,0}</rh-m> is a rank-one
+idempotent kernel satisfying <a class="rhm-ref" data-ref="eq:pilotB-rankone" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#eq-pilotB-rankone" title="({B.13c})">({B.13c})</a>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(a)(ii)), every form in <rh-m>\mathcal{F}(S_{i,z,0,0},e_i)^J</rh-m>
+(in particular <rh-m>\tilde x,\tilde y</rh-m>) is smooth, <rh-m>K_\infty</rh-m>-finite, <rh-m>Z(\mathfrak{g}_\infty)</rh-m>-finite,
+rapidly decreasing, and cuspidal (Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(i),(iii)), and <rh-m>b</rh-m> is
+unramified off <rh-m>S_0</rh-m> with archimedean component <rh-m>b_\infty</rh-m> of weight <rh-m>\gamma_{\bar z,i}(G_{z,0,1})</rh-m>
+independent of the weight-<rh-m>0</rh-m> tame twist <rh-m>\vartheta\in\mathcal{T}_m</rh-m> (§<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a>, so
+<rh-m>\vartheta_\infty\equiv1</rh-m>), while the <rh-m>i</rh-m>-th joint harmonic vector <rh-m>v_{\Phi^{\mathrm{gr}}}</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:grid-data" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#def-grid-data" title="Definition 11.15: Grid index sets, parameters, correspondence, Green labels, and spaces Y_j,W_j">11.15</a>(i)) and <rh-m>e_i</rh-m> are also independent of <rh-m>\vartheta</rh-m>. Since the <rh-m>i</rh-m>-th
+edge satisfies <rh-m>\mathrm{corr}(\gamma_{\bar z,i},\gamma_{\bar z,i};\lambda_{z,i}(0,0),\lambda_{z,i}(0,1))</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(a)(i) gives <rh-m>I_\infty(v_{\Phi^{\mathrm{gr}}},e_i;b_\infty)&gt;0</rh-m>
+(independent of <rh-m>\vartheta</rh-m>). Applying Lemma <a class="rhm-ref" data-ref="lem:pilotB-rallis-euler" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-rallis-euler" title="Lemma B.13.14: Rank-one idempotent-kernel translate identity, injectivity, and Euler coset sum">B.13.14</a>(ii) (<a class="rhm-lib" data-ref="lib:B31.2c" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-2c" title="(B31.2c): New">(B31.2c)</a>,
+valid for arbitrary-signature <rh-m>S_{i,z,0,0},S_{i,z,0,1}</rh-m>) to <rh-m>\tilde x,\tilde y\in F_{z,i,0}^{K_z}</rh-m>
+with <rh-m>a_i(x)=L_{z,\vartheta,i,0}(\tilde x)</rh-m> and <rh-m>a_i(y)=L_{z,\vartheta,i,0}(\tilde y)</rh-m> gives
+<rh-m>C_i:=\Vol([\U(S_{i,z,0,1})])\,I_\infty(v_{\Phi^{\mathrm{gr}}},e_i;b_\infty)\in\C^\times</rh-m>
+independent of <rh-m>\vartheta</rh-m>, the convergent Rallis coset sum (a)(ii) (via
+<rh-m>\mathcal{C}_{|G_{z,0,1}|,b,S_0^c}(\tilde x,\tilde y,\gamma)=\mathcal{C}_{|G_{z,0,1}|,b,S_0^c}(x,y,\gamma)</rh-m>),
+and injectivity of <rh-m>L_{z,\vartheta,i,0}</rh-m> on <rh-m>F_{z,i,0}^{K_z}</rh-m>, hence of
+<rh-m>a_i=L_{z,\vartheta,i,0}\circ\eta_{z,i}</rh-m> on <rh-m>B_z</rh-m>
+(<rh-m>v=0\implies\|a_i(y)\|^2=\langle v,y\rangle=0\implies\tilde y=\eta_{z,i}y=0\implies y=0</rh-m>
+as <rh-m>\eta_{z,i}</rh-m> is an isometry). Finally, for each <rh-m>k\in K_z</rh-m> and <rh-m>w\in F_{z,0,0}</rh-m>,
+<rh-m>G_f</rh-m>-equivariance of <rh-m>\eta_{z,i}</rh-m> gives <rh-m>a_i(k\cdot w)=L_{z,\vartheta,i,0}(k\cdot\eta_{z,i}w)</rh-m>,
+while <rh-m>(k^{-1},\tilde k^{-1})</rh-m> with <rh-m>\tilde k:=\diag(k,1)\in K_0(S_{i,z,0,1})</rh-m> fixes
+<rh-m>1_{\mathrm{inl}}\bmod\fm_z(\vartheta)</rh-m> (as <rh-m>\tilde k 1_{\mathrm{inl}}k^{-1}=1_{\mathrm{inl}}</rh-m>)
+and therefore scales the finite datum by a unit-modulus scalar <rh-m>\zeta\in S^1</rh-m> under the Weil action
+(Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W1)), yielding <rh-m>a_i(k\cdot w)=\zeta\,R(1,\tilde k)a_i(w)</rh-m> and
+(since <rh-m>k\cdot y=y</rh-m>) <rh-m>a_i(y)=a_i(k\cdot y)=\zeta\,R(1,\tilde k)a_i(y)</rh-m>; by <rh-m>|\zeta|=1</rh-m> and
+unitarity of <rh-m>R(1,\tilde k)</rh-m>,
+<rh-m>\langle v,k\cdot w\rangle=\langle a_i(y),a_i(k\cdot w)\rangle=\langle a_i(y),a_i(w)\rangle=\langle v,w\rangle</rh-m>
+(<rh-m>\forall w\in F_{z,0,0}</rh-m>), forcing <rh-m>v\in F_{z,0,0}^{K_z}=B_z</rh-m>.</p>
+<p>(b) Put <rh-m>b_{i,\vartheta}(n):=\chi^{\mathrm{gr}}_\vartheta(\bar z,i,n)^{-1}\upsilon^{|n|}</rh-m>. By
+Proposition <a class="rhm-ref" data-ref="prop:grid-params" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#prop-grid-params" title="Proposition 11.16: Grid signs, gaps, interlacing, edge correspondence, and steepness">11.16</a>(b)(iii)–(iv), lifts <rh-m>L_{i,n}:=L_{z,\vartheta,i,n}</rh-m> and
+descents along <rh-m>b_{i,\vartheta}</rh-m> from <rh-m>(i,n+1)</rh-m> to <rh-m>(i+1,n)</rh-m> (polynomials <rh-m>\Phi_{i,n}</rh-m> from
+<rh-m>F_{i,n}</rh-m>, reversed edges <rh-m>R_{i,n}</rh-m>) are edge families for <rh-m>i+n&lt;m</rh-m>. At <rh-m>n=0</rh-m>, put
+<rh-m>\Psi_0:=\mathbf{1}_{1_{\mathrm{inl}}}\bmod\fm_z(\vartheta)</rh-m>, <rh-m>\Psi'_0:=\bar\Psi_0^{u_-^{-1}}</rh-m>,
+and <rh-m>Q:=\overline{\Phi^{\mathrm{gr}}}</rh-m>. For <rh-m>u\in F_{z,i,0}</rh-m>, <rh-m>v:=\mathrm{neg}_l(u)\in F_{z,i+1,0}</rh-m>,
+and <rh-m>z_1\in F_{z,i,1}</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>(b) and
+Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W2) (<rh-m>c_{\mathrm{neg}}\in S^1</rh-m>, kind U) give
+<rh-m>\langle z_1,L_{i,0}u\rangle=\overline{c_{\mathrm{neg}}}\langle D_{S_{i+1,z,0,0},S_{i,z,0,1}}(b_{i,\vartheta},Q,\Psi'_0)z_1,v\rangle
+=\overline{c_{\mathrm{neg}}}\langle z_1,\overline{L_{S_{i+1,z,0,0},S_{i,z,0,1}}(b_{i,\vartheta},Q,\Psi'_0)\bar v}\rangle</rh-m>
+by Fubini; polynomial Petersson descent (Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>(b) / <a class="rhm-lib" data-ref="lib:B31.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-5" title="(B31.5): New">(B31.5)</a>
+on <rh-m>F_{i,0}</rh-m> with <rh-m>Q</rh-m>) yields kind-A <rh-m>\kappa_0\in\C</rh-m> replacing <rh-m>Q</rh-m> by <rh-m>\Phi_{i,0}</rh-m>, so setting
+<rh-m>p_{i,\vartheta}:=c_{\mathrm{neg}}\overline{\kappa_0}\,\Psi'_0\bmod\fm_z(\vartheta)</rh-m> makes
+<rh-m>\langle z_1,L_{i,0}u\rangle=\langle D(b_{i,\vartheta},\Phi_{i,0},p_{i,\vartheta})z_1,\mathrm{neg}_l(u)\rangle</rh-m>
+(conjugate-linear in slot <rh-m>1</rh-m>). Set inductively <rh-m>e_{\vartheta,i,0}:=p_{i,\vartheta}</rh-m>,
+<rh-m>e_{\vartheta,i,n+1}:=(e_{\vartheta,i,n})^+</rh-m> (§<a class="rhm-ref" data-ref="sub:exch-main" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor" title="Real data, determinant vectors, the square law, and the Exchange Theorem">11.3</a>), and
+<rh-m>d_{\vartheta,i,n}:=D(b_{i,\vartheta},\Phi_{i,n},e_{\vartheta,i,n})</rh-m>. Then (T1) is
+Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(a) plus additivity, and (T3) follows from <rh-m>n=0</rh-m> adjointness and (a)(i).</p>
+<p>For (T2) (<rh-m>i+n+1&lt;m</rh-m>), let <rh-m>p_0:=(\upsilon^{-(n+1)h}\chi^{n+1},(n+1)h,\omega^{n+1},t-z)\in\mathfrak{P}_D</rh-m>
+(<rh-m>1\le t-z\le t</rh-m>, <rh-m>(n+1)h\le mh\le 4b</rh-m>). By Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(c), <rh-m>(\nu_0\vartheta^{n+1})^{-1}</rh-m>
+(at <rh-m>z=0</rh-m>; <rh-m>\nu_0^{-1}</rh-m> at <rh-m>z=1</rh-m>) is tame for <rh-m>\fm_z(\vartheta)</rh-m> and its exchange constants weakly
+cost <rh-m>1</rh-m> square. Apply Theorem <a class="rhm-ref" data-ref="thm:one-square" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#thm-one-square" title="Theorem 12.7: One-square exchange law">12.7</a> twice with <rh-m>\sigma_{\mathrm{sw}}</rh-m>:</p><ol class="rhm-list"><li><div class="rhm-item-body"><p><em>Square <rh-m>S</rh-m> (<rh-m>e=t-z</rh-m>):</em> on <rh-m>(S_{i,z,0,n+1},S_{i+1,z,0,n+1},S_{i,z,0,n+2},S_{i+1,z,0,n})</rh-m>
+  with edges <rh-m>(F_{i,n+1},L_{i,n+1},L_{i+1,n},F_{i,n})</rh-m>. Entrywise on base index <rh-m>a</rh-m>, signs match
+  pairwise (<rh-m>a\le i</rh-m>), are <rh-m>+1</rh-m> (<rh-m>i&lt;a\le i+n+1</rh-m>), and cross-match (<rh-m>a\ge i+n+2</rh-m>), giving
+  <rh-m>n_-(U_1\oplus U_2)=n_-(A\oplus A')</rh-m>. Evenness of <rh-m>|U_1|+|U_2|=2|G_{z,0,n+1}|</rh-m> makes
+  <rh-m>|p|\equiv|q|\pmod 2</rh-m> for <rh-m>|p|+|q|=|U_1|+|U_2|</rh-m>, giving
+  <rh-m>\chi^{\mathrm{gr}}_\vartheta(\bar z,n+1+i,p)b_i(q)=(\nu_0\vartheta^{n+1})^{[U_1\oplus U_2]}</rh-m>
+  at <rh-m>z=0</rh-m> (and <rh-m>\nu_0^{[U_1\oplus U_2]}</rh-m> at <rh-m>z=1</rh-m>);
+  the weight bound holds as <rh-m>k+t+1\le h_2,r+6\le t</rh-m>. Theorem <a class="rhm-ref" data-ref="thm:one-square" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#thm-one-square" title="Theorem 12.7: One-square exchange law">12.7</a> gives uniform
+  <rh-m>C_S,\kappa_S</rh-m> and <rh-m>c_S(\vartheta)\in\C^\times</rh-m> (<rh-m>|c_S|^2=C_S\Pi(S_{\fm_z(\vartheta)},(\nu_0\vartheta^{n+1})^{-1},t-z)</rh-m>, with <rh-m>\nu_0^{-1}</rh-m> in place of <rh-m>(\nu_0\vartheta^{n+1})^{-1}</rh-m> when <rh-m>z=1</rh-m>)
+  producing the square law <rh-m>\mathsf{Sq}</rh-m> with ratio <rh-m>\kappa_S/c_S(\vartheta)</rh-m> and <rh-m>\sigma_{\mathrm{sw}}</rh-m> over
+  <rh-m>R:=\cO_E/\fm_z(\vartheta)</rh-m> for the tuple <rh-m>(U_1,U_2,A,A')=(S_{i,z,0,n+1},S_{i+1,z,0,n+1},S_{i,z,0,n+2},S_{i+1,z,0,n})</rh-m>
+  (<rh-m>|A|=|G_{z,0,n+2}|=|A'|+2(t-z)</rh-m>). Applying Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(b)(i) at
+  <rh-m>p=e_{\vartheta,i,n}</rh-m> (<rh-m>p^+=e_{\vartheta,i,n+1}</rh-m>) puts <rh-m>|\GL_{|A'|}(R)|=N_n(z,\vartheta)</rh-m> on the
+  <rh-m>A'</rh-m>-side (<rh-m>L_{i+1,n}\circ d_{\vartheta,i,n}</rh-m>) and <rh-m>|\GL_{|A|}(R)|=N_{n+2}(z,\vartheta)</rh-m> on the
+  <rh-m>A</rh-m>-side (<rh-m>d_{\vartheta,i,n+1}\circ L_{i,n+1}</rh-m>), yielding (T2) with
+  <rh-m>\lambda(\vartheta):=\kappa_S/c_S(\vartheta)</rh-m> (so no level-index factor enters <rh-m>\lambda(\vartheta)</rh-m>).
+  At <rh-m>z=0</rh-m>, if <rh-m>\kappa_S\ne 0</rh-m> then <rh-m>\beta:=\overline{c_S/\kappa_S}</rh-m> satisfies <rh-m>\mathcal{C}_1(\beta)</rh-m>
+  (Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(c)).</p></div></li><li><div class="rhm-item-body"><p><em>Square <rh-m>T</rh-m> (<rh-m>e=0</rh-m>, <rh-m>z=0</rh-m>):</em> on <rh-m>(S_{i+1,0,0,n},S_{i,0,0,n+2},S_{i+1,0,0,n+1},S_{i,0,0,n+1})</rh-m>
+  with <rh-m>(R_{i,n+1},L_{i+1,n},L_{i,n+1},R_{i,n})</rh-m>. The same checks give uniform <rh-m>C_T,\kappa_T</rh-m> and
+  <rh-m>c_T(\vartheta)\in\C^\times</rh-m> (<rh-m>|c_T|^2=C_T</rh-m>). Here <rh-m>|A|=|A'|=|N\oplus T|=|Y_{n+1}|</rh-m>
+  (<rh-m>N=G_{0,0,n}</rh-m>, <rh-m>N\oplus T=G_{0,0,n+1}</rh-m>), so the level factor <rh-m>|\GL_{N\oplus T}(R)|</rh-m> cancels
+  identically on both sides of Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(b)(i). Since <rh-m>\fm_0(\vartheta)=MQ</rh-m>
+  is squarefree, <rh-m>\chi_0</rh-m> is primitive (Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(b)), so
+  Proposition <a class="rhm-ref" data-ref="prop:exch-square" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#prop-exch-square" title="Proposition 11.12: Opposite/isometric theta integrals and the finite-ring Fourier square law">11.12</a>(c) applies
+  with the primitive additive character <rh-m>\psi_{\fm_0}</rh-m> (<rh-m>\psi_{\fm_0}(x\bmod\fm_0):=\psi_0(t_{\fm_0}^{-1}x)</rh-m>)
+  and <rh-m>\gamma_G(\vartheta)</rh-m> (<rh-m>|\gamma_G|^2|\cO_E/MQ|^{t(t+2|Y_n|)}=1</rh-m>).
+  Put <rh-m>(U_1,U_2,A,A'):=(S_{i+1,0,0,n},S_{i,0,0,n+2},S_{i+1,0,0,n+1},S_{i,0,0,n+1})</rh-m>, <rh-m>p:=e_{\vartheta,i,n}</rh-m>,
+  flip scalar <rh-m>u_{\fm_0}:=\bar u/u\in\U(1)(\A_{E,f})</rh-m> (<rh-m>u:=t_{\fm_0}\alpha_E</rh-m>), and explicit swap
+  polynomials <rh-m>M_0(Z):=\overline{\Phi_{i,n}}(-\diag(\varepsilon_{A'})Z^{\mathsf T}\diag(\varepsilon_{U_1}))</rh-m>
+  (so <rh-m>(v_{\Phi_{i,n}})^{\mathrm{sw}}=v_{M_0}</rh-m>) and
+  <rh-m>M(W):=\overline{\Phi^{\mathrm{rev}}_{i,n+1}}(-\diag(\varepsilon_{U_2})W^{\mathsf T}\diag(\varepsilon_A))</rh-m>
+  (so <rh-m>(v_M)^{\mathrm{sw}}=v_{\Phi^{\mathrm{rev}}_{i,n+1}}</rh-m>, where <rh-m>\Phi^{\mathrm{rev}}_{i,n},\Phi^{\mathrm{rev}}_{i,n+1}</rh-m>
+  are the joint harmonics of <rh-m>R_{i,n},R_{i,n+1}</rh-m>). For <rh-m>z\in F_{0,i,n+2}</rh-m> with <rh-m>L_{i,n+1}</rh-m>-adjoint
+  <rh-m>x\in F_{0,i,n+1}</rh-m> and <rh-m>y\in F_{0,i+1,n}</rh-m>, set <rh-m>y^{\mathrm{sh}}:=R(1,u_{\fm_0}^{-1}I_{U_1})y\in F_{0,i+1,n}</rh-m>.
+  Conjugate-swap on <rh-m>(U_1,A')</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W3)(ii) / <a class="rhm-lib" data-ref="lib:B31.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-5" title="(B31.5): New">(B31.5)</a>, factor <rh-m>c_1</rh-m>
+  with <rh-m>|c_1|^2|\cO_E/MQ|^{|Y_{n+1}||Y_n|}=1</rh-m>) and <rh-m>g_1\mapsto g_1(1,u_{\fm_0}^{-1}I_{U_1})</rh-m> yield
+  <rh-m>\langle d_{\vartheta,i,n}x,y\rangle=c_1(\vartheta)\langle x,D_{A',U_1}(b_{i,\vartheta},M_0,\widehat{\bar p}_{\psi_{\fm_0}})y^{\mathrm{sh}}\rangle</rh-m>.
+  Conjugating Fubini <rh-m>\langle D_{A',U_1}(b_{i,\vartheta},M_0,\widehat{\bar p}_{\psi_{\fm_0}})y^{\mathrm{sh}},x\rangle=\langle y^{\mathrm{sh}},\overline{L_{A',U_1}(b_{i,\vartheta},M_0,\widehat{\bar p}_{\psi_{\fm_0}})\bar x}\rangle</rh-m>
+  and applying Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>(b) on <rh-m>R_{i,n}</rh-m> (polynomial <rh-m>M_0</rh-m>, kind-A <rh-m>\kappa_{M_0}</rh-m>)
+  gives <rh-m>c_1(\vartheta)\overline{\kappa_{M_0}}\langle x,D_{A',U_1}(b_{i,\vartheta},\Phi^{\mathrm{rev}}_{i,n},\widehat{\bar p}_{\psi_{\fm_0}})y^{\mathrm{sh}}\rangle</rh-m>;
+  moving <rh-m>L_{i,n+1}</rh-m> onto <rh-m>z</rh-m> (<rh-m>\langle x,w\rangle=\langle z,L_{i,n+1}w\rangle</rh-m>) and applying the Fourier
+  square law of <rh-m>T</rh-m> at <rh-m>p</rh-m> gives
+  <rh-m>c_1(\vartheta)\overline{\kappa_{M_0}}\gamma_G(\vartheta)(\kappa_T/c_T(\vartheta))\langle z,D_{U_2,A}(b_{i,\vartheta},\Phi^{\mathrm{rev}}_{i,n+1},\widehat{\overline{p^+}}_{\psi_{\fm_0}})(L_{i+1,n}y^{\mathrm{sh}})\rangle</rh-m>.
+  By Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(a)(iv),
+  <rh-m>L_{i+1,n}y^{\mathrm{sh}}=\zeta_{\mathrm{sh}}(\vartheta)\,R(1,u_{\fm_0}^{-1}I_A)(L_{i+1,n}y)</rh-m>
+  with central unit phase
+  <rh-m>\zeta_{\mathrm{sh}}(\vartheta):=a_\vartheta(U_1)_f(u_{\fm_0})^{|A|}a_\vartheta(A)_f(u_{\fm_0})^{-|U_1|}\in S^1</rh-m>
+  (<rh-m>a_\vartheta:=\chi^{\mathrm{gr}}_\vartheta(1,n+1+i)</rh-m>); shifting <rh-m>h\mapsto h(1,u_{\fm_0}I_A)</rh-m>,
+  inverting conjugate-swap on <rh-m>(A,U_2)</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W3)(ii), <rh-m>c'_1{}^{-1}</rh-m> with
+  <rh-m>|c'_1|^2|\cO_E/MQ|^{|Y_{n+2}||Y_{n+1}|}=1</rh-m>) to obtain
+  <rh-m>\langle z,\overline{L_{A,U_2}(b_{i,\vartheta},M,p^+)(\overline{L_{i+1,n}y})}\rangle</rh-m>, and applying
+  Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>(b) on <rh-m>F_{i,n+1}</rh-m> (polynomial <rh-m>M</rh-m>, kind-A <rh-m>\kappa_M</rh-m>) yields
+  <rh-m>\langle d_{\vartheta,i,n}x,y\rangle=\kappa(\vartheta)\langle d_{\vartheta,i,n+1}z,L_{i+1,n}y\rangle</rh-m>,
+  where <rh-m>\kappa(\vartheta):=(\kappa_T/c_T(\vartheta))\gamma_G(\vartheta)c_1(\vartheta)c'_1(\vartheta)^{-1}\zeta_{\mathrm{sh}}(\vartheta)\overline{\kappa_{M_0}}\kappa_M</rh-m>
+  satisfies <rh-m>|\kappa(\vartheta)|^2=(|\kappa_T\overline{\kappa_{M_0}}\kappa_M|^2/C_T)|\cO_E/MQ|^{t^2}</rh-m>
+  (<rh-m>C_T&gt;0</rh-m>), hence <rh-m>\mathcal{C}^{\mathrm{wk}}_0(\kappa)</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:cost-squares" href="/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#lem-cost-squares" title="Lemma 12.8: Cost of residue powers, primitivity, and one-square exchange cost">12.8</a>(a).</p></div></li></ol><p>(c)(i) By Proposition <a class="rhm-ref" data-ref="prop:iotaequiv" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-iotaequiv" title="Proposition 6.20: Level equivariance of ι_ϑ and parabolic index">6.20</a>(b), the parabolic subgroup of <rh-m>\GL_{Y_n}(R)</rh-m> preserving
+the block partition <rh-m>\mathrm{blk}_n</rh-m> has cardinality <rh-m>|\GL_r(R)||\GL_t(R)|^n|R|^{c_n}</rh-m> (<rh-m>c_n\in\Z</rh-m>).
+At <rh-m>w\in Q(\vartheta)</rh-m>, comparing local factors of <rh-m>[K_0(Y_m):J_m]</rh-m>, <rh-m>\delta</rh-m>, and <rh-m>N_m/(N_0N_1^m)</rh-m>
+shows <rh-m>\Nm(Q(\vartheta))^{(c_1-tr)m-c_m}</rh-m> matches identically, while chosen-place factors give <rh-m>C</rh-m>.
+(ii) Immediate from Propositions <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(iii) and <a class="rhm-ref" data-ref="prop:iotaequiv" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-iotaequiv" title="Proposition 6.20: Level equivariance of ι_ϑ and parabolic index">6.20</a>(b)
+(<rh-m>[K_0(Y_n):\cJ_{\vartheta,n}]=N_n(0,\vartheta)</rh-m>).
+(iii) <rh-m>\iota^{\mathrm{lv}}_\vartheta(y)=0\implies u_\vartheta(y)=0</rh-m> by (ii) (since
+<rh-m>[K_0(Y_m):J_m],\dim(V_{\kappa_Y})&gt;0</rh-m>), forcing <rh-m>y=0</rh-m> by (b) and Proposition <a class="rhm-ref" data-ref="prop:tri-norms" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#prop-tri-norms" title="Proposition 12.9: Injectivity and Gram determinant of weighted chains in a triangle">12.9</a>(b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

@@ -1,0 +1,44 @@
+<p>For a Dirichlet character <rh-m>\chi</rh-m> modulo <rh-m>M</rh-m>, let <rh-m>\tilde L(s,\chi)</rh-m> be the entire function equal to
+<rh-m>L(s,\chi)</rh-m> if <rh-m>\chi</rh-m> is non-principal and <rh-m>(s-1)L(s,\chi)</rh-m> (analytically continued across <rh-m>s=1</rh-m>) if
+<rh-m>\chi</rh-m> is principal. Define
+<rh-d>\lambda_M(\nu):=\mathbf{1}_{\nu\equiv1\pmod M}\,\Lambda(\nu)\big(1-\chi_d(\nu)\big),\qquad
+\Sigma_r(x):=\frac{1}{x^r}\sum_{1\le\nu\le x}\lambda_M(\nu)\,\nu^{r-1}\quad(r\in\{0,1\}),</rh-d>
+where <rh-m>\Lambda</rh-m> is von Mangoldt’s function and <rh-m>\chi_d(\nu)=(\frac{\nu}{d})</rh-m>, and define the
+mean logarithmic derivative and normalised remainder by
+<rh-d>\begin{aligned}\mathcal{L}_M(s)&amp;:=\frac{1}{\varphi(M)}\Bigg(\sum_{\xi\bmod M}\Big(\frac{\tilde L'}{\tilde L}(s,\xi\chi_d)-\frac{\tilde L'}{\tilde L}(s,\xi)\Big)-1\Bigg),\\
+R_M(x)&amp;:=\Sigma_0(x)-\Sigma_1(x)-\frac{\log x}{\varphi(M)}-\re\,\mathcal{L}_M(1)\qquad(x&gt;0).\end{aligned}</rh-d>
+Note that <rh-m>0\le\lambda_M(\nu)\le2\nu</rh-m> (as <rh-m>\Lambda(\nu)\le\log\nu\le\nu</rh-m>), so <rh-m>|\Sigma_r(x)|\le2x</rh-m>
+for <rh-m>x\ge1</rh-m>. When <rh-m>M=1</rh-m>, <rh-m>\tilde L(s,1)=(s-1)\zeta(s)</rh-m> has logarithmic derivative
+<rh-m>\frac{1}{s-1}+\frac{\zeta'}{\zeta}(s)\to\gamma</rh-m> as <rh-m>s\to1</rh-m>, so
+<rh-m>\re\,\mathcal{L}_1(1)=\re\frac{L'}{L}(1,\chi_d)-\gamma-1=-1-\ell_d</rh-m>.
+Moreover, for every integer <rh-m>A\ge1</rh-m> and <rh-m>0&lt;z\le A</rh-m>, writing
+<rh-m>\sum_{1\le\nu\le z}\lambda_M(\nu)(\frac1\nu-\frac1z)=\frac1A\sum_{\nu=1}^A\lambda_M(\nu)(\frac A\nu-\frac Az)^+</rh-m>
+immediately yields
+<span class="rhm-anchor" id="eq-Rsum"></span><rh-d>\tag{3.1}
+R_M(z)=\frac{1}{A}\sum_{\nu=1}^A\lambda_M(\nu)\Big(\frac{A}{\nu}-\frac{A}{z}\Big)^+
+-\frac{\log z}{\varphi(M)}-\re\,\mathcal{L}_M(1).</rh-d></p><div class="rhm-statement rhm-definition" id="def-polar" data-label="def:polar"><p class="rhm-statement-head"><strong>Definition 3.1</strong> <span class="rhm-statement-title">(Polar functions)</span></p><div class="rhm-statement-body"><p>A measurable function <rh-m>E\colon\R\to\R</rh-m> is <em>polar with residue function <rh-m>r\colon\C\to\C</rh-m></em> if
+there exist <rh-m>C&gt;0</rh-m> and a meromorphic function <rh-m>\Phi</rh-m> on <rh-m>\C</rh-m> such that:
+(i) <rh-m>|E(v)|\le Ce^v</rh-m> for all <rh-m>v\ge0</rh-m>;
+(ii) <rh-m>\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv</rh-m> for <rh-m>\re s&gt;2</rh-m>;
+(iii) <rh-m>\Phi</rh-m> is analytic on <rh-m>\{\re s\ge1\}</rh-m>; and
+(iv) for every <rh-m>\rho\in\C</rh-m> with <rh-m>\re\rho&gt;0</rh-m>, <rh-m>(s-\rho)\Phi(s)\to r(\rho)</rh-m> as <rh-m>s\to\rho</rh-m>.</p></div></div><div class="rhm-statement rhm-proposition" id="prop-polar" data-label="prop:polar"><p class="rhm-statement-head"><strong>Proposition 3.2</strong></p><div class="rhm-statement-body"><p>If <rh-m>d\equiv7\pmod8</rh-m> is prime and <rh-m>\gcd(M,d)=1</rh-m>, then <rh-m>v\mapsto R_M(e^v)</rh-m> is polar with residue
+function
+<rh-d>r(\rho)=\begin{cases}
+\dfrac{1}{\varphi(M)\,\rho(1-\rho)}\displaystyle\sum_{\xi\bmod M}\big(\ord_\rho\tilde L(\cdot,\xi)-\ord_\rho\tilde L(\cdot,\xi\chi_d)\big)
+&amp; (\re\rho&gt;0,\;\rho\ne1),\\[6pt]
+0 &amp; (\rho=1\text{ or }\re\rho\le0).
+\end{cases}</rh-d></p></div></div><p class="rhm-inwords"><em>In words.</em> The exponential-scale non-split prime remainder <rh-m>v\mapsto R_M(e^v)</rh-m> has a meromorphic Laplace transform analytic on <rh-m>\re s\ge1</rh-m>, whose residue at <rh-m>\re\rho&gt;0</rh-m> (<rh-m>\rho\ne1</rh-m>) is proportional (with factor <rh-m>\frac{1}{\varphi(M)\rho(1-\rho)}</rh-m>) to the net zero multiplicity of <rh-m>\tilde L(\cdot,\xi)</rh-m> minus that of the twists <rh-m>\tilde L(\cdot,\xi\chi_d)</rh-m>, summed over <rh-m>\xi\bmod M</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:grh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh" title="Theorem 1.1: GRH, half-plane form">1.1</a>, Thm. <a class="rhm-ref" data-ref="thm:onesided" href="/riemann-hypothesis/reader/3-2-long-window-bound-and-the-one-sided-criterion#thm-onesided" title="Theorem 3.4: One-sided criterion">3.4</a>.</p><div class="rhm-proof" data-proves="prop:polar"><p class="rhm-proof-head"><em>Proof.</em></p><p>Put <rh-m>\kappa=\re\,\mathcal{L}_M(1)</rh-m> and <rh-m>\Phi(s)=(\mathcal{L}_M(s)/s-\kappa)/(s-1)</rh-m>. For <rh-m>v\ge0</rh-m>,
+<rh-m>|R_M(e^v)|\le 2e^v+2e^v+v+|\kappa|\le(|\kappa|+5)e^v</rh-m>. For <rh-m>\re s&gt;2</rh-m>, the Dirichlet series
+<rh-m>\sum_{n\ge1}\lambda_M(n)n^{-s}=\varphi(M)^{-1}\sum_\xi\big(\frac{L'}{L}(s,\xi\chi_d)-\frac{L'}{L}(s,\xi)\big)</rh-m>
+(by orthogonality modulo <rh-m>M</rh-m>, using that <rh-m>\xi\chi_d</rh-m> is non-principal because <rh-m>\gcd(M,d)=1</rh-m> and
+<rh-m>d\ge7</rh-m>; <a class="rhm-lib" data-ref="lib:B1.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B1-2" title="(B1.2): Classical">(B1.2)</a>) equals both
+<rh-m>(s-1)\int_0^\infty\Sigma_0(e^v)e^{(1-s)v}\,dv</rh-m> and <rh-m>s\int_0^\infty\Sigma_1(e^v)e^{(1-s)v}\,dv</rh-m>
+by partial summation. Subtracting <rh-m>\int_0^\infty(v/\varphi(M)+\kappa)e^{(1-s)v}\,dv=\frac{1}{\varphi(M)(s-1)^2}+\frac{\kappa}{s-1}</rh-m>
+and using <rh-m>\frac{1}{s}-\frac{1}{s-1}=-\frac{1}{s(s-1)}</rh-m> together with
+<rh-m>\frac{\tilde L'}{\tilde L}(s,1)=\frac{L'}{L}(s,1)+\frac{1}{s-1}</rh-m> yields
+<rh-m>\int_0^\infty R_M(e^v)e^{(1-s)v}\,dv=\Phi(s)</rh-m> for <rh-m>\re s&gt;2</rh-m>. Since <rh-m>\tilde L(s,\psi)\ne0</rh-m> on
+<rh-m>\re s\ge1</rh-m> <a class="rhm-lib" data-ref="lib:B1.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B1-3" title="(B1.3): Classical">(B1.3)</a>, <rh-m>\mathcal{L}_M(s)/s-\kappa</rh-m> is analytic on
+<rh-m>\re s\ge1</rh-m>; as <rh-m>\Phi(s)</rh-m> is real for real <rh-m>s&gt;2</rh-m>, <rh-m>\mathcal{L}_M(s)</rh-m> is real on <rh-m>(1,\infty)</rh-m> and
+hence at <rh-m>s=1</rh-m>, so <rh-m>\mathcal{L}_M(1)=\kappa</rh-m> and the simple pole at <rh-m>s=1</rh-m> is removable. Thus <rh-m>\Phi</rh-m>
+is analytic on <rh-m>\re s\ge1</rh-m>. Finally, for <rh-m>\re\rho&gt;0</rh-m> (<rh-m>\rho\ne1</rh-m>), <rh-m>(s-\rho)\frac{\tilde L'}{\tilde L}(s,\psi)\to\ord_\rho\tilde L(\cdot,\psi)</rh-m>,
+giving <rh-m>(s-\rho)\Phi(s)\to r(\rho)</rh-m> (for <rh-m>\rho=1</rh-m>, <rh-m>r(1)=0</rh-m> matches analyticity at <rh-m>1</rh-m>, while Definition <a class="rhm-ref" data-ref="def:polar" href="/riemann-hypothesis/reader/3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms#def-polar" title="Definition 3.1: Polar functions">3.1</a>(iv) places no constraint on <rh-m>\re\rho\le0</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

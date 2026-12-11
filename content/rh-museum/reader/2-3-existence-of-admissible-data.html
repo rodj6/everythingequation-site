@@ -1,0 +1,82 @@
+<div class="rhm-statement rhm-proposition" id="prop-existdata" data-label="prop:existdata"><p class="rhm-statement-head"><strong>Proposition 2.5</strong> <span class="rhm-statement-title">(Existence of admissible data)</span></p><div class="rhm-statement-body"><p>Let <rh-m>P=(N_0,d)</rh-m> be parameters and <rh-m>0&lt;\varepsilon&lt;\frac1{100}</rh-m>. Then for all sufficiently large <rh-m>x</rh-m>,
+there exist admissible data <rh-m>D</rh-m> for <rh-m>P</rh-m> with scale <rh-m>x</rh-m>, <rh-m>\log x_1=x^{\varepsilon/6}\ge(10^6\log x)^2</rh-m>,
+<rh-m>\log\log b=\varepsilon\log x</rh-m>, and <rh-m>\#\mathrm{thick}\ge\deg_{\mathrm{tow}}(s)/\log b</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> For every valid parameter pair <rh-m>P=(N_0,d)</rh-m> and <rh-m>0&lt;\varepsilon&lt;\tfrac1{100}</rh-m>, admissible data <rh-m>D</rh-m> exist at every sufficiently large scale <rh-m>x</rh-m> with <rh-m>\log x_1=x^{\varepsilon/6}</rh-m>, <rh-m>\log\log b=\varepsilon\log x</rh-m>, and a Behrend set of thick places of size <rh-m>\#\mathrm{thick}\ge\deg_{\mathrm{tow}}(s)/\log b</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:grh" href="/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh" title="Theorem 1.1: GRH, half-plane form">1.1</a>.</p><div class="rhm-proof" data-proves="prop:existdata"><p class="rhm-proof-head"><em>Proof.</em></p><p>Write <rh-m>x=e^u</rh-m> with <rh-m>u=\log x</rh-m> large, and put <rh-m>W=\exp(\frac\varepsilon6 u)</rh-m>, so <rh-m>\log x_1=W</rh-m>,
+<rh-m>\log b=W^6=x^\varepsilon</rh-m>, and <rh-m>\log\log b=\varepsilon\log x</rh-m>. Condition (D1) requires
+<rh-m>10^{12}c_P\le\varepsilon u</rh-m>, <rh-m>100\varepsilon u\le u</rh-m> (i.e. <rh-m>100\varepsilon\le1</rh-m>),
+<rh-m>10^6 u\le W</rh-m>, <rh-m>10^6 W\le W^6</rh-m>, and <rh-m>6\log W\le\varepsilon u</rh-m> (equality); all five inequalities
+hold for <rh-m>u</rh-m> sufficiently large since <rh-m>0&lt;\varepsilon&lt;\frac1{100}</rh-m>. Fix an integer
+<rh-m>n_0&gt;\max(6,\,99N_0d/(\varepsilon/6))</rh-m>. For <rh-m>u</rh-m> large enough:</p><ol class="rhm-list"><li><div class="rhm-item-body"><p><em>Choice of <rh-m>m,r,s</rh-m>:</em> choose <rh-m>e,e'\in\N</rh-m> so that <rh-m>m=2^{e+1}\in[e^{u/2},2e^{u/2}]</rh-m> and
+  <rh-m>r=3^{e'+1}\in[e^{5u},3e^{5u}]</rh-m>, and put <rh-m>s=22(e+1)\le32u</rh-m> (since <rh-m>\log 2&gt;0.69</rh-m>). Note
+  <rh-m>2^s=m^{22}\le 2^{22}e^{11u}</rh-m>, and by choice of <rh-m>n_0</rh-m>, <rh-m>M_\omega^2=(N_0d)^{2(s+6)}\le W^{n_0}</rh-m>.</p></div></li><li><div class="rhm-item-body"><p><em>Primes <rh-m>g_0,g_1</rh-m> and <rh-m>\pi_g</rh-m>:</em> by Proposition <a class="rhm-ref" data-ref="prop:appA-sw" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-sw" title="Proposition A.2: Primes in logarithmic windows in arithmetic progressions">A.2</a> (applied with
+  modulus <rh-m>M_\omega^2=(N_0d)^{2(s+6)}\le W^{n_0}</rh-m> and parameter <rh-m>A=n_0</rh-m>, via <a class="rhm-lib" data-ref="lib:B3.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B3-1" title="(B3.1): Classical">(B3.1)</a> from
+  [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-MV07">MV07</a>, Cor. 11.19]), for <rh-m>W</rh-m> large enough every interval <rh-m>[U,U+W]</rh-m> with <rh-m>U\in[W,W^{n_0}]</rh-m>
+  contains <rh-m>\log p</rh-m> for a prime <rh-m>p\equiv1\pmod{M_\omega^2}</rh-m>. Since <rh-m>W\le100W^6=100\log b</rh-m>, <rh-m>2^s\le M_\omega^2\le W^{n_0}</rh-m>,
+  and <rh-m>W\le W^3=\sqrt{\log b}</rh-m>, this gives (D5) immediately. Moreover, for <rh-m>W</rh-m> large enough we have
+  <rh-m>2(h_K+1)W\le W^2</rh-m> and <rh-m>10W^6+W^2\le W^7\le W^{n_0}</rh-m> (using <rh-m>n_0&gt;6</rh-m>, where <rh-m>h_K</rh-m> is the class number
+  of <rh-m>K</rh-m>), so every left endpoint <rh-m>U_i:=10W^6+2iW</rh-m> (<rh-m>0\le i\le h_K</rh-m>) lies in <rh-m>[W,W^{n_0}]</rh-m> and
+  <rh-m>[U_i,U_i+W]\subset[10\log b,11\log b]</rh-m>. Applying Proposition <a class="rhm-ref" data-ref="prop:appA-sw" href="/riemann-hypothesis/reader/a-1-classical-analytic-and-elementary-number-theory#prop-appA-sw" title="Proposition A.2: Primes in logarithmic windows in arithmetic progressions">A.2</a> to these <rh-m>h_K+1</rh-m>
+  disjoint windows yields distinct primes <rh-m>p_0&lt;\dots&lt;p_{h_K}</rh-m> in <rh-m>[b^{10},b^{11}]</rh-m> with
+  <rh-m>p_i\equiv1\pmod{M_\omega^2}</rh-m>. Since <rh-m>N_1d\mid M_\omega</rh-m>, each <rh-m>p_i</rh-m> splits in <rh-m>K</rh-m> as
+  <rh-m>(p_i)=\mathfrak{p}_i\bar{\mathfrak{p}}_i</rh-m>. By pigeonhole in the class group of <rh-m>K</rh-m>, there exist
+  <rh-m>i\ne j</rh-m> with <rh-m>[\mathfrak{p}_i]=[\mathfrak{p}_j]</rh-m>, so <rh-m>\mathfrak{p}_i\bar{\mathfrak{p}}_j=(\pi_g)</rh-m>
+  is principal. Taking <rh-m>g_0=p_i</rh-m>, <rh-m>g_1=p_j</rh-m> gives (D4) (<rh-m>\pi_g\bar\pi_g=g_0g_1</rh-m> since
+  <rh-m>\cO_K^\times=\{\pm1\}</rh-m> and <rh-m>\Nm(\pi_g)&gt;0</rh-m>).</p></div></li><li><div class="rhm-item-body"><p><em>Thick places via Behrend’s sphere:</em> let <rh-m>M=N_0\cdot3^{\lfloor\log_3 s\rfloor+5}</rh-m> and
+  <rh-m>L=324s</rh-m>. Since <rh-m>2^s/W=m^{22}/W\ge e^{(11-\varepsilon/6)u}&gt;1</rh-m>, choose <rh-m>k'\in\N</rh-m> and set
+  <rh-m>M_{\mathrm{box}}=2^{k'}</rh-m> so that <rh-m>2^s/(W\cdot 2^{n_0})&lt;(2^{k'})^{n_0}\le 2^s/W</rh-m>. Let
+  <rh-m>\gamma=\mathrm{pl}(M+1)\in\Phi</rh-m> (coprime to <rh-m>N_1</rh-m> since every prime dividing <rh-m>N_1</rh-m> divides
+  <rh-m>N_0\mid M</rh-m>). Because <rh-m>18480\mid N_0</rh-m> and <rh-m>3^{\lfloor\log_3 s\rfloor+5}</rh-m> is odd, we have
+  <rh-m>v_2(M)=v_2(N_0)\ge4</rh-m>. For any integer <rh-m>q_0\equiv1\pmod 4</rh-m>, we have <rh-m>v_2(q_0+1)=1</rh-m>, so
+  <rh-m>v_2(q_0^2-1)=v_2(q_0-1)+1</rh-m>, while for odd <rh-m>q_1\ge1</rh-m>, <rh-m>\sum_{j=0}^{q_1-1}q_0^j\equiv q_1\equiv1\pmod2</rh-m>
+  gives <rh-m>v_2(q_0^{q_1}-1)=v_2(q_0-1)</rh-m>; by induction on <rh-m>v_2(m')</rh-m>, lifting the exponent gives
+  <rh-m>v_2((1+M)^{m'}-1)=v_2(M)+v_2(m')</rh-m> for every <rh-m>m'\ge1</rh-m>. For <rh-m>u</rh-m> large enough, <rh-m>s+1&gt;v_2(N_0)</rh-m>, so
+  <rh-m>(1+M)^{m'}\equiv1\pmod{2^{s+1}}</rh-m> holds if and only if <rh-m>v_2(m')\ge s+1-v_2(N_0)</rh-m>; hence the exact
+  order of <rh-m>\varphi_2(\gamma)</rh-m> in <rh-m>(\Z/2^{s+1}\Z)^\times</rh-m> is
+  <rh-d>\mathrm{ord}(\varphi_2(\gamma))=2^{s+1-v_2(N_0)}.</rh-d>
+  Since <rh-m>2^{v_2(N_0)}\mid M</rh-m> with <rh-m>M&gt;0</rh-m>, we have <rh-m>2^{v_2(N_0)}\le M</rh-m>, whence
+  <rh-m>M\cdot\mathrm{ord}(\varphi_2(\gamma))\ge 2^{s+1}&gt;2^s</rh-m> (equivalently
+  <rh-m>\mathrm{ord}(\varphi_2(\gamma))\ge 2^s/M</rh-m>). On the other hand, using
+  <rh-m>3^{\lfloor\log_3 s\rfloor+5}\le 243(s+1)</rh-m> and <rh-m>s\le32u</rh-m> (with <rh-m>u\ge1</rh-m>), we obtain
+  <rh-m>M\le 243N_0(s+1)\le(8019N_0+2)u</rh-m> and <rh-m>L=324s\le10368u</rh-m>. Therefore,
+  <rh-d>M\cdot(LM_{\mathrm{box}})^{n_0}
+  =M\cdot(324s)^{n_0}\cdot(2^{k'})^{n_0}
+  \le(8019N_0+2)\cdot10368^{n_0}\,u^{n_0+1}\cdot\frac{2^s}{W}
+  \le 2^s
+  &lt;M\cdot\mathrm{ord}(\varphi_2(\gamma))</rh-d>
+  for all sufficiently large <rh-m>u</rh-m> (since <rh-m>W=e^{\frac\varepsilon6 u}</rh-m> dominates
+  <rh-m>(8019N_0+2)\cdot10368^{n_0}\,u^{n_0+1}</rh-m>). Cancelling <rh-m>M&gt;0</rh-m> yields
+  <rh-m>(LM_{\mathrm{box}})^{n_0}\le\mathrm{ord}(\varphi_2(\gamma))</rh-m>.</p>
+<p>Now consider the Behrend box <rh-m>[0,M_{\mathrm{box}})^{n_0}\subset\Z^{n_0}</rh-m>; by pigeonhole on
+  <rh-m>\sum_{\ell=0}^{n_0-1}v_\ell^2\in[0,n_0M_{\mathrm{box}}^2)</rh-m>, there exists a sphere
+  <rh-m>S_0=\{v\in[0,M_{\mathrm{box}})^{n_0}:\sum_{\ell=0}^{n_0-1}v_\ell^2=R_0\}</rh-m> of cardinality
+  <rh-m>\#S_0\ge M_{\mathrm{box}}^{n_0}/(n_0M_{\mathrm{box}}^2)</rh-m> [<a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Beh46">Beh46</a>, <a class="rhm-cite" href="/riemann-hypothesis/reader/references#bib-Sha06">Sha06</a>]. Encode each
+  <rh-m>v=(v_0,\dots,v_{n_0-1})\in S_0</rh-m> as <rh-m>e(v)=\sum_{\ell=0}^{n_0-1}v_\ell(LM_{\mathrm{box}})^\ell</rh-m>,
+  and set <rh-m>\mathrm{thick}=\{\mathrm{pl}(-1)\cdot\gamma^{e(v)}:v\in S_0\}</rh-m>. Since
+  <rh-m>0\le v_\ell&lt;M_{\mathrm{box}}\le LM_{\mathrm{box}}</rh-m>, the base-<rh-m>(LM_{\mathrm{box}})</rh-m> digits of
+  <rh-m>e(v)</rh-m> uniquely determine <rh-m>v</rh-m> and <rh-m>0\le e(v)&lt;(LM_{\mathrm{box}})^{n_0}\le\mathrm{ord}(\varphi_2(\gamma))</rh-m>.
+  If <rh-m>\mathrm{pl}(-1)\gamma^{e(v)}=\mathrm{pl}(-1)\gamma^{e(v')}</rh-m>, applying <rh-m>\varphi_2</rh-m> gives
+  <rh-m>\varphi_2(\gamma)^{e(v)}=\varphi_2(\gamma)^{e(v')}</rh-m>, so <rh-m>e(v)=e(v')</rh-m> and <rh-m>v=v'</rh-m>; hence
+  <rh-m>v\mapsto\mathrm{pl}(-1)\gamma^{e(v)}</rh-m> is injective on <rh-m>S_0</rh-m> and <rh-m>\#\mathrm{thick}=\#S_0</rh-m>.</p>
+<p>Because <rh-m>M+1\equiv1\pmod{M}</rh-m>, every <rh-m>\sigma\in\mathrm{thick}</rh-m> satisfies
+  <rh-m>\mathrm{cl}_{m'}(\sigma)=-1</rh-m> for all <rh-m>m'\mid M</rh-m>. Suppose <rh-m>0&lt;i&lt;j\le L</rh-m> and
+  <rh-m>\sigma,\tau,\rho\in\mathrm{thick}</rh-m> (corresponding to <rh-m>y,v,w\in S_0</rh-m>) satisfy
+  <rh-m>\varphi_2(\tau/\sigma)^j=\varphi_2(\rho/\sigma)^i</rh-m>. Writing <rh-m>j=i+a</rh-m> (<rh-m>a&gt;0</rh-m>), this becomes
+  <rh-m>\varphi_2(\gamma)^{(i+a)e(v)}=\varphi_2(\gamma)^{ie(w)+ae(y)}</rh-m>. For every
+  <rh-m>\ell\in\{0,\dots,n_0-1\}</rh-m>, we have <rh-m>0\le(i+a)v_\ell&lt;jM_{\mathrm{box}}\le LM_{\mathrm{box}}</rh-m> and
+  <rh-m>0\le iw_\ell+ay_\ell&lt;(i+a)M_{\mathrm{box}}\le LM_{\mathrm{box}}</rh-m>, so no carries occur in base
+  <rh-m>LM_{\mathrm{box}}</rh-m> and both integer exponents satisfy
+  <rh-m>0\le(i+a)e(v),\,ie(w)+ae(y)&lt;(LM_{\mathrm{box}})^{n_0}\le\mathrm{ord}(\varphi_2(\gamma))</rh-m>.
+  Hence <rh-m>(i+a)e(v)=ie(w)+ae(y)</rh-m> as integers, and comparing base-<rh-m>(LM_{\mathrm{box}})</rh-m> digits yields
+  <rh-m>(i+a)v=iw+ay</rh-m> in <rh-m>\Z^{n_0}</rh-m>. Summing the coordinatewise identity
+  <rh-m>(i+a)(iv_\ell^2+a(y_\ell-v_\ell)^2)=((i+a)v_\ell-ay_\ell)^2+iay_\ell^2=i^2w_\ell^2+iay_\ell^2</rh-m>
+  over <rh-m>\ell</rh-m> and using <rh-m>\|y\|^2=\|v\|^2=\|w\|^2=R_0</rh-m> gives <rh-m>(i+a)a\|y-v\|^2=0</rh-m>, so <rh-m>y=v</rh-m>,
+  <rh-m>\tau=\sigma</rh-m>, and <rh-m>\varphi_2(\tau/\sigma)=1</rh-m>, establishing (D3).</p>
+<p>Finally, from <rh-m>(2^{k'})^{n_0}\le 2^s/W&lt;2^s\le W^{n_0}</rh-m> we get <rh-m>2^{k'}&lt;W</rh-m> and hence <rh-m>2^{2k'}&lt;W^2</rh-m>. Using
+  <rh-m>3^{\lfloor\log_3 s\rfloor+5}\le 243(s+1)\le 8019u</rh-m> (for <rh-m>u\ge1</rh-m>) and
+  <rh-m>8019\cdot n_0\cdot 2^{n_0} u\le W^3</rh-m> for all sufficiently large <rh-m>u</rh-m>, we have
+  <rh-d>2^{2k'}\cdot n_0\cdot 2^{n_0}\cdot 3^{\lfloor\log_3 s\rfloor+5}\le W^2\cdot W^3=W^5.</rh-d>
+  Combining this with <rh-m>(2^{k'})^{n_0}&gt;2^s/(W\cdot 2^{n_0})</rh-m> yields
+  <rh-d>\#\mathrm{thick}=\#S_0
+  \ge\frac{2^{k'n_0}}{n_0\cdot 2^{2k'}}
+  &gt;\frac{2^s}{W\cdot n_0\cdot 2^{n_0}\cdot 2^{2k'}}
+  \ge\frac{3^{\lfloor\log_3 s\rfloor+5}2^s}{W^6}
+  =\frac{\deg_{\mathrm{tow}}(s)}{\log b}.</rh-d></p></div></li></ol><span class="rhm-qed" aria-label="End of proof">∎</span></div>

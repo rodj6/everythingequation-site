@@ -1,0 +1,123 @@
+<p>A <em>real filtration</em> of a commutative ring <rh-m>B</rh-m> is a decreasing family <rh-m>(B_t)_{t\in\R}</rh-m> of
+additive subgroups with <rh-m>1\in B_0</rh-m> and <rh-m>B_sB_t\subset B_{s+t}</rh-m>. For <rh-m>w\in B</rh-m>, the <em><rh-m>w</rh-m>-adic
+filtration</em> is <rh-m>F^{(w)}_t=\{x\in B:w^{\lceil t\rceil^+}\mid x\}</rh-m> (<rh-m>\lceil t\rceil^+=\max(\lceil t\rceil,0)</rh-m>);
+for a real filtration <rh-m>F</rh-m> of <rh-m>B</rh-m> and <rh-m>c\colon\sigma\to\R</rh-m>, the <em>Gauss filtration</em>
+<rh-m>\cG_t(F,c)=\{f\in B[X_\sigma]:\forall\alpha,\,[X^\alpha]f\in F_{t-c\cdot\alpha}\}</rh-m> is a real
+filtration of <rh-m>B[X_\sigma]</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-subststep" data-label="lem:subststep"><p class="rhm-statement-head"><strong>Lemma 4.4</strong> <span class="rhm-statement-title">(Substitution and Stepanov’s count)</span></p><div class="rhm-statement-body"><p>(a) Let <rh-m>F,\cG</rh-m> be real filtrations of <rh-m>R</rh-m> and an <rh-m>R</rh-m>-algebra <rh-m>A</rh-m> with <rh-m>F_t\cdot1\subset\cG_t</rh-m>,
+and <rh-m>f\in\cG_t(F,c)</rh-m>. If <rh-m>R</rh-m>-algebra maps <rh-m>\chi,\psi\colon R[X_\sigma]\to A</rh-m> satisfy
+<rh-m>\chi(X_v)\in\cG_{c_v}</rh-m> and <rh-m>\psi(X_v)-\chi(X_v)\in\cG_{c_v+1/20}</rh-m> for all <rh-m>v</rh-m>, then
+<rh-m>\psi(f)\in\cG_t</rh-m> and <rh-m>\psi(f)-\chi(f)\in\cG_{t+1/20}</rh-m>.</p>
+<p>(b) Let <rh-m>W</rh-m> be local with finite residue field <rh-m>k_W</rh-m>, <rh-m>\iota\colon W\to R</rh-m> a ring map,
+<rh-m>E\in\N</rh-m>, and <rh-m>0\ne\Phi\in R[Z]</rh-m> with <rh-m>Z^E\mid\Phi(Z+\iota(r))</rh-m> for all <rh-m>r\in W</rh-m>. Then
+<rh-m>E\,|k_W|\le\deg\Phi</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:subststep"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By additivity take <rh-m>f=xX^\alpha</rh-m> (<rh-m>x\in F_{t-c\cdot\alpha}</rh-m>). Then <rh-m>\psi(X^\alpha)\in\cG_{c\cdot\alpha}</rh-m>,
+telescoping <rh-m>\psi(X^\alpha)-\chi(X^\alpha)</rh-m> puts one factor <rh-m>\psi(X_v)-\chi(X_v)</rh-m> in each term,
+giving <rh-m>\cG_{c\cdot\alpha+1/20}</rh-m>, and multiplying by <rh-m>x\cdot1\in\cG_{t-c\cdot\alpha}</rh-m> finishes.
+(b) Pick lifts <rh-m>\tilde y\in W</rh-m> (<rh-m>y\in k_W</rh-m>). For <rh-m>y\ne y'</rh-m>, <rh-m>\iota(\tilde y)-\iota(\tilde y')\in R^\times</rh-m>,
+so the monic polynomials <rh-m>(Z-\iota(\tilde y))^E</rh-m> are pairwise coprime and divide <rh-m>\Phi\ne0</rh-m>; their
+product has degree <rh-m>E|k_W|\le\deg\Phi</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-root" data-label="thm:root"><p class="rhm-statement-head"><strong>Theorem 4.5</strong> <span class="rhm-statement-title">(Root lemma)</span></p><div class="rhm-statement-body"><p>Let <rh-m>T</rh-m> be twisting data for <rh-m>(N,W,R)</rh-m>, <rh-m>i\in\Z/N\Z</rh-m>, <rh-m>a\ne a'\in[k]</rh-m>, <rh-m>\tau</rh-m> a labelling with
+<rh-m>\tau_a=\tau_{a'}</rh-m>, and <rh-m>c\colon[k]\times\Z/N\Z\to\R</rh-m> satisfy <rh-m>0.4\le c(u_s)-c(\bar u_s)\le1.6</rh-m>
+for all <rh-m>s</rh-m>, where <rh-m>u_s=u_s(a,a')</rh-m> and <rh-m>\bar u_s=u_s(a',a)</rh-m>. If <rh-m>f\in R[X_{bs}]</rh-m>, <rh-m>\alpha</rh-m>, and
+<rh-m>l\in\N</rh-m> satisfy (a) <rh-m>g^{-1}\cdot f\in\cG_{l+c\cdot\alpha}(F^{(w)},c)</rh-m> for all <rh-m>g\in G_\tau</rh-m>
+and (b) <rh-m>w^{l+1}\nmid[X^\alpha]f</rh-m>, then <rh-m>\mathrm{ex}_{i,a,a'}\cdot\alpha\le0</rh-m>.</p></div></div><div class="rhm-proof" data-proves="thm:root"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>j_s=\langle s-i\rangle</rh-m>, <rh-m>E(i)=N</rh-m>, <rh-m>E(s)=j_s</rh-m> (<rh-m>s\ne i</rh-m>), and weights <rh-m>e(u_s)=P^{E(s)}</rh-m>,
+<rh-m>m(\bar u_s)=P^{j_s}q</rh-m> (<rh-m>0</rh-m> elsewhere); we prove <rh-m>q(e\cdot\alpha)\le m\cdot\alpha</rh-m>. Put
+<rh-m>\omega=(c(u_i)-c(\bar u_i))/q&gt;0</rh-m>, so <rh-m>0.4\le q\omega\le1.6</rh-m>; since <rh-m>5\le P^{j_s}\le q/5</rh-m> for
+<rh-m>s\ne i</rh-m>,
+<span class="rhm-anchor" id="eq-rootnum"></span><rh-d>\tag{4.1}
+P^{j_s}q\omega\ge2,\qquad P^{j_s}\omega\le0.32\qquad(s\ne i).</rh-d>
+On <rh-m>A=R[Z][X_{bs}]</rh-m>, put <rh-m>\cG^{u,\nu}_t=\{\sum x_{\beta,j}X^\beta Z^j:w^{\lceil t-c\cdot\beta+u(\nu\cdot\beta-j)\rceil^+}\mid x_{\beta,j}\}</rh-m>,
+<rh-m>\cG^-=\cG^{-\omega,m}</rh-m>, <rh-m>\cG^+=\cG^{\omega,e}</rh-m>, and <rh-m>t_0=l+c\cdot\alpha</rh-m>.</p>
+<p>For <rh-m>r\in W</rh-m>, let <rh-m>g_r=P_{a,a'}(1+\lambda E_{a,a'})\in G_\tau</rh-m> (<rh-m>\tau_a=\tau_{a'}</rh-m>), where
+<rh-m>P_{a,a'}</rh-m> swaps <rh-m>a,a'</rh-m> and <rh-m>\lambda=-r</rh-m> (<rh-m>i</rh-m> even) or <rh-m>+r</rh-m> (<rh-m>i</rh-m> odd). Setting <rh-m>\varepsilon_s=-1</rh-m>
+if <rh-m>s,i</rh-m> share parity and <rh-m>+1</rh-m> else, evaluating <rh-m>(g_r)_s</rh-m> gives
+<span class="rhm-anchor" id="eq-gract"></span><rh-d>\tag{4.2}
+g_r\cdot X_{u_s}=X_{\bar u_s}+\varepsilon_s\iota_s(r)X_{u_s},\qquad
+g_r\cdot X_{\bar u_s}=X_{u_s},\qquad g_r\cdot X_v=X_v\ \text{(other $v$)}.</rh-d>
+Define <rh-m>R</rh-m>-algebra maps <rh-m>\theta,\chi\colon R[X_{bs}]\to A</rh-m> fixing variables outside <rh-m>\{u_s,\bar u_s\}</rh-m>
+by <rh-m>\chi(X_v)=X_{\pi v}Z^{m(v)}</rh-m> (<rh-m>\pi(u_i)=\bar u_i</rh-m>, <rh-m>\pi(v)=v</rh-m> else), <rh-m>\theta(X_{u_i})=X_{\bar u_i}</rh-m>,
+<rh-m>\theta(X_{\bar u_i})=X_{\bar u_i}Z^q</rh-m>, <rh-m>\theta(X_{u_s})=X_{u_s}-\varepsilon_sX_{\bar u_s}</rh-m>, and
+<rh-m>\theta(X_{\bar u_s})=X_{\bar u_s}Z^{P^{j_s}q}-\varepsilon_sX_{u_s}Z^{P^{j_s}}</rh-m> (<rh-m>s\ne i</rh-m>).</p>
+<p><em>Step 1: <rh-m>\theta(f)\in\cG^-_{t_0}</rh-m> and <rh-m>\theta(f)-\chi(f)\in\cG^-_{t_0+1/20}</rh-m>.</em>
+Apply Lemma <a class="rhm-ref" data-ref="lem:subststep" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#lem-subststep" title="Lemma 4.4: Substitution and Stepanov’s count">4.4</a>(a) to <rh-m>f</rh-m> (<rh-m>g=1</rh-m> in (a)): <rh-m>\chi(X_v)\in\cG^-_{c_v}</rh-m> holds with
+equality <rh-m>c_v=c_{\pi v}+\omega(m(\pi v)-m(v))</rh-m> (<rh-m>c(\bar u_i)+\omega q=c(u_i)</rh-m>), and the only
+nonzero values of <rh-m>\theta(X_v)-\chi(X_v)</rh-m> are <rh-m>-\varepsilon_sX_{\bar u_s}</rh-m> at <rh-m>u_s</rh-m> and
+<rh-m>-\varepsilon_sX_{u_s}Z^{P^{j_s}}</rh-m> at <rh-m>\bar u_s</rh-m> (<rh-m>s\ne i</rh-m>), lying in <rh-m>\cG^-_{c_v+1/20}</rh-m> since
+<rh-m>c(u_s)+\frac1{20}\le c(\bar u_s)+\omega P^{j_s}q</rh-m> and <rh-m>c(\bar u_s)+\frac1{20}\le c(u_s)-\omega P^{j_s}</rh-m>
+by <a class="rhm-ref" data-ref="eq:rootnum" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#eq-rootnum" title="(4.1)">(4.1)</a> and <rh-m>c(u_s)-c(\bar u_s)\in[0.4,1.6]</rh-m>.</p>
+<p><em>Step 2: <rh-m>\theta(f)(Z+\iota_i(r))\in\cG^+_{t_0}</rh-m> for all <rh-m>r\in W</rh-m>.</em>
+Put <rh-m>\varrho=\iota_i(r)</rh-m> and <rh-m>\Psi=\mathrm{sh}_\varrho\circ\theta\circ g_r</rh-m> (<rh-m>\mathrm{sh}_\varrho(Z)=Z+\varrho</rh-m>).
+As <rh-m>\Psi(g_r^{-1}\cdot f)=\mathrm{sh}_\varrho(\theta(f))</rh-m>, by (a) and Lemma <a class="rhm-ref" data-ref="lem:subststep" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#lem-subststep" title="Lemma 4.4: Substitution and Stepanov’s count">4.4</a>(a)
+(<rh-m>\psi=\chi=\Psi</rh-m>) it suffices that <rh-m>\Psi(X_v)\in\cG^+_{c_v}</rh-m>. By (T2), iterated (T3), and the
+binomial theorem, <rh-m>(Z+\varrho)^{P^n}-\iota_{i+n}(r)=Z^{P^n}+w^2B_n(Z)</rh-m> (<rh-m>B_n\in R[Z]</rh-m>). By
+<a class="rhm-ref" data-ref="eq:gract" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#eq-gract" title="(4.2)">(4.2)</a>, <rh-m>\varepsilon_s^2=1</rh-m>, <rh-m>\varepsilon_i=-1</rh-m>, and <rh-m>i+j_s\equiv s\equiv i+j_s+N\pmod N</rh-m>:
+<rh-d>\begin{aligned}\Psi(X_{\bar u_i})&amp;=X_{\bar u_i},\qquad\Psi(X_{\bar u_s})=X_{u_s}-\varepsilon_sX_{\bar u_s}\quad(s\ne i),\\
+\Psi(X_{u_i})&amp;=X_{\bar u_i}(Z^q+w^2B_N),\\
+\Psi(X_{u_s})&amp;=X_{\bar u_s}(Z^{P^{j_s}q}+w^2B_{j_s+N})-\varepsilon_sX_{u_s}(Z^{P^{j_s}}+w^2B_{j_s})\quad(s\ne i).\end{aligned}</rh-d>
+Each term lies in <rh-m>\cG^+_{c_v}</rh-m>: for <rh-m>X_{u_s}</rh-m> in <rh-m>\Psi(X_{\bar u_s})</rh-m>, <rh-m>c(\bar u_s)\le c(u_s)-\omega P^{j_s}</rh-m>
+by <a class="rhm-ref" data-ref="eq:rootnum" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#eq-rootnum" title="(4.1)">(4.1)</a>; for <rh-m>X_{\bar u_i}Z^q,X_{\bar u_s}Z^{P^{j_s}q},X_{u_s}Z^{P^{j_s}}</rh-m>,
+respectively <rh-m>c(u_i)=c(\bar u_i)+\omega q</rh-m>, <rh-m>c(u_s)\le c(\bar u_s)+\omega P^{j_s}q</rh-m>,
+<rh-m>c(u_s)=c(u_s)-\omega(e(u_s)-P^{j_s})</rh-m>; and for every <rh-m>w^2B_n</rh-m> term,
+<rh-m>c_v-c\cdot\beta+\omega(e\cdot\beta)\le\max(1.6,0.32)\le2</rh-m>.</p>
+<p><em>Step 3: Stepanov’s count.</em>
+Put <rh-m>\beta_0=\pi_*\alpha</rh-m> (moving the <rh-m>u_i</rh-m>-exponent to <rh-m>\bar u_i</rh-m>) and <rh-m>\Phi=[X^{\beta_0}]\theta(f)\in R[Z]</rh-m>.
+Since <rh-m>c\cdot\beta_0=c\cdot\alpha-\alpha(u_i)q\omega</rh-m>, <rh-m>m\cdot\beta_0=m\cdot\alpha+\alpha(u_i)q</rh-m>,
+and <rh-m>e\cdot\beta_0=e\cdot\alpha-\alpha(u_i)q</rh-m>, we have
+<rh-m>t_0-c\cdot\beta_0+\omega(j-m\cdot\beta_0)=l+\omega(j-m\cdot\alpha)</rh-m> and
+<rh-m>t_0-c\cdot\beta_0+\omega(e\cdot\beta_0-j)=l+\omega(e\cdot\alpha-j)</rh-m>.
+Hence Step 1 gives <rh-m>w^{l+1}\mid[Z^j]\Phi</rh-m> for <rh-m>j&gt;m\cdot\alpha</rh-m>, Step 2 gives
+<rh-m>w^{l+1}\mid[Z^j]\Phi(Z+\iota_i(r))</rh-m> for <rh-m>j&lt;e\cdot\alpha</rh-m> (<rh-m>r\in W</rh-m>), and Step 1 yields
+<rh-m>[Z^{m\cdot\alpha}]\Phi\equiv[X^{\beta_0}Z^{m\cdot\alpha}]\chi(f)\pmod{w^{l+1}}</rh-m>. As
+<rh-m>\pi_*\beta=\pi_*\alpha</rh-m> and <rh-m>m\cdot\beta=m\cdot\alpha</rh-m> force <rh-m>\beta(\bar u_i)=\alpha(\bar u_i)</rh-m>
+(<rh-m>m(\bar u_i)=q\ne0=m(u_i)</rh-m>), hence <rh-m>\beta=\alpha</rh-m>, this coefficient is
+<rh-m>[X^\alpha]f\not\equiv0\pmod{w^{l+1}}</rh-m> by (b). Reducing mod <rh-m>(w^{l+1})</rh-m> and applying
+Lemma <a class="rhm-ref" data-ref="lem:subststep" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#lem-subststep" title="Lemma 4.4: Substitution and Stepanov’s count">4.4</a>(b) to <rh-m>W\to R/(w^{l+1})</rh-m> gives <rh-m>(e\cdot\alpha)q\le\deg\bar\Phi=m\cdot\alpha</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Fix twisting data <rh-m>T</rh-m> for <rh-m>(N,W,O)</rh-m> and a commutative ring <rh-m>R</rh-m>. For <rh-m>\psi(s,d)\in M_k(R)</rh-m>
+(<rh-m>s\in\Z/N\Z,d\in\N</rh-m>), set <rh-m>\Pi_s^{(m)}=\psi(s,m-1)\cdots\psi(s,0)</rh-m>, let <rh-m>M_s\in M_k(R)</rh-m> have row
+<rh-m>b</rh-m> equal to row <rh-m>b</rh-m> of <rh-m>\Pi_s^{(m)}</rh-m> (<rh-m>s</rh-m> even) or <rh-m>\mathrm{adj}(\Pi_s^{(m)})^{\top}</rh-m> (<rh-m>s</rh-m> odd)
+with <rh-m>m=\ell+\delta_r(b,s)</rh-m>, and put <rh-m>\Theta_{r,\ell,n}(\psi)=\bigotimes_s\mathrm{Sym}^n(M_s)</rh-m>.
+For <rh-m>h\in\GL_k(W)</rh-m>, write <rh-m>\mathrm{cj}_{h,s}(A)=\iota_s(h)A\iota_s(h)^{-1}</rh-m>. Over
+<rh-m>\mathcal{R}=O[X_{(j,b,c)}:j\in\Z/N\Z,\,b,c\in[k]]</rh-m>, put <rh-m>X_j=(X_{(j,b,c)})_{b,c}</rh-m>, let <rh-m>A^{(e)}</rh-m>
+be the entrywise <rh-m>e</rh-m>-th power, and call <rh-m>\psi^{\mathrm{gen}}(s,d)=X_{s-d}^{(P^d)}</rh-m> the
+<em>Frobenius generic matrices</em>. For <rh-m>a,a'\in[k]</rh-m> and <rh-m>\ell\in\N</rh-m>, put
+<rh-m>\mathrm{iw}_{\ell,a,a'}(b)=(1_{b=a'}-1_{b=a})/P^\ell</rh-m>, and for <rh-m>\nu</rh-m> on <rh-m>\mathcal{R}</rh-m> define
+<rh-m>\mathrm{rw}_j(\nu)=\sum_{b,c}\nu(j,b,c)\mathrm{iw}(b)</rh-m> and
+<rh-m>\mathrm{cw}_j(\nu)=\sum_{b,c}\nu(j,b,c)\mathrm{iw}(c)</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-frob" data-label="prop:frob"><p class="rhm-statement-head"><strong>Proposition 4.6</strong> <span class="rhm-statement-title">(Frobenius generic products: equivariance, filtration, and divisibility)</span></p><div class="rhm-statement-body"><p>Let <rh-m>T</rh-m> be twisting data for <rh-m>(N,W,O)</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Levi conjugation:</em> for any ring map <rh-m>\chi\colon R\to S</rh-m> into a commutative
+  <rh-m>O</rh-m>-algebra <rh-m>S</rh-m> and <rh-m>h\in L_r</rh-m>,
+  <rh-m>\chi(\Theta_{r,\ell,n}(\psi))=\rho_n(h^{-1})\Theta_{r,\ell,n}(\psi')\rho_n(h)</rh-m> with
+  <rh-m>\psi'(s,d)=\mathrm{cj}_{h,s}(\chi(\psi(s,d)))</rh-m> (where <rh-m>\rho_n(h)</rh-m> acts over <rh-m>S</rh-m> via <rh-m>O\to S</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Filtration:</em> if <rh-m>G</rh-m> is a real filtration of <rh-m>R</rh-m>, <rh-m>u\ge0</rh-m>, and <rh-m>\alpha_{s,d}(b)\in\R</rh-m>
+  satisfy <rh-m>|\alpha_{s,0}(b)|\le u</rh-m>, <rh-m>\sum_b\alpha_{s,d}(b)=0</rh-m>, and
+  <rh-m>\psi(s,d)_{bc}\in G_{\alpha_{s,d+1}(b)-\alpha_{s,d}(c)-u}</rh-m> (<rh-m>d\le\ell</rh-m>), then for
+  <rh-m>x(b,s)=(-1)^{1_{s\text{ odd}}}\alpha_{s,\ell+\delta_r(b,s)}(b)</rh-m>,
+  <rh-m>\Theta_{r,\ell,n}(\psi)_{\beta\gamma}\in G_{x\cdot\beta-Nnk(\ell+2)u}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Degree:</em> if <rh-m>[X^\nu]\Theta_{r,\ell,n}(\psi^{\mathrm{gen}})_{\beta\gamma}\ne0</rh-m>,
+  then the degree of <rh-m>\nu</rh-m> in each letter <rh-m>j</rh-m> is at most <rh-m>Nnk(\ell+2)P^\ell</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Divisibility:</em> let <rh-m>a'=a+1&lt;k</rh-m>, <rh-m>i\in\Z/N\Z</rh-m>, <rh-m>h\in\GL_k(W)</rh-m>,
+  <rh-m>Nnk(\ell+2)\le P^\ell</rh-m>, <rh-m>\ell\le N</rh-m>, and
+  <rh-m>\psi_h(s,d)=\mathrm{cj}_{h,s}((\mathrm{cj}_{h^{-1},s-d}(X_{s-d}))^{(P^d)})</rh-m> over <rh-m>\mathcal{R}</rh-m>.
+  If <rh-m>\mathrm{rw}_j(\nu)=\mathrm{cw}_j(\nu)</rh-m> (<rh-m>j\ne i</rh-m>) and
+  <rh-m>2c+1&lt;|\mathrm{ex}_{i+\ell,a,a'}\cdot\beta-\mathrm{rw}_i(\nu)|</rh-m> (<rh-m>c\in\N</rh-m>), then
+  <rh-m>w^c\mid[X^\nu]\Theta_{a',\ell,n}(\psi_h)_{\beta\gamma}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:frob"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By multiplicativity of <rh-m>\mathrm{Sym}^n</rh-m> and <rh-m>\bigotimes_s</rh-m>, it suffices that
+<rh-m>\chi(M_s)=(h^{-1})_sM'_sh_s</rh-m>. As <rh-m>h\in L_r</rh-m> is block diagonal for <rh-m>\tau_r</rh-m>, <rh-m>(h^{-1})_s,h_s</rh-m>
+commute with <rh-m>m=\ell+\delta_r(b,s)</rh-m>, reducing to <rh-m>H\chi(\Pi_s^{(m)})H^{-1}=\Pi'^{(m)}_s</rh-m>
+(<rh-m>H=\iota_s(h)</rh-m>, <rh-m>s</rh-m> even) and <rh-m>\mathrm{adj}(HBH^{-1})^{\top}=(H^{-1})^{\top}\mathrm{adj}(B)^{\top}H^{\top}</rh-m>
+(<rh-m>s</rh-m> odd).</p>
+<p>(b) Induction on <rh-m>m\le\ell+1</rh-m> gives <rh-m>(\Pi_s^{(m)})_{bc}\in G_{\alpha_{s,m}(b)-(m+1)u}</rh-m> (<rh-m>m=0</rh-m>:
+<rh-m>\alpha_{s,0}(b)-u\le0</rh-m>, <rh-m>1\in G_0</rh-m>). Hence <rh-m>(M_s)_{bc}\in G_{x(b,s)-k(\ell+2)u}</rh-m>: direct for even
+<rh-m>s</rh-m>, and for odd <rh-m>s</rh-m> via cofactor expansion of <rh-m>\mathrm{adj}(\Pi_s^{(m)})_{cb}</rh-m> using
+<rh-m>\sum_{b'\ne b}\alpha_{s,m}(b')=-\alpha_{s,m}(b)</rh-m>. Taking <rh-m>n</rh-m>-fold products in <rh-m>\mathrm{Sym}^n(M_s)</rh-m>
+and multiplying over <rh-m>s</rh-m> gives (b).</p>
+<p>(c) Apply (b) to <rh-m>G_t=\{f\in\mathcal{R}:\deg_{\text{letter }j}(f)\le-t\}</rh-m> with <rh-m>\alpha=x=0,u=P^\ell</rh-m>.</p>
+<p>(d) Mod <rh-m>p</rh-m>, <rh-m>y\mapsto y^{P^d}</rh-m> is a ring map with <rh-m>\iota_{s-d}(h)^{(P^d)}\equiv\iota_s(h)\pmod p</rh-m>,
+so <rh-m>p=w^2</rh-m> divides every entry of <rh-m>\psi_h(s,d)-X_{s-d}^{(P^d)}</rh-m>. Put
+<rh-m>D=\mathrm{ex}_{i+\ell,a,a'}\cdot\beta-\mathrm{rw}_i(\nu)</rh-m>, pick <rh-m>\epsilon\in\{\pm1\}</rh-m> with
+<rh-m>\epsilon D=|D|</rh-m>, set <rh-m>u=\frac{1}{2P^\ell}</rh-m> and <rh-m>A_m(b)=\mathrm{iw}_{\ell,a,a'}(b)\frac{\epsilon P^m}{2q}</rh-m>
+(<rh-m>|A_m|\le u</rh-m> for <rh-m>m\le N</rh-m>, <rh-m>A_{d+m}=P^dA_m</rh-m>, <rh-m>\sum_b A_m(b)=0</rh-m>), and define weights
+<rh-m>\omega(i,b,c)=A_N(b)</rh-m>, <rh-m>\omega(j,b,c)=A_{\langle j-i\rangle}(b)-A_{\langle j-i\rangle}(c)</rh-m>
+(<rh-m>j\ne i</rh-m>, <rh-m>|\omega|\le2u=P^{-\ell}</rh-m>). Apply (b) to <rh-m>\cG=\cG(F^{(w)},\omega)</rh-m> with <rh-m>r=a'</rh-m> and
+<rh-m>\alpha_{s,d}(b)=A_{d+\langle s-d-i\rangle}(b)</rh-m>: checking both parities of <rh-m>s</rh-m> at <rh-m>b\in\{a,a'\}</rh-m>
+gives <rh-m>x=\frac\epsilon2\mathrm{ex}_{i+\ell,a,a'}</rh-m>. For <rh-m>d\le\ell</rh-m> and <rh-m>j=s-d</rh-m>, set
+<rh-m>L=\alpha_{s,d+1}(b)-\alpha_{s,d}(c)-u=P^d(A_E(b)-A_{\langle j-i\rangle}(c))-u</rh-m> (<rh-m>E=N</rh-m> if <rh-m>j=i</rh-m>,
+else <rh-m>\langle j-i\rangle</rh-m>). Then <rh-m>X_{(j,b,c)}^{P^d}\in\cG_L</rh-m> since <rh-m>P^d\omega(j,b,c)-L</rh-m> is <rh-m>u</rh-m>
+(<rh-m>j\ne i</rh-m>) or <rh-m>A_d(c)+u\ge0</rh-m> (<rh-m>j=i</rh-m>, <rh-m>d\le\ell\le N</rh-m>); and <rh-m>\psi_h(s,d)_{bc}-X_{(j,b,c)}^{P^d}</rh-m> is
+divisible by <rh-m>w^2</rh-m> and homogeneous of degree <rh-m>P^d</rh-m> in letter <rh-m>j</rh-m>, so each of its monomials <rh-m>X^\mu</rh-m>
+satisfies <rh-m>L-\omega\cdot\mu\le(2P^du-u)+P^dP^{-\ell}\le2</rh-m>, placing it in <rh-m>\cG_L</rh-m>. By (b), <rh-m>w^{\lceil v\rceil^+}</rh-m>
+divides <rh-m>[X^\nu]\Theta_{a',\ell,n}(\psi_h)_{\beta\gamma}</rh-m> with
+<rh-m>v=\frac\epsilon2\mathrm{ex}_{i+\ell,a,a'}\cdot\beta-Nnk(\ell+2)u-\omega\cdot\nu</rh-m>. Since
+<rh-m>Nnk(\ell+2)u\le\frac12</rh-m> and <rh-m>\omega\cdot\nu=\frac\epsilon2\mathrm{rw}_i(\nu)</rh-m> (as
+<rh-m>\mathrm{rw}_j=\mathrm{cw}_j</rh-m> for <rh-m>j\ne i</rh-m>), <rh-m>v\ge\frac12|D|-\frac12&gt;c</rh-m>, so <rh-m>\lceil v\rceil^+\ge c</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

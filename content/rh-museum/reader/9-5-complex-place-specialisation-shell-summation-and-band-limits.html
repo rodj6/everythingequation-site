@@ -1,0 +1,224 @@
+<p>Specialise §§<a class="rhm-ref" data-ref="sub:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts" title="Abstract tower setup: places, sizes, levels, gauges, and flat charts">9.3</a>–<a class="rhm-ref" data-ref="sub:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem" title="Floor kernels, weight Plancherel bounds, and the Local Theorem">9.4</a> to <rh-m>A=\C</rh-m> (<rh-m>\tau=\frac12</rh-m>, <rh-m>\delta=\frac i2</rh-m>,
+<rh-m>\nu_{\mathrm{sk}}=d(\mathrm{Im})</rh-m>, <rh-m>|z|_{\C}=|z|^2</rh-m>, <rh-m>\psi=\mathrm{wave}</rh-m>, <rh-m>c_{\C}=\pi^2</rh-m>)
+under
+<span class="rhm-anchor" id="eq-rp-sizes"></span><rh-d>\tag{9.1}
+\rho=b^{6n+2}\ge8r,\qquad k=s+3n+2\ge n^7,\qquad s&gt;10^9n^3,\qquad \varrho\ge10^8,\qquad b\ge2.</rh-d>
+On <rh-m>V_\varrho=X_0\oplus\C z</rh-m> (<rh-m>T=\diag(I_\kappa,-1)</rh-m>), take the hyperbolic basis with <rh-m>m=0</rh-m>,
+hyperbolic pair <rh-m>\frac{1+i}{2}(x_{k_0}\pm z)</rh-m>, and <rh-m>\iota=\kappa\smallsetminus\{k_0\}</rh-m>
+(<rh-m>|\iota|=k-1=s+3n+1</rh-m>). Define the <em>complex level</em> <rh-m>F_{\C}</rh-m>: let <rh-m>\phi_\varrho(c)</rh-m> be the
+boost in <rh-m>\Span(x_{k_0},z)</rh-m> with <rh-m>Z(\phi_\varrho(c))_{\varrho\varrho}=c/\min(1,|c|)</rh-m>,
+<rh-m>\rho_a(c):=|c|^{2(k+1+2(\varrho-a-1))}</rh-m> (<rh-m>a&lt;\varrho</rh-m>), <rh-m>\rho_\varrho(c):=\alpha_k((|c|^2-1)^+)</rh-m>,
+<rh-m>\theta:=((\phi_\varrho^{-1})_*(\rho_\varrho\,dc))*\mu_{\mathsf{H}}</rh-m> (<rh-m>(\mathfrak{o}_\varrho)_*\theta=\delta^{(\varrho)}</rh-m>),
+<rh-m>\mu_{\mathsf{H}}:=\jmath_*(dh)</rh-m>, <rh-m>g_F=1</rh-m>, <rh-m>\mathfrak{B}=B_2(0,\frac14)</rh-m>, <rh-m>\cB=\{x\in G_1:\|x\|\le\rho\}</rh-m>,
+and <rh-m>\cT=G_1</rh-m>, so <rh-m>s_{F_{\C}}=|\iota|-(3n+1)=s</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-rp-cgauge" data-label="prop:rp-cgauge"><p class="rhm-statement-head"><strong>Proposition 9.15</strong> <span class="rhm-statement-title">(Complex Haar ratio and gauges)</span></p><div class="rhm-statement-body"><p>Assume <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>There is a unique <rh-m>\lambda\in(0,\infty)</rh-m> such that <rh-m>\mathsf{M}=\lambda\,dg</rh-m>,
+  <rh-m>\int f\,d\bar\theta=\lambda\int_{\sU\backslash G_1}f\,d\bar\mu</rh-m> for every measurable left
+  <rh-m>\sU</rh-m>-invariant <rh-m>f\ge0</rh-m>, and <rh-m>\frac{\Vol\U(k)}{\Vol\U(r)}\lambda\le1</rh-m>; in particular,
+  <rh-m>\mathsf{M}</rh-m> is Haar on <rh-m>G_1</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For every <rh-m>L\ge\rho</rh-m>, <rh-m>B_j=\{z\in\C:|z|\le L^j\}</rh-m> and <rh-m>\Lambda=L^2</rh-m> define a gauge
+  <rh-m>\Gamma_L</rh-m> for <rh-m>F_{\C}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-cgauge"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) We first bound <rh-m>\mathsf{M}(S)</rh-m> on the compact <rh-m>\mathsf{H}</rh-m>-bi-invariant and inversion-invariant
+identity neighbourhood <rh-m>S:=\{\|g\|\le2\}</rh-m> (<rh-m>0&lt;\Vol(S)&lt;\infty</rh-m>). By Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c)
+and commuting each <rh-m>\eta_a</rh-m> inside <rh-m>\theta_a=\mathsf{w}_a*\eta_a</rh-m> past earlier <rh-m>\mathsf{w}_b,\eta_b</rh-m>
+(<rh-m>b&lt;a</rh-m>) and commuting <rh-m>\mu_{\mathsf{H}}</rh-m> past <rh-m>\mathsf{w}_{[0,\varrho-1]}</rh-m>,
+<rh-m>\mathsf{M}=\eta_{&lt;\varrho}*\mu_{\mathsf{H}}*((\phi_\varrho^{-1})_*(\rho_\varrho\,dc_\varrho)*\mathsf{w}_{[0,\varrho-1]})*\mu_{\mathsf{H}}*\eta_{&lt;\varrho}</rh-m>,
+with <rh-m>\eta_{&lt;\varrho}=\mu_{\sU}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appB-bruhat-unfold-density" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-bruhat-unfold-density" title="Proposition B.25: Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants">B.25</a>(a)(iii)). Using
+inversion-invariance of <rh-m>S</rh-m>, <rh-m>\mu_{\sU}</rh-m>, and <rh-m>dh</rh-m>, and writing <rh-m>g(c):=w_c^{(\varrho)}\phi_\varrho(c_\varrho)</rh-m>
+with <rh-m>u_1=u'_1\tilde U(x)^{-1}</rh-m>, <rh-m>u_2=\tilde U(y)(u'_2)^{-1}</rh-m> (<rh-m>u'_1,u'_2\in\sU^0</rh-m>), we get
+<rh-m>\mathsf{M}(S)=\int\mathbf{1}_S(u'_1\gamma(u'_2)^{-1})\,d\mu_0(u'_1)\,d\mu_0(u'_2)\,dk_1\,dk_2\,dx\,dy\prod_{a&lt;n}\rho_a(c_a)\,dc_a</rh-m>,
+where <rh-m>\gamma:=\tilde U(x)^{-1}\jmath(k_1)g(c)\jmath(k_2)\tilde U(y)</rh-m> has
+<rh-m>Z(\gamma)=U(x)^*\diag(c)U(y)=:Z</rh-m> and <rh-m>\mathsf{g}(Z)=(|c_\varrho|^2-1)\prod_{a&lt;\varrho}|c_a|^2</rh-m>.
+On <rh-m>|c_\varrho|&gt;1</rh-m> (<rh-m>Z\in\Omega</rh-m>), the Bruhat Jacobian <rh-m>\prod_{a&lt;n}|c_a|^{4(\varrho-a)}</rh-m> <a class="rhm-lib" data-ref="lib:B18.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B18-5" title="(B18.5): Classical">(B18.5)</a>
+satisfies <rh-m>c_G\mathsf{g}(Z)^{k-1}\prod_{a&lt;n}|c_a|^{4(\varrho-a)}=\frac{\Vol\U(k)}{\Vol\U(r)}\prod_{a&lt;n}\rho_a(c_a)</rh-m>
+(as <rh-m>2(k-1)+4(\varrho-a)=2(k+1+2(\varrho-a-1))</rh-m>). Factoring <rh-m>\gamma=u(q_0)\jmath(h_1)\gamma_Z(u(r_0)\jmath(h_2))^{-1}</rh-m>
+via Proposition <a class="rhm-ref" data-ref="prop:rp-section" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-section" title="Proposition 9.2: Explicit section and double-coset factorisation">9.2</a>(c), right-shifting <rh-m>u'_1,u'_2</rh-m> by <rh-m>u(q_0),u(r_0)</rh-m>, and using
+<rh-m>\mathsf{H}</rh-m>-bi-invariance of <rh-m>S</rh-m> together with <rh-m>\mathsf{H}</rh-m>-conjugation invariance of <rh-m>\mu_0</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-haar-sobolev-hua" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-haar-sobolev-hua" title="Proposition B.24: Lagrange weights, Bessel Haar and unipotent tubes, Cayley charts, Sobolev chains, Bessel Schur, Hua, and Ostrowski–Taussky">B.24</a>(b)(i)) replaces <rh-m>(h_1,h_2)</rh-m> by any <rh-m>(k,h)\in\U(\kappa)^2</rh-m>.
+Averaging over <rh-m>h</rh-m> and applying Lemma <a class="rhm-ref" data-ref="lem:rp-haar" href="/riemann-hypothesis/reader/9-2-sobolev-open-cell-bound-and-bessel-cut-off#lem-rp-haar" title="Lemma 9.4: Open-cell Haar lower bound and frame-matrix unfolding">9.4</a>(a) yields
+<rh-m>\frac{\Vol\U(k)}{\Vol\U(r)}\mathsf{M}(S)\le\Vol(S)&lt;\infty</rh-m>. Since <rh-m>S</rh-m> contains an open identity
+neighbourhood, right-invariance of <rh-m>\mathsf{M}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-tower" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-tower" title="Proposition 9.10: Tower measures, invariance, and Weyl-ratio scaling">9.10</a>(c)) makes <rh-m>\mathsf{M}</rh-m>
+finite on every compact set; as <rh-m>\mathsf{M}\ne0</rh-m> and <rh-m>G_1</rh-m> is unimodular, Haar uniqueness yields a unique
+<rh-m>\lambda\in(0,\infty)</rh-m> with <rh-m>\mathsf{M}=\lambda\,dg</rh-m>, whence <rh-m>\frac{\Vol\U(k)}{\Vol\U(r)}\lambda\le1</rh-m>.
+Unfolding <rh-m>\mathsf{M}=\mu_{\sU}*\bar\theta</rh-m> against a Bruhat cutoff for <rh-m>\sU\backslash G_1</rh-m> gives the
+<rh-m>\bar\theta</rh-m>-identity.</p>
+<p>(b) All axioms except cone mass and complement volume follow from <rh-m>L\ge\rho\ge4</rh-m> (<rh-m>\Lambda=L^2\ge16</rh-m>).
+For cone mass (<rh-m>m=0</rh-m>, <rh-m>0\le|\sigma|\le\varrho</rh-m>), let <rh-m>h:=1+|\sigma|\in[1,\varrho+1]=[1,n]</rh-m> be the number
+of hyperbolic planes of <rh-m>J_{\mathrm{hyp}}(\sigma)</rh-m> and set <rh-m>R:=L^j</rh-m>. In the <rh-m>0</rh-m>-quadric flat chart
+<rh-m>((k_0,t);(x_1,y_1))\in B_j^{2h}</rh-m>, <rh-m>k_0=t(-\re(x_1^*y_1)/|t|^2+a)</rh-m> (<rh-m>a\in i\R</rh-m>) has
+<rh-m>|k_0|\ge|t|\,|\mathrm{Im}\,a|</rh-m>, so <rh-m>|k_0|\le R</rh-m> confines <rh-m>\mathrm{Im}\,a</rh-m> to <rh-m>[-R/|t|,R/|t|]</rh-m> of
+<rh-m>\nu_{\mathrm{sk}}</rh-m>-measure <rh-m>\le 2R/|t|</rh-m>. Integrating over <rh-m>(x_1,y_1)\in B_j^{2(h-1)}</rh-m> and <rh-m>|t|\le R</rh-m>
+gives mass <rh-m>\le(\pi R^2)^{2(h-1)}\int_{|t|\le R}\frac{2R}{|t|}\,d^2t=4\pi^{2h-1}R^{4h-2}
+=4\pi^{2h-1}\Lambda^{j(2h-1)}\le 4\pi^{2n-1}\Lambda^{j(2n-1)}\le\Lambda^{99n(j+1)}</rh-m> (as
+<rh-m>4\pi^{2n-1}&lt;16^n\le\Lambda^n</rh-m>). For complement volume, given <rh-m>x\in\cB</rh-m>, <rh-m>y\in G_1</rh-m>,
+<rh-m>v\in M_{\varrho\times\iota}(\C)</rh-m>, let <rh-m>N\in M_{n\times I_{\mathfrak{s}}}(\C)</rh-m> keep rows
+<rh-m>(e_0,\dots,e_{\varrho-1},z)</rh-m> of <rh-m>1-J_1</rh-m> (<rh-m>Nz=0\iff J_1z=z</rh-m>), and put
+<rh-m>C=[v;\,Nx^{-1}E_\perp;\,N(xy)^{-1}E_\perp]</rh-m> (rank <rh-m>\le\varrho+2n\le3n</rh-m>). Diagonalising <rh-m>C^*C</rh-m>
+yields <rh-m>O\in M_{\iota\times D}(\C)</rh-m> (<rh-m>|D|=s+1</rh-m>) with <rh-m>CO=0,O^*O=1_{s+1}</rh-m>. Set
+<rh-m>\varphi(u)=36/\|O^*u\|_2^2</rh-m> (<rh-m>\infty</rh-m> if <rh-m>O^*u=0</rh-m>). On <rh-m>B_j^\iota</rh-m> (<rh-m>d:=|\iota|=s+3n+1</rh-m>, <rh-m>R=L^j</rh-m>),
+<rh-m>1\le e^{d-\|u\|_2^2/R^2}</rh-m>; polar integration in <rh-m>O^*u\in\C^{s+1}</rh-m> (density <rh-m>\frac{\pi^{s+1}}{s!}r^s\,dr</rh-m>
+cancelling <rh-m>r^{-s}</rh-m>) and Gaussian integration on the <rh-m>3n</rh-m> complementary coordinates yield
+<rh-m>\int_{B_j^\iota}\varphi(u)^s\,du\le\frac{(36e\pi)^s}{s!}(e\pi)^{3n+1}R^{2(3n+1)}\le e^{36e\pi}(e\pi)^{3n+1}\Lambda^{j(3n+1)}\le\Lambda^{99n(j+1)}</rh-m>
+(by <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a>, <rh-m>n&gt;10^8</rh-m>, <rh-m>\Lambda\ge16</rh-m>).
+For <rh-m>r=\|O^*u\|_2^2&gt;0</rh-m> and <rh-m>|t|\le\sqrt r/9</rh-m>, <rh-m>w=O((t/r)O^*u)</rh-m> satisfies <rh-m>u^*\cdot w=t</rh-m>, <rh-m>vw=0</rh-m>,
+and <rh-m>Nx^{-1}E_\perp w=0=N(xy)^{-1}E_\perp w</rh-m>, so <rh-m>\|x^{-1}E_\perp w\|_2^2=\|w\|_2^2=|t|^2/r\le\frac1{81}</rh-m>
+(likewise for <rh-m>xy</rh-m>), giving <rh-m>w\in W</rh-m>. Hence <rh-m>B(0,\sqrt r/9)\subset(u^*\cdot)W</rh-m>, yielding
+<rh-m>\Vol((u^*\cdot)W)^{-1}\le36/r=\varphi(u)</rh-m>, and taking <rh-m>t=\sqrt r/9</rh-m> in the second condition
+(<rh-m>|h(z_1,z'_1)-h(z_2,z'_2)|\le\frac14</rh-m>) forces <rh-m>|c|\le3/\sqrt r</rh-m> (volume <rh-m>\le9\pi/r\le\varphi(u)</rh-m>).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>For a cut pair <rh-m>(F_0,F)</rh-m> for <rh-m>(b,n_1,\mathrm{rep})</rh-m> under <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a> (<rh-m>F</rh-m> is cut for
+<rh-m>F_{\C}</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(b)), set
+<rh-m>c_F:=\frac{\Vol\U(k)}{\Vol\U(r)}/(\lambda|I|)^2</rh-m>, <rh-m>\ell_K(r):=r^K\min(1,r)^6</rh-m>, and
+<rh-m>\mathsf{h}_K(j,p):=\prod_{l&lt;j}\ell_K(|\prod_{a\le l}p_a|^{-1})</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-rp-shells" data-label="prop:rp-shells"><p class="rhm-statement-head"><strong>Proposition 9.16</strong> <span class="rhm-statement-title">(Complex shell summation and floor-form bounds)</span></p><div class="rhm-statement-body"><p>Assume <rh-m>(F_0,F)</rh-m> is a cut pair for <rh-m>(b,n_1,\mathrm{rep})</rh-m> under <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a> (<rh-m>I\ne\emptyset</rh-m>)
+and <rh-m>j\le\varrho</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Given <rh-m>p,q\colon\N\to\C^\times</rh-m> and <rh-m>K\in\N</rh-m>, some <rh-m>L\ge\rho</rh-m> makes <rh-m>p,q</rh-m>
+  <rh-m>\Gamma_L</rh-m>-heads of length <rh-m>j</rh-m> such that whenever <rh-m>R\ge\rho</rh-m> bounds all <rh-m>|\prod_{a&lt;l}p_a|</rh-m> and
+  <rh-m>|\prod_{a&lt;l}q_a|</rh-m> (<rh-m>l\le j</rh-m>), <rh-m>L^K\le R^{(K+6)(2j+1)}\mathsf{h}_K(j,p)\mathsf{h}_K(j,q)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>Let <rh-m>W</rh-m> be Bessel of frequency <rh-m>1</rh-m> for <rh-m>F_{\C}</rh-m> supported on <rh-m>Q_j\cB</rh-m> with
+  <rh-m>\|W\|_{\bar\mu}^2\le\varepsilon^2|I|</rh-m> (<rh-m>\varepsilon\ge0</rh-m>), <rh-m>p,q</rh-m> be <rh-m>\Gamma_L</rh-m>-heads of length
+  <rh-m>j</rh-m> (<rh-m>L\ge\rho</rh-m>), <rh-m>t\ge1</rh-m>, and <rh-m>0\le f\le\mathcal{I}_j^+(F,W;\cdot)</rh-m> satisfy
+  <rh-m>f(x)^2\le((\pi\rho^{24})^k/t^s)^2\mathsf{D}_j(\Gamma_L,F,W;x)</rh-m> when <rh-m>t&gt;1</rh-m>. Then
+  <rh-m>c_F\kappa_j(p,q)\int_{G_1}f\,d\mathsf{M}\le\Theta\,L^{10^9n^4}\rho^{24k}t^{9.9\cdot10^6n^3-s}\varepsilon</rh-m>;
+  in particular, <rh-m>\int_{G_1}\mathcal{I}_j^+(F,F;x)\,d\mathsf{M}(x)&lt;\infty</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Let <rh-m>y\in\C^\times</rh-m> and <rh-m>|\omega|\le1</rh-m>. If
+  <rh-m>\mathsf{F}_j(x;\omega)^2\le(\pi/|y|)^{2(k-1)}\mathsf{D}_j(\Gamma,F,F;x)</rh-m> for all <rh-m>x\in G_1</rh-m>
+  and every gauge <rh-m>\Gamma</rh-m> of <rh-m>F_{\C}</rh-m> for which <rh-m>p</rh-m> is a head of length <rh-m>j</rh-m>, then
+  <rh-m>|c_F\mathcal{I}_j(p,q;\omega)|\le\Theta\,b^{2000n^9}\ell_{k-n^7}(|y|^{-1})\mathsf{h}_{n^6}(j,p)\mathsf{h}_{n^6}(j,q)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:rp-shells"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Observe first that for any <rh-m>L,R\ge1</rh-m> and <rh-m>z\in\C^\times</rh-m> with <rh-m>|z|\le R</rh-m>,
+<rh-m>\max(L,|z|^{-1})^K\le L^K R^{K+6}\ell_K(|z|^{-1})</rh-m>: if <rh-m>|z|\ge1</rh-m> then
+<rh-m>\max(L,|z|^{-1})^K=L^K</rh-m> and <rh-m>R^{K+6}\ell_K(|z|^{-1})=(R/|z|)^{K+6}\ge1</rh-m>; if <rh-m>|z|&lt;1</rh-m> then
+<rh-m>\ell_K(|z|^{-1})=|z|^{-K}&gt;1</rh-m> and both <rh-m>L^K</rh-m> and <rh-m>|z|^{-K}</rh-m> are <rh-m>\le L^K R^{K+6}|z|^{-K}</rh-m>.
+Now induct on <rh-m>j</rh-m>: at <rh-m>j=0</rh-m>, take <rh-m>L_0:=\rho\ge4</rh-m> (<rh-m>L_0^K=\rho^K\le R^{K+6}</rh-m>). Given <rh-m>L_j\ge\rho</rh-m>
+for length <rh-m>j</rh-m>, set <rh-m>L_{j+1}:=\max(L_j,|\prod_{a\le j}p_a|^{-1},|\prod_{a\le j}q_a|^{-1})\ge L_j</rh-m>,
+making <rh-m>p,q</rh-m> <rh-m>\Gamma_{L_{j+1}}</rh-m>-heads of length <rh-m>j+1</rh-m>; applying the elementary inequality twice
+multiplies <rh-m>R^{(K+6)(2j+1)}</rh-m> by <rh-m>R^{2(K+6)}=R^{(K+6)(2(j+1)+1)}</rh-m> and appends
+<rh-m>\ell_K(|\prod_{a\le j}p_a|^{-1})\ell_K(|\prod_{a\le j}q_a|^{-1})</rh-m> to
+<rh-m>\mathsf{h}_K(j,p)\mathsf{h}_K(j,q)</rh-m>.</p>
+<p>(b) Put <rh-m>T_i:=tL^{11ni}</rh-m> and <rh-m>L'_i:=T_{i+1}^{99n}=(tL^{11n(i+1)})^{99n}\ge L\ge\rho\ge4</rh-m>
+(so <rh-m>\Lambda=L^2</rh-m> and <rh-m>\Lambda'_i=(L'_i)^2=T_{i+1}^{198n}=t^{198n}L^{2178n^2(i+1)}</rh-m>). Since
+<rh-m>L'_i\to\infty</rh-m>, the shells <rh-m>S_i:=\sP(\Gamma_{L'_i})\smallsetminus\bigcup_{i'&lt;i}\sP(\Gamma_{L'_{i'}})</rh-m>
+(<rh-m>i\ge0</rh-m>) partition <rh-m>G_1</rh-m>. Set <rh-m>e_i:=(\pi\rho^{24})^k\rho^{9999n}/T_i^s</rh-m>.
+We first verify <rh-m>f(x)^2\le e_i^2\mathsf{D}_j(\Gamma_L,F,W;x)</rh-m> on <rh-m>S_i</rh-m>:</p><ul class="rhm-list"><li><div class="rhm-item-body"><p>If <rh-m>i=0</rh-m> and <rh-m>t&gt;1</rh-m>, this holds by hypothesis (since <rh-m>T_0=t</rh-m> and <rh-m>\rho^{9999n}\ge1</rh-m>).</p></div></li><li><div class="rhm-item-body"><p>Otherwise (<rh-m>i\ge1</rh-m>, or <rh-m>i=0</rh-m> and <rh-m>t=1</rh-m>), apply Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(d) in gauge
+  <rh-m>\Gamma_L</rh-m> with cap <rh-m>\sigma_0:=\Vol(B_\C(0,T_i^{-1}))=\pi T_i^{-2}</rh-m>. By
+  Proposition <a class="rhm-ref" data-ref="prop:rp-wp" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#prop-rp-wp" title="Proposition 9.13: Weight integrals and sliced Plancherel">9.13</a>(a) and Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(b) in gauge
+  <rh-m>\Gamma_\rho</rh-m> (<rh-m>\Lambda_\rho=\rho^2</rh-m>, fibre bound <rh-m>\Lambda_\rho^{99n(7+6)}=\rho^{2574n}</rh-m>, and
+  gauge volume bound <rh-m>\Vol(B_{11}(\Gamma_\rho))\le\Lambda_\rho^{12}=\rho^{24}</rh-m>), <rh-m>\mathrm{FM}_j(V,1)</rh-m>
+  holds with <rh-m>V:=\rho^{2574n}\rho^{24(k-1)}\ge1</rh-m>. Since <rh-m>s/2&lt;k</rh-m>,
+  <rh-d>\sigma_0^{s/2}V=\pi^{s/2}T_i^{-s}\rho^{2574n+24(k-1)}
+  \le(\pi\rho^{24})^k\rho^{9999n}T_i^{-s}=e_i.</rh-d>
+  When <rh-m>i=0,t=1</rh-m>, <rh-m>\sigma_0=\pi\ge1</rh-m> makes the cap condition vacuous. When <rh-m>i\ge1</rh-m>, suppose
+  <rh-m>\langle F(z),F(zx)\rangle\ne0</rh-m> with <rh-m>w_p^{-1}z,w_q^{-1}zx\in Q_j\cB</rh-m> and every
+  <rh-m>\mathfrak{g}_a(z,zx)</rh-m> (<rh-m>j\le a&lt;\varrho</rh-m>) had volume <rh-m>&gt;\pi T_i^{-2}</rh-m>; then each
+  <rh-m>\mathfrak{g}_a(z,zx)</rh-m> contains <rh-m>c\in\C^\times</rh-m> with <rh-m>|c|\ge T_i^{-1}</rh-m>, so
+  <rh-m>c^{-1}\in B_1(\Gamma_{T_i})</rh-m>. Since <rh-m>i\ge1</rh-m> gives <rh-m>L^{10n}\le tL^{11ni}=T_i</rh-m>, we have
+  <rh-m>B_{10n}(\Gamma_L)\subset B_1(\Gamma_{T_i})</rh-m>, and <rh-m>uz,vzx\in\cB=\{\|\cdot\|\le\rho\}</rh-m> gives
+  <rh-m>\|vzx-uz\|\le2\rho\le\rho^2\le T_i^2</rh-m>, so <rh-m>vzx-uz\in B_2(\Gamma_{T_i})</rh-m>.
+  Proposition <a class="rhm-ref" data-ref="prop:rp-flatcharts" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-flatcharts" title="Proposition 9.11: Flat-chart fibre bounds and gauge estimates">9.11</a>(e) (<rh-m>S=\Gamma_L,\Gamma=\Gamma_{T_i}</rh-m>) then forces
+  <rh-m>x-1\in B_{99n}(\Gamma_{T_i})=B_1(\Gamma_{L'_{i-1}})</rh-m>, i.e. <rh-m>x\in\sP(\Gamma_{L'_{i-1}})</rh-m>,
+  contradicting <rh-m>x\in S_i</rh-m>. Hence Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(d) gives
+  <rh-m>f(x)^2\le\mathcal{I}_j^+(F,W;x)^2\le e_i^2\mathsf{D}_j(\Gamma_L,F,W;x)</rh-m>.</p></div></li></ul><p>Next, by Proposition <a class="rhm-ref" data-ref="prop:rp-cgauge" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-cgauge" title="Proposition 9.15: Complex Haar ratio and gauges">9.15</a>(a), <rh-m>\mathsf{N}(F,F)\le\lambda^2\|F\|_{\bar\mu}^4\le\lambda^2|I|^2</rh-m>
+and <rh-m>\mathsf{N}(F,W)\le\lambda^2\|F\|_{\bar\mu}^2\|W\|_{\bar\mu}^2\le\lambda^2\varepsilon^2|I|^2</rh-m>,
+so <rh-m>\mathsf{N}(F,F)\mathsf{N}(F,W)\le\Theta_0^2</rh-m> with <rh-m>\Theta_0:=\varepsilon\lambda^2|I|^2</rh-m>.
+Applying Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(c) on each shell <rh-m>S_i\subset\sP(\Gamma_{L'_i})</rh-m> (with <rh-m>g_F=1</rh-m>,
+so <rh-m>\mathrm{fl}_l(g_F)=1</rh-m>, and <rh-m>c_\C^{|\iota|\varrho}=\pi^{2(k-1)\varrho}\le\pi^{2\varrho k}</rh-m>) and
+multiplying by <rh-m>c_F=\frac{\Vol\U(k)}{\Vol\U(r)}/(\lambda|I|)^2</rh-m> (absorbing
+<rh-m>\frac{\Vol\U(k)}{\Vol\U(r)}\pi^{2\varrho k}\cdot\pi^k=\Theta</rh-m>) bounds the <rh-m>S_i</rh-m>-contribution by
+<rh-d>\Theta\,\rho^{24k}\varepsilon\cdot\rho^{9999n}\,T_i^{-s}\,\Lambda^{1.5\cdot10^6n^3+1}\,(\Lambda'_i)^{50000n^2}.</rh-d>
+Substituting <rh-m>\rho\le L</rh-m>, <rh-m>T_i=tL^{11ni}</rh-m>, <rh-m>\Lambda=L^2</rh-m>, and
+<rh-m>(\Lambda'_i)^{50000n^2}=(tL^{11n(i+1)})^{198n\cdot50000n^2}=t^{9.9\cdot10^6n^3}L^{108.9\cdot10^6n^4(i+1)}</rh-m>,
+the factor multiplying <rh-m>\Theta\rho^{24k}t^{9.9\cdot10^6n^3-s}\varepsilon</rh-m> is bounded by
+<rh-d>L^{(9999n+3\cdot10^6n^3+2+108.9\cdot10^6n^4)+(108.9\cdot10^6n^4-11ns)i}.</rh-d>
+By <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a>, <rh-m>s&gt;10^9n^3</rh-m> gives <rh-m>108.9\cdot10^6n^4-11ns&lt;-10.8\cdot10^9n^4\le-1</rh-m>, while
+<rh-m>9999n+3\cdot10^6n^3+2+108.9\cdot10^6n^4+1\le 112\cdot10^6n^4\le 10^9n^4</rh-m> (<rh-m>n\ge1</rh-m>). Since
+<rh-m>L\ge4&gt;2</rh-m>, <rh-m>L^{-1-i}\le 2^{-(i+1)}</rh-m>, and summing <rh-m>\sum_{i=0}^\infty 2^{-(i+1)}=1</rh-m> yields (b).
+Setting <rh-m>W=F</rh-m> (<rh-m>\varepsilon=1</rh-m>), <rh-m>t=1</rh-m>, <rh-m>f=\mathcal{I}_j^+</rh-m> gives finiteness of
+<rh-m>\int_{G_1}\mathcal{I}_j^+(F,F;x)\,d\mathsf{M}(x)</rh-m>.</p>
+<p>(c) Choose <rh-m>L\ge\rho</rh-m> by (a) with <rh-m>K=n^6</rh-m>. If some <rh-m>|\prod_{a&lt;l}p_a|</rh-m> or <rh-m>|\prod_{a&lt;l}q_a|</rh-m>
+(<rh-m>l\le j</rh-m>) exceeds <rh-m>\rho^{9n}</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) in <rh-m>\Gamma_\rho</rh-m> excludes any
+<rh-m>z</rh-m> with <rh-m>\langle F(z),F(zx)\rangle\ne0</rh-m> and <rh-m>w_p^{-1}z,w_q^{-1}zx\in Q_j\cB</rh-m>, so
+Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(d) (<rh-m>\sigma_0=0</rh-m>, <rh-m>s&gt;0</rh-m>) forces <rh-m>\mathcal{I}_j^+(F,F;x)=0</rh-m> (<rh-m>\forall x</rh-m>)
+and hence <rh-m>\mathcal{I}_j(p,q;\omega)=0</rh-m>. Otherwise <rh-m>R:=\rho^{9n}\ge\rho</rh-m> bounds all partial
+products (<rh-m>l\le j</rh-m>), so (a) gives
+<rh-m>L^{n^6}\le\rho^{9n(n^6+6)(2j+1)}\mathsf{h}_{n^6}(j,p)\mathsf{h}_{n^6}(j,q)</rh-m>. Put
+<rh-m>t:=\max(1,\rho^{24}|y|)\ge1</rh-m>. Whenever <rh-m>t&gt;1</rh-m>, we have <rh-m>t=\rho^{24}|y|</rh-m> and hence
+<rh-m>\pi/|y|=\pi\rho^{24}/t</rh-m>; since <rh-m>\pi\rho^{24}\ge1</rh-m> and <rh-m>k-1=s+3n+1\ge s</rh-m>,
+<rh-d>\mathsf{F}_j(x;\omega)^2
+\le\Bigl(\frac{\pi\rho^{24}}{t}\Bigr)^{2(k-1)}\mathsf{D}_j(\Gamma_L,F,F;x)
+\le\Bigl(\frac{(\pi\rho^{24})^k}{t^s}\Bigr)^2\mathsf{D}_j(\Gamma_L,F,F;x).</rh-d>
+Applying (b) to <rh-m>f=\mathsf{F}_j(\cdot;\omega)\le\mathcal{I}_j^+(F,F;\cdot)</rh-m> with <rh-m>W=F</rh-m>
+(<rh-m>\varepsilon=1</rh-m>) gives
+<rh-m>|c_F\mathcal{I}_j(p,q;\omega)|\le\Theta\,L^{10^9n^4}\rho^{24k}t^{9.9\cdot10^6n^3-s}</rh-m>.
+Put <rh-m>K_0:=k-n^7\ge0</rh-m>. From <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a> (<rh-m>n=\varrho+1&gt;10^8</rh-m>, <rh-m>k=s+3n+2</rh-m>):</p><ul class="rhm-list"><li><div class="rhm-item-body"><p><rh-m>10^9n^4\le n^6</rh-m> (as <rh-m>n^2&gt;10^{16}&gt;10^9</rh-m>), so
+  <rh-m>L^{10^9n^4}\le L^{n^6}\le\rho^{9n(n^6+6)(2j+1)}\mathsf{h}_{n^6}(j,p)\mathsf{h}_{n^6}(j,q)</rh-m>;</p></div></li><li><div class="rhm-item-body"><p><rh-m>9.9\cdot10^6n^3+(K_0+6)=s+(9.9\cdot10^6n^3+3n+8-n^7)\le s</rh-m> (as <rh-m>n^7&gt;10^{32}n^3</rh-m>), so
+  <rh-m>t^{9.9\cdot10^6n^3-s}\le t^{-K_0}t^{-6}</rh-m>;</p></div></li><li><div class="rhm-item-body"><p>since <rh-m>t\ge\rho^{24}|y|</rh-m> and <rh-m>t\ge\max(1,|y|)</rh-m>, we have <rh-m>(\rho^{24}/t)^{K_0}\le|y|^{-K_0}</rh-m>
+  and <rh-m>t^{-6}\le\min(1,|y|^{-1})^6</rh-m>, giving
+  <rh-m>\rho^{24k}t^{-K_0-6}=\rho^{24n^7}(\rho^{24}/t)^{K_0}t^{-6}\le\rho^{24n^7}\ell_{K_0}(|y|^{-1})</rh-m>;</p></div></li><li><div class="rhm-item-body"><p>finally, since <rh-m>2j+1\le 2\varrho+1&lt;2n</rh-m> and <rh-m>\rho=b^{6n+2}</rh-m>, the remaining <rh-m>\rho</rh-m>-exponent is
+  <rh-m>9n(n^6+6)(2j+1)+24n^7\le 18n^8+24n^7+108n^2\le 50n^8</rh-m>, so multiplying by <rh-m>6n+2\le 8n</rh-m> gives
+  <rh-m>b</rh-m>-exponent <rh-m>\le 400n^9\le 2000n^9</rh-m>.</p></div></li></ul><p>Collecting all factors proves (c).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>For <rh-m>\sigma\in H_\varrho</rh-m> and <rh-m>p\colon\N\to\C^\times</rh-m>, define the <em>normalised correlation
+vector</em>
+<rh-d>\Xi_F(\sigma,p):=\frac{\sqrt{c_G}\big((|p_\varrho|^2-1)^+\big)^{\frac{k-1}{2}}}{|I|}
+\Big(\prod_{a&lt;\varrho}|p_a|^{k+1+2(\varrho-(a+1))}\Big)J_F\big(w_p^{(\varrho)}\sigma\big),</rh-d>
+and <rh-m>\Xi_F(p):=\Xi_F(\phi_\varrho(p_\varrho),p)</rh-m>. A family <rh-m>J=(J_i)_{0\le i\le n}</rh-m> <em>has
+band limits for <rh-m>(b,F,\deg)</rh-m></em> if it is a sieve system (Definition <a class="rhm-ref" data-ref="def:fill-sieve" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#def-fill-sieve" title="Definition 10.1: Abstract sieve system">10.1</a>) on <rh-m>\C</rh-m>
+with character <rh-m>\mathrm{wave}</rh-m>, bottom <rh-m>(1+b^{-10})/\deg</rh-m>, head weight <rh-m>\mathsf{h}_{n^6}</rh-m>, and
+frequency bound <rh-m>\beta(\xi)=\Theta b^{2000n^9}\ell_{k-n^7}(|\xi|^{-1})</rh-m> such that
+<rh-m>J_n(p,q)=\langle\Xi_F(\sigma,p),\Xi_F(\sigma,q)\rangle</rh-m> whenever <rh-m>\sigma\in H_\varrho</rh-m> and
+<rh-m>Z(\sigma)_{\varrho\varrho}=p_\varrho=q_\varrho</rh-m>.</p><div class="rhm-statement rhm-theorem" id="thm-rp-band" data-label="thm:rp-band"><p class="rhm-statement-head"><strong>Theorem 9.17</strong> <span class="rhm-statement-title">(Band limits and energy bound)</span></p><div class="rhm-statement-body"><p>Let <rh-m>(W,F)</rh-m> be a cut pair for <rh-m>(b,n_1,\mathrm{rep})</rh-m> under <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a> (<rh-m>I\ne\emptyset</rh-m>),
+and let <rh-m>\deg&gt;0</rh-m> satisfy <rh-m>\mathrm{Sc}(W,|I|/\deg)</rh-m> and <rh-m>\deg\cdot\Theta\le b^{4r^2}</rh-m>. Then
+<rh-m>\Xi_F</rh-m> is continuous on <rh-m>(\C^\times)^\N</rh-m>, and <rh-m>J_i(p,q)=c_F\mathcal{I}_i(p,q;1)</rh-m> (<rh-m>i\le\varrho</rh-m>),
+<rh-m>J_n(p,q)=\langle\Xi_F(p),\Xi_F(q)\rangle</rh-m> give band limits for <rh-m>(b,F,\deg)</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> For any cut pair <rh-m>(W,F)</rh-m> and any parameter <rh-m>\deg&gt;0</rh-m> satisfying <rh-m>\mathrm{Sc}(W,|I|/\deg)</rh-m> and <rh-m>\deg\cdot\Theta\le b^{4r^2}</rh-m>, the normalised correlation vector <rh-m>\Xi_F</rh-m> is continuous on <rh-m>(\C^\times)^\N</rh-m> and yields explicit band limits and bottom energy bound <rh-m>(1+b^{-10})/\deg</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:fill-deg" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fill-deg" title="Proposition 10.35: Bessel systems for D and degree bounds">10.35</a>, Prop. <a class="rhm-ref" data-ref="prop:fill-moments" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#prop-fill-moments" title="Proposition 10.37: Bessel trace bound, sharp fixing-set energy, and positive-type induction">10.37</a>.</p><div class="rhm-proof" data-proves="thm:rp-band"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Continuity:</em> If <rh-m>|p_\varrho|&lt;1</rh-m>, then <rh-m>\Xi_F\equiv0</rh-m> on the open cylinder <rh-m>\{p':|p'_\varrho|&lt;1\}\ni p</rh-m>.
+Assume <rh-m>|p_\varrho|\ge1</rh-m>, pick <rh-m>L\ge\rho</rh-m> making <rh-m>p</rh-m> a <rh-m>\Gamma_L</rh-m>-head of length <rh-m>\varrho</rh-m>, and take an open
+finite-coordinate cylinder neighbourhood <rh-m>U=U_0\times\prod_{j&gt;\varrho}\C^\times\ni p</rh-m> in <rh-m>(\C^\times)^\N</rh-m>,
+with <rh-m>U_0\subset(\C^\times)^{\varrho+1}</rh-m> an open neighbourhood of <rh-m>(p_0,\dots,p_\varrho)</rh-m> having compact
+closure in <rh-m>(\C^\times)^{\varrho+1}</rh-m> (restricting only the coordinates <rh-m>p'_0,\dots,p'_\varrho</rh-m> on which
+<rh-m>w_{p'}^{(\varrho)}</rh-m>, <rh-m>\phi_\varrho(p'_\varrho)</rh-m>, and <rh-m>\Xi_F(p')</rh-m> depend), on which every <rh-m>p'\in U</rh-m> is a
+<rh-m>\Gamma_{L+1}</rh-m>-head of length <rh-m>\varrho</rh-m> and the boosts <rh-m>\sigma':=\phi_\varrho(p'_\varrho)\in H_\varrho</rh-m>
+(for <rh-m>|p'_\varrho|\ge1</rh-m>) obey <rh-m>\|\sigma'\|,\|(\sigma')^{-1}\|\le R_0:=2(|p_\varrho|+1)</rh-m>. Set
+<rh-m>L_1:=\max(L+1,R_0\rho)</rh-m> and <rh-m>K:=\{x\in G_1:\|x\|\le R_0\rho\}\subset G_1\cap B_1(\Gamma_{L_1})</rh-m>.
+Whenever <rh-m>p'\in U</rh-m> with <rh-m>|p'_\varrho|\ge1</rh-m>, <rh-m>F(y)\ne0</rh-m>, and <rh-m>F((w_{p'}^{(\varrho)}\sigma')^{-1}y)\ne0</rh-m>,
+setting <rh-m>g:=(\sigma')^{-1}y</rh-m> gives <rh-m>u\in\sU</rh-m> with <rh-m>uy\in\cB</rh-m>, hence <rh-m>s:=(\sigma')^{-1}u\sigma'\in\sU=\mathcal{N}_{&lt;\varrho}</rh-m>
+obeys <rh-m>sg\in(\sigma')^{-1}\cB\subset K</rh-m>, while <rh-m>(w_{p'}^{(\varrho)})^{-1}g\in\sU\cB\subset Q_\varrho K</rh-m>
+(since <rh-m>\sigma'\in H_\varrho</rh-m> commutes with <rh-m>w_{p'}^{(\varrho)}</rh-m> and normalises <rh-m>\sU</rh-m>).
+Proposition <a class="rhm-ref" data-ref="prop:rp-size" href="/riemann-hypothesis/reader/9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts#prop-rp-size" title="Proposition 9.9: Size calculus, back substitution, and minor bounds">9.9</a>(c) yields <rh-m>g\in B_{60n^2}(\Gamma_{L_1})</rh-m>, so <rh-m>y=\sigma'g</rh-m> lies in
+the fixed compact set <rh-m>G_1\cap B_{60n^2+2}(\Gamma_{L_1})</rh-m> (as <rh-m>\sigma'\in B_1(\Gamma_{L_1})</rh-m>). Since
+<rh-m>F</rh-m> is continuous and bounded and <rh-m>G_1\cap B_{60n^2+2}(\Gamma_{L_1})</rh-m> has finite Haar measure,
+<rh-m>J_F(w_{p'}^{(\varrho)}\phi_\varrho(p'_\varrho))</rh-m> is uniformly bounded on <rh-m>\{p'\in U:|p'_\varrho|\ge1\}</rh-m>
+and (by dominated convergence) continuous at <rh-m>|p_\varrho|&gt;1</rh-m>; near <rh-m>|p_\varrho|=1</rh-m>,
+<rh-m>((|p'_\varrho|^2-1)^+)^{(k-1)/2}\to0</rh-m> while <rh-m>\Xi_F(p')=0</rh-m> for <rh-m>|p'_\varrho|&lt;1</rh-m> and the remaining
+prefactor is continuous on <rh-m>U</rh-m>, proving continuity of <rh-m>\Xi_F</rh-m> on <rh-m>(\C^\times)^\N</rh-m>.</p>
+<p><em>Step integration, off-diagonal, and isometry:</em> For <rh-m>i&lt;\varrho</rh-m>, Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(b)
+(finiteness by Proposition <a class="rhm-ref" data-ref="prop:rp-shells" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-shells" title="Proposition 9.16: Complex shell summation and floor-form bounds">9.16</a>(b)) gives integrability and
+<rh-m>\int\mathrm{wave}(\xi c)J_{i+1}((p,c),(q,c))\,dc=c_F\mathcal{I}_i(p,q;\mathrm{wave}(\xi Z(\cdot)_{ii}))</rh-m>;
+this is <rh-m>J_i(p,q)</rh-m> at <rh-m>\xi=0</rh-m>, and for <rh-m>\xi\ne0</rh-m> Proposition <a class="rhm-ref" data-ref="prop:rp-shells" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-shells" title="Proposition 9.16: Complex shell summation and floor-form bounds">9.16</a>(c) plus
+Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(e) bound its modulus by <rh-m>\beta(\xi)\mathsf{h}_{n^6}(i,p)\mathsf{h}_{n^6}(i,q)</rh-m>.
+At <rh-m>i=\varrho</rh-m>, Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(b) with <rh-m>v(c)=\phi_\varrho(c)</rh-m>, <rh-m>\zeta=\mu_{\mathsf{H}}</rh-m>,
+and <rh-m>\rho(c)=\rho_\varrho(c)</rh-m> gives an <rh-m>L^1(dc)</rh-m> integrand <rh-m>\Psi(c)</rh-m> vanishing for <rh-m>|c|\le1</rh-m> (matching
+<rh-m>\mathrm{wave}(\xi c)J_n((p,c),(q,c))=0</rh-m>). For <rh-m>|c|&gt;1</rh-m>: <rh-m>Z(\phi_\varrho(c))_{\varrho\varrho}=c</rh-m>;
+<rh-m>\mu_{\mathsf{H}}*\theta_\varrho*\mathsf{m}_\varrho=\mathsf{m}_{0,\varrho+2}=\mathsf{M}=\lambda\,dg</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:rp-cgauge" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-cgauge" title="Proposition 9.15: Complex Haar ratio and gauges">9.15</a>(a)); left <rh-m>\mathsf{H}</rh-m>-equivariance of <rh-m>F</rh-m> via unitary <rh-m>\mathrm{rep}</rh-m>,
+commutation of <rh-m>\mathsf{H}</rh-m> with <rh-m>\mathfrak{t}_\varrho</rh-m>, and <rh-m>\mu_{\mathsf{H}}(\mathsf{H})=1</rh-m> yield
+<rh-m>k_{\varrho+1}(g,gx)=\langle F(g),F(gx)\rangle</rh-m> and
+<rh-m>(k^{(\mathfrak{t}_\varrho)}_{F,F})_{\varrho+1}(g_p^{-1}g,g_p^{-1}gx)=\langle F(g_p^{-1}g),F(g_q^{-1}gx)\rangle</rh-m>
+(with <rh-m>g_p:=w_p^{(\varrho)}\phi_\varrho(c)</rh-m>, <rh-m>g_q:=w_q^{(\varrho)}\phi_\varrho(c)</rh-m>, using
+<rh-m>\mathfrak{t}_\varrho g_p^{-1}=g_q^{-1}</rh-m>). Substituting <rh-m>y=gx</rh-m> in
+<rh-m>\iint\mathsf{K}^{(1)}_{\varrho+1}(\mathfrak{t}_\varrho,g_p;g)\,d(\mathsf{M}\otimes\mathsf{M})(x,g)</rh-m>
+factors the inner-product sum as <rh-m>\lambda^2\sum_{i,j}\overline{J_F(g_p)_{ij}}J_F(g_q)_{ij}=\lambda^2\langle J_F(g_p),J_F(g_q)\rangle</rh-m>,
+and <rh-m>c_F\lambda^2\rho_\varrho(c)\kappa_\varrho(p,q)=\frac{c_G(|c|^2-1)^{k-1}}{|I|^2}\kappa_\varrho(p,q)</rh-m>
+identifies <rh-m>\Psi(c)=\mathrm{wave}(\xi c)J_n((p,c),(q,c))</rh-m>. Positivity of <rh-m>J_n</rh-m> is Gram positivity;
+continuity follows from <rh-m>\Xi_F</rh-m>; off-diagonal bounds (<rh-m>i&lt;\varrho,p_i^{-1}\ne q_i^{-1}</rh-m>) follow
+from Proposition <a class="rhm-ref" data-ref="prop:rp-shells" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-shells" title="Proposition 9.16: Complex shell summation and floor-form bounds">9.16</a>(c) and Theorem <a class="rhm-ref" data-ref="thm:rp-local" href="/riemann-hypothesis/reader/9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem#thm-rp-local" title="Theorem 9.14: Local Theorem">9.14</a>(f). For
+<rh-m>\sigma\in H_\varrho</rh-m> with <rh-m>Z(\sigma)_{\varrho\varrho}=p_\varrho=q_\varrho</rh-m>: both sides vanish
+for <rh-m>|p_\varrho|\le1</rh-m>, and for <rh-m>|p_\varrho|&gt;1</rh-m> Cartan factorisation
+<rh-m>\sigma=\jmath(k)\phi_\varrho(p_\varrho)\jmath(k')</rh-m> with unitarity of <rh-m>\mathrm{rep}(k),\mathrm{rep}(k')</rh-m>
+gives <rh-m>\langle\Xi_F(\sigma,p),\Xi_F(\sigma,q)\rangle=J_n(p,q)</rh-m>.</p>
+<p><em>Bottom energy <rh-m>|J_0(p,q)|\le(1+b^{-10})/\deg</rh-m>:</em> Put
+<rh-m>\delta(x)=\int\langle F(g),W(gx)\rangle\,d\bar\theta(g)</rh-m>. Expanding
+<rh-m>\langle F(g),F(gx)\rangle=\langle F(g),W(gx)\rangle+\langle F(g),(F-W)(gx)\rangle</rh-m> and using
+<rh-m>|a|^2\le|b|^2+2|a||a-b|</rh-m> gives <rh-m>\mathsf{F}_0(x;1)\le|\delta(x)|^2+2\mathcal{I}_0^+(F,F-W;x)</rh-m>.
+On any finite-measure <rh-m>s\subset G_1</rh-m>, testing <rh-m>\beta=\mathbf{1}_s\overline\delta</rh-m> via
+Cauchy–Schwarz and <rh-m>\mathrm{Sc}(W,|I|/\deg)</rh-m> gives
+<rh-d>\begin{aligned}\int_s|\delta|^2\,dg
+&amp;=\lambda\int_{\sU\backslash G_1}\Big\langle F(g),\int_{G_1}\beta(x)W(gx)\,dx\Big\rangle\,d\bar\mu(g)\\
+&amp;\le\lambda\|F\|_{\bar\mu}\sqrt{|I|/\deg}\,\|\beta\|_{L^2(G_1)},\end{aligned}</rh-d>
+so <rh-m>\int_{G_1}|\delta|^2\,d\mathsf{M}\le\lambda^3|I|^2/\deg</rh-m>, and multiplying by
+<rh-m>c_F=\frac{\Vol\U(k)}{\Vol\U(r)}/(\lambda|I|)^2</rh-m> gives
+<rh-m>\frac{\Vol\U(k)}{\Vol\U(r)}\lambda/\deg\le1/\deg</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:rp-cgauge" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-cgauge" title="Proposition 9.15: Complex Haar ratio and gauges">9.15</a>(a)).
+For the remainder, applying Proposition <a class="rhm-ref" data-ref="prop:rp-shells" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#prop-rp-shells" title="Proposition 9.16: Complex shell summation and floor-form bounds">9.16</a>(b) at <rh-m>j=0</rh-m>, <rh-m>L=\rho</rh-m>, <rh-m>t=1</rh-m>, and
+<rh-m>W'=F-W</rh-m> (<rh-m>\|F-W\|_{\bar\mu}^2\le(b^{-5r^2})^2|I|</rh-m>, so <rh-m>\varepsilon=b^{-5r^2}</rh-m>) together with
+<rh-m>\deg\cdot\Theta\le b^{4r^2}</rh-m> yields
+<rh-d>2c_F\int_{G_1}\mathcal{I}_0^+(F,F-W;x)\,d\mathsf{M}(x)
+\le 2\Theta\,\rho^{10^9n^4+24k}\,b^{-5r^2}
+\le\frac{2}{\deg}\,b^{(6n+2)(10^9n^4+24k)-r^2}.</rh-d>
+By <a class="rhm-ref" data-ref="eq:rp-sizes" href="/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#eq-rp-sizes" title="(9.1)">(9.1)</a>, <rh-m>n&gt;10^8</rh-m> and <rh-m>r&gt;k\ge n^7</rh-m> imply <rh-m>10^9n^4&lt;k</rh-m> and <rh-m>201n&lt;k&lt;r</rh-m>, hence
+<rh-m>(6n+2)(10^9n^4+24k)+11&lt;8n\cdot25k+11=200nk+11&lt;201nk&lt;k^2&lt;r^2</rh-m>; since <rh-m>2\le b</rh-m>, we obtain
+<rh-m>2b^{(6n+2)(10^9n^4+24k)-r^2}\le b^{-10}</rh-m> and therefore <rh-m>|J_0(p,q)|\le(1+b^{-10})/\deg</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

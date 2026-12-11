@@ -1,0 +1,150 @@
+<p>For Hermitian spaces <rh-m>(U,A)</rh-m> of index sets <rh-m>(n,n')</rh-m>, character family <rh-m>a_i</rh-m>, modulus <rh-m>\fm_i</rh-m>,
+polynomial <rh-m>\Phi</rh-m>, and datum <rh-m>\Psi\colon M_{n'\times n}(\cO_E/\fm_i)\to\C</rh-m>, write
+<rh-m>L_{U,A}(a_i,\Phi,\Psi)\colon\mathcal{F}(U,e)\to\mathcal{F}(A,e')</rh-m> and
+<rh-m>D_{U,A}(a_i,\Phi,\Psi)\colon\mathcal{F}(A,\bar e')\to\mathcal{F}(U,\bar e)</rh-m> for the modular theta
+lift and bilinear descent formed from <rh-m>\Delta_{\fm_i}(U,A,\Psi,v_\Phi)</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:exch-fock-weil" href="/riemann-hypothesis/reader/11-2-equivariant-lifts-vanishing-off-negative-definite-forms-and-low-ran#def-exch-fock-weil" title="Definition 11.4: Fock spaces, Weil data, modular theta kernels, real slices, and centre coefficients">11.4</a>(ii), Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>).
+Say <rh-m>(a,k,k',d,\Phi)</rh-m> is an <em>edge family</em> on positive-rank framed <rh-m>(U,A)</rh-m> if
+<rh-m>k(d)=e_{l,\varepsilon_U}</rh-m>, <rh-m>k'(d)=e_{l',\varepsilon_A}</rh-m> (<rh-m>k(\bar d)=\overline{k(d)}</rh-m>,
+<rh-m>k'(\bar d)=\overline{k'(d)}</rh-m>) are discrete-series cusp kernels, <rh-m>a_i(n),a_i(n')</rh-m> have uniform
+weights <rh-m>\gamma,\gamma'</rh-m> and a common tame part <rh-m>\psi_i</rh-m>, <rh-m>\mathrm{corr}(\gamma,\gamma';l,l')</rh-m>
+holds (Definition <a class="rhm-ref" data-ref="def:grid-data" href="/riemann-hypothesis/reader/11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten#def-grid-data" title="Definition 11.15: Grid index sets, parameters, correspondence, Green labels, and spaces Y_j,W_j">11.15</a>(ii)), and <rh-m>\Phi=\prod_{w\in\infty_E}\Phi_w</rh-m> is a product of
+nonzero joint highest-weight harmonics of parameters <rh-m>(l'_w,-l_w)</rh-m> (hence <rh-m>v_\Phi</rh-m> is a two-sided
+edge vector and two-way arrow by Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(a)). Recall <rh-m>\mathsf{Sq}</rh-m> from
+Definition <a class="rhm-ref" data-ref="def:exch-cone" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#def-exch-cone" title="Definition 11.10: Determinant vectors, cone integrand, opposite spaces, and square law">11.10</a>(iii).</p><div class="rhm-statement rhm-theorem" id="thm-one-square" data-label="thm:one-square"><p class="rhm-statement-head"><strong>Theorem 12.7</strong> <span class="rhm-statement-title">(One-square exchange law)</span></p><div class="rhm-statement-body"><p>Let <rh-m>A',A,U_1,U_2</rh-m> be Hermitian spaces over <rh-m>E</rh-m> on <rh-m>n,n',n_1,n_2</rh-m> with signs <rh-m>s,s',s_1,s_2</rh-m> and
+bijection <rh-m>\sigma\colon n\oplus n'\xrightarrow{\sim}n_1\oplus n_2</rh-m>. Assume:
+(i) <rh-m>n_-(s_1\oplus s_2)=n_-(s')+n_-(s)</rh-m>;
+(ii) <rh-m>|n'|=|n|+2e</rh-m> (<rh-m>e\in\N</rh-m>);
+(iii) <rh-m>2n_-(s_1\oplus s_2)+2\le|n_1\oplus n_2|\le 2\mu(v)+2n_-(s_1\oplus s_2)</rh-m> (<rh-m>\forall v\in\Phi</rh-m>);
+(iv) indexed by <rh-m>I</rh-m>, edge families <rh-m>h_2=(b,k_2,k,d,\Phi_2)</rh-m> on <rh-m>(U_2,A)</rh-m>,
+<rh-m>h_1=(a,k_1,k,\bar d,\Phi_1)</rh-m> on <rh-m>(U_1,A)</rh-m>, <rh-m>h_3=(a,k',k_2,\bar d,\Phi'_2)</rh-m> on <rh-m>(A',U_2)</rh-m>, and
+<rh-m>h_4=(b,k',k_1,d,\Phi'_1)</rh-m> on <rh-m>(A',U_1)</rh-m>;
+(v) for each <rh-m>i\in I</rh-m>, <rh-m>\mathrm{tame}_{\fm_i}(\nu_i,\mu,\chi_i)</rh-m>, and
+<rh-m>|p|+|q|=|n_1|+|n_2|\implies a_i(p)b_i(q)=(\nu_i^{-1})^{[n_1\oplus n_2]}</rh-m>.
+For <rh-m>i\in I</rh-m>, <rh-m>x=(x_1\mid x_2)\in M_{n'\times(n_1\oplus n_2)}(\cO_E/\fm_i)</rh-m>, and
+<rh-m>y=\binom{y_1}{y_2}\in M_{(n_1\oplus n_2)\times n}(\cO_E/\fm_i)</rh-m>, define
+<rh-m>u_i(x):=D_{U_2,A}(b_i,\Phi_2,\mathbf{1}_{x_2})\circ L_{U_1,A}(a_i,\Phi_1,\mathbf{1}_{x_1})</rh-m> and
+<rh-m>v_i(y):=L_{A',U_2}(a_i,\Phi'_2,\mathbf{1}_{y_2})\circ D_{A',U_1}(b_i,\Phi'_1,\mathbf{1}_{y_1})</rh-m>
+from <rh-m>\mathcal{F}(U_1,k_1(\bar d))</rh-m> to <rh-m>\mathcal{F}(U_2,k_2(\bar d))</rh-m>. Then there exist uniform
+<rh-m>C\in\R</rh-m>, <rh-m>\kappa\in\C</rh-m> (possibly <rh-m>0</rh-m>) such that for each <rh-m>i\in I</rh-m>, some <rh-m>c_i\in\C^\times</rh-m> has
+<rh-m>|c_i|^2=C\,\Pi(S_{\fm_i},\nu_i,e)</rh-m> and satisfies, for all <rh-m>f\in\mathcal{F}(U_1,k_1(\bar d))</rh-m>
+and linear <rh-m>l\colon\mathcal{F}(U_2,k_2(\bar d))\to\C</rh-m>,
+<rh-d>\mathsf{Sq}\big(\chi_i,\sigma,\kappa/c_i,\,x\mapsto l(u_i(x)f),\,y\mapsto l(v_i(y)f)\big).</rh-d></p></div></div><p class="rhm-inwords"><em>In words.</em> Applying the Exchange Theorem across a four-space square <rh-m>(A',A,U_1,U_2)</rh-m> relates the two opposite lift-and-descent compositions <rh-m>u_i</rh-m> and <rh-m>v_i</rh-m> via the finite-ring square relation <rh-m>\mathsf{Sq}</rh-m> with a scalar <rh-m>c_i</rh-m> satisfying <rh-m>|c_i|^2=C\,\Pi(S_{\fm_i},\nu_i,e)</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:tri-chains" href="/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#thm-tri-chains" title="Theorem 12.11: Grid triangles and injectivity/norms of ι_ϑ">12.11</a>, Prop. <a class="rhm-ref" data-ref="prop:row-ladder" href="/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-row-ladder" title="Proposition 12.12: Square move, grid square law, and row ladder">12.12</a>.</p><div class="rhm-proof" data-proves="thm:one-square"><p class="rhm-proof-head"><em>Proof.</em></p><p>Apply Theorem <a class="rhm-ref" data-ref="thm:exchange" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#thm-exchange" title="Theorem 11.14: Exchange Theorem for theta integrals of complementary rank">11.14</a> to <rh-m>(U_1\oplus U_2,A,A')</rh-m> and
+<rh-m>v_0:=v_{\mathrm{rename}_1(\Phi'_1)\,\mathrm{rename}_2(\Phi'_2)}</rh-m> on
+<rh-m>\Hom(A',U_1\oplus U_2)</rh-m>, obtaining uniform <rh-m>C\in\R</rh-m>, rapid real <rh-m>x_0</rh-m> on <rh-m>\Hom(U_1\oplus U_2,A)</rh-m>,
+and <rh-m>c_i\in\C^\times</rh-m> with <rh-m>|c_i|^2=C\,\Pi(S_{\fm_i},\nu_i,e)</rh-m> matching the <rh-m>A</rh-m>- and
+<rh-m>A'</rh-m>-theta integrals for all <rh-m>(\cO_E/\fm_i)</rh-m>-partners <rh-m>(\Phi,\Psi)</rh-m> for <rh-m>(\sigma,\chi_i)</rh-m>.</p>
+<p><em>Step 1 (Uniform <rh-m>\kappa</rh-m>):</em>
+Let <rh-m>\mathcal{J}</rh-m> consist of <rh-m>j=((f,f'),i,x)</rh-m> with <rh-m>f\in\mathcal{F}(U_1,k_1(\bar d))</rh-m>,
+<rh-m>f'\in\mathcal{F}(U_2,k_2(d))</rh-m>, <rh-m>i\in I</rh-m>, and <rh-m>x\in M_{n'\times(n_1\oplus n_2)}(\cO_E/\fm_i)</rh-m>
+having <rh-m>x^{\mathsf{T}}</rh-m> left-invertible. With <rh-m>\gamma_i=(\nu_i^{-1})^{[n_1\oplus n_2]}</rh-m>,
+set <rh-m>b_1:=a_i(n')</rh-m> and <rh-m>b_2:=b_i(n')</rh-m> (matching the character-rank convention of
+§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C4): on <rh-m>(U_1,A)</rh-m> and <rh-m>(U_2,A)</rh-m> the source-side characters are
+evaluated at the target rank <rh-m>|n'|</rh-m>), and put
+<rh-d>\begin{aligned}&amp;I_j(v):=\int_{[U_1]\times[U_2]}\int_{[A]}f(g_1)f'(g_2)(b_1(\det g_1)b_2(\det g_2))^{-1}\\&amp;\qquad \cdot\theta^{U_1\oplus U_2,A}_{\gamma_i,1}\big(\Delta_{\fm_i}(U_1\oplus U_2,A,\mathbf{1}_x,v)\big)((g_1,g_2),h)\,dh\,dg_1\,dg_2.\end{aligned}</rh-d>
+On <rh-m>\cF_\varepsilon:=\cF_E(s_1\oplus s_2,s')</rh-m> (<rh-m>\iota:=\Phi\times n'\times(n_1\oplus n_2)</rh-m>,
+<rh-m>\mathrm{mom}_M(v):=\int_{\C^\iota}(1+\|z\|)^M|v(z)|\,dz</rh-m>, <rh-m>dz=\pi^{-|\iota|}dz_{\mathrm{Leb}}</rh-m>;
+Definition <a class="rhm-ref" data-ref="def:exch-fock-weil" href="/riemann-hypothesis/reader/11-2-equivariant-lifts-vanishing-off-negative-definite-forms-and-low-ran#def-exch-fock-weil" title="Definition 11.4: Fock spaces, Weil data, modular theta kernels, real slices, and centre coefficients">11.4</a>(i)), <rh-m>\mathrm{tame}_{\fm_i}</rh-m> gives <rh-m>w_0\in S_{\fm_i}\neq\emptyset</rh-m>,
+and left-invertibility of <rh-m>x^{\mathsf{T}}</rh-m> mod <rh-m>\fm_i</rh-m> lifts to <rh-m>\cO_{w_0}\subset E_{w_0}</rh-m>.
+Corollary <a class="rhm-ref" data-ref="cor:pilotB-target-decay" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#cor-pilotB-target-decay" title="Corollary B.13.9: Target-variable rapid decay and boundedness">B.13.9</a> (<rh-m>N=0</rh-m>, <rh-m>\varphi=\pi_{w_0}</rh-m>, <rh-m>\mathrm{rk}(U_1\oplus U_2)\ge 2</rh-m>)
+bounds the kernel uniformly in <rh-m>h\in[A]</rh-m> by
+<rh-m>C_j\,\mathrm{mom}_{N_j}(v)\,\mathrm{ht}_{U_1\oplus U_2}(g_1\oplus g_2)^{B_j}</rh-m>; with
+<rh-m>\mathrm{ht}_{U_1\oplus U_2}\le\mathrm{ht}_{U_1}\mathrm{ht}_{U_2}</rh-m>, rapid decay of <rh-m>f,f'</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(a)(ii)), and finite volumes (Proposition <a class="rhm-ref" data-ref="lem:pilotB-sw" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-sw" title="Proposition B.13.10: Convergent unitary Siegel–Weil formula">B.13.10</a>(i)),
+this gives <rh-m>L^1</rh-m>-integrability and <rh-m>|I_j(v)|\le D_j\,\mathrm{mom}_{N_j}(v)</rh-m> (<rh-m>\mathrm{mom}_{N_j}(v)&lt;\infty</rh-m>).
+For a pure tensor
+<rh-m>v=v_{\mathrm{rename}_1(P)\,\mathrm{rename}_2(Q)}</rh-m>, split
+<rh-m>\mathbf{1}_x=\mathbf{1}_{x_1}\otimes\mathbf{1}_{x_2}</rh-m>. By hypothesis (v) applied to
+<rh-m>(p,q)=(n_1,n_2)</rh-m> (<rh-m>|n_1|+|n_2|=|n_1|+|n_2|</rh-m>), we have <rh-m>a_i(n_1)b_i(n_2)=\gamma_i</rh-m>; hence
+Proposition <a class="rhm-ref" data-ref="prop:appB-seesaw-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-seesaw-transfer" title="Proposition B.17: Seesaw period transfer">B.17</a>(a) (§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C4)) yields a
+uniform phase <rh-m>z_0\in S^1</rh-m> (<rh-m>z_0=1</rh-m> under tensor normalisation) with
+<rh-d>\begin{aligned}&amp;(b_1(\det g_1)b_2(\det g_2))^{-1}\,\theta^{U_1\oplus U_2,A}_{\gamma_i,1}(\mathbf{1}_x,PQ)((g_1,g_2),h)\\&amp;\qquad =z_0\,\theta^{U_1,A}_{a_i(n_1),a_i(n')}(\mathbf{1}_{x_1},P)(g_1,h)\,\theta^{U_2,A}_{b_i(n_2),b_i(n')}(\mathbf{1}_{x_2},Q)(g_2,h).\end{aligned}</rh-d>
+Applying Fubini (Proposition <a class="rhm-ref" data-ref="prop:appB-seesaw-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-seesaw-transfer" title="Proposition B.17: Seesaw period transfer">B.17</a>(a)(iii)) and writing each archimedean
+lift as a real convolution of the edge lift (Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(b) / <a class="rhm-lib" data-ref="lib:B31.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-5" title="(B31.5): New">(B31.5)</a>,
+with compactly supported <rh-m>\alpha,\beta</rh-m> independent of <rh-m>j</rh-m>) turns <rh-m>I_j(v)</rh-m> into
+<rh-m>\kappa_{P,Q}\int_{[U_2]}f'(g_2)(u_i(x)f)(g_2)\,dg_2</rh-m> with <rh-m>\kappa_{P,Q}\in\C</rh-m> independent of <rh-m>j</rh-m>
+(absorbing <rh-m>z_0</rh-m>, integrating <rh-m>\alpha,\beta</rh-m> against the rank-one cusp kernel on <rh-m>A</rh-m> via
+Lemma <a class="rhm-ref" data-ref="lem:pilotB-rallis-euler" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-rallis-euler" title="Lemma B.13.14: Rank-one idempotent-kernel translate identity, injectivity, and Euler coset sum">B.13.14</a>(i), and applying the transpose identity of
+Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>(b) into <rh-m>D_{U_2,A}(\Phi_2)</rh-m>). By linearity
+(Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(d)(ii)), every <rh-m>P\in\C[X_\iota]</rh-m> (a finite sum of pure
+tensors) obeys <rh-m>I_j(v_P)=\kappa_P L_j</rh-m> (<rh-m>\kappa_P\in\C</rh-m> independent of <rh-m>j</rh-m>,
+<rh-m>L_j:=\int_{[U_2]}f'_j(u_{i_j}(x_j)f_j)</rh-m>). To approximate rapid <rh-m>x_0\in\cF_\varepsilon</rh-m>
+(<rh-m>\mathrm{mom}_M(x_0)&lt;\infty</rh-m> <rh-m>\forall M\in\N</rh-m>) by polynomials in every <rh-m>\mathrm{mom}_M</rh-m>, put
+<rh-m>\phi_\eta(z):=\beta_\varepsilon(\eta,z)v_\R(z-\eta)=e^{-\frac12(\|z\|^2+\|\eta\|^2)+\zeta_\varepsilon(\eta)^*\zeta_\varepsilon(z)}</rh-m>
+(both signs <rh-m>\varepsilon_a=\pm1</rh-m> in Definition <a class="rhm-ref" data-ref="def:exch-fock-weil" href="/riemann-hypothesis/reader/11-2-equivariant-lifts-vanishing-off-negative-definite-forms-and-low-ran#def-exch-fock-weil" title="Definition 11.4: Fock spaces, Weil data, modular theta kernels, real slices, and centre coefficients">11.4</a>(i); <rh-m>|\phi_\eta(z)|=v_\R(z-\eta)</rh-m>),
+so <rh-m>x_0(z)=\int_{\C^\iota}x_0(\eta)\phi_\eta(z)\,d\eta</rh-m>. For <rh-m>r\in(0,1)</rh-m>, set
+<rh-m>x_{0,r}(z):=e^{-\|z\|^2/2}\int_{\C^\iota}x_0(\eta)e^{-\|\eta\|^2/2+r\zeta_\varepsilon(\eta)^*\zeta_\varepsilon(z)}\,d\eta
+=\int_{\C^\iota}x_0(\eta)e^{-\frac12(1-r^2)\|\eta\|^2}\phi_{r\eta}(z)\,d\eta</rh-m>.
+Fix <rh-m>M\in\N</rh-m>. Tonelli gives
+<rh-m>\mathrm{mom}_M(x_{0,r}-x_0)\le\int|x_0(\eta)|\,\mathrm{mom}_M(e^{-\frac12(1-r^2)\|\eta\|^2}\phi_{r\eta}-\phi_\eta)\,d\eta</rh-m>.
+By <rh-m>z=r\eta+\xi</rh-m> and <rh-m>1+\|r\eta+\xi\|\le(1+\|\eta\|)(1+\|\xi\|)</rh-m>,
+<rh-m>\mathrm{mom}_M(\phi_{r\eta})\le(1+\|\eta\|)^M\mathrm{mom}_M(v_\R)</rh-m>, giving the <rh-m>r</rh-m>-independent
+majorant <rh-m>2(1+\|\eta\|)^M\mathrm{mom}_M(v_\R)</rh-m> (integrable against <rh-m>|x_0|</rh-m>); for fixed <rh-m>\eta</rh-m>,
+<rh-m>\|z\|^2\le 2\|z-r\eta\|^2+2\|\eta\|^2</rh-m> bounds the inner integrand by
+<rh-m>2e^{\|\eta\|^2/2}(1+\|z\|)^M e^{-\|z\|^2/4}\in L^1(dz)</rh-m>, so dominated convergence in <rh-m>z</rh-m> then <rh-m>\eta</rh-m>
+gives <rh-m>\mathrm{mom}_M(x_{0,r}-x_0)\to 0</rh-m> (<rh-m>r\to 1^-</rh-m>). For fixed <rh-m>r\in(0,1)</rh-m>, set
+<rh-m>\rho:=\frac{1+r}{2}\in(r,1)</rh-m> and <rh-m>P_{r,K}(X):=\sum_{|\lambda|\le K}t_\lambda r^{|\lambda|}X^\lambda</rh-m>
+with <rh-m>t_\lambda:=\frac{1}{\lambda!}\int x_0(\eta)e^{-\|\eta\|^2/2}\overline{\zeta_\varepsilon(\eta)}^\lambda\,d\eta</rh-m>
+(<rh-m>x_0\in L^1</rh-m>). Subtracting this finite sum from <rh-m>x_{0,r}(z)</rh-m> and using
+<rh-m>r^{|\lambda|}\le(r/\rho)^{K+1}\rho^{|\lambda|}</rh-m> (<rh-m>|\lambda|&gt;K</rh-m>),
+<rh-m>\sum_{\lambda\in\N^\iota}\frac{\rho^{|\lambda|}}{\lambda!}\prod_a(|\eta_a||z_a|)^{\lambda_a}=\exp(\rho\sum_a|\eta_a||z_a|)</rh-m>,
+and AM–GM (<rh-m>\le e^{\frac\rho2(\|\eta\|^2+\|z\|^2)}</rh-m>, leaving <rh-m>e^{-\frac{1-\rho}{2}(\|\eta\|^2+\|z\|^2)}\le e^{-\frac{1-\rho}{2}\|z\|^2}</rh-m>)
+give <rh-m>|x_{0,r}(z)-v_{P_{r,K}}(z)|\le(r/\rho)^{K+1}\mathrm{mom}_0(x_0)e^{-\frac{1-\rho}{2}\|z\|^2}</rh-m>,
+hence <rh-m>\mathrm{mom}_M(x_{0,r}-v_{P_{r,K}})\le(r/\rho)^{K+1}\mathrm{mom}_0(x_0)\int(1+\|z\|)^M e^{-\frac{1-\rho}{2}\|z\|^2}\,dz\to 0</rh-m>
+(<rh-m>K\to\infty</rh-m>). Picking <rh-m>r_m\in(0,1),K_m\in\N</rh-m> (<rh-m>m\ge 1</rh-m>) with
+<rh-m>\mathrm{mom}_m(x_{0,r_m}-x_0),\mathrm{mom}_m(v_{P_{r_m,K_m}}-x_{0,r_m})&lt;\frac{1}{2m}</rh-m> yields
+<rh-m>P_m:=P_{r_m,K_m}</rh-m> with <rh-m>\mathrm{mom}_M(v_{P_m}-x_0)\le\mathrm{mom}_m(v_{P_m}-x_0)&lt;\frac{1}{m}\to 0</rh-m>
+(<rh-m>m\ge M</rh-m>). Thus <rh-m>|I_j(v_{P_m})-I_j(x_0)|\le D_j\,\mathrm{mom}_{N_j}(v_{P_m}-x_0)\to 0</rh-m> (<rh-m>\forall j\in\mathcal{J}</rh-m>),
+placing <rh-m>(j\mapsto I_j(x_0))</rh-m> in the pointwise-closed line <rh-m>\C\cdot(j\mapsto L_j)</rh-m> and giving a single <rh-m>\kappa\in\C</rh-m>.</p>
+<p><em>Step 2 (<rh-m>\mathsf{Sq}</rh-m>):</em>
+Fix <rh-m>i,f,l</rh-m>. Equivariance of <rh-m>u_i(\cdot)f</rh-m> under <rh-m>\GL_{n'}(\cO_E/\fm_i)</rh-m> and <rh-m>v_i(\cdot)f</rh-m> under
+<rh-m>\GL_n(\cO_E/\fm_i)</rh-m> follows from Lemma <a class="rhm-ref" data-ref="lem:appB-weilcalc" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-weilcalc" title="Lemma B.14: Finite Weil calculus at split places">B.14</a> (W1) (<a class="rhm-lib" data-ref="lib:B31.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-1" title="(B31.1): New">(B31.1)</a>) and
+hypothesis (v) for <rh-m>(n_1,n_2)</rh-m> and <rh-m>(n_2,n_1)</rh-m>, giving <rh-m>a_i(n_1)b_i(n_2)=\gamma_i=a_i(n_2)b_i(n_1)</rh-m>
+(with <rh-m>\gamma_i(\det\tilde g)=\chi_i(\det g)^{-1}</rh-m> for <rh-m>\tilde g\in K_f</rh-m> lifting <rh-m>g\bmod\fm_i</rh-m>,
+Definition <a class="rhm-ref" data-ref="def:sec7-weyl" href="/riemann-hypothesis/reader/7-chain-valuations-local-divisibility-and-proof-of-theorem-a#def-sec7-weyl" title="Definition 7.1: Congruence lifts, Frobenius values, Weyl evaluations, Schur jets, and weights">7.1</a>). Given <rh-m>(\cO_E/\fm_i)</rh-m>-partners <rh-m>(\Phi,\Psi)</rh-m> and
+<rh-m>z\in\mathcal{F}(U_2,k_2(\bar d))</rh-m>, put <rh-m>f':=\bar z</rh-m>. By Definition <a class="rhm-ref" data-ref="def:exch-partners" href="/riemann-hypothesis/reader/11-1-partner-algebra-matched-pairs-and-gl-stable-spaces#def-exch-partners" title="Definition 11.1: Partners, tame local characters, and standard data">11.1</a>(a),
+<rh-m>x^{\mathsf{T}}</rh-m> is left-invertible on <rh-m>\mathrm{supp}(\Phi)</rh-m> and <rh-m>y</rh-m> is left-invertible on
+<rh-m>\mathrm{supp}(\Psi)</rh-m>. Integrating Theorem <a class="rhm-ref" data-ref="thm:exchange" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#thm-exchange" title="Theorem 11.14: Exchange Theorem for theta integrals of complementary rank">11.14</a> against
+<rh-m>f(g_1)f'(g_2)(b_1(\det g_1)b_2(\det g_2))^{-1}</rh-m> over <rh-m>[U_1]\times[U_2]</rh-m> via Fubini gives
+<rh-m>\kappa\sum_x\Phi(x)\langle z,u_i(x)f\rangle</rh-m> on the <rh-m>A</rh-m>-side (Step 1). On the <rh-m>A'</rh-m>-side, since
+<rh-m>|n|+|n'|=|n_1|+|n_2|</rh-m> via <rh-m>\sigma</rh-m>, hypothesis (v) applies to <rh-m>(n_2,n_1)</rh-m>, <rh-m>(n',n)</rh-m>, and <rh-m>(n,n')</rh-m>,
+giving <rh-m>b_i(n_1)a_i(n_2)=\gamma_i</rh-m>, <rh-m>\gamma_i b_1^{-1}=\gamma_i a_i(n')^{-1}=b_i(n)</rh-m>, and
+<rh-m>\gamma_i b_2^{-1}=\gamma_i b_i(n')^{-1}=a_i(n)</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:appB-seesaw-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-seesaw-transfer" title="Proposition B.17: Seesaw period transfer">B.17</a>(b)
+(§<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C4)), a uniform phase <rh-m>z'_0\in S^1</rh-m> (<rh-m>z'_0=1</rh-m> under tensor
+normalisation) satisfies
+<rh-d>\begin{aligned}&amp;(b_1(\det g_1)b_2(\det g_2))^{-1}\,\theta^{A',U_1\oplus U_2}_{\gamma_i,\gamma_i}(\mathbf{1}_y,\Phi'_1\Phi'_2)(h',(g_1,g_2))\\&amp;\qquad =z'_0\,\theta^{A',U_1}_{b_i(n),b_i(n_1)}(\mathbf{1}_{y_1},\Phi'_1)(h',g_1)\,\theta^{A',U_2}_{a_i(n),a_i(n_2)}(\mathbf{1}_{y_2},\Phi'_2)(h',g_2);\end{aligned}</rh-d>
+since <rh-m>y=\binom{y_1}{y_2}</rh-m> is jointly left-invertible over <rh-m>\cO_E/\fm_i</rh-m> (<rh-m>\fm_i\neq(1)</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(d)(ii) (at <rh-m>M=0</rh-m>) bounds the unfactored direct-sum
+kernel <rh-m>\theta^{A',U_1\oplus U_2}_{\gamma_i,\gamma_i}</rh-m> uniformly in <rh-m>h'\in[A']</rh-m> with polynomial
+growth in <rh-m>\mathrm{ht}_{U_1\oplus U_2}(g_1\oplus g_2)</rh-m>, so unfactored seesaw period transfer
+(Proposition <a class="rhm-ref" data-ref="prop:appB-seesaw-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-seesaw-transfer" title="Proposition B.17: Seesaw period transfer">B.17</a>(b)(iii)) yields <rh-m>z'_0 c_i\sum_y\Psi(y)\langle z,v_i(y)f\rangle</rh-m>.
+Replacing <rh-m>c_i</rh-m> by <rh-m>z'_0 c_i</rh-m> (preserving <rh-m>|z'_0 c_i|^2=|c_i|^2=C\,\Pi(S_{\fm_i},\nu_i,e)</rh-m>),
+dividing by <rh-m>c_i\ne 0</rh-m> for arbitrary <rh-m>z</rh-m>, and applying <rh-m>l</rh-m> concludes the proof.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Cost in squares.</strong> 
+Say <rh-m>c\colon\mathcal{T}_m\to\C</rh-m> <em>costs <rh-m>n</rh-m> squares</em>, written <rh-m>\mathcal{C}_n(c)</rh-m>, if
+<rh-m>c\colon\mathcal{T}_m\to\C^\times</rh-m> is nowhere zero and every fit family <rh-m>(\theta_\iota)</rh-m>
+(Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>) satisfies <rh-m>\HL(2ntx^{999},(|c(\theta_\iota)/c(1)|^{-2})_\iota)</rh-m>;
+say <rh-m>c</rh-m> <em>weakly costs <rh-m>n</rh-m> squares</em>, <rh-m>\mathcal{C}^{\mathrm{wk}}_n(c)</rh-m>, if <rh-m>c\equiv 0</rh-m> or
+<rh-m>\mathcal{C}_n(c)</rh-m>. Both are additive: <rh-m>\mathcal{C}^{(\mathrm{wk})}_n(c)</rh-m>,
+<rh-m>\mathcal{C}^{(\mathrm{wk})}_{n'}(c')</rh-m>, and <rh-m>n+n'\le N</rh-m> imply <rh-m>\mathcal{C}^{(\mathrm{wk})}_N(cc')</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:height" href="/riemann-hypothesis/reader/1-2-conventions-heights-and-the-product-formula#prop-height" title="Proposition 1.4: Height calculus and product formula">1.4</a>(c)).</p><div class="rhm-statement rhm-lemma" id="lem-cost-squares" data-label="lem:cost-squares"><p class="rhm-statement-head"><strong>Lemma 12.8</strong> <span class="rhm-statement-title">(Cost of residue powers, primitivity, and one-square exchange cost)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For <rh-m>e\in\N</rh-m> and tame <rh-m>\vartheta</rh-m>, <rh-m>|\cO_E/\fm(\vartheta,e)|=g^{ef}\Nm(Q(\vartheta))</rh-m>.
+  If <rh-m>c\colon\mathcal{T}_m\to\C</rh-m> has <rh-m>|c(\vartheta)|^2=C|\cO_E/\fm(\vartheta,e)|^k</rh-m>
+  (<rh-m>C\in\R_{\ge 0},k\in\Z</rh-m> independent of <rh-m>\vartheta</rh-m>), then <rh-m>\mathcal{C}^{\mathrm{wk}}_0(c)</rh-m>
+  (and <rh-m>\mathcal{C}_0(c)</rh-m> if <rh-m>C&gt;0</rh-m>; in particular <rh-m>\mathcal{C}_0(1)</rh-m>).</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>If <rh-m>\mathrm{tame}_{\fm(\vartheta,1)}(\nu,\gamma,\chi)</rh-m>, then <rh-m>\chi\colon\cO_E/MQ\to\C</rh-m>
+  is primitive (for every <rh-m>a\ne 0</rh-m>, some <rh-m>b</rh-m> has <rh-m>\chi(1+ab)\notin\{0,1\}</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Let <rh-m>p=(\nu_p,c_p,\psi_p,z_p)\in\mathfrak{P}_D</rh-m> be ramified (<rh-m>\psi_{p,w}\ne 1\iff w\in M</rh-m>),
+  <rh-m>e\ge 1</rh-m>, <rh-m>1\le n\le m</rh-m>. For every <rh-m>\vartheta\in\mathcal{T}_m</rh-m>,
+  <rh-m>\mathrm{tame}_{\fm(\vartheta,e)}((\nu_p\vartheta^n)^{-1},c_p,\chi_{\fm(\vartheta,e),\psi_p\vartheta_\psi^n}^{-1})</rh-m>.
+  If <rh-m>c_0\colon\mathcal{T}_m\to\C</rh-m> has
+  <rh-m>|c_0(\vartheta)|^2=C\,\Pi(S_{\fm(\vartheta,e)},(\nu_p\vartheta^n)^{-1},z_p)</rh-m>
+  (<rh-m>C\in\R_{\ge 0}</rh-m> independent of <rh-m>\vartheta</rh-m>), then <rh-m>\mathcal{C}^{\mathrm{wk}}_1(c_0)</rh-m> (and
+  <rh-m>\mathcal{C}_1(c_0)</rh-m> if <rh-m>C&gt;0</rh-m>).</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:cost-squares"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Proposition <a class="rhm-ref" data-ref="prop:iotaequiv" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-iotaequiv" title="Proposition 6.20: Level equivariance of ι_ϑ and parabolic index">6.20</a>(b) (<rh-m>\prod_{w\in M}\Nm w=g^f</rh-m>) gives the cardinality. For
+<rh-m>C&gt;0</rh-m>, <rh-m>|c(\theta_\iota)/c(1)|^{-2}=\Nm(Q(\theta_\iota))^{-k}</rh-m>, so
+Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(b)(i) (on <rh-m>\HL(0,1)</rh-m>) gives <rh-m>\mathcal{C}_0(c)</rh-m>.
+(b) Since <rh-m>\cO_E/MQ\cong\prod_{w\in M\cup Q}\F_w</rh-m>, given <rh-m>a\ne 0</rh-m> pick <rh-m>w</rh-m> with <rh-m>a_w\ne 0</rh-m> and
+<rh-m>x\in\F_w^\times\smallsetminus\{1\}</rh-m> with <rh-m>\psi_w(x)\ne 1</rh-m>; setting <rh-m>b_w=(x-1)/a_w</rh-m> and
+<rh-m>b_v=0</rh-m> (<rh-m>v\ne w</rh-m>) gives <rh-m>\chi(1+ab)=\psi_w(x)\notin\{0,1\}</rh-m>.
+(c) Tameness is Lemma <a class="rhm-ref" data-ref="lem:grid-moduli" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#lem-grid-moduli" title="Lemma 12.5: Grid moduli, Hecke annihilation, comparison weights, and pair finiteness">12.5</a>(c) (for <rh-m>\vartheta^n</rh-m>, inverted). For
+<rh-m>C&gt;0</rh-m>, <rh-m>\Pi&gt;0</rh-m> gives <rh-m>c_0(\vartheta)\ne 0</rh-m>, and Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(b)(ii) gives
+<rh-m>|c_0(\theta_\iota)/c_0(1)|^{-2}=\Nm(Q(\theta_\iota))^{-z_p^2}\prod_{z'=1}^{z_p} r_{p_{\le z'}}(\theta_\iota^n,1)^{-2}</rh-m>.
+Definition <a class="rhm-ref" data-ref="def:fit-family" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#def-fit-family" title="Definition 11.26: Fit family of m-fold twists">11.26</a>(iii) gives <rh-m>\HL(x^{999},r_{p_{\le z'}}(\theta_\iota^n,1)^{-1})</rh-m> for
+each ramified <rh-m>p_{\le z'}</rh-m>; squaring and multiplying (<rh-m>z_p\le t</rh-m>) gives height <rh-m>\le 2tx^{999}</rh-m>, and
+Proposition <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>(b)(i) absorbs <rh-m>\Nm(Q(\theta_\iota))^{-z_p^2}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

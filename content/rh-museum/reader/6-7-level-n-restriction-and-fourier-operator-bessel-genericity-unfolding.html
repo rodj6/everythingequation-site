@@ -1,0 +1,379 @@
+<p><strong class="rhm-run-in">Restriction bounds and the level-<rh-m>N</rh-m> Fourier operator.</strong> 
+For a prime <rh-m>p</rh-m> and <rh-m>p</rh-m>-adic place <rh-m>\iota\colon\C\to\Cp</rh-m>, write <rh-m>\|\varphi\|_{d,\iota}\le c</rh-m> if
+<rh-m>\mathrm{wg}_{\kappa,e,\iota}(gd,\varphi(g))\le c</rh-m> for all <rh-m>g</rh-m>, and put
+<rh-m>S_{\iota,d}:=\{\varphi\in S:\|\varphi\|_{d,\iota}\le1\}</rh-m> (a <rh-m>\C_\iota</rh-m>-module). Write
+<rh-m>\mathfrak{p}_\iota(\tau):=\{x\in\cO_E:|\iota(\Phi_\tau(x))|_p&lt;1\}</rh-m> (or <rh-m>\mathfrak{p}(\tau)</rh-m> when <rh-m>\iota</rh-m>
+is fixed), and <rh-m>P_{\mathrm{ni}}:=\{\overline{\mathfrak{p}_\iota(\tau)}:\tau\in\Phi\}</rh-m>; when <rh-m>p=N</rh-m>,
+<rh-m>P_{\mathrm{ni}}</rh-m> is a split level for <rh-m>N</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(d)). Put
+<rh-m>d_{N,j}:=j_{P_{\mathrm{ni}}}(d_{n_j-1,P_{\mathrm{ni}}\cap P_\pi})\in\U(I_{X_j})(\A_{E,f})</rh-m> (mapping under <rh-m>\iota_{\bar\tau}</rh-m>
+to <rh-m>\diag(1,\dots,1,N^{\mathbf{1}[\overline{\mathfrak{p}(\tau)}\in P_\pi]})</rh-m>),
+<rh-m>\tilde j_j(g):=d_{N,j}j_{P_{\mathrm{ni}}}(g)d_{N,j}^{-1}</rh-m>, <rh-m>\pi_{N,j}:=\tau_{X_j,\kappa,e_j}\circ\tilde j_j</rh-m>
+on <rh-m>\mathsf{V}_j</rh-m>, and <rh-m>F_N:=F_{\pi_{N,0}}</rh-m> (§<a class="rhm-ref" data-ref="sub:splitlevel" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance" title="Split-level Weil operators, Gauss-sum sliding, and joint invariance">6.3</a>).</p><div class="rhm-statement rhm-proposition" id="prop-liftchars" data-label="prop:liftchars"><p class="rhm-statement-head"><strong>Proposition 6.23</strong> <span class="rhm-statement-title">(Restriction gauges/norms and level-<rh-m>N</rh-m> Fourier index)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Restriction gauges and norms:</em> let <rh-m>p</rh-m> be prime, <rh-m>\iota\colon\C\to\Cp</rh-m>, and
+  <rh-m>d\in\U(I_{X_m})(\A_{E,f})</rh-m> map under <rh-m>\iota_{\bar\tau}</rh-m> to
+  <rh-m>\diag(1,\dots,1,N^{\mathbf{1}[\overline{\mathfrak{p}(\tau)}\in P_\pi]})</rh-m> for all <rh-m>\tau\in\Phi</rh-m> (<rh-m>d=1</rh-m>
+  for <rh-m>p\ne N</rh-m>; <rh-m>d=d_{N,m}</rh-m> for <rh-m>p=N</rh-m>). Then <rh-m>\|\varphi\|_{d,\iota}\le c\implies\|R_Y\varphi\|_{1,\iota}\le c</rh-m>.
+  Moreover, for all <rh-m>\sigma\in\Aut(\C)</rh-m>, <rh-m>\varphi\in\mathsf{V}_m</rh-m>, and <rh-m>h\in\U(Y_m)(\A_{E,f})</rh-m>,
+  <rh-d>\|\sigma((R_Y\varphi)(h))\|_{\mathrm{Weyl}}^2
+  \le \exp\!\Big(x^{70}-\Big(\sum_{\tau\in\Phi}n_\tau\Big)\log N\Big)\,
+  \|\sigma(\varphi(\diag(h,1)))\|_{\mathrm{Weyl}}^2.</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Mirabolic dictionary at <rh-m>N</rh-m>:</em> for <rh-m>p=N</rh-m> and <rh-m>\iota\colon\C\to\C_N</rh-m>, <rh-m>k\in\U(I_{X_j})(\A_{E,f})</rh-m>
+  has <rh-m>d_{N,j}^{-1}kd_{N,j}</rh-m> integral above <rh-m>N</rh-m> (equivalently <rh-m>(d_{N,j}^{-1}kd_{N,j})_{P_{\mathrm{ni}}}\in\GL_{n_j}(\cO_{P_{\mathrm{ni}}})</rh-m>) with last column <rh-m>\equiv e_\star</rh-m> on <rh-m>P_{\mathrm{ni}}</rh-m> (i.e. <rh-m>(d_{N,j}^{-1}kd_{N,j})_{P_{\mathrm{ni}}}\in M_{n_j-1}</rh-m>) iff <rh-m>k</rh-m> is integral above <rh-m>N</rh-m> and for every
+  <rh-m>w\in P_{\mathrm{ni}}</rh-m>, row <rh-m>\star</rh-m> of <rh-m>(k^{-1})_{\bar w}-1</rh-m> lies in <rh-m>\bar w</rh-m> if
+  <rh-m>\bar w\in P_\pi</rh-m>, and row <rh-m>\star</rh-m> of <rh-m>k_w-1</rh-m> lies in <rh-m>w</rh-m> if <rh-m>w\in P_\pi</rh-m>. In particular,
+  <rh-m>(d_{N,j}^{-1}kd_{N,j})_{P_{\mathrm{ni}}}\in M_{n_j-1}</rh-m> for all <rh-m>k\in K_{c,j}</rh-m>,
+  <rh-m>\mathcal{C}_{\mathrm{ram}}\subset(\pi_{N,0})_{\mathrm{ram}}</rh-m>, and <rh-m>F_N(\mathcal{C})\subset\mathcal{C}</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Index bound for <rh-m>F_N^{\varrho+1}</rh-m> at <rh-m>N</rh-m>:</em> for <rh-m>p=N</rh-m> and <rh-m>\iota\colon\C\to\C_N</rh-m>, there exists
+  <rh-m>e\le 4mfb\dim_\C\mathcal{C}</rh-m> with <rh-m>\mathrm{Ind}(\mathcal{C}_{\iota,1},(F_N^{\varrho+1})^{-1}(\mathcal{C}_{\iota,d_{N,0}});N^e)</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Unramifiedness and splitting:</em> for every tame <rh-m>\vartheta</rh-m>, <rh-m>i,j</rh-m>, finite <rh-m>n</rh-m>, and <rh-m>w\mid N</rh-m>,
+  <rh-m>(\chi_{\vartheta,j}^{[n]})^{\mathrm{BC}}</rh-m> is unramified at <rh-m>w</rh-m>, and
+  <rh-m>\chi_{\chi_{\vartheta,i}^{[X_j]},|X_j|}=\chi_{\vartheta,i}^{\mathrm{BC}}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:liftchars"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Pulling <rh-m>\diag(h,1)d</rh-m> through <rh-m>B_{\mathrm{br}}\rho_{\kappa,e_m}(\diag(h,s))=\prod_\tau s_\tau^{n_\tau}\rho_{\kappa_Y,e_m}(h)B_{\mathrm{br}}</rh-m>
+gives <rh-m>|\prod_\tau\iota(\Phi_\tau(\bar\pi)^{-n_\tau})N^{\mathbf{1}[\overline{\mathfrak{p}(\tau)}\in P_\pi]n_\tau}|_p=1</rh-m>
+(as <rh-m>|\iota(\Phi_\tau(\bar\pi))|_p=N^{-1}</rh-m> iff <rh-m>\overline{\mathfrak{p}(\tau)}\in P_\pi</rh-m>, else <rh-m>1</rh-m>), and
+<rh-m>B_{\mathrm{br}}</rh-m> is integral. For the archimedean norm, <rh-m>|\sigma(\Phi_\tau(\bar\pi))|^2=N</rh-m> gives
+<rh-m>N^{-\sum_\tau n_\tau}</rh-m>. Because <rh-m>\kappa^{\mathrm{kept}}(i)=0</rh-m> for all <rh-m>i&lt;k</rh-m> (§<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>),
+integral branching (Proposition <a class="rhm-ref" data-ref="prop:appB-weyl-green" href="/riemann-hypothesis/reader/b-4-combinatorial-algebra-fitting-bounds-lattices-weyl-modules-and-green#prop-appB-weyl-green" title="Proposition B.6: Weyl/Schur integral calculus, branching, delta forms, and Green character bounds">B.6</a>(b)(iii) / <a class="rhm-lib" data-ref="lib:B14.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B14-1" title="(B14.1): New">(B14.1)</a> with <rh-m>q=k</rh-m>) depends only on
+the truncated box sum over <rh-m>k\le h&lt;n_m-1</rh-m> (excluding <rh-m>h&lt;k</rh-m>, in particular <rh-m>(\kappa_Y)_\tau(k-1)</rh-m> and <rh-m>h=0</rh-m>).
+For <rh-m>k\le h&lt;n_m-1</rh-m>, <rh-m>h+1&gt;k</rh-m> avoids <rh-m>\kappa_\tau(k)\sim b</rh-m>, so <rh-m>(\kappa_Y)_\tau(h)\in\{0,h_{\mathrm{red}}\}</rh-m> is at
+most <rh-m>h_{\mathrm{gap}}=2h_2</rh-m>, whence <rh-m>L:=fn_m^2h_{\mathrm{gap}}\ge\sum_\tau\sum_{k\le h&lt;n_m-1}h(\kappa_Y)_\tau(h)</rh-m>
+satisfies <rh-m>6L\log L\le x^{70}</rh-m> (§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>) and yields
+<rh-m>\|B_{\mathrm{br}}\xi\|_{\mathrm{Weyl}}^2\le L^{6L}\|\xi\|_{\mathrm{Weyl}}^2\le e^{x^{70}}\|\xi\|_{\mathrm{Weyl}}^2</rh-m>.</p>
+<p>(b) For <rh-m>g\in\U(I_{X_j})(\A_{E,f})</rh-m>, <rh-m>(g^{-1})_w=g_{\bar w}^{\mathsf{H}}</rh-m> implies that <rh-m>g</rh-m> is integral above <rh-m>N</rh-m> (at every <rh-m>v\mid N</rh-m>) iff <rh-m>g_w\in\GL_{n_j}(\cO_{E,w})</rh-m> for all <rh-m>w\in P_{\mathrm{ni}}</rh-m>; since <rh-m>\det(d_{N,j}^{-1}kd_{N,j})_w=\det k_w</rh-m> and <rh-m>v_w(N)=e^{-1}</rh-m> with <rh-m>(k^{-1})_{\bar w}=k_w^{\mathsf{H}}</rh-m>, the entrywise valuation equivalence follows directly. For
+<rh-m>k\in K_{c,j}\le K_0</rh-m>, <rh-m>k</rh-m> is integral above <rh-m>N</rh-m> and both <rh-m>k</rh-m> and <rh-m>k^{-1}</rh-m> have row <rh-m>\star\equiv e_\star\pmod w</rh-m> (<rh-m>w\in P_\pi</rh-m>). For
+<rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}}</rh-m> and <rh-m>w\in P_{\mathrm{ni}}</rh-m>, picking <rh-m>v\in\{w,\bar w\}\cap P_\pi</rh-m>
+writes <rh-m>\varphi=\psi-z_v\psi\in\im(1-\pi_{N,0}(xI))</rh-m> as central scalars commute with <rh-m>d_{N,0}</rh-m>. Applying
+Proposition <a class="rhm-ref" data-ref="prop:gausslide" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-gausslide" title="Proposition 6.6: Mirabolic invariance and Gauss-sum sliding through a chain">6.6</a>(a) to <rh-m>T=\tau_{X_0,\kappa,e_0}(k)</rh-m> (<rh-m>k\in K_{c,0}</rh-m>, checking
+<rh-m>a(d_{N,0}^{-1}kd_{N,0})b\in M\implies\tilde j_0(a)k\tilde j_0(b)k^{-1}\in K_{c,0}</rh-m>) gives <rh-m>F_N(\mathcal{C})\subset\mathcal{C}</rh-m>.</p>
+<p>(c) Put <rh-m>t(a):=\sum_{c\in\mathrm{Cl}(K_{c,0})}\sum_{i\in W_\kappa(X_0)}\sum_{\tau\in\Phi}\mathrm{wt}_{\mathrm{tab}}(i,\tau,a)</rh-m>
+(<rh-m>a\in X_0</rh-m>, where <rh-m>\mathrm{wt}_{\mathrm{tab}}(i,\tau,a)</rh-m> counts the occurrences of letter <rh-m>a</rh-m> in tableau <rh-m>i_\tau</rh-m>).
+On <rh-m>\mathcal{C}=\mathcal{A}(K_{c,0};\kappa,e_0)</rh-m> of rank <rh-m>|X_0|=k</rh-m>, the Schur module <rh-m>W_\kappa(X_0)</rh-m> is built
+exclusively from columns of height <rh-m>h&lt;k</rh-m>, while the stage-<rh-m>0</rh-m> determinant exponent <rh-m>e_0(\tau)=0</rh-m> vanishes
+identically (so full-height <rh-m>\det^{\kappa_\tau(k)}</rh-m> columns do not enter <rh-m>\rho_{\kappa,e_0}</rh-m> on <rh-m>\mathcal{C}</rh-m>).
+By permutation symmetry, <rh-m>t(a)</rh-m> is independent of <rh-m>a</rh-m>, and summing over <rh-m>X_0</rh-m> yields
+<rh-m>kt(\star)=\#\mathrm{Cl}(K_{c,0})\sum_i\sum_\tau\sum_{h&lt;k}h\kappa_\tau(h)\le\dim_\C(\mathcal{C})\cdot fa</rh-m>
+(as <rh-m>\sum_{h&lt;k}h\kappa_\tau(h)=\kappa_\tau(1)\le a</rh-m> and <rh-m>\dim_\C\mathcal{C}=\#\mathrm{Cl}(K_{c,0})|W_\kappa(X_0)|</rh-m>
+by trivial stabilisers). For any subset <rh-m>S\subset\Omega_{E,f}</rh-m>, define
+<rh-m>d_S:=j_{P_{\mathrm{ni}}}(d_{k-1,S\cap P_{\mathrm{ni}}})^{-1}\in\U(I_{X_0})(\A_{E,f})</rh-m>,
+so that at <rh-m>w\in P_{\mathrm{ni}}</rh-m> we have <rh-m>(d_S)_w=\diag(1,\dots,1,N^{-\mathbf{1}[w\in S]})</rh-m>
+and hence <rh-m>\iota_{\bar\tau}(d_S)=\diag(1,\dots,1,N^{-\mathbf{1}[\overline{\mathfrak{p}(\tau)}\in S]})</rh-m>
+for all <rh-m>\tau\in\Phi</rh-m>. Let <rh-m>K_k^{(N)}=\{u\in\U(I_{X_0})(\A_{E,f}):\forall w\mid N,\,u_w\in\GL_k(\cO_{E,w})\}</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:stddata" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-stddata" title="Proposition 5.10: Standard data, transfer from theta products, and kernel gauges">5.10</a>). For each <rh-m>c\in\mathrm{Cl}(K_{c,0})</rh-m> with representative <rh-m>g_c\in c</rh-m>,
+the set <rh-m>(K_k^{(N)}\cap d_S^{-1}K_k^{(N)}d_S)(g_cd_{N,0}d_S)^{-1}</rh-m> is an open neighbourhood of
+<rh-m>(g_cd_{N,0}d_S)^{-1}</rh-m> at the places above <rh-m>N</rh-m> (as in Proposition <a class="rhm-ref" data-ref="prop:stddata" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-stddata" title="Proposition 5.10: Standard data, transfer from theta products, and kernel gauges">5.10</a>(c)), so weak
+approximation for <rh-m>\U(I_{X_0})</rh-m> above <rh-m>N</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(c), <a class="rhm-lib" data-ref="lib:B9.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-4" title="(B9.4): New">(B9.4)</a>)
+picks <rh-m>\gamma_c\in\Gamma_{X_0}</rh-m> such that both
+<rh-d>u_c:=\gamma_cg_cd_{N,0}d_S\in K_k^{(N)}
+\qquad\text{and}\qquad
+v_c:=d_S(\gamma_cg_cd_{N,0}d_S)d_S^{-1}=d_S\gamma_cg_cd_{N,0}\in K_k^{(N)}.</rh-d>
+Define the <rh-m>\C_\iota</rh-m>-linear map <rh-m>\Psi\colon\mathcal{C}\to\C^{\mathrm{Cl}(K_{c,0})\times W_\kappa(X_0)}</rh-m>
+by <rh-m>\Psi(\varphi):=(\varphi(\gamma_cg_c))_c</rh-m>, and let <rh-m>A</rh-m> act on each <rh-m>c</rh-m>-block by
+<rh-m>\mathrm{schur}_\kappa((\diag(1,\dots,1,N))_\tau)</rh-m>, a diagonal matrix over <rh-m>\C_\iota</rh-m> of determinant
+<rh-m>N^{t(\star)}</rh-m>. If <rh-m>\varphi\in\mathcal{C}_{\iota,d_{N,0}d_S}</rh-m>, then left <rh-m>\Gamma_{X_0}</rh-m>-equivariance
+of <rh-m>\varphi</rh-m> and right <rh-m>K_k^{(N)}</rh-m>-invariance of <rh-m>\mathrm{wg}_{\kappa,0,\iota}</rh-m> (using <rh-m>u_c\in K_k^{(N)}</rh-m>)
+give
+<rh-m>\|\iota(\varphi(\gamma_cg_c))\|_\infty=\mathrm{wg}_{\kappa,0,\iota}(u_c,\varphi(\gamma_cg_c))
+=\mathrm{wg}_{\kappa,0,\iota}(g_cd_{N,0}d_S,\varphi(g_c))\le 1</rh-m>, so
+<rh-m>\Psi(\mathcal{C}_{\iota,d_{N,0}d_S})\subset\C_\iota^{\mathrm{Cl}(K_{c,0})\times W_\kappa(X_0)}</rh-m>.
+Conversely, suppose <rh-m>\varphi\in\mathcal{C}</rh-m> satisfies <rh-m>\Psi(\varphi)=Ay</rh-m> for some
+<rh-m>y\in\C_\iota^{\mathrm{Cl}(K_{c,0})\times W_\kappa(X_0)}</rh-m> (so
+<rh-m>\iota(\varphi(\gamma_cg_c))=\mathrm{schur}_\kappa((\diag(1,\dots,1,N))_\tau)(\iota\circ y_c)</rh-m> with
+<rh-m>\|\iota\circ y_c\|_\infty\le 1</rh-m>). For any <rh-m>g\in\U(I_{X_0})(\A_{E,f})</rh-m>, write <rh-m>g=\gamma'g_ck</rh-m>
+(<rh-m>\gamma'\in\Gamma_{X_0}</rh-m>, <rh-m>k\in K_{c,0}</rh-m>), so <rh-m>\varphi(g)=\rho_{\kappa,0}^*(\gamma'\gamma_c^{-1})\varphi(\gamma_cg_c)</rh-m>
+and <rh-m>gd_{N,0}=(\gamma'\gamma_c^{-1})d_S^{-1}U</rh-m> with
+<rh-m>U:=(d_S\gamma_cg_cd_{N,0})(d_{N,0}^{-1}kd_{N,0})=v_c(d_{N,0}^{-1}kd_{N,0})\in K_k^{(N)}</rh-m>
+(since <rh-m>v_c\in K_k^{(N)}</rh-m> and <rh-m>d_{N,0}^{-1}kd_{N,0}\in K_k^{(N)}</rh-m> by (b) and unitarity). By left
+<rh-m>\Gamma_{X_0}</rh-m>-invariance and right <rh-m>K_k^{(N)}</rh-m>-invariance of <rh-m>\mathrm{wg}_{\kappa,0,\iota}</rh-m> (with
+<rh-m>e_0=0</rh-m>, so <rh-m>\rho_{\kappa,0}=\mathrm{schur}_\kappa</rh-m> and <rh-m>(d_S^{-1})^{-1}=d_S</rh-m>),
+<rh-d>\begin{aligned}\mathrm{wg}_{\kappa,0,\iota}(gd_{N,0},\varphi(g))
+&amp;=\mathrm{wg}_{\kappa,0,\iota}(d_S^{-1}U,\varphi(\gamma_cg_c))
+=\mathrm{wg}_{\kappa,0,\iota}(d_S^{-1},\varphi(\gamma_cg_c))\\
+&amp;=\big\|\mathrm{schur}_\kappa\big((\iota_{\bar\tau}(d_S)\,\diag(1,\dots,1,N))_\tau\big)(\iota\circ y_c)\big\|_\infty.\end{aligned}</rh-d>
+At every <rh-m>\tau\in\Phi</rh-m>,
+<rh-m>\iota_{\bar\tau}(d_S)\,\diag(1,\dots,1,N)=\diag(1,\dots,1,N^{\mathbf{1}[\overline{\mathfrak{p}(\tau)}\notin S]})\in M_k(\cO_{\C_N})</rh-m>;
+since <rh-m>\mathrm{schur}_\kappa</rh-m> preserves <rh-m>\cO_{\C_N}</rh-m>-integrality in the integral minor basis <a class="rhm-lib" data-ref="lib:B10.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B10-1" title="(B10.1): Classical">(B10.1)</a>,
+<rh-m>\mathrm{wg}_{\kappa,0,\iota}(gd_{N,0},\varphi(g))\le\|\iota\circ y_c\|_\infty\le 1</rh-m>, hence
+<rh-m>\varphi\in\mathcal{C}_{\iota,d_{N,0}}</rh-m>. Applying Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(h) over <rh-m>\C_\iota</rh-m> to
+<rh-m>A</rh-m> (<rh-m>\det A=N^{t(\star)}</rh-m>) and pulling back along <rh-m>\Psi</rh-m> via Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(c) yields
+<rh-m>\mathrm{Ind}(\mathcal{C}_{\iota,d_{N,0}d_S},\mathcal{C}_{\iota,d_{N,0}};N^{t(\star)})</rh-m>.
+Meanwhile <rh-m>F_N(\mathcal{C}_{\iota,d_{N,0}})\subset\mathcal{C}_{\iota,d_{N,0}d_{P_{\mathrm{ni}}}}</rh-m>
+(each summand is <rh-m>\psi_N(y_\star)\,\pi_{N,0}(u_0\tilde\kappa_y)</rh-m> with <rh-m>j_{P_{\mathrm{ni}}}(u_0)=d_{P_{\mathrm{ni}}}</rh-m>
+and <rh-m>j_{P_{\mathrm{ni}}}(\tilde\kappa_y)\in K_k^{(N)}</rh-m>, so at <rh-m>g</rh-m> the shifted argument is
+<rh-m>h=g\,d_{N,0}\,d_{P_{\mathrm{ni}}}\,j_{P_{\mathrm{ni}}}(\tilde\kappa_y)\,d_{N,0}^{-1}</rh-m> with
+<rh-m>h\,d_{N,0}=(g\,d_{N,0}\,d_{P_{\mathrm{ni}}})\,j_{P_{\mathrm{ni}}}(\tilde\kappa_y)</rh-m>, and the right factor
+<rh-m>j_{P_{\mathrm{ni}}}(\tilde\kappa_y)\in K_k^{(N)}</rh-m> is absorbed by right <rh-m>K_k^{(N)}</rh-m>-invariance of
+<rh-m>\mathrm{wg}_{\kappa,0,\iota}</rh-m>). Combining one base step (<rh-m>S=P_\pi</rh-m>, where
+<rh-m>d_{N,0}d_{P_\pi}=1</rh-m>) with <rh-m>\varrho+1</rh-m> steps of <rh-m>F_N</rh-m> and <rh-m>S=P_{\mathrm{ni}}</rh-m> via
+Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(b),(c) gives index dividing <rh-m>N^e</rh-m> with
+<rh-m>e=(\varrho+2)t(\star)\le\frac{mfa}{k}\dim_\C\mathcal{C}\le 4mfb\dim_\C\mathcal{C}</rh-m> (<rh-m>a/k\le 4b</rh-m>).</p>
+<p>(d) First, for every <rh-m>x\in\A_E^\times</rh-m>, the inversion law <rh-m>\upsilon(\bar x)=\upsilon(x)^{-1}</rh-m> yields
+<rh-m>\upsilon_{\U(1)}^{\mathrm{BC}}(x)=\upsilon(x/\bar x)=\upsilon(x)\upsilon(\bar x)^{-1}=\upsilon(x)^2</rh-m>.
+Because <rh-m>k</rh-m> is even and <rh-m>t</rh-m> is odd, the rank <rh-m>|X_j|=n_j=k+j(t+1)</rh-m> is even; write <rh-m>|X_j|=2q</rh-m>. By
+Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(b),
+<rh-d>\chi_{\chi_{\vartheta,i}^{[X_j]},|X_j|}
+=\big(\chi_{\vartheta,i}\,\upsilon_{\U(1)}^q\big)^{\mathrm{BC}}\,\upsilon^{-2q}
+=\chi_{\vartheta,i}^{\mathrm{BC}}\,(\upsilon^2)^q\,\upsilon^{-2q}
+=\chi_{\vartheta,i}^{\mathrm{BC}}.</rh-d>
+Second, since <rh-m>\upsilon_{\U(1)}</rh-m> is unramified at every finite place, the tame part of <rh-m>\chi_{\vartheta,j}^{[n]}</rh-m>
+is <rh-m>\omega^j\vartheta_\psi^j</rh-m>. Because <rh-m>N</rh-m> is coprime to <rh-m>g=g_0g_1</rh-m> (the support of <rh-m>\omega</rh-m>) and
+<rh-m>\gcd(gN,q_\vartheta)=1</rh-m>, this tame part is trivial at both <rh-m>w</rh-m> and <rh-m>\bar w</rh-m> for every <rh-m>w\mid N</rh-m>; hence
+<rh-m>(\chi_{\vartheta,j}^{[n]})^{\mathrm{BC}}</rh-m> is unramified at <rh-m>w</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Bessel normal form and genericity of the Poincaré series.</strong> 
+By §<a class="rhm-ref" data-ref="sub:fill-data" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds" title="Existence and admissibility of filling data and degree bounds">10.12</a> and Proposition <a class="rhm-ref" data-ref="prop:fillingfwd" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fillingfwd" title="Proposition 10.36: Admissibility of S_D and discharge of the filling interface">10.36</a>, the filling datum <rh-m>S=S_D</rh-m> (with class set
+<rh-m>\mathcal{C}_S</rh-m>, Bessel coordinate set <rh-m>I_{\mathrm{B}}(S)</rh-m>, Bessel function <rh-m>W_S</rh-m>, and principal congruence
+level <rh-m>K_{\mathrm{std}}(S)</rh-m>) is admissible and fits <rh-m>(Y_0,\lambda_W,\kappa,Y_0^{\mathrm{gr}},\underline{\lambda}_0^{-1})</rh-m>
+via a fitting witness <rh-m>h=(\phi_{\A},\phi_\infty,A_h)</rh-m> (adelic group isomorphism <rh-m>\phi_{\A}</rh-m>, real homeomorphism
+<rh-m>\phi_\infty</rh-m>, Weyl–Bessel isomorphism <rh-m>A_h</rh-m>, cutoff Bessel kernels <rh-m>K^{\mathrm{cut}}_{(c,i)}</rh-m>, and
+Poincaré operator <rh-m>\mathsf{P}_h(\cdot,\Delta)</rh-m>). Write
+<rh-m>\Phi_h\colon\mathcal{C}\xrightarrow{\sim}\ell^2(\mathcal{C}_S\times I_{\mathrm{B}}(S))</rh-m> for the
+(untranslated) column-coordinate isomorphism attached to a fitting witness <rh-m>h</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:fillingfwd" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fillingfwd" title="Proposition 10.36: Admissibility of S_D and discharge of the filling interface">10.36</a>, define the <rh-m>\lambda_0</rh-m>-shifted column-coordinate isomorphism
+<rh-m>\Phi_{\mathrm{col}}(\psi):=\Phi_h(\underline{\lambda}_0\cdot\psi)</rh-m>,
+<rh-m>\sP:=\mathsf{P}_h(\Phi_{\mathrm{col}}(\cdot),\Gamma_{Y_0})\colon\mathcal{C}\to\mathsf{P}_0</rh-m>, and
+<rh-m>\Pi_s:=|\sG|e_0\circ s\colon\mathsf{P}_0\to\mathcal{M}_{\mathrm{row}}(D)</rh-m> (<rh-m>s\in\sG</rh-m>). For a unipotent
+matrix <rh-m>u</rh-m>, write <rh-m>\sigma_{\mathrm{sr}}(u):=\sum_{a=1}^\varrho u_{f_a,f_{a+1}}</rh-m> for the sum of its superdiagonal
+entries on the Bessel frame <rh-m>(f_1,\dots,f_\varrho,z)</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-besselgen" data-label="prop:besselgen"><p class="rhm-statement-head"><strong>Proposition 6.24</strong> <span class="rhm-statement-title">(Bessel normal form and genericity of <rh-m>\mathsf{W}_{h,\psi}</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>h=(\phi_{\A},\phi_\infty,A_h)</rh-m> witness that admissible <rh-m>S</rh-m> fits <rh-m>(Y_0,\lambda_W,\kappa,Y,\eta)</rh-m>, and put
+<rh-m>\mathsf{W}_{h,\psi}(g):=\mathsf{P}_h(\Phi_h(\psi),B_Y(E))(g)</rh-m> (<rh-m>\psi\in\mathcal{C}</rh-m>).</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>\mathsf{W}_{h,\psi}</rh-m> is left-<rh-m>B_Y(E)</rh-m>-invariant; <rh-m>\mathsf{W}_{h,\psi}(g)\ne0\implies rg_f\in K_{\mathrm{ch}}</rh-m>
+  for some <rh-m>r\in B_{Y,f}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For <rh-m>n\in U_Y</rh-m>, <rh-m>a\in\U(I_{X_0})(\A_E)</rh-m>, and <rh-m>x\in\U(Y_0)(\A_E)</rh-m> with <rh-m>x_f\in K_{\mathrm{ch}}</rh-m>,
+  <rh-d>\begin{aligned}&amp;\mathsf{W}_{h,\psi}(n\,\jmath_{X_0}(a)x)
+  =\psi_E\big(-(g\varpi_E)^{-1}\sigma_{\mathrm{sr}}(\phi_{\A}(n))\big)\\&amp;\qquad \times A_h\big(a_\infty^{-1}\cdot\psi(a_f\eta)\big)\cdot W_S(\phi_\infty(x_\infty)).\end{aligned}</rh-d></p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>Since <rh-m>j_E c_Y=-(g\varpi_E)^{-1}</rh-m>, <rh-m>\mathsf{W}_{h,\psi}</rh-m> is <rh-m>Y</rh-m>-generic.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:besselgen"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Reindexing gives <rh-m>B_Y(E)</rh-m>-invariance; if <rh-m>K^{\mathrm{cut}}_{(c,i)}(\gamma g)\ne0</rh-m> (<rh-m>\gamma\in B_Y(E)</rh-m>),
+then <rh-m>h_c^{-1}\iota_H(\eta)\phi_f(\gamma_fg_f)\in K(g)=\phi_f(K_{\mathrm{std}}(S))</rh-m> (where <rh-m>a</rh-m> represents
+<rh-m>c\in\mathcal{C}_S</rh-m>, <rh-m>h_c=\iota_H(a)</rh-m>, and <rh-m>K_{\mathrm{std}}(S)=K_{\mathrm{ch}}</rh-m>), giving
+<rh-m>r=\jmath_{X_0,f}(a^{-1}\eta)\gamma_f\in B_{Y,f}</rh-m> with <rh-m>\phi_f(rg_f)\in K(g)</rh-m> and hence <rh-m>rg_f\in K_{\mathrm{ch}}</rh-m>.</p>
+<p>(b) Write <rh-m>a_f\eta=\gamma d_0k</rh-m> (<rh-m>d_0\in d\in\mathcal{C}_S</rh-m>, <rh-m>\gamma\in\U(I_{X_0})(E)</rh-m>, <rh-m>k\in K_{c,0}</rh-m>).
+Unipotent strong approximation (Proposition <a class="rhm-ref" data-ref="prop:fillingfwd" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fillingfwd" title="Proposition 10.36: Admissibility of S_D and discharge of the filling interface">10.36</a>) picks <rh-m>u\in U_Y(E)</rh-m> so that
+<rh-m>\jmath_{X_0,f}(a_f\eta)^{-1}(u_f^{-1}n_f)\jmath_{X_0,f}(a_f\eta)\in K_{\mathrm{std}}(S)</rh-m> (equivalently, its
+<rh-m>\phi_f</rh-m>-image lies in <rh-m>K(g)</rh-m>). Translating left by <rh-m>\jmath_{X_0}(\gamma^{-1})u^{-1}\in B_Y(E)</rh-m> puts the
+<rh-m>\phi_f</rh-m>-image of the finite part in <rh-m>h_d\cdot K(g)</rh-m> (since <rh-m>k\in K_{c,0}</rh-m> gives <rh-m>\jmath_{X_0,f}(k)\in K_{\mathrm{std}}(S)</rh-m>);
+double-coset separation (Proposition <a class="rhm-ref" data-ref="prop:fillingfwd" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fillingfwd" title="Proposition 10.36: Admissibility of S_D and discharge of the filling interface">10.36</a>) forces every nonzero term to have <rh-m>c=d</rh-m> and
+<rh-m>\gamma'\in\mathsf{U}_d</rh-m>, so the class-unipotent Bessel identity collapses the sum to
+<rh-m>A_h(\psi(d_0))\cdot W_S(\phi_\infty(\cdot))</rh-m>. Arch. Bessel equivariance, finite character congruence, and
+<rh-m>K_{c,0}</rh-m>-invariance of <rh-m>\psi</rh-m> give (b).</p>
+<p>(c) On <rh-m>gK_{\mathrm{ch}}</rh-m>, either <rh-m>\mathsf{W}_{h,\psi}\equiv0</rh-m> on <rh-m>U_Y\cdot gK_{\mathrm{ch}}</rh-m>, or (a) gives
+<rh-m>r\in B_{Y,f}</rh-m> with <rh-m>rg_f\in K_{\mathrm{ch}}</rh-m>; factoring <rh-m>r^{-1}=m_f\jmath_{X_0,f}(a)</rh-m> and applying (b) writes
+<rh-m>\mathsf{W}_{h,\psi}(nx)=\psi_E(-(g\varpi_E)^{-1}\sigma_{\mathrm{sr}}(\phi_{\A}(n)))F(x)</rh-m> with <rh-m>F</rh-m> continuous.
+By unitarity of <rh-m>M_n:=x_{Y_0}nx_{Y_0}^{-1}</rh-m> for <rh-m>J^{\mathrm{gr}}(e_0,N)</rh-m>, its first superdiagonal obeys
+<rh-m>(M_n)_{e_0(2\varrho-b-1),e_0(2\varrho-b)}=-\overline{(M_n)_{e_0(b),e_0(b+1)}}</rh-m> (<rh-m>0\le b\le\varrho-2</rh-m>) and
+<rh-m>-N(M_n)_{e_0(\varrho),e_0(\varrho+1)}=-\overline{(M_n)_{e_0(\varrho-1),e_0(\varrho)}}</rh-m>, whence
+<rh-m>\tr(\mathrm{sh}_Y\cdot M_n)=c_Y(\sigma_{\mathrm{sr}}(\phi_{\A}(n))-\overline{\sigma_{\mathrm{sr}}(\phi_{\A}(n))})</rh-m>.
+Under the additive-character and bicharacter sign convention of §<a class="rhm-ref" data-ref="sub:appB-conventions" href="/riemann-hypothesis/reader/b-2-conventions-and-normalisations" title="Conventions and normalisations">B.2</a> (C1) and
+Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(c)(i) (<rh-m>\bar j_E=-j_E</rh-m>, <rh-m>\bar c_Y=c_Y</rh-m>, <rh-m>\psi_E(\bar w)=\psi_E(w)</rh-m>,
+so <rh-m>\psi_E(\frac{j_E}{2}c_Y(z-\bar z))=\psi_E(\frac12(j_Ec_Yz+\overline{j_Ec_Yz}))=\psi_E(j_Ec_Yz)</rh-m>),
+we obtain <rh-m>\psi_E(\frac{j_E}{2}\tr(\mathrm{sh}_Y\cdot M_n))=\psi_E(-(g\varpi_E)^{-1}\sigma_{\mathrm{sr}}(\phi_{\A}(n)))</rh-m>
+(as <rh-m>j_E c_Y=-(g\varpi_E)^{-1}</rh-m>), so <rh-m>\mathsf{W}_{h,\psi}</rh-m> is <rh-m>Y</rh-m>-generic.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Unfolding stages and the Seesaw Theorem.</strong> 
+For tame <rh-m>\vartheta</rh-m>, <rh-m>\varphi\in\mathcal{C}</rh-m>, <rh-m>\xi=(\xi_k)</rh-m> (<rh-m>\xi_k\in G_\infty(Y_k)</rh-m>), and <rh-m>y=(y_k)</rh-m>
+(<rh-m>y_k\in\U(Y_k)(\A_{E,f})</rh-m>), define recursively for <rh-m>0\le k\le m</rh-m> the <em><rh-m>k</rh-m>-th unfolded function</em> <rh-m>P_k</rh-m>
+on <rh-m>\U(Y_k)(\A_E)</rh-m> by <rh-m>P_0:=\mathsf{W}_{h,\underline{\lambda}_0\cdot\varphi}=\mathsf{P}_h(\Phi_{\mathrm{col}}(\varphi),B_{Y_0}(E))</rh-m> and
+<rh-d>P_{k+1}(h)=\int_{[B_{Y_k}]}P_k(r(\xi_k,y_k))\,\mathrm{ct}_{T_k}\big(\omega_{\chi_{\vartheta,k+1}^{[Y_k]},\chi_{\vartheta,k+1}^{[Y_{k+1}]}}(r(\xi_k,y_k),h)\mathcal{U}_{\vartheta,k}\big)\,dr.</rh-d>
+By Proposition <a class="rhm-ref" data-ref="prop:besselgen" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-besselgen" title="Proposition 6.24: Bessel normal form and genericity of W_h,ψ">6.24</a>(c) and Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(c)(i) (<a class="rhm-lib" data-ref="lib:B12.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B12-1" title="(B12.1): New">(B12.1)</a>,
+since consecutive gradings <rh-m>Y_k^{\mathrm{gr}},Y_{k+1}^{\mathrm{gr}}</rh-m> share the same shift parameter
+<rh-m>c_{Y_{k+1}}=c_{Y_k}=-(j_E g\varpi_E)^{-1}</rh-m> for <rh-m>k+1&lt;m</rh-m>), each <rh-m>P_k</rh-m> (<rh-m>k&lt;m</rh-m>) is <rh-m>Y_k^{\mathrm{gr}}</rh-m>-generic.
+Clearly <rh-m>P_k</rh-m> depends only on <rh-m>(\xi_i,y_i)_{i&lt;k}</rh-m>, and <rh-m>\mathcal{E}_{\vartheta,y}</rh-m> depends only on the cosets
+<rh-m>y_k\cJ_{\vartheta,k}</rh-m> (by Proposition <a class="rhm-ref" data-ref="prop:iotaequiv" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-iotaequiv" title="Proposition 6.20: Level equivariance of ι_ϑ and parabolic index">6.20</a>(a)).</p><div class="rhm-statement rhm-proposition" id="prop-unfoldstage" data-label="prop:unfoldstage"><p class="rhm-statement-head"><strong>Proposition 6.25</strong> <span class="rhm-statement-title">(Even unfolding stages and lattice-line support)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Let <rh-m>0\le i\le\varrho</rh-m>, <rh-m>R_i</rh-m> be <rh-m>\mathrm{Mid}</rh-m> (<rh-m>i&lt;\varrho</rh-m>) or <rh-m>\mathrm{Last}</rh-m>
+  (<rh-m>i=\varrho</rh-m>) on <rh-m>(Y_{2i},Y_{2i+1},Y_{2i+2})</rh-m> with grading <rh-m>Y</rh-m> on <rh-m>Y_{2i+2}</rh-m>, and fix <rh-m>\xi</rh-m> and
+  <rh-m>x\in G_\infty(Y_{2i+2})</rh-m>. There exists a linear functional <rh-m>t</rh-m> (independent of <rh-m>\vartheta,\varphi,y,g</rh-m>)
+  such that whenever <rh-m>y_0\in K_{\mathrm{ch}}</rh-m>, for all <rh-m>g\in\U(I_{X_{2i+2}})(\A_E)</rh-m> (or <rh-m>\U(Y_m)(\A_E)</rh-m> if
+  <rh-m>i=\varrho</rh-m>),
+  <rh-d>P_{2i+2}\big(\jmath_X(g)(x,y_{2i+2})\big)
+  =\mathrm{coeff}_t\Big(\mathsf{C}_{2,k_\vartheta}\big(\mathcal{E}_{\vartheta,y},\,i+1\big)\varphi\Big)\big(\eta_{R_i}(g)\big).</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>If <rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}}</rh-m> and <rh-m>y_0\in K_{\mathrm{ch}}</rh-m>, then for every <rh-m>0\le k&lt;m</rh-m>
+  and <rh-m>g\in\U(Y_k)(\A_E)</rh-m> with <rh-m>P_k(g)\ne0</rh-m>, <rh-m>\mathrm{NL}_{Y_k^{\mathrm{gr}}}(a_D,Q(\vartheta),\lceil(m-k)/2\rceil,k;g_f)</rh-m>
+  holds.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:unfoldstage"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Induct on <rh-m>0\le i\le\varrho</rh-m>. At <rh-m>i=0</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:besselgen" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-besselgen" title="Proposition 6.24: Bessel normal form and genericity of W_h,ψ">6.24</a>(b) (<rh-m>n=1</rh-m>,
+<rh-m>y_0\in K_{\mathrm{ch}}</rh-m>) applied to <rh-m>\underline{\lambda}_0\cdot\varphi</rh-m> with
+<rh-m>\eta=\underline{\lambda}_0^{-1}</rh-m> cancels <rh-m>\lambda_0</rh-m> and gives
+<rh-m>P_0(\jmath_{X_0}(h)(\xi_0,y_0))=\mathrm{coeff}_{t_0}(\varphi)(h)</rh-m> for
+<rh-m>t_0(v):=A_h(v)\,W_S(\phi_\infty(\xi_0))</rh-m> (independent of <rh-m>\vartheta,\varphi,y,h</rh-m>). For <rh-m>i&gt;0</rh-m>, the
+induction hypothesis at <rh-m>i-1</rh-m> (<rh-m>R_{i-1}=\mathrm{Mid}</rh-m>, <rh-m>\eta_{R_{i-1}}=\mathrm{id}</rh-m>, <rh-m>x=\xi_{2i}</rh-m>)
+gives <rh-m>t_i\in(\C^{W_\kappa(X_{2i})})^*</rh-m> (independent of <rh-m>\vartheta,\varphi,y,h</rh-m>) with
+<rh-m>P_{2i}(\jmath_{X_{2i}}(h)(\xi_{2i},y_{2i}))=\mathrm{coeff}_{t_i}(\psi_i)(h)</rh-m>, where
+<rh-m>\psi_i:=\mathsf{C}_{2,k_\vartheta}(\mathcal{E}_{\vartheta,y},i)\varphi\in\mathcal{A}^{\mathrm{alg}}(X_{2i};\kappa,e_{2i})</rh-m>
+(putting <rh-m>\psi_0:=\varphi</rh-m>).</p>
+<p>Unrolling two steps of <rh-m>P_{2i+2}(\jmath_X(g)(x,y_{2i+2}))</rh-m> and absorbing the shifts
+<rh-m>(\xi_{2i},y_{2i}),(\xi_{2i+1},y_{2i+1}),(x,y_{2i+2})</rh-m> into <rh-m>\mathcal{U}_{\vartheta,2i},\mathcal{U}_{\vartheta,2i+1}</rh-m>
+yields <rh-m>f_{\vartheta,y}:=v^{(1)}_\xi\otimes\Upsilon_{\vartheta,y,2i}</rh-m> and
+<rh-m>f'_{\vartheta,y}:=v^{(2)}_{\xi,x}\otimes\Upsilon_{\vartheta,y,2i+1}</rh-m>. Since tame <rh-m>\vartheta</rh-m> has
+archimedean weight <rh-m>0</rh-m>, the archimedean components of
+<rh-m>\chi_{\vartheta,2i+1}^{[Y_{2i}]},\chi_{\vartheta,2i+1}^{[Y_{2i+1}]},\chi_{\vartheta,2i+2}^{[Y_{2i+1}]},\chi_{\vartheta,2i+2}^{[Y_{2i+2}]}</rh-m>
+are independent of <rh-m>\vartheta</rh-m>, so <rh-m>v^{(1)}_\xi</rh-m> and <rh-m>v^{(2)}_{\xi,x}</rh-m> depend only on <rh-m>(D,i,\xi,x)</rh-m>.
+Applying Theorem <a class="rhm-ref" data-ref="thm:doublelift" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#thm-doublelift" title="Theorem 6.16: Double lift and two-step unfolding identity">6.16</a>(b) on <rh-m>R_i</rh-m> (to <rh-m>Y_{2i}^{\mathrm{gr}}</rh-m>-generic <rh-m>P_{2i}</rh-m>, shift
+<rh-m>(\xi_{2i},y_{2i})</rh-m>, characters <rh-m>\chi_{\vartheta,2i+1},\chi_{\vartheta,2i+2}</rh-m>, and
+<rh-m>f_{\vartheta,y},f'_{\vartheta,y}</rh-m>) yields <rh-m>z_{R_i}\in\C</rh-m> (independent of <rh-m>\vartheta,\varphi,y,g</rh-m>)
+with
+<rh-d>\begin{aligned}&amp;P_{2i+2}\bigl(\jmath_X(g)(x,y_{2i+2})\bigr)
+=z_{R_i}\int_{[I_{X_{2i}}]}\mathrm{coeff}_{t_i}(\psi_i)(h)\\&amp;\qquad \times\int_{[I_{X_{2i+1}}]}\theta\Bigl(
+    \omega^{(3)}_{\chi_{\vartheta,2i+1},\chi_{\vartheta,2i+2}}\bigl(h,r,\eta_{R_i}(g)\bigr)\,
+    \fz_{D_{\mathrm{sp}}}\bigl(\varrho_{\Hom}(\mathbf{T})(f_{\vartheta,y}\diamond f'_{\vartheta,y})\bigr)
+  \Bigr)\,dr\,dh.\end{aligned}</rh-d>
+By the archimedean–finite zero-term factorisation preceding Lemma <a class="rhm-ref" data-ref="lem:ztfin" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#lem-ztfin" title="Lemma 6.10: Support and vacuum law of z_D^f">6.10</a> applied to
+<rh-m>D_{\mathrm{sp}}</rh-m>, <rh-m>\mathrm{hp}(\mathbf{T})</rh-m>, and <rh-m>v^{(1)}_\xi\diamond v^{(2)}_{\xi,x}</rh-m>, there is a
+single Fock vector <rh-m>v_0\in\cF(\Hom(I_{X_{2i+1}},I_{X_{2i}}^-\oplus I_{X_{2i+2}}))</rh-m> (depending only
+on <rh-m>D,i,R_i,\xi,x</rh-m>) such that
+<rh-m>z_{R_i}\,\fz_{D_{\mathrm{sp}}}(\varrho_{\Hom}(\mathbf{T})(f_{\vartheta,y}\diamond f'_{\vartheta,y}))=u_{R_i,\xi,x}\otimes\alpha_{\mathrm{ar}}(\mathcal{E}_{\vartheta,y,i})</rh-m>
+with <rh-m>u_{R_i,\xi,x}:=z_{R_i}v_0</rh-m>.</p>
+<p>Every hypothesis of Theorem <a class="rhm-ref" data-ref="thm:doublelift" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#thm-doublelift" title="Theorem 6.16: Double lift and two-step unfolding identity">6.16</a>(a) holds on the family <rh-m>(k_{\vartheta,2i},k_{\vartheta,2i+1})</rh-m>
+indexed by tame <rh-m>\vartheta</rh-m> (definite theta lifts by <a class="rhm-lib" data-ref="lib:B14.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B14-3" title="(B14.3): New">(B14.3)</a>):
+(i) <rh-m>0&lt;n_{2i}&lt;n_{2i+1}&lt;n_{2i+2}</rh-m> (<rh-m>n_j=k+j(t+1)</rh-m> with <rh-m>k\ge2,t\ge1</rh-m>; <rh-m>X_{2\varrho+2}=X_m</rh-m> for
+<rh-m>R_\varrho=\mathrm{Last}</rh-m>) and <rh-m>\kappa_\tau(h)=0</rh-m> for <rh-m>n_j&lt;h&lt;n_{j+1}</rh-m> (§<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>);
+(ii) the fixed exponents <rh-m>(e_{2i},e_{2i+1},e_{2i+2})</rh-m> and <rh-m>\vartheta</rh-m>-independent archimedean
+weights of <rh-m>\chi_{\vartheta,2i+1},\chi_{\vartheta,2i+2}</rh-m> obey <a class="rhm-ref" data-ref="eq:appB-lift-weight" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#eq-appB-lift-weight" title="(B.4)">(B.4)</a> on
+both arrows by Proposition <a class="rhm-ref" data-ref="prop:appB-definite-kernel" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-definite-kernel" title="Proposition B.12: Definite theta kernel and rational equivariance">B.12</a>(a); and
+(iii) both arrows carry fixed finite-index open compact levels <rh-m>K=K_{c,2i}\le K_0(I_{X_{2i}})</rh-m>,
+<rh-m>K'=K_{c,2i+1}\le K_0(I_{X_{2i+1}})</rh-m> and fixed nonzero jet scales
+<rh-m>c_1=c_2=\bar\pi_g\,\mathrm{per}\in\C^\times</rh-m>, all independent of <rh-m>\vartheta</rh-m>
+(§<a class="rhm-ref" data-ref="sub:gradings" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid" title="Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data">6.6</a>).
+Applying Theorem <a class="rhm-ref" data-ref="thm:doublelift" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#thm-doublelift" title="Theorem 6.16: Double lift and two-step unfolding identity">6.16</a>(a) at target argument <rh-m>\eta_{R_i}(g)\in\U(I_{X_{2i+2}})(\A_E)</rh-m>
+(<rh-m>\eta_{R_i}=\mathrm{id}</rh-m> for <rh-m>i&lt;\varrho</rh-m>, <rh-m>\eta_{R_\varrho}(g)=\diag(g,1)</rh-m>) produces the
+<rh-m>(\vartheta,\varphi,y,g)</rh-m>-independent functional
+<rh-m>t_{i+1}:=\bigl([K_0(I_{X_{2i}}):K_{c,2i}][K_0(I_{X_{2i+1}}):K_{c,2i+1}](\bar\pi_g\,\mathrm{per})^{D_{1,i}+D_{2,i}}\bigr)^{-1}t''_0(u_{R_i,\xi,x},t_i)</rh-m>
+giving
+<rh-m>P_{2i+2}(\jmath_X(g)(x,y_{2i+2}))=\mathrm{coeff}_{t_{i+1}}\bigl(\mathsf{C}_{2,k_\vartheta}(\mathcal{E}_{\vartheta,y},i+1)\varphi\bigr)(\eta_{R_i}(g))</rh-m>,
+closing the induction.</p>
+<p>(b) Induct on <rh-m>k</rh-m>. For <rh-m>k=0</rh-m>, <rh-m>P_0(g)\ne0</rh-m> gives <rh-m>rg_f\in K_{\mathrm{ch}}\le K_0</rh-m> (<rh-m>r\in B_{Y_0,f}</rh-m>,
+Proposition <a class="rhm-ref" data-ref="prop:besselgen" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-besselgen" title="Proposition 6.24: Bessel normal form and genericity of W_h,ψ">6.24</a>(a)), so Proposition <a class="rhm-ref" data-ref="prop:equallines" href="/riemann-hypothesis/reader/6-5-adapted-lattice-bases-equal-lines-orbits-and-lattice-line-support#prop-equallines" title="Proposition 6.18: Equal-lines orbit theorem and congruence base case">6.18</a>(b)(i) gives
+<rh-m>\mathrm{NL}_{Y_0^{\mathrm{gr}}}(a_D,Q(\vartheta),m/2,0;g_f)</rh-m>. For <rh-m>k+1&lt;m</rh-m>, <rh-m>P_{k+1}(g)\ne0</rh-m> yields
+<rh-m>r\in B_{Y_k}</rh-m> with <rh-m>P_k(r(\xi_k,y_k))\ne0</rh-m> and
+<rh-m>\mathrm{ct}_{T_k}(\omega_{\chi_{\vartheta,k+1}^{[Y_k]},\chi_{\vartheta,k+1}^{[Y_{k+1}]}}(r(\xi_k,y_k),g)\mathcal{U}_{\vartheta,k})\ne0</rh-m>.
+Let <rh-m>\fm:=\fm(\vartheta,1)</rh-m> (support <rh-m>S_{\fm}</rh-m>) and let <rh-m>b_0\in\Ohat_E\cap\A_{E,f}^\times</rh-m> be its generator
+(<rh-m>\mathrm{red}_{\fm}(b_0)=0</rh-m>, <rh-m>\ord_w(b_0)=1</rh-m> at chosen places and <rh-m>Q(\vartheta)</rh-m> and <rh-m>0</rh-m> elsewhere), so
+<rh-m>\ord_w(b_0)\le\ord_w(u_{\mathrm{ch}})+\mathbf{1}_Q(w)=\ord_w(\overline{\alpha_E/a_D})+\mathbf{1}_Q(w)</rh-m>.</p>
+<p>We verify directly that <rh-m>\Upsilon_{\vartheta,k}</rh-m> is fixed by <rh-m>\varrho_f(b_0 x)</rh-m> for all <rh-m>x\in\Ohat_E^M</rh-m>
+(<rh-m>M:=|Y_k||Y_{k+1}|</rh-m>). By Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>(c),
+<rh-m>\Upsilon_{\vartheta,k}=\mathrm{nm}_{S_{\fm}}(\tilde\Psi_{\fm})\mathrm{vac}</rh-m> where <rh-m>\Psi=\mathbf{1}_{(I;0)}</rh-m>
+on <rh-m>(\cO_E/\fm)^M</rh-m>. Writing <rh-m>\psi_{\fm}(\mathrm{red}_{\fm}(z)):=\psi_0(b_0^{-1}z)</rh-m> for the primitive
+additive character on <rh-m>\cO_E/\fm</rh-m>, finite Fourier inversion on <rh-m>(\cO_E/\fm)^M</rh-m> expands
+<rh-d>\Psi(y)=|\cO_E/\fm|^{-M}\sum_{a,b\in(\cO_E/\fm)^M}\Psi(a)\,\psi_{\fm}(-a\cdot b)\,\psi_{\fm}(y\cdot b).</rh-d>
+For each character <rh-m>y\mapsto\psi_{\fm}(y\cdot\mathrm{red}_{\fm}(u))</rh-m> (<rh-m>u\in\Ohat_E^M</rh-m>), its named operator on
+<rh-m>\mathrm{vac}</rh-m> acts in the Schrödinger model as multiplication by <rh-m>\psi_0(b_0^{-1}y\cdot u)</rh-m> on
+<rh-m>I_{S_{\fm}}(M)</rh-m>, which equals
+<rh-d>\mathrm{nm}_{S_{\fm}}\big(\widetilde{\psi_{\fm}(\cdot\cdot\mathrm{red}_{\fm}(u))}\big)\mathrm{vac}
+=\varrho\big(\mathrm{fv}(\overline{\mathbf{1}_{S_{\fm}}b_0^{-1}u})\big)\pr_{S_{\fm}}\mathrm{vac}
+=\zeta_u\,\varrho_f(t_u)\mathrm{vac},</rh-d>
+where <rh-m>\pr_{S_{\fm}}\mathrm{vac}=\mathrm{vac}</rh-m>, <rh-m>\zeta_u:=\mathrm{sc}_0(t_u)^{-1}</rh-m>, and
+<rh-m>t_u:=\overline{\mathbf{1}_{S_{\fm}}b_0^{-1}u}</rh-m> satisfies <rh-m>\bar b_0 t_u=\overline{\mathbf{1}_{S_{\fm}}u}\in\Ohat_E^M</rh-m>.
+Thus <rh-m>\Upsilon_{\vartheta,k}</rh-m> is a finite <rh-m>\C</rh-m>-linear combination of vectors <rh-m>\varrho_f(t_u)\mathrm{vac}</rh-m> with
+<rh-m>\bar b_0 t_u\in\Ohat_E^M</rh-m>. For every <rh-m>x\in\Ohat_E^M</rh-m> and each such <rh-m>t_u</rh-m>, the finite Heisenberg commutation
+law gives
+<rh-d>\varrho_f(b_0 x)\,\varrho_f(t_u)\mathrm{vac}
+=\psi_0\big(t_u^{\mathsf{H}}(b_0 x)\big)\,\varrho_f(t_u)\varrho_f(b_0 x)\mathrm{vac}
+=\varrho_f(t_u)\mathrm{vac},</rh-d>
+because <rh-m>b_0 x\in\Ohat_E^M</rh-m> fixes <rh-m>\mathrm{vac}</rh-m> and <rh-m>t_u^{\mathsf{H}}(b_0 x)=(\bar b_0 t_u)^{\mathsf{H}}x\in\Ohat_E</rh-m>
+implies <rh-m>\psi_0(t_u^{\mathsf{H}}(b_0 x))=1</rh-m>. By linearity, <rh-m>\varrho_f(b_0 x)\Upsilon_{\vartheta,k}=\Upsilon_{\vartheta,k}</rh-m>
+for all <rh-m>x\in\Ohat_E^M</rh-m>.</p>
+<p>We may therefore apply Proposition <a class="rhm-ref" data-ref="prop:linesstep" href="/riemann-hypothesis/reader/6-5-adapted-lattice-bases-equal-lines-orbits-and-lattice-line-support#prop-linesstep" title="Proposition 6.19: Non-negativity of dual string valuations and one-step near-lines propagation">6.19</a>(b) with this <rh-m>b_0</rh-m>. To verify the hypothesis of
+Proposition <a class="rhm-ref" data-ref="prop:linesstep" href="/riemann-hypothesis/reader/6-5-adapted-lattice-bases-equal-lines-orbits-and-lattice-line-support#prop-linesstep" title="Proposition 6.19: Non-negativity of dual string valuations and one-step near-lines propagation">6.19</a>(a) at odd <rh-m>s_{k+1}=2\varrho-k</rh-m> (<rh-m>k=2j+1</rh-m>, <rh-m>k+1=2j+2</rh-m>), suppose for
+contradiction <rh-m>(ng_f)^{-1}\jmath_{X,f}(K_w(X_{k+1}))(ng_f)\subset K_w(Y_{k+1})</rh-m> for some <rh-m>n\in B_{Y_{k+1},f}</rh-m>
+and <rh-m>w\in P_\pi</rh-m>. Write <rh-m>\varphi=\psi-z_w\psi</rh-m> (<rh-m>z_w=\underline{\nu}_w\in K_w(X_0)</rh-m>) and
+<rh-m>n^{-1}=u_f\jmath_{X_{k+1},f}(a)</rh-m>. By <rh-m>Y_{k+1}^{\mathrm{gr}}</rh-m>-genericity (<rh-m>u-1</rh-m> has grade <rh-m>\ge2</rh-m>),
+<rh-m>P_{k+1}(g)</rh-m> is a nonzero character times <rh-m>P_{k+1}(\jmath_{X_{k+1}}(a)(g_\infty,ng_f))</rh-m>, which by (a) equals
+<rh-m>\mathrm{coeff}_t(\mathsf{C}_{2,k_\vartheta}(\mathcal{E}_{\vartheta,y'},j+1)\varphi)(a)</rh-m> (<rh-m>y'_{2j+2}=ng_f</rh-m>).
+By (E2), Proposition <a class="rhm-ref" data-ref="prop:split-schrod" href="/riemann-hypothesis/reader/6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance#prop-split-schrod" title="Proposition 6.8: Split-place Schrödinger action (S1)–(S2)">6.8</a>(S1), and Proposition <a class="rhm-ref" data-ref="prop:liftchars" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-liftchars" title="Proposition 6.23: Restriction gauges/norms and level-N Fourier index">6.23</a>(d)
+(<rh-m>\chi_{\vartheta,r}</rh-m> unramified at <rh-m>w\mid N</rh-m>), moving <rh-m>(z_w,\dots,z_w)</rh-m> through the <rh-m>2j+2</rh-m> lifts fixes
+<rh-m>\mathcal{E}_{\vartheta,y'}</rh-m> and gives
+<rh-m>\mathsf{C}_{2,k_\vartheta}(\cdot)(z_w\psi)=z_w\cdot\mathsf{C}_{2,k_\vartheta}(\cdot)\psi</rh-m>; meanwhile
+<rh-m>(ng_f)^{-1}\jmath_{X_{k+1},f}(z_w)(ng_f)\in K_w(Y_{k+1})\le\cJ_{\vartheta,2j+2}</rh-m> (<rh-m>w\mid N</rh-m> is neither
+chosen nor in <rh-m>Q</rh-m>), so <rh-m>\jmath_{X_{k+1},f}(z_w)y'_{2j+2}</rh-m> and <rh-m>y'_{2j+2}</rh-m> lie in the same coset
+<rh-m>y'_{2j+2}\cJ_{\vartheta,2j+2}</rh-m>, whence
+<rh-m>\mathrm{coeff}_t(\mathsf{C}_{2,k_\vartheta}(\mathcal{E}_{\vartheta,y'},j+1)\psi)(az_w)=\mathrm{coeff}_t(\mathsf{C}_{2,k_\vartheta}(\mathcal{E}_{\vartheta,y'},j+1)\psi)(a)</rh-m>,
+forcing <rh-m>P_{k+1}(g)=0</rh-m>, contradiction.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p>Before assembling the seesaw identity, we record the last-stage pairing lemma from <a class="rhm-lib" data-ref="lib:B14.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B14-2" title="(B14.2): New">(B14.2)</a>.</p><div class="rhm-statement rhm-lemma" id="lem-laststage" data-label="lem:laststage"><p class="rhm-statement-head"><strong>Lemma 6.26</strong> <span class="rhm-statement-title">(Last-stage pairing and restriction)</span></p><div class="rhm-statement-body"><p>Set <rh-m>R:=\mathrm{alg}_{\lambda_{Y_m}}\circ R_Y\colon\mathsf{V}_m\to\mathsf{F}_m</rh-m>. Then:
+(a) <rh-m>\tilde\iota_{\vartheta,m}(y)=R(\mathsf{C}_\vartheta(\Psi,\mathbf{v},m)\varphi)\implies\iota_\vartheta(y)=B_\vartheta^\Psi\varphi</rh-m>;
+(b) for every functional <rh-m>t</rh-m> on <rh-m>\C^{W_\kappa(X_m)}</rh-m>, some <rh-m>C\in\C</rh-m> satisfies
+<rh-m>\int_{[Y_m]}F(k)\overline{x(k)}\,dk=C\langle x,R\psi\rangle</rh-m> (Petersson inner product conjugate-linear in
+slot <rh-m>1</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a>) for all <rh-m>x\in\mathsf{F}_m</rh-m>, <rh-m>\psi\in\mathsf{V}_m</rh-m>,
+and <rh-m>F</rh-m> on <rh-m>\U(Y_m)(\A_E)</rh-m> with <rh-m>F(\jmath_{Y_m}(k))=\mathrm{coeff}_t(\psi)(\diag(k,1))</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:laststage"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Immediate from <rh-m>\iota_\vartheta=\mathrm{alg}_{\lambda_{Y_m}}^{-1}\circ\tilde\iota_{\vartheta,m}</rh-m> and
+<rh-m>B_\vartheta^\Psi=R_Y\circ\mathsf{C}_\vartheta</rh-m>. (b) Since <rh-m>Y_m=I_{Y_m}</rh-m> has trivial string-<rh-m>0</rh-m> grading,
+<rh-m>B_{Y_m}(E)\backslash\U(Y_m)(\A_E)=[Y_m]</rh-m>. Writing <rh-m>x=\mathrm{alg}_{\lambda_{Y_m}}(\xi)\in\mathsf{F}_m</rh-m>, we have
+<rh-m>\overline{x(k_\infty,h)}=\langle\xi(h),\rho^*_{\kappa_Y,e_m}(k_\infty)v^+_{\lambda_{Y_m}}\rangle_W</rh-m>, which has the
+form <rh-m>L_h(\rho^*_{\kappa_Y,e_m}(k_\infty)c)</rh-m> with <rh-m>L_h(v):=\langle\xi(h),v\rangle_W</rh-m> and <rh-m>c:=v^+_{\lambda_{Y_m}}</rh-m>.
+Applying the general block-embedding period formula (Proposition <a class="rhm-ref" data-ref="prop:appB-block-period" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-block-period" title="Proposition B.18: Block-embedding period formula">B.18</a>(a) / <a class="rhm-lib" data-ref="lib:B14.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B14-2" title="(B14.2): New">(B14.2)</a>)
+to <rh-m>A=B_{\mathrm{br}}</rh-m>, the functional <rh-m>t</rh-m>, <rh-m>u=1</rh-m>, and level <rh-m>K=K_0(Y_m)</rh-m> (so <rh-m>[K_0:K]=1</rh-m>) gives
+<rh-m>\int_{[Y_m]}F(k)\overline{x(k)}\,dk=C'\,\mathcal{I}_{\mathrm{cl}}(\Gamma_{Y_m},K_0(Y_m),h\mapsto\langle\xi(h),B_{\mathrm{br}}\psi(\diag(h,1))\rangle_W)</rh-m>
+for a constant <rh-m>C'\in\C</rh-m> depending only on <rh-m>t</rh-m> and the archimedean data. Pulling out the nonzero scalar
+<rh-m>\prod_\tau\Phi_\tau(\bar\pi)^{n_\tau}</rh-m> from <rh-m>R_Y\psi</rh-m> and identifying the resulting class sum with the
+Petersson inner product <rh-m>\langle x,R\psi\rangle</rh-m> (up to the nonzero <rh-m>\U(Y_m)(\R)</rh-m>-Schur-orthogonality factor of
+<rh-m>v^+_{\lambda_{Y_m}}</rh-m>) yields (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-seesaw" data-label="thm:seesaw"><p class="rhm-statement-head"><strong>Theorem 6.27</strong> <span class="rhm-statement-title">(Seesaw identity for the chain of theta lifts)</span></p><div class="rhm-statement-body"><p>For admissible data <rh-m>D</rh-m>, there exists <rh-m>c\in\C^\times</rh-m> such that every twist <rh-m>\vartheta</rh-m> admits a good datum
+<rh-m>\Psi</rh-m> satisfying
+<rh-d>\iota_\vartheta\big(\sP(c\varphi)\big)=B_\vartheta^\Psi\varphi
+\qquad\text{for all }\varphi\in\mathcal{C}_{\mathrm{ram}}.</rh-d></p></div></div><p class="rhm-inwords"><em>In words.</em> Up to a single nonzero scalar <rh-m>c</rh-m> independent of the twist <rh-m>\vartheta</rh-m>, the indefinite <rh-m>m</rh-m>-step theta lift <rh-m>\iota_\vartheta</rh-m> of a Poincaré-projected ramified column coincides with the purely definite <rh-m>m</rh-m>-step theta-lift chain <rh-m>B_\vartheta^\Psi</rh-m> for a good finite datum <rh-m>\Psi</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:A" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A" title="Theorem 7.15: Theorem A: short forms">7.15</a>, Thm. <a class="rhm-ref" data-ref="thm:B" href="/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B" title="Theorem 10.39: Theorem B: enough forms">10.39</a>.</p><div class="rhm-proof" data-proves="thm:seesaw"><p class="rhm-proof-head"><em>Proof.</em></p><p><em>Step 1: finite stage cuts.</em>
+For <rh-m>0\le k&lt;m</rh-m> (<rh-m>Y=Y_k^{\mathrm{gr}}</rh-m>), we claim there is a compact open <rh-m>A_k\le\U(Y_k)(\A_{E,f})</rh-m> containing
+<rh-m>\jmath_{X,f}(K_{c,k})</rh-m> such that every tame <rh-m>\vartheta</rh-m> (<rh-m>q=q_\vartheta</rh-m>) admits a finite
+<rh-m>(A_k\cap B_{Y,f})</rh-m>-stable <rh-m>T_{\vartheta,k}\subset\U(Y_k)(\A_{E,f})/\cJ_{\vartheta,k}</rh-m> supported in
+<rh-m>\cL^{\neg q}</rh-m> (in <rh-m>K_{\mathrm{ch}}</rh-m> if <rh-m>k=0</rh-m>), with <rh-m>m_{B_{Y,f},A_k,T_{\vartheta,k}}(x\cJ_{\vartheta,k})\mid q^j</rh-m>
+(<rh-m>\exists j</rh-m>) whenever <rh-m>x\cJ_{\vartheta,k}\in T_{\vartheta,k}</rh-m> or <rh-m>P_k(g,x)\ne0</rh-m> for some
+<rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}},\xi,y,g</rh-m> (<rh-m>y_0\in K_{\mathrm{ch}}</rh-m>).
+For <rh-m>k=0</rh-m>, take <rh-m>A_0=D_0=K_{\mathrm{ch}}</rh-m> (containing <rh-m>\jmath_{X,f}(K_{c,0})</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:fillingfwd" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fillingfwd" title="Proposition 10.36: Admissibility of S_D and discharge of the filling interface">10.36</a>;
+<rh-m>\cJ_{\vartheta,0}\le K_{\mathrm{ch}}</rh-m>, so <rh-m>n=0</rh-m>) and apply Propositions <a class="rhm-ref" data-ref="prop:cosetcut" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#prop-cosetcut" title="Proposition 6.15: Prime-power coset cuts and unfolded periods as finite sums">6.15</a>(a) and <a class="rhm-ref" data-ref="prop:besselgen" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-besselgen" title="Proposition 6.24: Bessel normal form and genericity of W_h,ψ">6.24</a>(a).
+For <rh-m>k&gt;0</rh-m>, take <rh-m>A_k=K_0(Y_k)</rh-m> (<rh-m>\supset\jmath_{X,f}(K_{c,k})</rh-m> by Proposition <a class="rhm-ref" data-ref="prop:equallines" href="/riemann-hypothesis/reader/6-5-adapted-lattice-bases-equal-lines-orbits-and-lattice-line-support#prop-equallines" title="Proposition 6.18: Equal-lines orbit theorem and congruence base case">6.18</a>(b)(ii)).
+Fixing adapted bases <rh-m>(b(x),\beta(x))</rh-m>, put <rh-m>\Phi_Q(x)(i,w)=\ord_w(\beta(1)_i)-\ord_w(\beta(x)_i)</rh-m> on
+<rh-m>\{0,\dots,s-1\}\times(Q\cup\bar Q)</rh-m>. By Proposition <a class="rhm-ref" data-ref="prop:unfoldstage" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-unfoldstage" title="Proposition 6.25: Even unfolding stages and lattice-line support">6.25</a>(b), <rh-m>P_k(g,x)\ne0</rh-m> implies
+<rh-m>\Phi_Q(x)\in[-k,k]^{\{0,\dots,s-1\}\times(Q\cup\bar Q)}</rh-m> with equal lines to <rh-m>1</rh-m> off <rh-m>Q\cup\bar Q</rh-m>. Letting
+<rh-m>D_0</rh-m> be the finite union of <rh-m>K_0(Y_k)</rh-m>-cosets of <rh-m>Q</rh-m>-components of chosen representatives for each
+<rh-m>v\in[-k,k]^{\cdots}</rh-m> (compact, in <rh-m>\cL^{\neg q}</rh-m>), Proposition <a class="rhm-ref" data-ref="prop:equallines" href="/riemann-hypothesis/reader/6-5-adapted-lattice-bases-equal-lines-orbits-and-lattice-line-support#prop-equallines" title="Proposition 6.18: Equal-lines orbit theorem and congruence base case">6.18</a>(a) gives <rh-m>x\in B_{Y,f}D_0</rh-m>.
+For <rh-m>x\in D_0</rh-m> and <rh-m>u\in\cJ_{\vartheta,k}</rh-m>, <rh-m>u_w\equiv1\pmod w</rh-m> (<rh-m>w\in Q</rh-m>) and <rh-m>\Nm w\mid q</rh-m> imply <rh-m>u_w^{q^n}</rh-m>
+lies in arbitrarily deep congruence subgroups, conjugated into <rh-m>K_w(Y_k)</rh-m> by <rh-m>x_w</rh-m> for large <rh-m>n</rh-m> (off
+<rh-m>Q\cup\bar Q</rh-m>, <rh-m>x_w,u_w\in K_w(Y_k)</rh-m>); Proposition <a class="rhm-ref" data-ref="prop:cosetcut" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#prop-cosetcut" title="Proposition 6.15: Prime-power coset cuts and unfolded periods as finite sums">6.15</a>(a) gives <rh-m>T_{\vartheta,k}</rh-m>.</p>
+<p><em>Step 2: downward unfolding induction.</em>
+We show by induction on <rh-m>0\le k\le m</rh-m> that for every <rh-m>a\colon(\prod_i G_\infty(Y_i))\to\C</rh-m> and grading <rh-m>Y</rh-m> of
+<rh-m>Y_k</rh-m> (string length <rh-m>2\varrho+1-k</rh-m> for <rh-m>k&lt;m</rh-m>, <rh-m>0</rh-m> for <rh-m>k=m</rh-m>), some <rh-m>\kappa_k\in\C</rh-m> satisfies: for every tame
+<rh-m>\vartheta</rh-m> (<rh-m>q=q_\vartheta</rh-m>), <rh-m>\C</rh-m>-space <rh-m>M</rh-m>, and <rh-m>S\colon\prod_i(\U(Y_i)(\A_{E,f})/\cJ_{\vartheta,i})\to M</rh-m>,
+there exists <rh-m>w\in M</rh-m> with:
+(i) <rh-m>w\in\mathcal{A}(y\mapsto S(y\cJ_\vartheta);\cL^{\neg q},q,1,Q=\emptyset,M_{\mathrm{c}}^k)</rh-m>;
+(ii) <rh-m>\omega(w)=w</rh-m> for every <rh-m>b=(b_i)\in\prod_i K_{c,i}</rh-m> and <rh-m>\omega\in\End_\C(M)</rh-m> satisfying
+<rh-m>\omega(S(q'))=S(i\mapsto(\mathbf{1}_{i&lt;k}\jmath_{X_i,f}(b_i)+\mathbf{1}_{i\ge k})q'_i)</rh-m>;
+(iii) for all <rh-m>z\in\mathsf{F}_k^*</rh-m>, <rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}}</rh-m>, and linear <rh-m>L\colon M\to\C</rh-m>,
+if <rh-m>\int_{B_Y(E)\backslash G}P_kz=a(\xi)L(S(y\cJ_\vartheta))</rh-m> whenever <rh-m>y_m=1</rh-m>, <rh-m>y_0\in K_{\mathrm{ch}}</rh-m>, and
+<rh-m>P_kz\in L^1(B_Y(E)\backslash G)</rh-m>, then <rh-m>\int_{[Y_k]}z\cdot\tilde\iota_{\vartheta,k}(\sP\varphi)=\kappa_kL(w)</rh-m>.</p>
+<p>For <rh-m>k=0</rh-m>, take <rh-m>\kappa_0=a(1),w=S(1)</rh-m>; (iii) follows from the Poincaré integral formula
+(Proposition <a class="rhm-ref" data-ref="prop:fillingfwd" href="/riemann-hypothesis/reader/10-12-existence-and-admissibility-of-filling-data-and-degree-bounds#prop-fillingfwd" title="Proposition 10.36: Admissibility of S_D and discharge of the filling interface">10.36</a>) at <rh-m>\Delta=\Gamma_{Y_0}</rh-m> and <rh-m>B_{Y_0}(E)</rh-m>. For <rh-m>k\to k+1</rh-m>, apply
+Proposition <a class="rhm-ref" data-ref="prop:cosetcut" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#prop-cosetcut" title="Proposition 6.15: Prime-power coset cuts and unfolded periods as finite sums">6.15</a>(b) to <rh-m>A_k</rh-m> and <rh-m>g_\infty\mapsto a(\xi[k\mapsto g_\infty])</rh-m> to get
+<rh-m>\kappa'(\xi)</rh-m>, and apply the induction hypothesis to <rh-m>\kappa'</rh-m> and
+<rh-m>S'(y)=\sum_{t\in T_{\vartheta,k}}m(t)^{-1}S(y[k\mapsto t])</rh-m> to get <rh-m>\kappa_{k+1},w</rh-m>. Then:
+(i) follows from Lemma <a class="rhm-ref" data-ref="lem:admcalc" href="/riemann-hypothesis/reader/6-2-admissible-combinations-away-integrality-and-fock-coefficient-decay#lem-admcalc" title="Lemma 6.4: Admissible-combination calculus and moved vacua">6.4</a>(b): <rh-m>m(t)\mid q^j\implies m(t)^{-1}\in\C_{(q)}</rh-m> by (I1) holds
+unconditionally for every twist <rh-m>\vartheta</rh-m>, while conditionally on <rh-m>Q(\vartheta)=\emptyset</rh-m> we have
+<rh-m>\cJ_{\vartheta,k}=K(\bar\pi_g)</rh-m> and <rh-m>D_0\subset K_0(Y_k)</rh-m>, so <rh-m>T_{\vartheta,k}\subset K_0(Y_k)/\cJ_{\vartheta,k}</rh-m>
+gives <rh-m>\sum_{t}m(t)^{-1}\le\#T_{\vartheta,k}\le[K_0(Y_k):K(\bar\pi_g)]\le g^{fn_m^2}=M_{\mathrm{c}}</rh-m>;
+(ii) follows by reindexing <rh-m>T_{\vartheta,k}</rh-m> via <rh-m>\jmath_{X_k,f}(b_k)\in A_k\cap B_{Y_k,f}</rh-m>;
+(iii) By Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(a) and Petersson adjointness for the scaled stage lift
+<rh-m>\tilde\ell_{\vartheta,k}=[K_0(Y_k):\cJ_{\vartheta,k}]\Lambda^{\mathrm{fm}}(\mathcal{U}_{\vartheta,k})</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-adjoint" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-adjoint" title="Proposition B.16: Petersson descent and adjointness of theta lifts">B.16</a> / <a class="rhm-lib" data-ref="lib:B14.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B14-4" title="(B14.4): New">(B14.4)</a>), the scaled conjugate descent
+<rh-m>z':=[K_0(Y_k):\cJ_{\vartheta,k}]\Lambda^{\mathrm{fm}}_{\mathrm{swap}}(\mathcal{U}_{\vartheta,k})(z)</rh-m> lies in
+<rh-m>\mathsf{F}_k^*</rh-m> and satisfies
+<rh-m>\int_{[Y_{k+1}]}z\cdot\tilde\ell_{\vartheta,k}(\tilde\iota_{\vartheta,k}(\sP\varphi))=\int_{[Y_k]}z'\cdot\tilde\iota_{\vartheta,k}(\sP\varphi)</rh-m>.
+To apply the induction hypothesis at step <rh-m>k</rh-m> to <rh-m>z'\in\mathsf{F}_k^*</rh-m>, let <rh-m>y_m=1</rh-m>, <rh-m>y_0\in K_{\mathrm{ch}}</rh-m>,
+and <rh-m>P_k z'\in L^1(B_{Y_k}(E)\backslash G_k)</rh-m>. For every <rh-m>t=(t_\infty,t_f)</rh-m> with <rh-m>t_f\cJ_{\vartheta,k}\in T_{\vartheta,k}</rh-m>,
+pulling the scalar <rh-m>[K_0(Y_k):\cJ_{\vartheta,k}]</rh-m> out linearly from <rh-m>z'</rh-m> gives
+<rh-d>\int_{[B_{Y_k}]}P_k(rt)\,z'(rt)\,dr
+=[K_0(Y_k):\cJ_{\vartheta,k}]\int_{[B_{Y_k}]}P_k(rt)
+\Bigl(\int_{[Y_{k+1}]}\theta_{\Hom}\bigl(\omega(rt,h)\mathcal{U}_{\vartheta,k}\bigr)\,z(h)\,dh\Bigr)\,dr.</rh-d>
+Since <rh-m>z\in\mathsf{F}_{k+1}^*=\mathcal{F}(Y_{k+1},\bar e_{Y_{k+1}})</rh-m> is continuous, left <rh-m>\Gamma_{Y_{k+1}}</rh-m>-invariant,
+and rapidly decreasing in <rh-m>\mathrm{ht}_{Y_{k+1}}=\max(1,\lambda_1^{-1})</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(a)(ii) and Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(i),(iii)
+(with <rh-m>[Y_m]</rh-m> compact at <rh-m>k+1=m</rh-m>), the one-step unfolding identity of
+Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(c)(i) (<a class="rhm-lib" data-ref="lib:B12.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B12-2" title="(B12.2): New">(B12.2)</a>, applied with exact multiplier <rh-m>1</rh-m> at the fixed
+right-translate <rh-m>x=t=(t_\infty,t_f)</rh-m>) shows that
+<rh-m>P_{k+1}^{\xi[k\mapsto t_\infty],y[k\mapsto t_f]}z\in L^1(B_{Y_{k+1}}(E)\backslash G_{k+1})</rh-m> and equates the
+inner <rh-m>[B_{Y_k}]</rh-m>-integral with <rh-m>\int_{B_{Y_{k+1}}(E)\backslash G_{k+1}}P_{k+1}^{\xi[k\mapsto t_\infty],y[k\mapsto t_f]}z</rh-m>,
+which by the hypothesis of (iii) at <rh-m>k+1</rh-m> (noting <rh-m>y[k\mapsto t_f]_m=1</rh-m> as <rh-m>k&lt;m</rh-m>, and <rh-m>y[k\mapsto t_f]_0\in K_{\mathrm{ch}}</rh-m>
+for <rh-m>k=0</rh-m> by Step 1) equals <rh-m>a(\xi[k\mapsto t_\infty])\,L(S((y\cJ_\vartheta)[k\mapsto t_f\cJ_{\vartheta,k}]))</rh-m>.
+Multiplying by the pulled-out factor <rh-m>[K_0(Y_k):\cJ_{\vartheta,k}]</rh-m> yields
+<rh-m>\int_{[B_{Y_k}]}P_k(rt)\,z'(rt)\,dr=[K_0(Y_k):\cJ_{\vartheta,k}]\,a(\xi[k\mapsto t_\infty])\,L(S((y\cJ_\vartheta)[k\mapsto t_f\cJ_{\vartheta,k}]))</rh-m>,
+so Proposition <a class="rhm-ref" data-ref="prop:cosetcut" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#prop-cosetcut" title="Proposition 6.15: Prime-power coset cuts and unfolded periods as finite sums">6.15</a>(b) (Step 1 ensures <rh-m>m\ne0</rh-m> on <rh-m>\mathrm{supp}(P_k z')</rh-m>, and <rh-m>[K_0(Y_k):\cJ_{\vartheta,k}]</rh-m>
+cancels <rh-m>\Vol(\cJ_{\vartheta,k})</rh-m> inside Proposition <a class="rhm-ref" data-ref="prop:cosetcut" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#prop-cosetcut" title="Proposition 6.15: Prime-power coset cuts and unfolded periods as finite sums">6.15</a>(b)) gives
+<rh-m>\int_{B_{Y_k}(E)\backslash G_k}P_k z'=\kappa'(\xi)\,L(S'(y\cJ_\vartheta))</rh-m>, closing the induction.</p>
+<p><em>Step 3: assembly.</em>
+Take <rh-m>C\in\C</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:gooddatum" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-gooddatum" title="Proposition 6.22: Admissible evaluation of the chain and existence of good data">6.22</a>(b), <rh-m>(R,t\mapsto C_t)</rh-m> from Lemma <a class="rhm-ref" data-ref="lem:laststage" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#lem-laststage" title="Lemma 6.26: Last-stage pairing and restriction">6.26</a>, and
+<rh-m>t_\xi</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:unfoldstage" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-unfoldstage" title="Proposition 6.25: Even unfolding stages and lattice-line support">6.25</a>(a) (<rh-m>i=\varrho,x=1</rh-m>). Step 2 at <rh-m>k=m</rh-m> for <rh-m>a(\xi)=C_{t_\xi}</rh-m>
+gives <rh-m>a_0\in\C</rh-m> (independent of <rh-m>\vartheta,\varphi</rh-m>). Set <rh-m>z_0:=a_0C/M_{\mathrm{c}}^{2m}</rh-m>, and <rh-m>c:=z_0^{-1}\in\C^\times</rh-m>
+if <rh-m>z_0\ne0</rh-m>, <rh-m>c:=1</rh-m> if <rh-m>z_0=0</rh-m> (if <rh-m>z_0=0</rh-m>, i.e. <rh-m>a_0=0</rh-m> or <rh-m>C=0</rh-m>, then <rh-m>w=0</rh-m> below and both
+sides of the identity vanish with <rh-m>c=1\in\C^\times</rh-m>; all downstream uses apply
+Theorem <a class="rhm-ref" data-ref="thm:seesaw" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#thm-seesaw" title="Theorem 6.27: Seesaw identity for the chain of theta lifts">6.27</a> solely with <rh-m>c\in\C^\times</rh-m> as defined here). Given a twist <rh-m>\vartheta</rh-m>,
+Step 2 at <rh-m>k=m</rh-m> for <rh-m>S(q')=\bigotimes_{i=0}^\varrho\mathcal{E}_{\vartheta,q'^{\mathrm{out}},i}</rh-m> (where
+<rh-m>q'^{\mathrm{out}}\in\prod_j\U(Y_j)(\A_{E,f})</rh-m> denotes any representative tuple of the coset tuple <rh-m>q'</rh-m>,
+independent of choice since <rh-m>\mathcal{E}_{\vartheta,y}</rh-m> depends only on the cosets <rh-m>y_j\cJ_{\vartheta,j}</rh-m>)
+yields <rh-m>w_0</rh-m> satisfying (i)–(iii). Composing <rh-m>w_0</rh-m> (denominator <rh-m>1</rh-m>, size <rh-m>M_{\mathrm{c}}^m</rh-m>) with
+Proposition <a class="rhm-ref" data-ref="prop:gooddatum" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-gooddatum" title="Proposition 6.22: Admissible evaluation of the chain and existence of good data">6.22</a>(b) (denominator <rh-m>M_{\mathrm{c}}^{2m}</rh-m>, size <rh-m>1</rh-m>, basis <rh-m>C\cdot\mathbf{v}^{\mathrm{red}}</rh-m>)
+and rescaling by <rh-m>ca_0</rh-m> (Lemma <a class="rhm-ref" data-ref="lem:admcalc" href="/riemann-hypothesis/reader/6-2-admissible-combinations-away-integrality-and-fock-coefficient-decay#lem-admcalc" title="Lemma 6.4: Admissible-combination calculus and moved vacua">6.4</a>(d)) gives
+<rh-m>w:=ca_0w_0\in\mathcal{A}(\mathbf{v}^{\mathrm{red}};\cT(q_\vartheta),q_\vartheta,1,Q=\emptyset,M_{\mathrm{c}}^{3m})</rh-m>.
+By Lemma <a class="rhm-ref" data-ref="lem:dl3-zt" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#lem-dl3-zt" title="Lemma 6.13: Parabolic determinant cocycle and equivariance of z_D_sp and ev_D">6.13</a> (<a class="rhm-ref" data-ref="eq:fineval_equiv" href="/riemann-hypothesis/reader/6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts#eq-fineval-equiv" title="(6.2)">(6.2)</a>) and Step 2(ii), <rh-m>w</rh-m> is fixed by
+<rh-m>\bigotimes_i\omega^{(2)}_{k_\vartheta}(b)_i</rh-m> (<rh-m>b\in\prod_k K_{c,k},b_m=1</rh-m>), so Proposition <a class="rhm-ref" data-ref="prop:gooddatum" href="/riemann-hypothesis/reader/6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid#prop-gooddatum" title="Proposition 6.22: Admissible evaluation of the chain and existence of good data">6.22</a>(d)
+gives a good datum <rh-m>\Psi</rh-m> with <rh-m>\Lambda_{2,k_\vartheta}(w)\varphi=\mathsf{C}_\vartheta(\Psi,\mathbf{v},m)\varphi</rh-m>.
+For any <rh-m>\varphi\in\mathcal{C}_{\mathrm{ram}}</rh-m> and <rh-m>\Xi\in\mathsf{F}_m</rh-m>, taking <rh-m>z=\overline{\Xi}</rh-m> and
+<rh-m>L(\cdot)=\langle\Xi,R(\Lambda_{2,k_\vartheta}(\cdot)\varphi)\rangle</rh-m> in Step 2(iii) (via
+Proposition <a class="rhm-ref" data-ref="prop:unfoldstage" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#prop-unfoldstage" title="Proposition 6.25: Even unfolding stages and lattice-line support">6.25</a>(a) and Lemma <a class="rhm-ref" data-ref="lem:laststage" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#lem-laststage" title="Lemma 6.26: Last-stage pairing and restriction">6.26</a>(b)) gives
+<rh-d>\langle\Xi,\tilde\iota_{\vartheta,m}(\sP(c\varphi))\rangle
+=ca_0\langle\Xi,R(\Lambda_{2,k_\vartheta}(w_0)\varphi)\rangle
+=\langle\Xi,R(\mathsf{C}_\vartheta(\Psi,\mathbf{v},m)\varphi)\rangle.</rh-d>
+As <rh-m>\Xi</rh-m> is arbitrary, <rh-m>\tilde\iota_{\vartheta,m}(\sP(c\varphi))=R(\mathsf{C}_\vartheta(\Psi,\mathbf{v},m)\varphi)</rh-m>,
+and Lemma <a class="rhm-ref" data-ref="lem:laststage" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#lem-laststage" title="Lemma 6.26: Last-stage pairing and restriction">6.26</a>(a) gives <rh-m>\iota_\vartheta(\sP(c\varphi))=B_\vartheta^\Psi\varphi</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

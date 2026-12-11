@@ -1,0 +1,5684 @@
+{
+ "title": "The Generalised Riemann Hypothesis for Dirichlet L-Functions",
+ "pages": 406,
+ "printedDoi": "10.5281/zenodo.24911418",
+ "printedCompanion": "https://everythingequation.com/riemann-hypothesis",
+ "sourceSha256": "58982811e8da467e380cc3252bebd94bf3fd9d4145648386d9dbd9e55c96f512",
+ "pdfSha256": "3f5f9b05214014b61e7977f80a6a2f700ff4be7d3b10630cdfb8ab0bf0414def",
+ "sourceFiles": [
+  "appA_citations.tex",
+  "appB_custom.tex",
+  "fig_proofmap.tex",
+  "macros.tex",
+  "main.tex",
+  "sec00_overview.tex",
+  "sec01_spine.tex",
+  "sec02_data_scales.tex",
+  "sec03_endgame.tex",
+  "sec04_twistedhecke.tex",
+  "sec05_curve.tex",
+  "sec06_seesaw.tex",
+  "sec07_columns_thmA.tex",
+  "sec08_discreteseries.tex",
+  "sec09_realplace.tex",
+  "sec10_filling_part1.tex",
+  "sec10_filling_part2.tex",
+  "sec11_exchange_part1.tex",
+  "sec12_exchange_part2.tex",
+  "sec13_lift.tex",
+  "sec14_selmer_part1.tex",
+  "sec14_selmer_part2.tex",
+  "sec15_rows_thmC.tex",
+  "sec_notation_index.tex"
+ ],
+ "sourceLines": 33909,
+ "counts": {
+  "labels": 564,
+  "statements": 351,
+  "proofs": 304,
+  "libraryInputs": 177,
+  "libraryStatus": {
+   "Classical": 84,
+   "New": 93
+  },
+  "bibliography": 152,
+  "notation": 127,
+  "sections": 15,
+  "appendices": 2,
+  "chapters": 131,
+  "byKind": {
+   "Theorem": 59,
+   "Corollary": 4,
+   "Definition": 41,
+   "Proposition": 189,
+   "Lemma": 56,
+   "Remark": 1,
+   "Library input": 177,
+   "Cluster": 1
+  },
+  "edges": 1686
+ },
+ "parts": [
+  {
+   "id": "Front matter",
+   "title": "The proof at a glance",
+   "openerTitle": "",
+   "opener": "",
+   "closer": ""
+  },
+  {
+   "id": "Part I",
+   "title": "Spine, data and the analytic endgame",
+   "openerTitle": "Part I: Spine, Data, and Analytic Endgame (§§<a class=\"rhm-ref\" data-ref=\"sec:spine\" href=\"/riemann-hypothesis/reader/1-main-results-architecture-and-proof-of-grh-and-rh\" title=\"Main results, architecture, and proof of GRH and RH\">1</a>–<a class=\"rhm-ref\" data-ref=\"sec:endgame\" href=\"/riemann-hypothesis/reader/3-weighted-non-split-prime-sums-and-the-one-sided-criterion\" title=\"Weighted non-split prime sums and the one-sided criterion\">3</a>)",
+   "opener": "This Part sets up the global architecture of the proof and reduces GRH (Theorem <a class=\"rhm-ref\" data-ref=\"thm:grh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh\" title=\"Theorem 1.1: GRH, half-plane form\">1.1</a>) and\nRH (Corollary <a class=\"rhm-ref\" data-ref=\"cor:rh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#cor-rh\" title=\"Corollary 1.2: Critical line for Dirichlet L-functions and ζ\">1.2</a>) to three structural pillars: Theorems A, B, and C.\nSection <a class=\"rhm-ref\" data-ref=\"sec:spine\" href=\"/riemann-hypothesis/reader/1-main-results-architecture-and-proof-of-grh-and-rh\" title=\"Main results, architecture, and proof of GRH and RH\">1</a> establishes the height calculus and product formula\n(Proposition <a class=\"rhm-ref\" data-ref=\"prop:height\" href=\"/riemann-hypothesis/reader/1-2-conventions-heights-and-the-product-formula#prop-height\" title=\"Proposition 1.4: Height calculus and product formula\">1.4</a>), the linear-algebraic covering and determinant lemmas\n(Lemmas <a class=\"rhm-ref\" data-ref=\"lem:few\" href=\"/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-few\" title=\"Lemma 1.6: Few translates\">1.6</a>–<a class=\"rhm-ref\" data-ref=\"lem:onedet\" href=\"/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-onedet\" title=\"Lemma 1.7: One determinant\">1.7</a>), the proof of Theorem <a class=\"rhm-ref\" data-ref=\"thm:C\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C\" title=\"Theorem 1.9: Theorem C: integral forms are long\">1.9</a> from its four Part IV\ninputs, and the complete deduction of Theorem <a class=\"rhm-ref\" data-ref=\"thm:grh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh\" title=\"Theorem 1.1: GRH, half-plane form\">1.1</a> from the main inequality <rh-m>(\\star)</rh-m>\n(Theorem <a class=\"rhm-ref\" data-ref=\"thm:star\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-star\" title=\"Theorem 1.10: Main inequality (⋆)\">1.10</a>). Section <a class=\"rhm-ref\" data-ref=\"sec:data\" href=\"/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence\" title=\"Parameters, cyclotomic CM fields, admissible data, and existence\">2</a> constructs the admissible cyclotomic-CM data <rh-m>D</rh-m>\nat every large scale (Proposition <a class=\"rhm-ref\" data-ref=\"prop:existdata\" href=\"/riemann-hypothesis/reader/2-3-existence-of-admissible-data#prop-existdata\" title=\"Proposition 2.5: Existence of admissible data\">2.5</a>), and Section <a class=\"rhm-ref\" data-ref=\"sec:endgame\" href=\"/riemann-hypothesis/reader/3-weighted-non-split-prime-sums-and-the-one-sided-criterion\" title=\"Weighted non-split prime sums and the one-sided criterion\">3</a> proves the\nanalytic endgame: the polar Mellin transform of <rh-m>R_M(x)</rh-m> (Proposition <a class=\"rhm-ref\" data-ref=\"prop:polar\" href=\"/riemann-hypothesis/reader/3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms#prop-polar\" title=\"Proposition 3.2\">3.2</a>), the\nlong-window scale-choice lemma (Proposition <a class=\"rhm-ref\" data-ref=\"prop:window\" href=\"/riemann-hypothesis/reader/3-2-long-window-bound-and-the-one-sided-criterion#prop-window\" title=\"Proposition 3.3: A good second scale in every long window\">3.3</a>), the one-sided zero-free criterion\n(Theorem <a class=\"rhm-ref\" data-ref=\"thm:onesided\" href=\"/riemann-hypothesis/reader/3-2-long-window-bound-and-the-one-sided-criterion#thm-onesided\" title=\"Theorem 3.4: One-sided criterion\">3.4</a>), and the exact height-cancellation identities\n(Proposition <a class=\"rhm-ref\" data-ref=\"prop:cancel\" href=\"/riemann-hypothesis/reader/3-3-exact-cancellations-for-admissible-data#prop-cancel\" title=\"Proposition 3.5: Level cancellation, crude bound, and remainder identity\">3.5</a>).",
+   "closer": "Part I has reduced Theorem <a class=\"rhm-ref\" data-ref=\"thm:grh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh\" title=\"Theorem 1.1: GRH, half-plane form\">1.1</a> and Corollary <a class=\"rhm-ref\" data-ref=\"cor:rh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#cor-rh\" title=\"Corollary 1.2: Critical line for Dirichlet L-functions and ζ\">1.2</a> completely to three\nstandalone pillars for admissible data <rh-m>D</rh-m>: Theorem <a class=\"rhm-ref\" data-ref=\"thm:A\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A\" title=\"Theorem 7.15: Theorem A: short forms\">7.15</a> (short forms), Theorem <a class=\"rhm-ref\" data-ref=\"thm:B\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B\" title=\"Theorem 10.39: Theorem B: enough forms\">10.39</a>\n(enough forms), and the four Part IV inputs to Theorem <a class=\"rhm-ref\" data-ref=\"thm:C\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C\" title=\"Theorem 1.9: Theorem C: integral forms are long\">1.9</a> (Propositions <a class=\"rhm-ref\" data-ref=\"prop:crude\" href=\"/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude\" title=\"Proposition 12.15: Crude rows\">12.15</a>,\n<a class=\"rhm-ref\" data-ref=\"prop:rowvol\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-rowvol\" title=\"Proposition 14.39: Volume factorisation\">14.39</a>, <a class=\"rhm-ref\" data-ref=\"prop:fit\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-fit\" title=\"Proposition 14.40: Existence of fit twists\">14.40</a>, and <a class=\"rhm-ref\" data-ref=\"prop:liftvol\" href=\"/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol\" title=\"Proposition 15.17: Lift-volume height ratios\">15.17</a>). Part II\n(§§<a class=\"rhm-ref\" data-ref=\"sec:twistedhecke\" href=\"/riemann-hypothesis/reader/4-twisted-hecke-operators-and-elementary-divisors\" title=\"Twisted Hecke operators and elementary divisors\">4</a>–<a class=\"rhm-ref\" data-ref=\"sec:columns\" href=\"/riemann-hypothesis/reader/7-chain-valuations-local-divisibility-and-proof-of-theorem-a\" title=\"Chain valuations, local divisibility, and proof of Theorem A\">7</a>) now proves Theorem <a class=\"rhm-ref\" data-ref=\"thm:A\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A\" title=\"Theorem 7.15: Theorem A: short forms\">7.15</a>."
+  },
+  {
+   "id": "Part II",
+   "title": "Pillar A: short forms",
+   "openerTitle": "Part II: Pillar A — Short Forms (§§<a class=\"rhm-ref\" data-ref=\"sec:twistedhecke\" href=\"/riemann-hypothesis/reader/4-twisted-hecke-operators-and-elementary-divisors\" title=\"Twisted Hecke operators and elementary divisors\">4</a>–<a class=\"rhm-ref\" data-ref=\"sec:columns\" href=\"/riemann-hypothesis/reader/7-chain-valuations-local-divisibility-and-proof-of-theorem-a\" title=\"Chain valuations, local divisibility, and proof of Theorem A\">7</a>)",
+   "opener": "This Part proves Theorem <a class=\"rhm-ref\" data-ref=\"thm:A\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A\" title=\"Theorem 7.15: Theorem A: short forms\">7.15</a> (§<a class=\"rhm-ref\" data-ref=\"sub:thmA\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a\" title=\"Proof of Theorem A\">7.5</a>): a single rational scaling gives projected\nPoincaré translates of a spanning set of integral ramified columns small untwisted lift norms\n(controlled by <rh-m>h_{\\mathrm{main}}-m\\,\\mathrm{rem}</rh-m>) and bounds the index of translates of integral\nramified columns across all twists. Section <a class=\"rhm-ref\" data-ref=\"sec:twistedhecke\" href=\"/riemann-hypothesis/reader/4-twisted-hecke-operators-and-elementary-divisors\" title=\"Twisted Hecke operators and elementary divisors\">4</a>\nproves the submodule-index calculus and elementary-divisor bounds for Frobenius-twisted Hecke\noperators (Theorem <a class=\"rhm-ref\" data-ref=\"thm:twistedhecke\" href=\"/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#thm-twistedhecke\" title=\"Theorem 4.15: Elementary divisors of the twisted Hecke operator\">4.15</a>). Section <a class=\"rhm-ref\" data-ref=\"sec:curve\" href=\"/riemann-hypothesis/reader/5-cm-curves-katz-divisibility-tight-frames-and-schur-jets\" title=\"CM curves, Katz divisibility, tight frames, and Schur jets\">5</a> builds CM elliptic theta\nproducts, Katz divisibility, and Schur-jet valuations at non-split primes\n(Theorem <a class=\"rhm-ref\" data-ref=\"thm:schurjet\" href=\"/riemann-hypothesis/reader/5-4-non-split-prime-weights-and-schur-jet-divisibility#thm-schurjet\" title=\"Theorem 5.13: Schur-jet divisibility at non-split primes\">5.13</a>). Section <a class=\"rhm-ref\" data-ref=\"sec:seesaw\" href=\"/riemann-hypothesis/reader/6-seesaw-identity-admissible-combinations-and-unfolding\" title=\"Seesaw identity, admissible combinations, and unfolding\">6</a> proves the global seesaw identity\n<rh-m>\\iota_\\vartheta(\\sP(c\\varphi))=B_\\vartheta^\\Psi\\varphi</rh-m> (Theorem <a class=\"rhm-ref\" data-ref=\"thm:seesaw\" href=\"/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#thm-seesaw\" title=\"Theorem 6.27: Seesaw identity for the chain of theta lifts\">6.27</a>) rewriting\nindefinite lifts as definite chains, and Section <a class=\"rhm-ref\" data-ref=\"sec:columns\" href=\"/riemann-hypothesis/reader/7-chain-valuations-local-divisibility-and-proof-of-theorem-a\" title=\"Chain valuations, local divisibility, and proof of Theorem A\">7</a> combines these tools into the\nlocal divisibility theorem (Theorem <a class=\"rhm-ref\" data-ref=\"thm:localdiv\" href=\"/riemann-hypothesis/reader/7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds#thm-localdiv\" title=\"Theorem 7.11: Local divisibility of B_ϑ^Ψ at every prime\">7.11</a>) and archimedean norm bounds to conclude\nTheorem <a class=\"rhm-ref\" data-ref=\"thm:A\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A\" title=\"Theorem 7.15: Theorem A: short forms\">7.15</a>.",
+   "closer": "Part II has proved Theorem <a class=\"rhm-ref\" data-ref=\"thm:A\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A\" title=\"Theorem 7.15: Theorem A: short forms\">7.15</a> (§<a class=\"rhm-ref\" data-ref=\"sub:thmA\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a\" title=\"Proof of Theorem A\">7.5</a>), producing the rational\nscaling <rh-m>q\\in\\Q_{&gt;0}</rh-m> and maps <rh-m>B_s=qP_s</rh-m> (<rh-m>s\\in\\sG</rh-m>) whose images on a spanning set <rh-m>S</rh-m> of\nintegral ramified columns have untwisted squared norm <rh-m>\\le\\exp(h_{\\mathrm{main}}-m\\,\\mathrm{rem}+\\cB\\log b)</rh-m>,\nwhile any finite family drawn from <rh-m>\\bigcup_{s\\in t}B_s(\\mathcal{C}_{\\mathrm{ram}}^{\\mathrm{int}})</rh-m> has\nbounded index <rh-m>\\mathrm{idx}(y)\\le|t|\\dim_\\C(\\mathcal{C})\\,\\cB</rh-m>. The seesaw identity\n(Theorem <a class=\"rhm-ref\" data-ref=\"thm:seesaw\" href=\"/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#thm-seesaw\" title=\"Theorem 6.27: Seesaw identity for the chain of theta lifts\">6.27</a>) also feeds Theorem <a class=\"rhm-ref\" data-ref=\"thm:B\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B\" title=\"Theorem 10.39: Theorem B: enough forms\">10.39</a> (Part III); the Schur-jet and\nFrobenius-packing tools of §<a class=\"rhm-ref\" data-ref=\"sec:curve\" href=\"/riemann-hypothesis/reader/5-cm-curves-katz-divisibility-tight-frames-and-schur-jets\" title=\"CM curves, Katz divisibility, tight frames, and Schur jets\">5</a> and the set-up of §<a class=\"rhm-ref\" data-ref=\"sec:seesaw\" href=\"/riemann-hypothesis/reader/6-seesaw-identity-admissible-combinations-and-unfolding\" title=\"Seesaw identity, admissible combinations, and unfolding\">6</a> also feed Part IV.\nPart III (§§<a class=\"rhm-ref\" data-ref=\"sec:ds\" href=\"/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence\" title=\"Discrete series coefficients, Laplace’s method, and Bessel existence\">8</a>–<a class=\"rhm-ref\" data-ref=\"sec:filling\" href=\"/riemann-hypothesis/reader/10-global-sieve-poincar-series-moments-and-proof-of-theorem-b\" title=\"Global sieve, Poincaré series, moments, and proof of Theorem B\">10</a>)\nnext proves Theorem <a class=\"rhm-ref\" data-ref=\"thm:B\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B\" title=\"Theorem 10.39: Theorem B: enough forms\">10.39</a>, showing that relatively few translates <rh-m>B_s</rh-m> already span almost\nthe whole row space <rh-m>\\mathcal{M}_{\\mathrm{row}}(D)</rh-m>."
+  },
+  {
+   "id": "Part III",
+   "title": "Pillar B: enough forms",
+   "openerTitle": "Part III: Pillar B — Enough Forms (§§<a class=\"rhm-ref\" data-ref=\"sec:ds\" href=\"/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence\" title=\"Discrete series coefficients, Laplace’s method, and Bessel existence\">8</a>–<a class=\"rhm-ref\" data-ref=\"sec:filling\" href=\"/riemann-hypothesis/reader/10-global-sieve-poincar-series-moments-and-proof-of-theorem-b\" title=\"Global sieve, Poincaré series, moments, and proof of Theorem B\">10</a>)",
+   "opener": "This Part proves Theorem <a class=\"rhm-ref\" data-ref=\"thm:B\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B\" title=\"Theorem 10.39: Theorem B: enough forms\">10.39</a> (§<a class=\"rhm-ref\" data-ref=\"sub:fill-thmB\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b\" title=\"Moments, row dimension, the Filling Theorem, and proof of Theorem B\">10.13</a>): the row space\n<rh-m>\\mathcal{M}_{\\mathrm{row}}(D)</rh-m> has positive dimension <rh-m>d_R&gt;0</rh-m>, and a modest subset <rh-m>t\\subset\\sG</rh-m>\nyields projected Poincaré images spanning at least <rh-m>(1-4/b^2)d_R</rh-m> dimensions.\nSection <a class=\"rhm-ref\" data-ref=\"sec:ds\" href=\"/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence\" title=\"Discrete series coefficients, Laplace’s method, and Bessel existence\">8</a> derives explicit Gaussian approximations of Flensted–Jensen discrete-series\ncoefficients, a Laplace-method lower bound (Theorem <a class=\"rhm-ref\" data-ref=\"thm:ds-laplace\" href=\"/riemann-hypothesis/reader/8-3-two-factor-settings-and-laplace-s-method#thm-ds-laplace\" title=\"Theorem 8.4: Laplace’s method\">8.4</a>), and peaked Bessel\nfunctions (Theorem <a class=\"rhm-ref\" data-ref=\"thm:ds-bessel\" href=\"/riemann-hypothesis/reader/8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions#thm-ds-bessel\" title=\"Theorem 8.9: Existence of peaked Bessel functions\">8.9</a>). Section <a class=\"rhm-ref\" data-ref=\"sec:rp\" href=\"/riemann-hypothesis/reader/9-real-place-geometry-sobolev-cells-local-theorem-and-volume-kernels\" title=\"Real-place geometry, Sobolev cells, local theorem, and volume kernels\">9</a> converts these into real-place band\nlimits and energy bounds (Theorem <a class=\"rhm-ref\" data-ref=\"thm:rp-band\" href=\"/riemann-hypothesis/reader/9-5-complex-place-specialisation-shell-summation-and-band-limits#thm-rp-band\" title=\"Theorem 9.17: Band limits and energy bound\">9.17</a>). Section <a class=\"rhm-ref\" data-ref=\"sec:filling\" href=\"/riemann-hypothesis/reader/10-global-sieve-poincar-series-moments-and-proof-of-theorem-b\" title=\"Global sieve, Poincaré series, moments, and proof of Theorem B\">10</a> combines the\nreal-place estimates with a global one-sided Poisson sieve (Theorem <a class=\"rhm-ref\" data-ref=\"thm:fill-sieve\" href=\"/riemann-hypothesis/reader/10-9-adelic-one-sided-poisson-sieve#thm-fill-sieve\" title=\"Theorem 10.27: Iterated one-sided Poisson summation and global sieve\">10.27</a>) and the\nPoincaré-series dictionary (Theorem <a class=\"rhm-ref\" data-ref=\"thm:fill-poinc\" href=\"/riemann-hypothesis/reader/10-7-poincar-series-unfolding-and-column-coordinates#thm-fill-poinc\" title=\"Theorem 10.22: Poincaré series, unfolding, Petersson inner product, and column coordinates\">10.22</a>) to establish the Filling Theorem\n(Theorem <a class=\"rhm-ref\" data-ref=\"thm:fill-main\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-fill-main\" title=\"Theorem 10.38: Abstract filling theorem, row dimension, and Filling Theorem for D\">10.38</a>) and deduce Theorem <a class=\"rhm-ref\" data-ref=\"thm:B\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B\" title=\"Theorem 10.39: Theorem B: enough forms\">10.39</a> via Lemma <a class=\"rhm-ref\" data-ref=\"lem:few\" href=\"/riemann-hypothesis/reader/1-3-linear-algebraic-covering-and-the-one-determinant-height-bound#lem-few\" title=\"Lemma 1.6: Few translates\">1.6</a>.",
+   "closer": "Part III has established <rh-m>d_R&gt;0</rh-m>, the <rh-m>b^{-2}</rh-m>-spreading of the projected Poincaré\nmaps (Theorem <a class=\"rhm-ref\" data-ref=\"thm:fill-main\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-fill-main\" title=\"Theorem 10.38: Abstract filling theorem, row dimension, and Filling Theorem for D\">10.38</a>), and Theorem <a class=\"rhm-ref\" data-ref=\"thm:B\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b#thm-B\" title=\"Theorem 10.39: Theorem B: enough forms\">10.39</a> (§<a class=\"rhm-ref\" data-ref=\"sub:fill-thmB\" href=\"/riemann-hypothesis/reader/10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b\" title=\"Moments, row dimension, the Filling Theorem, and proof of Theorem B\">10.13</a>). Together\nwith Theorem <a class=\"rhm-ref\" data-ref=\"thm:A\" href=\"/riemann-hypothesis/reader/7-5-proof-of-theorem-a#thm-A\" title=\"Theorem 7.15: Theorem A: short forms\">7.15</a>, this supplies the spanning family of short, low-index rows entered into\nTheorem <a class=\"rhm-ref\" data-ref=\"thm:star\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-star\" title=\"Theorem 1.10: Main inequality (⋆)\">1.10</a>; the discrete-series bounds of §<a class=\"rhm-ref\" data-ref=\"sec:ds\" href=\"/riemann-hypothesis/reader/8-discrete-series-coefficients-laplace-s-method-and-bessel-existence\" title=\"Discrete series coefficients, Laplace’s method, and Bessel existence\">8</a>\nalso support the archimedean analysis of Part IV. Part IV (§§<a class=\"rhm-ref\" data-ref=\"sec:exchange1\" href=\"/riemann-hypothesis/reader/11-the-exchange-theorem-good-idempotents-auxiliary-pairs-and-siegel-weil\" title=\"The exchange theorem, good idempotents, auxiliary pairs, and Siegel–Weil vanishing\">11</a>–<a class=\"rhm-ref\" data-ref=\"sec:rows\" href=\"/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio\" title=\"Comparison forms, separation, Hecke-value heights, and lift-volume ratios\">15</a>)\nnow discharges all four structural inputs to Theorem <a class=\"rhm-ref\" data-ref=\"thm:C\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C\" title=\"Theorem 1.9: Theorem C: integral forms are long\">1.9</a>."
+  },
+  {
+   "id": "Part IV",
+   "title": "Pillar C: integral forms are long",
+   "openerTitle": "Part IV: Pillar C — Integral Forms Are Long (§§<a class=\"rhm-ref\" data-ref=\"sec:exchange1\" href=\"/riemann-hypothesis/reader/11-the-exchange-theorem-good-idempotents-auxiliary-pairs-and-siegel-weil\" title=\"The exchange theorem, good idempotents, auxiliary pairs, and Siegel–Weil vanishing\">11</a>–<a class=\"rhm-ref\" data-ref=\"sec:rows\" href=\"/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio\" title=\"Comparison forms, separation, Hecke-value heights, and lift-volume ratios\">15</a>)",
+   "opener": "This Part discharges the four structural inputs used in §<a class=\"rhm-ref\" data-ref=\"sub:deduction\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh\" title=\"Proof of Theorem C and deduction of GRH\">1.4</a> to prove\nTheorem <a class=\"rhm-ref\" data-ref=\"thm:C\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C\" title=\"Theorem 1.9: Theorem C: integral forms are long\">1.9</a> (Propositions <a class=\"rhm-ref\" data-ref=\"prop:crude\" href=\"/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude\" title=\"Proposition 12.15: Crude rows\">12.15</a>, <a class=\"rhm-ref\" data-ref=\"prop:rowvol\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-rowvol\" title=\"Proposition 14.39: Volume factorisation\">14.39</a>, <a class=\"rhm-ref\" data-ref=\"prop:fit\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-fit\" title=\"Proposition 14.40: Existence of fit twists\">14.40</a>,\nand <a class=\"rhm-ref\" data-ref=\"prop:liftvol\" href=\"/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol\" title=\"Proposition 15.17: Lift-volume height ratios\">15.17</a>), together with the good central idempotent <rh-m>e_0</rh-m> and dimension transfer\nProposition <a class=\"rhm-ref\" data-ref=\"prop:gridfwd\" href=\"/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#prop-gridfwd\" title=\"Proposition 12.20: Good-form dimension transfer\">12.20</a> invoked in Parts II–III. Sections <a class=\"rhm-ref\" data-ref=\"sec:exchange1\" href=\"/riemann-hypothesis/reader/11-the-exchange-theorem-good-idempotents-auxiliary-pairs-and-siegel-weil\" title=\"The exchange theorem, good idempotents, auxiliary pairs, and Siegel–Weil vanishing\">11</a>–<a class=\"rhm-ref\" data-ref=\"sec:exchange2\" href=\"/riemann-hypothesis/reader/12-squares-row-ladders-crude-rows-label-rigidity-and-good-form-transfer\" title=\"Squares, row ladders, crude rows, label rigidity, and good-form transfer\">12</a>\nprove the Exchange Theorem (Theorem <a class=\"rhm-ref\" data-ref=\"thm:exchange\" href=\"/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor#thm-exchange\" title=\"Theorem 11.14: Exchange Theorem for theta integrals of complementary rank\">11.14</a>), its one-square and grid-triangle forms\n(Theorems <a class=\"rhm-ref\" data-ref=\"thm:one-square\" href=\"/riemann-hypothesis/reader/12-3-the-one-square-exchange-law-and-cost-in-squares#thm-one-square\" title=\"Theorem 12.7: One-square exchange law\">12.7</a> and <a class=\"rhm-ref\" data-ref=\"thm:tri-chains\" href=\"/riemann-hypothesis/reader/12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms#thm-tri-chains\" title=\"Theorem 12.11: Grid triangles and injectivity/norms of ι_ϑ\">12.11</a>), first-column periods\n(Proposition <a class=\"rhm-ref\" data-ref=\"prop:firstcol-reached\" href=\"/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-firstcol-reached\" title=\"Proposition 12.13: First-column tidy periods, end-period bounds, and reaching all rows\">12.13</a>), crude rows (Proposition <a class=\"rhm-ref\" data-ref=\"prop:crude\" href=\"/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude\" title=\"Proposition 12.15: Crude rows\">12.15</a>), Galois\nlabel rigidity (Theorem <a class=\"rhm-ref\" data-ref=\"thm:label-rigidity\" href=\"/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#thm-label-rigidity\" title=\"Theorem 12.18: Galois label uniqueness and rigidity on W_j and Y_0; former specialist-list item SP-2, closed\">12.18</a>), and dimension transfer\n(Proposition <a class=\"rhm-ref\" data-ref=\"prop:gridfwd\" href=\"/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#prop-gridfwd\" title=\"Proposition 12.20: Good-form dimension transfer\">12.20</a>). Section <a class=\"rhm-ref\" data-ref=\"sec:lift\" href=\"/riemann-hypothesis/reader/13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters\" title=\"p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters\">13</a> establishes <rh-m>p</rh-m>-adic Hodge\nexponent lattices and Breuil–Kisin frame bounds (Theorem <a class=\"rhm-ref\" data-ref=\"thm:lift-main\" href=\"/riemann-hypothesis/reader/13-5-few-low-jumps-tame-charts-sparse-thick-letters-and-the-main-exponen#thm-lift-main\" title=\"Theorem 13.18: Few low jumps and ramification-independent tame-type exponent\">13.18</a>).\nSection <a class=\"rhm-ref\" data-ref=\"sec:selmer\" href=\"/riemann-hypothesis/reader/14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists\" title=\"Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists\">14</a> applies Taylor–Wiles patching, Ribet congruences, and crystalline Selmer\nbounds (Theorem <a class=\"rhm-ref\" data-ref=\"thm:selmer-twistrows\" href=\"/riemann-hypothesis/reader/14-11-denominator-bounds-without-the-even-part-twist-independent-rows-an#thm-selmer-twistrows\" title=\"Theorem 14.37: Simultaneous short-Selmer m-fold twist\">14.37</a>) to prove row-volume factorisation\n(Proposition <a class=\"rhm-ref\" data-ref=\"prop:rowvol\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-rowvol\" title=\"Proposition 14.39: Volume factorisation\">14.39</a>) and existence of fit twists (Proposition <a class=\"rhm-ref\" data-ref=\"prop:fit\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-fit\" title=\"Proposition 14.40: Existence of fit twists\">14.40</a>).\nSection <a class=\"rhm-ref\" data-ref=\"sec:rows\" href=\"/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio\" title=\"Comparison forms, separation, Hecke-value heights, and lift-volume ratios\">15</a> builds comparison forms (Theorem <a class=\"rhm-ref\" data-ref=\"thm:rows-comp\" href=\"/riemann-hypothesis/reader/15-5-comparison-forms-and-hecke-value-height-bounds#thm-rows-comp\" title=\"Theorem 15.11: Comparison forms\">15.11</a>) and proves the\nlift-volume ratio bound (Proposition <a class=\"rhm-ref\" data-ref=\"prop:liftvol\" href=\"/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol\" title=\"Proposition 15.17: Lift-volume height ratios\">15.17</a>).",
+   "closer": "Part IV has discharged all four structural inputs to Theorem <a class=\"rhm-ref\" data-ref=\"thm:C\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C\" title=\"Theorem 1.9: Theorem C: integral forms are long\">1.9</a>\n(Propositions <a class=\"rhm-ref\" data-ref=\"prop:crude\" href=\"/riemann-hypothesis/reader/12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit#prop-crude\" title=\"Proposition 12.15: Crude rows\">12.15</a>, <a class=\"rhm-ref\" data-ref=\"prop:rowvol\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-rowvol\" title=\"Proposition 14.39: Volume factorisation\">14.39</a>, <a class=\"rhm-ref\" data-ref=\"prop:fit\" href=\"/riemann-hypothesis/reader/14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro#prop-fit\" title=\"Proposition 14.40: Existence of fit twists\">14.40</a>, and <a class=\"rhm-ref\" data-ref=\"prop:liftvol\" href=\"/riemann-hypothesis/reader/15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17#prop-liftvol\" title=\"Proposition 15.17: Lift-volume height ratios\">15.17</a>) as well\nas Proposition <a class=\"rhm-ref\" data-ref=\"prop:gridfwd\" href=\"/riemann-hypothesis/reader/12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi#prop-gridfwd\" title=\"Proposition 12.20: Good-form dimension transfer\">12.20</a>, completing the proof of Theorem <a class=\"rhm-ref\" data-ref=\"thm:C\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-C\" title=\"Theorem 1.9: Theorem C: integral forms are long\">1.9</a>,\nTheorem <a class=\"rhm-ref\" data-ref=\"thm:star\" href=\"/riemann-hypothesis/reader/1-4-proof-of-theorem-c-and-deduction-of-grh#thm-star\" title=\"Theorem 1.10: Main inequality (⋆)\">1.10</a>, Theorem <a class=\"rhm-ref\" data-ref=\"thm:grh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#thm-grh\" title=\"Theorem 1.1: GRH, half-plane form\">1.1</a>, and Corollary <a class=\"rhm-ref\" data-ref=\"cor:rh\" href=\"/riemann-hypothesis/reader/1-1-main-theorems-and-architecture#cor-rh\" title=\"Corollary 1.2: Critical line for Dirichlet L-functions and ζ\">1.2</a> modulo the library\ninputs. Appendices <a class=\"rhm-ref\" data-ref=\"app:citations\" href=\"/riemann-hypothesis/reader/a-verified-literature-citations-and-convention-bridges\" title=\"Verified literature citations and convention bridges\">A</a> and <a class=\"rhm-ref\" data-ref=\"app:libinputs\" href=\"/riemann-hypothesis/reader/b-library-inputs-register-and-auxiliary-proofs\" title=\"Library inputs register and auxiliary proofs\">B</a> below provide all external\nliterature citations, convention bridges, the 177-row Library Inputs Register\n(§<a class=\"rhm-ref\" data-ref=\"appB:lookup\" href=\"/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6\" title=\"Per-fact library inputs register (B1.1)–(B46.6)\">B.1</a>), and complete proofs of every custom and explicit-constant result."
+  },
+  {
+   "id": "Appendices",
+   "title": "Literature and library inputs",
+   "openerTitle": "",
+   "opener": "",
+   "closer": ""
+  },
+  {
+   "id": "Back matter",
+   "title": "Notation and acknowledgements",
+   "openerTitle": "",
+   "opener": "",
+   "closer": ""
+  }
+ ],
+ "chapters": [
+  {
+   "slug": "the-proof-at-a-glance",
+   "key": "the-proof-at-a-glance",
+   "number": "",
+   "level": 1,
+   "parent": null,
+   "unnumbered": true,
+   "title": "The proof at a glance",
+   "titleHtml": "The proof at a glance",
+   "part": "Front matter",
+   "appendix": false,
+   "page": 4,
+   "labels": [
+    "sec:glance"
+   ],
+   "statements": [],
+   "words": 0,
+   "sourceFile": "sec00_overview.tex",
+   "sourceLine": 7,
+   "pageEnd": 4
+  },
+  {
+   "slug": "the-proof-in-one-page",
+   "key": "the-proof-at-a-glance/the-proof-in-one-page",
+   "number": "",
+   "level": 2,
+   "parent": "the-proof-at-a-glance",
+   "unnumbered": true,
+   "title": "The proof in one page",
+   "titleHtml": "The proof in one page",
+   "part": "Front matter",
+   "appendix": false,
+   "page": 4,
+   "labels": [
+    "sub:onepage"
+   ],
+   "statements": [],
+   "words": 717,
+   "sourceFile": "sec00_overview.tex",
+   "sourceLine": 10,
+   "pageEnd": 5
+  },
+  {
+   "slug": "how-to-read-this-paper",
+   "key": "the-proof-at-a-glance/how-to-read-this-paper",
+   "number": "",
+   "level": 2,
+   "parent": "the-proof-at-a-glance",
+   "unnumbered": true,
+   "title": "How to read this paper",
+   "titleHtml": "How to read this paper",
+   "part": "Front matter",
+   "appendix": false,
+   "page": 5,
+   "labels": [
+    "sub:howtoread"
+   ],
+   "statements": [],
+   "words": 223,
+   "sourceFile": "sec00_overview.tex",
+   "sourceLine": 58,
+   "pageEnd": 5
+  },
+  {
+   "slug": "the-proof-in-five-pages",
+   "key": "the-proof-at-a-glance/the-proof-in-five-pages",
+   "number": "",
+   "level": 2,
+   "parent": "the-proof-at-a-glance",
+   "unnumbered": true,
+   "title": "The proof in five pages",
+   "titleHtml": "The proof in five pages",
+   "part": "Front matter",
+   "appendix": false,
+   "page": 5,
+   "labels": [
+    "sub:fivepage"
+   ],
+   "statements": [],
+   "words": 1510,
+   "sourceFile": "sec00_overview.tex",
+   "sourceLine": 81,
+   "pageEnd": 8
+  },
+  {
+   "slug": "global-conventions-at-a-glance",
+   "key": "the-proof-at-a-glance/global-conventions-at-a-glance",
+   "number": "",
+   "level": 2,
+   "parent": "the-proof-at-a-glance",
+   "unnumbered": true,
+   "title": "Global conventions at a glance",
+   "titleHtml": "Global conventions at a glance",
+   "part": "Front matter",
+   "appendix": false,
+   "page": 8,
+   "labels": [
+    "sub:conventions-glance"
+   ],
+   "statements": [],
+   "words": 359,
+   "sourceFile": "sec00_overview.tex",
+   "sourceLine": 223,
+   "pageEnd": 9
+  },
+  {
+   "slug": "relation-to-other-work",
+   "key": "the-proof-at-a-glance/relation-to-other-work",
+   "number": "",
+   "level": 2,
+   "parent": "the-proof-at-a-glance",
+   "unnumbered": true,
+   "title": "Relation to other work",
+   "titleHtml": "Relation to other work",
+   "part": "Front matter",
+   "appendix": false,
+   "page": 9,
+   "labels": [
+    "sub:relation"
+   ],
+   "statements": [],
+   "words": 1023,
+   "sourceFile": "sec00_overview.tex",
+   "sourceLine": 265,
+   "pageEnd": 10
+  },
+  {
+   "slug": "1-main-results-architecture-and-proof-of-grh-and-rh",
+   "key": "1",
+   "number": "1",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Main results, architecture, and proof of GRH and RH",
+   "titleHtml": "Main results, architecture, and proof of GRH and RH",
+   "part": "Part I",
+   "appendix": false,
+   "page": 10,
+   "labels": [
+    "sec:spine"
+   ],
+   "statements": [],
+   "words": 192,
+   "sourceFile": "sec01_spine.tex",
+   "sourceLine": 1,
+   "pageEnd": 10
+  },
+  {
+   "slug": "1-1-main-theorems-and-architecture",
+   "key": "1.1",
+   "number": "1.1",
+   "level": 2,
+   "parent": "1",
+   "unnumbered": false,
+   "title": "Main theorems and architecture",
+   "titleHtml": "Main theorems and architecture",
+   "part": "Part I",
+   "appendix": false,
+   "page": 10,
+   "labels": [
+    "sub:main"
+   ],
+   "statements": [
+    {
+     "label": "thm:grh",
+     "kind": "Theorem",
+     "number": "1.1",
+     "title": "GRH, half-plane form"
+    },
+    {
+     "label": "cor:rh",
+     "kind": "Corollary",
+     "number": "1.2",
+     "title": "Critical line for Dirichlet L-functions and ζ"
+    }
+   ],
+   "words": 552,
+   "sourceFile": "sec01_spine.tex",
+   "sourceLine": 9,
+   "pageEnd": 11
+  },
+  {
+   "slug": "1-2-conventions-heights-and-the-product-formula",
+   "key": "1.2",
+   "number": "1.2",
+   "level": 2,
+   "parent": "1",
+   "unnumbered": false,
+   "title": "Conventions, heights, and the product formula",
+   "titleHtml": "Conventions, heights, and the product formula",
+   "part": "Part I",
+   "appendix": false,
+   "page": 11,
+   "labels": [
+    "sub:heights"
+   ],
+   "statements": [
+    {
+     "label": "def:height",
+     "kind": "Definition",
+     "number": "1.3",
+     "title": "Height of a family"
+    },
+    {
+     "label": "prop:height",
+     "kind": "Proposition",
+     "number": "1.4",
+     "title": "Height calculus and product formula"
+    }
+   ],
+   "words": 457,
+   "sourceFile": "sec01_spine.tex",
+   "sourceLine": 74,
+   "pageEnd": 12
+  },
+  {
+   "slug": "1-3-linear-algebraic-covering-and-the-one-determinant-height-bound",
+   "key": "1.3",
+   "number": "1.3",
+   "level": 2,
+   "parent": "1",
+   "unnumbered": false,
+   "title": "Linear-algebraic covering and the one-determinant height bound",
+   "titleHtml": "Linear-algebraic covering and the one-determinant height bound",
+   "part": "Part I",
+   "appendix": false,
+   "page": 12,
+   "labels": [
+    "sub:onedet"
+   ],
+   "statements": [
+    {
+     "label": "lem:hsvar",
+     "kind": "Lemma",
+     "number": "1.5",
+     "title": "Positive-type avoidance and Hilbert–Schmidt variance"
+    },
+    {
+     "label": "lem:few",
+     "kind": "Lemma",
+     "number": "1.6",
+     "title": "Few translates"
+    },
+    {
+     "label": "lem:onedet",
+     "kind": "Lemma",
+     "number": "1.7",
+     "title": "One determinant"
+    }
+   ],
+   "words": 793,
+   "sourceFile": "sec01_spine.tex",
+   "sourceLine": 130,
+   "pageEnd": 13
+  },
+  {
+   "slug": "1-4-proof-of-theorem-c-and-deduction-of-grh",
+   "key": "1.4",
+   "number": "1.4",
+   "level": 2,
+   "parent": "1",
+   "unnumbered": false,
+   "title": "Proof of Theorem C and deduction of GRH",
+   "titleHtml": "Proof of Theorem C and deduction of GRH",
+   "part": "Part I",
+   "appendix": false,
+   "page": 13,
+   "labels": [
+    "sub:deduction"
+   ],
+   "statements": [
+    {
+     "label": "def:indexle",
+     "kind": "Definition",
+     "number": "1.8",
+     "title": "Index of a family of rows"
+    },
+    {
+     "label": "thm:C",
+     "kind": "Theorem",
+     "number": "1.9",
+     "title": "Theorem C: integral forms are long"
+    },
+    {
+     "label": "thm:star",
+     "kind": "Theorem",
+     "number": "1.10",
+     "title": "Main inequality (⋆)"
+    }
+   ],
+   "words": 1322,
+   "sourceFile": "sec01_spine.tex",
+   "sourceLine": 251,
+   "pageEnd": 15
+  },
+  {
+   "slug": "2-parameters-cyclotomic-cm-fields-admissible-data-and-existence",
+   "key": "2",
+   "number": "2",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Parameters, cyclotomic CM fields, admissible data, and existence",
+   "titleHtml": "Parameters, cyclotomic CM fields, admissible data, and existence",
+   "part": "Part I",
+   "appendix": false,
+   "page": 15,
+   "labels": [
+    "sec:data"
+   ],
+   "statements": [],
+   "words": 37,
+   "sourceFile": "sec02_data_scales.tex",
+   "sourceLine": 1,
+   "pageEnd": 15
+  },
+  {
+   "slug": "2-1-parameters-fields-different-and-weil-data",
+   "key": "2.1",
+   "number": "2.1",
+   "level": 2,
+   "parent": "2",
+   "unnumbered": false,
+   "title": "Parameters, fields, different, and Weil data",
+   "titleHtml": "Parameters, fields, different, and Weil data",
+   "part": "Part I",
+   "appendix": false,
+   "page": 15,
+   "labels": [
+    "sub:fields"
+   ],
+   "statements": [
+    {
+     "label": "def:param",
+     "kind": "Definition",
+     "number": "2.1",
+     "title": "Parameters and fields"
+    },
+    {
+     "label": "prop:fields",
+     "kind": "Proposition",
+     "number": "2.2",
+     "title": "Field arithmetic, different, and Weil data"
+    }
+   ],
+   "words": 913,
+   "sourceFile": "sec02_data_scales.tex",
+   "sourceLine": 7,
+   "pageEnd": 17
+  },
+  {
+   "slug": "master-table-of-parameters-and-scales",
+   "key": "2/master-table-of-parameters-and-scales",
+   "number": "",
+   "level": 2,
+   "parent": "2",
+   "unnumbered": true,
+   "title": "Master table of parameters and scales",
+   "titleHtml": "Master table of parameters and scales",
+   "part": "Part I",
+   "appendix": false,
+   "page": 17,
+   "labels": [
+    "sub:param-table"
+   ],
+   "statements": [],
+   "words": 732,
+   "sourceFile": "sec02_data_scales.tex",
+   "sourceLine": 125,
+   "pageEnd": 18
+  },
+  {
+   "slug": "2-2-admissible-data-scale-hierarchy-and-chosen-places",
+   "key": "2.2",
+   "number": "2.2",
+   "level": 2,
+   "parent": "2",
+   "unnumbered": false,
+   "title": "Admissible data, scale hierarchy, and chosen places",
+   "titleHtml": "Admissible data, scale hierarchy, and chosen places",
+   "part": "Part I",
+   "appendix": false,
+   "page": 18,
+   "labels": [
+    "sub:scales"
+   ],
+   "statements": [
+    {
+     "label": "def:data",
+     "kind": "Definition",
+     "number": "2.3",
+     "title": "Admissible data"
+    },
+    {
+     "label": "prop:chosen",
+     "kind": "Proposition",
+     "number": "2.4",
+     "title": "Chosen levels and trivial stabilisers"
+    }
+   ],
+   "words": 1054,
+   "sourceFile": "sec02_data_scales.tex",
+   "sourceLine": 176,
+   "pageEnd": 19
+  },
+  {
+   "slug": "2-3-existence-of-admissible-data",
+   "key": "2.3",
+   "number": "2.3",
+   "level": 2,
+   "parent": "2",
+   "unnumbered": false,
+   "title": "Existence of admissible data",
+   "titleHtml": "Existence of admissible data",
+   "part": "Part I",
+   "appendix": false,
+   "page": 19,
+   "labels": [
+    "sub:existdata"
+   ],
+   "statements": [
+    {
+     "label": "prop:existdata",
+     "kind": "Proposition",
+     "number": "2.5",
+     "title": "Existence of admissible data"
+    }
+   ],
+   "words": 765,
+   "sourceFile": "sec02_data_scales.tex",
+   "sourceLine": 311,
+   "pageEnd": 21
+  },
+  {
+   "slug": "3-weighted-non-split-prime-sums-and-the-one-sided-criterion",
+   "key": "3",
+   "number": "3",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Weighted non-split prime sums and the one-sided criterion",
+   "titleHtml": "Weighted non-split prime sums and the one-sided criterion",
+   "part": "Part I",
+   "appendix": false,
+   "page": 21,
+   "labels": [
+    "sec:endgame"
+   ],
+   "statements": [],
+   "words": 24,
+   "sourceFile": "sec03_endgame.tex",
+   "sourceLine": 1,
+   "pageEnd": 21
+  },
+  {
+   "slug": "3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms",
+   "key": "3.1",
+   "number": "3.1",
+   "level": 2,
+   "parent": "3",
+   "unnumbered": false,
+   "title": "Weighted non-split prime sums and polar Mellin transforms",
+   "titleHtml": "Weighted non-split prime sums and polar Mellin transforms",
+   "part": "Part I",
+   "appendix": false,
+   "page": 21,
+   "labels": [
+    "sub:primeerror"
+   ],
+   "statements": [
+    {
+     "label": "def:polar",
+     "kind": "Definition",
+     "number": "3.1",
+     "title": "Polar functions"
+    },
+    {
+     "label": "prop:polar",
+     "kind": "Proposition",
+     "number": "3.2",
+     "title": ""
+    }
+   ],
+   "words": 411,
+   "sourceFile": "sec03_endgame.tex",
+   "sourceLine": 6,
+   "pageEnd": 22
+  },
+  {
+   "slug": "3-2-long-window-bound-and-the-one-sided-criterion",
+   "key": "3.2",
+   "number": "3.2",
+   "level": 2,
+   "parent": "3",
+   "unnumbered": false,
+   "title": "Long-window bound and the one-sided criterion",
+   "titleHtml": "Long-window bound and the one-sided criterion",
+   "part": "Part I",
+   "appendix": false,
+   "page": 22,
+   "labels": [
+    "sub:window"
+   ],
+   "statements": [
+    {
+     "label": "prop:window",
+     "kind": "Proposition",
+     "number": "3.3",
+     "title": "A good second scale in every long window"
+    },
+    {
+     "label": "thm:onesided",
+     "kind": "Theorem",
+     "number": "3.4",
+     "title": "One-sided criterion"
+    }
+   ],
+   "words": 599,
+   "sourceFile": "sec03_endgame.tex",
+   "sourceLine": 74,
+   "pageEnd": 23
+  },
+  {
+   "slug": "3-3-exact-cancellations-for-admissible-data",
+   "key": "3.3",
+   "number": "3.3",
+   "level": 2,
+   "parent": "3",
+   "unnumbered": false,
+   "title": "Exact cancellations for admissible data",
+   "titleHtml": "Exact cancellations for admissible data",
+   "part": "Part I",
+   "appendix": false,
+   "page": 23,
+   "labels": [
+    "sub:cancel"
+   ],
+   "statements": [
+    {
+     "label": "prop:cancel",
+     "kind": "Proposition",
+     "number": "3.5",
+     "title": "Level cancellation, crude bound, and remainder identity"
+    }
+   ],
+   "words": 466,
+   "sourceFile": "sec03_endgame.tex",
+   "sourceLine": 142,
+   "pageEnd": 24
+  },
+  {
+   "slug": "4-twisted-hecke-operators-and-elementary-divisors",
+   "key": "4",
+   "number": "4",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Twisted Hecke operators and elementary divisors",
+   "titleHtml": "Twisted Hecke operators and elementary divisors",
+   "part": "Part II",
+   "appendix": false,
+   "page": 24,
+   "labels": [
+    "sec:twistedhecke"
+   ],
+   "statements": [],
+   "words": 183,
+   "sourceFile": "sec04_twistedhecke.tex",
+   "sourceLine": 1,
+   "pageEnd": 24
+  },
+  {
+   "slug": "4-1-submodule-index-and-twisting-data",
+   "key": "4.1",
+   "number": "4.1",
+   "level": 2,
+   "parent": "4",
+   "unnumbered": false,
+   "title": "Submodule index and twisting data",
+   "titleHtml": "Submodule index and twisting data",
+   "part": "Part II",
+   "appendix": false,
+   "page": 24,
+   "labels": [
+    "sub:twistingdata"
+   ],
+   "statements": [
+    {
+     "label": "def:indexdvd",
+     "kind": "Definition",
+     "number": "4.1",
+     "title": "Submodule index and operator type"
+    },
+    {
+     "label": "lem:indexcalc",
+     "kind": "Lemma",
+     "number": "4.2",
+     "title": "Index calculus and determinant criterion"
+    },
+    {
+     "label": "def:td",
+     "kind": "Definition",
+     "number": "4.3",
+     "title": "Twisting data and Frobenius action"
+    }
+   ],
+   "words": 837,
+   "sourceFile": "sec04_twistedhecke.tex",
+   "sourceLine": 9,
+   "pageEnd": 25
+  },
+  {
+   "slug": "4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products",
+   "key": "4.2",
+   "number": "4.2",
+   "level": 2,
+   "parent": "4",
+   "unnumbered": false,
+   "title": "Real filtrations, the root lemma, and Frobenius generic products",
+   "titleHtml": "Real filtrations, the root lemma, and Frobenius generic products",
+   "part": "Part II",
+   "appendix": false,
+   "page": 25,
+   "labels": [
+    "sub:rootfrob"
+   ],
+   "statements": [
+    {
+     "label": "lem:subststep",
+     "kind": "Lemma",
+     "number": "4.4",
+     "title": "Substitution and Stepanov’s count"
+    },
+    {
+     "label": "thm:root",
+     "kind": "Theorem",
+     "number": "4.5",
+     "title": "Root lemma"
+    },
+    {
+     "label": "prop:frob",
+     "kind": "Proposition",
+     "number": "4.6",
+     "title": "Frobenius generic products: equivariance, filtration, and divisibility"
+    }
+   ],
+   "words": 1199,
+   "sourceFile": "sec04_twistedhecke.tex",
+   "sourceLine": 124,
+   "pageEnd": 27
+  },
+  {
+   "slug": "4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds",
+   "key": "4.3",
+   "number": "4.3",
+   "level": 2,
+   "parent": "4",
+   "unnumbered": false,
+   "title": "Cyclic interlacing cone, deep-form cost, and mod-p dimension bounds",
+   "titleHtml": "Cyclic interlacing cone, deep-form cost, and mod-<rh-m>p</rh-m> dimension bounds",
+   "part": "Part II",
+   "appendix": false,
+   "page": 27,
+   "labels": [
+    "sub:counting"
+   ],
+   "statements": [
+    {
+     "label": "prop:cone",
+     "kind": "Proposition",
+     "number": "4.7",
+     "title": "Cyclic interlacing cone volume"
+    },
+    {
+     "label": "prop:deepcost",
+     "kind": "Proposition",
+     "number": "4.8",
+     "title": "Deep-form cost"
+    },
+    {
+     "label": "def:hs",
+     "kind": "Definition",
+     "number": "4.9",
+     "title": "Size conditions"
+    },
+    {
+     "label": "thm:counting",
+     "kind": "Theorem",
+     "number": "4.10",
+     "title": "Mod-p dimension bounds"
+    }
+   ],
+   "words": 1371,
+   "sourceFile": "sec04_twistedhecke.tex",
+   "sourceLine": 294,
+   "pageEnd": 29
+  },
+  {
+   "slug": "4-4-conjugation-invariant-means-on-generic-levi-matrices",
+   "key": "4.4",
+   "number": "4.4",
+   "level": 2,
+   "parent": "4",
+   "unnumbered": false,
+   "title": "Conjugation-invariant means on generic Levi matrices",
+   "titleHtml": "Conjugation-invariant means on generic Levi matrices",
+   "part": "Part II",
+   "appendix": false,
+   "page": 29,
+   "labels": [
+    "sub:means"
+   ],
+   "statements": [
+    {
+     "label": "lem:zariski",
+     "kind": "Lemma",
+     "number": "4.11",
+     "title": "Zariski density and invariant diagonal form"
+    },
+    {
+     "label": "prop:mean",
+     "kind": "Proposition",
+     "number": "4.12",
+     "title": "Conjugation-invariant means"
+    }
+   ],
+   "words": 654,
+   "sourceFile": "sec04_twistedhecke.tex",
+   "sourceLine": 494,
+   "pageEnd": 30
+  },
+  {
+   "slug": "4-5-approximate-projector-depth-factorisation-and-elementary-divisors",
+   "key": "4.5",
+   "number": "4.5",
+   "level": 2,
+   "parent": "4",
+   "unnumbered": false,
+   "title": "Approximate projector, depth factorisation, and elementary divisors",
+   "titleHtml": "Approximate projector, depth factorisation, and elementary divisors",
+   "part": "Part II",
+   "appendix": false,
+   "page": 30,
+   "labels": [
+    "sub:ed"
+   ],
+   "statements": [
+    {
+     "label": "lem:pairdepth",
+     "kind": "Lemma",
+     "number": "4.13",
+     "title": "Pairing lemma and depth factorisation"
+    },
+    {
+     "label": "prop:projector",
+     "kind": "Proposition",
+     "number": "4.14",
+     "title": "Approximate projector modulo w^c"
+    },
+    {
+     "label": "thm:twistedhecke",
+     "kind": "Theorem",
+     "number": "4.15",
+     "title": "Elementary divisors of the twisted Hecke operator"
+    }
+   ],
+   "words": 1543,
+   "sourceFile": "sec04_twistedhecke.tex",
+   "sourceLine": 581,
+   "pageEnd": 32
+  },
+  {
+   "slug": "5-cm-curves-katz-divisibility-tight-frames-and-schur-jets",
+   "key": "5",
+   "number": "5",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "CM curves, Katz divisibility, tight frames, and Schur jets",
+   "titleHtml": "CM curves, Katz divisibility, tight frames, and Schur jets",
+   "part": "Part II",
+   "appendix": false,
+   "page": 32,
+   "labels": [
+    "sec:curve"
+   ],
+   "statements": [],
+   "words": 145,
+   "sourceFile": "sec05_curve.tex",
+   "sourceLine": 1,
+   "pageEnd": 32
+  },
+  {
+   "slug": "5-1-periods-tight-frames-and-curve-theta-sections",
+   "key": "5.1",
+   "number": "5.1",
+   "level": 2,
+   "parent": "5",
+   "unnumbered": false,
+   "title": "Periods, tight frames, and curve theta sections",
+   "titleHtml": "Periods, tight frames, and curve theta sections",
+   "part": "Part II",
+   "appendix": false,
+   "page": 32,
+   "labels": [
+    "sub:tightframes"
+   ],
+   "statements": [
+    {
+     "label": "lem:periods",
+     "kind": "Lemma",
+     "number": "5.1",
+     "title": "Period moduli and p-adic norms"
+    },
+    {
+     "label": "def:tightframe",
+     "kind": "Definition",
+     "number": "5.2",
+     "title": "Tight frames"
+    },
+    {
+     "label": "prop:tightframe",
+     "kind": "Proposition",
+     "number": "5.3",
+     "title": "Tight frames with a p-adic unit vector"
+    },
+    {
+     "label": "prop:framesec",
+     "kind": "Proposition",
+     "number": "5.4",
+     "title": "Curve theta products in cW_f"
+    }
+   ],
+   "words": 1250,
+   "sourceFile": "sec05_curve.tex",
+   "sourceLine": 21,
+   "pageEnd": 34
+  },
+  {
+   "slug": "5-2-formal-parameters-theta-product-normal-form-and-katz-divisibility",
+   "key": "5.2",
+   "number": "5.2",
+   "level": 2,
+   "parent": "5",
+   "unnumbered": false,
+   "title": "Formal parameters, theta-product normal form, and Katz divisibility",
+   "titleHtml": "Formal parameters, theta-product normal form, and Katz divisibility",
+   "part": "Part II",
+   "appendix": false,
+   "page": 34,
+   "labels": [
+    "sub:formalparam"
+   ],
+   "statements": [
+    {
+     "label": "lem:jetint",
+     "kind": "Lemma",
+     "number": "5.5",
+     "title": "Integrality of torsion-theta jets"
+    },
+    {
+     "label": "prop:formalparam",
+     "kind": "Proposition",
+     "number": "5.6",
+     "title": "Good formal parameter and three-term normal form of logθ"
+    },
+    {
+     "label": "cor:katz",
+     "kind": "Corollary",
+     "number": "5.7",
+     "title": "Sharpness of Katz divisibility"
+    },
+    {
+     "label": "thm:thetanorm",
+     "kind": "Theorem",
+     "number": "5.8",
+     "title": "Normal form of theta products at non-split primes"
+    }
+   ],
+   "words": 1480,
+   "sourceFile": "sec05_curve.tex",
+   "sourceLine": 211,
+   "pageEnd": 37
+  },
+  {
+   "slug": "5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data",
+   "key": "5.3",
+   "number": "5.3",
+   "level": 2,
+   "parent": "5",
+   "unnumbered": false,
+   "title": "Galois conjugation of jets, integral vacuum, and standard data",
+   "titleHtml": "Galois conjugation of jets, integral vacuum, and standard data",
+   "part": "Part II",
+   "appendix": false,
+   "page": 37,
+   "labels": [
+    "sub:galoisjets"
+   ],
+   "statements": [
+    {
+     "label": "prop:conjgen",
+     "kind": "Proposition",
+     "number": "5.9",
+     "title": "Conjugate generator and global constant C_jet(P)"
+    },
+    {
+     "label": "prop:stddata",
+     "kind": "Proposition",
+     "number": "5.10",
+     "title": "Standard data, transfer from theta products, and kernel gauges"
+    },
+    {
+     "label": "thm:semilinear",
+     "kind": "Theorem",
+     "number": "5.11",
+     "title": "Semilinear Galois intertwining on cW_f"
+    }
+   ],
+   "words": 1875,
+   "sourceFile": "sec05_curve.tex",
+   "sourceLine": 413,
+   "pageEnd": 40
+  },
+  {
+   "slug": "5-4-non-split-prime-weights-and-schur-jet-divisibility",
+   "key": "5.4",
+   "number": "5.4",
+   "level": 2,
+   "parent": "5",
+   "unnumbered": false,
+   "title": "Non-split prime weights and Schur-jet divisibility",
+   "titleHtml": "Non-split prime weights and Schur-jet divisibility",
+   "part": "Part II",
+   "appendix": false,
+   "page": 40,
+   "labels": [
+    "sub:schurjet"
+   ],
+   "statements": [
+    {
+     "label": "lem:tiltframes",
+     "kind": "Lemma",
+     "number": "5.12",
+     "title": "Null-coupling tilting frames"
+    },
+    {
+     "label": "thm:schurjet",
+     "kind": "Theorem",
+     "number": "5.13",
+     "title": "Schur-jet divisibility at non-split primes"
+    }
+   ],
+   "words": 804,
+   "sourceFile": "sec05_curve.tex",
+   "sourceLine": 698,
+   "pageEnd": 41
+  },
+  {
+   "slug": "5-5-frobenius-packings-and-large-splits",
+   "key": "5.5",
+   "number": "5.5",
+   "level": 2,
+   "parent": "5",
+   "unnumbered": false,
+   "title": "Frobenius packings and large splits",
+   "titleHtml": "Frobenius packings and large splits",
+   "part": "Part II",
+   "appendix": false,
+   "page": 41,
+   "labels": [
+    "sub:depthpairs"
+   ],
+   "statements": [
+    {
+     "label": "prop:frobpack",
+     "kind": "Proposition",
+     "number": "5.14",
+     "title": "Existence of Frobenius packings"
+    },
+    {
+     "label": "prop:largesplit",
+     "kind": "Proposition",
+     "number": "5.15",
+     "title": "Large splits from Frobenius packings"
+    }
+   ],
+   "words": 714,
+   "sourceFile": "sec05_curve.tex",
+   "sourceLine": 822,
+   "pageEnd": 42
+  },
+  {
+   "slug": "6-seesaw-identity-admissible-combinations-and-unfolding",
+   "key": "6",
+   "number": "6",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Seesaw identity, admissible combinations, and unfolding",
+   "titleHtml": "Seesaw identity, admissible combinations, and unfolding",
+   "part": "Part II",
+   "appendix": false,
+   "page": 42,
+   "labels": [
+    "sec:seesaw"
+   ],
+   "statements": [],
+   "words": 227,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 1,
+   "pageEnd": 42
+  },
+  {
+   "slug": "6-1-notation-weil-representation-and-finite-multipliers",
+   "key": "6.1",
+   "number": "6.1",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Notation, Weil representation, and finite multipliers",
+   "titleHtml": "Notation, Weil representation, and finite multipliers",
+   "part": "Part II",
+   "appendix": false,
+   "page": 42,
+   "labels": [
+    "sub:ch6-notn"
+   ],
+   "statements": [
+    {
+     "label": "def:ch6-weil",
+     "kind": "Definition",
+     "number": "6.1",
+     "title": "Characters, Weil projections, named operators, vacuum data, and Δ_f"
+    },
+    {
+     "label": "prop:weil-basics",
+     "kind": "Proposition",
+     "number": "6.2",
+     "title": "Finite Weil multiplier, fixed-line uniqueness, and arrow-product laws"
+    }
+   ],
+   "words": 1145,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 27,
+   "pageEnd": 44
+  },
+  {
+   "slug": "6-2-admissible-combinations-away-integrality-and-fock-coefficient-decay",
+   "key": "6.2",
+   "number": "6.2",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Admissible combinations, away-integrality, and Fock coefficient decay",
+   "titleHtml": "Admissible combinations, away-integrality, and Fock coefficient decay",
+   "part": "Part II",
+   "appendix": false,
+   "page": 44,
+   "labels": [
+    "sub:admcomb"
+   ],
+   "statements": [
+    {
+     "label": "def:admcomb",
+     "kind": "Definition",
+     "number": "6.3",
+     "title": "Away-integrality, weighted translations, and admissible combinations"
+    },
+    {
+     "label": "lem:admcalc",
+     "kind": "Lemma",
+     "number": "6.4",
+     "title": "Admissible-combination calculus and moved vacua"
+    },
+    {
+     "label": "prop:fockdecay",
+     "kind": "Proposition",
+     "number": "6.5",
+     "title": "Degree-uniform decay of Fock Heisenberg coefficients"
+    }
+   ],
+   "words": 566,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 202,
+   "pageEnd": 45
+  },
+  {
+   "slug": "6-3-split-level-weil-operators-gauss-sum-sliding-and-joint-invariance",
+   "key": "6.3",
+   "number": "6.3",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Split-level Weil operators, Gauss-sum sliding, and joint invariance",
+   "titleHtml": "Split-level Weil operators, Gauss-sum sliding, and joint invariance",
+   "part": "Part II",
+   "appendix": false,
+   "page": 45,
+   "labels": [
+    "sub:splitlevel"
+   ],
+   "statements": [
+    {
+     "label": "prop:gausslide",
+     "kind": "Proposition",
+     "number": "6.6",
+     "title": "Mirabolic invariance and Gauss-sum sliding through a chain"
+    },
+    {
+     "label": "prop:jointinv",
+     "kind": "Proposition",
+     "number": "6.7",
+     "title": "Jointly invariant chains as plain class sums"
+    },
+    {
+     "label": "prop:split-schrod",
+     "kind": "Proposition",
+     "number": "6.8",
+     "title": "Split-place Schrödinger action (S1)–(S2)"
+    },
+    {
+     "label": "prop:tauname",
+     "kind": "Proposition",
+     "number": "6.9",
+     "title": "Rewriting τ_S,N as named operators at P"
+    }
+   ],
+   "words": 1689,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 286,
+   "pageEnd": 48
+  },
+  {
+   "slug": "6-4-two-edge-evaluation-admissible-constant-terms-and-double-lifts",
+   "key": "6.4",
+   "number": "6.4",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Two-edge evaluation, admissible constant terms, and double lifts",
+   "titleHtml": "Two-edge evaluation, admissible constant terms, and double lifts",
+   "part": "Part II",
+   "appendix": false,
+   "page": 48,
+   "labels": [
+    "sub:edgepair"
+   ],
+   "statements": [
+    {
+     "label": "lem:ztfin",
+     "kind": "Lemma",
+     "number": "6.10",
+     "title": "Support and vacuum law of z_D^f"
+    },
+    {
+     "label": "def:gradings-arrow",
+     "kind": "Definition",
+     "number": "6.11",
+     "title": "Gradings, string maps, shifts, constant terms, arrow pairs, and glued lattices"
+    },
+    {
+     "label": "lem:dl1-ct",
+     "kind": "Lemma",
+     "number": "6.12",
+     "title": "Shift identities and constant-term splitting"
+    },
+    {
+     "label": "lem:dl3-zt",
+     "kind": "Lemma",
+     "number": "6.13",
+     "title": "Parabolic determinant cocycle and equivariance of z_D_sp and ev_D"
+    },
+    {
+     "label": "prop:admeval",
+     "kind": "Proposition",
+     "number": "6.14",
+     "title": "Admissible evaluation for standard and arrow-pair maps"
+    },
+    {
+     "label": "prop:cosetcut",
+     "kind": "Proposition",
+     "number": "6.15",
+     "title": "Prime-power coset cuts and unfolded periods as finite sums"
+    },
+    {
+     "label": "lem:A0",
+     "kind": "Lemma",
+     "number": "6.15a",
+     "title": "Finite flip compatibility"
+    },
+    {
+     "label": "prop:A1",
+     "kind": "Proposition",
+     "number": "6.15b",
+     "title": "Definite Schur-coefficient span and single-arrow lift identity"
+    },
+    {
+     "label": "thm:doublelift",
+     "kind": "Theorem",
+     "number": "6.16",
+     "title": "Double lift and two-step unfolding identity"
+    }
+   ],
+   "words": 6968,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 544,
+   "pageEnd": 60
+  },
+  {
+   "slug": "6-5-adapted-lattice-bases-equal-lines-orbits-and-lattice-line-support",
+   "key": "6.5",
+   "number": "6.5",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Adapted lattice bases, equal-lines orbits, and lattice-line support",
+   "titleHtml": "Adapted lattice bases, equal-lines orbits, and lattice-line support",
+   "part": "Part II",
+   "appendix": false,
+   "page": 60,
+   "labels": [
+    "sub:lines"
+   ],
+   "statements": [
+    {
+     "label": "lem:framesY",
+     "kind": "Lemma",
+     "number": "6.17",
+     "title": "Unimodularity and real frames of graded spaces"
+    },
+    {
+     "label": "prop:equallines",
+     "kind": "Proposition",
+     "number": "6.18",
+     "title": "Equal-lines orbit theorem and congruence base case"
+    },
+    {
+     "label": "prop:linesstep",
+     "kind": "Proposition",
+     "number": "6.19",
+     "title": "Non-negativity of dual string valuations and one-step near-lines propagation"
+    }
+   ],
+   "words": 1396,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 1588,
+   "pageEnd": 62
+  },
+  {
+   "slug": "6-6-spaces-y-j-indefinite-lift-chain-iota-theta-branching-pairings-grid",
+   "key": "6.6",
+   "number": "6.6",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Spaces Y_j, indefinite lift chain iota_theta, branching pairings, grid data, and good data",
+   "titleHtml": "Spaces <rh-m>Y_j</rh-m>, indefinite lift chain <rh-m>\\iota_\\vartheta</rh-m>, branching pairings, grid data, and good data",
+   "part": "Part II",
+   "appendix": false,
+   "page": 62,
+   "labels": [
+    "sub:gradings"
+   ],
+   "statements": [
+    {
+     "label": "prop:iotaequiv",
+     "kind": "Proposition",
+     "number": "6.20",
+     "title": "Level equivariance of ι_ϑ and parabolic index"
+    },
+    {
+     "label": "prop:branchpair",
+     "kind": "Proposition",
+     "number": "6.21",
+     "title": "Integral branching pairing and definite period formula"
+    },
+    {
+     "label": "prop:gooddatum",
+     "kind": "Proposition",
+     "number": "6.22",
+     "title": "Admissible evaluation of the chain and existence of good data"
+    }
+   ],
+   "words": 1757,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 1756,
+   "pageEnd": 65
+  },
+  {
+   "slug": "6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding",
+   "key": "6.7",
+   "number": "6.7",
+   "level": 2,
+   "parent": "6",
+   "unnumbered": false,
+   "title": "Level-N restriction and Fourier operator, Bessel genericity, unfolding, and the Seesaw Theorem",
+   "titleHtml": "Level-<rh-m>N</rh-m> restriction and Fourier operator, Bessel genericity, unfolding, and the Seesaw Theorem",
+   "part": "Part II",
+   "appendix": false,
+   "page": 65,
+   "labels": [
+    "sub:seesawthm"
+   ],
+   "statements": [
+    {
+     "label": "prop:liftchars",
+     "kind": "Proposition",
+     "number": "6.23",
+     "title": "Restriction gauges/norms and level-N Fourier index"
+    },
+    {
+     "label": "prop:besselgen",
+     "kind": "Proposition",
+     "number": "6.24",
+     "title": "Bessel normal form and genericity of W_h,ψ"
+    },
+    {
+     "label": "prop:unfoldstage",
+     "kind": "Proposition",
+     "number": "6.25",
+     "title": "Even unfolding stages and lattice-line support"
+    },
+    {
+     "label": "lem:laststage",
+     "kind": "Lemma",
+     "number": "6.26",
+     "title": "Last-stage pairing and restriction"
+    },
+    {
+     "label": "thm:seesaw",
+     "kind": "Theorem",
+     "number": "6.27",
+     "title": "Seesaw identity for the chain of theta lifts"
+    }
+   ],
+   "words": 3320,
+   "sourceFile": "sec06_seesaw.tex",
+   "sourceLine": 2001,
+   "pageEnd": 70
+  },
+  {
+   "slug": "7-chain-valuations-local-divisibility-and-proof-of-theorem-a",
+   "key": "7",
+   "number": "7",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Chain valuations, local divisibility, and proof of Theorem A",
+   "titleHtml": "Chain valuations, local divisibility, and proof of Theorem A",
+   "part": "Part II",
+   "appendix": false,
+   "page": 70,
+   "labels": [
+    "sec:columns"
+   ],
+   "statements": [
+    {
+     "label": "def:sec7-weyl",
+     "kind": "Definition",
+     "number": "7.1",
+     "title": "Congruence lifts, Frobenius values, Weyl evaluations, Schur jets, and weights"
+    }
+   ],
+   "words": 524,
+   "sourceFile": "sec07_columns_thmA.tex",
+   "sourceLine": 1,
+   "pageEnd": 71
+  },
+  {
+   "slug": "7-1-column-levels-size-bookkeeping-and-allowed-losses",
+   "key": "7.1",
+   "number": "7.1",
+   "level": 2,
+   "parent": "7",
+   "unnumbered": false,
+   "title": "Column levels, size bookkeeping, and allowed losses",
+   "titleHtml": "Column levels, size bookkeeping, and allowed losses",
+   "part": "Part II",
+   "appendix": false,
+   "page": 71,
+   "labels": [
+    "sub:sizebook"
+   ],
+   "statements": [
+    {
+     "label": "prop:sizebook",
+     "kind": "Proposition",
+     "number": "7.2",
+     "title": "Size bookkeeping, class counts, and sum of allowed losses"
+    }
+   ],
+   "words": 573,
+   "sourceFile": "sec07_columns_thmA.tex",
+   "sourceLine": 73,
+   "pageEnd": 72
+  },
+  {
+   "slug": "7-2-determinant-periods-short-spanning-columns-and-chain-valuations",
+   "key": "7.2",
+   "number": "7.2",
+   "level": 2,
+   "parent": "7",
+   "unnumbered": false,
+   "title": "Determinant periods, short spanning columns, and chain valuations",
+   "titleHtml": "Determinant periods, short spanning columns, and chain valuations",
+   "part": "Part II",
+   "appendix": false,
+   "page": 72,
+   "labels": [
+    "sub:chainval"
+   ],
+   "statements": [
+    {
+     "label": "prop:detperiod",
+     "kind": "Proposition",
+     "number": "7.3",
+     "title": "Determinant theta periods and Euler factor on inserting a prime"
+    },
+    {
+     "label": "prop:shortspan",
+     "kind": "Proposition",
+     "number": "7.4",
+     "title": "Short spanning forms and codimension of ramified columns"
+    },
+    {
+     "label": "prop:chainval",
+     "kind": "Proposition",
+     "number": "7.5",
+     "title": "Plain-sum expansion, standardness, and additive chain valuations"
+    }
+   ],
+   "words": 1158,
+   "sourceFile": "sec07_columns_thmA.tex",
+   "sourceLine": 158,
+   "pageEnd": 74
+  },
+  {
+   "slug": "7-3-marked-primes-level-n-gauges-and-twisted-hecke-operators",
+   "key": "7.3",
+   "number": "7.3",
+   "level": 2,
+   "parent": "7",
+   "unnumbered": false,
+   "title": "Marked primes, level-N gauges, and twisted Hecke operators",
+   "titleHtml": "Marked primes, level-<rh-m>N</rh-m> gauges, and twisted Hecke operators",
+   "part": "Part II",
+   "appendix": false,
+   "page": 74,
+   "labels": [
+    "sub:marktype"
+   ],
+   "statements": [
+    {
+     "label": "prop:jetexp",
+     "kind": "Proposition",
+     "number": "7.6",
+     "title": "Served primes, marked sets, and jet-exponent lower bounds"
+    },
+    {
+     "label": "prop:atN",
+     "kind": "Proposition",
+     "number": "7.7",
+     "title": "Level-N character bounds, Gauss-sum rewriting, and N-adic gauge of B_ϑ^Ψ"
+    },
+    {
+     "label": "thm:marktype",
+     "kind": "Theorem",
+     "number": "7.8",
+     "title": "Small elementary divisors of Y_l=p^A_lT_l,r"
+    }
+   ],
+   "words": 1913,
+   "sourceFile": "sec07_columns_thmA.tex",
+   "sourceLine": 326,
+   "pageEnd": 77
+  },
+  {
+   "slug": "7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds",
+   "key": "7.4",
+   "number": "7.4",
+   "level": 2,
+   "parent": "7",
+   "unnumbered": false,
+   "title": "Hecke transfer, local divisibility, and conjugate norm bounds",
+   "titleHtml": "Hecke transfer, local divisibility, and conjugate norm bounds",
+   "part": "Part II",
+   "appendix": false,
+   "page": 77,
+   "labels": [
+    "sub:localdiv"
+   ],
+   "statements": [
+    {
+     "label": "lem:hecketran",
+     "kind": "Lemma",
+     "number": "7.9",
+     "title": "Unramified Hecke transfer through the lift chain"
+    },
+    {
+     "label": "prop:raiseandmove",
+     "kind": "Proposition",
+     "number": "7.10",
+     "title": "Hecke-translate gauges and moving Y^m onto the data"
+    },
+    {
+     "label": "thm:localdiv",
+     "kind": "Theorem",
+     "number": "7.11",
+     "title": "Local divisibility of B_ϑ^Ψ at every prime"
+    },
+    {
+     "label": "prop:archbound",
+     "kind": "Proposition",
+     "number": "7.12",
+     "title": "Conjugate bounds for theta jets and the untwisted chain B_1^Ψ"
+    }
+   ],
+   "words": 1700,
+   "sourceFile": "sec07_columns_thmA.tex",
+   "sourceLine": 595,
+   "pageEnd": 80
+  },
+  {
+   "slug": "7-5-proof-of-theorem-a",
+   "key": "7.5",
+   "number": "7.5",
+   "level": 2,
+   "parent": "7",
+   "unnumbered": false,
+   "title": "Proof of Theorem A",
+   "titleHtml": "Proof of Theorem A",
+   "part": "Part II",
+   "appendix": false,
+   "page": 80,
+   "labels": [
+    "sub:thmA"
+   ],
+   "statements": [
+    {
+     "label": "lem:goodproj",
+     "kind": "Lemma",
+     "number": "7.13",
+     "title": "Integrality and norm stability under |G|e_0s"
+    },
+    {
+     "label": "lem:ratscale",
+     "kind": "Lemma",
+     "number": "7.14",
+     "title": "Rational scaling with prescribed ℓ-adic valuations"
+    },
+    {
+     "label": "thm:A",
+     "kind": "Theorem",
+     "number": "7.15",
+     "title": "Theorem A: short forms"
+    }
+   ],
+   "words": 673,
+   "sourceFile": "sec07_columns_thmA.tex",
+   "sourceLine": 871,
+   "pageEnd": 82
+  },
+  {
+   "slug": "8-discrete-series-coefficients-laplace-s-method-and-bessel-existence",
+   "key": "8",
+   "number": "8",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Discrete series coefficients, Laplace’s method, and Bessel existence",
+   "titleHtml": "Discrete series coefficients, Laplace’s method, and Bessel existence",
+   "part": "Part III",
+   "appendix": false,
+   "page": 82,
+   "labels": [
+    "sec:ds"
+   ],
+   "statements": [],
+   "words": 202,
+   "sourceFile": "sec08_discreteseries.tex",
+   "sourceLine": 1,
+   "pageEnd": 82
+  },
+  {
+   "slug": "8-1-setup-domains-of-definition-and-flensted-jensen-inputs",
+   "key": "8.1",
+   "number": "8.1",
+   "level": 2,
+   "parent": "8",
+   "unnumbered": false,
+   "title": "Setup, domains of definition, and Flensted–Jensen inputs",
+   "titleHtml": "Setup, domains of definition, and Flensted–Jensen inputs",
+   "part": "Part III",
+   "appendix": false,
+   "page": 82,
+   "labels": [
+    "sub:ds-setup"
+   ],
+   "statements": [],
+   "words": 604,
+   "sourceFile": "sec08_discreteseries.tex",
+   "sourceLine": 11,
+   "pageEnd": 83
+  },
+  {
+   "slug": "8-2-gaussian-shape-near-the-identity",
+   "key": "8.2",
+   "number": "8.2",
+   "level": 2,
+   "parent": "8",
+   "unnumbered": false,
+   "title": "Gaussian shape near the identity",
+   "titleHtml": "Gaussian shape near the identity",
+   "part": "Part III",
+   "appendix": false,
+   "page": 83,
+   "labels": [
+    "sub:ds-gauss"
+   ],
+   "statements": [
+    {
+     "label": "lem:ds-compress",
+     "kind": "Lemma",
+     "number": "8.1",
+     "title": "Determinant compression"
+    },
+    {
+     "label": "prop:ds-gauss",
+     "kind": "Proposition",
+     "number": "8.2",
+     "title": "Gaussian shape"
+    }
+   ],
+   "words": 694,
+   "sourceFile": "sec08_discreteseries.tex",
+   "sourceLine": 94,
+   "pageEnd": 84
+  },
+  {
+   "slug": "8-3-two-factor-settings-and-laplace-s-method",
+   "key": "8.3",
+   "number": "8.3",
+   "level": 2,
+   "parent": "8",
+   "unnumbered": false,
+   "title": "Two-factor settings and Laplace’s method",
+   "titleHtml": "Two-factor settings and Laplace’s method",
+   "part": "Part III",
+   "appendix": false,
+   "page": 84,
+   "labels": [
+    "sub:ds-laplace"
+   ],
+   "statements": [
+    {
+     "label": "def:ds-two",
+     "kind": "Definition",
+     "number": "8.3",
+     "title": "Steep parameters and two-factor settings"
+    },
+    {
+     "label": "thm:ds-laplace",
+     "kind": "Theorem",
+     "number": "8.4",
+     "title": "Laplace’s method"
+    }
+   ],
+   "words": 746,
+   "sourceFile": "sec08_discreteseries.tex",
+   "sourceLine": 198,
+   "pageEnd": 85
+  },
+  {
+   "slug": "8-4-deep-level-poincar-periods-and-restriction-matrices",
+   "key": "8.4",
+   "number": "8.4",
+   "level": 2,
+   "parent": "8",
+   "unnumbered": false,
+   "title": "Deep-level Poincaré periods and restriction matrices",
+   "titleHtml": "Deep-level Poincaré periods and restriction matrices",
+   "part": "Part III",
+   "appendix": false,
+   "page": 85,
+   "labels": [
+    "sub:ds-restrict"
+   ],
+   "statements": [
+    {
+     "label": "prop:ds-poinc",
+     "kind": "Proposition",
+     "number": "8.5",
+     "title": "Deep-level Poincaré period"
+    },
+    {
+     "label": "prop:ds-restrict",
+     "kind": "Proposition",
+     "number": "8.6",
+     "title": "Restriction matrix"
+    }
+   ],
+   "words": 921,
+   "sourceFile": "sec08_discreteseries.tex",
+   "sourceLine": 305,
+   "pageEnd": 87
+  },
+  {
+   "slug": "8-5-bessel-subgroups-lagrange-points-and-peaked-bessel-functions",
+   "key": "8.5",
+   "number": "8.5",
+   "level": 2,
+   "parent": "8",
+   "unnumbered": false,
+   "title": "Bessel subgroups, Lagrange points, and peaked Bessel functions",
+   "titleHtml": "Bessel subgroups, Lagrange points, and peaked Bessel functions",
+   "part": "Part III",
+   "appendix": false,
+   "page": 87,
+   "labels": [
+    "sub:ds-bessel"
+   ],
+   "statements": [
+    {
+     "label": "def:ds-peak",
+     "kind": "Definition",
+     "number": "8.7",
+     "title": "Peaked Bessel function and Bessel type"
+    },
+    {
+     "label": "prop:ds-lagrange",
+     "kind": "Proposition",
+     "number": "8.8",
+     "title": "Lagrange Bessel point"
+    },
+    {
+     "label": "thm:ds-bessel",
+     "kind": "Theorem",
+     "number": "8.9",
+     "title": "Existence of peaked Bessel functions"
+    }
+   ],
+   "words": 1102,
+   "sourceFile": "sec08_discreteseries.tex",
+   "sourceLine": 443,
+   "pageEnd": 89
+  },
+  {
+   "slug": "9-real-place-geometry-sobolev-cells-local-theorem-and-volume-kernels",
+   "key": "9",
+   "number": "9",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Real-place geometry, Sobolev cells, local theorem, and volume kernels",
+   "titleHtml": "Real-place geometry, Sobolev cells, local theorem, and volume kernels",
+   "part": "Part III",
+   "appendix": false,
+   "page": 89,
+   "labels": [
+    "sec:rp"
+   ],
+   "statements": [],
+   "words": 49,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 1,
+   "pageEnd": 89
+  },
+  {
+   "slug": "9-1-frame-norms-open-cell-double-coset-section-and-jacobian",
+   "key": "9.1",
+   "number": "9.1",
+   "level": 2,
+   "parent": "9",
+   "unnumbered": false,
+   "title": "Frame norms, open-cell double-coset section, and Jacobian",
+   "titleHtml": "Frame norms, open-cell double-coset section, and Jacobian",
+   "part": "Part III",
+   "appendix": false,
+   "page": 89,
+   "labels": [
+    "sub:rp-cell"
+   ],
+   "statements": [
+    {
+     "label": "prop:rp-framenorm",
+     "kind": "Proposition",
+     "number": "9.1",
+     "title": "Frame vectors and Bessel size"
+    },
+    {
+     "label": "prop:rp-section",
+     "kind": "Proposition",
+     "number": "9.2",
+     "title": "Explicit section and double-coset factorisation"
+    },
+    {
+     "label": "prop:rp-cell",
+     "kind": "Proposition",
+     "number": "9.3",
+     "title": "Chart Jacobian, perturbation, and orthonormality"
+    }
+   ],
+   "words": 1440,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 8,
+   "pageEnd": 91
+  },
+  {
+   "slug": "9-2-sobolev-open-cell-bound-and-bessel-cut-off",
+   "key": "9.2",
+   "number": "9.2",
+   "level": 2,
+   "parent": "9",
+   "unnumbered": false,
+   "title": "Sobolev open-cell bound and Bessel cut-off",
+   "titleHtml": "Sobolev open-cell bound and Bessel cut-off",
+   "part": "Part III",
+   "appendix": false,
+   "page": 91,
+   "labels": [
+    "sub:rp-sobolev"
+   ],
+   "statements": [
+    {
+     "label": "lem:rp-haar",
+     "kind": "Lemma",
+     "number": "9.4",
+     "title": "Open-cell Haar lower bound and frame-matrix unfolding"
+    },
+    {
+     "label": "prop:rp-sob",
+     "kind": "Proposition",
+     "number": "9.5",
+     "title": "Sobolev section bound"
+    },
+    {
+     "label": "thm:rp-opencell",
+     "kind": "Theorem",
+     "number": "9.6",
+     "title": "Open-cell bound"
+    },
+    {
+     "label": "thm:rp-cut",
+     "kind": "Theorem",
+     "number": "9.7",
+     "title": "Derivative Schur bounds and Bessel cut-off"
+    }
+   ],
+   "words": 1258,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 235,
+   "pageEnd": 94
+  },
+  {
+   "slug": "9-3-abstract-tower-setup-places-sizes-levels-gauges-and-flat-charts",
+   "key": "9.3",
+   "number": "9.3",
+   "level": 2,
+   "parent": "9",
+   "unnumbered": false,
+   "title": "Abstract tower setup: places, sizes, levels, gauges, and flat charts",
+   "titleHtml": "Abstract tower setup: places, sizes, levels, gauges, and flat charts",
+   "part": "Part III",
+   "appendix": false,
+   "page": 94,
+   "labels": [
+    "sub:rp-tower"
+   ],
+   "statements": [
+    {
+     "label": "def:rp-lg",
+     "kind": "Definition",
+     "number": "9.8",
+     "title": "Size, level, pairing kernel, and gauge"
+    },
+    {
+     "label": "prop:rp-size",
+     "kind": "Proposition",
+     "number": "9.9",
+     "title": "Size calculus, back substitution, and minor bounds"
+    },
+    {
+     "label": "prop:rp-tower",
+     "kind": "Proposition",
+     "number": "9.10",
+     "title": "Tower measures, invariance, and Weyl-ratio scaling"
+    },
+    {
+     "label": "prop:rp-flatcharts",
+     "kind": "Proposition",
+     "number": "9.11",
+     "title": "Flat-chart fibre bounds and gauge estimates"
+    }
+   ],
+   "words": 2463,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 438,
+   "pageEnd": 97
+  },
+  {
+   "slug": "9-4-floor-kernels-weight-plancherel-bounds-and-the-local-theorem",
+   "key": "9.4",
+   "number": "9.4",
+   "level": 2,
+   "parent": "9",
+   "unnumbered": false,
+   "title": "Floor kernels, weight Plancherel bounds, and the Local Theorem",
+   "titleHtml": "Floor kernels, weight Plancherel bounds, and the Local Theorem",
+   "part": "Part III",
+   "appendix": false,
+   "page": 97,
+   "labels": [
+    "sub:rp-local"
+   ],
+   "statements": [
+    {
+     "label": "lem:rp-fk",
+     "kind": "Lemma",
+     "number": "9.12",
+     "title": "Floor-kernel calculus"
+    },
+    {
+     "label": "prop:rp-wp",
+     "kind": "Proposition",
+     "number": "9.13",
+     "title": "Weight integrals and sliced Plancherel"
+    },
+    {
+     "label": "thm:rp-local",
+     "kind": "Theorem",
+     "number": "9.14",
+     "title": "Local Theorem"
+    }
+   ],
+   "words": 3885,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 756,
+   "pageEnd": 104
+  },
+  {
+   "slug": "9-5-complex-place-specialisation-shell-summation-and-band-limits",
+   "key": "9.5",
+   "number": "9.5",
+   "level": 2,
+   "parent": "9",
+   "unnumbered": false,
+   "title": "Complex place specialisation, shell summation, and band limits",
+   "titleHtml": "Complex place specialisation, shell summation, and band limits",
+   "part": "Part III",
+   "appendix": false,
+   "page": 104,
+   "labels": [
+    "sub:rp-complex"
+   ],
+   "statements": [
+    {
+     "label": "prop:rp-cgauge",
+     "kind": "Proposition",
+     "number": "9.15",
+     "title": "Complex Haar ratio and gauges"
+    },
+    {
+     "label": "prop:rp-shells",
+     "kind": "Proposition",
+     "number": "9.16",
+     "title": "Complex shell summation and floor-form bounds"
+    },
+    {
+     "label": "thm:rp-band",
+     "kind": "Theorem",
+     "number": "9.17",
+     "title": "Band limits and energy bound"
+    }
+   ],
+   "words": 1947,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 1388,
+   "pageEnd": 108
+  },
+  {
+   "slug": "9-6-congruence-index-counting-lattice-translation-and-volume-kernels",
+   "key": "9.6",
+   "number": "9.6",
+   "level": 2,
+   "parent": "9",
+   "unnumbered": false,
+   "title": "Congruence-index counting, lattice translation, and volume kernels",
+   "titleHtml": "Congruence-index counting, lattice translation, and volume kernels",
+   "part": "Part III",
+   "appendix": false,
+   "page": 108,
+   "labels": [
+    "sub:rp-vol"
+   ],
+   "statements": [
+    {
+     "label": "prop:rp-congr",
+     "kind": "Proposition",
+     "number": "9.18",
+     "title": "Congruence-index sum and lattice translation of middle frames"
+    },
+    {
+     "label": "thm:rp-vol",
+     "kind": "Theorem",
+     "number": "9.19",
+     "title": "Volume weight and Hua-dominated kernel"
+    }
+   ],
+   "words": 1337,
+   "sourceFile": "sec09_realplace.tex",
+   "sourceLine": 1686,
+   "pageEnd": 110
+  },
+  {
+   "slug": "10-global-sieve-poincar-series-moments-and-proof-of-theorem-b",
+   "key": "10",
+   "number": "10",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Global sieve, Poincaré series, moments, and proof of Theorem B",
+   "titleHtml": "Global sieve, Poincaré series, moments, and proof of Theorem B",
+   "part": "Part III",
+   "appendix": false,
+   "page": 110,
+   "labels": [
+    "sec:filling"
+   ],
+   "statements": [],
+   "words": 100,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 1,
+   "pageEnd": 110
+  },
+  {
+   "slug": "10-1-eichler-flags-abstract-sieve-systems-and-filling-data",
+   "key": "10.1",
+   "number": "10.1",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Eichler flags, abstract sieve systems, and filling data",
+   "titleHtml": "Eichler flags, abstract sieve systems, and filling data",
+   "part": "Part III",
+   "appendix": false,
+   "page": 110,
+   "labels": [
+    "sub:fill-setup"
+   ],
+   "statements": [
+    {
+     "label": "def:fill-sieve",
+     "kind": "Definition",
+     "number": "10.1",
+     "title": "Abstract sieve system"
+    },
+    {
+     "label": "prop:fill-eichler",
+     "kind": "Proposition",
+     "number": "10.2",
+     "title": "Sieve-system operations and Eichler unipotent lifts"
+    },
+    {
+     "label": "def:fill-datum",
+     "kind": "Definition",
+     "number": "10.3",
+     "title": "Filling datum and admissibility"
+    },
+    {
+     "label": "prop:fill-bridge",
+     "kind": "Proposition",
+     "number": "10.4",
+     "title": "Discreteness, cutoffs, and level dictionary"
+    }
+   ],
+   "words": 2078,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 13,
+   "pageEnd": 113
+  },
+  {
+   "slug": "10-2-congruence-dictionaries-lattices-links-and-siegel-s-lemma",
+   "key": "10.2",
+   "number": "10.2",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Congruence dictionaries, lattices, links, and Siegel’s lemma",
+   "titleHtml": "Congruence dictionaries, lattices, links, and Siegel’s lemma",
+   "part": "Part III",
+   "appendix": false,
+   "page": 113,
+   "labels": [
+    "sub:fill-near"
+   ],
+   "statements": [
+    {
+     "label": "lem:fill-chart",
+     "kind": "Lemma",
+     "number": "10.5",
+     "title": "Marked lattice chart and class sums"
+    },
+    {
+     "label": "lem:fill-gramlink",
+     "kind": "Lemma",
+     "number": "10.6",
+     "title": "Kernel extension, sublattice index bound, and link properties"
+    },
+    {
+     "label": "prop:fill-siegel",
+     "kind": "Proposition",
+     "number": "10.7",
+     "title": "Hermitian Siegel lemma and subspace height zeta sum"
+    },
+    {
+     "label": "prop:fill-near",
+     "kind": "Proposition",
+     "number": "10.8",
+     "title": "Strong approximation, freeness, and near-term frame bounds"
+    }
+   ],
+   "words": 1602,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 317,
+   "pageEnd": 115
+  },
+  {
+   "slug": "10-3-link-geometry-agreeing-frames-box-partitions-and-frame-packing",
+   "key": "10.3",
+   "number": "10.3",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Link geometry, agreeing frames, box partitions, and frame packing",
+   "titleHtml": "Link geometry, agreeing frames, box partitions, and frame packing",
+   "part": "Part III",
+   "appendix": false,
+   "page": 115,
+   "labels": [
+    "sub:fill-box"
+   ],
+   "statements": [
+    {
+     "label": "lem:fill-linkgeom",
+     "kind": "Lemma",
+     "number": "10.9",
+     "title": "Liouville Gram inequality and link identities"
+    },
+    {
+     "label": "thm:fill-agree",
+     "kind": "Theorem",
+     "number": "10.10",
+     "title": "Agreeing frames force shared vectors and determinant divisibility"
+    },
+    {
+     "label": "lem:fill-eichler-unip",
+     "kind": "Lemma",
+     "number": "10.11",
+     "title": "Eichler elements in U_c(g) and colouring/integral packing"
+    },
+    {
+     "label": "thm:fill-box",
+     "kind": "Theorem",
+     "number": "10.12",
+     "title": "Existence of box partitions and frame packing"
+    }
+   ],
+   "words": 1651,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 527,
+   "pageEnd": 118
+  },
+  {
+   "slug": "10-4-unipotent-covolume-and-amplitude-sum-calculus",
+   "key": "10.4",
+   "number": "10.4",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Unipotent covolume and amplitude-sum calculus",
+   "titleHtml": "Unipotent covolume and amplitude-sum calculus",
+   "part": "Part III",
+   "appendix": false,
+   "page": 118,
+   "labels": [
+    "sub:fill-amps"
+   ],
+   "statements": [
+    {
+     "label": "thm:fill-covol",
+     "kind": "Theorem",
+     "number": "10.13",
+     "title": "Unipotent covolume"
+    },
+    {
+     "label": "prop:fill-amps",
+     "kind": "Proposition",
+     "number": "10.14",
+     "title": "Amplitude-sum convergence, cut-off, change of weight, moves, and Bessel identity term"
+    }
+   ],
+   "words": 755,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 768,
+   "pageEnd": 119
+  },
+  {
+   "slug": "10-5-energy-schur-test-averaging-and-thin-double-coset-classes",
+   "key": "10.5",
+   "number": "10.5",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Energy, Schur-test averaging, and thin double-coset classes",
+   "titleHtml": "Energy, Schur-test averaging, and thin double-coset classes",
+   "part": "Part III",
+   "appendix": false,
+   "page": 119,
+   "labels": [
+    "sub:fill-schur"
+   ],
+   "statements": [
+    {
+     "label": "prop:fill-schur",
+     "kind": "Proposition",
+     "number": "10.15",
+     "title": "Cut-off energy, open-cell majorisation, and Schur averaging"
+    },
+    {
+     "label": "thm:fill-thin",
+     "kind": "Theorem",
+     "number": "10.16",
+     "title": "Thin double-coset Schur bound"
+    }
+   ],
+   "words": 1079,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 903,
+   "pageEnd": 121
+  },
+  {
+   "slug": "10-6-discriminant-sums-pair-weights-block-bounds-and-crude-energy",
+   "key": "10.6",
+   "number": "10.6",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Discriminant sums, pair weights, block bounds, and crude energy",
+   "titleHtml": "Discriminant sums, pair weights, block bounds, and crude energy",
+   "part": "Part III",
+   "appendix": false,
+   "page": 121,
+   "labels": [
+    "sub:fill-crude"
+   ],
+   "statements": [
+    {
+     "label": "prop:fill-counts",
+     "kind": "Proposition",
+     "number": "10.17",
+     "title": "Class-averaged discriminant sum and inverse-power frame counts"
+    },
+    {
+     "label": "prop:fill-block",
+     "kind": "Proposition",
+     "number": "10.18",
+     "title": "Pair-weight sum and block amplitude bounds"
+    },
+    {
+     "label": "prop:fill-charsagree",
+     "kind": "Proposition",
+     "number": "10.19",
+     "title": "Disagreeing vanishing and forced levels"
+    },
+    {
+     "label": "thm:fill-crude",
+     "kind": "Theorem",
+     "number": "10.20",
+     "title": "Crude energy estimate"
+    }
+   ],
+   "words": 2447,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 1087,
+   "pageEnd": 125
+  },
+  {
+   "slug": "10-7-poincar-series-unfolding-and-column-coordinates",
+   "key": "10.7",
+   "number": "10.7",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Poincaré series, unfolding, and column coordinates",
+   "titleHtml": "Poincaré series, unfolding, and column coordinates",
+   "part": "Part III",
+   "appendix": false,
+   "page": 125,
+   "labels": [
+    "sub:fill-poinc"
+   ],
+   "statements": [
+    {
+     "label": "def:fill-fits",
+     "kind": "Definition",
+     "number": "10.21",
+     "title": "Fitting datum and principal level"
+    },
+    {
+     "label": "thm:fill-poinc",
+     "kind": "Theorem",
+     "number": "10.22",
+     "title": "Poincaré series, unfolding, Petersson inner product, and column coordinates"
+    }
+   ],
+   "words": 855,
+   "sourceFile": "sec10_filling_part1.tex",
+   "sourceLine": 1429,
+   "pageEnd": 126
+  },
+  {
+   "slug": "10-8-link-pairing-and-discriminant-gain",
+   "key": "10.8",
+   "number": "10.8",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Link pairing and discriminant gain",
+   "titleHtml": "Link pairing and discriminant gain",
+   "part": "Part III",
+   "appendix": false,
+   "page": 126,
+   "labels": [
+    "sub:fill-link"
+   ],
+   "statements": [
+    {
+     "label": "lem:fill-linklifts",
+     "kind": "Lemma",
+     "number": "10.23",
+     "title": "Bordered determinant, link lifts, orthogonal splitting, and link-discriminant vector"
+    },
+    {
+     "label": "lem:fill-zblock",
+     "kind": "Lemma",
+     "number": "10.24",
+     "title": "z-block discriminant lower bound"
+    },
+    {
+     "label": "prop:linkpairingfwd",
+     "kind": "Proposition",
+     "number": "10.25",
+     "title": "Link pairing and discriminant gain"
+    }
+   ],
+   "words": 1418,
+   "sourceFile": "sec10_filling_part2.tex",
+   "sourceLine": 6,
+   "pageEnd": 128
+  },
+  {
+   "slug": "10-9-adelic-one-sided-poisson-sieve",
+   "key": "10.9",
+   "number": "10.9",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Adelic one-sided Poisson sieve",
+   "titleHtml": "Adelic one-sided Poisson sieve",
+   "part": "Part III",
+   "appendix": false,
+   "page": 128,
+   "labels": [
+    "sub:fill-sieve"
+   ],
+   "statements": [
+    {
+     "label": "lem:fill-freqsum",
+     "kind": "Lemma",
+     "number": "10.26",
+     "title": "Frequency sum over T-integers"
+    },
+    {
+     "label": "thm:fill-sieve",
+     "kind": "Theorem",
+     "number": "10.27",
+     "title": "Iterated one-sided Poisson summation and global sieve"
+    }
+   ],
+   "words": 794,
+   "sourceFile": "sec10_filling_part2.tex",
+   "sourceLine": 220,
+   "pageEnd": 130
+  },
+  {
+   "slug": "10-10-finite-place-standard-levels-and-top-floor-unfolding",
+   "key": "10.10",
+   "number": "10.10",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Finite-place standard levels and top-floor unfolding",
+   "titleHtml": "Finite-place standard levels and top-floor unfolding",
+   "part": "Part III",
+   "appendix": false,
+   "page": 130,
+   "labels": [
+    "sub:fill-finite"
+   ],
+   "statements": [
+    {
+     "label": "lem:fill-slab",
+     "kind": "Lemma",
+     "number": "10.28",
+     "title": "Quadric slab mass"
+    },
+    {
+     "label": "prop:fill-stdlevel",
+     "kind": "Proposition",
+     "number": "10.29",
+     "title": "Construction of lattice levels, gauges, and box masses"
+    },
+    {
+     "label": "prop:fill-topbounds",
+     "kind": "Proposition",
+     "number": "10.30",
+     "title": "Finite Bessel shells, frequency bounds, and sharp bottom value"
+    },
+    {
+     "label": "prop:fill-topfloor",
+     "kind": "Proposition",
+     "number": "10.31",
+     "title": "Top-floor local constancy, packet energy, unfolding, and positivity"
+    }
+   ],
+   "words": 2066,
+   "sourceFile": "sec10_filling_part2.tex",
+   "sourceLine": 342,
+   "pageEnd": 133
+  },
+  {
+   "slug": "10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s",
+   "key": "10.11",
+   "number": "10.11",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Global-to-local dictionary, fixed-line subgroups, and finite sieve systems",
+   "titleHtml": "Global-to-local dictionary, fixed-line subgroups, and finite sieve systems",
+   "part": "Part III",
+   "appendix": false,
+   "page": 133,
+   "labels": [
+    "sub:fill-locsys"
+   ],
+   "statements": [
+    {
+     "label": "prop:fill-gltoloc",
+     "kind": "Proposition",
+     "number": "10.32",
+     "title": "Global-to-local filling levels, big-cell expansion, and coset unfolding"
+    },
+    {
+     "label": "prop:fill-fixed",
+     "kind": "Proposition",
+     "number": "10.33",
+     "title": "Fixed-line intermediate subgroups"
+    },
+    {
+     "label": "thm:fill-finsys",
+     "kind": "Theorem",
+     "number": "10.34",
+     "title": "One-sided Siegel formula, block domination, and finite sieve system"
+    }
+   ],
+   "words": 1817,
+   "sourceFile": "sec10_filling_part2.tex",
+   "sourceLine": 630,
+   "pageEnd": 136
+  },
+  {
+   "slug": "10-12-existence-and-admissibility-of-filling-data-and-degree-bounds",
+   "key": "10.12",
+   "number": "10.12",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Existence and admissibility of filling data and degree bounds",
+   "titleHtml": "Existence and admissibility of filling data and degree bounds",
+   "part": "Part III",
+   "appendix": false,
+   "page": 136,
+   "labels": [
+    "sub:fill-data"
+   ],
+   "statements": [
+    {
+     "label": "prop:fill-deg",
+     "kind": "Proposition",
+     "number": "10.35",
+     "title": "Bessel systems for D and degree bounds"
+    },
+    {
+     "label": "prop:fillingfwd",
+     "kind": "Proposition",
+     "number": "10.36",
+     "title": "Admissibility of S_D and discharge of the filling interface"
+    }
+   ],
+   "words": 1237,
+   "sourceFile": "sec10_filling_part2.tex",
+   "sourceLine": 896,
+   "pageEnd": 138
+  },
+  {
+   "slug": "10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b",
+   "key": "10.13",
+   "number": "10.13",
+   "level": 2,
+   "parent": "10",
+   "unnumbered": false,
+   "title": "Moments, row dimension, the Filling Theorem, and proof of Theorem B",
+   "titleHtml": "Moments, row dimension, the Filling Theorem, and proof of Theorem B",
+   "part": "Part III",
+   "appendix": false,
+   "page": 138,
+   "labels": [
+    "sub:fill-thmB"
+   ],
+   "statements": [
+    {
+     "label": "prop:fill-moments",
+     "kind": "Proposition",
+     "number": "10.37",
+     "title": "Bessel trace bound, sharp fixing-set energy, and positive-type induction"
+    },
+    {
+     "label": "thm:fill-main",
+     "kind": "Theorem",
+     "number": "10.38",
+     "title": "Abstract filling theorem, row dimension, and Filling Theorem for D"
+    },
+    {
+     "label": "thm:B",
+     "kind": "Theorem",
+     "number": "10.39",
+     "title": "Theorem B: enough forms"
+    }
+   ],
+   "words": 1438,
+   "sourceFile": "sec10_filling_part2.tex",
+   "sourceLine": 1089,
+   "pageEnd": 141
+  },
+  {
+   "slug": "11-the-exchange-theorem-good-idempotents-auxiliary-pairs-and-siegel-weil",
+   "key": "11",
+   "number": "11",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "The exchange theorem, good idempotents, auxiliary pairs, and Siegel–Weil vanishing",
+   "titleHtml": "The exchange theorem, good idempotents, auxiliary pairs, and Siegel–Weil vanishing",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 141,
+   "labels": [
+    "sec:exchange1"
+   ],
+   "statements": [],
+   "words": 251,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 1,
+   "pageEnd": 141
+  },
+  {
+   "slug": "11-1-partner-algebra-matched-pairs-and-gl-stable-spaces",
+   "key": "11.1",
+   "number": "11.1",
+   "level": 2,
+   "parent": "11",
+   "unnumbered": false,
+   "title": "Partner algebra, matched pairs, and GL-stable spaces",
+   "titleHtml": "Partner algebra, matched pairs, and <rh-m>\\GL</rh-m>-stable spaces",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 141,
+   "labels": [
+    "sub:exch-partners"
+   ],
+   "statements": [
+    {
+     "label": "def:exch-partners",
+     "kind": "Definition",
+     "number": "11.1",
+     "title": "Partners, tame local characters, and standard data"
+    },
+    {
+     "label": "prop:exch-partners",
+     "kind": "Proposition",
+     "number": "11.2",
+     "title": "Coset sections, matched pairs, and linear factorisation"
+    },
+    {
+     "label": "prop:exch-stable",
+     "kind": "Proposition",
+     "number": "11.3",
+     "title": "GL_n(F)-stable spaces and the unimodular Fourier criterion"
+    }
+   ],
+   "words": 1335,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 13,
+   "pageEnd": 143
+  },
+  {
+   "slug": "11-2-equivariant-lifts-vanishing-off-negative-definite-forms-and-low-ran",
+   "key": "11.2",
+   "number": "11.2",
+   "level": 2,
+   "parent": "11",
+   "unnumbered": false,
+   "title": "Equivariant lifts, vanishing off negative-definite forms, and low-rank exchange",
+   "titleHtml": "Equivariant lifts, vanishing off negative-definite forms, and low-rank exchange",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 143,
+   "labels": [
+    "sub:exch-lowrank"
+   ],
+   "statements": [
+    {
+     "label": "def:exch-fock-weil",
+     "kind": "Definition",
+     "number": "11.4",
+     "title": "Fock spaces, Weil data, modular theta kernels, real slices, and centre coefficients"
+    },
+    {
+     "label": "prop:exch-equiv",
+     "kind": "Proposition",
+     "number": "11.5",
+     "title": "Difference as an equivariant lift and vanishing from unimodular coefficients"
+    },
+    {
+     "label": "lem:exch-nonneg",
+     "kind": "Lemma",
+     "number": "11.6",
+     "title": "Vanishing of coefficients off negative-definite forms"
+    },
+    {
+     "label": "def:std-exchange",
+     "kind": "Definition",
+     "number": "11.7",
+     "title": "Standard exchange"
+    },
+    {
+     "label": "prop:exch-lowrank",
+     "kind": "Proposition",
+     "number": "11.8",
+     "title": "Orbit terms, equal-rank constancy, and top-of-tower exchange"
+    }
+   ],
+   "words": 4026,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 183,
+   "pageEnd": 149
+  },
+  {
+   "slug": "11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor",
+   "key": "11.3",
+   "number": "11.3",
+   "level": 2,
+   "parent": "11",
+   "unnumbered": false,
+   "title": "Real data, determinant vectors, the square law, and the Exchange Theorem",
+   "titleHtml": "Real data, determinant vectors, the square law, and the Exchange Theorem",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 149,
+   "labels": [
+    "sub:exch-main"
+   ],
+   "statements": [
+    {
+     "label": "prop:exch-realpair",
+     "kind": "Proposition",
+     "number": "11.9",
+     "title": "Prescribed slices, local Witt theorem, and top-of-tower real pair"
+    },
+    {
+     "label": "def:exch-cone",
+     "kind": "Definition",
+     "number": "11.10",
+     "title": "Determinant vectors, cone integrand, opposite spaces, and square law"
+    },
+    {
+     "label": "prop:exch-detvec",
+     "kind": "Proposition",
+     "number": "11.11",
+     "title": "Positive-part slices and cone integrals on determinant vectors"
+    },
+    {
+     "label": "prop:exch-square",
+     "kind": "Proposition",
+     "number": "11.12",
+     "title": "Opposite/isometric theta integrals and the finite-ring Fourier square law"
+    },
+    {
+     "label": "prop:exch-descent",
+     "kind": "Proposition",
+     "number": "11.13",
+     "title": "Plane descent, partner exchange, and constancy of the equal-rank ratio"
+    },
+    {
+     "label": "thm:exchange",
+     "kind": "Theorem",
+     "number": "11.14",
+     "title": "Exchange Theorem for theta integrals of complementary rank"
+    }
+   ],
+   "words": 2909,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 688,
+   "pageEnd": 153
+  },
+  {
+   "slug": "11-4-grid-parameters-steepness-bad-type-share-and-good-central-idempoten",
+   "key": "11.4",
+   "number": "11.4",
+   "level": 2,
+   "parent": "11",
+   "unnumbered": false,
+   "title": "Grid parameters, steepness, bad-type share, and good central idempotents",
+   "titleHtml": "Grid parameters, steepness, bad-type share, and good central idempotents",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 153,
+   "labels": [
+    "sub:grid-idem"
+   ],
+   "statements": [
+    {
+     "label": "def:grid-data",
+     "kind": "Definition",
+     "number": "11.15",
+     "title": "Grid index sets, parameters, correspondence, Green labels, and spaces Y_j,W_j"
+    },
+    {
+     "label": "prop:grid-params",
+     "kind": "Proposition",
+     "number": "11.16",
+     "title": "Grid signs, gaps, interlacing, edge correspondence, and steepness"
+    },
+    {
+     "label": "prop:bad-share",
+     "kind": "Proposition",
+     "number": "11.17",
+     "title": "Primitive labels, cubic twists of cuspidal characters, and bad-type share"
+    },
+    {
+     "label": "prop:good-idem",
+     "kind": "Proposition",
+     "number": "11.18",
+     "title": "Spaces Y_j, cusp-kernel finite-dimensionality, and properties of e_0"
+    }
+   ],
+   "words": 2587,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 1070,
+   "pageEnd": 156
+  },
+  {
+   "slug": "11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions",
+   "key": "11.5",
+   "number": "11.5",
+   "level": 2,
+   "parent": "11",
+   "unnumbered": false,
+   "title": "Stacked determinants, auxiliary pairs, and algebraic-part definitions",
+   "titleHtml": "Stacked determinants, auxiliary pairs, and algebraic-part definitions",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 156,
+   "labels": [
+    "sub:aux-pairs"
+   ],
+   "statements": [
+    {
+     "label": "def:aux-pair-alg",
+     "kind": "Definition",
+     "number": "11.19",
+     "title": "Class sums, algebraic level forms, mixed Cartan map, auxiliary pairs, and algebraic parts"
+    },
+    {
+     "label": "lem:rows-helpers",
+     "kind": "Lemma",
+     "number": "11.20",
+     "title": "Weyl-norm products, row stabilisers, and stacked determinants"
+    },
+    {
+     "label": "prop:aux-pair",
+     "kind": "Proposition",
+     "number": "11.21",
+     "title": "Auxiliary dual-pair datum, joint harmonicity, and conjugate descent"
+    },
+    {
+     "label": "def:algpart-scales",
+     "kind": "Definition",
+     "number": "11.22",
+     "title": "Auxiliary pairs O_ϑ,j, L-value data, vacuum/jet scales, and integral algebraic parts"
+    },
+    {
+     "label": "prop:algpart-defs",
+     "kind": "Proposition",
+     "number": "11.23",
+     "title": "Parameter fitting, rank-one lifts, and Petersson adjointness"
+    }
+   ],
+   "words": 2419,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 1359,
+   "pageEnd": 160
+  },
+  {
+   "slug": "11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms",
+   "key": "11.6",
+   "number": "11.6",
+   "level": 2,
+   "parent": "11",
+   "unnumbered": false,
+   "title": "Siegel–Weil descent vanishing, theta-tower climbing, and tested forms",
+   "titleHtml": "Siegel–Weil descent vanishing, theta-tower climbing, and tested forms",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 160,
+   "labels": [
+    "sub:sw-fit"
+   ],
+   "statements": [
+    {
+     "label": "thm:aux-vanishing",
+     "kind": "Theorem",
+     "number": "11.24",
+     "title": "Reflection-sum transfer of vanishing descents"
+    },
+    {
+     "label": "thm:tower-vanish",
+     "kind": "Theorem",
+     "number": "11.25",
+     "title": "Small Hecke root vanishing and climbing the theta tower"
+    },
+    {
+     "label": "def:fit-family",
+     "kind": "Definition",
+     "number": "11.26",
+     "title": "Fit family of m-fold twists"
+    },
+    {
+     "label": "prop:fit-tested",
+     "kind": "Proposition",
+     "number": "11.27",
+     "title": "Conjugate-norm projection bound, Hecke eigenspaces, and auxiliary lift"
+    }
+   ],
+   "words": 2331,
+   "sourceFile": "sec11_exchange_part1.tex",
+   "sourceLine": 1689,
+   "pageEnd": 163
+  },
+  {
+   "slug": "12-squares-row-ladders-crude-rows-label-rigidity-and-good-form-transfer",
+   "key": "12",
+   "number": "12",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Squares, row ladders, crude rows, label rigidity, and good-form transfer",
+   "titleHtml": "Squares, row ladders, crude rows, label rigidity, and good-form transfer",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 163,
+   "labels": [
+    "sec:exchange2"
+   ],
+   "statements": [],
+   "words": 266,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 1,
+   "pageEnd": 163
+  },
+  {
+   "slug": "12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates",
+   "key": "12.1",
+   "number": "12.1",
+   "level": 2,
+   "parent": "12",
+   "unnumbered": false,
+   "title": "Crude modular data, theta-kernel bounds, and line coordinates",
+   "titleHtml": "Crude modular data, theta-kernel bounds, and line coordinates",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 163,
+   "labels": [
+    "sub:crude-line"
+   ],
+   "statements": [
+    {
+     "label": "lem:crude-mod",
+     "kind": "Lemma",
+     "number": "12.1",
+     "title": "Chosen ideal, residue ring size, and vacuum-datum admissibility"
+    },
+    {
+     "label": "prop:member-kernels",
+     "kind": "Proposition",
+     "number": "12.2",
+     "title": "Weight recovery, rational automorphy, crude theta-kernel bounds, and point forms"
+    },
+    {
+     "label": "prop:line-arith",
+     "kind": "Proposition",
+     "number": "12.3",
+     "title": "Line-coordinate norm, denominator, and multiplier arithmetic"
+    }
+   ],
+   "words": 2067,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 30,
+   "pageEnd": 166
+  },
+  {
+   "slug": "12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo",
+   "key": "12.2",
+   "number": "12.2",
+   "level": 2,
+   "parent": "12",
+   "unnumbered": false,
+   "title": "Character lift norms, grid moduli, integral L-value measures, and Galois conjugates",
+   "titleHtml": "Character lift norms, grid moduli, integral <rh-m>L</rh-m>-value measures, and Galois conjugates",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 166,
+   "labels": [
+    "sub:char-lift-norm"
+   ],
+   "statements": [
+    {
+     "label": "prop:char-lift-norm",
+     "kind": "Proposition",
+     "number": "12.4",
+     "title": "Adjointness, injectivity, Rallis norms, and rank-one L-values"
+    },
+    {
+     "label": "lem:grid-moduli",
+     "kind": "Lemma",
+     "number": "12.5",
+     "title": "Grid moduli, Hecke annihilation, comparison weights, and pair finiteness"
+    },
+    {
+     "label": "prop:algpart-conj",
+     "kind": "Proposition",
+     "number": "12.6",
+     "title": "Integral measure for A_p, L-value product factorisation, and Galois conjugates"
+    }
+   ],
+   "words": 2167,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 339,
+   "pageEnd": 169
+  },
+  {
+   "slug": "12-3-the-one-square-exchange-law-and-cost-in-squares",
+   "key": "12.3",
+   "number": "12.3",
+   "level": 2,
+   "parent": "12",
+   "unnumbered": false,
+   "title": "The one-square exchange law and cost in squares",
+   "titleHtml": "The one-square exchange law and cost in squares",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 169,
+   "labels": [
+    "sub:one-square"
+   ],
+   "statements": [
+    {
+     "label": "thm:one-square",
+     "kind": "Theorem",
+     "number": "12.7",
+     "title": "One-square exchange law"
+    },
+    {
+     "label": "lem:cost-squares",
+     "kind": "Lemma",
+     "number": "12.8",
+     "title": "Cost of residue powers, primitivity, and one-square exchange cost"
+    }
+   ],
+   "words": 1319,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 636,
+   "pageEnd": 172
+  },
+  {
+   "slug": "12-4-abstract-triangles-grid-triangle-arrows-and-chain-norms",
+   "key": "12.4",
+   "number": "12.4",
+   "level": 2,
+   "parent": "12",
+   "unnumbered": false,
+   "title": "Abstract triangles, grid-triangle arrows, and chain norms",
+   "titleHtml": "Abstract triangles, grid-triangle arrows, and chain norms",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 172,
+   "labels": [
+    "sub:triangle-chains"
+   ],
+   "statements": [
+    {
+     "label": "prop:tri-norms",
+     "kind": "Proposition",
+     "number": "12.9",
+     "title": "Injectivity and Gram determinant of weighted chains in a triangle"
+    },
+    {
+     "label": "def:grid-char-moves",
+     "kind": "Definition",
+     "number": "12.10",
+     "title": "Grid characters, grid spaces, grid-triangle arrows, and definite-level lifts"
+    },
+    {
+     "label": "thm:tri-chains",
+     "kind": "Theorem",
+     "number": "12.11",
+     "title": "Grid triangles and injectivity/norms of ι_ϑ"
+    }
+   ],
+   "words": 2129,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 827,
+   "pageEnd": 175
+  },
+  {
+   "slug": "12-5-tidy-grid-moves-row-ladders-reaching-all-rows-and-proof-of-proposit",
+   "key": "12.5",
+   "number": "12.5",
+   "level": 2,
+   "parent": "12",
+   "unnumbered": false,
+   "title": "Tidy grid moves, row ladders, reaching all rows, and proof of Proposition 12.15",
+   "titleHtml": "Tidy grid moves, row ladders, reaching all rows, and proof of Proposition <a class=\"rhm-ref\" data-ref=\"prop:crude\" href=\"#\">12.15</a>",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 175,
+   "labels": [
+    "sub:crude-rows"
+   ],
+   "statements": [
+    {
+     "label": "prop:row-ladder",
+     "kind": "Proposition",
+     "number": "12.12",
+     "title": "Square move, grid square law, and row ladder"
+    },
+    {
+     "label": "prop:firstcol-reached",
+     "kind": "Proposition",
+     "number": "12.13",
+     "title": "First-column tidy periods, end-period bounds, and reaching all rows"
+    },
+    {
+     "label": "lem:crude-climb",
+     "kind": "Lemma",
+     "number": "12.14",
+     "title": "Grid climbing and end-period arithmetic"
+    },
+    {
+     "label": "prop:crude",
+     "kind": "Proposition",
+     "number": "12.15",
+     "title": "Crude rows"
+    }
+   ],
+   "words": 3304,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 1137,
+   "pageEnd": 180
+  },
+  {
+   "slug": "12-6-avatars-galois-label-uniqueness-label-rigidity-and-proof-of-proposi",
+   "key": "12.6",
+   "number": "12.6",
+   "level": 2,
+   "parent": "12",
+   "unnumbered": false,
+   "title": "Avatars, Galois label uniqueness, label rigidity, and proof of Proposition 12.20",
+   "titleHtml": "Avatars, Galois label uniqueness, label rigidity, and proof of Proposition <a class=\"rhm-ref\" data-ref=\"prop:gridfwd\" href=\"#\">12.20</a>",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 180,
+   "labels": [
+    "sub:good-transfer"
+   ],
+   "statements": [
+    {
+     "label": "def:place-over",
+     "kind": "Definition",
+     "number": "12.16",
+     "title": "Places over v, tame labelling, and determinant periods"
+    },
+    {
+     "label": "lem:avatars-chosen",
+     "kind": "Lemma",
+     "number": "12.17",
+     "title": "Root-of-unity separation and ℓ-adic character avatars"
+    },
+    {
+     "label": "thm:label-rigidity",
+     "kind": "Theorem",
+     "number": "12.18",
+     "title": "Galois label uniqueness and rigidity on W_j and Y_0; former specialist-list item SP-2, closed"
+    },
+    {
+     "label": "thm:good-transfer",
+     "kind": "Theorem",
+     "number": "12.19",
+     "title": "Common Rallis operator and equal Hecke traces on good forms"
+    },
+    {
+     "label": "prop:gridfwd",
+     "kind": "Proposition",
+     "number": "12.20",
+     "title": "Good-form dimension transfer"
+    }
+   ],
+   "words": 2029,
+   "sourceFile": "sec12_exchange_part2.tex",
+   "sourceLine": 1623,
+   "pageEnd": 183
+  },
+  {
+   "slug": "13-p-adic-hodge-exponent-lattices-kummer-charts-and-sparse-thick-letters",
+   "key": "13",
+   "number": "13",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "p-adic Hodge exponent lattices, Kummer charts, and sparse thick letters",
+   "titleHtml": "<rh-m>p</rh-m>-adic Hodge exponent lattices, Kummer charts, and sparse thick letters",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 183,
+   "labels": [
+    "sec:lift"
+   ],
+   "statements": [],
+   "words": 47,
+   "sourceFile": "sec13_lift.tex",
+   "sourceLine": 1,
+   "pageEnd": 183
+  },
+  {
+   "slug": "13-1-kummer-charts-pairing-sides-and-the-cup-product-criterion",
+   "key": "13.1",
+   "number": "13.1",
+   "level": 2,
+   "parent": "13",
+   "unnumbered": false,
+   "title": "Kummer charts, pairing sides, and the cup-product criterion",
+   "titleHtml": "Kummer charts, pairing sides, and the cup-product criterion",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 183,
+   "labels": [
+    "sub:lift-setup"
+   ],
+   "statements": [
+    {
+     "label": "def:lift-sides",
+     "kind": "Definition",
+     "number": "13.1",
+     "title": "Pairing sides, safe pairs, and scaled cup-product vanishing"
+    },
+    {
+     "label": "thm:lift-cupbound",
+     "kind": "Theorem",
+     "number": "13.2",
+     "title": "Cup-product vanishing from safe W(C_p^flat)-lifts"
+    }
+   ],
+   "words": 1132,
+   "sourceFile": "sec13_lift.tex",
+   "sourceLine": 8,
+   "pageEnd": 185
+  },
+  {
+   "slug": "13-2-depth-step-operators-exponent-lattices-and-hodge-expansion",
+   "key": "13.2",
+   "number": "13.2",
+   "level": 2,
+   "parent": "13",
+   "unnumbered": false,
+   "title": "Depth-step operators, exponent lattices, and Hodge expansion",
+   "titleHtml": "Depth-step operators, exponent lattices, and Hodge expansion",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 185,
+   "labels": [
+    "sub:lift-explat"
+   ],
+   "statements": [
+    {
+     "label": "def:lift-explat",
+     "kind": "Definition",
+     "number": "13.3",
+     "title": "Step cost, exponent lattices, and standard exponents"
+    },
+    {
+     "label": "prop:lift-depthsteps",
+     "kind": "Proposition",
+     "number": "13.4",
+     "title": "Galois depth steps at E_a"
+    },
+    {
+     "label": "prop:lift-explat-props",
+     "kind": "Proposition",
+     "number": "13.5",
+     "title": "Properties of exponent lattices and the cS-linear retraction"
+    },
+    {
+     "label": "prop:lift-hodge-exp",
+     "kind": "Proposition",
+     "number": "13.6",
+     "title": "Deepening operators, Hodge-basis criterion, standard exponents, and bilinear additivity"
+    }
+   ],
+   "words": 1562,
+   "sourceFile": "sec13_lift.tex",
+   "sourceLine": 161,
+   "pageEnd": 187
+  },
+  {
+   "slug": "13-3-weight-windows-lift-ideals-and-cokernel-killers",
+   "key": "13.3",
+   "number": "13.3",
+   "level": 2,
+   "parent": "13",
+   "unnumbered": false,
+   "title": "Weight windows, lift ideals, and cokernel killers",
+   "titleHtml": "Weight windows, lift ideals, and cokernel killers",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 187,
+   "labels": [
+    "sub:lift-cokernel"
+   ],
+   "statements": [
+    {
+     "label": "def:lift-windows",
+     "kind": "Definition",
+     "number": "13.7",
+     "title": "Weight windows, lift ideals, and cokernel killers"
+    },
+    {
+     "label": "lem:lift-twowin",
+     "kind": "Lemma",
+     "number": "13.8",
+     "title": "Two-window valuation sum and cyclotomic τ-bound"
+    },
+    {
+     "label": "prop:lift-ideals",
+     "kind": "Proposition",
+     "number": "13.9",
+     "title": "Lift-ideal calculus, derivation rule, and unramified cokernel killers"
+    }
+   ],
+   "words": 825,
+   "sourceFile": "sec13_lift.tex",
+   "sourceLine": 392,
+   "pageEnd": 188
+  },
+  {
+   "slug": "13-4-deep-points-frobenius-walks-auerbach-reduction-and-the-long-gap-lem",
+   "key": "13.4",
+   "number": "13.4",
+   "level": 2,
+   "parent": "13",
+   "unnumbered": false,
+   "title": "Deep points, Frobenius walks, Auerbach reduction, and the long-gap lemma",
+   "titleHtml": "Deep points, Frobenius walks, Auerbach reduction, and the long-gap lemma",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 188,
+   "labels": [
+    "sub:lift-longgap"
+   ],
+   "statements": [
+    {
+     "label": "def:lift-points",
+     "kind": "Definition",
+     "number": "13.10",
+     "title": "Deep elements, points over constants, cuts, and N_i^(l,A)"
+    },
+    {
+     "label": "prop:lift-strict-reach",
+     "kind": "Proposition",
+     "number": "13.11",
+     "title": "Strictness, deepening operators on N, and safe pairs from exponents"
+    },
+    {
+     "label": "thm:lift-walk",
+     "kind": "Theorem",
+     "number": "13.12",
+     "title": "The Frobenius walk and opposite-window cup-product vanishing"
+    },
+    {
+     "label": "prop:lift-auerbach-longgap",
+     "kind": "Proposition",
+     "number": "13.13",
+     "title": "Auerbach jump combination, E-expansion extraction, and the long-gap lemma"
+    }
+   ],
+   "words": 2035,
+   "sourceFile": "sec13_lift.tex",
+   "sourceLine": 498,
+   "pageEnd": 191
+  },
+  {
+   "slug": "13-5-few-low-jumps-tame-charts-sparse-thick-letters-and-the-main-exponen",
+   "key": "13.5",
+   "number": "13.5",
+   "level": 2,
+   "parent": "13",
+   "unnumbered": false,
+   "title": "Few low jumps, tame charts, sparse thick letters, and the main exponent theorems",
+   "titleHtml": "Few low jumps, tame charts, sparse thick letters, and the main exponent theorems",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 191,
+   "labels": [
+    "sub:lift-few-sparse"
+   ],
+   "statements": [
+    {
+     "label": "prop:lift-fewlow",
+     "kind": "Proposition",
+     "number": "13.14",
+     "title": "Colength bound for deep constants and few low jumps"
+    },
+    {
+     "label": "def:lift-tamechart",
+     "kind": "Definition",
+     "number": "13.15",
+     "title": "Tame Kummer chart"
+    },
+    {
+     "label": "prop:lift-tamechart",
+     "kind": "Proposition",
+     "number": "13.16",
+     "title": "Tame-chart existence and ramification-independent cokernel killer"
+    },
+    {
+     "label": "thm:lift-sparse",
+     "kind": "Theorem",
+     "number": "13.17",
+     "title": "Cut-window walk, sparse thick letters, and two-size exponent bounds"
+    },
+    {
+     "label": "thm:lift-main",
+     "kind": "Theorem",
+     "number": "13.18",
+     "title": "Few low jumps and ramification-independent tame-type exponent"
+    }
+   ],
+   "words": 3719,
+   "sourceFile": "sec13_lift.tex",
+   "sourceLine": 784,
+   "pageEnd": 196
+  },
+  {
+   "slug": "14-taylor-wiles-patching-ribet-congruences-selmer-groups-and-fit-twists",
+   "key": "14",
+   "number": "14",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists",
+   "titleHtml": "Taylor–Wiles patching, Ribet congruences, Selmer groups, and fit twists",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 196,
+   "labels": [
+    "sec:selmer"
+   ],
+   "statements": [],
+   "words": 210,
+   "sourceFile": "sec14_selmer_part1.tex",
+   "sourceLine": 1,
+   "pageEnd": 196
+  },
+  {
+   "slug": "14-1-one-prime-transfer-and-first-order-deformation",
+   "key": "14.1",
+   "number": "14.1",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "One-prime transfer and first-order deformation",
+   "titleHtml": "One-prime transfer and first-order deformation",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 196,
+   "labels": [
+    "sub:selmer-oneprime"
+   ],
+   "statements": [
+    {
+     "label": "prop:patch-oneprime",
+     "kind": "Proposition",
+     "number": "14.1",
+     "title": "Line-stabiliser transfer and abstract first-order deformation"
+    }
+   ],
+   "words": 689,
+   "sourceFile": "sec14_selmer_part1.tex",
+   "sourceLine": 7,
+   "pageEnd": 197
+  },
+  {
+   "slug": "14-2-obeying-cocycles-ribet-s-cramer-construction-and-first-order-ribet",
+   "key": "14.2",
+   "number": "14.2",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Obeying cocycles, Ribet’s Cramer construction, and first-order Ribet elements",
+   "titleHtml": "Obeying cocycles, Ribet’s Cramer construction, and first-order Ribet elements",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 197,
+   "labels": [
+    "sub:selmer-ribet"
+   ],
+   "statements": [
+    {
+     "label": "lem:ribet-blocks",
+     "kind": "Lemma",
+     "number": "14.2",
+     "title": "Graph subrepresentation from Artin–Rees"
+    },
+    {
+     "label": "prop:ribet-cramer",
+     "kind": "Proposition",
+     "number": "14.3",
+     "title": "Block Amitsur integrality and double-Cramer Ribet element"
+    },
+    {
+     "label": "def:ribet-defs",
+     "kind": "Definition",
+     "number": "14.4",
+     "title": "Triangle cost, trace ideals, and Ribet elements"
+    },
+    {
+     "label": "thm:ribet-firstorder",
+     "kind": "Theorem",
+     "number": "14.5",
+     "title": "Fitting-ideal block bound and first-order Ribet congruence"
+    }
+   ],
+   "words": 2128,
+   "sourceFile": "sec14_selmer_part1.tex",
+   "sourceLine": 69,
+   "pageEnd": 200
+  },
+  {
+   "slug": "14-3-auxiliary-prime-ties-and-denominator-clearing-at-a-base-level",
+   "key": "14.3",
+   "number": "14.3",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Auxiliary-prime ties and denominator clearing at a base level",
+   "titleHtml": "Auxiliary-prime ties and denominator clearing at a base level",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 200,
+   "labels": [
+    "sub:selmer-oneprimetie"
+   ],
+   "statements": [
+    {
+     "label": "def:selmer-baselevel",
+     "kind": "Definition",
+     "number": "14.6",
+     "title": "Base levels, Taylor–Wiles places, and root strings"
+    },
+    {
+     "label": "prop:patch-tie",
+     "kind": "Proposition",
+     "number": "14.7",
+     "title": "Eigenvector test, twisted trace elements, and auxiliary-prime ties"
+    },
+    {
+     "label": "thm:patch-denom",
+     "kind": "Theorem",
+     "number": "14.8",
+     "title": "Deformed trace at one auxiliary level clears the lift denominator"
+    }
+   ],
+   "words": 1929,
+   "sourceFile": "sec14_selmer_part1.tex",
+   "sourceLine": 177,
+   "pageEnd": 203
+  },
+  {
+   "slug": "14-4-crystalline-relations-row-types-and-the-gram-determinant-bound",
+   "key": "14.4",
+   "number": "14.4",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Crystalline relations, row types, and the Gram-determinant bound",
+   "titleHtml": "Crystalline relations, row types, and the Gram-determinant bound",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 203,
+   "labels": [
+    "sub:selmer-detbound"
+   ],
+   "statements": [
+    {
+     "label": "def:selmer-crys",
+     "kind": "Definition",
+     "number": "14.9",
+     "title": "Crystalline relations, row types, and local loss"
+    },
+    {
+     "label": "prop:selmer-charts",
+     "kind": "Proposition",
+     "number": "14.10",
+     "title": "Crystalline relation intersection, completion embeddings, and disjointness"
+    },
+    {
+     "label": "thm:selmer-detbound",
+     "kind": "Theorem",
+     "number": "14.11",
+     "title": "Gram-determinant bound from denominator-clearing operators"
+    }
+   ],
+   "words": 661,
+   "sourceFile": "sec14_selmer_part1.tex",
+   "sourceLine": 244,
+   "pageEnd": 204
+  },
+  {
+   "slug": "14-5-apt-tuples-hecke-stable-subspaces-hecke-strings-and-rank-one-denomi",
+   "key": "14.5",
+   "number": "14.5",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Apt tuples, Hecke-stable subspaces, Hecke strings, and rank-one denominators",
+   "titleHtml": "Apt tuples, Hecke-stable subspaces, Hecke strings, and rank-one denominators",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 204,
+   "labels": [
+    "sub:selmer-apt"
+   ],
+   "statements": [
+    {
+     "label": "def:selmer-core",
+     "kind": "Definition",
+     "number": "14.12",
+     "title": "Selmer modules, tame generators, geometric Frobenius filters, and m-fold twists"
+    },
+    {
+     "label": "def:selmer-apt",
+     "kind": "Definition",
+     "number": "14.13",
+     "title": "Conjugate self-duality, columns, rows, apt tuples, and labelled columns"
+    },
+    {
+     "label": "prop:selmer-apt-basic",
+     "kind": "Proposition",
+     "number": "14.14",
+     "title": "Level bookkeeping, lattice dictionary, and aptness of auxiliary pairs"
+    },
+    {
+     "label": "prop:selmer-csd-hecke",
+     "kind": "Proposition",
+     "number": "14.15",
+     "title": "Conjugate self-duality, conjugate-place transfer, and Hecke-stable subspaces"
+    },
+    {
+     "label": "prop:selmer-string",
+     "kind": "Proposition",
+     "number": "14.16",
+     "title": "Integral multiples, non-vanishing characteristic values, and Hecke strings"
+    },
+    {
+     "label": "prop:selmer-rankone",
+     "kind": "Proposition",
+     "number": "14.17",
+     "title": "Twisted central averaging and rank-one denominator bound"
+    }
+   ],
+   "words": 2766,
+   "sourceFile": "sec14_selmer_part1.tex",
+   "sourceLine": 299,
+   "pageEnd": 208
+  },
+  {
+   "slug": "14-6-corepresentability-mirror-bounds-sharp-fitting-polynomials-and-root",
+   "key": "14.6",
+   "number": "14.6",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Corepresentability, mirror bounds, sharp Fitting polynomials, and roots of unity",
+   "titleHtml": "Corepresentability, mirror bounds, sharp Fitting polynomials, and roots of unity",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 208,
+   "labels": [
+    "sub:selmer-corep"
+   ],
+   "statements": [
+    {
+     "label": "def:selmer-corep",
+     "kind": "Definition",
+     "number": "14.18",
+     "title": "Anticyclotomic characters, auxiliary primes, families, prime triangles, balanced lattices, and pencils"
+    },
+    {
+     "label": "prop:selmer-corep",
+     "kind": "Proposition",
+     "number": "14.19",
+     "title": "Anticyclotomic auxiliary primes, new-place reduction, and corepresentability"
+    },
+    {
+     "label": "prop:selmer-mirror",
+     "kind": "Proposition",
+     "number": "14.20",
+     "title": "Mirror lemma, sharp Fitting polynomials, and line-point powers"
+    },
+    {
+     "label": "thm:selmer-roots",
+     "kind": "Theorem",
+     "number": "14.21",
+     "title": "Degree-free root-of-unity lower bounds for polynomials"
+    }
+   ],
+   "words": 2690,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 6,
+   "pageEnd": 212
+  },
+  {
+   "slug": "14-7-tilting-reciprocity-laws-triangular-taylor-wiles-primes-and-the-twi",
+   "key": "14.7",
+   "number": "14.7",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Tilting, reciprocity laws, triangular Taylor–Wiles primes, and the Twist Theorem",
+   "titleHtml": "Tilting, reciprocity laws, triangular Taylor–Wiles primes, and the Twist Theorem",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 212,
+   "labels": [
+    "sub:selmer-twist"
+   ],
+   "statements": [
+    {
+     "label": "prop:selmer-tilt",
+     "kind": "Proposition",
+     "number": "14.22",
+     "title": "Ties, mirror Selmer bound, and abstract tilting"
+    },
+    {
+     "label": "thm:selmer-tri",
+     "kind": "Theorem",
+     "number": "14.23",
+     "title": "Reciprocity laws over E^+, Tate-twist triangle cost, and triangular Taylor–Wiles primes"
+    },
+    {
+     "label": "thm:selmer-twist",
+     "kind": "Theorem",
+     "number": "14.24",
+     "title": "Existence of pencils and the Twist Theorem"
+    }
+   ],
+   "words": 3206,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 133,
+   "pageEnd": 216
+  },
+  {
+   "slug": "14-8-thick-spacing-crystalline-ranks-and-local-crystalline-defect-bounds",
+   "key": "14.8",
+   "number": "14.8",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Thick spacing, crystalline ranks, and local crystalline defect bounds",
+   "titleHtml": "Thick spacing, crystalline ranks, and local crystalline defect bounds",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 216,
+   "labels": [
+    "sub:selmer-crysdefect"
+   ],
+   "statements": [
+    {
+     "label": "prop:selmer-spacing",
+     "kind": "Proposition",
+     "number": "14.25",
+     "title": "Thick-place spacing and CM-sign constancy"
+    },
+    {
+     "label": "prop:selmer-crysrank",
+     "kind": "Proposition",
+     "number": "14.26",
+     "title": "Bloch–Kato crystalline cocycle rank and defect bound"
+    },
+    {
+     "label": "thm:selmer-crysdefect",
+     "kind": "Theorem",
+     "number": "14.27",
+     "title": "Local crystalline defect bound and one-place block defect"
+    }
+   ],
+   "words": 1618,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 226,
+   "pageEnd": 218
+  },
+  {
+   "slug": "14-9-real-matching-the-carrier-form-and-galois-value-families",
+   "key": "14.9",
+   "number": "14.9",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Real matching, the carrier form, and Galois value families",
+   "titleHtml": "Real matching, the carrier form, and Galois value families",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 218,
+   "labels": [
+    "sub:selmer-carrier"
+   ],
+   "statements": [
+    {
+     "label": "prop:selmer-realmatch",
+     "kind": "Proposition",
+     "number": "14.28",
+     "title": "Archimedean real matching"
+    },
+    {
+     "label": "prop:selmer-carrier",
+     "kind": "Proposition",
+     "number": "14.29",
+     "title": "Explicit kernel matching and the carrier form"
+    },
+    {
+     "label": "prop:selmer-valfam",
+     "kind": "Proposition",
+     "number": "14.30",
+     "title": "Integral L-value measures and Galois value families"
+    }
+   ],
+   "words": 2740,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 308,
+   "pageEnd": 223
+  },
+  {
+   "slug": "14-10-labelled-columns-base-levels-balanced-rows-and-ribet-s-congruence",
+   "key": "14.10",
+   "number": "14.10",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Labelled columns, base levels, balanced rows, and Ribet’s congruence for columns",
+   "titleHtml": "Labelled columns, base levels, balanced rows, and Ribet’s congruence for columns",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 223,
+   "labels": [
+    "sub:selmer-ribetcols"
+   ],
+   "statements": [
+    {
+     "label": "prop:selmer-labelled",
+     "kind": "Proposition",
+     "number": "14.31",
+     "title": "Labelled columns are rows, quadratic inertia, and twists"
+    },
+    {
+     "label": "prop:selmer-baselevel",
+     "kind": "Proposition",
+     "number": "14.32",
+     "title": "Base level for a good tuple idempotent"
+    },
+    {
+     "label": "prop:selmer-rowbal",
+     "kind": "Proposition",
+     "number": "14.33",
+     "title": "Tame types, local crystalline duality for obeying cocycles, and balanced rows"
+    },
+    {
+     "label": "thm:selmer-ribetcols",
+     "kind": "Theorem",
+     "number": "14.34",
+     "title": "Total crystalline loss and Ribet’s congruence for columns"
+    }
+   ],
+   "words": 2865,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 431,
+   "pageEnd": 227
+  },
+  {
+   "slug": "14-11-denominator-bounds-without-the-even-part-twist-independent-rows-an",
+   "key": "14.11",
+   "number": "14.11",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Denominator bounds without the even part, twist-independent rows, and simultaneous short-Selmer twists",
+   "titleHtml": "Denominator bounds without the even part, twist-independent rows, and simultaneous short-Selmer twists",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 227,
+   "labels": [
+    "sub:selmer-denom-twist"
+   ],
+   "statements": [
+    {
+     "label": "thm:selmer-denom",
+     "kind": "Theorem",
+     "number": "14.35",
+     "title": "Cyclotomic splitting element and denominator bound without the even part"
+    },
+    {
+     "label": "prop:selmer-rowsexist",
+     "kind": "Proposition",
+     "number": "14.36",
+     "title": "Auxiliary-pair row type and twist-independent Galois rows"
+    },
+    {
+     "label": "thm:selmer-twistrows",
+     "kind": "Theorem",
+     "number": "14.37",
+     "title": "Simultaneous short-Selmer m-fold twist"
+    }
+   ],
+   "words": 1626,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 547,
+   "pageEnd": 229
+  },
+  {
+   "slug": "14-12-row-volume-factorisation-and-existence-of-fit-twists-proofs-of-pro",
+   "key": "14.12",
+   "number": "14.12",
+   "level": 2,
+   "parent": "14",
+   "unnumbered": false,
+   "title": "Row volume factorisation and existence of fit twists (Proofs of Propositions 14.39 and 14.40 )",
+   "titleHtml": "Row volume factorisation and existence of fit twists (Proofs of Propositions <a class=\"rhm-ref\" data-ref=\"prop:rowvol\" href=\"#\">14.39</a> and <a class=\"rhm-ref\" data-ref=\"prop:fit\" href=\"#\">14.40</a>)",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 229,
+   "labels": [
+    "sub:selmer-discharge"
+   ],
+   "statements": [
+    {
+     "label": "lem:selmer-rowvol-helpers",
+     "kind": "Lemma",
+     "number": "14.38",
+     "title": "Scaled adjoint determinant and good-lift generation"
+    },
+    {
+     "label": "prop:rowvol",
+     "kind": "Proposition",
+     "number": "14.39",
+     "title": "Volume factorisation"
+    },
+    {
+     "label": "prop:fit",
+     "kind": "Proposition",
+     "number": "14.40",
+     "title": "Existence of fit twists"
+    }
+   ],
+   "words": 1062,
+   "sourceFile": "sec14_selmer_part2.tex",
+   "sourceLine": 617,
+   "pageEnd": 231
+  },
+  {
+   "slug": "15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio",
+   "key": "15",
+   "number": "15",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Comparison forms, separation, Hecke-value heights, and lift-volume ratios",
+   "titleHtml": "Comparison forms, separation, Hecke-value heights, and lift-volume ratios",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 231,
+   "labels": [
+    "sec:rows"
+   ],
+   "statements": [],
+   "words": 339,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 1,
+   "pageEnd": 232
+  },
+  {
+   "slug": "15-1-sharp-p-adic-jet-divisibility-glued-lattices-and-monomial-vectors",
+   "key": "15.1",
+   "number": "15.1",
+   "level": 2,
+   "parent": "15",
+   "unnumbered": false,
+   "title": "Sharp p-adic jet divisibility, glued lattices, and monomial vectors",
+   "titleHtml": "Sharp <rh-m>p</rh-m>-adic jet divisibility, glued lattices, and monomial vectors",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 232,
+   "labels": [
+    "sub:rows-glued"
+   ],
+   "statements": [
+    {
+     "label": "thm:rows-depthjet",
+     "kind": "Theorem",
+     "number": "15.1",
+     "title": "Sharp p-adic lower bound for indicator-datum jets"
+    },
+    {
+     "label": "prop:rows-glued",
+     "kind": "Proposition",
+     "number": "15.2",
+     "title": "Glued lattices and theta descent of product forms"
+    },
+    {
+     "label": "prop:rows-monomvec",
+     "kind": "Proposition",
+     "number": "15.3",
+     "title": "Flat conjugate bound and monomial-reading vector"
+    }
+   ],
+   "words": 2098,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 38,
+   "pageEnd": 235
+  },
+  {
+   "slug": "15-2-period-vanishing-member-orthogonality-and-cartan-integrality",
+   "key": "15.2",
+   "number": "15.2",
+   "level": 2,
+   "parent": "15",
+   "unnumbered": false,
+   "title": "Period vanishing, member orthogonality, and Cartan integrality",
+   "titleHtml": "Period vanishing, member orthogonality, and Cartan integrality",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 235,
+   "labels": [
+    "sub:rows-orth"
+   ],
+   "statements": [
+    {
+     "label": "prop:rows-orth",
+     "kind": "Proposition",
+     "number": "15.4",
+     "title": "Vanishing descents and theta-period orthogonality"
+    },
+    {
+     "label": "prop:rows-cartan",
+     "kind": "Proposition",
+     "number": "15.5",
+     "title": "Cartan-product gauge bound at a glued lattice"
+    }
+   ],
+   "words": 953,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 345,
+   "pageEnd": 236
+  },
+  {
+   "slug": "15-3-holomorphic-isolation-sparse-theta-sums-and-natural-form-approximat",
+   "key": "15.3",
+   "number": "15.3",
+   "level": 2,
+   "parent": "15",
+   "unnumbered": false,
+   "title": "Holomorphic isolation, sparse theta sums, and natural-form approximation",
+   "titleHtml": "Holomorphic isolation, sparse theta sums, and natural-form approximation",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 236,
+   "labels": [
+    "sub:rows-sparse"
+   ],
+   "statements": [
+    {
+     "label": "prop:rows-isolation",
+     "kind": "Proposition",
+     "number": "15.6",
+     "title": "Holomorphic discrete-series integral bound and isolation"
+    },
+    {
+     "label": "prop:rows-sparse",
+     "kind": "Proposition",
+     "number": "15.7",
+     "title": "First minimum of Hom lattices and sparse theta sums"
+    },
+    {
+     "label": "prop:rows-carrier-approx",
+     "kind": "Proposition",
+     "number": "15.8",
+     "title": "Properties of the carrier form and approximation by F^natural_j,i"
+    }
+   ],
+   "words": 1876,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 478,
+   "pageEnd": 240
+  },
+  {
+   "slug": "15-4-three-character-pairs-line-matching-and-separation-of-good-forms",
+   "key": "15.4",
+   "number": "15.4",
+   "level": 2,
+   "parent": "15",
+   "unnumbered": false,
+   "title": "Three character pairs, line matching, and separation of good forms",
+   "titleHtml": "Three character pairs, line matching, and separation of good forms",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 240,
+   "labels": [
+    "sub:rows-sep"
+   ],
+   "statements": [
+    {
+     "label": "prop:rows-flat-height",
+     "kind": "Proposition",
+     "number": "15.9",
+     "title": "Existence of flat pairs and untwisted rank-one height"
+    },
+    {
+     "label": "thm:rows-line-sep",
+     "kind": "Theorem",
+     "number": "15.10",
+     "title": "Twisted theta forms lie on one line, regularity of F^natural_j,i, and separation"
+    }
+   ],
+   "words": 1005,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 789,
+   "pageEnd": 241
+  },
+  {
+   "slug": "15-5-comparison-forms-and-hecke-value-height-bounds",
+   "key": "15.5",
+   "number": "15.5",
+   "level": 2,
+   "parent": "15",
+   "unnumbered": false,
+   "title": "Comparison forms and Hecke-value height bounds",
+   "titleHtml": "Comparison forms and Hecke-value height bounds",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 241,
+   "labels": [
+    "sub:rows-comp"
+   ],
+   "statements": [
+    {
+     "label": "thm:rows-comp",
+     "kind": "Theorem",
+     "number": "15.11",
+     "title": "Comparison forms"
+    },
+    {
+     "label": "lem:rows-hecke-tools",
+     "kind": "Lemma",
+     "number": "15.12",
+     "title": "Fourier pigeonhole, multiplicative pigeonhole, and xs_H,ϑ"
+    },
+    {
+     "label": "prop:rows-testform",
+     "kind": "Proposition",
+     "number": "15.13",
+     "title": "Test form for a rank-one L-value datum"
+    },
+    {
+     "label": "thm:rows-hecke-height",
+     "kind": "Theorem",
+     "number": "15.14",
+     "title": "Hecke-value height bounds"
+    }
+   ],
+   "words": 2120,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 944,
+   "pageEnd": 245
+  },
+  {
+   "slug": "15-6-the-compressed-gram-operator-and-proof-of-proposition-15-17",
+   "key": "15.6",
+   "number": "15.6",
+   "level": 2,
+   "parent": "15",
+   "unnumbered": false,
+   "title": "The compressed Gram operator and proof of Proposition 15.17",
+   "titleHtml": "The compressed Gram operator and proof of Proposition <a class=\"rhm-ref\" data-ref=\"prop:liftvol\" href=\"#\">15.17</a>",
+   "part": "Part IV",
+   "appendix": false,
+   "page": 245,
+   "labels": [
+    "sub:rows-liftvol"
+   ],
+   "statements": [
+    {
+     "label": "lem:rows-cgo",
+     "kind": "Lemma",
+     "number": "15.15",
+     "title": "Adjoint scaling and determinant of the compressed Gram operator"
+    },
+    {
+     "label": "prop:rows-cgo-bounds",
+     "kind": "Proposition",
+     "number": "15.16",
+     "title": "p-adic and archimedean determinant bounds for C_H_j"
+    },
+    {
+     "label": "prop:liftvol",
+     "kind": "Proposition",
+     "number": "15.17",
+     "title": "Lift-volume height ratios"
+    }
+   ],
+   "words": 951,
+   "sourceFile": "sec15_rows_thmC.tex",
+   "sourceLine": 1291,
+   "pageEnd": 246
+  },
+  {
+   "slug": "a-verified-literature-citations-and-convention-bridges",
+   "key": "A",
+   "number": "A",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Verified literature citations and convention bridges",
+   "titleHtml": "Verified literature citations and convention bridges",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 246,
+   "labels": [
+    "app:citations"
+   ],
+   "statements": [],
+   "words": 86,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 5,
+   "pageEnd": 246
+  },
+  {
+   "slug": "a-1-classical-analytic-and-elementary-number-theory",
+   "key": "A.1",
+   "number": "A.1",
+   "level": 2,
+   "parent": "A",
+   "unnumbered": false,
+   "title": "Classical analytic and elementary number theory",
+   "titleHtml": "Classical analytic and elementary number theory",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 246,
+   "labels": [
+    "appA:analytic"
+   ],
+   "statements": [
+    {
+     "label": "prop:appA-dirichlet",
+     "kind": "Proposition",
+     "number": "A.1",
+     "title": "Classical Dirichlet L-functions"
+    },
+    {
+     "label": "prop:appA-sw",
+     "kind": "Proposition",
+     "number": "A.2",
+     "title": "Primes in logarithmic windows in arithmetic progressions"
+    },
+    {
+     "label": "prop:appA-pv",
+     "kind": "Proposition",
+     "number": "A.3",
+     "title": "Pólya–Vinogradov inequality with explicit constant"
+    },
+    {
+     "label": "rem:appA-analytic-routing",
+     "kind": "Remark",
+     "number": "A.4",
+     "title": "Routing of polar Landau and zero-free twist theorems"
+    },
+    {
+     "label": "prop:appA-genus",
+     "kind": "Proposition",
+     "number": "A.5",
+     "title": "Odd class number for prime discriminant d≡7mod8"
+    },
+    {
+     "label": "prop:appA-minkowski",
+     "kind": "Proposition",
+     "number": "A.6",
+     "title": "Minkowski class-number bound and congruence neatness"
+    },
+    {
+     "label": "prop:appA-euler",
+     "kind": "Proposition",
+     "number": "A.7",
+     "title": "Euler-product tail bound, Legendre’s factorial interval, and elementary p-adic valuations"
+    }
+   ],
+   "words": 1859,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 18,
+   "pageEnd": 250
+  },
+  {
+   "slug": "a-2-linear-algebra-geometry-of-numbers-and-representation-theory-of-gln",
+   "key": "A.2",
+   "number": "A.2",
+   "level": 2,
+   "parent": "A",
+   "unnumbered": false,
+   "title": "Linear algebra, geometry of numbers, and representation theory of GLn",
+   "titleHtml": "Linear algebra, geometry of numbers, and representation theory of <rh-m>\\GL_n</rh-m>",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 250,
+   "labels": [
+    "appA:linalg"
+   ],
+   "statements": [
+    {
+     "label": "prop:appA-fischer-auerbach",
+     "kind": "Proposition",
+     "number": "A.8",
+     "title": "Fischer–Hadamard, Auerbach, ultrametric evaluation, central-projector contraction, and Newton power-trace recovery"
+    },
+    {
+     "label": "prop:appA-amitsur",
+     "kind": "Proposition",
+     "number": "A.9",
+     "title": "Amitsur’s integrality consequence and adjugates"
+    },
+    {
+     "label": "prop:appA-witt",
+     "kind": "Proposition",
+     "number": "A.11",
+     "title": "Integral Witt extension, valuation-pair Hermite normal form, idele cutting, and units of norm -1"
+    },
+    {
+     "label": "prop:appA-banaszczyk",
+     "kind": "Proposition",
+     "number": "A.12",
+     "title": "Banaszczyk’s covering-radius transference theorem and reduction-theory background"
+    },
+    {
+     "label": "prop:appA-weyl",
+     "kind": "Proposition",
+     "number": "A.14",
+     "title": "Weyl/Schur modules, minor-product basis, diagonal Schur entries, and free-level pairing integrality"
+    },
+    {
+     "label": "prop:appA-green-tadic",
+     "kind": "Proposition",
+     "number": "A.16",
+     "title": "Green’s characters of GL_n(F_q) and Tadić’s unitary-dual chain background"
+    }
+   ],
+   "words": 3881,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 315,
+   "pageEnd": 255
+  },
+  {
+   "slug": "a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves",
+   "key": "A.3",
+   "number": "A.3",
+   "level": 2,
+   "parent": "A",
+   "unnumbered": false,
+   "title": "Class field theory, Galois cohomology, and CM elliptic curves",
+   "titleHtml": "Class field theory, Galois cohomology, and CM elliptic curves",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 255,
+   "labels": [
+    "appA:cft"
+   ],
+   "statements": [
+    {
+     "label": "prop:appA-chebotarev",
+     "kind": "Proposition",
+     "number": "A.18",
+     "title": "Chebotarev density theorem, existence form"
+    },
+    {
+     "label": "prop:appA-hecke-char",
+     "kind": "Proposition",
+     "number": "A.19",
+     "title": "Algebraic Hecke characters, splitting characters, Hecke L-functions, and Dirichlet S-units"
+    },
+    {
+     "label": "prop:appA-galcoh",
+     "kind": "Proposition",
+     "number": "A.20",
+     "title": "Sah’s lemma, procyclic ℓ-adic unit subgroups, local Tate duality, and Greenberg–Wiles / odd-Sha background"
+    },
+    {
+     "label": "prop:appA-kronecker-cm",
+     "kind": "Proposition",
+     "number": "A.22",
+     "title": "Kronecker’s first limit formula and CM elliptic-curve background"
+    }
+   ],
+   "words": 1827,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 849,
+   "pageEnd": 257
+  },
+  {
+   "slug": "a-4-automorphic-forms-local-global-galois-compatibility-and-the-simple-t",
+   "key": "A.4",
+   "number": "A.4",
+   "level": 2,
+   "parent": "A",
+   "unnumbered": false,
+   "title": "Automorphic forms, local–global Galois compatibility, and the simple trace formula",
+   "titleHtml": "Automorphic forms, local–global Galois compatibility, and the simple trace formula",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 257,
+   "labels": [
+    "appA:galois"
+   ],
+   "statements": [
+    {
+     "label": "def:appA-galrep-dict",
+     "kind": "Definition",
+     "number": "A.24",
+     "title": "Conventions and dictionary for Galois compatibility"
+    },
+    {
+     "label": "lem:appA-unram",
+     "kind": "Lemma",
+     "number": "A.25",
+     "title": "Convention bridges and hypotheses for stably unramified CM fields"
+    },
+    {
+     "label": "thm:appA-spherical",
+     "kind": "Theorem",
+     "number": "A.26",
+     "title": "Spherical local–global Galois compatibility; former specialist-list item SP-2, closed"
+    },
+    {
+     "label": "thm:appA-avatar",
+     "kind": "Theorem",
+     "number": "A.28",
+     "title": "Character-avatar local–global compatibility"
+    },
+    {
+     "label": "prop:appA-trace-tw",
+     "kind": "Proposition",
+     "number": "A.30",
+     "title": "Foundations for the simple trace formula, tame compatibility, Taylor–Wiles operators, and weight congruences"
+    }
+   ],
+   "words": 6280,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 1098,
+   "pageEnd": 266
+  },
+  {
+   "slug": "a-5-weil-representation-siegel-weil-rallis-inner-product-theta-towers-an",
+   "key": "A.5",
+   "number": "A.5",
+   "level": 2,
+   "parent": "A",
+   "unnumbered": false,
+   "title": "Weil representation, Siegel–Weil, Rallis inner product, theta towers, and discrete series",
+   "titleHtml": "Weil representation, Siegel–Weil, Rallis inner product, theta towers, and discrete series",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 266,
+   "labels": [
+    "appA:weil"
+   ],
+   "statements": [
+    {
+     "label": "prop:appA-weil-model",
+     "kind": "Proposition",
+     "number": "A.32",
+     "title": "Weil representation, Bargmann–Fock model, seesaw dual pairs, matrix Gauss sums, and finite Fourier / q-binomial identities"
+    },
+    {
+     "label": "prop:appA-sw-rallis",
+     "kind": "Proposition",
+     "number": "A.33",
+     "title": "Convergent Siegel–Weil, Rallis doubling, theta towers, and period unfolding foundations"
+    },
+    {
+     "label": "prop:appA-ds-arch",
+     "kind": "Proposition",
+     "number": "A.35",
+     "title": "Harish-Chandra formal degree, discrete series coefficients, and cusp-form rapid decay foundations"
+    }
+   ],
+   "words": 1389,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 2027,
+   "pageEnd": 268
+  },
+  {
+   "slug": "a-6-p-adic-hodge-theory-and-bloch-kato-local-conditions",
+   "key": "A.6",
+   "number": "A.6",
+   "level": 2,
+   "parent": "A",
+   "unnumbered": false,
+   "title": "p-adic Hodge theory and Bloch–Kato local conditions",
+   "titleHtml": "<rh-m>p</rh-m>-adic Hodge theory and Bloch–Kato local conditions",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 268,
+   "labels": [
+    "appA:padichodge"
+   ],
+   "statements": [
+    {
+     "label": "prop:appA-tatesen",
+     "kind": "Proposition",
+     "number": "A.37",
+     "title": "Tate–Sen vanishing for twists of C_p"
+    },
+    {
+     "label": "prop:appA-blochkato",
+     "kind": "Proposition",
+     "number": "A.38",
+     "title": "Period-ring bridge, Bloch–Kato rank formula, and crystalline local duality"
+    },
+    {
+     "label": "prop:appA-kisin",
+     "kind": "Proposition",
+     "number": "A.39",
+     "title": "Breuil–Kisin modules, fundamental exact sequence, and Herr complex"
+    }
+   ],
+   "words": 1629,
+   "sourceFile": "appA_citations.tex",
+   "sourceLine": 2212,
+   "pageEnd": 270
+  },
+  {
+   "slug": "b-library-inputs-register-and-auxiliary-proofs",
+   "key": "B",
+   "number": "B",
+   "level": 1,
+   "parent": null,
+   "unnumbered": false,
+   "title": "Library inputs register and auxiliary proofs",
+   "titleHtml": "Library inputs register and auxiliary proofs",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 270,
+   "labels": [
+    "app:libinputs"
+   ],
+   "statements": [],
+   "words": 55,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 7,
+   "pageEnd": 271
+  },
+  {
+   "slug": "b-1-per-fact-library-inputs-register-b1-1-b46-6",
+   "key": "B.1",
+   "number": "B.1",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Per-fact library inputs register (B1.1)–(B46.6)",
+   "titleHtml": "Per-fact library inputs register (B1.1)–(B46.6)",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 271,
+   "labels": [
+    "appB:lookup"
+   ],
+   "statements": [],
+   "words": 10079,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 18,
+   "pageEnd": 283
+  },
+  {
+   "slug": "b-2-conventions-and-normalisations",
+   "key": "B.2",
+   "number": "B.2",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Conventions and normalisations",
+   "titleHtml": "Conventions and normalisations",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 283,
+   "labels": [
+    "sub:appB-conventions"
+   ],
+   "statements": [],
+   "words": 537,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 216,
+   "pageEnd": 284
+  },
+  {
+   "slug": "b-3-custom-analytic-number-theory",
+   "key": "B.3",
+   "number": "B.3",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Custom analytic number theory",
+   "titleHtml": "Custom analytic number theory",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 284,
+   "labels": [
+    "appB:analytic"
+   ],
+   "statements": [
+    {
+     "label": "prop:appB-polar-landau",
+     "kind": "Proposition",
+     "number": "B.1",
+     "title": "Polar Landau lemma"
+    },
+    {
+     "label": "prop:appB-zerofree-twist",
+     "kind": "Proposition",
+     "number": "B.2",
+     "title": "Zero-free quadratic twists for a fixed modulus"
+    }
+   ],
+   "words": 1236,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 227,
+   "pageEnd": 286
+  },
+  {
+   "slug": "b-4-combinatorial-algebra-fitting-bounds-lattices-weyl-modules-and-green",
+   "key": "B.4",
+   "number": "B.4",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Combinatorial algebra, Fitting bounds, lattices, Weyl modules, and Green characters",
+   "titleHtml": "Combinatorial algebra, Fitting bounds, lattices, Weyl modules, and Green characters",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 286,
+   "labels": [
+    "appB:algebra"
+   ],
+   "statements": [
+    {
+     "label": "prop:appB-zeros-cost-degree",
+     "kind": "Proposition",
+     "number": "B.3",
+     "title": "Weighted Combinatorial Nullstellensatz with multiplicity"
+    },
+    {
+     "label": "prop:appB-fitting",
+     "kind": "Proposition",
+     "number": "B.4",
+     "title": "Relative-length calculus, Fitting ideals, and block-determinant bounds"
+    },
+    {
+     "label": "prop:appB-lattices",
+     "kind": "Proposition",
+     "number": "B.5",
+     "title": "Power-series depth, DVR-product SNF and partners, Jacobi perpendicular discriminants, adelic Minkowski II, and short bases"
+    },
+    {
+     "label": "prop:appB-weyl-green",
+     "kind": "Proposition",
+     "number": "B.6",
+     "title": "Weyl/Schur integral calculus, branching, delta forms, and Green character bounds"
+    }
+   ],
+   "words": 6777,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 431,
+   "pageEnd": 295
+  },
+  {
+   "slug": "b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining",
+   "key": "B.5",
+   "number": "B.5",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Normalised CM elliptic curve model and semilinear Weil intertwining",
+   "titleHtml": "Normalised CM elliptic curve model and semilinear Weil intertwining",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 295,
+   "labels": [
+    "appB:cm"
+   ],
+   "statements": [
+    {
+     "label": "prop:appB-cm-model",
+     "kind": "Proposition",
+     "number": "B.7",
+     "title": "Normalised CM elliptic curve model, logarithmic theta, addition, and formal heights"
+    },
+    {
+     "label": "prop:appB-cm-weil",
+     "kind": "Proposition",
+     "number": "B.8",
+     "title": "Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining"
+    }
+   ],
+   "words": 6218,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 1440,
+   "pageEnd": 304
+  },
+  {
+   "slug": "b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei",
+   "key": "B.6",
+   "number": "B.6",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Unitary Weil representation, period vanishing, theta towers, Siegel–Weil, and Rallis bridges",
+   "titleHtml": "Unitary Weil representation, period vanishing, theta towers, Siegel–Weil, and Rallis bridges",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 304,
+   "labels": [
+    "appB:weil"
+   ],
+   "statements": [
+    {
+     "label": "prop:appB-period-vanishing",
+     "kind": "Proposition",
+     "number": "B.9",
+     "title": "Unitary complex-theta period vanishing and Fock/Weil identities"
+    },
+    {
+     "label": "prop:appB-tower",
+     "kind": "Proposition",
+     "number": "B.10",
+     "title": "Unitary theta tower constant term, mixed-model laws, rapid sections, and flip"
+    },
+    {
+     "label": "prop:appB-fock-unfold",
+     "kind": "Proposition",
+     "number": "B.11",
+     "title": "Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting"
+    },
+    {
+     "label": "prop:appB-definite-kernel",
+     "kind": "Proposition",
+     "number": "B.12",
+     "title": "Definite theta kernel and rational equivariance"
+    },
+    {
+     "label": "prop:appB-sw-rallis-hecke",
+     "kind": "Cluster",
+     "number": "B.13",
+     "title": "Cluster B.13 (Matrix Gauss sums, split spherical Hecke transfer, kernel decay, Siegel–Weil, and Rallis doubling)"
+    },
+    {
+     "label": "lem:pilotB-gauss",
+     "kind": "Lemma",
+     "number": "B.13.1",
+     "title": "Finite-ring matrix Gauss sums"
+    },
+    {
+     "label": "lem:pilotB-hecke-spec",
+     "kind": "Lemma",
+     "number": "B.13.2",
+     "title": "Split spherical Hecke commutativity, adjointness, and spectral decomposition"
+    },
+    {
+     "label": "lem:pilotB-hecke-datum",
+     "kind": "Lemma",
+     "number": "B.13.3",
+     "title": "Kernel-indexed left cosets and datum-level split spherical Hecke identity"
+    },
+    {
+     "label": "lem:pilotB-hecke-transfer",
+     "kind": "Lemma",
+     "number": "B.13.4",
+     "title": "Equivariant-map Eichler–Rallis transfer"
+    },
+    {
+     "label": "cor:pilotB-hecke-pairing",
+     "kind": "Corollary",
+     "number": "B.13.5",
+     "title": "Bilinear-pairing and theta-lift Hecke transfer"
+    },
+    {
+     "label": "lem:pilotB-modgrowth",
+     "kind": "Lemma",
+     "number": "B.13.6",
+     "title": "Moderate growth and rational operator-norm bound"
+    },
+    {
+     "label": "lem:pilotB-short-iso",
+     "kind": "Lemma",
+     "number": "B.13.7",
+     "title": "Short rational isotropic vectors"
+    },
+    {
+     "label": "lem:pilotB-twobranch",
+     "kind": "Lemma",
+     "number": "B.13.8",
+     "title": "Two-branch matrix-shift decay"
+    },
+    {
+     "label": "cor:pilotB-target-decay",
+     "kind": "Corollary",
+     "number": "B.13.9",
+     "title": "Target-variable rapid decay and boundedness"
+    },
+    {
+     "label": "lem:pilotB-sw",
+     "kind": "Proposition",
+     "number": "B.13.10",
+     "title": "Convergent unitary Siegel–Weil formula"
+    },
+    {
+     "label": "lem:pilotB-onevec",
+     "kind": "Lemma",
+     "number": "B.13.11",
+     "title": "Definite one-vector formula"
+    },
+    {
+     "label": "lem:pilotB-rallis-doubling",
+     "kind": "Proposition",
+     "number": "B.13.12",
+     "title": "Polarised convergent Rallis inner-product / doubling formula"
+    },
+    {
+     "label": "lem:pilotB-rallis-vanish",
+     "kind": "Lemma",
+     "number": "B.13.13",
+     "title": "Dual datum and fixed-vector polarised Rallis vanishing"
+    },
+    {
+     "label": "lem:pilotB-rallis-euler",
+     "kind": "Lemma",
+     "number": "B.13.14",
+     "title": "Rank-one idempotent-kernel translate identity, injectivity, and Euler coset sum"
+    },
+    {
+     "label": "lem:appB-weilcalc",
+     "kind": "Lemma",
+     "number": "B.14",
+     "title": "Finite Weil calculus at split places"
+    },
+    {
+     "label": "lem:appB-sharp",
+     "kind": "Lemma",
+     "number": "B.15",
+     "title": "Sharp data and Lemma S"
+    },
+    {
+     "label": "prop:appB-adjoint",
+     "kind": "Proposition",
+     "number": "B.16",
+     "title": "Petersson descent and adjointness of theta lifts"
+    },
+    {
+     "label": "prop:appB-seesaw-transfer",
+     "kind": "Proposition",
+     "number": "B.17",
+     "title": "Seesaw period transfer"
+    },
+    {
+     "label": "prop:appB-block-period",
+     "kind": "Proposition",
+     "number": "B.18",
+     "title": "Block-embedding period formula"
+    },
+    {
+     "label": "prop:appB-realconv",
+     "kind": "Proposition",
+     "number": "B.19",
+     "title": "Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts"
+    }
+   ],
+   "words": 29775,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 2316,
+   "pageEnd": 353
+  },
+  {
+   "slug": "b-7-p-adic-hodge-frames-selmer-bounds-tadi-chains-taylor-wiles-and-trace",
+   "key": "B.7",
+   "number": "B.7",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "p-adic Hodge frames, Selmer bounds, Tadić chains, Taylor–Wiles, and trace comparison",
+   "titleHtml": "<rh-m>p</rh-m>-adic Hodge frames, Selmer bounds, Tadić chains, Taylor–Wiles, and trace comparison",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 353,
+   "labels": [
+    "appB:selmer-hodge"
+   ],
+   "statements": [
+    {
+     "label": "prop:appB-kummer-frame",
+     "kind": "Proposition",
+     "number": "B.20",
+     "title": "Kummer charts, Hodge frames, Breuil–Kisin frame theorem, crystalline pairings, and good reduction"
+    },
+    {
+     "label": "prop:appB-selmer-sha",
+     "kind": "Proposition",
+     "number": "B.21",
+     "title": "Selmer conventions, tame cocycles, Greenberg–Wiles relations, odd cyclotomic Sha bound, and residual irreducibility"
+    },
+    {
+     "label": "prop:appB-trace-tadic-tw",
+     "kind": "Proposition",
+     "number": "B.22",
+     "title": "Trace comparison, Tadić chain, Taylor–Wiles operators, local–global compatibility, and Frobenius limits"
+    }
+   ],
+   "words": 18515,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 6280,
+   "pageEnd": 377
+  },
+  {
+   "slug": "b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density",
+   "key": "B.8",
+   "number": "B.8",
+   "level": 2,
+   "parent": "B",
+   "unnumbered": false,
+   "title": "Archimedean discrete series, Haar tubes, Bruhat disintegration, density, and holomorphic near-maximum",
+   "titleHtml": "Archimedean discrete series, Haar tubes, Bruhat disintegration, density, and holomorphic near-maximum",
+   "part": "Appendices",
+   "appendix": true,
+   "page": 377,
+   "labels": [
+    "appB:archimedean"
+   ],
+   "statements": [
+    {
+     "label": "prop:appB-fj-formaldeg",
+     "kind": "Proposition",
+     "number": "B.23",
+     "title": "Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation"
+    },
+    {
+     "label": "prop:appB-haar-sobolev-hua",
+     "kind": "Proposition",
+     "number": "B.24",
+     "title": "Lagrange weights, Bessel Haar and unipotent tubes, Cayley charts, Sobolev chains, Bessel Schur, Hua, and Ostrowski–Taussky"
+    },
+    {
+     "label": "prop:appB-bruhat-unfold-density",
+     "kind": "Proposition",
+     "number": "B.25",
+     "title": "Star-ring places, Leray disintegration, Bruhat big cell, quotient unfolding, reproducing kernels, one-sided Poisson, finite-place density, and torus majorants"
+    },
+    {
+     "label": "prop:appB-holo-nearmax",
+     "kind": "Proposition",
+     "number": "B.26",
+     "title": "Holomorphic discrete-series minors and explicit near-maximum point lemma"
+    }
+   ],
+   "words": 13718,
+   "sourceFile": "appB_custom.tex",
+   "sourceLine": 8492,
+   "pageEnd": 398
+  },
+  {
+   "slug": "notation-index",
+   "key": "notation-index",
+   "number": "",
+   "level": 1,
+   "parent": null,
+   "unnumbered": true,
+   "title": "Notation index",
+   "titleHtml": "Notation index",
+   "part": "Back matter",
+   "appendix": false,
+   "page": 398,
+   "labels": [
+    "sec:notation-index"
+   ],
+   "statements": [],
+   "words": 2001,
+   "sourceFile": "sec_notation_index.tex",
+   "sourceLine": 6,
+   "pageEnd": 400
+  },
+  {
+   "slug": "acknowledgements",
+   "key": "acknowledgements",
+   "number": "",
+   "level": 1,
+   "parent": null,
+   "unnumbered": true,
+   "title": "Acknowledgements",
+   "titleHtml": "Acknowledgements",
+   "part": "Back matter",
+   "appendix": false,
+   "page": 400,
+   "labels": [
+    "sec:acknowledgements"
+   ],
+   "statements": [],
+   "words": 86,
+   "sourceFile": "main.tex",
+   "sourceLine": 226,
+   "pageEnd": 406
+  }
+ ],
+ "bibliography": [
+  {
+   "key": "ABW82",
+   "label": "ABW82"
+  },
+  {
+   "key": "AC89",
+   "label": "AC89"
+  },
+  {
+   "key": "Alo99",
+   "label": "Alo99"
+  },
+  {
+   "key": "Alp26",
+   "label": "Alp26"
+  },
+  {
+   "key": "Ami80",
+   "label": "Ami80"
+  },
+  {
+   "key": "Apo76",
+   "label": "Apo76"
+  },
+  {
+   "key": "Ax70",
+   "label": "Ax70"
+  },
+  {
+   "key": "Ban93",
+   "label": "Ban93"
+  },
+  {
+   "key": "BC09",
+   "label": "BC09"
+  },
+  {
+   "key": "Beh46",
+   "label": "Beh46"
+  },
+  {
+   "key": "Ber02",
+   "label": "Ber02"
+  },
+  {
+   "key": "Ber04",
+   "label": "Ber04"
+  },
+  {
+   "key": "Ber84",
+   "label": "Ber84"
+  },
+  {
+   "key": "BH05",
+   "label": "BH05"
+  },
+  {
+   "key": "BH11",
+   "label": "BH11"
+  },
+  {
+   "key": "BK90",
+   "label": "BK90"
+  },
+  {
+   "key": "BK93",
+   "label": "BK93"
+  },
+  {
+   "key": "BLGGT14",
+   "label": "BLGGT14"
+  },
+  {
+   "key": "BLGGT14b",
+   "label": "BLGGT14b"
+  },
+  {
+   "key": "BMS18",
+   "label": "BMS18"
+  },
+  {
+   "key": "Boc83",
+   "label": "Boc83"
+  },
+  {
+   "key": "Bor63",
+   "label": "Bor63"
+  },
+  {
+   "key": "Bor66",
+   "label": "Bor66"
+  },
+  {
+   "key": "Bou63",
+   "label": "Bou63"
+  },
+  {
+   "key": "Bra41",
+   "label": "Bra41"
+  },
+  {
+   "key": "BV83",
+   "label": "BV83"
+  },
+  {
+   "key": "Car14",
+   "label": "Car14"
+  },
+  {
+   "key": "Car85",
+   "label": "Car85"
+  },
+  {
+   "key": "Cas67",
+   "label": "Cas67"
+  },
+  {
+   "key": "Cas80",
+   "label": "Cas80"
+  },
+  {
+   "key": "CH13",
+   "label": "CH13"
+  },
+  {
+   "key": "Che14",
+   "label": "Che14"
+  },
+  {
+   "key": "CHT08",
+   "label": "CHT08"
+  },
+  {
+   "key": "Col98",
+   "label": "Col98"
+  },
+  {
+   "key": "Con11",
+   "label": "Con11"
+  },
+  {
+   "key": "Cox89",
+   "label": "Cox89"
+  },
+  {
+   "key": "CS67",
+   "label": "CS67"
+  },
+  {
+   "key": "CS74",
+   "label": "CS74"
+  },
+  {
+   "key": "Dav87",
+   "label": "Dav87"
+  },
+  {
+   "key": "DDT97",
+   "label": "DDT97"
+  },
+  {
+   "key": "DEP80",
+   "label": "DEP80"
+  },
+  {
+   "key": "Deu41",
+   "label": "Deu41"
+  },
+  {
+   "key": "Die55",
+   "label": "Die55"
+  },
+  {
+   "key": "EHLS20",
+   "label": "EHLS20"
+  },
+  {
+   "key": "EP20",
+   "label": "EP20"
+  },
+  {
+   "key": "FH91",
+   "label": "FH91"
+  },
+  {
+   "key": "Fin06",
+   "label": "Fin06"
+  },
+  {
+   "key": "Fir15",
+   "label": "Fir15"
+  },
+  {
+   "key": "FJ80",
+   "label": "FJ80"
+  },
+  {
+   "key": "FM25",
+   "label": "FM25"
+  },
+  {
+   "key": "Fol89",
+   "label": "Fol89"
+  },
+  {
+   "key": "Fon94",
+   "label": "Fon94"
+  },
+  {
+   "key": "Fre91",
+   "label": "Fre91"
+  },
+  {
+   "key": "FS21",
+   "label": "FS21"
+  },
+  {
+   "key": "GHY01",
+   "label": "GHY01"
+  },
+  {
+   "key": "God66",
+   "label": "God66"
+  },
+  {
+   "key": "GPSR87",
+   "label": "GPSR87"
+  },
+  {
+   "key": "GQT14",
+   "label": "GQT14"
+  },
+  {
+   "key": "Gre55",
+   "label": "Gre55"
+  },
+  {
+   "key": "Gre92",
+   "label": "Gre92"
+  },
+  {
+   "key": "Gro99",
+   "label": "Gro99"
+  },
+  {
+   "key": "Gue11",
+   "label": "Gue11"
+  },
+  {
+   "key": "GW09",
+   "label": "GW09"
+  },
+  {
+   "key": "GZ14",
+   "label": "GZ14"
+  },
+  {
+   "key": "HC55",
+   "label": "HC55"
+  },
+  {
+   "key": "HC66",
+   "label": "HC66"
+  },
+  {
+   "key": "Hel84",
+   "label": "Hel84"
+  },
+  {
+   "key": "Her98",
+   "label": "Her98"
+  },
+  {
+   "key": "HK03",
+   "label": "HK03"
+  },
+  {
+   "key": "How79",
+   "label": "How79"
+  },
+  {
+   "key": "How89",
+   "label": "How89"
+  },
+  {
+   "key": "HT01",
+   "label": "HT01"
+  },
+  {
+   "key": "Hua63",
+   "label": "Hua63"
+  },
+  {
+   "key": "Jac62",
+   "label": "Jac62"
+  },
+  {
+   "key": "Jan03",
+   "label": "Jan03"
+  },
+  {
+   "key": "JS81",
+   "label": "JS81"
+  },
+  {
+   "key": "Jut75",
+   "label": "Jut75"
+  },
+  {
+   "key": "Kal07",
+   "label": "Kal07"
+  },
+  {
+   "key": "Kap50",
+   "label": "Kap50"
+  },
+  {
+   "key": "Kir16",
+   "label": "Kir16"
+  },
+  {
+   "key": "Kis06",
+   "label": "Kis06"
+  },
+  {
+   "key": "KL06",
+   "label": "KL06"
+  },
+  {
+   "key": "KMSW14",
+   "label": "KMSW14"
+  },
+  {
+   "key": "Kna02",
+   "label": "Kna02"
+  },
+  {
+   "key": "Kna86",
+   "label": "Kna86"
+  },
+  {
+   "key": "Kon63",
+   "label": "Kon63"
+  },
+  {
+   "key": "KR94",
+   "label": "KR94"
+  },
+  {
+   "key": "Kud84",
+   "label": "Kud84"
+  },
+  {
+   "key": "Kud94",
+   "label": "Kud94"
+  },
+  {
+   "key": "KV78",
+   "label": "KV78"
+  },
+  {
+   "key": "Lab11",
+   "label": "Lab11"
+  },
+  {
+   "key": "Lan35",
+   "label": "Lan35"
+  },
+  {
+   "key": "Lan94",
+   "label": "Lan94"
+  },
+  {
+   "key": "LeanRH26",
+   "label": "Lean26"
+  },
+  {
+   "key": "Li90",
+   "label": "Li90"
+  },
+  {
+   "key": "Li92",
+   "label": "Li92"
+  },
+  {
+   "key": "Li97",
+   "label": "Li97"
+  },
+  {
+   "key": "Liu11",
+   "label": "Liu11"
+  },
+  {
+   "key": "Mil06",
+   "label": "Mil06"
+  },
+  {
+   "key": "Mil20",
+   "label": "Mil20"
+  },
+  {
+   "key": "Mok15",
+   "label": "Mok15"
+  },
+  {
+   "key": "MP96",
+   "label": "MP96"
+  },
+  {
+   "key": "MS12",
+   "label": "MS12"
+  },
+  {
+   "key": "MV07",
+   "label": "MV07"
+  },
+  {
+   "key": "MVW87",
+   "label": "MVW87"
+  },
+  {
+   "key": "MW84",
+   "label": "MW84"
+  },
+  {
+   "key": "MW89",
+   "label": "MW89"
+  },
+  {
+   "key": "Neu99",
+   "label": "Neu99"
+  },
+  {
+   "key": "NSW08",
+   "label": "NSW08"
+  },
+  {
+   "key": "OT51",
+   "label": "OT51"
+  },
+  {
+   "key": "Oze23",
+   "label": "Oze23"
+  },
+  {
+   "key": "Par15",
+   "label": "Par15"
+  },
+  {
+   "key": "PR94",
+   "label": "PR94"
+  },
+  {
+   "key": "PY00",
+   "label": "PY00"
+  },
+  {
+   "key": "Ral82",
+   "label": "Ral82"
+  },
+  {
+   "key": "Ral84",
+   "label": "Ral84"
+  },
+  {
+   "key": "Ral84b",
+   "label": "Ral84b"
+  },
+  {
+   "key": "Ral87",
+   "label": "Ral87"
+  },
+  {
+   "key": "Rub00",
+   "label": "Rub00"
+  },
+  {
+   "key": "Rub26",
+   "label": "Rub26"
+  },
+  {
+   "key": "Ser26",
+   "label": "Ser26"
+  },
+  {
+   "key": "Ser67",
+   "label": "Ser67"
+  },
+  {
+   "key": "Ser73",
+   "label": "Ser73"
+  },
+  {
+   "key": "Ser77",
+   "label": "Ser77"
+  },
+  {
+   "key": "Ser79",
+   "label": "Ser79"
+  },
+  {
+   "key": "Ser97",
+   "label": "Ser97"
+  },
+  {
+   "key": "Sha06",
+   "label": "Sha06"
+  },
+  {
+   "key": "Shi71",
+   "label": "Shi71"
+  },
+  {
+   "key": "Shi75",
+   "label": "Shi75"
+  },
+  {
+   "key": "Shi76",
+   "label": "Shi76"
+  },
+  {
+   "key": "Shi76b",
+   "label": "Shi76b"
+  },
+  {
+   "key": "Sie35",
+   "label": "Sie35"
+  },
+  {
+   "key": "Sie61",
+   "label": "Sie61"
+  },
+  {
+   "key": "Sil09",
+   "label": "Sil09"
+  },
+  {
+   "key": "Sil94",
+   "label": "Sil94"
+  },
+  {
+   "key": "Sun07",
+   "label": "Sun07"
+  },
+  {
+   "key": "Tad86",
+   "label": "Tad86"
+  },
+  {
+   "key": "Tam63",
+   "label": "Tam63"
+  },
+  {
+   "key": "Tat67",
+   "label": "Tat67"
+  },
+  {
+   "key": "Tat67b",
+   "label": "Tat67b"
+  },
+  {
+   "key": "TW95",
+   "label": "TW95"
+  },
+  {
+   "key": "TY07",
+   "label": "TY07"
+  },
+  {
+   "key": "Wal88",
+   "label": "Wal88"
+  },
+  {
+   "key": "Wan25",
+   "label": "Wan25"
+  },
+  {
+   "key": "Was97",
+   "label": "Was97"
+  },
+  {
+   "key": "Wei56",
+   "label": "Wei56"
+  },
+  {
+   "key": "Wei64",
+   "label": "Wei64"
+  },
+  {
+   "key": "Wei65",
+   "label": "Wei65"
+  },
+  {
+   "key": "Wil95",
+   "label": "Wil95"
+  },
+  {
+   "key": "Yam13",
+   "label": "Yam13"
+  },
+  {
+   "key": "Yam14",
+   "label": "Yam14"
+  },
+  {
+   "key": "Yan97",
+   "label": "Yan97"
+  }
+ ]
+}

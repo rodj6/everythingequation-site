@@ -1,0 +1,236 @@
+<p>For <rh-m>\sigma\in\Gal(\C/K)</rh-m>, let <rh-m>\pi_\sigma\in\mathrm{Sym}(\Phi)</rh-m> satisfy
+<rh-m>\sigma\circ\Phi_v=\Phi_{\pi_\sigma(v)}</rh-m>. Call <rh-m>f,f'\in\cW_f</rh-m> <em>jet-conjugate</em>, written
+<rh-m>f\sim_{\sigma,t,t'}f'</rh-m> if
+<rh-m>\sigma(T_t f)=\mathrm{rename}(\pi_\sigma^{-1})(T_{t'}f')</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-conjgen" data-label="prop:conjgen"><p class="rhm-statement-head"><strong>Proposition 5.9</strong> <span class="rhm-statement-title">(Conjugate generator and global constant <rh-m>C_{\mathrm{jet}}(P)</rh-m>)</span></p><div class="rhm-statement-body"><p>There exists <rh-m>C_{\mathrm{jet}}(P)\in\N</rh-m> (depending only on <rh-m>P</rh-m>) such that for each <rh-m>s\in\N</rh-m> there
+is <rh-m>B\colon\Gal(\C/K)\to\A_{E,f}</rh-m> with the following property: for every <rh-m>V=I_n</rh-m> over <rh-m>E=E_s</rh-m>,</p>
+<p>(a) some <rh-m>c\in\C^\times</rh-m> satisfies <rh-m>|\iota(c\,v_0(j_f(x)))|_p\le1</rh-m> (<rh-m>\forall p,\iota,x\in\A_{E,f}^n</rh-m>)
+and <rh-m>|\sigma(c\,v_0(j_f(x)))|\le\exp(C_{\mathrm{jet}}(P)N_1^2)^{|n|}</rh-m> (<rh-m>\forall\sigma\in\Gal(\C/K),x</rh-m>);</p>
+<p>(b) some <rh-m>F\in\cW_f</rh-m> has <rh-m>\theta(F)=1</rh-m>, <rh-m>\{H_f(x)F:x\in\A_{E,f}^n\}</rh-m> spanning <rh-m>\cW_f</rh-m>,
+and for each <rh-m>\sigma\in\Gal(\C/K)</rh-m> there exist <rh-m>t\in\C</rh-m> (<rh-m>|t|^2=\Omega^{-1}</rh-m>) and <rh-m>F'\in\cW_f</rh-m> with
+<rh-m>H_f(x)F\sim_{\sigma,\mathrm{per},t}H_f(B_\sigma x)F'</rh-m> (<rh-m>\forall x\in\A_{E,f}^n</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:conjgen"><p class="rhm-proof-head"><em>Proof.</em></p><p>Since <rh-m>a_1(\mathcal{E})</rh-m> is integral at every prime <a class="rhm-lib" data-ref="lib:B8.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B8-1" title="(B8.1): New">(B8.1)</a>, it is algebraic over <rh-m>\Q</rh-m>
+(by the transcendental-embedding argument in the proof of Proposition <a class="rhm-ref" data-ref="prop:height" href="/riemann-hypothesis/reader/1-2-conventions-heights-and-the-product-formula#prop-height" title="Proposition 1.4: Height calculus and product formula">1.4</a>(d):
+otherwise some <rh-m>\iota\colon\C\to\overline{\Q}_p</rh-m> sends <rh-m>a_1(\mathcal{E})</rh-m> to an element of
+norm <rh-m>&gt;1</rh-m>), so the curves <rh-m>\mathcal{E}^\sigma</rh-m> (<rh-m>\sigma\in\Gal(\C/K)</rh-m>) form
+finitely many isomorphism classes. For each <rh-m>\mathcal{E}^\sigma</rh-m>, the function
+<rh-m>y\mapsto|(U_y\theta_{\mathcal{E}^\sigma})(0)|=\exp(-\frac{\pi|y|^2}{2\,\mathrm{area}(\Lambda_{\mathcal{E}^\sigma})})|\theta_{\mathcal{E}^\sigma}(y)|</rh-m>
+is continuous and <rh-m>\Lambda_{\mathcal{E}^\sigma}</rh-m>-periodic in <rh-m>y</rh-m> (by the Appell–Humbert
+quasi-periodicity of <rh-m>\theta_{\mathcal{E}^\sigma}</rh-m>), hence attains a finite maximum on the compact
+torus <rh-m>\C/\Lambda_{\mathcal{E}^\sigma}</rh-m>; taking the maximum over the finitely many isomorphism
+classes <rh-m>\mathcal{E}^\sigma</rh-m> gives a uniform bound <rh-m>M_0(P)</rh-m>, and we set
+<rh-m>C_{\mathrm{jet}}(P)=\lceil M_0(P)\rceil+4</rh-m>. By the soft main
+theorem of CM <a class="rhm-lib" data-ref="lib:B8.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B8-1" title="(B8.1): New">(B8.1)</a>, for each <rh-m>\sigma\in\Gal(\C/K)</rh-m> there exist <rh-m>\Omega_\sigma\in\C^\times</rh-m>
+(<rh-m>\mathrm{area}(\mathcal{E}^\sigma)=|\Omega_\sigma|^2\sqrt d/2</rh-m>), <rh-m>e_\sigma\in\N_{&gt;0}</rh-m>
+(<rh-m>e_\sigma\Omega_\sigma\in\Lambda_{\mathcal{E}^\sigma}</rh-m>), <rh-m>\beta_\sigma\in\A_{K,f}</rh-m>, and <rh-m>a_S\in K</rh-m>
+clustering at <rh-m>\beta_\sigma</rh-m> as <rh-m>S\subset K</rh-m> grows such that
+<rh-m>\sigma(\mathrm{Tay}_0(U_{x\Omega_0}\theta_{\mathcal{E}}))=\mathrm{Tay}_0(U_{x\Omega_\sigma a_S}\theta_{\mathcal{E}^\sigma})</rh-m>
+(<rh-m>\forall x\in S</rh-m>). Set <rh-m>B_\sigma=\beta_\sigma\in\A_{E,f}</rh-m>.</p>
+<p>For <rh-m>s</rh-m> and <rh-m>V=I_n</rh-m>, put <rh-m>N=N_1(s)</rh-m> and apply Proposition <a class="rhm-ref" data-ref="prop:framesec" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#prop-framesec" title="Proposition 5.4: Curve theta products in cW_f">5.4</a> to <rh-m>(\zeta^j)_{j&lt;N}</rh-m>
+repeated <rh-m>N</rh-m> times (length <rh-m>N^2</rh-m>): with <rh-m>\delta=N,C=\mathcal{E},a=\Omega_0</rh-m> to get <rh-m>F\in\cW_f</rh-m> with
+<rh-m>\theta(F)=1</rh-m>, <rh-m>p</rh-m>-adically integral values, and <rh-m>\mathrm{VE}_V(N,N^2,F)</rh-m> (shifts <rh-m>x_j</rh-m>, <rh-m>j\in K_0</rh-m>,
+<rh-m>|K_0|=N^{4f|n|}</rh-m>, multiplier <rh-m>m_0</rh-m>); and per <rh-m>\sigma</rh-m> with <rh-m>\delta=Ne_\sigma,C=\mathcal{E}^\sigma,a=e_\sigma\Omega_\sigma</rh-m>
+to get <rh-m>F'\in\cW_f</rh-m>. Taking <rh-m>\ell_0(v)=m_0^{-1}\langle v_0,H_f(-x_{j_0})v\rangle</rh-m> for
+<rh-m>j_0\in K_0</rh-m> with <rh-m>\ell_0(F)\ne0</rh-m> (such <rh-m>j_0</rh-m> exists since pairing <rh-m>\mathrm{VE}_V(N,N^2,F)</rh-m> at
+<rh-m>\ell=\theta_V</rh-m> with <rh-m>v_0</rh-m> yields <rh-m>|K_0|\theta_V(F)\langle v_0,v_0\rangle=|K_0|\ne0</rh-m>) gives
+<rh-m>c:=|K_0|\ell_0(F)\ne0</rh-m> and
+<rh-m>c\,v_0=\sum_{j\in K_0}m_0\ell_0(H_f(x_j)v_0)H_f(-x_j)F</rh-m>. Each coefficient
+<rh-m>m_0\ell_0(H_f(x_j)v_0)=\langle v_0,H_f(-x_{j_0})H_f(x_j)v_0\rangle=\psi_0(-\frac12 x_j^*x_{j_0})\mathbf{1}_{\Ohat_E^n}(x_j-x_{j_0})\mathrm{sc}(x_j-x_{j_0})^{-1}</rh-m>
+is <rh-m>0</rh-m> or a root of unity, so <rh-m>c\,v_0</rh-m> is <rh-m>p</rh-m>-adically integral (evaluating <rh-m>H_f(x)(c\,v_0)</rh-m> via
+<rh-m>H_f(x)H_f(-x_j)=\psi_0(-\frac12 x_j^*x)H_f(x-x_j)</rh-m>) and lies in the span of unmodified translates
+<rh-m>H_f(\cdot)F</rh-m> (which therefore span <rh-m>\cW_f</rh-m>).</p>
+<p>For <rh-m>\sigma\in\Gal(\C/K)</rh-m>, <rh-m>t=\sigma(s_1)a_{\mathrm{ar}}/\Omega_\sigma</rh-m> has
+<rh-m>|t|^2=\mathrm{rd}_E/(2\pi e^{\ell_d})=\Omega^{-1}</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:periods" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#lem-periods" title="Lemma 5.1: Period moduli and p-adic norms">5.1</a>(a),
+<rh-m>\mathrm{area}(\mathcal{E}^\sigma)=|\Omega_\sigma|^2\sqrt d/2</rh-m>, and Chowla–Selberg. By local
+constancy and density of <rh-m>\mathrm{fin}(E^n)</rh-m>, check <rh-m>H_f(x)F\sim_{\sigma,\mathrm{per},t}H_f(B_\sigma x)F'</rh-m>
+at <rh-m>x=\mathrm{fin}(\gamma)</rh-m> (<rh-m>\gamma\in E^n</rh-m>): pick <rh-m>S</rh-m> containing all
+<rh-m>-\mathrm{Tr}_{E/K}(\gamma_k\overline{\zeta^j})/N</rh-m> and <rh-m>a_S</rh-m> near <rh-m>\beta_\sigma</rh-m> so that
+<rh-m>H_f(\mathrm{fin}(a_S\gamma))F'=H_f(B_\sigma\mathrm{fin}(\gamma))F'</rh-m>;
+Proposition <a class="rhm-ref" data-ref="prop:framesec" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#prop-framesec" title="Proposition 5.4: Curve theta products in cW_f">5.4</a>(a) matches the CM theorem directly (with no extra scalar).
+Constant terms give <rh-m>\sigma(F(j_f(x)))=\sigma(\theta(H_f(x)F))=\theta(H_f(B_\sigma x)F')=F'(j_f(B_\sigma x))</rh-m>,
+whose modulus is bounded by <rh-m>M_0(P)^{N^2|n|}</rh-m> (as <rh-m>F'(j_f(B_\sigma x))</rh-m> is a product of <rh-m>N^2|n|</rh-m>
+values <rh-m>(U_{y_{i,k}}\theta_{\mathcal{E}^\sigma})(0)</rh-m>); summing over <rh-m>j\in K_0</rh-m> via
+<rh-m>c\,v_0(j_f(x))=\sum_{j\in K_0}m_0\ell_0(H_f(x_j)v_0)\psi_0(-\frac12 x_j^*x)F(j_f(x-x_j))</rh-m>
+(<rh-m>|K_0|=N^{4f|n|}\le e^{4N^2|n|}</rh-m>, <rh-m>f\le N</rh-m>) yields
+<rh-m>|\sigma(c\,v_0(j_f(x)))|\le N^{4f|n|}M_0(P)^{N^2|n|}\le\exp(C_{\mathrm{jet}}(P)N^2)^{|n|}</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Integral vacuum, admissible combinations, and standard data.</strong> 
+Let <rh-m>\kappa_0=\kappa_0(P,s)\in\C^\times</rh-m> be <rh-m>c\ne0</rh-m> from Proposition <a class="rhm-ref" data-ref="prop:conjgen" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-conjgen" title="Proposition 5.9: Conjugate generator and global constant C_jet(P)">5.9</a>(a) for
+<rh-m>I_1</rh-m> over <rh-m>E_s</rh-m>. For <rh-m>V=I_n</rh-m>, set <rh-m>\theta^\circ_V:=\kappa_0^{|n|}v_0</rh-m>. Since
+<rh-m>\theta^\circ_V(j_f(x))=\prod_{i\in n}\kappa_0v_{0,I_1}(j_f(x_i))</rh-m>, Proposition <a class="rhm-ref" data-ref="prop:conjgen" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-conjgen" title="Proposition 5.9: Conjugate generator and global constant C_jet(P)">5.9</a>(a)
+gives <rh-m>|\iota(\theta^\circ_V(j_f(x)))|_p\le1</rh-m> (<rh-m>\forall p,\iota,x</rh-m>),
+<rh-m>|\sigma(\theta^\circ_V(j_f(x)))|\le\exp(C_{\mathrm{jet}}(P)N_1^2)^{|n|}</rh-m> (<rh-m>\forall\sigma\in\Gal(\C/K),x</rh-m>),
+and <rh-m>\theta^\circ_V(j_f(x))\ne0</rh-m> for some <rh-m>x</rh-m> (<rh-m>\langle v_0,v_0\rangle=1</rh-m>, and
+<rh-m>\sup_x|f(j_f(x))|\le M\implies|\langle f,f\rangle|\le M^2</rh-m> by density of <rh-m>E^n</rh-m>).</p>
+<p>For <rh-m>\delta\in\cO_K</rh-m> and finite places <rh-m>S</rh-m> of <rh-m>E_s</rh-m>, put
+<rh-m>I_\delta(S):=\{x\in\A_{E,f}^n:\forall i,\forall w\in S,\,(\delta x_i)_w\in\cO_{E,w}\}</rh-m>,
+and at a prime <rh-m>p</rh-m> and <rh-m>\iota\colon\C\to\Cp</rh-m> define the <rh-m>\C_\iota</rh-m>-submodule of <em>standard data</em>
+<rh-m>\mathrm{Std}_\delta(V):=\Span_{\C_\iota}\{\varrho_f(x)\theta^\circ_V:x\in I_\delta(\{w\mid p\})\}\subset\cW_f</rh-m>.
+Recall (Definition <a class="rhm-ref" data-ref="def:admcomb" href="/riemann-hypothesis/reader/6-2-admissible-combinations-away-integrality-and-fock-coefficient-decay#def-admcomb" title="Definition 6.3: Away-integrality, weighted translations, and admissible combinations">6.3</a>) <rh-m>\C_{(q)}=\{z\in\C:\forall l\nmid q,\forall\iota_l,\,|\iota_l(z)|_l\le1\}</rh-m>
+and <rh-m>z\in\mathcal{A}(v;A,q,d_0,P_0,B)</rh-m> (<rh-m>z=\sum_{x\in A}r_xv(x)</rh-m>, <rh-m>d_0r_x\in\C_{(q)}</rh-m>,
+<rh-m>P_0\implies\forall\sigma\in\Aut(\C),\,\sum_x|\sigma(r_x)|\le B</rh-m>). For a modulus <rh-m>\fm</rh-m> of <rh-m>E</rh-m>
+(support <rh-m>S_\fm</rh-m>), <rh-m>q\ge1</rh-m>, <rh-m>g\in\cO_E</rh-m> (<rh-m>gq\in\fm</rh-m>), <rh-m>d_1\in\Ohat_E</rh-m> (<rh-m>d_1q\equiv0\pmod{\fm}</rh-m>), and
+<rh-m>\Psi\colon(\cO_E/\fm)^n\to\C_{(q)}</rh-m> with <rh-m>(P_0\implies\forall\sigma,\,\sum_x|\sigma(\Psi(x))|\le B)</rh-m>,
+finite Fourier inversion on <rh-m>(\cO_E/\fm)^n</rh-m>
+(<rh-m>\Psi(z)=\sum_a\Psi(a)|R|^{-n}\sum_b\psi_{\fm}((z-a)\cdot b)</rh-m>, <rh-m>|R|=\Nm(\fm)\mid\Nm(g)q^{2f}</rh-m>)
+gives, with <rh-m>A_{q,\bar d_1}=\{x:\bar d_1x\text{ integral away from }q\}</rh-m>,
+the projection <rh-m>v=\pr_{V,\fm}(u):=\int_{\Ohat_E^n}\varrho_f(\mathbf{1}_{S_\fm\cup\bar S_\fm}y)u\,dy</rh-m>,
+and the named operator <rh-m>\mathrm{nm}_V(\fm,\Psi,u)</rh-m> (Definition <a class="rhm-ref" data-ref="def:ch6-weil" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#def-ch6-weil" title="Definition 6.1: Characters, Weil projections, named operators, vacuum data, and Δ_f">6.1</a>),
+<span class="rhm-anchor" id="eq-admname"></span><rh-d>\tag{5.2}
+\mathrm{nm}_V(\fm,\Psi,u)\in\mathcal{A}\big(\varrho_f(\cdot)v;\,A_{q,\bar d_1},\,q,\,\Nm(g)^{|n|},\,P_0,\,B\big).</rh-d></p><div class="rhm-statement rhm-proposition" id="prop-stddata" data-label="prop:stddata"><p class="rhm-statement-head"><strong>Proposition 5.10</strong> <span class="rhm-statement-title">(Standard data, transfer from theta products, and kernel gauges)</span></p><div class="rhm-statement-body"><p>Fix <rh-m>p</rh-m> prime, <rh-m>\iota\colon\C\to\Cp</rh-m>, <rh-m>0\ne\delta\in\cO_K</rh-m>, and <rh-m>V=I_n,V'=I_{n'}</rh-m> over <rh-m>E_s</rh-m>. Put
+<rh-m>K^{(p)}_n:=\{g\in\U(I_n)(\A_{E,f}):\forall w\mid p,\,g_w\in\GL_n(\cO_{E,w})\}</rh-m> (§<a class="rhm-ref" data-ref="sub:admcomb" href="/riemann-hypothesis/reader/6-2-admissible-combinations-away-integrality-and-fock-coefficient-decay" title="Admissible combinations, away-integrality, and Fock coefficient decay">6.2</a>)
+and define the <em>Schur-jet map</em> <rh-m>\cJ_\kappa(F)_{i',i}:=\mathrm{jet}(S_\kappa(X)_{i',i},F)</rh-m> on power series <rh-m>F\in\C[[z_{\Phi\times n'\times n}]]</rh-m>.</p>
+<p>(a) <em>Stability:</em> <rh-m>\mathrm{Std}_\delta(V)</rh-m> is stable under <rh-m>\varrho_f(x)</rh-m>
+(<rh-m>x\in I_\delta(\{w\mid p\})</rh-m>) and <rh-m>\omega(1,g)</rh-m> (<rh-m>g\in K^{(p)}_n</rh-m>);
+for continuous unitary automorphic characters <rh-m>a,b\colon\U(1)(\A_E)/\U(1)(E)\to S^1</rh-m> of finite tame level,
+the pair Weil representation <rh-m>\omega_{a,b}((1,g),(1,h))</rh-m> preserves <rh-m>\mathrm{Std}_\delta(\Hom(V,V'))</rh-m> for
+<rh-m>g\in K^{(p)}_n,h\in K^{(p)}_{n'}</rh-m>.</p>
+<p>(b) <em>Transfer:</em> if <rh-m>f\in\mathrm{Std}_\delta(V)</rh-m>, <rh-m>c\in\C</rh-m>, and
+<rh-m>L\colon\C[[z_{\Phi\times n}]]\to\C</rh-m> is <rh-m>\C</rh-m>-linear with <rh-m>|\iota(L(\Theta))|_p\le r</rh-m> whenever
+<rh-m>\iota(\Theta)\in\cT_s(\delta,|\iota(cs_1)|_p,n)</rh-m>, then <rh-m>|\iota(L(T_{c\,\mathrm{per}}f))|_p\le r</rh-m>.
+In particular, <rh-m>|\iota(\mathrm{jet}(Q,T_{\bar\delta d\,\mathrm{per}}f))|_p\le1</rh-m> for all
+<rh-m>Q\in\C_\iota[X_{\Phi\times n}]</rh-m>.</p>
+<p>(c) <em>Gauge raising:</em> let <rh-m>k</rh-m> be the definite theta kernel on <rh-m>\Hom(V,V')</rh-m>
+of weight <rh-m>(\kappa,e,e_a)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appB-definite-kernel" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-definite-kernel" title="Proposition B.12: Definite theta kernel and rational equivariance">B.12</a>), scale <rh-m>c\in\C</rh-m>, characters <rh-m>(a,b)</rh-m>, finite Weil action <rh-m>\omega_k=\omega_{a,b,f}</rh-m>,
+and jet matrix <rh-m>J_k(f):=\cJ_\kappa(T_c f)</rh-m>. Put <rh-m>B_\kappa=\mathrm{boxes}(\kappa,|n'|)</rh-m>, define the pointwise
+<em>Weyl gauge</em> <rh-m>\mathrm{wg}_{\kappa,e,\iota}(g,\xi):=\|\rho_{\kappa,e}((\iota\circ\bar\tau)(g^{-1})_\tau)(\iota\circ\xi)\|_\infty</rh-m>,
+and write <rh-m>\Phi\in\mathcal{R}_k(d_1,d_2,B)</rh-m> if
+<rh-m>\mathrm{wg}_{\kappa,e_a,\iota}(hd_2,J_k(\omega_k(g,h)\Phi)\xi)\le\max(B,0)\,\mathrm{wg}_{\kappa,e,\iota}(gd_1,\xi)</rh-m>
+(<rh-m>\forall g,h,\xi</rh-m>). Let <rh-m>\Psi\in\mathrm{Std}_\delta(\Hom(V,V'))</rh-m>, <rh-m>x,y\in K^{(p)}_{n'}</rh-m>, and
+<rh-m>d_0\in\U(V')(\A_{E,f})</rh-m> satisfy <rh-m>\iota_{\bar\tau}(d_0)=\diag(u_\tau)</rh-m> (<rh-m>\tau\in\Phi</rh-m>;
+<rh-m>\iota_{\bar\tau}</rh-m> the adelic extension of <rh-m>\iota\circ\bar\tau</rh-m>, so <rh-m>|u_{\tau,b}|_p&gt;0</rh-m>). If
+every <rh-m>f\in\mathrm{Std}_\delta(\Hom(V,V'))</rh-m> and <rh-m>(i',i)</rh-m> satisfy
+<rh-d>\Big(\prod_{\tau\in\Phi}\Big(\prod_{b\in n'}|u_{\tau,b}|_p\Big)^{e_a(\tau)}
+\prod_{h,j,t}|u_{\tau,i'_\tau(h,j,t)}|_p\Big)\,|\iota(\cJ_\kappa(T_cf)_{i',i})|_p\le B,</rh-d>
+then <rh-m>\omega_k(1,xd_0y)\Psi\in\mathcal{R}_k(1,1,B)</rh-m>. In particular, for scale <rh-m>c_0\mathrm{per}</rh-m>
+and <rh-m>\Phi\in\mathrm{Std}_\delta(\Hom(V,V'))</rh-m>,
+<rh-m>\Phi\in\mathcal{R}_k(1,1,(|\iota(c_0)|_p/|\iota(\bar\delta d)|_p)^{B_\kappa})</rh-m>; and if
+<rh-m>d_1f\in\mathrm{Std}_N(\Hom(V,V'))</rh-m> (<rh-m>N\ge1</rh-m>), <rh-m>|\iota(c_0)|_p\le1</rh-m>, and <rh-m>d_1(Nd)^{B_\kappa}\mid M</rh-m>,
+then <rh-m>Mf\in\mathcal{R}_k(1,1,1)</rh-m>.</p></div></div><div class="rhm-proof" data-proves="prop:stddata"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Follows from <rh-m>\varrho_f(x)\varrho_f(y)=\psi_0(\bar c_0 y^*x)\varrho_f(x+y)</rh-m>
+(<rh-m>|\iota(\psi_0(\cdot))|_p=1</rh-m>), <rh-m>\omega(1,g)\varrho_f(x)v_0=\varrho_f(gx)\omega(1,g)v_0</rh-m>
+(<rh-m>gx\in I_\delta(\{w\mid p\})</rh-m> for <rh-m>g\in K^{(p)}_n</rh-m>, <rh-m>x\in I_\delta(\{w\mid p\})</rh-m>), and
+<rh-m>\omega(1,g)v_0=\Delta_f(g)I_g^{-1}\sum_{y\in\Ohat_E^n/L_g}\varrho_f(gy)v_0</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:weil-basics" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#prop-weil-basics" title="Proposition 6.2: Finite Weil multiplier, fixed-line uniqueness, and arrow-product laws">6.2</a>(a), <rh-m>I_g:=[\Ohat_E^n:L_g]</rh-m>), where <rh-m>g\in K^{(p)}_n</rh-m> gives
+<rh-m>L_{g,w}=\cO_{E,w}^n</rh-m> for every <rh-m>w\mid p</rh-m>, hence <rh-m>p\nmid I_g</rh-m> (<rh-m>|\iota(I_g^{-1})|_p=1</rh-m>) and
+<rh-m>|\iota(\Delta_f(g))|_p=1</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(a)(i)), so
+<rh-m>|\iota(\Delta_f(g)I_g^{-1})|_p=1</rh-m>. For <rh-m>(g,h)\in K^{(p)}_n\times K^{(p)}_{n'}</rh-m>, the
+induced isometry <rh-m>X\mapsto hXg^{-1}</rh-m> on <rh-m>\Hom(V,V')\cong I_{n'\times n}</rh-m> lies in
+<rh-m>K^{(p)}_{n'\times n}</rh-m> (as <rh-m>g,h</rh-m> are unitary and integral above <rh-m>p</rh-m>), and
+Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(a)(ii) gives <rh-m>|\iota(a(\det h))|_p=|\iota(b(\det g))|_p=1</rh-m>
+(since <rh-m>\det g,\det h\in\cO_w^\times</rh-m> for every <rh-m>w\mid p</rh-m>), so <rh-m>\omega_{a,b}((1,g),(1,h))</rh-m>
+preserves <rh-m>\mathrm{Std}_\delta(\Hom(V,V'))</rh-m>.</p>
+<p>(b) Set <rh-m>M=p(dN_1)^6+1</rh-m> (<rh-m>p\nmid M,M^2\ge(dN_1)^6</rh-m>). Propositions <a class="rhm-ref" data-ref="prop:tightframe" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#prop-tightframe" title="Proposition 5.3: Tight frames with a p-adic unit vector">5.3</a>
+and <a class="rhm-ref" data-ref="prop:framesec" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#prop-framesec" title="Proposition 5.4: Curve theta products in cW_f">5.4</a> (length <rh-m>M^2,\delta=M,N=M^2,C=\mathcal{E},a=\Omega_0</rh-m>) give <rh-m>F\in\cW_f</rh-m>
+with <rh-m>\theta_V(F)=1</rh-m> and <rh-m>\mathrm{VE}_V(M,M^2,F)</rh-m> (shifts <rh-m>y_j,j\in K_0,|K_0|=M^{4f|n|}</rh-m> coprime to <rh-m>p</rh-m>).
+Expanding <rh-m>\theta^\circ_V=\kappa_0^{|n|}v_0</rh-m> via <rh-m>\ell=\theta_V</rh-m> gives
+<rh-m>|K_0|\theta^\circ_V=\sum_j m_0\theta^\circ_V(j_f(y_j))H_f(-y_j)F</rh-m>; applying
+<rh-m>\varrho_f(x)=\mathrm{sc}(x)H_f(x)</rh-m> writes <rh-m>\varrho_f(x)\theta^\circ_V</rh-m> as a <rh-m>\C_\iota</rh-m>-combination
+of <rh-m>H_f(x-y_j)F</rh-m> (each coefficient
+<rh-m>\frac{m_0}{|K_0|}\theta^\circ_V(j_f(y_j))\mathrm{sc}(x)\psi_0(-\frac12 y_j^*x)</rh-m> has <rh-m>p</rh-m>-adic norm
+<rh-m>\le|K_0|_p^{-1}|\iota(\theta^\circ_V(j_f(y_j)))|_p\le1</rh-m>, since
+<rh-m>|\iota(\mathrm{sc}(x))|_p=|\iota(\psi_0(\cdot))|_p=1</rh-m>). By density of <rh-m>\mathrm{fin}(E^n)</rh-m> and
+local constancy of <rh-m>z\mapsto H_f(z)F</rh-m>, pick <rh-m>\gamma\in E^n</rh-m> with
+<rh-m>\mathrm{fin}(\gamma)-(x-y_j)\in\Ohat_E^n</rh-m> and <rh-m>H_f(\mathrm{fin}(\gamma))F=H_f(x-y_j)F</rh-m>. Since
+<rh-m>My_j\in\Ohat_E^n</rh-m> and <rh-m>\delta x</rh-m> is integral above <rh-m>p</rh-m>, <rh-m>\delta M\mathrm{fin}(\gamma)</rh-m> is integral
+above <rh-m>p</rh-m>, so some integer <rh-m>m\ge1</rh-m> with <rh-m>p\nmid m</rh-m> satisfies <rh-m>mM\delta\,\mathrm{fin}(\gamma)\in\Ohat_E^n</rh-m>
+everywhere (i.e. <rh-m>mM\delta\gamma_k\in E\cap\alpha_E\Ohat_E</rh-m>). By Lemma <a class="rhm-ref" data-ref="lem:periods" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#lem-periods" title="Lemma 5.1: Period moduli and p-adic norms">5.1</a>(b), the
+translates <rh-m>y_{i,k}:=-(\Omega_0/M)\sum_\tau\Phi_\tau(\gamma_k)\overline{\Phi_\tau(w_i)}</rh-m> satisfy
+<rh-m>mM^2\delta y_{i,k}\in\Omega_0\cO_K=\Lambda_{\mathcal{E}}</rh-m> with <rh-m>p\nmid mM^2</rh-m>, so
+Proposition <a class="rhm-ref" data-ref="prop:framesec" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#prop-framesec" title="Proposition 5.4: Curve theta products in cW_f">5.4</a>(a) puts
+<rh-m>\iota(T_{c\,\mathrm{per}}(H_f(x-y_j)F))=\iota(T_{c\,\mathrm{per}}(H_f(\mathrm{fin}(\gamma))F))\in\cT_s(\delta,|\iota(cs_1)|_p,n)</rh-m>
+(<rh-m>\frac{\Omega_0}{Ma_{\mathrm{ar}}}c\,\mathrm{per}=cs_1/M</rh-m>). Combining with Lemmas <a class="rhm-ref" data-ref="lem:jetint" href="/riemann-hypothesis/reader/5-2-formal-parameters-theta-product-normal-form-and-katz-divisibility#lem-jetint" title="Lemma 5.5: Integrality of torsion-theta jets">5.5</a>
+and <a class="rhm-ref" data-ref="lem:periods" href="/riemann-hypothesis/reader/5-1-periods-tight-frames-and-curve-theta-sections#lem-periods" title="Lemma 5.1: Period moduli and p-adic norms">5.1</a>(c) yields <rh-m>|\iota(\mathrm{jet}(Q,T_{\bar\delta d\,\mathrm{per}}f))|_p\le1</rh-m>.</p>
+<p>(c) Write <rh-m>\rho_e(z):=\rho_{\kappa,e}((\iota\circ\bar\tau)(z)_\tau)</rh-m> and
+<rh-m>\rho_a(z):=\rho_{\kappa,e_a}((\iota\circ\bar\tau)(z)_\tau)</rh-m>, and fix
+<rh-m>g\in\U(V)(\A_{E,f})</rh-m>, <rh-m>h\in\U(V')(\A_{E,f})</rh-m>, and <rh-m>\xi</rh-m>; set <rh-m>h':=hxd_0y</rh-m>.
+Put <rh-m>K'_p:=K^{(p)}_{n'}\cap d_0^{-1}K^{(p)}_{n'}d_0</rh-m>, which is open at the places
+above <rh-m>p</rh-m>. By density of <rh-m>\U(V')(E)</rh-m> in <rh-m>\prod_{w\mid p}\U(V')(E_w)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:appB-cm-weil" href="/riemann-hypothesis/reader/b-5-normalised-cm-elliptic-curve-model-and-semilinear-weil-intertwining#prop-appB-cm-weil" title="Proposition B.8: Idele-character power law, Fock vacuum expansion, weak approximation, and semilinear Weil intertwining">B.8</a>(c), <a class="rhm-lib" data-ref="lib:B9.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-4" title="(B9.4): New">(B9.4)</a>), choose rational
+<rh-m>\varepsilon\in\U(V')(E)</rh-m> with <rh-m>\varepsilon^{-1}h'\in K'_p y</rh-m>, and set
+<rh-m>m:=\varepsilon^{-1}h'=uy</rh-m> with <rh-m>u\in K'_p</rh-m>; since <rh-m>u,y\in K^{(p)}_{n'}</rh-m>, we have
+<rh-m>m\in K^{(p)}_{n'}</rh-m>. Likewise, by <a class="rhm-lib" data-ref="lib:B9.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-4" title="(B9.4): New">(B9.4)</a>, choose rational
+<rh-m>\gamma\in\U(V)(E)</rh-m> with <rh-m>k_g:=\gamma g\in K^{(p)}_n</rh-m>. Rational equivariance of
+the definite theta kernel (Proposition <a class="rhm-ref" data-ref="prop:appB-definite-kernel" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-definite-kernel" title="Proposition B.12: Definite theta kernel and rational equivariance">B.12</a>) gives
+<rh-m>J_k(\omega_k(g,h')\Psi)=J_k(\omega_k(\gamma^{-1}k_g,\varepsilon m)\Psi)=\rho^*_{\kappa,e_a}(\varepsilon)J_k(\Psi')\rho^*_{\kappa,e}(\gamma)</rh-m>,
+where <rh-m>\Psi':=\omega_k(k_g,m)\Psi\in\mathrm{Std}_\delta(\Hom(V,V'))</rh-m> by (a).
+Since <rh-m>hxd_0=\varepsilon u</rh-m>, we have <rh-m>h^{-1}=x(d_0 u^{-1}d_0^{-1})d_0\varepsilon^{-1}</rh-m>,
+and hence
+<rh-d>\rho_a(h^{-1})\,\iota(J_k(\omega_k(g,h')\Psi)\xi)
+=\rho_a(x)\,\rho_a(d_0 u^{-1}d_0^{-1})\,\rho_a(d_0)\,\iota(J_k(\Psi'))\,\eta,</rh-d>
+with <rh-m>\eta:=\rho_e(\gamma)(\iota\circ\xi)</rh-m>. Both <rh-m>x</rh-m> and <rh-m>d_0 u^{-1}d_0^{-1}</rh-m> lie
+in <rh-m>K^{(p)}_{n'}</rh-m>, i.e. in <rh-m>\GL_{n'}(\cO_{E,w})</rh-m> at every <rh-m>w\mid p</rh-m>, so their
+<rh-m>\rho_a</rh-m>-actions in the unimodular Weyl minor basis (<a class="rhm-lib" data-ref="lib:B10.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B10-1" title="(B10.1): Classical">(B10.1)</a>) are integral
+with integral inverses, hence <rh-m>\|\cdot\|_\infty</rh-m>-isometries; similarly
+<rh-m>k_g=\gamma g\in K^{(p)}_n</rh-m> gives <rh-m>\|\eta\|_\infty=\|\rho_e(k_g)\rho_e(g^{-1})(\iota\circ\xi)\|_\infty=\mathrm{wg}_{\kappa,e,\iota}(g,\xi)</rh-m>.
+Finally, <rh-m>\rho_a(d_0)</rh-m> is diagonal on the standard tableau basis with eigenvalue
+modulus at <rh-m>i'</rh-m> equal to
+<rh-m>\prod_{\tau\in\Phi}(\prod_{b\in n'}|u_{\tau,b}|_p)^{e_a(\tau)}\prod_{h,j,t}|u_{\tau,i'_\tau(h,j,t)}|_p</rh-m>,
+so the ultrametric inequality and the hypothesis applied to <rh-m>f=\Psi'</rh-m> give
+<rh-m>\mathrm{wg}_{\kappa,e_a,\iota}(h,J_k(\omega_k(g,h)\omega_k(1,xd_0y)\Psi)\xi)\le\max(B,0)\,\mathrm{wg}_{\kappa,e,\iota}(g,\xi)</rh-m>,
+i.e. <rh-m>\omega_k(1,xd_0y)\Psi\in\mathcal{R}_k(1,1,B)</rh-m>. The specialisations follow
+from (b) and degree-<rh-m>B_\kappa</rh-m> homogeneity of <rh-m>\cJ_\kappa(T_cf)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-semilinear" data-label="thm:semilinear"><p class="rhm-statement-head"><strong>Theorem 5.11</strong> <span class="rhm-statement-title">(Semilinear Galois intertwining on <rh-m>\cW_f</rh-m>)</span></p><div class="rhm-statement-body"><p>Let <rh-m>V=I_n</rh-m> over <rh-m>E_s</rh-m>, <rh-m>R</rh-m> a conjugate-disjoint set of finite places of <rh-m>E_s</rh-m>
+(<rh-m>R\cap\bar R=\emptyset</rh-m>), and <rh-m>\sigma\in\Gal(\C/K)</rh-m>. Then there exist <rh-m>t\in\C</rh-m>
+(<rh-m>|t|^2=\Omega^{-1}</rh-m>), <rh-m>c\in\C^\times</rh-m>, a norm-<rh-m>1</rh-m> finite adele <rh-m>z\in\A_{E,f}^\times</rh-m>, and a
+<rh-m>\sigma</rh-m>-semilinear <rh-m>L\colon\cW_f\to\cW_f</rh-m> such that:
+(a) <rh-m>f\sim_{\sigma,\mathrm{per},t}Lf</rh-m> (<rh-m>\forall f\in\cW_f</rh-m>);
+(b) <rh-m>L(\omega(1,g)f)=\frac{\sigma(\Delta_f(g))}{\Delta_f(g)}\,\omega(1,g)(Lf)</rh-m>
+(<rh-m>\forall f\in\cW_f,g\in\U(V)(\A_{E,f})</rh-m>);
+(c) <rh-m>|L(\varrho_f(x)\omega(1,g)\theta^\circ_V)(y)|\le\exp(c_P(N_1|n|+1)^2)</rh-m>
+(<rh-m>\forall x\in\A_{E,f}^n,g\in\U(V)(\A_{E,f}),y\in V(\A_E)</rh-m>);
+(d) <rh-m>L(\mathrm{nm}_{V,R}(\Psi,v_0))=c\,\omega(1,\underline{z}_n)\,\mathrm{nm}_{V,R}(\sigma\circ\Psi,v_0)</rh-m>
+for every Schwartz–Bruhat <rh-m>\Psi</rh-m> above <rh-m>R</rh-m> (where <rh-m>\underline{z}_n:=zI_n\in\U(I_n)(\A_{E,f})</rh-m>).</p></div></div><p class="rhm-usedin"><em>Used in:</em> Prop. <a class="rhm-ref" data-ref="prop:archbound" href="/riemann-hypothesis/reader/7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds#prop-archbound" title="Proposition 7.12: Conjugate bounds for theta jets and the untwisted chain B_1^Ψ">7.12</a>, Def. <a class="rhm-ref" data-ref="def:algpart-scales" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#def-algpart-scales" title="Definition 11.22: Auxiliary pairs O_ϑ,j, L-value data, vacuum/jet scales, and integral algebraic parts">11.22</a>, Prop. <a class="rhm-ref" data-ref="prop:algpart-conj" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-algpart-conj" title="Proposition 12.6: Integral measure for A_p, L-value product factorisation, and Galois conjugates">12.6</a>.</p><div class="rhm-proof" data-proves="thm:semilinear"><p class="rhm-proof-head"><em>Proof.</em></p><p>Let <rh-m>B_\sigma,F,F',t</rh-m> (<rh-m>|t|^2=\Omega^{-1}</rh-m>) come from Proposition <a class="rhm-ref" data-ref="prop:conjgen" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#prop-conjgen" title="Proposition 5.9: Conjugate generator and global constant C_jet(P)">5.9</a>(b) (with
+<rh-m>B_\sigma\in\A_{E,f}</rh-m> independent of <rh-m>n</rh-m>). Since <rh-m>t\ne0</rh-m>, <rh-m>T_t</rh-m> is injective on <rh-m>\cW_f</rh-m>; moreover
+<rh-m>\{H_f(x)F:x\in\A_{E,f}^n\}</rh-m> spans <rh-m>\cW_f</rh-m> and each <rh-m>H_f(x)F</rh-m> satisfies
+<rh-m>\mathrm{rename}(\pi_\sigma)(\sigma(T_{\mathrm{per}}(H_f(x)F)))=T_t(H_f(B_\sigma x)F')\in T_t(\cW_f)</rh-m>.
+By <rh-m>\sigma</rh-m>-semilinearity of <rh-m>\mathrm{rename}(\pi_\sigma)\circ\sigma\circ T_{\mathrm{per}}</rh-m> and
+injectivity of <rh-m>T_t</rh-m>, any linear relation <rh-m>\sum_j a_j H_f(x_j)F=0</rh-m> in <rh-m>\cW_f</rh-m> forces
+<rh-m>\sum_j\sigma(a_j)H_f(B_\sigma x_j)F'=0</rh-m>; hence
+<rh-m>L(f):=T_t^{-1}(\mathrm{rename}(\pi_\sigma)(\sigma(T_{\mathrm{per}}f)))</rh-m> is a well-defined
+<rh-m>\sigma</rh-m>-semilinear map <rh-m>\cW_f\to\cW_f</rh-m> satisfying (a) and <rh-m>L(H_f(x)F)=H_f(B_\sigma x)F'</rh-m> for all
+<rh-m>x\in\A_{E,f}^n</rh-m>.</p>
+<p>To establish the character scaling law (including when <rh-m>|n|=0</rh-m>), apply the same construction on the
+rank-<rh-m>1</rh-m> space <rh-m>I_1</rh-m> with the same <rh-m>B_\sigma</rh-m>, obtaining <rh-m>L_1,F_1,F'_1\in\cW_f(I_1)</rh-m> with
+<rh-m>\theta(F'_1)=\sigma(\theta(F_1))=1</rh-m> (so <rh-m>F'_1\ne0</rh-m>) and <rh-m>L_1(H_f(y)F_1)=H_f(B_\sigma y)F'_1</rh-m>
+(<rh-m>\forall y\in\A_{E,f}</rh-m>). By local constancy of <rh-m>y\mapsto H_f(y)F_1</rh-m> and <rh-m>y\mapsto H_f(y)F'_1</rh-m> near
+<rh-m>0</rh-m>, pick an integer <rh-m>n_0\ge1</rh-m> so that <rh-m>H_f(n_0)F_1=F_1</rh-m> and <rh-m>H_f(n_0B_\sigma)F'_1=F'_1</rh-m>. For any
+<rh-m>z_0\in\A_{E,f}</rh-m>, set <rh-m>x:=n_0^{-1}z_0\in\A_{E,f}</rh-m>; using
+<rh-m>H_f(2x)H_f(n_0)=\psi_0(\frac12 n_0(2x))H_f(2x+n_0)=\psi_0(z_0)H_f(2x+n_0)</rh-m>, applying <rh-m>L_1</rh-m> to
+<rh-m>H_f(2x)F_1=\psi_0(z_0)H_f(2x+n_0)F_1</rh-m> yields
+<rh-d>\sigma(\psi_0(z_0))H_f(B_\sigma(2x+n_0))F'_1=H_f(2B_\sigma x)F'_1
+=H_f(2B_\sigma x)H_f(n_0B_\sigma)F'_1=\psi_0(B_\sigma\overline{B_\sigma}z_0)H_f(B_\sigma(2x+n_0))F'_1.</rh-d>
+Since <rh-m>F'_1\ne0</rh-m> and <rh-m>H_f</rh-m> is unitary, this yields
+<rh-m>\sigma(\psi_0(z_0))=\psi_0(B_\sigma\overline{B_\sigma}z_0)</rh-m> for all <rh-m>z_0\in\A_{E,f}</rh-m>. Expanding
+<rh-m>H_f(x)H_f(y)=\psi_0(\frac12 y^*x)H_f(x+y)</rh-m> on the spanning translates <rh-m>H_f(y)F</rh-m> of <rh-m>\cW_f(I_n)</rh-m>
+then gives <rh-m>L(H_f(x)f)=H_f(B_\sigma x)(Lf)</rh-m> for all <rh-m>f\in\cW_f</rh-m> and <rh-m>x\in\A_{E,f}^n</rh-m>, and since
+<rh-m>\sigma(\mathrm{sc}(x))=\sigma(\psi_0(\frac12 c_0 x^*x))=\psi_0(\frac12 c_0 B_\sigma\overline{B_\sigma}x^*x)=\mathrm{sc}(B_\sigma x)</rh-m>,
+we also have <rh-m>L(\varrho_f(x)f)=\varrho_f(B_\sigma x)(Lf)</rh-m>. By the semilinear Weil intertwining lemma
+<a class="rhm-lib" data-ref="lib:B9.5" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B9-5" title="(B9.5): New">(B9.5)</a>, <rh-m>B_\sigma\in\A_{E,f}^\times</rh-m> and there exist <rh-m>c\in\C</rh-m> and a norm-<rh-m>1</rh-m> adele <rh-m>z</rh-m> with
+<rh-m>L(v_0)=c\,\omega(1,\underline{z}_n)v_0</rh-m> and (b), (d). Constant terms of
+<rh-m>H_f(x)\theta^\circ_V\sim_{\sigma,\mathrm{per},t}H_f(B_\sigma x)(L\theta^\circ_V)</rh-m> give
+<rh-m>(L\theta^\circ_V)(j_f(x))=\sigma(\theta^\circ_V(j_f(B_\sigma^{-1}x)))</rh-m>; as <rh-m>\theta^\circ_V\ne0</rh-m> on
+<rh-m>j_f</rh-m>, <rh-m>c\ne0</rh-m> and <rh-m>\|L\theta^\circ_V\|_{L^2}\le\exp(C_{\mathrm{jet}}(P)N_1^2|n|)</rh-m>.</p>
+<p>For (c), <rh-m>|\sigma(\Delta_f(g))/\Delta_f(g)|=1</rh-m> (its square is <rh-m>\upsilon(\det g)/\sigma(\upsilon(\det g))</rh-m>),
+<rh-m>|\mathrm{sc}(B_\sigma x)|=1</rh-m>, and <rh-m>|(H_f(B_\sigma x)\phi)(y)|=|\phi(y+j_f(B_\sigma x))|</rh-m>, so (b)
+and <rh-m>L(v_0)=c\,\omega(1,\underline{z}_n)v_0</rh-m> give
+<rh-m>|L(\varrho_f(x)\omega(1,g)\theta^\circ_V)(y)|=\|L\theta^\circ_V\|_{L^2}|(\omega(1,g')v_0)(y')|</rh-m>
+with <rh-m>g':=g\underline{z}_n\in\U(V)(\A_{E,f})</rh-m> and <rh-m>y':=y+j_f(B_\sigma x)\in V(\A_E)</rh-m>. Expanding the
+squared modulus via the theta reproducing identity for <rh-m>\phi_1:=\varrho(y')\omega(1,g')v_0</rh-m> yields
+<rh-m>|(\omega(1,g')v_0)(y')|^2=|\theta_V(\phi_1)|^2=\sum_{\gamma\in E^n}\langle\phi_1,\varrho(\gamma)\phi_1\rangle</rh-m>.
+By Heisenberg commutation (shifting <rh-m>\varrho(y')</rh-m> past <rh-m>\varrho(\gamma)</rh-m> up to a unit phase) and
+unitarity of <rh-m>\varrho(y')</rh-m> and <rh-m>\omega(1,g')</rh-m>, each summand has modulus
+<rh-m>|\langle v_0,\varrho(((g')^{-1}\gamma)_f,\gamma_\infty)v_0\rangle|=\mathbf{1}_{T'}(\gamma)\exp(-\frac{\pi}{\sqrt d}\|\mathrm{arch}(\gamma)\|^2)</rh-m>,
+where <rh-m>T':=\{\gamma\in E^n:\alpha_E^{-1}((g')^{-1}\gamma)_f\in\Ohat_E^n\}</rh-m>. Since <rh-m>N_1\alpha_E\in\Ohat_E</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data#prop-fields" title="Proposition 2.2: Field arithmetic, different, and Weil data">2.2</a>(e)), for distinct <rh-m>\gamma,\delta\in T'</rh-m> the vector
+<rh-m>v:=N_1(\gamma-\delta)\in E^n</rh-m> satisfies <rh-m>(g')^{-1}v_f\in\Ohat_E^n</rh-m>. Because
+<rh-m>g'\in\U(I_n)(\A_{E,f})</rh-m>, <rh-m>v^*v=((g')^{-1}v_f)^*((g')^{-1}v_f)\in\Ohat_E\cap E^+=\cO_{E^+}</rh-m> is
+nonzero and totally positive, so <rh-m>\Nm_{E^+/\Q}(v^*v)\ge1</rh-m> and AM–GM gives
+<rh-m>\|N_1\mathrm{arch}(\gamma-\delta)\|^2=\tr_{E^+/\Q}(v^*v)\ge f\ge1</rh-m>. Put <rh-m>D=2f|n|+1</rh-m>
+(<rh-m>\dim_\R V_{\mathrm{arch}}=2f|n|</rh-m>). By <rh-m>\pi\ge2</rh-m> and <rh-m>(\|\mathrm{arch}(\gamma)\|-\sqrt d\,D)^2\ge0</rh-m>,
+each summand obeys
+<rh-m>\exp(-\frac{\pi}{\sqrt d}\|\mathrm{arch}(\gamma)\|^2)\le\exp(\sqrt d\,D^2-D\|\mathrm{arch}(\gamma)\|)</rh-m>.
+Setting <rh-m>u(\gamma):=\exp(\|\mathrm{arch}(\gamma)\|)\ge1</rh-m> (so
+<rh-m>\|N_1\mathrm{arch}(\gamma)\|\le N_1u(\gamma)</rh-m>), unit-ball packing on the <rh-m>1</rh-m>-separated set
+<rh-m>\{N_1\mathrm{arch}(\gamma):\gamma\in T'\}\subset\R^{2f|n|}</rh-m> bounds
+<rh-m>\#\{\gamma\in T':u(\gamma)\le R\}\le(1+2N_1R)^{2f|n|}\le(1+2N_1)^{2f|n|}R^{2f|n|}</rh-m> (<rh-m>R\ge1</rh-m>), so
+<rh-m>\sum_{\gamma\in T'}u(\gamma)^{-D}\le(1+2N_1)^{2f|n|}D\int_1^\infty R^{-2}\,dR=(1+2N_1)^{2f|n|}D</rh-m>.
+Thus <rh-m>|(\omega(1,g')v_0)(y')|^2\le\exp(\sqrt d\,D^2)(1+2N_1)^{2f|n|}D</rh-m>, and taking square roots
+(using <rh-m>1+2N_1\le e^{2N_1}</rh-m> and <rh-m>D\le e^{2f|n|}</rh-m>) yields
+<rh-m>|(\omega(1,g')v_0)(y')|\le\exp(\frac12\sqrt d\,D^2+2fN_1|n|+f|n|)</rh-m>.
+Since <rh-m>f\le N_1</rh-m>, <rh-m>\sqrt d\le d/2</rh-m> (<rh-m>d&gt;64</rh-m>), <rh-m>D\le2(N_1|n|+1)</rh-m>, and <rh-m>C_{\mathrm{jet}}(P)+(2d+6)\le c_P</rh-m>
+(§<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), the total exponent is <rh-m>\le c_P(N_1|n|+1)^2</rh-m> for all <rh-m>|n|\ge0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

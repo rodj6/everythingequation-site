@@ -1,0 +1,70 @@
+<p>Let <rh-m>n</rh-m> be finite, <rh-m>\varepsilon\colon n\to\{\pm1\}</rh-m>, <rh-m>J=\diag(\varepsilon)</rh-m>,
+<rh-m>\U(J)=\{g\in\GL_n(\C):g^*Jg=J\}</rh-m>, and <rh-m>K=\{g\in\U(J):g^*g=1\}</rh-m> with probability Haar measure <rh-m>dk</rh-m>.
+Equip <rh-m>M_n(\C)</rh-m> with the Hilbert–Schmidt norm <rh-m>\|X\|=\tr(X^*X)^{1/2}</rh-m> and Euclidean operator norm
+<rh-m>\|X\|_{\mathrm{op}}\le\|X\|</rh-m>; for <rh-m>g\in\U(J)</rh-m> (<rh-m>n\ne\emptyset</rh-m>), <rh-m>\|g\|_{\mathrm{op}}\ge1</rh-m>,
+<rh-m>\|g^{-1}\|_{\mathrm{op}}=\|g\|_{\mathrm{op}}</rh-m> (<rh-m>g^{-1}=Jg^*J</rh-m>), and
+<rh-m>\|A\|_{\mathrm{op}}\le|n|^2\max_{i,j}|A_{ij}|</rh-m>. For <rh-m>\|X\|\le\frac12</rh-m>, the Neumann series makes
+<rh-m>1+X</rh-m> invertible with <rh-m>\|(1+X)^{-1}-1\|\le2\|X\|</rh-m>, and <rh-m>\lg X:=\int_0^1(1+sX)^{-1}X\,ds</rh-m> has
+<rh-m>\|\lg X\|\le2\|X\|</rh-m> and <rh-m>\det(1+X)=\exp\tr\lg X</rh-m> (integrated Jacobi formula).</p>
+<p>Split <rh-m>X=X^{\mathrm{bd}}+X^{\mathrm{off}}</rh-m> with <rh-m>X^{\mathrm{bd}}=\frac12(X+JXJ)</rh-m> (keeping entries
+with <rh-m>\varepsilon_i=\varepsilon_j</rh-m>; <rh-m>X=X^{\mathrm{bd}}\iff XJ=JX</rh-m>); for <rh-m>c\in\Z^n</rh-m>, <rh-m>L_c(X)</rh-m> keeps
+entries with <rh-m>c_j&lt;c_i</rh-m> and <rh-m>\varepsilon_i=\varepsilon_j</rh-m>. Entry masks are <rh-m>\|\cdot\|</rh-m>-contractive
+and commute with diagonal matrices under <rh-m>[\cdot,\cdot]</rh-m>. For <rh-m>p\subset n</rh-m>, <rh-m>P_p</rh-m> is coordinate
+projection onto <rh-m>p</rh-m> and <rh-m>\Delta_p(x)=\det(x_{ij})_{i,j\in p}=\det(1+P_p(x-1))</rh-m>;
+<rh-m>\Delta_p(xb)=\Delta_p(x)\Delta_p(b)</rh-m> whenever <rh-m>x_{ij}b_{jk}=0</rh-m> (<rh-m>i,k\in p,j\notin p</rh-m>). A matrix
+<rh-m>Y\in M_n(\C)</rh-m> is <em>accretive</em> if <rh-m>Y+Y^*&gt;0</rh-m> (automatic if <rh-m>\|Y-1\|&lt;1</rh-m>).</p>
+<p><strong class="rhm-run-in">Parameters, weights, and Flensted–Jensen coefficients.</strong> 
+For any <rh-m>l\in\Z^n</rh-m> and relation <rh-m>\varrho</rh-m> on <rh-m>n</rh-m>, put
+<rh-m>\sigma_\varrho(l)_i=\#\{j:\varrho(i,j),\,l_j&lt;l_i\}-\#\{j:\varrho(i,j),\,l_i&lt;l_j\}</rh-m>
+(<rh-m>|\sigma_\varrho(l)_i|\le|n|</rh-m>),
+<rh-m>\mu_i=\lfloor(l_i+\sigma_{\mathrm{all}}(l)_i)/2\rfloor\in\Z</rh-m>, and
+<rh-m>\Lambda_i=\mu_i-\sigma_{\varepsilon_i=\varepsilon_j}(l)_i\in\Z</rh-m> (requiring no gap or parity
+assumption). Call <rh-m>l\in\Z^n</rh-m> a <em>parameter of gap <rh-m>h\in\R</rh-m></em> if <rh-m>l</rh-m> is injective,
+<rh-m>l_i+|n|-1</rh-m> is even (<rh-m>\forall i</rh-m>), and <rh-m>|l_i-l_j|\ge2h</rh-m> whenever <rh-m>\varepsilon_i\ne\varepsilon_j</rh-m>;
+call <rh-m>l</rh-m> of <em>large gap <rh-m>A\in\N</rh-m></em> if it has gap <rh-m>500|n|^3+A</rh-m>. Under gap <rh-m>h</rh-m>, injectivity gives
+<rh-m>\sigma_{\mathrm{all}}(l)_i=2\#\{j:l_j&lt;l_i\}-(|n|-1)\equiv|n|-1\pmod2</rh-m>, so
+<rh-m>\mu_i=\frac12(l_i+\sigma_{\mathrm{all}}(l)_i)</rh-m> without rounding and <rh-m>l_i&lt;l_j\iff\mu_i&lt;\mu_j</rh-m>.</p>
+<p>For <rh-m>w\in\Z^n</rh-m> and <rh-m>g\in\GL_n(\C)</rh-m>, set
+<rh-m>m_w(g)=(\det g)^a\prod_{a&lt;t\le b}\Delta_{\{i:\,w_i\ge t\}}(g)</rh-m> (<rh-m>a\le\min w,b\ge\max w</rh-m>;
+independent of <rh-m>a,b</rh-m>) and <rh-m>c_w=\int_K|m_w(k)|^2\,dk</rh-m>. For accretive <rh-m>z</rh-m> and <rh-m>k\in K</rh-m>, every
+principal submatrix of <rh-m>k^*zk</rh-m> is accretive, so <rh-m>m_{-\mu}(k^*zk)\ne0</rh-m> on <rh-m>K</rh-m>; thus (<rh-m>c_\Lambda&gt;0</rh-m>
+by (F1)(d))
+<rh-d>\Xi_l(g,z):=c_\Lambda^{-1}\int_K m_\Lambda(gk)\overline{m_\Lambda(k)}\,m_{-\mu}(k^*zk)^{-1}\,dk</rh-d>
+is well defined for all <rh-m>l\in\Z^n,g\in\GL_n(\C)</rh-m>, and accretive <rh-m>z</rh-m>. For <rh-m>g=a+o\in\U(J)</rh-m>
+(<rh-m>a=g^{\mathrm{bd}},o=g^{\mathrm{off}}</rh-m>), <rh-m>gJg^*=J</rh-m> gives <rh-m>aa^*-oo^*=1</rh-m> and <rh-m>ao^*=oa^*</rh-m>, so
+<rh-m>a^*a\ge1</rh-m>, <rh-m>a</rh-m> is invertible, and for every <rh-m>v\ne0</rh-m>,
+<rh-m>v^*a(a^{-1}g+(a^{-1}g)^*)a^*v=2(\|a^*v\|^2+\re\langle a^*v,o^*v\rangle)\ge2(\|a^*v\|^2-\|a^*v\|\,\|o^*v\|)&gt;0</rh-m>
+(as <rh-m>\|a^*v\|^2-\|o^*v\|^2=\|v\|^2&gt;0</rh-m>). Thus <rh-m>(g^{\mathrm{bd}})^{-1}g</rh-m> is accretive and
+<rh-m>\psi_l(g):=\Xi_l(g^{\mathrm{bd}},(g^{\mathrm{bd}})^{-1}g)</rh-m> is well defined on <rh-m>\U(J)</rh-m> for all
+<rh-m>l\in\Z^n</rh-m>. When <rh-m>n\ne\emptyset</rh-m> and <rh-m>l</rh-m> has large gap <rh-m>A</rh-m>, set
+<rh-m>d_l:=(\int_{\U(J)}|\psi_l(g)|^2\,dg)^{-1}</rh-m>, <rh-m>e_l(g):=d_l\overline{\psi_l(g)}</rh-m>, and
+<rh-m>\deg_{\mathrm{Weyl}}(l):=(\prod_{l_j&lt;l_i}\frac{l_i-l_j}{2})/\prod_{i=0}^{|n|-1}i!</rh-m>. For a
+Hermitian involution <rh-m>J_0</rh-m> on <rh-m>\C^n</rh-m> and frame <rh-m>p\in\GL_n(\C)</rh-m> with <rh-m>p^*J_0p=\diag(\varepsilon)</rh-m>,
+let <rh-m>\pi_p\colon\U(J_0)\xrightarrow{\sim}\U(\diag\varepsilon)</rh-m> be <rh-m>g\mapsto p^{-1}gp</rh-m> and
+<rh-m>\psi_l^p(g):=\psi_l(\pi_p(g))</rh-m>.</p>
+<p>We use four Flensted–Jensen inputs (F1)–(F4) <a class="rhm-lib" data-ref="lib:B16.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B16-1" title="(B16.1): New">(B16.1)</a> (proved in
+Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(a)–(b); <a class="rhm-lib" data-ref="lib:B17.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-1" title="(B17.1): New">(B17.1)</a>–<a class="rhm-lib" data-ref="lib:B17.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-2" title="(B17.2): Classical">(B17.2)</a> are in Proposition <a class="rhm-ref" data-ref="prop:appB-haar-sobolev-hua" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-haar-sobolev-hua" title="Proposition B.24: Lagrange weights, Bessel Haar and unipotent tubes, Cayley charts, Sobolev chains, Bessel Schur, Hua, and Ostrowski–Taussky">B.24</a>):</p>
+<p>(F1) <em>Basic Flensted–Jensen properties:</em> for any <rh-m>l,w\in\Z^n</rh-m>, (d) <rh-m>c_w&gt;0</rh-m> and
+(g) <rh-m>\psi_l</rh-m> is analytic (continuous) on <rh-m>\U(J)</rh-m> with <rh-m>\psi_l(1)=1</rh-m>. When <rh-m>l</rh-m> has gap <rh-m>h\in\R</rh-m>:
+(a) <rh-m>\psi_l(g)=\Xi_l(a,a^{-1}g)</rh-m> if <rh-m>g\in\U(J),a=a^{\mathrm{bd}}</rh-m>, and <rh-m>a^{-1}g</rh-m> is accretive;
+(b) <rh-m>\Xi_l(1,((1-u)Y)^*)=\overline{\Xi_l(1,Y)}</rh-m> if <rh-m>u_{ij}=0</rh-m> unless <rh-m>l_i&lt;l_j,\varepsilon_i=\varepsilon_j</rh-m>
+and <rh-m>Y,(1-u)Y</rh-m> are accretive;
+(c) <rh-m>\psi_l|_K=m_\Lambda</rh-m>;
+(e) <rh-m>|\psi_l(g)|^2|\det g^{\mathrm{bd}}|^c\le1</rh-m> (<rh-m>c\in\N,c\le h</rh-m>);
+(f) <rh-m>-l</rh-m> has gap <rh-m>h</rh-m>, lowest <rh-m>K</rh-m>-type <rh-m>-\Lambda</rh-m>, and <rh-m>\psi_{-l}(g)=\overline{\psi_l(g)}=\psi_l(g^{-1})</rh-m>;
+(h) <rh-m>|\psi_l(g)|\le1</rh-m>, and <rh-m>|\psi_l(g)|\le(2/\|g\|_{\mathrm{op}})^c</rh-m> (<rh-m>n\ne\emptyset,c\in\N,c\le h</rh-m>).</p>
+<p>(F2) <em>Lipschitz and <rh-m>L^2</rh-m>-ball bounds:</em> if <rh-m>n\ne\emptyset</rh-m>, <rh-m>l</rh-m> has large gap
+<rh-m>A\in\N</rh-m>, and <rh-m>|l_a|\le L</rh-m>: (a) for right-invariant <rh-m>\nu</rh-m> on a measurable group <rh-m>S</rh-m>, homomorphism
+<rh-m>j\colon S\to\U(J)</rh-m> with <rh-m>|\psi_l\circ j|^2\in L^1(\nu)</rh-m>, and <rh-m>r\ge1</rh-m>,
+<rh-m>\nu\{\|j(s)\|_{\mathrm{op}}\le r\}\le(2000(|n|+L+1)^6r^2)^{2|n|^2}\int_S4|\psi_l(j(s))|^2\,d\nu</rh-m>;
+(b) if <rh-m>\beta\ge|n|+L+1</rh-m> and <rh-m>\|g-1\|_{\mathrm{op}}\le(200\beta^5)^{-1}</rh-m>, then <rh-m>|\psi_l(g)|\ge\frac12</rh-m>.</p>
+<p>(F3) <em>Covering and decay:</em> for right-invariant <rh-m>\nu</rh-m> on <rh-m>S</rh-m>, homomorphism
+<rh-m>j\colon S\to\U(J)</rh-m>, and <rh-m>y\in\U(J)</rh-m>: (a) if <rh-m>D,R\ge1,K\ge3DR^2</rh-m>, then
+<rh-m>\nu\{\|j(s)y\|_{\mathrm{op}}\le R\}\le K^{2|n|^2}\nu\{\|j(s)-1\|_{\mathrm{op}}\le D^{-1}\}</rh-m>;
+(b) if <rh-m>n\ne\emptyset</rh-m>, <rh-m>S</rh-m> is Borel with <rh-m>\nu</rh-m> finite on compacts, <rh-m>j</rh-m> is proper, and <rh-m>c\in\N</rh-m>
+has <rh-m>c&gt;8|n|^2</rh-m>, then <rh-m>\nu\{\|j(s)-1\|_{\mathrm{op}}\le R\}&lt;\infty</rh-m> (<rh-m>\forall R</rh-m>) and
+<rh-m>\int_S(2/\|j(s)y\|_{\mathrm{op}})^c\,d\nu\le16^c\nu\{\|j(s)-1\|_{\mathrm{op}}\le1\}&lt;\infty</rh-m>.</p>
+<p>(F4) <em>Reproducing kernel:</em> if <rh-m>n\ne\emptyset</rh-m>, <rh-m>l</rh-m> has large gap <rh-m>A\in\N</rh-m>, and <rh-m>p</rh-m>
+is a frame for <rh-m>J_0</rh-m>, then <rh-m>0&lt;d_l&lt;\infty</rh-m>, <rh-m>d_l\psi_l^p</rh-m> is continuous, bounded, and integrable on
+<rh-m>\U(J_0)</rh-m>, and <rh-m>\int_{\U(J_0)}d_l\psi_l^p(a^{-1})d_l\psi_l^p(gay)\,da=d_l\psi_l^p(g)\psi_l^p(y)</rh-m>
+(<rh-m>\forall g,y\in\U(J_0)</rh-m>).</p>

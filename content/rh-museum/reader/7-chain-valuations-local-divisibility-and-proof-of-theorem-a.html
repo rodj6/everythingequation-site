@@ -1,0 +1,53 @@
+<p>This section completes Part II (Pillar A) by proving the local <rh-m>p</rh-m>-adic divisibility and archimedean
+conjugate norm bounds for the definite theta-lift chain <rh-m>B_\vartheta^\Psi</rh-m> of §<a class="rhm-ref" data-ref="sec:seesaw" href="/riemann-hypothesis/reader/6-seesaw-identity-admissible-combinations-and-unfolding" title="Seesaw identity, admissible combinations, and unfolding">6</a> across
+all primes <rh-m>p</rh-m>, and combining them with the seesaw identity (Theorem <a class="rhm-ref" data-ref="thm:seesaw" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding#thm-seesaw" title="Theorem 6.27: Seesaw identity for the chain of theta lifts">6.27</a>) to establish
+Theorem A (§<a class="rhm-ref" data-ref="sub:thmA" href="/riemann-hypothesis/reader/7-5-proof-of-theorem-a" title="Proof of Theorem A">7.5</a>). Throughout, <rh-m>D</rh-m> is admissible data for <rh-m>P=(N_0,d)</rh-m> (§<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a>), and we
+retain the notation of §<a class="rhm-ref" data-ref="sec:seesaw" href="/riemann-hypothesis/reader/6-seesaw-identity-admissible-combinations-and-unfolding" title="Seesaw identity, admissible combinations, and unfolding">6</a> (§<a class="rhm-ref" data-ref="sub:ch6-notn" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers" title="Notation, Weil representation, and finite multipliers">6.1</a>–§<a class="rhm-ref" data-ref="sub:seesawthm" href="/riemann-hypothesis/reader/6-7-level-n-restriction-and-fourier-operator-bessel-genericity-unfolding" title="Level-N restriction and Fourier operator, Bessel genericity, unfolding, and the Seesaw Theorem">6.7</a>):
+<rh-m>\mathcal{A},\cT(q),\mathrm{Cl}(K),W_\kappa(n),\underline{\nu},j_P,\chi_{P,k},\mathrm{nm}_P,\pr_S,\mathsf{C}_k,\mathsf{C}_{2,k},\mathsf{C}_\vartheta</rh-m>,
+split set <rh-m>P_\pi</rh-m>, column levels <rh-m>K_{c,j}</rh-m>, determinant exponents <rh-m>e_j</rh-m>, branching weight <rh-m>\kappa_Y</rh-m>,
+stages <rh-m>\mathsf{V}_j</rh-m>, columns <rh-m>\mathcal{C}:=\mathcal{M}_{\mathrm{col}}(D)</rh-m> and
+<rh-m>\mathcal{C}_{\mathrm{ram}}:=\mathcal{M}_{\mathrm{col}}^{\mathrm{ram}}(D)=\im(Z_{P_\pi})</rh-m>,
+principal forms <rh-m>\mathsf{P}_0:=\mathcal{P}(Y_0)</rh-m>, level norm <rh-m>q_\vartheta:=N_\vartheta</rh-m>,
+<rh-m>\chi_{\vartheta,j}</rh-m>, definite theta kernels <rh-m>k_{\vartheta,j}=(\omega_{\vartheta,j},\mathcal{J}_{\vartheta,j})</rh-m>
+with lifts <rh-m>\Lambda_{\vartheta,j}</rh-m> on <rh-m>H_j:=\Hom(I_{X_j},I_{X_{j+1}})</rh-m>, translates <rh-m>\mathbf{v}_{x,j}</rh-m>,
+restriction <rh-m>R_Y</rh-m> (<rh-m>B_{\mathrm{br}},n_\tau</rh-m>), gauges <rh-m>\|\varphi\|_{d,\iota}\le c</rh-m> and <rh-m>S_{\iota,d}</rh-m>,
+induced places <rh-m>\mathfrak{p}_\iota(\tau)</rh-m> (or <rh-m>\mathfrak{p}(\tau)</rh-m>), <rh-m>P_{\mathrm{ni}},d_{N,j},\pi_{N,j},F_N</rh-m>,
+and <rh-m>\Pi_s</rh-m>. Also write <rh-m>\Phi_0:=\mathrm{tops}</rh-m> (§<a class="rhm-ref" data-ref="sub:fields" href="/riemann-hypothesis/reader/2-1-parameters-fields-different-and-weil-data" title="Parameters, fields, different, and Weil data">2.1</a>) and
+<rh-m>\mathsf{j}(l):=\mathrm{js}(l)=\log(l!)-l\log(\Omega/g)</rh-m> (§<a class="rhm-ref" data-ref="sec:endgame" href="/riemann-hypothesis/reader/3-weighted-non-split-prime-sums-and-the-one-sided-criterion" title="Weighted non-split prime sums and the one-sided criterion">3</a>).</p><div class="rhm-statement rhm-definition" id="def-sec7-weyl" data-label="def:sec7-weyl"><p class="rhm-statement-head"><strong>Definition 7.1</strong> <span class="rhm-statement-title">(Congruence lifts, Frobenius values, Weyl evaluations, Schur jets, and weights)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be a CM field with CM type <rh-m>\Phi</rh-m> and finite places <rh-m>\Omega_{E,f}</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Congruence lifts, uniformiser values, and Frobenius values:</em>
+  For a split modulus <rh-m>\fm</rh-m> with place set <rh-m>S_{\fm}\subset\Omega_{E,f}</rh-m> and <rh-m>y\in\GL_n(\cO_E/\fm)</rh-m>, let
+  <rh-m>\tilde y_{\fm}\in K_0(I_n)</rh-m> denote a chosen lift supported on <rh-m>S_{\fm}\cup\bar S_{\fm}</rh-m> with
+  <rh-m>\mathrm{red}_{\fm}(\tilde y_{\fm})=y</rh-m>. For a Hecke character <rh-m>\chi\colon\A_E^\times/E^\times\to\C^\times</rh-m>
+  and <rh-m>w\in\Omega_{E,f}</rh-m>, write <rh-m>\chi(\varpi_w):=\chi_w(\varpi_w)\in\C^\times</rh-m> for its value at a local
+  uniformiser <rh-m>\varpi_w</rh-m> of <rh-m>E_w</rh-m>. For <rh-m>\alpha\in\mathcal{X}_{\mathrm{aut}}(E)</rh-m>, finite <rh-m>n</rh-m>, and
+  <rh-m>w\in\Omega_{E,f}</rh-m>, define its <em>Frobenius value</em>
+  <rh-d>\mathrm{fr}_\alpha(n,w):=\chi_{\alpha,|n|}(\varpi_w)\,q_w^{|n|/2}
+  =\big(\alpha^{\mathrm{BC}}\upsilon^{-|n|}\big)(\varpi_w)\,q_w^{|n|/2}\in\C^\times.</rh-d></p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Weyl evaluations, Schur jets, and signed tensor polynomials:</em>
+  Over a commutative ring <rh-m>R</rh-m>, for a dominant weight <rh-m>\kappa</rh-m> on <rh-m>n</rh-m> and <rh-m>y\in R^{\Phi\times n\times n}</rh-m>,
+  define the <em>Weyl evaluation</em> <rh-m>\mathrm{ev}_{n,\kappa}(y)\in R^{W_\kappa(n)}</rh-m> by
+  <rh-m>\mathrm{ev}_{n,\kappa}(y)_i:=\nabla_{n,\kappa,i}(y)</rh-m> (<rh-m>i\in W_\kappa(n)</rh-m>), where <rh-m>\nabla_{n,\kappa,i}</rh-m> is
+  the product over <rh-m>\tau\in\Phi</rh-m> of the column-minor products specified by the semistandard tableau filling
+  <rh-m>i_\tau</rh-m>. For finite <rh-m>n,n'</rh-m>, the <em>Schur-jet map</em>
+  <rh-m>\cJ_\kappa\colon R[[X_{\Phi\times n'\times n}]]\to M_{W_\kappa(n')\times W_\kappa(n)}(R)</rh-m> sends <rh-m>F</rh-m> to
+  <rh-m>\cJ_\kappa(F)_{i',i}:=\mathrm{jet}(\mathrm{schur}_\kappa(X)_{i',i},F)</rh-m> (§<a class="rhm-ref" data-ref="sub:galoisjets" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data" title="Galois conjugation of jets, integral vacuum, and standard data">5.3</a>).
+  For an auxiliary pair <rh-m>O</rh-m> with signs <rh-m>\varepsilon</rh-m>, ordering <rh-m>\mathrm{ord}</rh-m>, and column weights <rh-m>(k^+,k^-)</rh-m>
+  (§<a class="rhm-ref" data-ref="sub:aux-pairs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions" title="Stacked determinants, auxiliary pairs, and algebraic-part definitions">11.5</a>, §<a class="rhm-ref" data-ref="sec:rows" href="/riemann-hypothesis/reader/15-comparison-forms-separation-hecke-value-heights-and-lift-volume-ratio" title="Comparison forms, separation, Hecke-value heights, and lift-volume ratios">15</a>), the <em>tensor-polynomial map</em>
+  <rh-m>\mathcal{P}^{\otimes}_O\colon\C^{W_{k^+}(n)\times W_{k^-}(n)}\to\C[X]</rh-m> sends the basis vector <rh-m>e_{(p_1,p_2)}</rh-m>
+  to the product <rh-m>P^+_{p_1}P^-_{p_2}</rh-m> of the signed letter-minor polynomials indexed by <rh-m>p_1,p_2</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Harish-Chandra parameters and staircase weights:</em>
+  For a dominant weight <rh-m>(\kappa,e)</rh-m> and rank <rh-m>N\ge1</rh-m>, define the <em>Harish-Chandra parameter</em>
+  <rh-d>\lambda^{\mathrm{HC}}_{\kappa,e,N}(\tau,p):=2\Big(e(\tau)+\sum_{p&lt;h&lt;N}\kappa_\tau(h)\Big)+N-1-2p
+  \qquad(\tau\in\Phi,\;0\le p&lt;N).</rh-d>
+  For finite <rh-m>n</rh-m>, signs <rh-m>s\colon n\to\{\pm1\}</rh-m>, ordering <rh-m>o\colon n\xrightarrow{\sim}\{0,\dots,|n|-1\}</rh-m>,
+  column multiplicities <rh-m>k\colon\{\pm1\}\times\N\to\N</rh-m>, and shift <rh-m>\gamma\in\Z</rh-m>, define the
+  <em>staircase weight</em>
+  <rh-d>\mathrm{st}_{n,s,o,k,\gamma}(c):=\gamma+|n|\cdot\mathbf{1}_{s_c=-1}-s_c\sum_{o(c)&lt;j&lt;|n|}k(s_c,j)
+  \qquad(c\in n).</rh-d></p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Local split embeddings and compact double cosets:</em>
+  Write <rh-m>\iota_f\colon\U(I_n)(E)\hookrightarrow\U(I_n)(\A_{E,f})</rh-m> for the finite-adelic rational embedding.
+  For a split place <rh-m>w\in\Omega_{E,f}</rh-m> (<rh-m>w\ne\bar w</rh-m>), let <rh-m>j_w\colon\GL_n(E_w)\hookrightarrow\U(I_n)(\A_{E,f})</rh-m>
+  put <rh-m>g</rh-m> at <rh-m>w</rh-m>, <rh-m>(g^{\mathsf{H}})^{-1}</rh-m> at <rh-m>\bar w</rh-m>, and <rh-m>1</rh-m> elsewhere; for finite conjugate-disjoint
+  <rh-m>\Lambda\subset\Omega_{E,f}</rh-m>, put <rh-m>j_\Lambda((g_w)_w):=\prod_{w\in\Lambda}j_w(g_w)</rh-m>. Set
+  <rh-m>K_w(X):=\{g\in K_0(I_X):g_v=1\;\forall v\notin\{w,\bar w\}\}=j_w(\GL_X(\cO_w))</rh-m> and, for <rh-m>r\in\N</rh-m>,
+  <rh-m>\mathcal{D}_{w,r}:=\{g\in\GL_{X}(E_w):g\in M_X(\cO_w),\,\varpi_w g^{-1}\in M_X(\cO_w),\,\ord_w(\det g)=r\}</rh-m>
+  (equivalently <rh-m>v_w(\det g)=e^{-r}</rh-m> in §<a class="rhm-ref" data-ref="sec:seesaw" href="/riemann-hypothesis/reader/6-seesaw-identity-admissible-combinations-and-unfolding" title="Seesaw identity, admissible combinations, and unfolding">6</a>, or <rh-m>|\det g|_w=q_w^{-r}</rh-m> in <a class="rhm-lib" data-ref="lib:B15.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B15-1" title="(B15.1): Classical">(B15.1)</a>).
+  For any <rh-m>K_w(X)</rh-m>-invariant algebraic form <rh-m>\varphi</rh-m>, define the unramified split Hecke operator
+  <rh-m>(T_{w,r}\varphi)(g):=\sum_{h\in\mathcal{D}_{w,r}/\GL_X(\cO_w)}\varphi(g\,j_w(h))</rh-m> (and identically
+  <rh-m>T_{w,r}^{\omega_2}\Phi:=\sum_{h\in\mathcal{D}_{w,r}/\GL_X(\cO_w)}\omega(1,j_w(h))\Phi</rh-m> on <rh-m>K_w(X)</rh-m>-fixed theta data).</p></div></li></ul></div></div>

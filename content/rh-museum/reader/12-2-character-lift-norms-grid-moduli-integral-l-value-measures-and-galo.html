@@ -1,0 +1,239 @@
+<p><strong class="rhm-run-in">Rallis inner-product formulas for auxiliary and rank-one lifts.</strong> 
+For an auxiliary pair <rh-m>O</rh-m> on <rh-m>(r,n)</rh-m> (<rh-m>t_O=|n|-|r|</rh-m>), define its <em>Gram factor</em>
+<rh-m>\gamma(O):=[K_f(n):K_O]|\sG_Q(r)|^2\Nm(Q)^{t_O|r|}/|\GL_r(\cO_E/MQ)|\in\C^\times</rh-m> and let
+<rh-m>\mathbf{1}_O:=\mathbf{1}_{MQ}</rh-m> be its level indicator on <rh-m>M_{n\times r}(\cO_E/MQ)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(a)). For a place set <rh-m>A\subset\Omega_{E,f}</rh-m>, write
+<rh-m>K_{\mathrm{loc}}(A):=\{g\in G_f:\forall w\in A,\,g_w\in\GL(\cO_w)\}</rh-m>, let <rh-m>r_\gamma</rh-m> be the
+<rh-m>(A\cup\bar A)</rh-m>-supported representative of <rh-m>\gamma\in G_f/K_{\mathrm{loc}}(A)</rh-m>, and define the
+<em>coset term</em>
+<rh-m>\mathcal{C}_{M,b,A}(y',y,\gamma):=(b(\det(1,r_\gamma))\Delta_f(r_\gamma)^M)^{-1}\langle y',R(r_\gamma)y\rangle</rh-m>
+(Lemma <a class="rhm-ref" data-ref="lem:pilotB-rallis-euler" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-rallis-euler" title="Lemma B.13.14: Rank-one idempotent-kernel translate identity, injectivity, and Euler coset sum">B.13.14</a>(ii) / <a class="rhm-lib" data-ref="lib:B31.2c" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-2c" title="(B31.2c): New">(B31.2c)</a>; and partial integral <rh-m>I_A(\Phi):=\int_{g_f\in K_{\mathrm{loc}}(A)}\Phi(g)\,dg</rh-m>).
+For tame <rh-m>\vartheta</rh-m>, <rh-m>1\le j\le m</rh-m>, Hermitian space <rh-m>V</rh-m> on <rh-m>R</rh-m>, <rh-m>y',y\in\mathcal{P}(V)</rh-m>, and coset
+<rh-m>\gamma\in\U(V)(\A_{E,f})/K_{\mathrm{loc}}((MQ\cup\overline{MQ})^c)</rh-m>, set
+<rh-d>\mathcal{R}_{\vartheta,j}(V;y',y,\gamma)
+:=|\cO_E/MQ|^{-(r+t)r}\,\mathcal{C}_{r+t,b_{O_j(\vartheta)},(MQ\cup\overline{MQ})^c}(y',y,\gamma).</rh-d>
+For an <rh-m>L</rh-m>-value datum <rh-m>X=(S,d_X,\mu,\psi)</rh-m> (Definition <a class="rhm-ref" data-ref="def:algpart-scales" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#def-algpart-scales" title="Definition 11.22: Auxiliary pairs O_ϑ,j, L-value data, vacuum/jet scales, and integral algebraic parts">11.22</a>(ii)), put
+<rh-m>f_X:=\Xi_X</rh-m>.</p><div class="rhm-statement rhm-proposition" id="prop-char-lift-norm" data-label="prop:char-lift-norm"><p class="rhm-statement-head"><strong>Proposition 12.4</strong> <span class="rhm-statement-title">(Adjointness, injectivity, Rallis norms, and rank-one <rh-m>L</rh-m>-values)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Auxiliary-pair lift:</em>
+  Let <rh-m>O</rh-m> be an auxiliary pair on <rh-m>(r,n)</rh-m> with <rh-m>r\ne\emptyset</rh-m> and <rh-m>l</rh-m> fitting <rh-m>O</rh-m>.
+  (i) If <rh-m>y\in\mathcal{F}(W_O,e_{l,s_O})</rh-m> and <rh-m>z\in\mathcal{A}_O</rh-m> satisfy
+  <rh-m>\langle z,\Xi\rangle=\langle y,\theta_O\Xi\rangle_{\mathrm{Pet}}</rh-m> (<rh-m>\forall\Xi</rh-m>), then
+  <rh-m>z=\mathrm{alg}_{\lambda_O}^{-1}(\mathrm{lift}(\Phi_O(v^+),y))</rh-m>.
+  (ii) For <rh-m>K_M(r)</rh-m>-fixed rapid automorphic <rh-m>y</rh-m> on <rh-m>W_O</rh-m> and real <rh-m>v</rh-m>,
+  <rh-m>\mathrm{lift}(v\otimes\Upsilon_O,y)=\mathrm{lift}(\Delta_{MQ}(W_O,I_n,|\sG_Q(r)|\mathbf{1}_O,v),y)</rh-m>.
+  (iii) For <rh-m>F:=|\sG_Q(r)|\mathbf{1}_O</rh-m>, every <rh-m>y\in\mathrm{supp}(F)</rh-m> has
+  <rh-m>1_{\iota_O}^{\mathsf{T}}y=I_r</rh-m>, and <rh-m>\|F\|_2^2=|\sG_Q(r)|^2\Nm(Q)^{t_O|r|}</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Auxiliary lift <rh-m>\iota^{(j)}_\vartheta</rh-m>:</em>
+  (i) For each Hecke eigensystem <rh-m>p</rh-m>, some <rh-m>(F_w)</rh-m> makes <rh-m>\iota_1(y)</rh-m> spherical with eigensystem
+  <rh-m>F_w</rh-m> at every split <rh-m>w</rh-m> off level (<rh-m>\forall y\in\mathcal{E}(Y_0,p)</rh-m>).
+  (ii) For <rh-m>1\le j\le m</rh-m>, there exists <rh-m>A_j\in\C^\times</rh-m> (independent of <rh-m>\vartheta</rh-m>) such that
+  for every tame <rh-m>\vartheta</rh-m>, <rh-m>\iota^{(j)}_\vartheta</rh-m> is injective on <rh-m>\mathcal{P}(W_j)</rh-m>,
+  intertwines <rh-m>\rho_{\mathrm{pr}}(W_j)</rh-m> with <rh-m>\alpha_{O_j(\vartheta)}</rh-m>, maps
+  <rh-m>\mathcal{E}(W_j,p)</rh-m> into <rh-m>\{y:\mathrm{lifts}_{O_j(\vartheta)}(y,p)\}</rh-m>, and satisfies the convergent
+  sum <rh-m>\sum_\gamma A_j\gamma(O_j(\vartheta))\mathcal{R}_{\vartheta,j}(W_j;x,y,\gamma)=\langle\iota^{(j)}_\vartheta x,\iota^{(j)}_\vartheta y\rangle</rh-m>
+  (<rh-m>\forall x,y\in\mathcal{P}(W_j)</rh-m>).</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Rank-one lift norm:</em>
+  Let <rh-m>X=(S,d_X,\mu,\psi)</rh-m> be an <rh-m>L</rh-m>-value datum on <rh-m>n</rh-m> (<rh-m>|n|=2k</rh-m>, <rh-m>k&gt;1</rh-m>). Then
+  <rh-m>\mathrm{lifts}_{O_X}(f_X,1)</rh-m> holds, and <rh-m>C:=\Vol([\U(I_n)])\Vol([\U(1)])/L^{\mathrm{Eul}}_E(\varepsilon_{\mathrm{real}},k)\ne 0</rh-m>
+  (where <rh-m>L^{\mathrm{Eul}}_E(a,s):=\exp(-\sum_v\log(1-a_vq_v^{-s}))</rh-m> extended to <rh-m>s=1</rh-m> by right
+  limit, <rh-m>\varepsilon_{\mathrm{real}}(w)=1</rh-m> if <rh-m>w=\bar w</rh-m> and opposite signs <rh-m>\pm 1</rh-m> on split <rh-m>\{w,\bar w\}</rh-m>;
+  independent of <rh-m>Q,\mu,d_X</rh-m>) satisfies
+  <rh-d>\|f_X\|^2=C\Big(\prod_{w\in M}(q_w-1)\Big)H(\kappa_{O_X},|n|)\dim(V_{\kappa_{O_X}})\,
+  L^{M\cup Q}(k,\mu^{-1})\Big(\prod_{w\in Q}q_w\Big)^{|n|-1}.</rh-d></p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:char-lift-norm"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) By Propositions <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(b)–(c) and <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(iii),
+<rh-m>[K_f(n):K_O]\dim(V_{\kappa_O})</rh-m> cancels between <rh-m>\langle z,\Xi\rangle</rh-m> and
+<rh-m>\langle y,\theta_O\Xi\rangle_{\mathrm{Pet}}</rh-m>, identifying <rh-m>z</rh-m> by Petersson adjointness.
+(ii) Substitute Proposition <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(a) and move <rh-m>\tau_Q(A)\in K_M(r)</rh-m> onto <rh-m>y</rh-m>.
+(iii) By Chinese remainder, <rh-m>\mathbf{1}_O(y)=1</rh-m> fixes all entries at <rh-m>M</rh-m> (<rh-m>1_{\iota_O}</rh-m>) and
+<rh-m>\iota_O</rh-m>-rows at <rh-m>Q</rh-m> (<rh-m>I_r</rh-m>), leaving <rh-m>t_O|r|</rh-m> free entries in <rh-m>\F_w</rh-m> at each <rh-m>w\in Q</rh-m>.</p>
+<p>(b)(i) Induct on the <rh-m>m</rh-m> stages of <rh-m>\iota_1</rh-m>: stage <rh-m>0</rh-m> is Proposition <a class="rhm-ref" data-ref="prop:fit-tested" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#prop-fit-tested" title="Proposition 11.27: Conjugate-norm projection bound, Hecke eigenspaces, and auxiliary lift">11.27</a>(b)(i),
+and each stage uses vacuum data and unramified characters off level, preserving sphericity by
+unramified transfer (Corollary <a class="rhm-ref" data-ref="cor:pilotB-hecke-pairing" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#cor-pilotB-hecke-pairing" title="Corollary B.13.5: Bilinear-pairing and theta-lift Hecke transfer">B.13.5</a> / <a class="rhm-lib" data-ref="lib:B15.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B15-1" title="(B15.1): Classical">(B15.1)</a>).
+(ii) Put <rh-m>O:=O_j(\vartheta)</rh-m> and <rh-m>S_0:=(M\cup Q)^\pm</rh-m>. Here <rh-m>2r&lt;6r=|r+t|</rh-m>, <rh-m>W_j</rh-m> has signature
+<rh-m>(k+j-1,m-j)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(ii)), <rh-m>e_{\lambda_W}</rh-m> is a rank-one
+idempotent kernel satisfying <a class="rhm-ref" data-ref="eq:pilotB-rankone" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#eq-pilotB-rankone" title="({B.13c})">({B.13c})</a> (large-gap discrete-series for <rh-m>j&lt;m</rh-m> via
+Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(a)(ii), compact lowest-<rh-m>K</rh-m>-type for <rh-m>j=m</rh-m> by Schur
+orthogonality), and every form in <rh-m>\mathcal{P}(W_j)=\mathcal{F}(W_j,e_{\lambda_W})^{K_{\mathrm{ch}}}</rh-m>
+is rapidly decreasing and cuspidal (Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>(d)(i),(iii) for
+<rh-m>j&lt;m</rh-m>, compactness for <rh-m>j=m</rh-m>). Because tame <rh-m>\vartheta</rh-m> has archimedean weight <rh-m>0</rh-m>
+(§<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a>, so <rh-m>\vartheta_\infty\equiv1</rh-m>), the character
+<rh-m>b_O=\mu_{\vartheta,j}^{[r+t]}=(\mu^\flat(\upsilon^{-h}\chi)^j\vartheta)\upsilon_{\U(1)}^{\lfloor(r+t)/2\rfloor}</rh-m>
+is unramified off <rh-m>S_0</rh-m> and has fixed archimedean component
+<rh-m>b_{O,\infty}=(\mu^\flat(\upsilon^{-h}\chi)^j\upsilon_{\U(1)}^{\lfloor(r+t)/2\rfloor})_\infty</rh-m>
+independent of <rh-m>\vartheta</rh-m>, while <rh-m>v_{h_O(v^+)}</rh-m> and <rh-m>e_{\lambda_W}</rh-m> are also independent of
+<rh-m>\vartheta</rh-m> (Definition <a class="rhm-ref" data-ref="def:algpart-scales" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#def-algpart-scales" title="Definition 11.22: Auxiliary pairs O_ϑ,j, L-value data, vacuum/jet scales, and integral algebraic parts">11.22</a>(i)). Since <rh-m>\lambda_W</rh-m> fits <rh-m>O</rh-m>,
+<rh-m>I_\infty(v_{h_O(v^+)},e_{\lambda_W};b_{O,\infty})&gt;0</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appB-realconv" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-realconv" title="Proposition B.19: Joint-harmonic two-way discrete-series arrows and real convolution of arrow lifts">B.19</a>(a)(i)).
+By (a)(iii), <rh-m>F=|\sG_Q(r)|\mathbf{1}_O</rh-m> is sharp (Lemma <a class="rhm-ref" data-ref="lem:appB-sharp" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-sharp" title="Lemma B.15: Sharp data and Lemma S">B.15</a> / <a class="rhm-lib" data-ref="lib:B31.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-3" title="(B31.3): New">(B31.3)</a>) at
+<rh-m>J=K_{M\cup Q}\le K_{\mathrm{ch}}</rh-m> (supported on <rh-m>S_0</rh-m>; inclusion holds since <rh-m>M</rh-m> is the set of
+chosen places, §<a class="rhm-ref" data-ref="sec:data" href="/riemann-hypothesis/reader/2-parameters-cyclotomic-cm-fields-admissible-data-and-existence" title="Parameters, cyclotomic CM fields, admissible data, and existence">2</a> and Lemma <a class="rhm-ref" data-ref="lem:crude-mod" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#lem-crude-mod" title="Lemma 12.1: Chosen ideal, residue ring size, and vacuum-datum admissibility">12.1</a>(a), so every
+<rh-m>x,y\in\mathcal{P}(W_j)=\mathcal{F}(W_j,e_{\lambda_W})^{K_{\mathrm{ch}}}</rh-m> is <rh-m>J</rh-m>-fixed) with mass
+<rh-m>c_{\mathrm{sh}}=\|F\|_2^2/(|\cO_E/MQ|^{(r+t)r}|\GL_r(\cO_E/MQ)|)&gt;0</rh-m>.
+Lemma <a class="rhm-ref" data-ref="lem:pilotB-rallis-euler" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-rallis-euler" title="Lemma B.13.14: Rank-one idempotent-kernel translate identity, injectivity, and Euler coset sum">B.13.14</a>(ii) (<a class="rhm-lib" data-ref="lib:B31.2c" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-2c" title="(B31.2c): New">(B31.2c)</a>) therefore gives
+<rh-m>C_j:=\Vol([\U(I_{r+t})])I_\infty(v_{h_O(v^+)},e_{\lambda_W};b_{O,\infty})\in\C^\times</rh-m>
+independent of <rh-m>\vartheta</rh-m>, injectivity of the lift, and the convergent Euler coset sum.
+Combining (a)(i)–(ii) with Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(iii) multiplies by
+<rh-m>[K_f(r+t):K_O]\dim(V_{\kappa_O})</rh-m>, giving injectivity on <rh-m>\mathcal{P}(W_j)</rh-m> and the convergent
+coset sum with <rh-m>A_j:=C_j\dim(V_{\kappa_O})\ne 0</rh-m>. Spherical transfer follows from (a)(i), and
+<rh-m>\sG</rh-m>-equivariance by taking adjoints of Proposition <a class="rhm-ref" data-ref="prop:fit-tested" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#prop-fit-tested" title="Proposition 11.27: Conjugate-norm projection bound, Hecke eigenspaces, and auxiliary lift">11.27</a>(c) using unitarity
+(Proposition <a class="rhm-ref" data-ref="prop:fit-tested" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms#prop-fit-tested" title="Proposition 11.27: Conjugate-norm projection bound, Hecke eigenspaces, and auxiliary lift">11.27</a>(a)(i)).</p>
+<p>(c) Equivariant Hecke transfer (Lemma <a class="rhm-ref" data-ref="lem:pilotB-hecke-transfer" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-hecke-transfer" title="Lemma B.13.4: Equivariant-map Eichler–Rallis transfer">B.13.4</a> / <a class="rhm-lib" data-ref="lib:B29.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B29-2" title="(B29.2): Classical">(B29.2)</a>) on
+Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(i) gives <rh-m>\mathrm{lifts}_{O_X}(f_X,1)</rh-m>. Put <rh-m>O:=O_X</rh-m>,
+<rh-m>S:=(M\cup Q)\cup\overline{M\cup Q}</rh-m>. Since <rh-m>2&lt;2k=|n|</rh-m> and <rh-m>\U(1)</rh-m> is definite (compact quotient),
+<rh-m>F:=|\sG_Q(1)|\mathbf{1}_O</rh-m> is sharp and Proposition <a class="rhm-ref" data-ref="lem:pilotB-rallis-doubling" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-pilotB-rallis-doubling" title="Proposition B.13.12: Polarised convergent Rallis inner-product / doubling formula">B.13.12</a> (<a class="rhm-lib" data-ref="lib:B31.2a">(B31.2a)</a>)
+at <rh-m>y=y'=1</rh-m> on <rh-m>[\U(1)]</rh-m> (where <rh-m>\langle 1,R(g)1\rangle_{[\U(1)]}=\Vol([\U(1)])</rh-m>) gives
+<rh-m>\|\mathrm{lift}(\Phi_O(v^+),1)\|_{\mathrm{Pet}}^2=\Vol([\U(I_n)])\Vol([\U(1)])\int_{\U(1)(\A_E)}\langle\Phi_O(v^+),\omega_{1,b_O}(g,1)\Phi_O(v^+)\rangle\,dg</rh-m>.
+At each split conjugate pair <rh-m>\{w,\bar w\}</rh-m> off <rh-m>S</rh-m>, identify
+<rh-m>\U(1)(E_w\times E_{\bar w})\cong E_w^\times</rh-m> with coset representatives <rh-m>t_z=\diag(\varpi_w^z)</rh-m>
+(<rh-m>z\in\Z</rh-m>) modulo <rh-m>\U(1)(\cO_w\times\cO_{\bar w})</rh-m>; setting
+<rh-m>\alpha:=\mu^{\mathrm{BC}}(\varpi_{\bar w})^{-1}=\mu^{\mathrm{BC}}(\varpi_w)\in S^1</rh-m> (<rh-m>\alpha^{-1}=\mu^{\mathrm{BC}}(\varpi_w)^{-1}</rh-m>)
+and <rh-m>x:=q_w^{-k}=q_{\bar w}^{-k}\in(0,1)</rh-m> (as <rh-m>k&gt;1</rh-m>), the rank-<rh-m>2k</rh-m> vacuum Weil multiplier
+and <rh-m>b_O(\det t_z)^{-1}</rh-m> contribute <rh-m>x^{|z|}\mu(\det t_z)^{-1}=x^{|z|}\alpha^{-z}</rh-m>, so summing geometrically over
+<rh-m>\Z=\Z_{\ge0}\sqcup\Z_{&lt;0}</rh-m> (reindexing <rh-m>z\mapsto -z</rh-m>) gives
+<rh-m>\sum_{z\in\Z}\alpha^z x^{|z|}=\frac{1}{1-\alpha x}+\frac{\alpha^{-1}x}{1-\alpha^{-1}x}=\frac{1-x^2}{(1-\alpha x)(1-\alpha^{-1}x)}=\prod_{u\in\{w,\bar w\}}\frac{1-\varepsilon_{\mathrm{real}}(u)q_u^{-k}}{1-\mu^{\mathrm{BC}}(\varpi_u)^{-1}q_u^{-k}}</rh-m>
+(discharging <a class="rhm-lib" data-ref="lib:B31.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-4" title="(B31.4): Classical">(B31.4)</a>, using <rh-m>\{\varepsilon_{\mathrm{real}}(w),\varepsilon_{\mathrm{real}}(\bar w)\}=\{+1,-1\}</rh-m>).
+At every nonsplit finite place off <rh-m>S</rh-m> (necessarily unramified inert <rh-m>w=\bar w</rh-m>, as <rh-m>E/E^+</rh-m> is finite-unramified), <rh-m>\U(1)(E_w)=\U(1)(\cO_w)</rh-m> fixes <rh-m>\mathrm{vac}_w</rh-m> under <rh-m>\omega_{1,b_O}</rh-m> (as <rh-m>b_O</rh-m> is unramified off <rh-m>S</rh-m>) with normalised mass <rh-m>1</rh-m>, while a conjugation-fixed uniformiser <rh-m>\varpi_w=\bar\varpi_w</rh-m> gives <rh-m>\mu^{\mathrm{BC}}(\varpi_w)=\mu(1)=1=\varepsilon_{\mathrm{real}}(w)</rh-m>, so both the local integral and Euler-factor ratio <rh-m>(1-\varepsilon_{\mathrm{real}}(w)q_w^{-k})/(1-\mu^{\mathrm{BC}}(\varpi_w)^{-1}q_w^{-k})</rh-m> equal <rh-m>1</rh-m>. Multiplying over all finite places off <rh-m>S</rh-m> yields
+<rh-m>\int_{\U(1)(\A_E)}\cdots\,dg=\frac{L^{M\cup Q}(k,\mu^{-1})}{L^{\mathrm{Eul}}_E(\varepsilon_{\mathrm{real}},k)}(\prod_{w\in M\cup Q}(1-q_w^{-|n|})^{-1})I_{S^c}</rh-m>
+(using <rh-m>(1-\varepsilon_{\mathrm{real}}(w)q_w^{-k})(1-\varepsilon_{\mathrm{real}}(\bar w)q_w^{-k})=1-q_w^{-|n|}</rh-m>,
+absolute convergence for <rh-m>k&gt;1</rh-m>, and non-vanishing of the denominator). At <rh-m>\infty</rh-m>, <rh-m>b_{O,\infty}</rh-m>
+cancels the <rh-m>\U(1)(E_\infty)</rh-m>-weight of <rh-m>v^+</rh-m>, so under compact-dual probability Haar
+<rh-m>\Vol(\U(1)(E_\infty))=1</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:appB-fj-formaldeg" href="/riemann-hypothesis/reader/b-8-archimedean-discrete-series-haar-tubes-bruhat-disintegration-density#prop-appB-fj-formaldeg" title="Proposition B.23: Flensted–Jensen inputs (F1)–(F4), rigidity, tail/Lipschitz bounds, Harish-Chandra formal degree, compact-Cartan orbital integrals, and cusp-step oscillation">B.23</a>) and sharp-datum evaluation
+(Lemma <a class="rhm-ref" data-ref="lem:appB-sharp" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#lem-appB-sharp" title="Lemma B.15: Sharp data and Lemma S">B.15</a> / <a class="rhm-lib" data-ref="lib:B31.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B31-3" title="(B31.3): New">(B31.3)</a>), <rh-m>I_{S^c}=c_{\mathrm{sh}}\|v^+\|_{\mathrm{Fock}}^2</rh-m>
+with <rh-m>\|v^+\|_{\mathrm{Fock}}^2=H(\kappa_{O_X},|n|)</rh-m> and
+<rh-m>c_{\mathrm{sh}}=(\prod_{w\in Q}(q_w-1)^2q_w^{|n|-1})/(\prod_{w\in M\cup Q}q_w^{|n|}(q_w-1))</rh-m>.
+Converting to <rh-m>\mathrm{alg}_{\lambda_O}(f_X)</rh-m> via (a)(ii) and Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(iii)
+multiplies by <rh-m>[K_f(1):K_M(1)]^2\dim(V_{\kappa_{O_X}})[K_f(n):K_O]</rh-m>, where
+<rh-m>[K_f(1):K_M(1)]=\prod_{w\in M}(q_w-1)</rh-m> and
+<rh-m>[K_f(n):K_O]=\prod_{w\in M}(q_w^{|n|}-1)\prod_{w\in Q}\frac{q_w^{|n|}-1}{q_w-1}</rh-m>. Local factors
+simplify to <rh-m>q_w^{|n|-1}</rh-m> (<rh-m>w\in Q</rh-m>) and <rh-m>q_w-1</rh-m> (<rh-m>w\in M</rh-m>); positivity of volumes gives
+<rh-m>C=\Vol([\U(I_n)])\Vol([\U(1)])/L^{\mathrm{Eul}}_E(\varepsilon_{\mathrm{real}},k)\ne 0</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Grid moduli, comparison weights, and <rh-m>L</rh-m>-value ratios.</strong> 
+Set <rh-m>N_*:=2ft^3</rh-m> (<rh-m>2r\le b</rh-m>, <rh-m>300N_*+t\le h_2</rh-m>, <rh-m>N_*&gt;0</rh-m> by §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a>), grid modulus
+<rh-m>\fm_b(\vartheta):=\fm(\vartheta,b_1)</rh-m> (ideal <rh-m>(\bar\pi_g^{b_1})</rh-m> at <rh-m>\vartheta=1</rh-m>,
+<rh-m>\bar\pi_g\mid\bar\pi_g^{b_1}</rh-m> as <rh-m>b_1&gt;0</rh-m>), and for <rh-m>z\in\{0,1\}</rh-m>, <rh-m>\vartheta\in\mathcal{T}_m</rh-m>
+set the <em>triangle modulus</em> <rh-m>\fm_0(\vartheta):=MQ(\vartheta)</rh-m>, <rh-m>\fm_1(\vartheta):=M^{b_1}</rh-m>,
+with quotient map <rh-m>\pi_{z,\vartheta}\colon\cO_E/\fm_b(\vartheta)\twoheadrightarrow\cO_E/\fm_z(\vartheta)</rh-m>.
+For <rh-m>1\le j\le m</rh-m>, record for §15 the positive-first ordering <rh-m>\mathrm{ord}^W_j(c):=-1-\mathrm{ord}_{O_j}(c)</rh-m>
+if <rh-m>\varepsilon_{W_j}(c)=+1</rh-m> else <rh-m>\mathrm{ord}_{O_j}(c)</rh-m>,
+<rh-m>\lambda^{\mathrm{hol}}_j(\tau):=\mu^{\mathrm{min}}(\varepsilon_{W_j},-\lambda_{W,\tau})</rh-m>
+(the lowest <rh-m>K</rh-m>-type, <rh-m>\mu^{\mathrm{min}}(\varepsilon,l)_i:=\lfloor(l_i+2\rho_i)/2\rfloor-2\rho_{c,i}</rh-m>),
+and <rh-m>\lambda^{\mathrm{ker}}_j(\tau):=\mathrm{st}_{I_s,\varepsilon_{W_j},\mathrm{ord}_{O_j},(0,k^-_j(\tau)),j-m/2}</rh-m>.
+For any modulus <rh-m>\fm</rh-m> and local character family <rh-m>\psi</rh-m>, put
+<rh-m>\chi_{\fm,\psi}(x):=\prod_{w\mid\fm}\psi_w(x\bmod w)</rh-m> on <rh-m>(\cO_E/\fm)^\times</rh-m> (<rh-m>0</rh-m> on non-units).</p><div class="rhm-statement rhm-lemma" id="lem-grid-moduli" data-label="lem:grid-moduli"><p class="rhm-statement-head"><strong>Lemma 12.5</strong> <span class="rhm-statement-title">(Grid moduli, Hecke annihilation, comparison weights, and pair finiteness)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>For every <rh-m>L</rh-m>-value datum <rh-m>X</rh-m>, <rh-m>0</rh-m> fits <rh-m>O_X</rh-m>. For any auxiliary
+  pair <rh-m>O</rh-m>, split <rh-m>w\notin S_O\cup\overline{S_O}</rh-m>, and <rh-m>y\in\mathcal{A}_O</rh-m> with
+  <rh-m>\mathrm{lifts}_O(y,z)</rh-m>, we have <rh-m>H_w(X_w)y=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>For <rh-m>1\le j\le m</rh-m>:
+  (i) <rh-m>6r\le n_m</rh-m>, <rh-m>100m+9&lt;k</rh-m>, <rh-m>r+1=k+m</rh-m>, <rh-m>t=5r</rh-m>, <rh-m>|R|=r</rh-m>, <rh-m>|B_j|=r+9m+1</rh-m>, and
+  <rh-m>2(|\mathcal{D}_j(\tau)|+|B_j|+m)\le 5b</rh-m> (<rh-m>\forall\tau\in\Phi</rh-m>);
+  (ii) <rh-m>\lambda^{\mathrm{hol}}_j(\tau)=\mathrm{st}_{B_j,\varepsilon_{W_j},\mathrm{ord}_{O_j},(k^+_j(\tau),0),w_j(\tau)-e_j}+\lambda^{\mathrm{ker}}_j(\tau)</rh-m>,
+  <rh-m>|\lambda^{\mathrm{hol}}_j(\tau,i)|\le 5b</rh-m>, and both <rh-m>\lambda^{\mathrm{hol}}_j(\tau)</rh-m> and
+  <rh-m>\lambda^{\mathrm{ker}}_j(\tau)</rh-m> are <rh-m>K</rh-m>-dominant for <rh-m>\mathrm{ord}^W_j</rh-m> with holomorphic gap
+  <rh-m>300N_*</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p>For <rh-m>c\ge 1</rh-m> and tame <rh-m>\vartheta</rh-m>, <rh-m>S_{\fm(\vartheta,c)}=M\cup Q(\vartheta)</rh-m>.
+  If <rh-m>\vartheta</rh-m> is a twist and <rh-m>\nu</rh-m> has weight <rh-m>\gamma</rh-m> and tame part <rh-m>\psi\vartheta_\psi</rh-m> with
+  <rh-m>\psi_w\ne 1\iff w\in M</rh-m>, then <rh-m>\mathrm{tame}_{\fm(\vartheta,c)}(\nu,\gamma,\chi_{\fm(\vartheta,c),\psi\vartheta_\psi})</rh-m>
+  holds; in particular <rh-m>\chi_{\vartheta,j}</rh-m> is tame for <rh-m>\fm(\vartheta,c)</rh-m> (<rh-m>1\le j\le m</rh-m>).</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><rh-m>\mathfrak{P}_D</rh-m> is finite. Every <rh-m>\vartheta\in\mathcal{T}_m</rh-m> has twist powers
+  <rh-m>\vartheta^n</rh-m> (<rh-m>1\le n\le m</rh-m>) with <rh-m>j</rh-m>-th chain character <rh-m>\mu_{\vartheta^j,j}</rh-m>
+  and <rh-m>Q(1)=\emptyset</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:grid-moduli"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) On <rh-m>(1,n)</rh-m> (<rh-m>|n|\ge 2</rh-m>), <rh-m>0</rh-m> matches the top entry of <rh-m>\lambda_{O_X}</rh-m> and the <rh-m>|n|-1</rh-m>
+unmatched entries have centred modulus <rh-m>&lt;|n|-1</rh-m>; the <rh-m>l=t_O-1</rh-m> factor of
+<rh-m>\prod_{l=0}^{t_O-1}(1-q_w^l\nu_w T)</rh-m> vanishes at <rh-m>X_w=(\nu_w q_w^{t_O-1})^{-1}</rh-m>.
+(b)(i) From §<a class="rhm-ref" data-ref="sub:scales" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places" title="Admissible data, scale hierarchy, and chosen places">2.2</a> and Proposition <a class="rhm-ref" data-ref="prop:line-arith" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-line-arith" title="Proposition 12.3: Line-coordinate norm, denominator, and multiplier arithmetic">12.3</a>(a)
+(<rh-m>|\mathcal{D}_j(\tau)|+|B_j|+m=w_j(\tau)+r+10m+1-e_j\le w_j(\tau)\le 2b</rh-m> as
+<rh-m>e_j\ge(5r+k-1)/2\ge r+10m+1</rh-m>).
+(ii) Proposition <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(b) on Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(a)(ii) splits
+<rh-m>k^+_j,k^-_j</rh-m>; <rh-m>|-\lambda_W|\le 2w_{m+1}\le 4b</rh-m> and <rh-m>r\le b/2</rh-m> give <rh-m>\le 5b</rh-m>, while
+<rh-m>k^-_j(\tau,m-j)\ge h_2-t\ge 300N_*</rh-m> (<rh-m>w_{j+1}-w_j=2h_2</rh-m>) gives <rh-m>K</rh-m>-dominance and gap <rh-m>300N_*</rh-m>.
+(c) <rh-m>\gcd(g,N_\vartheta)=1</rh-m> makes <rh-m>\mathrm{supp}(\psi)=M</rh-m> and <rh-m>Q(\vartheta)</rh-m> disjoint; for
+<rh-m>\chi_{\vartheta,j}</rh-m>, <rh-m>\omega_w^j\ne 1\iff w\in M</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(a)).
+(d) <rh-m>c_\tau\in[0,\lfloor 4b\rfloor]</rh-m> and <rh-m>z\in[1,t]</rh-m> are finite, and twisting <rh-m>\nu</rh-m> to weight <rh-m>0</rh-m>
+leaves finitely many characters ramified only at <rh-m>M</rh-m> (finiteness of the ray class group).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Integral measures for twisted <rh-m>L</rh-m>-values and Galois conjugates.</strong> 
+Let <rh-m>\mathcal{T}_{\mathrm{tame}}(D)</rh-m> be the set of tame characters <rh-m>\vartheta\in\mathcal{X}_{\mathrm{aut}}(E)</rh-m>
+of weight <rh-m>0</rh-m> supported on finite conjugation-disjoint <rh-m>Q(\vartheta)</rh-m> with <rh-m>\gcd(gN,N_\vartheta)=1</rh-m>.
+Call <rh-m>F\colon\mathcal{T}_{\mathrm{tame}}(D)\to\C</rh-m> an <em>integral measure for <rh-m>\vartheta</rh-m></em> if
+<rh-m>F(\vartheta')=\sum_{a\in\alpha}c_a\vartheta'(u_a)</rh-m> whenever <rh-m>Q(\vartheta')=Q(\vartheta)</rh-m>, for
+finite <rh-m>\alpha</rh-m>, <rh-m>u_a\in\U(1)(\A_E)</rh-m>, and <rh-m>c_a\in\mathcal{I}_{N_\vartheta}</rh-m>. Then <rh-m>|F|^2</rh-m> is also
+an integral measure for <rh-m>\vartheta</rh-m> (via <rh-m>u_au_b^{-1},c_a\bar c_b</rh-m>), and an integral measure for
+<rh-m>1</rh-m> satisfies <rh-m>|\iota(F(1))|_\ell\le 1</rh-m> for every prime <rh-m>\ell</rh-m> and <rh-m>\iota\colon\C\xrightarrow{\sim}\overline{\Q}_\ell</rh-m>.</p>
+<p>For <rh-m>p=(\nu_p,c_p,\psi_p,z_p)\in\mathfrak{P}_D</rh-m> and <rh-m>H</rh-m> witnessing <rh-m>\mathrm{rk}_p(n)</rh-m> (<rh-m>|n|=2z_p\ge 4</rh-m>),
+set <rh-m>\Upsilon_{H,\vartheta}:=\kappa_0^{|n|}\mathrm{vac}_{1,n}(MQ(\vartheta),\mathbf{1}_O)</rh-m> and
+<rh-m>K_{H,\vartheta}(g,h):=K^{\mathrm{val}}_{X_{p,\vartheta}}(\bar\pi_g\,\mathrm{per},\Upsilon_{H,\vartheta},g,h)</rh-m>,
+recalling <rh-m>D_p,\mathcal{A}_p(H,\vartheta),r_p(\vartheta,s)</rh-m> from Definition <a class="rhm-ref" data-ref="def:algpart-scales" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#def-algpart-scales" title="Definition 11.22: Auxiliary pairs O_ϑ,j, L-value data, vacuum/jet scales, and integral algebraic parts">11.22</a>(iv)
+and §<a class="rhm-ref" data-ref="sub:sw-fit" href="/riemann-hypothesis/reader/11-6-siegel-weil-descent-vanishing-theta-tower-climbing-and-tested-forms" title="Siegel–Weil descent vanishing, theta-tower climbing, and tested forms">11.6</a>; write <rh-m>p_{\le z'}</rh-m> for <rh-m>p</rh-m> with <rh-m>z_p</rh-m> clamped to
+<rh-m>\max(1,\min(z',z_p))</rh-m>. For <rh-m>\sigma\in\Aut(\C)</rh-m>, write <rh-m>\eta_\sigma(g):=\sigma(\Delta_f(g))/\Delta_f(g)</rh-m>
+for the multiplier ratio; for <rh-m>\sigma\in\Gal(\C/K)</rh-m> (preserving the CM type <rh-m>\Phi</rh-m>, §<a class="rhm-ref" data-ref="sub:galoisjets" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data" title="Galois conjugation of jets, integral vacuum, and standard data">5.3</a>), write <rh-m>\pi_\sigma\in\mathrm{Sym}(\Phi)</rh-m> for the place permutation satisfying
+<rh-m>\sigma(\Phi_v(x))=\Phi_{\pi_\sigma(v)}(x)</rh-m> (<rh-m>v\in\Phi,x\in E_s</rh-m>).</p><div class="rhm-statement rhm-proposition" id="prop-algpart-conj" data-label="prop:algpart-conj"><p class="rhm-statement-head"><strong>Proposition 12.6</strong> <span class="rhm-statement-title">(Integral measure for <rh-m>\mathcal{A}_p</rh-m>, <rh-m>L</rh-m>-value product factorisation, and Galois conjugates)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Integral <rh-m>L</rh-m>-value measure:</em>
+  Let <rh-m>p\in\mathfrak{P}_D</rh-m> and <rh-m>H</rh-m> witness <rh-m>\mathrm{rk}_p(n)</rh-m> (<rh-m>|n|=2z_p\ge 4</rh-m>).
+  (i) For tame <rh-m>\vartheta</rh-m>, writing <rh-m>g_{c_1}\in G_f(1)</rh-m> for the chosen representative of
+  <rh-m>c_1\in\mathrm{Cl}(K_M(I_1))</rh-m>,
+  <rh-m>\Xi_{p,\vartheta}(h)=\sum_{(c_1,c_2)}K_{H,\vartheta}(g_{c_1}\cdot\tau_Q(c_2),h)</rh-m>
+  over <rh-m>\mathrm{Cl}(K_M(I_1))\times\sG_Q(1)</rh-m>, and
+  <rh-m>\mathrm{wg}_0(h,D_p K_{H,\vartheta}(g,h))\le 1</rh-m> at every <rh-m>\ell</rh-m>-adic place (<rh-m>\ell\nmid N_\vartheta</rh-m>).
+  (ii) <rh-m>\mathcal{A}_p(H,\cdot)</rh-m> is an integral measure for every tame <rh-m>\vartheta</rh-m>.
+  (iii) There exists <rh-m>A\in\C^\times</rh-m> (independent of <rh-m>\vartheta</rh-m>) with
+  <rh-m>\mathcal{A}_p(H,\vartheta)=A\,L^{M\cup Q(\vartheta)}(z_p,(\nu_p\vartheta)^{-1})</rh-m> for all tame
+  <rh-m>\vartheta</rh-m>; hence <rh-m>r_p(\vartheta,1)=\mathcal{A}_p(H,\vartheta)/\mathcal{A}_p(H,1)\in\R^\times</rh-m>,
+  <rh-m>\mathcal{A}_p(H,\vartheta)\ne 0</rh-m>, and <rh-m>\Xi_{p,\vartheta}\ne 0</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Height stability and <rh-m>\Pi</rh-m>-factorisation:</em>
+  (i) For a fit family <rh-m>(\theta_\iota)</rh-m>, if <rh-m>\HL(c,y)</rh-m>, <rh-m>c\le c'</rh-m>, and every nonzero <rh-m>y'_\iota</rh-m>
+  equals <rh-m>\Nm(Q(\theta_\iota))^{k_\iota}y_\iota</rh-m> (<rh-m>k_\iota\in\Z</rh-m>), then <rh-m>\HL(c',y')</rh-m>.
+  (ii) For every <rh-m>p\in\mathfrak{P}_D</rh-m>, tame <rh-m>\vartheta</rh-m>, and <rh-m>s\in\{\pm 1\}</rh-m>,
+  <rh-m>r_p(\vartheta,s)\in\R^\times</rh-m> and
+  <rh-m>\Pi(M\cup Q(\vartheta),(\nu_p\vartheta^s)^{-1},z_p)=\Nm(Q(\vartheta))^{z_p^2}\Pi(M,\nu_p^{-1},z_p)\prod_{z'=1}^{z_p}r_{p_{\le z'}}(\vartheta,s)^2</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Galois action on untwisted rank-one lifts:</em>
+  (i) Given finite <rh-m>n</rh-m> (<rh-m>|n|=2m_0</rh-m>), <rh-m>S=(M,\emptyset)</rh-m>, and <rh-m>\sigma\in\Gal(\C/K)</rh-m>, there exist
+  <rh-m>t,l\in\C</rh-m> and <rh-m>u\in\U(1)(\A_E)</rh-m> with <rh-m>|t|=\Omega^{-1/2},l\ne 0</rh-m> such that for any <rh-m>L</rh-m>-value
+  datum <rh-m>X</rh-m> on <rh-m>(S,n)</rh-m> and conjugate datum <rh-m>Y</rh-m> (<rh-m>d_Y=d_X\circ e^{-1}</rh-m>, <rh-m>e=\pi_\sigma</rh-m>,
+  <rh-m>\mu_Y=\sigma\circ\mu_X</rh-m> on finite adeles),
+  <rh-d>\sigma\big(\mathrm{per}^{\sum_\tau d_X(\tau)}f_X(h)_i\big)
+  =t^{\sum_\tau d_X(\tau)}\,l\,b_Y(u)\,\eta_\sigma(1,1,h)\,f_Y(h)_{i\circ e^{-1}}.</rh-d>
+  (ii) For fixed <rh-m>n</rh-m> and <rh-m>\sigma\in\Gal(\C/K)</rh-m>, there exists <rh-m>c_0\in\R</rh-m> such that for every
+  <rh-m>p\in\mathfrak{P}_D</rh-m> with <rh-m>H</rh-m> witnessing <rh-m>\mathrm{rk}_p(n)</rh-m>, some <rh-m>r\in\R</rh-m> has <rh-m>r\ge -4f</rh-m>,
+  <rh-m>r\le 4f</rh-m> if <rh-m>p</rh-m> is flat on <rh-m>n</rh-m>, and
+  <rh-m>\log|\sigma(\|\Xi_{p,1}\|^2)|=c_0+r+\sum_{\tau\in\Phi}\mathrm{js}(c_{p,\tau}-z_p)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:algpart-conj"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a)(i) Proposition <a class="rhm-ref" data-ref="prop:aux-pair" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-aux-pair" title="Proposition 11.21: Auxiliary dual-pair datum, joint harmonicity, and conjugate descent">11.21</a>(a) and triviality of stabilisers at <rh-m>K_M(I_1)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)) give the <rh-m>(c_1,c_2)</rh-m>-sum, pulling out
+<rh-m>(\bar\pi_g\,\mathrm{per})^{\sum_\tau(c_{p,\tau}-z_p)}</rh-m>. For <rh-m>\ell\nmid N_\vartheta</rh-m>,
+Lemma <a class="rhm-ref" data-ref="lem:crude-mod" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#lem-crude-mod" title="Lemma 12.1: Chosen ideal, residue ring size, and vacuum-datum admissibility">12.1</a>(c)(i) (<rh-m>N=g</rh-m>, <rh-m>\Nm(Q)g\in\fm(\vartheta,1)</rh-m> by
+Proposition <a class="rhm-ref" data-ref="prop:line-arith" href="/riemann-hypothesis/reader/12-1-crude-modular-data-theta-kernel-bounds-and-line-coordinates#prop-line-arith" title="Proposition 12.3: Line-coordinate norm, denominator, and multiplier arithmetic">12.3</a>(c)) puts <rh-m>g^{2f|n|}\Upsilon_{H,\vartheta}\in\mathcal{S}(g)</rh-m>;
+<rh-m>D_p=g^{2f|n|}(gd_P)^{\mathrm{boxes}(\kappa_{O_X},|n|)}</rh-m> and <rh-m>|\iota(\bar\pi_g)|_\ell\le 1</rh-m> yield
+<rh-m>\mathrm{wg}_0\le 1</rh-m>.
+(ii) In <rh-m>K_{H,\vartheta'}(g_a,h)</rh-m> (<rh-m>g_a:=g_{a_1}\cdot\tau_Q(a_2)</rh-m>), <rh-m>\vartheta'</rh-m>
+enters only via <rh-m>\vartheta'(\det(1,g_a))</rh-m>. Expanding <rh-m>\|\Xi_{p,\vartheta'}\|^2</rh-m> by (i) gives
+<rh-m>\sum_{a,b}c_{a,b}\vartheta'(\det((1,g_b)/(1,g_a)))</rh-m> where <rh-m>c_{a,b}</rh-m> is <rh-m>M_k/\Nm(Q)^{|n|-1}</rh-m> times
+a class sum of Weyl pairings of gauge-<rh-m>\le 1</rh-m> vectors; class stabiliser orders divide <rh-m>M_k</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:chosen" href="/riemann-hypothesis/reader/2-2-admissible-data-scale-hierarchy-and-chosen-places#prop-chosen" title="Proposition 2.4: Chosen levels and trivial stabilisers">2.4</a>(c)) and <rh-m>\ell\nmid\Nm(Q)</rh-m> give <rh-m>c_{a,b}\in\mathcal{I}_{N_\vartheta}</rh-m>
+<a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a>.
+(iii) Substituting Proposition <a class="rhm-ref" data-ref="prop:char-lift-norm" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-char-lift-norm" title="Proposition 12.4: Adjointness, injectivity, Rallis norms, and rank-one L-values">12.4</a>(c) cancels <rh-m>\Nm(Q)^{|n|-1}</rh-m>, leaving
+<rh-m>A:=M_k D_p^2|\kappa_0|^{2|n|}|\bar\pi_g\,\mathrm{per}|^{2\sum(c_{p,\tau}-z_p)}C(\prod_{w\in M}(q_w-1))\,H(\kappa_{O_X},|n|)\dim(V_{\kappa_{O_X}})\ne 0</rh-m>
+independent of <rh-m>\vartheta</rh-m>. By (b)(ii) (proved unconditionally below for all <rh-m>p\in\mathfrak{P}_D</rh-m>,
+including <rh-m>z_p=1</rh-m>), <rh-m>L^{M\cup Q(\vartheta)}(z_p,(\nu_p\vartheta)^{-1})</rh-m> and <rh-m>L^M(z_p,\nu_p^{-1})</rh-m>
+are finite and nonzero, giving <rh-m>\mathcal{A}_p(H,\vartheta)\ne 0</rh-m>, <rh-m>\Xi_{p,\vartheta}\ne 0</rh-m>, and
+(since <rh-m>\mathcal{A}_p(H,\vartheta)&gt;0</rh-m> is real positive)
+<rh-m>r_p(\vartheta,1)=|L^{M\cup Q(\vartheta)}(z_p,(\nu_p\vartheta)^{-1})/L^M(z_p,\nu_p^{-1})|=\mathcal{A}_p(H,\vartheta)/\mathcal{A}_p(H,1)\in\R^\times</rh-m>.</p>
+<p>(b)(i) Fit families satisfy <rh-m>\gcd(p_\iota,\Nm(Q(\theta_\iota)))=1</rh-m>, so <rh-m>|\iota(\Nm(Q(\theta_\iota))^{k_\iota})|_{p_\iota}=1</rh-m>.
+(ii) For every <rh-m>p\in\mathfrak{P}_D</rh-m>, tame <rh-m>\vartheta</rh-m>, and <rh-m>s\in\{\pm 1\}</rh-m>, the condition
+<rh-m>c_{p,\tau}\ge z_p\ge 1</rh-m> (<rh-m>\tau\in\Phi\ne\emptyset</rh-m>) gives <rh-m>\nu_p^{-1}</rh-m> and
+<rh-m>(\nu_p\vartheta^s)^{-1}</rh-m> nonzero archimedean weight <rh-m>c_p\ne 0</rh-m> (so neither character is trivial
+or quadratic, since its square has weight <rh-m>2c_p\ne 0</rh-m>). By Proposition <a class="rhm-ref" data-ref="prop:appA-hecke-char" href="/riemann-hypothesis/reader/a-3-class-field-theory-galois-cohomology-and-cm-elliptic-curves#prop-appA-hecke-char" title="Proposition A.19: Algebraic Hecke characters, splitting characters, Hecke L-functions, and Dirichlet S-units">A.19</a>(b),
+<rh-m>L^{M\cup Q(\vartheta)}(z_p,(\nu_p\vartheta^s)^{-1})</rh-m> and <rh-m>L^M(z_p,\nu_p^{-1})</rh-m> are finite and
+nonzero at <rh-m>z_p\ge 1</rh-m>, giving <rh-m>r_p(\vartheta,s)\in\R^\times</rh-m>. Splitting the disjoint union
+<rh-m>M\sqcup Q(\vartheta)</rh-m> in <rh-m>\Pi(S,\chi,z)=\prod_{j=1}^z|L^S(j,\chi)|^2\prod_{w\in S}(\Nm w)^{z^2}</rh-m>
+(§<a class="rhm-ref" data-ref="sub:exch-main" href="/riemann-hypothesis/reader/11-3-real-data-determinant-vectors-the-square-law-and-the-exchange-theor" title="Real data, determinant vectors, the square law, and the Exchange Theorem">11.3</a>) and applying this to <rh-m>p_{\le z'}</rh-m> (<rh-m>1\le z'\le z_p</rh-m>) yields the
+factorisation.</p>
+<p>(c)(i) Apply Theorem <a class="rhm-ref" data-ref="thm:semilinear" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#thm-semilinear" title="Theorem 5.11: Semilinear Galois intertwining on cW_f">5.11</a> on <rh-m>\Hom(I_1,I_n)</rh-m> with <rh-m>R=M</rh-m> and <rh-m>\sigma\in\Gal(\C/K)</rh-m>,
+getting <rh-m>(t,l,z,L_{\mathrm{sm}})</rh-m> (<rh-m>|t|^2=\Omega^{-1},l\ne 0</rh-m>), and put <rh-m>u:=(1,z^{-1})\in\U(1)(\A_E)</rh-m>.
+On <rh-m>\omega_{1,b_X}((1,g),(1,h))\Upsilon_X=b_X(1,g)^{-1}\omega(1,\underline{g^{-1}}_n)\omega(1,h)\Upsilon_X</rh-m>,
+Theorem <a class="rhm-ref" data-ref="thm:semilinear" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#thm-semilinear" title="Theorem 5.11: Semilinear Galois intertwining on cW_f">5.11</a>(b),(d) yield <rh-m>L_{\mathrm{sm}}(\Upsilon_X)=l\,\omega(1,\underline{z}_n)\Upsilon_Y</rh-m>
+(as <rh-m>Q=\emptyset</rh-m> makes <rh-m>\delta_{\mathrm{res}}</rh-m> <rh-m>\{0,1\}</rh-m>-valued) and Weil ratio
+<rh-m>(\sigma(\delta(g^{-1}))/\delta(g^{-1}))^{2m_0}\eta_\sigma(1,1,h)</rh-m> where <rh-m>\delta(g):=\Delta_{f,I_1}(g)</rh-m>.
+By Proposition <a class="rhm-ref" data-ref="prop:weil-basics" href="/riemann-hypothesis/reader/6-1-notation-weil-representation-and-finite-multipliers#prop-weil-basics" title="Proposition 6.2: Finite Weil multiplier, fixed-line uniqueness, and arrow-product laws">6.2</a>(a) and Proposition <a class="rhm-ref" data-ref="prop:appB-fock-unfold" href="/riemann-hypothesis/reader/b-6-unitary-weil-representation-period-vanishing-theta-towers-siegel-wei#prop-appB-fock-unfold" title="Proposition B.11: Bargmann–Fock oscillator pair, staircase harmonics, stable-range reproducing formula, unitary unfolding, and U(1) lifting">B.11</a>(a)(v),
+<rh-m>L_{g^{-1}}=gL_g</rh-m> gives <rh-m>\delta(g^{-1})=\upsilon_f(g)\delta(g)=\overline{\delta(g)}</rh-m> with
+<rh-m>\delta(g^{-1})\delta(g)=|\delta(g)|^2\in\Z_{\ge1}</rh-m>, so
+<rh-m>(\sigma(\delta(g^{-1}))/\delta(g^{-1}))^{2m_0}=(\sigma(\upsilon_f(g))/\upsilon_f(g))^{m_0}</rh-m>.
+Since <rh-m>b_X=\mu_X\upsilon_{\U(1)}^{m_0}</rh-m> and <rh-m>b_Y=\mu_Y\upsilon_{\U(1)}^{m_0}</rh-m> (<rh-m>\mu_{Y,f}=\sigma\circ\mu_{X,f}</rh-m>),
+multiplying by <rh-m>\sigma(b_X(1,g)^{-1})</rh-m> cancels <rh-m>\sigma(\upsilon_f(g))^{\pm m_0}</rh-m> and leaves
+<rh-m>b_Y(1,g)^{-1}=b_Y(u)b_Y(1,gz^{-1})^{-1}</rh-m> (with <rh-m>\underline{g^{-1}}_n\underline{z}_n=\underline{(gz^{-1})^{-1}}_n</rh-m>).
+Applying Theorem <a class="rhm-ref" data-ref="thm:semilinear" href="/riemann-hypothesis/reader/5-3-galois-conjugation-of-jets-integral-vacuum-and-standard-data#thm-semilinear" title="Theorem 5.11: Semilinear Galois intertwining on cW_f">5.11</a>(a) (reindexing <rh-m>\mathcal{S}_{\kappa_{O_X}}</rh-m> by <rh-m>e</rh-m>) and
+translating the <rh-m>\U(1)</rh-m> class sum by <rh-m>z^{-1}</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(i)) gives the formula.
+(ii) Put <rh-m>X:=X_{p,1}</rh-m>, form the conjugate datum <rh-m>Y</rh-m> with character <rh-m>\nu_\sigma</rh-m>
+of weight <rh-m>-(c_p\circ e^{-1})</rh-m> matching <rh-m>\sigma\circ\nu_p</rh-m> on finite adeles, and apply (i) to <rh-m>\sigma</rh-m>
+and <rh-m>\sigma':=\mathrm{conj}\circ\sigma\circ\mathrm{conj}\in\Gal(\C/K)</rh-m> (same <rh-m>e</rh-m>): on <rh-m>h</rh-m>,
+<rh-m>\eta_\sigma(1,1,h)\overline{\eta_{\sigma'}(1,1,h)}=\sigma(|\Delta_f(h)|^2)/|\Delta_f(h)|^2=1</rh-m>. By
+Galois conjugation of squared norms <a class="rhm-lib" data-ref="lib:B30.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-3" title="(B30.3): New">(B30.3)</a> with <rh-m>D_c:=\sum_\tau(c_{p,\tau}-z_p)</rh-m>,
+<rh-m>\sigma(\|\Xi_{p,1}\|^2)=\sigma(|\kappa_0|^{2|n|})\sigma(|\bar\pi_g|^2)^{D_c}\bar t_{\sigma'}^{D_c}t_\sigma^{D_c}\bar l_{\sigma'}l_\sigma\overline{b_Y(u_{\sigma'})}b_Y(u_\sigma)\|f_Y\|^2</rh-m>.
+Taking <rh-m>\log|\cdot|</rh-m> (<rh-m>|\sigma(|\bar\pi_g|^2)|=g</rh-m>, <rh-m>|t_\sigma|=|t_{\sigma'}|=\Omega^{-1/2}</rh-m>,
+<rh-m>|b_Y(u)|=1</rh-m>) and using Proposition <a class="rhm-ref" data-ref="prop:char-lift-norm" href="/riemann-hypothesis/reader/12-2-character-lift-norms-grid-moduli-integral-l-value-measures-and-galo#prop-char-lift-norm" title="Proposition 12.4: Adjointness, injectivity, Rallis norms, and rank-one L-values">12.4</a>(c) and
+Proposition <a class="rhm-ref" data-ref="prop:algpart-defs" href="/riemann-hypothesis/reader/11-5-stacked-determinants-auxiliary-pairs-and-algebraic-part-definitions#prop-algpart-defs" title="Proposition 11.23: Parameter fitting, rank-one lifts, and Petersson adjointness">11.23</a>(b)(iii) (<rh-m>H(\kappa_{O_Y},|n|)=\prod_\tau(c_{p,\tau}-z_p)!</rh-m>)
+gives <rh-m>\sum_\tau\mathrm{js}(c_{p,\tau}-z_p)</rh-m> plus <rh-m>c_0+r</rh-m> with
+<rh-m>r:=\log\dim(V_{\kappa_{O_Y}})+\log|L^M(z_p,\nu_\sigma^{-1})|</rh-m>. For <rh-m>z_p\ge 2</rh-m>, the Euler-product bound
+<a class="rhm-lib" data-ref="lib:B30.4" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B30-4" title="(B30.4): Classical">(B30.4)</a> gives <rh-m>|\log|L^M(z_p,\nu_\sigma^{-1})||\le 4f</rh-m>; since <rh-m>\dim(V_{\kappa_{O_Y}})\ge 1</rh-m> (<rh-m>=1</rh-m>
+if <rh-m>p</rh-m> is flat), <rh-m>r\ge -4f</rh-m>, and <rh-m>r\le 4f</rh-m> when <rh-m>p</rh-m> is flat.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

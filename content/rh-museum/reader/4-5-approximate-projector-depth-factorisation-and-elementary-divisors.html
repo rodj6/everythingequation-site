@@ -1,0 +1,163 @@
+<p>Throughout §<a class="rhm-ref" data-ref="sub:ed" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors" title="Approximate projector, depth factorisation, and elementary divisors">4.5</a>, <rh-m>O</rh-m> is a characteristic-<rh-m>0</rh-m> valuation domain with maximal ideal <rh-m>\fm_O</rh-m>
+and residue field <rh-m>k_O</rh-m>, <rh-m>W</rh-m> is local, <rh-m>T</rh-m> is twisting data for <rh-m>(N,W,O)</rh-m>, and <rh-m>\bar T</rh-m> is its
+reduction over <rh-m>k_O</rh-m>. Over <rh-m>O</rh-m>, any square matrix has a <em>Smith normal form</em> <rh-m>U\diag(t)G</rh-m>
+(<rh-m>U,G</rh-m> invertible) and any matrix <rh-m>J</rh-m> with at least as many rows as columns has a <em>Hermite
+factorisation</em> <rh-m>J=QD</rh-m> (<rh-m>D</rh-m> square, <rh-m>RQ=1</rh-m>). For fixed <rh-m>a,r</rh-m>, write <rh-m>\mathrm{ex}_i=\mathrm{ex}_{i,a,r}</rh-m>
+and <rh-m>\mathrm{Ex}^c_h=\mathrm{Ex}_{n,a,r}((w^c),h)</rh-m>.</p>
+<p><em>Residue independence:</em> if <rh-m>Q\in M_{(X\times\cF)\times E}(O)</rh-m>, <rh-m>R\in M_{E\times(X\times\cF)}(O)</rh-m>,
+and <rh-m>S\subset E</rh-m> satisfy <rh-m>(RQ)e_j=e_j</rh-m> and <rh-m>(Qe_j)_x\in\mathrm{Tr}_n(\tau,\fm_O,B)</rh-m> for all
+<rh-m>j\in S,x\in X</rh-m>, then reduction mod <rh-m>\fm_O</rh-m> gives <rh-m>|S|</rh-m> linearly independent vectors in
+<rh-m>(\overline{\mathrm{Tr}}_n(\tau,0,B))^X</rh-m>, so <rh-m>|S|\le\dim_{k_O}(\overline{\mathrm{Tr}}_n(\tau,0,B))^X</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-pairdepth" data-label="lem:pairdepth"><p class="rhm-statement-head"><strong>Lemma 4.13</strong> <span class="rhm-statement-title">(Pairing lemma and depth factorisation)</span></p><div class="rhm-statement-body"><p>Let <rh-m>X,E</rh-m> be finite sets.</p>
+<p>(a) <em>Pairing lemma:</em> let <rh-m>Q,M\in M_{(X\times\cF)\times E}(O)</rh-m>,
+<rh-m>R,\beta\in M_{E\times(X\times\cF)}(O)</rh-m>, and <rh-m>a_0,z,w_0\in O</rh-m> with <rh-m>w_0\in\fm_O</rh-m>. Suppose <rh-m>RQ=1</rh-m>,
+<rh-m>a_0w_0\mid(\beta M-a_0\cdot1)</rh-m> entrywise, and <rh-m>(Qu-Mv=a_0w_0F\implies F_x\in\mathrm{Tr}_n(\tau,\fm_O,B)\ \forall x\in X)</rh-m>.
+Then some <rh-m>l\in\N</rh-m> satisfies <rh-m>|E|+l\le\dim_{k_O}(\overline{\mathrm{Tr}}_n(\tau,0,B))^X</rh-m> and
+<rh-m>[O^E:\im(\beta Q)+zO^E]\mid a_0^{|E|}z^l</rh-m>.</p>
+<p>(b) <em>Depth factorisation:</em> let <rh-m>c\in\N</rh-m>, <rh-m>a&lt;r&lt;k</rh-m>, <rh-m>x\in\N</rh-m> with <rh-m>d_r\le x</rh-m> on <rh-m>\cF</rh-m>,
+and <rh-m>\sigma\colon E\to X</rh-m>, <rh-m>g\colon E\to\GL_k(W)</rh-m> be such that <rh-m>e\mapsto(\sigma(e),g_e^{-1}\sP_r)</rh-m>
+surjects onto <rh-m>X\times\GL_k(W)/\sP_r</rh-m>. Define <rh-m>J\in M_{(E\times\cF)\times(X\times\cF)}(O)</rh-m> by
+<rh-m>(J\varphi)_e=\diag(w^{d_r})\rho_n(g_e)\varphi_{\sigma(e)}</rh-m>. Then there exist <rh-m>Q,d,R</rh-m> over <rh-m>O</rh-m> (<rh-m>d</rh-m>
+square on <rh-m>X\times\cF</rh-m>) such that: (i) <rh-m>Qd=J</rh-m>, <rh-m>RQ=1</rh-m>; (ii) <rh-m>\det d\mid w^\Sigma</rh-m>
+with <rh-m>\Sigma=\sum_{\tau&lt;x}\dim_{k_O}(\bar V_\tau)^X</rh-m>; (iii) <rh-m>(Qj)_e\in\mathrm{Ex}^c_h</rh-m>
+for all <rh-m>j\in O^{X\times\cF}</rh-m>, <rh-m>e\in E</rh-m>, <rh-m>h\ge2c</rh-m>.</p></div></div><div class="rhm-proof" data-proves="lem:pairdepth"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Put <rh-m>Y:=(QRM-M)R=U\diag(t)G</rh-m> in Smith form (<rh-m>U,G</rh-m> invertible), so <rh-m>RY=0</rh-m>, <rh-m>YQ=QRM-M</rh-m>, and
+<rh-m>Yv=Q(RMRv)-M(Rv)</rh-m>. Set <rh-m>S_0=\{i:t_i\ne0,\,t_i\mid a_0w_0\}</rh-m> and <rh-m>l=|S_0|</rh-m>. For <rh-m>i\notin S_0</rh-m>,
+<rh-m>a_0w_0\mid t_i</rh-m> (<rh-m>O</rh-m> valuation domain), so pick <rh-m>s_i\in O</rh-m> with <rh-m>a_0w_0s_i=t_i</rh-m> (<rh-m>s_i=0</rh-m> if <rh-m>t_i=0</rh-m>);
+set <rh-m>s_i=0</rh-m> for <rh-m>i\in S_0</rh-m>. Residue independence for <rh-m>Q'=(Q\mid U)</rh-m>, <rh-m>R'=\binom{R}{U^{-1}-U^{-1}QR}</rh-m>,
+and <rh-m>S=E\sqcup S_0</rh-m> (using <rh-m>RUe_i=0</rh-m> for <rh-m>t_i\ne0</rh-m> from <rh-m>RY=0</rh-m>, <rh-m>Q(a_0w_0e_j)=a_0w_0Qe_j</rh-m>, and
+<rh-m>a_0w_0Ue_i=c_iYG^{-1}e_i</rh-m> when <rh-m>t_ic_i=a_0w_0</rh-m>) gives the dimension bound. Set
+<rh-m>A=\beta U(\diag(a_0w_0s)-\diag(t))</rh-m> and <rh-m>N'=\im(\beta Q)+zO^E</rh-m>. Column <rh-m>i</rh-m> of <rh-m>A</rh-m> vanishes off
+<rh-m>S_0</rh-m>, so <rh-m>D_0=\diag(z^{1_{i\in S_0}})</rh-m> (<rh-m>\det D_0=z^l</rh-m>) has <rh-m>A(\im D_0)\subset zO^E\subset N'</rh-m>,
+giving <rh-m>[\im A+N':N']\mid z^l</rh-m> by Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(d),(h). Writing <rh-m>\beta M=a_0+a_0w_0W_0</rh-m>,
+<rh-m>A_1:=AGQ+\beta QRM=a_0(1+w_0(W_0+\beta U\diag(s)GQ))</rh-m> has <rh-m>\im A_1\subset\im A+N'</rh-m> and
+<rh-m>\det A_1\in a_0^{|E|}O^\times</rh-m> (<rh-m>w_0\in\fm_O</rh-m>), giving <rh-m>[O^E:\im A+N']\mid a_0^{|E|}</rh-m>. Compose via
+Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(b).</p>
+<p>(b) <em>Divisibility transfer:</em> if <rh-m>z\mid J\varphi</rh-m>, then
+<rh-m>z\mid w^{d_r(\beta)}(\rho_n(\gamma)\varphi_y)_\beta</rh-m> for all <rh-m>y\in X,\gamma\in\GL_k(W),\beta</rh-m>.
+Indeed, pick <rh-m>e</rh-m> with <rh-m>\sigma(e)=y</rh-m> and <rh-m>\gamma=\pi g_e</rh-m> (<rh-m>\pi\in\sP_r</rh-m>); consequence (v) of
+Definition <a class="rhm-ref" data-ref="def:td" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#def-td" title="Definition 4.3: Twisting data and Frobenius action">4.3</a> and <rh-m>p=w^2</rh-m> give <rh-m>\diag(w^{\delta_r(\cdot,s)})\pi_s=A_s\diag(w^{\delta_r(\cdot,s)})</rh-m>
+over <rh-m>O</rh-m>, so <rh-m>\diag(w^{d_r})\rho_n(\pi)=\mathcal{A}\diag(w^{d_r})</rh-m> and
+<rh-m>\diag(w^{d_r})\rho_n(\gamma)\varphi_y=\mathcal{A}(J\varphi)_e</rh-m>.</p>
+<p>Factor <rh-m>J=Qd</rh-m> with <rh-m>RQ=1</rh-m> (Hermite form, as <rh-m>|E|\ge|X|</rh-m> by surjectivity), and put <rh-m>d=K\diag(t)P</rh-m> in
+Smith form. For <rh-m>\varphi^{(i)}=P^{-1}e_i</rh-m>, <rh-m>J\varphi^{(i)}=t_iQKe_i</rh-m>, so transfer gives
+<rh-m>t_i\mid w^{d_r(\beta)}(\rho_n(\gamma)\varphi^{(i)}_y)_\beta</rh-m>; taking <rh-m>\gamma=1</rh-m> and <rh-m>d_r\le x</rh-m>
+yields <rh-m>t_i\mid w^x</rh-m>, say <rh-m>t_it'_i=w^x</rh-m>. For <rh-m>S_\tau=\{i:t_i\nmid w^\tau\}</rh-m> (<rh-m>\tau&lt;x</rh-m>),
+<rh-m>m_i=\#\{\tau&lt;x:t_i\nmid w^\tau\}</rh-m> satisfies <rh-m>t_i\mid w^{m_i}</rh-m>, so <rh-m>\det d\mid w^{\sum_{\tau&lt;x}|S_\tau|}</rh-m>;
+residue independence for <rh-m>P^{-1},P</rh-m> and <rh-m>S_\tau</rh-m> (<rh-m>(\rho_n(\gamma)\varphi^{(i)}_y)_\beta\in O^\times</rh-m>
+with <rh-m>d_r(\beta)&lt;\tau</rh-m> forces <rh-m>t_i\mid w^\tau</rh-m>) gives <rh-m>|S_\tau|\le\dim_{k_O}(\bar V_\tau)^X</rh-m>,
+proving (ii).</p>
+<p>For (iii), fix <rh-m>j,e</rh-m>, <rh-m>h\ge2c</rh-m>, <rh-m>g'\in L_r</rh-m>, <rh-m>i\in\Z/N\Z</rh-m>, and <rh-m>\beta</rh-m> with <rh-m>\mathrm{ex}_i\cdot\beta&gt;h</rh-m>.
+Put <rh-m>\varphi_0=P^{-1}\diag(t')K^{-1}j</rh-m> (<rh-m>J\varphi_0=w^xQj</rh-m>) and <rh-m>F=(\varphi_0)_{\sigma(e)}</rh-m>. Since
+<rh-m>g'\in L_r</rh-m> commutes with <rh-m>\diag(w^{d_r})</rh-m> and <rh-m>w\ne0</rh-m>, <rh-m>w^c\mid(\rho_n(g')(Qj)_e)_\beta</rh-m> is
+equivalent to <rh-m>w^{x+c}\mid w^{d_r(\beta)}(\rho_n(g'g_e)F)_\beta</rh-m>, while transfer gives
+<rh-m>w^x\mid w^{d_r(\delta)}(\rho_n(\gamma)F)_\delta</rh-m> for all <rh-m>\gamma,\delta</rh-m>. Set
+<rh-m>\omega=\delta_r-\frac12\mathrm{ex}_i</rh-m>. For each <rh-m>\delta</rh-m>, let <rh-m>l(\delta)\in\N</rh-m> be largest
+<rh-m>\le\lceil x-\omega\cdot\delta\rceil^+</rh-m> with <rh-m>w^{l(\delta)}\mid(\rho_n(\gamma)F)_\delta</rh-m> for all
+<rh-m>\gamma\in\GL_k(W)</rh-m>, and pick <rh-m>\gamma_0</rh-m> minimising <rh-m>l(\gamma_0)+\omega\cdot\gamma_0</rh-m>
+(<rh-m>l_0=l(\gamma_0)</rh-m>). Then <rh-m>w^{\lceil l_0+\omega\cdot\gamma_0-\omega\cdot\delta\rceil^+}\mid(\rho_n(\gamma)F)_\delta</rh-m>
+for all <rh-m>\gamma,\delta</rh-m>. We claim <rh-m>x\le l_0+\omega\cdot\gamma_0</rh-m>: immediate if
+<rh-m>l_0=\lceil x-\omega\cdot\gamma_0\rceil^+</rh-m>; else pick <rh-m>\gamma_1</rh-m> with
+<rh-m>w^{l_0+1}\nmid(\rho_n(\gamma_1)F)_{\gamma_0}</rh-m>, whence <rh-m>x\le l_0+d_r(\gamma_0)</rh-m>, while
+Theorem <a class="rhm-ref" data-ref="thm:root" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#thm-root" title="Theorem 4.5: Root lemma">4.5</a> for <rh-m>(a,r)</rh-m>, labelling <rh-m>0</rh-m>, weight <rh-m>\omega</rh-m> (<rh-m>a&lt;r\implies\delta_r(u_s)-\delta_r(\bar u_s)=1</rh-m>
+and <rh-m>-\frac15\le\mathrm{ex}_i\le1\implies\omega(u_s)-\omega(\bar u_s)\in[0.4,1]</rh-m>),
+<rh-m>\mathrm{pol}(\rho_n(\gamma_1)F)</rh-m>, <rh-m>\gamma_0</rh-m>, <rh-m>l_0</rh-m> gives <rh-m>\mathrm{ex}_i\cdot\gamma_0\le0</rh-m>, so
+<rh-m>x\le l_0+d_r(\gamma_0)\le l_0+\omega\cdot\gamma_0</rh-m>. Thus
+<rh-m>d_r(\beta)+\lceil l_0+\omega\cdot\gamma_0-\omega\cdot\beta\rceil^+\ge l_0+\omega\cdot\gamma_0+\frac12\mathrm{ex}_i\cdot\beta&gt;x+c</rh-m>,
+proving (iii).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-projector" data-label="prop:projector"><p class="rhm-statement-head"><strong>Proposition 4.14</strong> <span class="rhm-statement-title">(Approximate projector modulo <rh-m>w^c</rh-m>)</span></p><div class="rhm-statement-body"><p>Assume <rh-m>p\in\fm_O</rh-m>, <rh-m>c\in\N</rh-m>, <rh-m>a+1=r&lt;k</rh-m>, <rh-m>\theta\in\R</rh-m>, and <rh-m>\ell\in\N</rh-m> satisfy <rh-m>2\ell=N</rh-m> and
+<rh-m>Nnk(\ell+2)+n+k&lt;P^\ell</rh-m>. Then there exist <rh-m>b\colon\cF\to O</rh-m> and <rh-m>Z\in M_{\cF}(O)</rh-m> such that:
+(i) <rh-m>ZF\in\mathrm{Ex}^c_\theta</rh-m> (<rh-m>\forall F\in O^{\cF}</rh-m>);
+(ii) <rh-m>w^c\mid\sum_\beta y_\beta b_\beta(ZF)_\beta-p^{(k+k^2)o_0N^2}\sum_\beta y_\beta F_\beta</rh-m>
+(<rh-m>\forall y\in\mathrm{Ex}^c_{\theta-(4c+2)},F\in O^{\cF}</rh-m>);
+(iii) <rh-m>b_\beta\rho_n(\gamma^{\top})_{\beta\alpha}=b_\alpha\rho_n(\gamma)_{\alpha\beta}</rh-m>
+(<rh-m>\forall\gamma\in\GL_k(W),\alpha,\beta\in\cF</rh-m>).</p></div></div><div class="rhm-proof" data-proves="prop:projector"><p class="rhm-proof-head"><em>Proof.</em></p><p>Set <rh-m>D=Nnk(\ell+2)P^\ell</rh-m>. Multiplying <rh-m>Nnk(\ell+2)+n+k+1\le P^\ell</rh-m> by <rh-m>P^\ell</rh-m> (<rh-m>q=P^{2\ell}=p^{o_0N}</rh-m>)
+gives <rh-m>D+k&lt;q</rh-m>, <rh-m>n&lt;q</rh-m>, <rh-m>Nnk(\ell+2)\le P^\ell</rh-m>, <rh-m>\ell\le N</rh-m>. Take <rh-m>b_0(\gamma)=q_\gamma</rh-m> from
+Lemma <a class="rhm-ref" data-ref="lem:zariski" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#lem-zariski" title="Lemma 4.11: Zariski density and invariant diagonal form">4.11</a>(b) for <rh-m>\sigma=[k],f=o_0N</rh-m>, and put <rh-m>b_\beta=\prod_s b_0(\beta_s)</rh-m>. Since
+<rh-m>(\gamma^{\top})_s=(\gamma_s)^{\top}</rh-m> in both parities, Lemma <a class="rhm-ref" data-ref="lem:zariski" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#lem-zariski" title="Lemma 4.11: Zariski density and invariant diagonal form">4.11</a>(b) gives (iii);
+as <rh-m>n&lt;p^{o_0N}</rh-m>, <rh-m>b_\beta b'_\beta=p^{ko_0N^2}</rh-m> for some <rh-m>b'_\beta\in O</rh-m>.</p>
+<p>For <rh-m>m=(m_j)\in(\mathcal{A}^*)^{\Z/N\Z}</rh-m>, put <rh-m>S(m)(X^\nu)=\prod_j m_j(X^{\nu_j})</rh-m> (multilinear)
+and <rh-m>Z(m)_{\beta\gamma}=S(m)(\Theta_{\beta\gamma})</rh-m> with <rh-m>\Theta=\Theta_{r,\ell,n}(\psi^{\mathrm{gen}})</rh-m>.
+Write <rh-m>c^{(j)}_g</rh-m> for <rh-m>c_g</rh-m> using <rh-m>\iota_j</rh-m>.</p>
+<p><em>Key divisibility:</em> fix <rh-m>i\in\Z/N\Z</rh-m>, <rh-m>g\in L_r</rh-m>, <rh-m>m_j=l_j\circ c^{(j)}_g</rh-m>, and <rh-m>y,F</rh-m>. If
+whenever <rh-m>(y\rho_n(g^{-1}))_\beta\notin(w^c)</rh-m>, every <rh-m>\nu</rh-m> has either <rh-m>\prod_j l_j(X^{\nu_j})=0</rh-m> or
+(<rh-m>\mathrm{rw}_j(\nu)=\mathrm{cw}_j(\nu)</rh-m> for <rh-m>j\ne i</rh-m> and <rh-m>2c+1&lt;|\mathrm{ex}_{i+\ell}\cdot\beta-\mathrm{rw}_i(\nu)|</rh-m>),
+then <rh-m>y\cdot Z(m)F\in(w^c)</rh-m>. Indeed, <rh-m>C_g\in\End_{O\text{-alg}}(\mathcal{R})</rh-m> applying <rh-m>c^{(j)}_g</rh-m>
+per letter satisfies <rh-m>S(m)=S(l)\circ C_g</rh-m>, and Proposition <a class="rhm-ref" data-ref="prop:frob" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#prop-frob" title="Proposition 4.6: Frobenius generic products: equivariance, filtration, and divisibility">4.6</a>(a) gives
+<rh-m>Z(m)=\rho_n(g^{-1})S(l)(\Theta_{r,\ell,n}(\psi_g))\rho_n(g)</rh-m>; expand <rh-m>y\cdot Z(m)F</rh-m> and apply
+Proposition <a class="rhm-ref" data-ref="prop:frob" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#prop-frob" title="Proposition 4.6: Frobenius generic products: equivariance, filtration, and divisibility">4.6</a>(d) to each surviving <rh-m>(\beta,\nu)</rh-m>.</p>
+<p>Apply Proposition <a class="rhm-ref" data-ref="prop:mean" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#prop-mean" title="Proposition 4.12: Conjugation-invariant means">4.12</a> at each <rh-m>j</rh-m> with <rh-m>\iota_j,\tau_r,f=o_0N,D</rh-m>, and
+<rh-m>x=\mathrm{iw}_{\ell,a,r}</rh-m> to get <rh-m>\kappa^+_j</rh-m> (<rh-m>U=\R</rh-m>) and <rh-m>\kappa^-_j</rh-m> (<rh-m>U=\{t&gt;\theta-(2c+1)\}</rh-m>),
+and set <rh-m>Z=Z(\kappa^+-\kappa^-)\diag(b')</rh-m>.</p>
+<p>For (i), let <rh-m>g\in L_r</rh-m> and <rh-m>\mathrm{ex}_i\cdot\beta&gt;\theta</rh-m>. Then
+<rh-m>(\rho_n(g)ZF)_\beta=y\cdot Z(\kappa^+-\kappa^-)(b'F)</rh-m> with <rh-m>y</rh-m> row <rh-m>\beta</rh-m> of <rh-m>\rho_n(g)</rh-m>
+(<rh-m>y\rho_n(g^{-1})=e_\beta</rh-m>). Apply key divisibility at <rh-m>i-\ell</rh-m> with <rh-m>l=m=\kappa^+-\kappa^-</rh-m>
+(invariant by Proposition <a class="rhm-ref" data-ref="prop:mean" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#prop-mean" title="Proposition 4.12: Conjugation-invariant means">4.12</a>(i)): any <rh-m>\nu</rh-m> with <rh-m>\prod_j(\kappa^+_j-\kappa^-_j)(X^{\nu_j})\ne0</rh-m>
+has <rh-m>\mathrm{rw}_j(\nu)=\mathrm{cw}_j(\nu)</rh-m> (<rh-m>\forall j</rh-m>) and <rh-m>\mathrm{rw}_{i-\ell}(\nu)\le\theta-(2c+1)</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:mean" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#prop-mean" title="Proposition 4.12: Conjugation-invariant means">4.12</a>(ii),(iii)), giving <rh-m>\mathrm{ex}_i\cdot\beta-\mathrm{rw}_{i-\ell}(\nu)&gt;2c+1</rh-m>.</p>
+<p>For (ii), let <rh-m>y\in\mathrm{Ex}^c_{\theta-(4c+2)}</rh-m> and expand
+<rh-m>Y(\kappa^+-\kappa^-):=(by)\cdot Z(\kappa^+-\kappa^-)(b'F)=\sum_{S\subset\Z/N\Z}Y(m^S)</rh-m> with
+<rh-m>m^S_j=-\kappa^-_j</rh-m> (<rh-m>j\in S</rh-m>) and <rh-m>\kappa^+_j</rh-m> (<rh-m>j\notin S</rh-m>). At <rh-m>S=\emptyset</rh-m>, every nonzero
+<rh-m>[X^\nu]\Theta_{\beta\gamma}</rh-m> has <rh-m>\deg\nu_j\le D</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:frob" href="/riemann-hypothesis/reader/4-2-real-filtrations-the-root-lemma-and-frobenius-generic-products#prop-frob" title="Proposition 4.6: Frobenius generic products: equivariance, filtration, and divisibility">4.6</a>(c)), so
+Proposition <a class="rhm-ref" data-ref="prop:mean" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#prop-mean" title="Proposition 4.12: Conjugation-invariant means">4.12</a>(iii) yields <rh-m>Z(\kappa^+)=p^{k^2o_0N^2}\Theta(I_k,\dots,I_k)=p^{k^2o_0N^2}I</rh-m>
+and <rh-m>Y(\kappa^+)=p^{(k+k^2)o_0N^2}\,y\cdot F</rh-m>. For <rh-m>S\ne\emptyset</rh-m>, fix <rh-m>j_0\in S</rh-m>; by
+Proposition <a class="rhm-ref" data-ref="prop:mean" href="/riemann-hypothesis/reader/4-4-conjugation-invariant-means-on-generic-levi-matrices#prop-mean" title="Proposition 4.12: Conjugation-invariant means">4.12</a>(iv) and multilinearity, replace <rh-m>m^S_{j_0}</rh-m> by <rh-m>\lambda\circ c^{(j_0)}_u</rh-m>
+(<rh-m>u\in L_r</rh-m>, <rh-m>\lambda(X^\alpha)=0</rh-m> for <rh-m>w_1(\alpha)\le\theta-(2c+1)</rh-m>) and apply key divisibility at
+<rh-m>j_0</rh-m> with <rh-m>g=u</rh-m>. By (iii), <rh-m>((by)\rho_n(u^{-1}))_\beta=b_\beta(\rho_n((u^{-1})^{\top})y)_\beta</rh-m>
+with <rh-m>(u^{-1})^{\top}\in L_r</rh-m>, so when this is <rh-m>\notin(w^c)</rh-m>, <rh-m>\mathrm{ex}_{j_0+\ell}\cdot\beta\le\theta-(4c+2)</rh-m>;
+any <rh-m>\nu</rh-m> with nonzero <rh-m>\prod l_j</rh-m> has <rh-m>\mathrm{rw}_j(\nu)=\mathrm{cw}_j(\nu)</rh-m> (<rh-m>j\ne j_0</rh-m>) and
+<rh-m>\mathrm{rw}_{j_0}(\nu)&gt;\theta-(2c+1)</rh-m>, so <rh-m>\mathrm{rw}_{j_0}(\nu)-\mathrm{ex}_{j_0+\ell}\cdot\beta&gt;2c+1</rh-m>,
+giving <rh-m>Y(m^S)\in(w^c)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-theorem" id="thm-twistedhecke" data-label="thm:twistedhecke"><p class="rhm-statement-head"><strong>Theorem 4.15</strong> <span class="rhm-statement-title">(Elementary divisors of the twisted Hecke operator)</span></p><div class="rhm-statement-body"><p>Let <rh-m>O</rh-m> be a characteristic-<rh-m>0</rh-m> valuation domain, <rh-m>W</rh-m> local, <rh-m>T</rh-m> twisting data for <rh-m>(N,W,O)</rh-m> with
+<rh-m>p\in\fm_O</rh-m>, and assume <rh-m>\mathrm{HS}(P,o_0,N,k,n,r,\ell;\kappa,y,z)</rh-m> (Definition <a class="rhm-ref" data-ref="def:hs" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#def-hs" title="Definition 4.9: Size conditions">4.9</a>). Put
+<rh-m>C:=\GL_k(W)/\sP_r</rh-m> (finite), pick <rh-m>\hat b\in b</rh-m> (<rh-m>b\in C</rh-m>), let <rh-m>X,H,I</rh-m> be finite with a bijection
+<rh-m>J\colon I\xrightarrow{\sim}\cF\times H</rh-m>, <rh-m>i\mapsto(\beta_i,\eta_i)</rh-m>, and let
+<rh-m>\mathrm{src}\colon X\times C\to X</rh-m>, <rh-m>g\colon X\times C\to\GL_k(W)</rh-m>,
+<rh-m>u\colon X\times C\to\GL_H(O)</rh-m> satisfy that <rh-m>e\mapsto(\mathrm{src}(e),(g_e^{\top})^{-1}\sP_r)</rh-m> is
+injective on <rh-m>X\times C</rh-m>. Define <rh-m>A\in\End_O(O^{X\times I})</rh-m> by
+<rh-d>(AF)(x,i)=\sum_{b\in C}\sum_{j\in I}u_{(x,b)}(\eta_i,\eta_j)\,
+\Big[\rho_n(g_{(x,b)})\,\diag(p^{d_r})\,\rho_n(\hat b^{-1})\Big]_{\beta_j,\beta_i}\,
+F(\mathrm{src}(x,b),j).</rh-d>
+If <rh-m>M</rh-m> is an <rh-m>O</rh-m>-module, <rh-m>f\colon O^{X\times I}\to M</rh-m> is <rh-m>O</rh-m>-linear, and <rh-m>Y\in\End_O(M)</rh-m> satisfies
+<rh-m>Y\circ f=f\circ A</rh-m>, then for every <rh-m>m\in\N</rh-m>,
+<rh-m>\mathrm{Type}\big(p,\,\im f,\,m;\,Y,\,(z+\kappa m+y)\,|X|\,|I|\big)</rh-m>.</p></div></div><p class="rhm-inwords"><em>In words.</em> Under the twisting-data size hypotheses <rh-m>\mathrm{HS}</rh-m> on the parameters, if an <rh-m>O</rh-m>-linear operator <rh-m>Y</rh-m> on <rh-m>M</rh-m> intertwines the explicit Frobenius-twisted Hecke matrix <rh-m>A</rh-m> via <rh-m>Y\circ f=f\circ A</rh-m>, then the elementary-divisor type of <rh-m>Y</rh-m> on <rh-m>\im f</rh-m> modulo <rh-m>p^m</rh-m> is bounded by <rh-m>(z+\kappa m+y)|X||I|</rh-m>.</p><p class="rhm-usedin"><em>Used in:</em> Thm. <a class="rhm-ref" data-ref="thm:marktype" href="/riemann-hypothesis/reader/7-3-marked-primes-level-n-gauges-and-twisted-hecke-operators#thm-marktype" title="Theorem 7.8: Small elementary divisors of Y_l=p^A_lT_l,r">7.8</a>.</p><div class="rhm-proof" data-proves="thm:twistedhecke"><p class="rhm-proof-head"><em>Proof.</em></p><p>Clearly <rh-m>Y(\im f)=f(A(O^{X\times I}))\subset\im f</rh-m>. By <rh-m>\mathrm{HS}</rh-m>, <rh-m>0&lt;r</rh-m> and <rh-m>2r\le k</rh-m>, so
+<rh-m>a:=r-1</rh-m> satisfies <rh-m>a+1=r&lt;k</rh-m>. Put <rh-m>c=2(k+k^2)o_0N^2+2</rh-m> and <rh-m>\mathfrak{a}=p^{(k+k^2)o_0N^2}=w^{c-2}</rh-m>;
+<rh-m>\mathrm{HS}</rh-m> gives <rh-m>6c+2\le y</rh-m>, so <rh-m>2c\le y-(4c+2)\le y</rh-m> and <rh-m>c/2\le y</rh-m>. From <rh-m>p=w^2\in\fm_O</rh-m>, we
+have <rh-m>w\in\fm_O</rh-m> and <rh-m>\mathrm{char}(k_O)=p</rh-m>. Set <rh-m>x_0=\max_{\cF}d_r</rh-m>, <rh-m>\mu=|\mathrm{Mon}_n([k])|</rh-m>
+(<rh-m>|\cF|=\mu^N</rh-m>, <rh-m>|I|=\mu^N|H|</rh-m>), <rh-m>X_1=H\times X</rh-m>, <rh-m>E=H\times(X\times C)</rh-m>, and <rh-m>\Lambda=X_1\times\cF</rh-m>
+(<rh-m>|\Lambda|=|X|\,|I|</rh-m>).</p>
+<p>For <rh-m>\bar V=\mathrm{Ex}_{n,a,r}(0,y)</rh-m> and <rh-m>\bar V_\tau=V_\tau(k,n,r)</rh-m> over <rh-m>k_O</rh-m> (<rh-m>\bar T</rh-m>),
+Theorem <a class="rhm-ref" data-ref="thm:counting" href="/riemann-hypothesis/reader/4-3-cyclic-interlacing-cone-deep-form-cost-and-mod-p-dimension-bounds#thm-counting" title="Theorem 4.10: Mod-p dimension bounds">4.10</a> gives <rh-m>|C|\dim_{k_O}\bar V\le(1+\kappa)\mu^N</rh-m> and
+<rh-m>\sum_{\tau&lt;x_0}\dim_{k_O}\bar V_\tau\le(1+z)\mu^N</rh-m>. Proposition <a class="rhm-ref" data-ref="prop:projector" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#prop-projector" title="Proposition 4.14: Approximate projector modulo w^c">4.14</a> (<rh-m>\theta=y</rh-m>)
+gives <rh-m>\mathfrak{b},Z</rh-m>. Apply Lemma <a class="rhm-ref" data-ref="lem:pairdepth" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#lem-pairdepth" title="Lemma 4.13: Pairing lemma and depth factorisation">4.13</a>(b) twice on <rh-m>(X_1,E)</rh-m>: first with
+<rh-m>\sigma(\eta,e)=(\eta,\mathrm{src}(e))</rh-m> and <rh-m>g(\eta,e)=g_e^{\top}</rh-m> (bijective on finite <rh-m>X\times C</rh-m>)
+for <rh-m>Qd=J_1,RQ=1</rh-m>; second with <rh-m>\sigma(\eta,(x,b))=(\eta,x)</rh-m> and <rh-m>g(\eta,(x,b))=\hat b^{-1}</rh-m>
+(bijective) for <rh-m>Q'd'=J_2,R'Q'=1</rh-m>. Both <rh-m>\det d,\det d'</rh-m> divide <rh-m>w^\Sigma</rh-m>, where
+<rh-m>\Sigma=|H|\,|X|\sum_{\tau&lt;x_0}\dim_{k_O}\bar V_\tau\le(1+z)|X|\,|I|</rh-m>, and
+<rh-m>(Qj)_\epsilon\in\mathrm{Ex}^c_y</rh-m>, <rh-m>(Q'j)_\epsilon\in\mathrm{Ex}^c_{y-(4c+2)}</rh-m> (<rh-m>j\in O^\Lambda,\epsilon\in E</rh-m>).</p>
+<p>Let <rh-m>U\in\GL_E(O)</rh-m> be block diagonal with <rh-m>U_{(\eta,e),(\eta',e')}=1_{e=e'}u_e(\eta,\eta')</rh-m>. Apply
+Lemma <a class="rhm-ref" data-ref="lem:pairdepth" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#lem-pairdepth" title="Lemma 4.13: Pairing lemma and depth factorisation">4.13</a>(a) (with <rh-m>E,\Lambda</rh-m> for <rh-m>X,E</rh-m>) to <rh-m>Q</rh-m>, <rh-m>M_0=(U^{-1}\otimes Z)R'^{\top}</rh-m>,
+<rh-m>R</rh-m>, <rh-m>\beta_0=Q'^{\top}(U\otimes\diag(\mathfrak{b}))</rh-m>, scalars <rh-m>\mathfrak{a},p^m,w</rh-m>, labelling <rh-m>\tau_r</rh-m>, and
+<rh-m>B=\{\beta:\exists i,\,\mathrm{ex}_i\cdot\beta&gt;y\}</rh-m>:
+(i) <rh-m>RQ=1</rh-m>;
+(ii) <rh-m>(\beta_0M_0)_{ij}=\sum_{\epsilon,\alpha}(Q'e_i)_{\epsilon,\alpha}\mathfrak{b}_\alpha(Z(R'_{j,(\epsilon,\cdot)}))_\alpha\equiv\mathfrak{a}(R'Q')_{ji}=\mathfrak{a}\delta_{ij}\pmod{w^c}</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:projector" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#prop-projector" title="Proposition 4.14: Approximate projector modulo w^c">4.14</a>(ii)) and <rh-m>\mathfrak{a}w=w^{c-1}\mid w^c</rh-m>;
+(iii) if <rh-m>Qu'-M_0v=\mathfrak{a}wF</rh-m>, then <rh-m>(Qu')_\epsilon,(M_0v)_\epsilon\in\mathrm{Ex}^c_y</rh-m>
+(Proposition <a class="rhm-ref" data-ref="prop:projector" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#prop-projector" title="Proposition 4.14: Approximate projector modulo w^c">4.14</a>(i)), so <rh-m>w^{c-1}F_\epsilon\in\mathrm{Ex}^c_y</rh-m>, hence
+<rh-m>w\mid(\rho_n(\gamma)F_\epsilon)_\beta</rh-m> for <rh-m>\gamma\in L_r,\beta\in B</rh-m> (<rh-m>w\ne0</rh-m>).
+We obtain <rh-m>l_0\in\N</rh-m> with <rh-m>|\Lambda|+l_0\le|E|\dim_{k_O}\bar V\le(1+\kappa)|\Lambda|</rh-m>
+(<rh-m>l_0\le\kappa|\Lambda|</rh-m>) and <rh-m>[O^\Lambda:\im(\beta_0Q)+p^mO^\Lambda]\mid\mathfrak{a}^{|\Lambda|}p^{ml_0}</rh-m>.
+By Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(h),(f) for <rh-m>d,d'^{\top}</rh-m> (<rh-m>\det\mid w^\Sigma</rh-m>), since
+<rh-m>d'^{\top}\beta_0Qd=J_2^{\top}(U\otimes\diag(\mathfrak{b}))J_1</rh-m> and <rh-m>w^{2\Sigma}\mathfrak{a}^{|\Lambda|}p^{ml_0}=p^l</rh-m>
+with <rh-m>l:=\Sigma+(k+k^2)o_0N^2|\Lambda|+ml_0</rh-m>, we get
+<rh-m>[O^\Lambda:\im(J_2^{\top}(U\otimes\diag(\mathfrak{b}))J_1)+p^mO^\Lambda]\mid p^l</rh-m>.</p>
+<p>Define <rh-m>\varepsilon\colon O^\Lambda\xrightarrow{\sim}O^{X\times I}</rh-m> by
+<rh-m>\varepsilon(\Phi)(x,i)=\Phi_{(\eta_i,x),\beta_i}</rh-m> and <rh-m>(\tilde{\mathfrak{b}}\Phi)_{(\eta,x),\beta}=\mathfrak{b}_\beta\Phi_{(\eta,x),\beta}</rh-m>.
+By Proposition <a class="rhm-ref" data-ref="prop:projector" href="/riemann-hypothesis/reader/4-5-approximate-projector-depth-factorisation-and-elementary-divisors#prop-projector" title="Proposition 4.14: Approximate projector modulo w^c">4.14</a>(iii) (<rh-m>\mathfrak{b}_\alpha\rho_n(g^{\top})_{\alpha\beta}=\mathfrak{b}_\beta\rho_n(g)_{\beta\alpha}</rh-m>)
+and <rh-m>w^{2d_r(\alpha)}=p^{d_r(\alpha)}</rh-m>, expanding gives
+<rh-d>\begin{aligned}\varepsilon\big(J_2^{\top}(U\otimes\diag(\mathfrak{b}))J_1\Phi\big)(x,i)
+&amp;=\sum_{b\in C}\sum_{\eta',\beta}u_{(x,b)}(\eta_i,\eta')
+  \sum_\alpha\rho_n(g_{(x,b)})_{\beta\alpha}p^{d_r(\alpha)}\\
+&amp;\quad\times\rho_n(\hat b^{-1})_{\alpha\beta_i}\,\mathfrak{b}_\beta\Phi_{(\eta',\mathrm{src}(x,b)),\beta}
+=A\big(\varepsilon(\tilde{\mathfrak{b}}\Phi)\big)(x,i).\end{aligned}</rh-d>
+Applying Lemma <a class="rhm-ref" data-ref="lem:indexcalc" href="/riemann-hypothesis/reader/4-1-submodule-index-and-twisting-data#lem-indexcalc" title="Lemma 4.2: Index calculus and determinant criterion">4.2</a>(d) to <rh-m>f\circ\varepsilon\colon O^\Lambda\to M</rh-m> (mapping
+<rh-m>O^\Lambda</rh-m> onto <rh-m>\im f</rh-m>, <rh-m>p^mO^\Lambda</rh-m> into <rh-m>p^m\im f</rh-m>, and
+<rh-m>\im(J_2^{\top}(U\otimes\diag(\mathfrak{b}))J_1)</rh-m> into <rh-m>f(\im A)=Y(\im f)</rh-m>) yields
+<rh-m>[\im f:Y(\im f)+p^m\im f]\mid p^l</rh-m>. Finally, since <rh-m>(k+k^2)o_0N^2=\frac c2-1</rh-m>,
+<rh-m>l=\Sigma+(\frac c2-1)|\Lambda|+ml_0\le((1+z)+(\frac c2-1)+\kappa m)|\Lambda|\le(z+\kappa m+y)|X|\,|I|</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>

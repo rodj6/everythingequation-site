@@ -1,0 +1,142 @@
+<p><strong class="rhm-run-in">Congruence sets, normal forms, and near terms.</strong> 
+Since <rh-m>W_0\sqcup W_1</rh-m> are pairwise distinct and conjugation-disjoint, the Chinese remainder theorem
+makes <rh-m>(\mathrm{red}_x)_x\colon\Ohat_E\to\prod_x\F_{w(x)}</rh-m> surjective. For <rh-m>w\in W_i</rh-m> and
+<rh-m>d=(b_0,v)\in\{\mathrm{false},\mathrm{true}\}\times(\F_w^n\smallsetminus\{0\})</rh-m>, let
+<rh-m>H_w(d)\le\sG_{\mathrm r}</rh-m> be the subgroup of <rh-m>s</rh-m> with <rh-m>\alpha_{b_0}(s_{i,w})Fv=Fv</rh-m>. Say <rh-m>s\in\sG_{\mathrm r}</rh-m>
+<em>fixes norm at least <rh-m>x</rh-m></em> if some <rh-m>A\subset(W_0\sqcup W_1)\times\{\mathrm{false},\mathrm{true}\}</rh-m>
+has <rh-m>x\le\prod_{(i,w,b_0)\in A}q_i</rh-m> and <rh-m>\forall(i,w,b_0)\in A</rh-m>, <rh-m>\exists v\ne0</rh-m> with
+<rh-m>s\in H_w(b_0,v)</rh-m>. For <rh-m>\Sigma\subset W_0</rh-m> and <rh-m>d=(d_w)_{w\in W_0}</rh-m>, define the <em>fixing set</em>
+<rh-d>\begin{aligned}\cF(\Sigma,d):=\Big\{s\in\sG_{\mathrm r}:\ &amp;\forall w\in\Sigma,\,s\in H_w(d_w),\\
+&amp;\text{and either }\Sigma=W_0\text{ or }\exists w\in W_0,\,\forall l,\,D_l(Z_{\mathrm l}(s_{0,w}))\ne0\Big\}.\end{aligned}</rh-d>
+For a middle form <rh-m>T</rh-m> and <rh-m>\gamma,\gamma'\in\U(J_T)</rh-m>, put <rh-m>L_z(T)=\diag(T_{z,\cdot},T_{z,\cdot})</rh-m>
+and define the <em>common link</em>
+<rh-m>T^\circ(\gamma,\gamma'):=\pr_{X_0,1}(\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')\cap\ker L_z(T))\subset E^\kappa</rh-m>.
+Say <rh-m>\gamma</rh-m> has a <em>common flag vector</em> <rh-m>(c_1,c_2)</rh-m> at <rh-m>a\in\{0,\dots,\varrho\}</rh-m> if
+<rh-m>Fx=\gamma Fy</rh-m> for some <rh-m>x,y</rh-m> vanishing above <rh-m>a</rh-m> with <rh-m>x_a=c_1</rh-m>, <rh-m>y_a=c_2</rh-m>; say <rh-m>\gamma</rh-m> is in
+<em>normal form from <rh-m>j</rh-m></em> (<rh-m>\mathrm{NF}_j(\gamma)</rh-m>) if some <rh-m>c_0</rh-m> with <rh-m>c_0\bar c_0=1</rh-m> yields a
+common flag vector <rh-m>(c_0,1)</rh-m> at every <rh-m>a\ge j</rh-m>. For a filling datum <rh-m>S</rh-m>, put
+<rh-m>Q_{\mathrm{lk}}=\diag(T_{\mathrm r},-T_{\mathrm r})</rh-m>, <rh-m>x_c=B_{\mathrm m}(p_N)g_c^{-1}</rh-m>,
+<rh-m>M_i=|\bar{\mathsf{S}}|\,|\mathrm{Cl}|\,N^{-kf}(2\tau^2)^i</rh-m>,
+<rh-m>\delta_{\mathrm{tm}}(\gamma):=\prod_v|\Phi_v(\mathsf{g}(\gamma))|</rh-m>, and
+<rh-m>\mathcal{P}_{\mathrm{box}}:=\{y\in G_\infty:\forall v,\,y_v\in\mathrm{Box}(\rho_{\mathrm{box}})\land R(y_v)\le b^{6n+2}\}</rh-m>.
+For <rh-m>j\in\{0,\dots,n\}</rh-m> and <rh-m>\gamma\in G(E)</rh-m>: <rh-m>\gamma</rh-m> <em>has level <rh-m>j</rh-m></em> (<rh-m>\mathrm{Lv}_j(\gamma)</rh-m>)
+if <rh-m>\mathrm{NF}_j(\gamma)</rh-m>, <rh-m>D_j(Z(\gamma))\ne0</rh-m>, and (<rh-m>j=n\iff\mathsf{g}(\gamma)\ne0</rh-m>);
+<rh-m>\gamma,\gamma'</rh-m> are <em>congruent</em> over <rh-m>(c,c')</rh-m> if both lie in <rh-m>\cT(c,s,c')</rh-m> for some
+<rh-m>s\in\sG_{\mathrm r}</rh-m>; <rh-m>\gamma</rh-m> is <em>near</em> if <rh-m>\exists y\in\mathcal{P}_{\mathrm{box}}</rh-m> with
+<rh-m>\gamma_\infty^{-1}y\in\mathcal{P}_{\mathrm{box}}</rh-m>; and <rh-m>\gamma</rh-m> has <em>agreeing characters</em> if
+<rh-m>\chi_{\sU}(i_f(u))=\chi_{\sU}(i_f(u'))</rh-m> whenever <rh-m>u,u'\in\sU(E)</rh-m> satisfy <rh-m>u\gamma=\gamma u'</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-fill-chart" data-label="lem:fill-chart"><p class="rhm-statement-head"><strong>Lemma 10.5</strong> <span class="rhm-statement-title">(Marked lattice chart and class sums)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S</rh-m> be a filling datum and <rh-m>k\in\U(X_0)(\Af)</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><rh-m>\iota_H(k)\in K</rh-m> iff <rh-m>k\in K_f=\U(X_0)(\Ohat_E)</rh-m> and row <rh-m>k_0</rh-m> of <rh-m>k-1</rh-m> lies in <rh-m>p_N\Ohat_E</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p>If <rh-m>\iota_H(k)\in K</rh-m>, then for <rh-m>w\in W_i</rh-m>, <rh-m>\mathrm{red}(\iota_H(k))_{i,w}=1\iff k\equiv1\pmod w</rh-m>.
+  Moreover <rh-m>|\F_w|=q_i</rh-m> and <rh-m>\mathcal{S}_{\mathrm{cl}}(\Gamma_{X_0},K_c,f)=\sum_{c\in\mathrm{Cl}}f(g_c)</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:fill-chart"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By <a class="rhm-ref" data-ref="eq:fill-latgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-latgram" title="(10.1)">(10.1)</a>, <rh-m>\iota_H(k)-1</rh-m> is supported on the middle block as
+<rh-m>M:=B_{\mathrm m}(p_N)(k-1)\diag(1,\dots,\bar p_N^{-1},\dots,1)</rh-m> (<rh-m>\bar p_N^{-1}</rh-m> at <rh-m>k_0</rh-m>). Now
+<rh-m>B_{\mathrm m}(p_N)l</rh-m> is integral iff <rh-m>l</rh-m> is integral with row <rh-m>k_0</rh-m> in <rh-m>p_N\Ohat_E</rh-m>.
+If <rh-m>M</rh-m> is integral, right-multiplying by <rh-m>\diag(1,\dots,\bar p_N,\dots,1)</rh-m> shows <rh-m>B_{\mathrm m}(p_N)(k-1)</rh-m>
+is integral, giving the forward implication. Conversely, if <rh-m>k\in K_f</rh-m> has row <rh-m>k_0</rh-m> of <rh-m>k-1</rh-m> in
+<rh-m>p_N\Ohat_E</rh-m>, then <rh-m>k^{-1}=k^*</rh-m> puts column <rh-m>k_0</rh-m> of <rh-m>k-1</rh-m> in <rh-m>\bar p_N\Ohat_E</rh-m>; at every finite
+place <rh-m>w</rh-m>, either <rh-m>|p_N|_w=1</rh-m> or <rh-m>|\bar p_N|_w=1</rh-m>, so <rh-m>(k-1)_{k_0,k_0}\in p_N\bar p_N\Ohat_E</rh-m>,
+making <rh-m>M</rh-m> integral.</p>
+<p>(b) Since <rh-m>q_i\ne N</rh-m>, <rh-m>|p_N|_w=|\bar p_N|_w=1</rh-m> for <rh-m>w\in W_i</rh-m>, so <rh-m>M\equiv0\pmod w\iff k\equiv1\pmod w</rh-m>.
+Finally <rh-m>|\F_w|=q_i</rh-m>, and trivial rational stabilisers simplify the class sum to <rh-m>\sum_{c\in\mathrm{Cl}}f(g_c)</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Sublattice discriminants and link invariance.</strong> 
+For stably unramified <rh-m>E</rh-m>, <rh-m>H\in M_{P\times\sigma}(\Af)</rh-m> with left inverse <rh-m>L</rh-m> (<rh-m>LH=1</rh-m>), and
+<rh-m>V\le E^\sigma</rh-m> of dimension <rh-m>s</rh-m>, choose a basis <rh-m>y\in M_{\sigma\times s}(E)</rh-m> of <rh-m>V</rh-m>; primitive
+lattice factorisation <a class="rhm-lib" data-ref="lib:B20.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-1" title="(B20.1): Classical">(B20.1)</a> on <rh-m>Hy_f</rh-m> yields <rh-m>a\in\GL_s(\Af)</rh-m> making <rh-m>Hm</rh-m> (<rh-m>m:=y_fa</rh-m>)
+primitive over <rh-m>\Ohat_E</rh-m>. Define the <em>sublattice discriminant</em>
+<rh-m>d_H(V):=\sqrt{\mathrm{ind}(\det(m^*m))}</rh-m>.</p><div class="rhm-statement rhm-lemma" id="lem-fill-gramlink" data-label="lem:fill-gramlink"><p class="rhm-statement-head"><strong>Lemma 10.6</strong> <span class="rhm-statement-title">(Kernel extension, sublattice index bound, and link properties)</span></p><div class="rhm-statement-body"><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Kernel extension:</em> Over any field, if <rh-m>A\in M_{\sigma\times P}</rh-m>, <rh-m>x\in M_{P\times\sigma}</rh-m>
+  have <rh-m>\det(Ax)\ne0</rh-m> and <rh-m>\Span_{\mathrm c}(x)\le L</rh-m>, then for any basis <rh-m>y</rh-m> of <rh-m>L\cap\ker A</rh-m>,
+  <rh-m>(x\mid y)</rh-m> is a basis of <rh-m>L</rh-m> with <rh-m>Ay=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Sublattice discriminant bound:</em> In the setup of <rh-m>d_H(V)</rh-m>, let
+  <rh-m>x\in M_{\sigma\times s}(E)</rh-m> have columns in <rh-m>V</rh-m>, <rh-m>w\in\GL_s(\Af)</rh-m>,
+  <rh-m>D:=\mathrm{ind}(\det(x^*x))\mathrm{ind}(\det w)^2\ne0</rh-m>, and <rh-m>Y\in M_{\tau\times P}(\Af)</rh-m>. If
+  <rh-m>n:=Hx_fw</rh-m> is integral and every column of <rh-m>Yn</rh-m> lies in an <rh-m>\Ohat_E</rh-m>-submodule <rh-m>K\le\Af^\tau</rh-m>,
+  then <rh-m>i:=[\Lambda_{\mathrm c}(YHm):K\cap\Lambda_{\mathrm c}(YHm)]</rh-m> satisfies <rh-m>d_H(V)&gt;0</rh-m>, <rh-m>i\ge1</rh-m>,
+  and <rh-m>(d_H(V)\cdot i)^2\le D</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Link invariance and Lagrangian property:</em> Over a star-ring <rh-m>F</rh-m> with middle form
+  <rh-m>T</rh-m>, <rh-m>(p_1,p_2)\in\mathrm{lk}(\gamma)\iff\exists a\in F^\varrho</rh-m> with <rh-m>\gamma(a,p_2,0)</rh-m> having
+  <rh-m>(V_\varrho,e^*)</rh-m>-blocks <rh-m>(p_1,0)</rh-m>. Left/right multiplication by <rh-m>\sU</rh-m> preserves <rh-m>\mathrm{NF}_j</rh-m>,
+  <rh-m>\mathrm{lk}</rh-m>, <rh-m>\mathsf{g}_N(Z(\cdot))</rh-m>, and (over <rh-m>E</rh-m>) <rh-m>\mathrm{Lv}_j</rh-m>; inversion preserves
+  <rh-m>\mathrm{NF}_j</rh-m> and <rh-m>\mathrm{Lv}_j</rh-m>. Under <rh-m>\mathrm{NF}_j(\gamma)</rh-m>, any <rh-m>y\in F^n</rh-m> admits
+  <rh-m>x,y'\in F^n</rh-m> with <rh-m>Fx=\gamma Fy'</rh-m> and <rh-m>y'_a=y_a</rh-m> (<rh-m>a\ge j</rh-m>). Over <rh-m>E</rh-m>, <rh-m>\mathrm{lk}(\gamma)</rh-m> is
+  <rh-m>Q_{\mathrm{lk}}</rh-m>-Lagrangian: <rh-m>p\in\mathrm{lk}(\gamma)\iff\forall q\in\mathrm{lk}(\gamma),\,q^*Q_{\mathrm{lk}}p=0</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Big cell:</em> Over a star-field <rh-m>A</rh-m>, for <rh-m>\sigma,\tau\in H_\varrho</rh-m> and
+  <rh-m>p,q\colon\N\to A^\times</rh-m>, with <rh-m>t=Z(\sigma)_{\varrho\varrho}</rh-m> and <rh-m>d=\prod_{a&lt;\varrho}p_a</rh-m>:
+  <rh-m>\mathsf{g}_N(Z(w_p^{(\varrho)}\sigma))=d\bar d(t\bar t-N^2)</rh-m> and
+  <rh-m>\mathrm{lk}(w_p^{(\varrho)}\sigma)=\mathrm{lk}(w_q^{(\varrho)}\tau)\iff\sigma=\tau</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="lem:fill-gramlink"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) With <rh-m>C=(Ax)^{-1}A</rh-m> and a left inverse <rh-m>l</rh-m> of <rh-m>y</rh-m>, <rh-m>(C;\,l-lxC)</rh-m> is left inverse to <rh-m>(x\mid y)</rh-m>,
+and <rh-m>v=xCv+(v-xCv)</rh-m> decomposes <rh-m>L</rh-m> with <rh-m>v-xCv\in L\cap\ker A=\Span_{\mathrm c}(y)</rh-m>.</p>
+<p>(b) Write <rh-m>x=yB</rh-m> (<rh-m>B\in M_s(E)</rh-m>) and <rh-m>A=a^{-1}B_fw\in M_s(\Af)</rh-m>, so <rh-m>x_fw=mA</rh-m> and
+<rh-m>D=\mathrm{ind}(\det(m^*m))\mathrm{ind}(\det A)^2\ne0</rh-m>, giving <rh-m>d_H(V)&gt;0</rh-m>. An integral left
+inverse of <rh-m>Hm</rh-m> applied to <rh-m>HmA=n</rh-m> shows <rh-m>A</rh-m> is integral, so
+<rh-m>[\Ohat_E^s:A\Ohat_E^s]=\mathrm{ind}(\det A)\ne0</rh-m>. Since <rh-m>YHm(A\Ohat_E^s)=Yn\Ohat_E^s\subset K\cap\Lambda_{\mathrm c}(YHm)</rh-m>,
+we get <rh-m>1\le i\mid\mathrm{ind}(\det A)</rh-m>, proving <rh-m>(d_H(V)\cdot i)^2\le D</rh-m>.</p>
+<p>(c) Substituting <rh-m>t=\gamma(a,p_2,0)</rh-m> in <rh-m>\ker(X_\gamma^*J_T)</rh-m> gives the <rh-m>\mathrm{lk}(\gamma)</rh-m>
+characterisation. Inversion sends <rh-m>(c_0,x,y)</rh-m> to <rh-m>(\bar c_0,\bar c_0y,\bar c_0x)</rh-m>; left
+multiplication by <rh-m>u\in\sU</rh-m> multiplies <rh-m>x</rh-m> by unitriangular <rh-m>M_u</rh-m>; reverse induction from <rh-m>n</rh-m> down
+to <rh-m>j</rh-m> builds <rh-m>(x,y')</rh-m>. Unipotent invariance follows from <rh-m>\sU</rh-m> acting trivially on <rh-m>X^\perp/X</rh-m> and
+unitriangularly on <rh-m>Z(\gamma)</rh-m> <a class="rhm-lib" data-ref="lib:B21.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B21-1" title="(B21.1): Classical">(B21.1)</a>. For the Lagrangian property: if
+<rh-m>p=M_{\mathrm{lk}}(\gamma)t</rh-m>, <rh-m>q=M_{\mathrm{lk}}(\gamma)s</rh-m> (<rh-m>s,t\in\ker(X_\gamma^*J_{\mathrm r})</rh-m>),
+zero <rh-m>e^*</rh-m>-blocks give <rh-m>q^*Q_{\mathrm{lk}}p=s^*J_{\mathrm r}t-(\gamma^{-1}s)^*J_{\mathrm r}(\gamma^{-1}t)=0</rh-m>;
+conversely, if <rh-m>p\perp_{Q_{\mathrm{lk}}}\mathrm{lk}(\gamma)</rh-m>, every functional <rh-m>t^*J_{\mathrm r}</rh-m>
+killing <rh-m>X,\gamma X</rh-m> kills <rh-m>(0,p_1,0)-\gamma(0,p_2,0)</rh-m>, so annihilator duality gives
+<rh-m>a_1,a_2\in E^\varrho</rh-m> with <rh-m>(a_1,p_1,0)=\gamma(a_2,p_2,0)</rh-m>, i.e. <rh-m>p\in\mathrm{lk}(\gamma)</rh-m>.</p>
+<p>(d) Immediate from <rh-m>Z(w_p^{(\varrho)}\sigma)=\diag(p_0,\dots,p_{\varrho-1},t)</rh-m> and
+<rh-m>\mathrm{lk}(w_p^{(\varrho)}\sigma)=\mathrm{graph}(\sigma|_{V_\varrho})</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><p><strong class="rhm-run-in">Siegel’s lemma, strong approximation, and near-term frame estimates.</strong></p><div class="rhm-statement rhm-proposition" id="prop-fill-siegel" data-label="prop:fill-siegel"><p class="rhm-statement-head"><strong>Proposition 10.7</strong> <span class="rhm-statement-title">(Hermitian Siegel lemma and subspace height zeta sum)</span></p><div class="rhm-statement-body"><p>Let <rh-m>E</rh-m> be stably unramified CM with <rh-m>f</rh-m> infinite places, <rh-m>|\kappa|=k</rh-m>, <rh-m>u\in\U(\kappa)(\Af)</rh-m>, and <rh-m>s\in\N</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p>Every <rh-m>T\le E^\kappa</rh-m> with <rh-m>\dim_E T+s=k</rh-m> equals <rh-m>\ker(X^*)</rh-m> for <rh-m>s</rh-m> nonzero vectors
+  <rh-m>X_1,\dots,X_s\in E^\kappa\cap u\Ohat_E^\kappa</rh-m> whose norms <rh-m>\|X_i\|_2=(\sum_v\|X_i\|_{2,v}^2)^{1/2}</rh-m>
+  satisfy <rh-m>(\prod_{i=1}^s\|X_i\|_2)^{2f}\le(8fs\,\mathrm{rd}_E)^{fs}\,d_{u^{-1}}(T)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><rh-m>\sum_{T\le E^\kappa,\,\dim_E T+s=k} d_{u^{-1}}(T)^{-(k+1)}\le(200fk\,\mathrm{rd}_E)^{f(k+1)s}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-siegel"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) Let <rh-m>m=x_fb</rh-m> and <rh-m>m'=y_fa</rh-m> be primitive sublattice bases for <rh-m>(u^{-1},T)</rh-m> and <rh-m>(u^{-1},T^\perp)</rh-m>.
+Applying the Jacobi perpendicular discriminant identity <a class="rhm-lib" data-ref="lib:B20.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-2" title="(B20.2): New">(B20.2)</a> to <rh-m>F=u^{-1}m</rh-m>, <rh-m>n=u^{-1}m'</rh-m>,
+<rh-m>J=1</rh-m>, <rh-m>p=0</rh-m>, <rh-m>c=1</rh-m> gives <rh-m>\mathrm{ind}(\det(m'^*m'))=\mathrm{ind}(\det(m^*m))=d_{u^{-1}}(T)^2</rh-m>.
+At each <rh-m>v</rh-m>, QR orthonormalise <rh-m>\Phi_v(y)r_v</rh-m> (<rh-m>r_v\in\GL_s(\C)</rh-m>, <rh-m>|\det r_v|^{-2}=|\det\Phi_v(y^*y)|</rh-m>)
+and apply adelic Minkowski’s second theorem <a class="rhm-lib" data-ref="lib:B20.3" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B20-3" title="(B20.3): Classical">(B20.3)</a> to <rh-m>g=(r,a)\in\GL_s(\A_E)</rh-m> to obtain
+<rh-m>B\in\GL_s(E)</rh-m> and <rh-m>e\in\Z^s</rh-m> with <rh-m>a^{-1}B_i\in\Ohat_E^s</rh-m>,
+<rh-m>(\sum_v\|r_v^{-1}\Phi_v(B_i)\|_2^2)^{1/2}\le2^{e_i}</rh-m>, and
+<rh-m>|\det g|_{\A}\,4^{f\sum e_i}\le(8fs\,\mathrm{rd}_E)^{fs}</rh-m>. Setting <rh-m>X_i=yB_i</rh-m> gives
+<rh-m>X_i\in T^\perp\cap u\Ohat_E^\kappa\smallsetminus\{0\}</rh-m> spanning <rh-m>T^\perp</rh-m> with <rh-m>\|X_i\|_2\le2^{e_i}</rh-m>,
+while the product formula yields
+<rh-m>|\det g|_{\A}=\prod_v|\det r_v|^2\mathrm{ind}(\det a)^{-1}=\mathrm{ind}(\det(m'^*m'))^{-1/2}=d_{u^{-1}}(T)^{-1}</rh-m>.</p>
+<p>(b) Every <rh-m>x\in\cL:=E^\kappa\cap u\Ohat_E^\kappa\smallsetminus\{0\}</rh-m> has <rh-m>x^*x\in\cO_E</rh-m> totally
+positive, so <rh-m>\|x\|_2^2=\sum_v\Phi_v(x^*x)\ge1</rh-m>. Thus <rh-m>\cL</rh-m> is <rh-m>1</rh-m>-separated in <rh-m>\R^{2fk}</rh-m> with
+norms <rh-m>\ge1</rh-m>; since <rh-m>2f(k+1)\ge2fk+2</rh-m>, the packing bound <a class="rhm-lib" data-ref="lib:B17.1" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B17-1" title="(B17.1): New">(B17.1)</a> gives
+<rh-m>\sum_{x\in\cL}\|x\|_2^{-2f(k+1)}\le5^{2f(k+1)}</rh-m>. Taking the <rh-m>s</rh-m>-th power, grouping <rh-m>s</rh-m>-tuples by
+<rh-m>T=\ker(X^*)</rh-m>, and invoking (a) (with <rh-m>s\le k</rh-m>, <rh-m>5^2\cdot8=200</rh-m>) proves (b).</p><span class="rhm-qed" aria-label="End of proof">∎</span></div><div class="rhm-statement rhm-proposition" id="prop-fill-near" data-label="prop:fill-near"><p class="rhm-statement-head"><strong>Proposition 10.8</strong> <span class="rhm-statement-title">(Strong approximation, freeness, and near-term frame bounds)</span></p><div class="rhm-statement-body"><p>Let <rh-m>S</rh-m> be a filling datum over <rh-m>E</rh-m>.</p><ul class="rhm-list rhm-list-custom"><li><span class="rhm-item-label">(a)</span> <div class="rhm-item-body"><p><em>Unipotent strong approximation:</em> <rh-m>\sU(E)</rh-m> is dense in <rh-m>\sU(\Af)</rh-m>, so for any
+  <rh-m>x\in\sU(\Af)</rh-m> and <rh-m>y\in G_f</rh-m> some <rh-m>u\in\sU(E)</rh-m> satisfies <rh-m>y^{-1}x^{-1}i_f(u)y\in K(g)</rh-m>. If
+  <rh-m>u,v\in\sU(\Af)</rh-m> and <rh-m>h\in\U(X_0)(\Af)</rh-m> satisfy <rh-m>u^{-1}\iota_H(h)^{-1}v\iota_H(h)\in K(g)</rh-m>, then
+  <rh-m>\chi_{\sU}(v)=\chi_{\sU}(u)</rh-m>. Hence for <rh-m>c\in\mathrm{Cl}</rh-m> and <rh-m>u\in\sU(\Af)</rh-m>, some
+  <rh-m>u_0\in\sU(E)</rh-m> has <rh-m>u^{-1}k_{c,c}(u_0)\in K(g)</rh-m> and <rh-m>\chi_{\sU}(i_f(u_0))=\chi_{\sU}(u)</rh-m>.</p></div></li><li><span class="rhm-item-label">(b)</span> <div class="rhm-item-body"><p><em>Separation and single-prime freeness:</em> For admissible <rh-m>S</rh-m>: if <rh-m>\gamma\in\mathsf{S}(E)</rh-m>
+  and <rh-m>k_{c,d}(\gamma)\in K(g)</rh-m>, then <rh-m>c=d</rh-m> and <rh-m>\gamma\in\sU_c(g)</rh-m>; for every <rh-m>c\in\mathrm{Cl}</rh-m>
+  and <rh-m>\sigma\in\bar{\mathsf{S}}</rh-m>, some <rh-m>d\in\mathrm{Cl}</rh-m> admits
+  <rh-m>\gamma\in\mathsf{S}(E)\cap\cT(c,\sigma,d)</rh-m>. If <rh-m>E</rh-m> is stably unramified, <rh-m>m\le k</rh-m>, <rh-m>i\in\{0,1\}</rh-m>,
+  and <rh-m>\gamma\in\U(m)(E)</rh-m> satisfies <rh-m>g_0^{-1}\gamma_fg_0\in K_f</rh-m> and <rh-m>\equiv1\pmod w</rh-m> for all
+  <rh-m>w\in W_i</rh-m>, then <rh-m>\gamma=1</rh-m>.</p></div></li><li><span class="rhm-item-label">(c)</span> <div class="rhm-item-body"><p><em>Middle-part norm identity and frame positivity:</em> If <rh-m>\gamma\in G(E)</rh-m> and <rh-m>y\in E^n</rh-m>
+  satisfy <rh-m>Z(\gamma)y=De_\varrho</rh-m> and <rh-m>t=\gamma Fy</rh-m>, then <rh-m>t_{e_a^*}=0</rh-m> (<rh-m>a&lt;\varrho</rh-m>), <rh-m>-Nt_z=D</rh-m>,
+  and at every infinite place <rh-m>v</rh-m>,
+  <rh-m>N\sum_{i\in\kappa}|\Phi_v(t_{x_i})|^2=|\Phi_v(D)|^2-(N|\Phi_v(y_\varrho)|)^2</rh-m>;
+  vanishing at some <rh-m>v</rh-m> forces <rh-m>t\in\Span(f)</rh-m>. Hence <rh-m>\Phi_v(\mathsf{g}(\gamma))\ge0</rh-m>,
+  <rh-m>\mathsf{g}(\gamma)\ne0\implies\mathrm{Lv}_n(\gamma)</rh-m>, and
+  <rh-m>\mathsf{g}(Z(\gamma_v))=(\prod_{a=0}^\varrho l_{v,a})^2|\Phi_v(\mathsf{g}(\gamma))|</rh-m>.</p></div></li><li><span class="rhm-item-label">(d)</span> <div class="rhm-item-body"><p><em>Near-term bounds and equal frames:</em> For <rh-m>\gamma\in\cT(c,s,c')</rh-m>, <rh-m>Z(\gamma)\in M_n(\cO_E)</rh-m>,
+  <rh-m>k_{c,c'}(\gamma)F=B_c^{-1}(\gamma F)_f</rh-m>, and <rh-m>Z_{\mathrm l}(k_{c,c'}(\gamma))=Z(\gamma)_f</rh-m>. For
+  admissible <rh-m>S</rh-m>: if <rh-m>\gamma</rh-m> is near then <rh-m>|\Phi_v(Z(\gamma)_{ab})|\le b^{5n^2}</rh-m> and
+  <rh-m>|\Phi_v(D_l(Z(\gamma)))|^2\le b^{11n^3}</rh-m>; <rh-m>\gamma\in\mathsf{S}(E)\iff\forall a\le\mathrm{lev}(i),\,(\gamma F)_{i,a}=F_{i,a}</rh-m>;
+  if <rh-m>\gamma\in\cT(c,s,c')</rh-m>, <rh-m>u\in\cT(c,s,d)</rh-m> have <rh-m>\gamma F=uF</rh-m>, then <rh-m>c'=d</rh-m> and
+  <rh-m>\gamma^{-1}u\in\sU_{c'}^0(g)</rh-m>. Also <rh-m>b^e\le\tau</rh-m> for <rh-m>e\le10^5n^9f</rh-m>, and <rh-m>\tau^4=b^{kf}</rh-m>.</p></div></li></ul></div></div><div class="rhm-proof" data-proves="prop:fill-near"><p class="rhm-proof-head"><em>Proof.</em></p><p>(a) By floor induction on <rh-m>\sU=\mathcal{N}_{&lt;\varrho}</rh-m> (<rh-m>\tau=\frac12\in E</rh-m>), each <rh-m>\mathcal{N}_l</rh-m>
+is a continuous Heisenberg polynomial on <rh-m>\Af\times(\Af)^-</rh-m>, where <rh-m>E\times E^-</rh-m> is dense;
+openness of <rh-m>K(g)</rh-m> (Proposition <a class="rhm-ref" data-ref="prop:fill-bridge" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#prop-fill-bridge" title="Proposition 10.4: Discreteness, cutoffs, and level dictionary">10.4</a>(c)) yields <rh-m>u\in\sU(E)</rh-m>. If
+<rh-m>w=u^{-1}h^{-1}vh\in K(g)</rh-m> (<rh-m>h\in\mathsf{H}(\Af)</rh-m>), then <rh-m>g^{-1}\sigma(w)\in\Ohat_E</rh-m>, so
+<rh-m>\psi_0(g^{-1}\sigma(w))=1</rh-m>, and additivity of <rh-m>\sigma</rh-m> plus <rh-m>\sigma(h^{-1}vh)=\sigma(v)</rh-m> gives
+<rh-m>\chi_{\sU}(v)=\chi_{\sU}(u)</rh-m>. Taking <rh-m>y=h_c</rh-m> yields the last claim.</p>
+<p>(b) Write <rh-m>\gamma=u\cdot\jmath_H(\eta)</rh-m> (<rh-m>u\in\sU(E)</rh-m>, <rh-m>\eta\in\U(X_0)(E)</rh-m>, where <rh-m>\jmath_H\colon\U(X_0)\hookrightarrow G</rh-m> is the diagonal block embedding fixing <rh-m>e_a,e_a^*,z</rh-m>). Block
+triangularity of <rh-m>k_{c,c}(u)\in\sU(\Af)</rh-m> in <rh-m>k_{c,d}(\gamma)=k_{c,c}(u)\iota_H(g_c^{-1}\eta g_d)\in K(g)</rh-m>
+forces <rh-m>g_c^{-1}\eta g_d\in K_c</rh-m> by (A1), whence trivial stabilisers give <rh-m>c=d</rh-m>, <rh-m>\eta=1</rh-m>,
+<rh-m>\gamma=u\in\sU_c(g)</rh-m>. For <rh-m>\sigma=\mathrm{red}(k)\in\bar{\mathsf{S}}</rh-m>, factor
+<rh-m>h_ck=u\iota_H(g_0)</rh-m>, rationally approximate <rh-m>u</rh-m> at <rh-m>g_0</rh-m> by (a), and write <rh-m>g_0=\eta g_da</rh-m>
+(<rh-m>a\in K_c</rh-m>) to get <rh-m>\gamma=x\,\jmath_H(\eta)\in\mathsf{S}(E)\cap\cT(c,\sigma,d)</rh-m>.
+Single-prime freeness follows from Minkowski’s congruence torsion bound <a class="rhm-lib" data-ref="lib:B6.2" href="/riemann-hypothesis/reader/b-1-per-fact-library-inputs-register-b1-1-b46-6#lib-B6-2" title="(B6.2): Classical">(B6.2)</a>, since
+<rh-m>(2m)^{2f}\le(2b)^{2f}&lt;b^{10f}\le q_i^f=\prod_{w\in W_i}q_w</rh-m> (<rh-m>m\le k\le b</rh-m>, <rh-m>b\ge1000</rh-m>).</p>
+<p>(c) <rh-m>Z(\gamma)y=De_\varrho</rh-m> gives <rh-m>t_{e_a^*}=0</rh-m> (<rh-m>a&lt;\varrho</rh-m>) and <rh-m>-Nt_z=D</rh-m>. Evaluating
+<rh-m>t^*J_{\mathrm r}t=y^*(F^*J_{\mathrm r}F)y=-N|y_\varrho|^2</rh-m> at <rh-m>\Phi_v</rh-m> and multiplying by <rh-m>N</rh-m>
+yields the identity; if it vanishes, <rh-m>t_{x_i}=0</rh-m> so <rh-m>t\in\Span(f)</rh-m>. Taking <rh-m>y=Z(\gamma)^{\mathrm{adj}}e_\varrho</rh-m>
+(<rh-m>D=\det Z(\gamma)</rh-m>, <rh-m>y_\varrho=D_\varrho(Z(\gamma))</rh-m>) gives
+<rh-m>\Phi_v(\mathsf{g}(\gamma))=N\sum_i|\Phi_v(t_{x_i})|^2\ge0</rh-m>. If <rh-m>\mathsf{g}(\gamma)\ne0</rh-m> then
+<rh-m>\det Z(\gamma)\ne0</rh-m> (else <rh-m>\Phi_v(\mathsf{g}(\gamma))\le0</rh-m>), giving <rh-m>\mathrm{Lv}_n(\gamma)</rh-m>
+vacuously; <a class="rhm-ref" data-ref="eq:fill-realgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-realgram" title="(10.2)">(10.2)</a> gives <rh-m>\mathsf{g}(Z(\gamma_v))</rh-m>.</p>
+<p>(d) By <a class="rhm-ref" data-ref="eq:fill-latgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-latgram" title="(10.1)">(10.1)</a>, <rh-m>Z_{\mathrm l}(k_{c,c'}(\gamma))=Z(\gamma)_f\in M_n(\Ohat_E\cap E)=M_n(\cO_E)</rh-m>.
+If <rh-m>\gamma</rh-m> is near (<rh-m>y,\gamma_\infty^{-1}y\in\mathcal{P}_{\mathrm{box}}</rh-m>),
+Proposition <a class="rhm-ref" data-ref="prop:rp-framenorm" href="/riemann-hypothesis/reader/9-1-frame-norms-open-cell-double-coset-section-and-jacobian#prop-rp-framenorm" title="Proposition 9.1: Frame vectors and Bessel size">9.1</a>(a) gives <rh-m>|Z(\gamma_v)_{ab}|\le\rho_{\mathrm{box}}^2=b^{4n^2}</rh-m>,
+so <a class="rhm-ref" data-ref="eq:fill-realgram" href="/riemann-hypothesis/reader/10-1-eichler-flags-abstract-sieve-systems-and-filling-data#eq-fill-realgram" title="(10.2)">(10.2)</a> with <rh-m>|\kappa_v|\ge1,N\le b^{60n}</rh-m> gives
+<rh-m>|\Phi_v(Z(\gamma)_{ab})|\le Nb^{4n^2}\le b^{5n^2}</rh-m> and Hadamard/Leibniz gives
+<rh-m>|\Phi_v(D_l(Z(\gamma)))|^2\le(l!b^{5ln^2})^2\le b^{11n^3}</rh-m>. The <rh-m>\mathsf{S}</rh-m>-criterion is immediate
+from level order; hence <rh-m>\gamma F=uF</rh-m> puts <rh-m>\gamma^{-1}u\in\mathsf{S}(E)</rh-m> with
+<rh-m>k_{c',d}(\gamma^{-1}u)\in K(g)</rh-m>, and (b) gives <rh-m>c'=d</rh-m>, <rh-m>\gamma^{-1}u\in\sU_{c'}^0(g)</rh-m>. Finally
+<rh-m>1000(2\varrho+2)^9\le k</rh-m> gives <rh-m>b^{10^5n^9f}\le b^{kf/4}=\tau</rh-m>.</p><span class="rhm-qed" aria-label="End of proof">∎</span></div>
