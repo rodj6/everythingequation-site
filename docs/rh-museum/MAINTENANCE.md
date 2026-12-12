@@ -129,6 +129,8 @@ Room numbers written into copy are checked against the floor plan by the test wh
 - Every control works by touch and keyboard. Every picture has a text alternative (label, live summary or table).
 - Under `prefers-reduced-motion` nothing moves on its own; exhibits jump to their final state.
 - The site's content security policy applies: no inline event handlers, no `eval`, no external resources.
+  The one exception is the film at the entrance, a YouTube player: `FRAME_SOURCES` in
+  `scripts/security-policy.mjs` lists the only origin the site's pages may frame. The site hosts no video file.
 - Colours are the variables on `.rhm` in `src/app/riemann-hypothesis/museum.css`. Cyan is the critical line
   and anything interactive; amber is stone, structure and exact quantities; rose is the hypothetical and the
   out-of-scope; moss is the Axiom Math gallery.

@@ -170,7 +170,10 @@ function previouslyGeneratedPolicy(headers, value) {
   // relaxed policy. Verification alone continues to reject any stale hashes.
   if (headers[HEADER_MARKER] !== '1' || typeof value !== 'string') return false;
   const hashes = value.match(/'sha256-[A-Za-z0-9+/]{43}='/g) ?? [];
-  return contentSecurityPolicy(hashes) === value;
+  const current = contentSecurityPolicy(hashes);
+  // Output generated before the film embed carries frame-src 'none': the same
+  // policy, only stricter, so it is ours to replace as well.
+  return value === current || value === current.replace(/frame-src [^;]+/, "frame-src 'none'");
 }
 
 export async function verifyBuiltSecurityHeaders(root = process.cwd()) {

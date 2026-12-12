@@ -38,6 +38,12 @@ const shape = [
   { href: `${tour}#mirror`, kicker: "The mirror", label: "Every zero is on the line", note: () => paperRef("cor:rh").text },
 ];
 
+/** The film that introduces the museum. It is played from YouTube; the site hosts no video file. */
+const film = {
+  playerTitle: "On the Line: a film on the Riemann Hypothesis",
+  embedUrl: "https://www.youtube.com/embed/a52lHVhAFv4",
+};
+
 export default function RhMuseumLobby() {
   const paper = rhMuseum.paper;
   const rooms = exhibits.filter((exhibit) => !exhibit.wing).length;
@@ -55,6 +61,7 @@ export default function RhMuseumLobby() {
         </p>
         <div className="rhm-entrance-actions">
           <Link className="rhm-btn rhm-btn-primary" href={exhibitUrl("why-it-is-true")}>Take the proof tour</Link>
+          <a className="rhm-btn" href="#film">Watch the film</a>
           <a className="rhm-btn" href="#play">Light the zeros</a>
           <Link className="rhm-btn rhm-btn-ghost" href={exhibitUrl("reader")}>Read the written account</Link>
         </div>
@@ -65,6 +72,25 @@ export default function RhMuseumLobby() {
           <Link href={exhibitUrl("axiom-math")}>New: the Axiom Math gallery</Link>
         </p>
       </LobbyExperience>
+
+      <Section id="film" label="Watch first" title="On the Line: the film">
+        <figure className="rhm-film">
+          <div className="rhm-film-frame">
+            <iframe
+              src={film.embedUrl}
+              title={film.playerTitle}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+          <figcaption>
+            <p className="rhm-film-line">A 21-minute film on the Riemann Hypothesis, from Riemann&rsquo;s 1859 paper to the 2026 proof. Made by Jeremy Rodgers and Claude, in Claude Duet.</p>
+            <p className="rhm-film-notice">Narration by Jeremy Rodgers. His voice may not be copied, cloned or used to train AI without his written permission. For narration work, <Link href="/about#author-heading">contact him through this site</Link>.</p>
+          </figcaption>
+        </figure>
+      </Section>
 
       <Section id="shape" label="The shape of the proof" title="Eight doors, one argument" intro="Here is the whole proof on one wall. You do not need the mathematics to see how it hangs together. Each door opens the station of the tour where that step is shown in plain words, in a picture and in the exact statement.">
         <ol className="rhm-route" style={{ marginTop: 0 }}>

@@ -20,6 +20,9 @@ test('production policy prohibits arbitrary inline script and script attributes'
   assert.match(production, /script-src-attr 'none'/);
   assert.doesNotMatch(production.split(';').find(value => value.trim().startsWith('script-src ')), /unsafe-/);
   assert.match(production, /frame-ancestors 'none'/);
+  // Frames: the YouTube player for the museum film, and nothing else.
+  assert.equal(production.split(';').map(value => value.trim()).find(value => value.startsWith('frame-src ')), 'frame-src https://www.youtube.com');
+  assert.match(browserHeaders().find(header => header.key === 'Permissions-Policy').value, /fullscreen=\(self "https:\/\/www\.youtube\.com"\)$/);
   assert.throws(() => contentSecurityPolicy(["'unsafe-inline'"]));
   assert.match(contentSecurityPolicy([], { development: true }), /unsafe-eval/);
 });

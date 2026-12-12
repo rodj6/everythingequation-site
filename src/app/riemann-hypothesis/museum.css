@@ -659,3 +659,17 @@ body:has(.rhm) .keep-exploring { display: none; }
   .rhm-rooms { position: static; }
   .rhm-rooms ol { left: 0; right: 0; top: calc(100% + 0.25rem); width: auto; max-height: min(70vh, 34rem); overflow-y: auto; }
 }
+
+/* ---------- The film at the entrance ---------- */
+/* A 16:9 player that keeps its shape at every width. The frame is the museum's; the player inside is YouTube's. */
+.rhm-film { margin: 0; max-width: 60rem; }
+.rhm-film-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: hsl(var(--rhm-night-2)); border: 1px solid hsl(var(--rhm-edge)); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 0 0 1px hsl(var(--rhm-amber) / 0.08), 0 24px 60px hsl(222 60% 3% / 0.55);
+}
+.rhm-film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.rhm-film figcaption { margin-top: 1rem; max-width: 46rem; }
+.rhm-film-line { font-family: var(--font-serif); font-size: var(--reading-size); line-height: 1.6; color: hsl(var(--rhm-paper) / 0.9); margin: 0; }
+.rhm-film-notice { font-family: var(--font-sans); font-size: 0.78rem; line-height: 1.55; color: hsl(var(--rhm-stone-dim)); margin: 0.6rem 0 0; }
+@media print { .rhm-film-frame { display: none; } }

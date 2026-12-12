@@ -176,3 +176,20 @@ test("room numbers written in the copy are the rooms they link to", () => {
     for (const match of text.matchAll(/exhibitUrl\("([a-z-]+)"\)[^>]*>\s*Room (\d+)\b/g)) assert.equal(Number(match[2]), roomOf[match[1]], `${path} calls ${match[1]} "Room ${match[2]}"`);
   }
 });
+
+test("the film at the entrance is a lazy YouTube embed that the site policy allows", async () => {
+  const lobby = readFileSync(join(root, "src/app/riemann-hypothesis/page.tsx"), "utf8");
+  const embed = lobby.match(/embedUrl: "(https:\/\/[^"]+)"/)?.[1];
+  assert.ok(embed, "the entrance names no film");
+  assert.match(embed, /^https:\/\/www\.youtube\.com\/embed\/[A-Za-z0-9_-]{11}$/);
+  assert.match(lobby, /<iframe[\s\S]*?loading="lazy"/, "the player is not lazy-loaded");
+  assert.match(lobby, /title="On the Line: the film"/);
+  const { contentSecurityPolicy } = await import("./security-policy.mjs");
+  const frames = contentSecurityPolicy().split(";").map((value) => value.trim()).find((value) => value.startsWith("frame-src "));
+  assert.ok(frames.split(" ").includes(new URL(embed).origin), "the site policy would block the film player");
+  // The film is played from YouTube. No video file is kept in the site.
+  const videos = [];
+  const walk = (dir) => { for (const name of readdirSync(dir)) { const path = join(dir, name); if (statSync(path).isDirectory()) walk(path); else if (/\.(mp4|webm|mov|m4v|mkv)$/i.test(name)) videos.push(path); } };
+  walk(join(root, "public/rh-museum"));
+  assert.deepEqual(videos, []);
+});

@@ -145,6 +145,29 @@ A local pass is not a claim that production has changed.
 3. If Axiom Math revise the preprint or the release, update `src/config/rh-museum.axiom.json` and rerun
    `check:rh-museum-axiom`.
 
+## Addendum, 11 December 2026: the film at the entrance
+
+"On the Line: the film" is now the first section under the entrance (`#film`), with a "Watch the film"
+button in the entrance. It is a YouTube embed (`https://www.youtube.com/embed/a52lHVhAFv4`), 16:9 at every
+width, with the browser's lazy loading. No video file was added to the site.
+
+The site's security policy had to change for any embed to play, in `scripts/security-policy.mjs`:
+
+- `frame-src 'none'` became `frame-src https://www.youtube.com`. This applies to every page of the site,
+  because the policy is one shared function. It lets pages frame the YouTube player and nothing else.
+- `fullscreen=(self)` became `fullscreen=(self "https://www.youtube.com")`, so the player's full-screen button works.
+- `frame-ancestors 'none'` and `X-Frame-Options: DENY` are unchanged: nobody can frame the site.
+
+`scripts/security-headers.mjs` accepts build output that still carries the earlier, stricter policy, and
+`scripts/security-headers.test.mjs` pins the new frame list. A museum test fails if the embed's origin is
+not in the policy or if a video file appears under `public/rh-museum`.
+
+Checked on a production build of the museum routes: the player loaded from YouTube at 1440 px and 390 px,
+exactly 16:9, no overflow, no policy violations in the console; security-header tests 22 of 22; museum tests
+22 of 22; `verify-rh-museum-http --all` 2,754 checks, 0 failed. This build also contained the later edit to
+`src/lib/rh-museum/manuscript.ts` (compact rendering for very large reader chapters), which was kept as found.
+Playback itself, full screen and the phone layout on a real phone are for you to confirm after deploying.
+
 ## Files
 
 Changed or added under `everythingequation-site`: `src/app/riemann-hypothesis/`, `src/components/rh-museum/`,
