@@ -23,6 +23,11 @@ Source SHA-256 (24 files): `58982811e8da467e380cc3252bebd94bf3fd9d4145648386d9db
 | Numbered statements of the Axiom Math preprint named in the gallery | 32 | 32 | match |  |
 | Lean theorems of main.lean listed in the gallery | 7 | 7 | match |  |
 | Axioms of external.lean listed with their declarations | 3 | 3 | match |  |
+| Sections of OpenAI's paper with a step on its proof route | 21 | 21 | match |  |
+| Numbered statements of OpenAI's paper listed with a page | 86 | 86 | match |  |
+| Statements and pages named in the OpenAI gallery that agree with the paper | 48 | 48 | match |  |
+| Lean statements of OpenAI's library described in the gallery | 5 | 5 | match |  |
+| Lean pointers of the OpenAI gallery on the lines given | 14 | 14 | match |  |
 
 ## Written account, version 14: every chapter
 
@@ -44,10 +49,10 @@ Reader route: `/riemann-hypothesis/reader/<slug>`. "Cited in" lists the rooms th
 | Chapter | Pages | Source | Statements | Proofs | Reader slug | Cited in |
 | --- | --- | --- | ---: | ---: | --- | --- |
 | 1 Main results, architecture, and proof of GRH and RH | 10 | `sec01_spine.tex:1` | 0 | 0 | `1-main-results-architecture-and-proof-of-grh-and-rh` |  |
-| 1.1 Main theorems and architecture | 10 to 11 | `sec01_spine.tex:9` | 2 | 1 | `1-1-main-theorems-and-architecture` | Entrance, Axiom proof route, Room 6, Room 10, Room 5, if-it-were-false, Room 1, Room 7 (proof tour), zeros-make-the-primes, zeta-landscape |
+| 1.1 Main theorems and architecture | 10 to 11 | `sec01_spine.tex:9` | 2 | 1 | `1-1-main-theorems-and-architecture` | Entrance, Axiom proof route, Room 6, Room 10, Room 5, if-it-were-false, OpenAI gallery, Room 1, Room 7 (proof tour), zeros-make-the-primes, zeta-landscape |
 | 1.2 Conventions, heights, and the product formula | 11 to 12 | `sec01_spine.tex:74` | 2 | 1 | `1-2-conventions-heights-and-the-product-formula` | Room 7 (proof tour) |
 | 1.3 Linear-algebraic covering and the one-determinant height bound | 12 to 13 | `sec01_spine.tex:130` | 3 | 3 | `1-3-linear-algebraic-covering-and-the-one-determinant-height-bound` | Axiom proof route, Room 8 (pillars), Room 7 (proof tour) |
-| 1.4 Proof of Theorem C and deduction of GRH | 13 to 15 | `sec01_spine.tex:251` | 3 | 3 | `1-4-proof-of-theorem-c-and-deduction-of-grh` | Entrance, Axiom gallery, Axiom proof route, Room 8 (pillars), Room 7 (proof tour) |
+| 1.4 Proof of Theorem C and deduction of GRH | 13 to 15 | `sec01_spine.tex:251` | 3 | 3 | `1-4-proof-of-theorem-c-and-deduction-of-grh` | Entrance, Axiom gallery, Axiom proof route, Room 8 (pillars), OpenAI gallery, Room 7 (proof tour) |
 | 2 Parameters, cyclotomic CM fields, admissible data, and existence | 15 | `sec02_data_scales.tex:1` | 0 | 0 | `2-parameters-cyclotomic-cm-fields-admissible-data-and-existence` |  |
 | 2.1 Parameters, fields, different, and Weil data | 15 to 17 | `sec02_data_scales.tex:7` | 2 | 1 | `2-1-parameters-fields-different-and-weil-data` | Axiom gallery, Axiom proof route, Room 7 (proof tour) |
 | Master table of parameters and scales | 17 to 18 | `sec02_data_scales.tex:125` | 0 | 0 | `master-table-of-parameters-and-scales` |  |
@@ -55,7 +60,7 @@ Reader route: `/riemann-hypothesis/reader/<slug>`. "Cited in" lists the rooms th
 | 2.3 Existence of admissible data | 19 to 21 | `sec02_data_scales.tex:311` | 1 | 1 | `2-3-existence-of-admissible-data` | Axiom proof route, Room 7 (proof tour) |
 | 3 Weighted non-split prime sums and the one-sided criterion | 21 | `sec03_endgame.tex:1` | 0 | 0 | `3-weighted-non-split-prime-sums-and-the-one-sided-criterion` | Room 6 |
 | 3.1 Weighted non-split prime sums and polar Mellin transforms | 21 to 22 | `sec03_endgame.tex:6` | 2 | 1 | `3-1-weighted-non-split-prime-sums-and-polar-mellin-transforms` | Axiom gallery, Axiom proof route, Room 7 (proof tour) |
-| 3.2 Long-window bound and the one-sided criterion | 22 to 23 | `sec03_endgame.tex:74` | 2 | 2 | `3-2-long-window-bound-and-the-one-sided-criterion` | Axiom gallery, Axiom proof route, Room 6, Room 7 (proof tour) |
+| 3.2 Long-window bound and the one-sided criterion | 22 to 23 | `sec03_endgame.tex:74` | 2 | 2 | `3-2-long-window-bound-and-the-one-sided-criterion` | Axiom gallery, Axiom proof route, Room 6, OpenAI gallery, Room 7 (proof tour) |
 | 3.3 Exact cancellations for admissible data | 23 to 24 | `sec03_endgame.tex:142` | 1 | 1 | `3-3-exact-cancellations-for-admissible-data` | Axiom gallery, Axiom proof route, Room 7 (proof tour) |
 
 ### Part II: Pillar A: short forms
@@ -87,7 +92,7 @@ Reader route: `/riemann-hypothesis/reader/<slug>`. "Cited in" lists the rooms th
 | 7.2 Determinant periods, short spanning columns, and chain valuations | 72 to 74 | `sec07_columns_thmA.tex:158` | 3 | 3 | `7-2-determinant-periods-short-spanning-columns-and-chain-valuations` |  |
 | 7.3 Marked primes, level-N gauges, and twisted Hecke operators | 74 to 77 | `sec07_columns_thmA.tex:326` | 3 | 3 | `7-3-marked-primes-level-n-gauges-and-twisted-hecke-operators` |  |
 | 7.4 Hecke transfer, local divisibility, and conjugate norm bounds | 77 to 80 | `sec07_columns_thmA.tex:595` | 4 | 4 | `7-4-hecke-transfer-local-divisibility-and-conjugate-norm-bounds` | Axiom proof route, Room 8 (pillars), Room 7 (proof tour) |
-| 7.5 Proof of Theorem A | 80 to 82 | `sec07_columns_thmA.tex:871` | 3 | 3 | `7-5-proof-of-theorem-a` | Entrance, Axiom gallery, Room 8 (pillars), Room 7 (proof tour) |
+| 7.5 Proof of Theorem A | 80 to 82 | `sec07_columns_thmA.tex:871` | 3 | 3 | `7-5-proof-of-theorem-a` | Entrance, Axiom gallery, Room 8 (pillars), OpenAI gallery, Room 7 (proof tour) |
 
 ### Part III: Pillar B: enough forms
 
@@ -119,7 +124,7 @@ Reader route: `/riemann-hypothesis/reader/<slug>`. "Cited in" lists the rooms th
 | 10.10 Finite-place standard levels and top-floor unfolding | 130 to 133 | `sec10_filling_part2.tex:342` | 4 | 4 | `10-10-finite-place-standard-levels-and-top-floor-unfolding` |  |
 | 10.11 Global-to-local dictionary, fixed-line subgroups, and finite sieve systems | 133 to 136 | `sec10_filling_part2.tex:630` | 3 | 3 | `10-11-global-to-local-dictionary-fixed-line-subgroups-and-finite-sieve-s` |  |
 | 10.12 Existence and admissibility of filling data and degree bounds | 136 to 138 | `sec10_filling_part2.tex:896` | 2 | 2 | `10-12-existence-and-admissibility-of-filling-data-and-degree-bounds` |  |
-| 10.13 Moments, row dimension, the Filling Theorem, and proof of Theorem B | 138 to 141 | `sec10_filling_part2.tex:1089` | 3 | 3 | `10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b` | Entrance, Axiom gallery, Axiom proof route, Room 8 (pillars), Room 7 (proof tour) |
+| 10.13 Moments, row dimension, the Filling Theorem, and proof of Theorem B | 138 to 141 | `sec10_filling_part2.tex:1089` | 3 | 3 | `10-13-moments-row-dimension-the-filling-theorem-and-proof-of-theorem-b` | Entrance, Axiom gallery, Axiom proof route, Room 8 (pillars), OpenAI gallery, Room 7 (proof tour) |
 
 ### Part IV: Pillar C: integral forms are long
 
@@ -258,3 +263,35 @@ The gallery states what each section proves, where, and how it corresponds to th
 | References (57) | 71 to 73 |  | Lean page: sources of the three axioms (`/riemann-hypothesis/axiom-math/lean#axioms`); Tour: sources (`/riemann-hypothesis/axiom-math#assumed`) |
 
 Lean: the seven theorems of `main.lean` and the three axioms of `external.lean` are listed with file and line at `/riemann-hypothesis/axiom-math/lean`.
+
+## OpenAI: The extended Riemann hypothesis for Dedekind zeta functions (145 pages, openai/math at commit 0a7d702ba75d)
+
+The gallery says what each section does, names every numbered statement with its page, and shows what each section refers to. It does not reproduce the statements or the proofs of the paper, and the paper is not copied into the site: the complete argument is OpenAI's paper, linked at a pinned commit of its public repository.
+
+86 numbered statements, 60 proofs, 21 sections in 6 parts, 40 references. Source SHA-256 `7231eac3da04b6f8792231b635667fc9b011441e90845778a89990e4068f2916`; PDF SHA-256 `95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1`.
+
+| Section | Part | Page | Numbered statements | Presented at |
+| --- | --- | ---: | --- | --- |
+| §1 Introduction | Opening | 1 | Theorem 1.1, Corollary 1.2, Example 1.3 | Route: §1 (`/riemann-hypothesis/openai-erh/proof-route#sec-1`); Tour: what is stated (`/riemann-hypothesis/openai-erh#what`); Tour: the idea (`/riemann-hypothesis/openai-erh#idea`) |
+| §2 Outline of the proof of RH | Opening | 7 |  | Route: §2 (`/riemann-hypothesis/openai-erh/proof-route#sec-2`); Tour: the idea (`/riemann-hypothesis/openai-erh#idea`); Tour: the dictionary (`/riemann-hypothesis/openai-erh#dictionary`) |
+| §3 A persistent excess of primes | Part I | 19 | Theorem 3.1, Definition 3.2, Lemma 3.3, Proposition 3.4, Lemma 3.5 | Route: §3 (`/riemann-hypothesis/openai-erh/proof-route#sec-3`); Tour: which primes to count (`/riemann-hypothesis/openai-erh#fields`) |
+| §4 Tensor functionals and the product formula | Part I | 26 | Definition 4.1, Theorem 4.2, Lemma 4.3, Lemma 4.4 | Route: §4 (`/riemann-hypothesis/openai-erh/proof-route#sec-4`); Tour: what it rests on (`/riemann-hypothesis/openai-erh#inputs`) |
+| §5 Two bounds for the excess per output | Part I | 32 | Definition 5.1, Example 5.2, Definition 5.3, Example 5.4, Theorem 5.5, Theorem 5.6 | Route: §5 (`/riemann-hypothesis/openai-erh/proof-route#sec-5`); Tour: two bounds (`/riemann-hypothesis/openai-erh#idea`); Route: the spine (`/riemann-hypothesis/openai-erh/proof-route#spine`) |
+| §6 Reading a finite value | Part II | 37 | Lemma 6.1, Definition 6.2, Theorem 6.3, Corollary 6.4, Lemma 6.5, Theorem 6.6 | Route: §6 (`/riemann-hypothesis/openai-erh/proof-route#sec-6`) |
+| §7 Pressure and masks for symmetric algebras | Part II | 44 | Definition 7.1, Lemma 7.2, Example 7.3, Lemma 7.4, Remark 7.5, Lemma 7.6, Lemma 7.7, Theorem 7.8, Lemma 7.9, Lemma 7.10, Definition 7.11, Theorem 7.12, Remark 7.13, Lemma 7.14 | Route: §7 (`/riemann-hypothesis/openai-erh/proof-route#sec-7`) |
+| §8 Radial probes for finite tensors | Part II | 57 | Definition 8.1, Theorem 8.2, Corollary 8.3, Example 8.4 | Route: §8 (`/riemann-hypothesis/openai-erh/proof-route#sec-8`) |
+| §9 Frobenius and the pressure of a product | Part III | 62 | Definition 9.1, Theorem 9.2, Lemma 9.3, Corollary 9.4 | Route: §9 (`/riemann-hypothesis/openai-erh/proof-route#sec-9`) |
+| §10 From spectral cuts to finite certificates | Part III | 69 | Theorem 10.1, Lemma 10.2 | Route: §10 (`/riemann-hypothesis/openai-erh/proof-route#sec-10`) |
+| §11 The activation inequality for powers | Part III | 73 | Lemma 11.1, Theorem 11.2, Corollary 11.3 | Route: §11 (`/riemann-hypothesis/openai-erh/proof-route#sec-11`) |
+| §12 From prime excess to exact copies | Part III | 78 | Lemma 12.1, Lemma 12.2, Corollary 12.3 | Route: §12 (`/riemann-hypothesis/openai-erh/proof-route#sec-12`) |
+| §13 Multiplicity and the contribution of one digit | Part IV | 86 | Definition 13.1, Theorem 13.2 | Route: §13 (`/riemann-hypothesis/openai-erh/proof-route#sec-13`) |
+| §14 Combining the digits | Part IV | 89 | Lemma 14.1, Lemma 14.2, Proposition 14.3 | Route: §14 (`/riemann-hypothesis/openai-erh/proof-route#sec-14`) |
+| §15 Splitting an integer signal by direction | Part V | 94 | Lemma 15.1, Corollary 15.2, Definition 15.3 | Route: §15 (`/riemann-hypothesis/openai-erh/proof-route#sec-15`) |
+| §16 Reflection by a controlled permutation | Part V | 98 | Theorem 16.1, Lemma 16.2, Lemma 16.3, Lemma 16.4, Claim 16.5, Lemma 16.6, Lemma 16.7, Lemma 16.8, Corollary 16.9 | Route: §16 (`/riemann-hypothesis/openai-erh/proof-route#sec-16`) |
+| §17 A filtered power of one signal | Part V | 107 | Theorem 17.1, Definition 17.2 | Route: §17 (`/riemann-hypothesis/openai-erh/proof-route#sec-17`) |
+| §18 A lower bound for the increment from the filtered power | Part V | 113 | Lemma 18.1, Lemma 18.2, Proposition 18.3, Claim 18.4 | Route: §18 (`/riemann-hypothesis/openai-erh/proof-route#sec-18`) |
+| §19 Ordered factorization by angular displacement | Part VI | 124 | Lemma 19.1, Lemma 19.2, Lemma 19.3, Lemma 19.4 | Route: §19 (`/riemann-hypothesis/openai-erh/proof-route#sec-19`) |
+| §20 An integral circuit for the high digits | Part VI | 129 | Theorem 20.1, Lemma 20.2, Lemma 20.3, Lemma 20.4 | Route: §20 (`/riemann-hypothesis/openai-erh/proof-route#sec-20`); Route: the spine (`/riemann-hypothesis/openai-erh/proof-route#spine`); Lean page: the statements (`/riemann-hypothesis/openai-erh/lean#statements`) |
+| Appendix A Primes in short intervals | Appendix | 142 | Corollary A.1 | Route: Appendix A (`/riemann-hypothesis/openai-erh/proof-route#sec-A`) |
+
+Lean: the five statements of the comparator challenges and their proofs are listed with file and line at `/riemann-hypothesis/openai-erh/lean`.

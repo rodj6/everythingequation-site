@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DoiNote, Honesty, Section, Wayfinding } from "@/components/rh-museum/frame";
 import { axiomGallery } from "@/config/rh-museum-axiom";
+import { openAiGallery } from "@/config/rh-museum-openai";
 import { rhMuseum } from "@/config/rh-museum";
 import coverage from "@/generated/rh-museum/coverage.json";
 import { exhibitUrl } from "@/lib/rh-museum/exhibits";
@@ -24,7 +25,7 @@ export default function Coverage() {
     <>
       <Wayfinding />
       <header className="rhm-wrap rhm-exhibit-head">
-        <p className="rhm-label">Index · Version {paper.version} and the Axiom Math preprint</p>
+        <p className="rhm-label">Index · Version {paper.version}, the Axiom Math preprint and OpenAI&rsquo;s paper</p>
         <h1>Source-to-museum index</h1>
         <p className="rhm-lede">Nothing of the mathematics is left behind a download. This page lists every chapter of the written account with the reader page that carries it in full, and every section of Axiom Math&rsquo;s preprint with the place in the gallery that presents it. The counts are made from the LaTeX source and from the web edition separately, and compared.</p>
         <div className="rhm-version-band">
@@ -108,6 +109,26 @@ export default function Coverage() {
           </table>
         </div>
         <p className="rhm-caption">Lean release at commit {axiomGallery.lean.commitShort}: the seven theorems of <code>main.lean</code> and the three axioms of <code>external.lean</code> are listed with file and line on the <Link href={axiomGallery.routeUrl("lean")}>Lean page</Link>.</p>
+      </Section>
+
+      <Section id="openai" label={`OpenAI · ${coverage.openai.pages} pages`} title="Every section of OpenAI&rsquo;s paper, and where it is presented" intro={coverage.openai.depth}>
+        <div className="rhm-table-scroll">
+          <table className="rhm-coverage">
+            <thead><tr><th scope="col">Section</th><th scope="col">Part</th><th scope="col" className="num">Page</th><th scope="col">Numbered statements</th><th scope="col">Presented at</th></tr></thead>
+            <tbody>
+              {coverage.openai.sections.map((section) => (
+                <tr key={section.ref}>
+                  <th scope="row" style={{ fontWeight: 400 }}>{section.ref}</th>
+                  <td>{section.part}</td>
+                  <td className="num">{section.page}</td>
+                  <td>{section.statements.join(", ")}</td>
+                  <td className="rhm-cov-rooms">{section.where.map((place) => <Link key={place.href} href={place.href} prefetch={false}>{place.label}</Link>)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="rhm-caption">{coverage.openai.counts.statements} numbered statements, {coverage.openai.counts.proofs} proofs and {coverage.openai.counts.references} references, read from the source of the paper in {openAiGallery.repository.name} at commit {openAiGallery.repository.commitShort}. The five formal statements and their proofs are listed with file and line on the <Link href={openAiGallery.routeUrl("lean")}>Lean page</Link>.</p>
         <Honesty />
       </Section>
     </>

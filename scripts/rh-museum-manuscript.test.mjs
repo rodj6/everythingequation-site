@@ -193,3 +193,46 @@ test("the film at the entrance is a lazy YouTube embed that the site policy allo
   walk(join(root, "public/rh-museum"));
   assert.deepEqual(videos, []);
 });
+
+test("the OpenAI gallery agrees with OpenAI's paper and keeps it apart from the written account", () => {
+  const config = json("src/config/rh-museum.openai.json");
+  const graph = json("src/generated/rh-museum/openai-graph.json");
+  const check = json("src/generated/rh-museum/openai-check.json");
+  // every statement number, page and section title the gallery names was read from the paper's source
+  assert.deepEqual(check.problems, []);
+  assert.ok(check.anchors.length >= 20 && check.anchors.every((item) => item.ok));
+  assert.equal(check.pdfSha256, config.paper.sha256, "the index was not built from the pinned PDF");
+  assert.equal(check.pages, config.paper.pages);
+  // every section of the paper has a step on the route, and every numbered statement is listed with a page
+  const steps = config.route.flatMap((stage) => stage.steps.map((step) => step.section));
+  assert.deepEqual(graph.sections.map((section) => section.number).sort(), [...steps].sort());
+  const statements = graph.nodes.filter((node) => node.kind !== "Library input");
+  assert.equal(statements.length, check.counts.statements);
+  assert.ok(statements.every((node) => node.page >= 1 && node.page <= config.paper.pages));
+  // labels cited on the pages exist in the paper
+  const known = new Set(graph.nodes.map((node) => node.id));
+  const dir = join(root, "src/app/riemann-hypothesis/openai-erh");
+  const pages = ["page.tsx", "proof-route/page.tsx", "lean/page.tsx"].map((file) => readFileSync(join(dir, file), "utf8"));
+  const frame = readFileSync(join(root, "src/components/rh-museum/openai-frame.tsx"), "utf8");
+  for (const text of [...pages, frame]) {
+    for (const match of text.matchAll(/(?:OaRef of=\{?|openAiStatement\()"([^"]+)"/g)) assert.ok(known.has(match[1]), `the OpenAI gallery cites ${match[1]}, which is not a statement of the paper`);
+  }
+  for (const label of [...config.roots, ...Object.keys(config.landmarks), ...config.outline.flatMap((edge) => [edge.from, edge.to]), ...config.route.flatMap((stage) => stage.steps.flatMap((step) => step.key)), ...config.lean.results.map((result) => result.paper)]) assert.ok(known.has(label), `the OpenAI configuration names ${label}, which is not a statement of the paper`);
+  // the Lean pointers were checked against the files, and the checker settings permit only the three standard axioms
+  assert.ok(check.lean.present, "the Lean files were not in the folder when the index was built");
+  assert.equal(check.lean.pointers.length, config.lean.pointers.length);
+  assert.ok(check.lean.pointers.every((pointer) => pointer.ok));
+  assert.deepEqual(config.lean.permittedAxioms, ["propext", "Quot.sound", "Classical.choice"]);
+  assert.deepEqual([check.lean.files, check.lean.lines, check.lean.axiomFiles, check.lean.sorryFiles], [config.lean.libraryFiles, config.lean.libraryLines, [], []]);
+  // credit and standing on every page, and the paper itself is linked, not copied
+  for (const [index, text] of pages.entries()) {
+    assert.match(text, /<OpenAiCredit/, `page ${index} of the OpenAI gallery has no credit line`);
+    assert.match(text, /<OpenAiStatusRow/, `page ${index} of the OpenAI gallery does not show its status`);
+  }
+  assert.equal(config.paper.hostLocalCopy, false);
+  assert.deepEqual(readdirSync(join(root, "public/publications/rh-museum")).filter((name) => /openai|dedekind/i.test(name)), []);
+  // it is on the floor plan as a gallery, with its own credit, and in the standing note
+  const exhibits = readFileSync(join(root, "src/lib/rh-museum/exhibits.ts"), "utf8");
+  assert.match(exhibits, /slug: "openai-erh", room: "13"[^\n]*wing: true, credit: "OpenAI"/);
+  assert.match(readFileSync(join(root, "src/components/rh-museum/frame.tsx"), "utf8"), /exhibitUrl\("openai-erh"\)[^\n]*OpenAI gallery/);
+});

@@ -96,7 +96,7 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
     // The Riemann Hypothesis Museum: lobby, rooms and the chaptered reader.
     { loc: rhMuseum.route, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.9' },
     ...museumExhibits.map(exhibit => ({ loc: `${rhMuseum.route}/${exhibit.slug}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.8' })),
-    ...['coverage', 'axiom-math/proof-route', 'axiom-math/lean'].map(path => ({ loc: `${rhMuseum.route}/${path}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.6' })),
+    ...['coverage', 'axiom-math/proof-route', 'axiom-math/lean', 'openai-erh/proof-route', 'openai-erh/lean'].map(path => ({ loc: `${rhMuseum.route}/${path}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.6' })),
     { loc: `${rhMuseum.route}/reader/references`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.4' },
     ...museumChapters.chapters.map(chapter => ({ loc: `${rhMuseum.route}/reader/${chapter.slug}`, lastmod: rhMuseum.paper.date || rhPublication.date, priority: '0.5' })),
     ...rhChapters.map(chapter => ({

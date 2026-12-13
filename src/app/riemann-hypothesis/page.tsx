@@ -1,7 +1,9 @@
 import Link from "next/link";
 import LobbyExperience, { type Hotspot } from "@/components/rh-museum/lobby-experience";
 import { DoiNote, Honesty, Precise, Ref, Section, StatusRow, Tex, Wayfinding } from "@/components/rh-museum/frame";
+import { ResultsMap } from "@/components/rh-museum/openai-frame";
 import { axiomGallery } from "@/config/rh-museum-axiom";
+import { openAiGallery } from "@/config/rh-museum-openai";
 import { rhMuseum } from "@/config/rh-museum";
 import { paperRef } from "@/lib/rh-museum/manuscript";
 import { exhibits, exhibitUrl } from "@/lib/rh-museum/exhibits";
@@ -12,7 +14,7 @@ const hotspots: Hotspot[] = [
   { x: 0.268, y: 0.66, kicker: "Euler · 1737", label: "What the hypothesis says", href: exhibitUrl("the-hypothesis") },
   { x: 0.432, y: 0.6, kicker: "Riemann · 1859", label: "Zeros make the primes", href: exhibitUrl("zeros-make-the-primes") },
   { x: 0.5223, y: 0.715, kicker: "The critical line", label: "Walk the zeta landscape", href: exhibitUrl("zeta-landscape"), line: true },
-  { x: 0.588, y: 0.62, kicker: "Hardy · 1914", label: "From Euler to November 2026", href: exhibitUrl("history") },
+  { x: 0.588, y: 0.62, kicker: "Hardy · 1914", label: "From Euler to December 2026", href: exhibitUrl("history") },
   { x: 0.716, y: 0.64, kicker: "Alpöge · 2026", label: "The formal proof", href: exhibitUrl("formal-proof") + "#alpoge" },
   { x: 0.884, y: 0.7, kicker: "Claude · 2026", label: "The formal proof", href: exhibitUrl("formal-proof") + "#claude" },
 ];
@@ -47,6 +49,8 @@ const film = {
 export default function RhMuseumLobby() {
   const paper = rhMuseum.paper;
   const rooms = exhibits.filter((exhibit) => !exhibit.wing).length;
+  const galleries = exhibits.filter((exhibit) => exhibit.wing).length;
+  const inWords = ["no", "one", "two", "three", "four", "five"][galleries] ?? String(galleries);
   return (
     <>
       <Wayfinding />
@@ -69,7 +73,8 @@ export default function RhMuseumLobby() {
         <p className="rhm-entrance-facts">
           <span>Written account: version {paper.version}, {paper.pages} pages</span>
           {paper.doi ? <a href={paper.doiUrl} rel="noopener noreferrer">DOI {paper.doi}</a> : null}
-          <Link href={exhibitUrl("axiom-math")}>New: the Axiom Math gallery</Link>
+          <Link href={exhibitUrl("axiom-math")}>The Axiom Math gallery</Link>
+          <Link href={exhibitUrl("openai-erh")}>New: OpenAI&rsquo;s proof for every number field</Link>
         </p>
       </LobbyExperience>
 
@@ -143,12 +148,30 @@ export default function RhMuseumLobby() {
         </div>
       </Section>
 
-      <Section id="floor-plan" label="Floor plan" title={`${rooms} rooms and a gallery`} intro="Start anywhere. Rooms 1 to 6 can be played without the formulas, and the formulas are there if you want them. Room 7 is the heart of the museum, and it is built to be read at three depths. Rooms 8 to 11 are for tracing every detail. The gallery at the end shows where the method went next.">
+      <Section id="since" label="Since November" title="The line, further out" intro="The proof in this museum is about the whole numbers. Within three weeks two other teams had carried the same statement to far larger families of number systems. Their work is shown in its own galleries, under its own names.">
+        <div className="rhm-two-col" style={{ alignItems: "center" }}>
+          <ResultsMap />
+          <div style={{ display: "grid", gap: "0.8rem" }}>
+            <Link className="rhm-plaque" href={exhibitUrl("axiom-math")} style={{ textDecoration: "none" }}>
+              <p className="rhm-label rhm-label-moss">Gallery 12 · {axiomGallery.credit} · {axiomGallery.preprint.dateLabel}</p>
+              <h3>The same method, over totally real and CM fields</h3>
+              <p>An extension of the determinant comparison of Room 7, given three published theorems that its Lean proof takes as axioms.</p>
+            </Link>
+            <Link className="rhm-plaque" href={exhibitUrl("openai-erh")} style={{ textDecoration: "none" }}>
+              <p className="rhm-label rhm-label-iris">Gallery 13 · {openAiGallery.credit} · {openAiGallery.paper.releasedLabel}</p>
+              <h3>A different method, for every number field</h3>
+              <p>OpenAI&rsquo;s preprint presents a different approach using Stepanov&rsquo;s method and the geometry of tensors. It states the result for every number field and links to a companion Lean library.</p>
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="floor-plan" label="Floor plan" title={`${rooms} rooms and ${inWords} ${galleries === 1 ? "gallery" : "galleries"}`} intro="Start anywhere. Rooms 1 to 6 can be played without the formulas, and the formulas are there if you want them. Room 7 is the heart of the museum, and it is built to be read at three depths. Rooms 8 to 11 are for tracing every detail. The galleries at the end show what came next: an extension of the method by Axiom Math, and OpenAI’s preprint, which takes a different route.">
         <ol className="rhm-floor">
           {exhibits.map((exhibit) => (
-            <li key={exhibit.slug} className={[exhibit.heart || exhibit.wing ? "is-wide" : "", exhibit.wing ? "is-wing" : ""].filter(Boolean).join(" ") || undefined}>
-              <Link href={exhibitUrl(exhibit.slug)} className={`rhm-room${exhibit.heart ? " is-heart" : ""}${exhibit.wing ? " is-wing" : ""}`}>
-                <span className="rhm-room-number"><span className={`rhm-label${exhibit.wing ? " rhm-label-moss" : ""}`}>{exhibit.wing ? `Gallery ${exhibit.room} · ${axiomGallery.credit}` : `Room ${exhibit.room}`}</span></span>
+            <li key={exhibit.slug} className={[exhibit.heart || exhibit.wing ? "is-wide" : "", exhibit.wing ? "is-wing" : "", exhibit.accent === "iris" ? "is-iris" : ""].filter(Boolean).join(" ") || undefined}>
+              <Link href={exhibitUrl(exhibit.slug)} className={`rhm-room${exhibit.heart ? " is-heart" : ""}${exhibit.wing ? " is-wing" : ""}${exhibit.accent === "iris" ? " is-iris" : ""}`}>
+                <span className="rhm-room-number"><span className={`rhm-label${exhibit.wing ? (exhibit.accent === "iris" ? " rhm-label-iris" : " rhm-label-moss") : ""}`}>{exhibit.wing ? `Gallery ${exhibit.room} · ${exhibit.credit}` : `Room ${exhibit.room}`}</span></span>
                 <span><h3>{exhibit.title}</h3><p>{exhibit.blurb}</p></span>
                 <span className="rhm-room-go">{exhibit.question}</span>
               </Link>
@@ -182,7 +205,7 @@ export default function RhMuseumLobby() {
       <Section id="credits" label="Credit" title="Who did what">
         <div className="rhm-prose">
           <p>
-            <strong>The proof</strong> is the work of {rhMuseum.credits.proof}. <strong>The shorter Lean proof</strong> of the same theorems is due to {rhMuseum.credits.shorterProof}. <strong>The certification</strong> was carried out by the {rhMuseum.credits.certification} with the Lean and Mathlib communities. <strong>The written account</strong> this museum follows is by {paper.author} ({[paper.version ? `version ${paper.version}` : "", paper.dateLabel, `${paper.pages} pages`, paper.statusLabel.toLowerCase()].filter(Boolean).join(", ")}). <strong>The extension to totally real and CM fields</strong> shown in the last gallery is the work of {axiomGallery.credit}.
+            <strong>The proof</strong> is the work of {rhMuseum.credits.proof}. <strong>The shorter Lean proof</strong> of the same theorems is due to {rhMuseum.credits.shorterProof}. <strong>The certification</strong> was carried out by the {rhMuseum.credits.certification} with the Lean and Mathlib communities. <strong>The written account</strong> this museum follows is by {paper.author} ({[paper.version ? `version ${paper.version}` : "", paper.dateLabel, `${paper.pages} pages`, paper.statusLabel.toLowerCase()].filter(Boolean).join(", ")}). <strong>The extension to totally real and CM fields</strong> shown in Gallery 12 is the work of {axiomGallery.credit}. <strong>The proof for every number field</strong> shown in Gallery 13 is the work of {openAiGallery.credit}: the paper, its method and its Lean library are theirs.
           </p>
         </div>
         <DoiNote />

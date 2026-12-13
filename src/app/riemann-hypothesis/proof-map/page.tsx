@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProofMap from "@/components/rh-museum/proof-map";
+import { ResultsMap } from "@/components/rh-museum/openai-frame";
 import { ExhibitFooter, ExhibitHeader, Section, Wayfinding } from "@/components/rh-museum/frame";
 import graph from "@/generated/rh-museum/proof-graph.json";
 import { rhMuseum } from "@/config/rh-museum";
@@ -42,6 +43,24 @@ export default function ProofMapPage() {
           <p>Nothing on the map was placed by a person. A script reads the paper and draws a line wherever one proof cites another statement. In detail: it reads the manuscript&rsquo;s LaTeX source. Every theorem, proposition, lemma, definition and corollary that carries a <code>\label</code> becomes a mark. Every <code>\ref</code> inside a proof becomes a line from the statement being proved to the statement being used. The numbers come from the manuscript&rsquo;s auxiliary file.</p>
           <p>So the map is exactly as complete as the paper&rsquo;s own cross-references, and it changes when the paper changes. If a proof uses a result without citing it by label, the map will not show that line. A reader who finds such a gap has found something worth reporting.</p>
           <p>The bottom band is the paper&rsquo;s register of library inputs, (B1.1) to (B46.6). There are {counts.libraryInputs}. The register marks {counts.libraryStatus.Classical} of them Classical, meaning a standard result, and {counts.libraryStatus.New} of them New, meaning an explicit-constant or custom input proved in the paper. For each it says where it is used and how it is discharged. The written account is {rhMuseum.paper.statusLabel.toLowerCase()}, and this register is where a referee would begin.</p>
+        </div>
+      </Section>
+
+      <Section id="other-maps" label="Other maps" title="Where this map stops, and the maps beyond it" intro="The map above is the written account of the proof over the rational numbers. Two galleries show work that goes further, and each has its own route.">
+        <div className="rhm-two-col" style={{ alignItems: "center" }}>
+          <ResultsMap />
+          <div style={{ display: "grid", gap: "0.8rem" }}>
+            <Link className="rhm-plaque" href={`${exhibitUrl("openai-erh")}/proof-route#map`} style={{ textDecoration: "none" }}>
+              <p className="rhm-label rhm-label-iris">Gallery 13 · OpenAI</p>
+              <h3>The map of OpenAI&rsquo;s proof</h3>
+              <p>The same kind of map, drawn from the cross-references of OpenAI&rsquo;s paper on every number field: its numbered statements, what each proof cites, and the references it takes from outside.</p>
+            </Link>
+            <Link className="rhm-plaque" href={`${exhibitUrl("axiom-math")}/proof-route`} style={{ textDecoration: "none" }}>
+              <p className="rhm-label rhm-label-moss">Gallery 12 · Axiom Math</p>
+              <h3>The route of the extension</h3>
+              <p>Step by step from three published theorems to totally real and CM fields, each step tied to a page of the preprint, a Lean declaration, and the step of this map it extends.</p>
+            </Link>
+          </div>
         </div>
       </Section>
 

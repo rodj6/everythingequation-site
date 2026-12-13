@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ExhibitFooter, ExhibitHeader, Ref, Section, Tex, Wayfinding } from "@/components/rh-museum/frame";
 import { axiomGallery } from "@/config/rh-museum-axiom";
+import { openAiGallery } from "@/config/rh-museum-openai";
 import { rhMuseum } from "@/config/rh-museum";
 import { exhibitBySlug, exhibitUrl } from "@/lib/rh-museum/exhibits";
 
@@ -11,7 +12,7 @@ const exhibit = exhibitBySlug(slug);
 export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: exhibit.title,
-  description: "The Riemann Hypothesis from Euler's product of 1737 to the Lean proof of November 2026: who did what, and when.",
+  description: "The Riemann Hypothesis from Euler's product of 1737 to the December 2026 developments: who did what, and when.",
   alternates: { canonical: exhibitUrl(slug) },
 };
 
@@ -59,6 +60,7 @@ const eras: Array<{ name: string; entries: Entry[] }> = [
       { when: "Late November", now: true, title: "The first guides", body: <>Mathematicians begin to explain the argument. Michael Rubinstein posts independent checks of both Lean proofs, a study guide and an outline of the shortened proof. This site publishes a page-by-page <Link href={rhMuseum.archive.route}>reconstruction of the original Lean</Link>. The standing complaint remains: the proof checks, and few people can say why it is true.</> },
       { when: axiomGallery.preprint.dateLabel.replace(" 2026", ""), now: true, title: "Beyond the rationals", body: <>{axiomGallery.credit} posts a preprint and a Lean development that carry the method from the rational numbers to every totally real number field, and on to CM fields, given three published theorems that the Lean proof takes as axioms. <Link href={exhibitUrl("axiom-math")}>The Axiom Math gallery shows what it covers</Link>.</> },
       { when: rhMuseum.paper.dateLabel.replace(" 2026", ""), now: true, title: "A written account", body: <>{rhMuseum.paper.author} completes version {rhMuseum.paper.version} of a full human-readable account of the proof, {rhMuseum.paper.pages} pages, now {rhMuseum.paper.statusLabel.toLowerCase()}. <Link href={exhibitUrl("why-it-is-true")}>Room 7 walks through it</Link> and <Link href={exhibitUrl("reader")}>Room 11 holds the text</Link>.</> },
+      { when: openAiGallery.paper.releasedLabel.replace(" 2026", ""), now: true, title: "A second road", body: <>{openAiGallery.credit} releases a {openAiGallery.paper.pages}-page paper and a Lean library that state the hypothesis for the zeta function of every number field. The method is its own: Stepanov&rsquo;s way of counting points on curves, carried over to the primes with tensors. The paper says the work was done independently and claims no priority. <Link href={exhibitUrl("openai-erh")}>The OpenAI gallery shows how it goes and how it sits beside the rest</Link>.</> },
     ],
   },
 ];

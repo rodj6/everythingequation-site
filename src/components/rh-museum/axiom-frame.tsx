@@ -76,10 +76,10 @@ export function AxiomStatusRow() {
 export function FieldMap() {
   return (
     <figure className="rhm-figure is-wide rhm-fieldmap">
-      <svg viewBox="0 0 560 330" role="img" aria-label="A map of number fields. The rational numbers sit at the centre, inside the abelian fields. Around them are two regions reached by Axiom Math: totally real fields and CM fields. Outside both is the region of all other number fields, where the best known result is the half-plane with real part above 31 over 32.">
+      <svg viewBox="0 0 560 330" role="img" aria-label="A map of number fields. The rational numbers sit at the centre, inside the abelian fields. Around them are two regions reached by Axiom Math: totally real fields and CM fields. Outside both is the region of all other number fields, which this method does not reach. When the preprint was written the best known result there was the half-plane with real part above 31 over 32. A proof by OpenAI, by a different method, has since been released for that region too.">
         <rect x="8" y="8" width="544" height="314" rx="6" fill="hsl(var(--rhm-night))" stroke="hsl(var(--rhm-rose) / 0.7)" strokeDasharray="6 5" />
         <text x="24" y="34" fontSize="12.5" fill="hsl(var(--rhm-rose))">All other number fields, and characters of mixed sign</text>
-        <text x="24" y="52" fontSize="11.5" fill="hsl(var(--rhm-stone-dim))">best known: no zeros with real part above 31/32 (Cureton and Thorner)</text>
+        <text x="24" y="52" fontSize="11.5" fill="hsl(var(--rhm-stone-dim))">not reached by this method · since covered by OpenAI&rsquo;s proof, Gallery 13</text>
         <ellipse cx="205" cy="190" rx="178" ry="112" fill="hsl(var(--rhm-moss) / 0.13)" stroke="hsl(var(--rhm-moss))" strokeWidth="1.6" />
         <ellipse cx="360" cy="190" rx="178" ry="112" fill="hsl(var(--rhm-moss) / 0.1)" stroke="hsl(var(--rhm-moss))" strokeWidth="1.6" />
         <text x="62" y="150" fontSize="14" fill="hsl(var(--rhm-moss-pale))">Totally real fields</text>
@@ -95,7 +95,7 @@ export function FieldMap() {
         <text x="282" y="227" fontSize="14" textAnchor="middle" fill="hsl(var(--rhm-paper))" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>Q</text>
         <text x="282" y="300" fontSize="11.5" textAnchor="middle" fill="hsl(var(--rhm-stone-dim))">Schematic. An abelian field is totally real or CM. Other fields of either kind are not abelian.</text>
       </svg>
-      <figcaption><span style={{ color: "hsl(var(--rhm-cyan-pale))" }}>Cyan</span>: the rational numbers, the subject of Rooms 1 to 11. <span style={{ color: "hsl(var(--rhm-amber-pale))" }}>Amber</span>: abelian fields, which follow from the rational case with no further input. <span style={{ color: "hsl(var(--rhm-moss-pale))" }}>Green</span>: what Axiom Math adds, given three published theorems. Dashed: out of reach of the method.</figcaption>
+      <figcaption><span style={{ color: "hsl(var(--rhm-cyan-pale))" }}>Cyan</span>: the rational numbers, the subject of Rooms 1 to 11. <span style={{ color: "hsl(var(--rhm-amber-pale))" }}>Amber</span>: abelian fields, which follow from the rational case with no further input. <span style={{ color: "hsl(var(--rhm-moss-pale))" }}>Green</span>: what Axiom Math adds, given three published theorems. Dashed: out of reach of this method. When the preprint was written the best result there was the half-plane with real part above 31/32, due to Cureton and Thorner. <Link href="/riemann-hypothesis/openai-erh">OpenAI&rsquo;s proof</Link>, by a different method, now states the full result there as well.</figcaption>
     </figure>
   );
 }

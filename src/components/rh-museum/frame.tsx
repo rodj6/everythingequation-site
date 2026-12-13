@@ -31,6 +31,7 @@ export function Wayfinding({ current }: { current?: string }) {
           <Link href={exhibitUrl("why-it-is-true")} aria-current={current === "why-it-is-true" ? "page" : undefined}>Why it is true</Link>
           <Link href={exhibitUrl("reader")} aria-current={current === "reader" ? "page" : undefined}>Reader</Link>
           <Link href={exhibitUrl("axiom-math")} aria-current={current === "axiom-math" ? "page" : undefined}>Axiom Math</Link>
+          <Link href={exhibitUrl("openai-erh")} aria-current={current === "openai-erh" ? "page" : undefined}>OpenAI</Link>
           <details className="rhm-rooms">
             <summary>All rooms</summary>
             <ol>
@@ -81,8 +82,8 @@ export function ExhibitFooter({ slug }: { slug: string }) {
     <footer className="rhm-exhibit-foot">
       <div className="rhm-wrap">
         <nav className="rhm-pager" aria-label="Neighbouring rooms">
-          {previous ? <Link href={exhibitUrl(previous.slug)} rel="prev"><small>Room {previous.room}</small>{previous.title}</Link> : <Link href={museumRoute}><small>Back to</small>The entrance</Link>}
-          {next ? <Link href={exhibitUrl(next.slug)} rel="next"><small>Room {next.room}</small>{next.title}</Link> : <Link href={museumRoute}><small>Back to</small>The entrance</Link>}
+          {previous ? <Link href={exhibitUrl(previous.slug)} rel="prev"><small>{previous.wing ? "Gallery" : "Room"} {previous.room}</small>{previous.title}</Link> : <Link href={museumRoute}><small>Back to</small>The entrance</Link>}
+          {next ? <Link href={exhibitUrl(next.slug)} rel="next"><small>{next.wing ? "Gallery" : "Room"} {next.room}</small>{next.title}</Link> : <Link href={museumRoute}><small>Back to</small>The entrance</Link>}
         </nav>
         <Honesty />
       </div>
@@ -97,7 +98,7 @@ export function Honesty() {
     <p className="rhm-honesty">
       <strong>What is established.</strong> {rhMuseum.formal.statusSentence} The proof is due to {rhMuseum.credits.proof}. The joint statement names the Riemann Hypothesis. The case of Dirichlet L-functions is proved in the same Lean library and has been checked independently, but it is not named in the certificate.{" "}
       <strong>What is under review.</strong> The explanations in this museum follow {p.author}&rsquo;s written account, &ldquo;{p.title}&rdquo; ({p.pages} pages{p.version ? `, version ${p.version}` : ""}{p.dateLabel ? `, ${p.dateLabel}` : ""}{p.doi ? <>, DOI <a href={p.doiUrl} rel="noopener noreferrer">{p.doi}</a></> : null}). {p.statusSentence}{" "}
-      <strong>What is a separate result.</strong> The <Link href={exhibitUrl("axiom-math")}>Axiom Math gallery</Link> presents an extension of the method by {rhMuseum.credits.axiomGallery}. It is their work, it rests on three published theorems that their Lean proof assumes, and it is not part of the written account.{" "}
+      <strong>What is separate work.</strong> The <Link href={exhibitUrl("axiom-math")}>Axiom Math gallery</Link> presents an extension of the method by {rhMuseum.credits.axiomGallery}. It is their work, it rests on three published theorems that their Lean proof assumes, and it is not part of the written account. The <Link href={exhibitUrl("openai-erh")}>OpenAI gallery</Link> presents OpenAI&rsquo;s 12 December 2026 preprint, which claims a proof for every number field using a different method.{" "}
       <strong>What is illustration.</strong> The graphs and animations are numerical pictures. They are not part of the proof.
     </p>
   );

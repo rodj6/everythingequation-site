@@ -168,6 +168,48 @@ exactly 16:9, no overflow, no policy violations in the console; security-header 
 `src/lib/rh-museum/manuscript.ts` (compact rendering for very large reader chapters), which was kept as found.
 Playback itself, full screen and the phone layout on a real phone are for you to confirm after deploying.
 
+## Addendum, 12 December 2026: the OpenAI gallery
+
+OpenAI's paper "The extended Riemann hypothesis for Dedekind zeta functions" (145 pages, dated 11 December 2026,
+released 12 December 2026 in the public repository `openai/math`) is now Gallery 13, `/riemann-hypothesis/openai-erh`,
+with three pages: the tour, the proof route with its own map, and the Lean library. It is credited to OpenAI on
+every page and presented as a separate proof by a different method, not as part of the written account.
+
+**Sources.** The PDF you supplied is byte for byte `paper.pdf` in `openai/math` at commit
+`0a7d702ba75db81ba09de7600adeefcd637588c1` (SHA-256 `95af7eae…903ac1`). The repository is under the Apache
+License 2.0. The index and the map were read from the paper's LaTeX source at that commit. A working copy of
+the source, the comparator files and the Lean library folder of this family is in `Website/OPENAI section`.
+The paper is not hosted on the site: every link goes to the repository.
+
+**What the gallery states, and how it was checked.**
+
+| | |
+| --- | --- |
+| Numbered statements indexed with name and page | 86 of 86 |
+| Sections with a step on the proof route | 21 of 21 |
+| Statements and pages named on the pages, against the paper | 27 anchors and 21 route steps, 0 differences |
+| Lean pointers (5 statements, 5 proofs, 4 definitions) | 14 checked, 0 failed |
+| Comparator settings | 5 theorems named; permitted axioms `propext`, `Quot.sound`, `Classical.choice` only |
+| Library folder of this family | 631 files, 78,078 lines; no `axiom` declaration; no `sorry` in code |
+| Dependency lines on the map | 100 read from proof environments, 8 added from the paper's outline and listed with pages |
+
+**Integration.** Entrance (new section "Since November" with a map of who has stated what, floor plan, credit,
+sources), wayfinding, Room 5 (history), Room 9 (links to the other maps), Room 10, the Axiom Math gallery
+(its "outside the scope" card and field map now point to OpenAI's result), the standing note in every footer,
+the sitemap, the coverage index (5 new checks, 19 in all, 0 differences) and the tests (23 of 23).
+
+**Not done, and said so on the pages.**
+
+- The Lean library was not compiled and the comparator was not run. That the library proves the theorem is
+  OpenAI's statement, on its scope page `lean/docs/384.md`.
+- The six OpenAI manuscripts the proof cites (on the geometry of tensors) were not read.
+- The mathematics of the paper was read to explain it, not refereed. The gallery says the paper is a preprint
+  and quotes the repository's own description of its manuscripts.
+- The film was not changed.
+
+**Preview checks** were run on a production build of the museum routes (156 routes, security headers
+verified), at 1440 px and 390 px: see `docs/rh-museum/last-http-check.json` for the link check.
+
 ## Files
 
 Changed or added under `everythingequation-site`: `src/app/riemann-hypothesis/`, `src/components/rh-museum/`,

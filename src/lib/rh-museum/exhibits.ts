@@ -14,6 +14,9 @@ export interface Exhibit {
   heart?: boolean;
   /** A wing by another team: it has its own credit line and is not part of the written account. */
   wing?: boolean;
+  /** Whose work a wing presents, and the colour it is marked with. */
+  credit?: string;
+  accent?: "moss" | "iris";
 }
 
 export const museumRoute = "/riemann-hypothesis";
@@ -40,7 +43,7 @@ export const exhibits: Exhibit[] = [
     blurb: "Drag a hypothetical zero off the line and watch the error in the prime count outgrow the square-root scale. This is the world the proof rules out.",
   },
   {
-    slug: "history", room: "05", title: "From Euler to November 2026", short: "History",
+    slug: "history", room: "05", title: "From Euler to December 2026", short: "History",
     question: "How long did this take?",
     blurb: "A product from 1737, eight pages from 1859, a century and a half of partial results, and six days in November.",
   },
@@ -75,9 +78,14 @@ export const exhibits: Exhibit[] = [
     blurb: "The complete written account, chapter by chapter: every statement, proof, appendix and literature input, searchable, with each reference linked and each page tied to the source.",
   },
   {
-    slug: "axiom-math", room: "12", title: "The Axiom Math gallery", short: "Axiom Math", wing: true,
+    slug: "axiom-math", room: "12", title: "The Axiom Math gallery", short: "Axiom Math", wing: true, credit: "Axiom Math", accent: "moss",
     question: "How far does the method reach beyond the rational numbers?",
     blurb: "Axiom Math carried the determinant comparison from the rationals to every totally real number field, and on to CM fields. See what the extension inherits, what had to be rebuilt, exactly which L-functions it covers, and the three published theorems its Lean proof takes as axioms.",
+  },
+  {
+    slug: "openai-erh", room: "13", title: "The OpenAI gallery", short: "OpenAI", wing: true, credit: "OpenAI", accent: "iris",
+    question: "Is there a second road to the line, and does it reach every number field?",
+    blurb: "On 12 December 2026 OpenAI released a preprint claiming a proof of the extended Riemann hypothesis for every number field, by a method unlike the one in the rest of this museum: Stepanov's way of counting points on a curve, carried over to the primes with tensors. See the idea, the two bounds that collide, exactly what it covers, how it sits beside the other results, and what its Lean library states.",
   },
 ];
 

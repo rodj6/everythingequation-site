@@ -115,6 +115,7 @@ export default function FormalProof() {
           <p><strong>The formal proof</strong> is what establishes the theorem. It is due to {credits.proof}, its proof of the Riemann Hypothesis is certified, and nothing in this museum adds to or subtracts from it. The shorter Lean proof has been machine-checked and independently rebuilt. It is a rewrite of the first and is not the object named in the certificate.</p>
           <p><strong>The written account</strong> is {paper.author}&rsquo;s. It is a full human-readable account of the argument, and it is not the only attempt to explain it: Michael Rubinstein&rsquo;s outline and study guide are others, and more will come. {paper.statusSentence}</p>
           <p><strong>The exhibits</strong> are illustrations. The charts are computed numerically in your browser. They can show you what a statement means. They cannot prove it.</p>
+          <p><strong>Two later works stand apart from all three.</strong> Axiom Math&rsquo;s extension to totally real and CM fields (<Link href={exhibitUrl("axiom-math")}>Gallery 12</Link>) and OpenAI&rsquo;s proof for every number field (<Link href={exhibitUrl("openai-erh")}>Gallery 13</Link>) each come with a Lean development of their own. Neither is the object named in the certificate. Each gallery says exactly what its Lean files state, what they assume, and what was checked for this museum.</p>
         </div>
         <div style={{ marginTop: "1.25rem", display: "grid", gap: "0.75rem" }}>
           <Precise label="thm:grh" />

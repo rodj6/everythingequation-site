@@ -6,7 +6,7 @@ the written account; rebuilt 10 December 2026 around version 14, with the Axiom 
 The older reconstruction at `/articles/riemann-hypothesis` is a separate publication and is linked from
 the museum as the long-form archive. Earlier drafts of the written account are not offered.
 
-## The four things the museum keeps apart
+## The five things the museum keeps apart
 
 1. **The formal proof** (Levent Alpöge and Claude; certified in Lean on 21 November 2026).
 2. **The written account** (the manuscript converted into the reader; its status comes from the release manifest).
@@ -14,9 +14,13 @@ the museum as the long-form archive. Earlier drafts of the written account are n
 4. **The Axiom Math extension** (Gallery 12: their preprint and Lean release; conditional on three published
    theorems; credited to Axiom Math on every page; not a result of the written account).
 
+5. **OpenAI's proof for every number field** (Gallery 13: their paper and Lean library, released 12 December 2026;
+   a different method; credited to OpenAI on every page; a preprint; not a result of the written account).
+
 Every room shows the status row and the standing note from `src/components/rh-museum/frame.tsx`
 (`StatusRow`, `Honesty`). The gallery uses `AxiomStatusRow`, `AxiomCredit` and `AxiomProvenance` from
-`axiom-frame.tsx` instead. Keep them when adding a page.
+`axiom-frame.tsx` instead, and the OpenAI gallery uses `OpenAiStatusRow`, `OpenAiCredit` and `OpenAiProvenance` from
+`openai-frame.tsx`. Keep them when adding a page.
 
 ## Changing the manuscript
 
@@ -90,6 +94,37 @@ the only file declaring an axiom and that no file uses `sorry` in code, and writ
 The copy of the preprint under `public/publications/rh-museum/` is distributed under its CC BY 4.0 licence;
 set `preprint.hostLocalCopy` to `false` to link the public PDF instead.
 
+## The OpenAI gallery
+
+Facts live in `src/config/rh-museum.openai.json`: the paper and the pinned commit of `openai/math`, the route
+(one step for every section of the paper), the anchors (statements the pages name, with the number and page each
+must have), the few dependency lines taken from the paper's outline, the six OpenAI manuscripts it cites, and
+every Lean pointer. Pages never type a statement number: they write `<OaRef of="r:bound" />` with the label
+from the paper's source, and the number, name and page are looked up.
+
+The index and the map are read from the paper's own LaTeX source:
+
+```
+npm run build:rh-museum-openai -- "../OPENAI section" --strict
+```
+
+The folder holds `main.tex` and `main.aux` (the source from the repository, compiled once for its labels),
+`paper.pdf`, and a `lean` folder with the comparator files and the library folder of this family. The script
+records the kind, number, short name, page and label of every numbered statement, which statements and
+references each proof environment cites, and which statements each section refers to. It checks every anchor,
+every route step and every Lean pointer, recounts the library folder, and writes
+`src/generated/rh-museum/openai-graph.json` and `openai-check.json`. It copies no text of the paper, and the
+paper is not hosted on the site (`paper.hostLocalCopy` is `false`): links go to the repository at the pinned
+commit. It does not compile Lean and does not run the comparator.
+
+If OpenAI revise the paper, replace the files in the folder with those of the new commit, compile `main.tex`
+once to refresh `main.aux`, update the commit, hash and page count in the configuration, and rerun the script
+with `--strict`: it lists every anchor and route step that moved.
+
+The proof map component draws either paper: `<ProofMap />` is the written account, `<ProofMap source="openai" />`
+is OpenAI's paper. The figure `ResultsMap` in `openai-frame.tsx` shows who has stated what, and is used at the
+entrance, in Room 9 and in the gallery.
+
 ## Checking a preview
 
 ```
@@ -118,6 +153,8 @@ Room numbers written into copy are checked against the floor plan by the test wh
 - Direct and concrete. No em dashes, no "coming soon", no placeholder text (the test enforces these).
 - Say what the visitor is seeing and why it matters. Label analogies as analogies and charts as numerical illustrations.
 - Claims about the proof must trace to a labelled statement of the manuscript. If they cannot, say less.
+- Claims about OpenAI's proof must trace to a page of their paper or a line of their repository at the pinned
+  commit. Describe it in your own words. Do not copy its statements or proofs into the site.
 - Claims about the Axiom Math extension must trace to a page of the preprint or a line of the release.
   The preprint's "Theorems A, B and C" are its literature inputs: call them by their authors' names.
 - Consequences of the theorem: only results that follow from RH or from GRH for Dirichlet L-functions.
@@ -133,7 +170,7 @@ Room numbers written into copy are checked against the floor plan by the test wh
   `scripts/security-policy.mjs` lists the only origin the site's pages may frame. The site hosts no video file.
 - Colours are the variables on `.rhm` in `src/app/riemann-hypothesis/museum.css`. Cyan is the critical line
   and anything interactive; amber is stone, structure and exact quantities; rose is the hypothetical and the
-  out-of-scope; moss is the Axiom Math gallery.
+  out-of-scope; moss is the Axiom Math gallery; iris (violet) is the OpenAI gallery.
 
 ## Files
 
@@ -144,6 +181,8 @@ Room numbers written into copy are checked against the floor plan by the test wh
 | `scripts/convert-rh-museum.mjs` | Manuscript conversion |
 | `scripts/build-rh-museum-coverage.mjs` | Source-to-museum coverage index (`docs/rh-museum/COVERAGE.md`, `/riemann-hypothesis/coverage`) |
 | `scripts/check-rh-museum-axiom.mjs` | Lean pointers of the gallery against a copy of the release |
+| `scripts/build-rh-museum-openai.mjs` | Index, map and checks of the OpenAI gallery, from the paper's source |
+| `src/config/rh-museum.openai.json`, `src/config/rh-museum-openai.ts` | OpenAI gallery facts and typed wrapper |
 | `scripts/verify-rh-museum-http.mjs` | Route, link and download checks against a running preview |
 | `scripts/rh-museum-numerics.test.mjs`, `scripts/rh-museum-manuscript.test.mjs` | Tests (`npm run test:rh-museum`) |
 | `src/lib/rh-museum/` | `numerics.ts`, `manuscript.ts` (server only), `exhibits.ts`, `tour.ts` |

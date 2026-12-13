@@ -229,6 +229,7 @@ export default function AxiomMathGallery() {
               <li>Number fields that are <strong>neither totally real nor CM</strong>.</li>
               <li>For both, the half-plane <Tex>{"\\re s>31/32"}</Tex> of Cureton and Thorner is the best result the preprint knows of.</li>
               <li>The reason is structural: the theta functions need a positive definite form compatible with the field, and a field with a complex embedding that is not CM has none (§6.4, <PreprintPage page={68} />).</li>
+              <li><strong>Since this preprint.</strong> On 12 December 2026 OpenAI released a proof, by a different method, whose statement covers both of these cases: every number field and every finite-order Hecke character. It is shown in <Link href={exhibitUrl("openai-erh")}>Gallery 13</Link>. It does not extend the method of this gallery, and the limit described here is still the limit of that method.</li>
             </ul>
           </article>
         </div>

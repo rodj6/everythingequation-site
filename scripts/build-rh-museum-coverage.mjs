@@ -32,7 +32,7 @@ const readerDir = join(root, "content/rh-museum/reader");
 /* ---- which rooms cite which statements ---- */
 function walk(dir, out = []) { for (const name of readdirSync(dir)) { const path = join(dir, name); if (statSync(path).isDirectory()) walk(path, out); else if (/\.tsx$/.test(name)) out.push(path); } return out; }
 const appDir = join(root, "src/app/riemann-hypothesis");
-const roomOf = (path) => { const rel = path.slice(appDir.length + 1).replace(/\\/g, "/"); const first = rel.split("/")[0]; return first === "page.tsx" ? "" : rel.startsWith("axiom-math/") ? rel.replace(/\/page\.tsx$/, "") : first; };
+const roomOf = (path) => { const rel = path.slice(appDir.length + 1).replace(/\\/g, "/"); const first = rel.split("/")[0]; return first === "page.tsx" ? "" : rel.startsWith("axiom-math/") || rel.startsWith("openai-erh/") ? rel.replace(/\/page\.tsx$/, "") : first; };
 const citedBy = new Map(); // label -> Set(room)
 for (const path of walk(appDir)) {
   const room = roomOf(path);
@@ -40,7 +40,7 @@ for (const path of walk(appDir)) {
   const text = readFileSync(path, "utf8");
   for (const match of text.matchAll(/["'`]([a-zA-Z]+:[A-Za-z0-9.:_-]+)["'`]/g)) if (refs[match[1]]) (citedBy.get(match[1]) ?? citedBy.set(match[1], new Set()).get(match[1])).add(room);
 }
-const roomTitle = { "": "Entrance", "the-hypothesis": "Room 1", "dirichlet-wing": "Room 6", "why-it-is-true": "Room 7 (proof tour)", "inside-the-pillars": "Room 8 (pillars)", "formal-proof": "Room 10", "axiom-math": "Axiom gallery", "axiom-math/proof-route": "Axiom proof route", "axiom-math/lean": "Axiom Lean page", history: "Room 5" };
+const roomTitle = { "": "Entrance", "the-hypothesis": "Room 1", "dirichlet-wing": "Room 6", "why-it-is-true": "Room 7 (proof tour)", "inside-the-pillars": "Room 8 (pillars)", "formal-proof": "Room 10", "openai-erh": "OpenAI gallery", "openai-erh/proof-route": "OpenAI proof route", "openai-erh/lean": "OpenAI Lean page", "axiom-math": "Axiom gallery", "axiom-math/proof-route": "Axiom proof route", "axiom-math/lean": "Axiom Lean page", history: "Room 5" };
 
 /* ---- the reader, chapter by chapter ---- */
 const count = (text, pattern) => (text.match(pattern) ?? []).length;
@@ -136,11 +136,35 @@ check("Numbered statements of the Axiom Math preprint named in the gallery", axi
 check("Lean theorems of main.lean listed in the gallery", 7, axiom.theorems.length);
 check("Axioms of external.lean listed with their declarations", 3, axiom.axioms.length);
 
+/* ---- OpenAI's paper: every section, and where the gallery presents it ---- */
+const openai = json("src/config/rh-museum.openai.json");
+const openaiGraph = json("src/generated/rh-museum/openai-graph.json");
+const openaiCheck = json("src/generated/rh-museum/openai-check.json");
+const oaTour = "/riemann-hypothesis/openai-erh", oaRoute = oaTour + "/proof-route", oaLean = oaTour + "/lean";
+const oaTourPlaces = { 1: [[oaTour + "#what", "Tour: what is stated"], [oaTour + "#idea", "Tour: the idea"]], 2: [[oaTour + "#idea", "Tour: the idea"], [oaTour + "#dictionary", "Tour: the dictionary"]], 3: [[oaTour + "#fields", "Tour: which primes to count"]], 4: [[oaTour + "#inputs", "Tour: what it rests on"]], 5: [[oaTour + "#idea", "Tour: two bounds"], [oaRoute + "#spine", "Route: the spine"]], 20: [[oaRoute + "#spine", "Route: the spine"], [oaLean + "#statements", "Lean page: the statements"]] };
+const routeSteps = openai.route.flatMap((stage) => stage.steps);
+const openaiStatements = openaiGraph.nodes.filter((node) => node.kind !== "Library input");
+const openaiSections = openaiGraph.sections.map((section) => {
+  const step = routeSteps.find((item) => item.section === section.number);
+  const own = openaiStatements.filter((node) => node.section === section.number);
+  return {
+    ref: `${/^\d+$/.test(section.number) ? "§" + section.number : "Appendix " + section.number} ${section.title}`, part: section.part, page: section.page,
+    statements: own.map((node) => `${node.kind} ${node.number}`), onRoute: Boolean(step),
+    where: [[`${oaRoute}#sec-${section.number}`, `Route: ${/^\d+$/.test(section.number) ? "§" + section.number : "Appendix " + section.number}`], ...(oaTourPlaces[section.number] ?? [])],
+  };
+});
+check("Sections of OpenAI's paper with a step on its proof route", openaiGraph.sections.length, openaiSections.filter((section) => section.onRoute).length, openaiSections.filter((section) => !section.onRoute).map((section) => section.ref).join(", "));
+check("Numbered statements of OpenAI's paper listed with a page", openaiCheck.counts.statements, openaiStatements.filter((node) => node.page).length);
+check("Statements and pages named in the OpenAI gallery that agree with the paper", openaiCheck.anchors.length + openaiCheck.sections.length, openaiCheck.anchors.filter((item) => item.ok).length + openaiCheck.sections.filter((item) => item.ok).length);
+check("Lean statements of OpenAI's library described in the gallery", Object.values(openai.lean.comparator).reduce((sum, item) => sum + item.theorems.length, 0), openai.lean.results.length);
+check("Lean pointers of the OpenAI gallery on the lines given", openai.lean.pointers.length, openaiCheck.lean.present ? openaiCheck.lean.pointers.filter((item) => item.ok).length : 0, openaiCheck.lean.present ? "" : "The Lean files were not in the folder when the index was built.");
+
 const coverage = {
   generatedFor: { version: release.paper.version, doi: release.paper.doi, sourceFolder: release.paper.sourceFolder, sourceSha256: manuscript.sourceSha256, pdfSha256: manuscript.pdfSha256 },
   readerTotals, source, checks, chapters,
   parts: manuscript.parts.map((part) => ({ id: part.id, title: part.title })),
   inWords: Object.values(extras).filter((value) => value.inWords).length,
+  openai: { title: openai.paper.title, pages: openai.paper.pages, commit: openai.repository.commit, counts: openaiCheck.counts, sections: openaiSections.map((section) => ({ ...section, where: section.where.map(([href, label]) => ({ href, label })) })), depth: "The gallery says what each section does, names every numbered statement with its page, and shows what each section refers to. It does not reproduce the statements or the proofs of the paper, and the paper is not copied into the site: the complete argument is OpenAI's paper, linked at a pinned commit of its public repository." },
   axiom: { preprint: axiom.preprint.id, pages: axiom.preprint.pages, commit: axiom.lean.commit, sections: axiomSections.map((section) => ({ ...section, where: section.where.map(([href, label]) => ({ href, label })) })), statements: axiomStatements, depth: "The gallery states what each section proves, where, and how it corresponds to the proof over Q. It does not reproduce the proofs of the preprint: the complete argument is the preprint itself, which is kept with the museum under its CC BY 4.0 licence and linked page by page." },
 };
 writeFileSync(join(root, "src/generated/rh-museum/coverage.json"), JSON.stringify(coverage, null, 1) + "\n");
@@ -168,6 +192,9 @@ if (source) {
 md.push(`## Axiom Math preprint (${axiom.preprint.id}) and Lean release (commit ${axiom.lean.commitShort})`, "", coverage.axiom.depth, "", `| Preprint section | Pages | Numbered statements | Presented at |`, `| --- | --- | --- | --- |`);
 for (const section of axiomSections) md.push(`| ${section.ref} | ${section.pages} | ${section.statements.join(", ")} | ${section.where.map(([href, label]) => `${label} (\`${href}\`)`).join("; ")} |`);
 md.push("", `Lean: the seven theorems of \`main.lean\` and the three axioms of \`external.lean\` are listed with file and line at \`${leanPage}\`.`, "");
+md.push(`## OpenAI: ${openai.paper.title} (${openai.paper.pages} pages, openai/math at commit ${openai.repository.commitShort})`, "", coverage.openai.depth, "", `${openaiCheck.counts.statements} numbered statements, ${openaiCheck.counts.proofs} proofs, ${openaiCheck.counts.sections} sections in ${openaiCheck.counts.parts} parts, ${openaiCheck.counts.references} references. Source SHA-256 \`${openaiCheck.sourceSha256}\`; PDF SHA-256 \`${openaiCheck.pdfSha256}\`.`, "", `| Section | Part | Page | Numbered statements | Presented at |`, `| --- | --- | ---: | --- | --- |`);
+for (const section of openaiSections) md.push(`| ${section.ref} | ${section.part} | ${section.page ?? ""} | ${section.statements.join(", ")} | ${section.where.map(([href, label]) => `${label} (\`${href}\`)`).join("; ")} |`);
+md.push("", `Lean: the five statements of the comparator challenges and their proofs are listed with file and line at \`${oaLean}\`.`, "");
 writeFileSync(join(root, "docs/rh-museum/COVERAGE.md"), md.join("\n"));
 
 const failed = checks.filter((item) => !item.ok);
