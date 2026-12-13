@@ -88,7 +88,7 @@ export default function OpenAiLeanPage() {
             <tbody>
               <tr><th scope="row">States</th><td>The Riemann hypothesis; the Dirichlet case is in the same library</td><td>Seven theorems on totally real and CM fields</td><td>Five statements: every number field, the classical case, primitive Dirichlet characters, Hecke, Artin</td></tr>
               <tr><th scope="row">Assumed beyond Lean&rsquo;s standard axioms</th><td>The statement and the proof were confirmed by the Lean FRO and the Mathlib Initiative; see the certificate</td><td>Three published theorems, declared as axioms</td><td>Nothing, by the permitted list of its checker settings</td></tr>
-              <tr><th scope="row">Independent check</th><td>Certified on 21 November 2026 (<Link href={exhibitUrl("formal-proof")}>Room 10</Link>)</td><td>Pointers checked here; not compiled here (<Link href={axiomGallery.routeUrl("lean")}>details</Link>)</td><td>Pointers checked here; not compiled here</td></tr>
+              <tr><th scope="row">Independent check</th><td>Certified on 21 November 2026 (<Link href={exhibitUrl("formal-proof")}>Room 10</Link>)</td><td>Pointers checked here; not compiled here (<Link href={axiomGallery.routeUrl("lean")}>details</Link>)</td><td>All five Lean statements passed <a href="https://math.mit.edu/~drew/erh/" rel="noopener noreferrer">Andrew Sutherland&rsquo;s independent checks</a> at the pinned commit.</td></tr>
             </tbody>
           </table>
         </div>
