@@ -148,15 +148,138 @@ async function discoverBuild(root) {
   return { root, build, manifest, documents, fallbackHashes, config, outputConfigPath };
 }
 
-function adapterPolicyRoutes({ documents, fallbackHashes }) {
-  const headers = Object.fromEntries(browserHeaders().map(header => [header.key, header.value]));
-  headers['Content-Security-Policy'] = contentSecurityPolicy(fallbackHashes);
-  headers[HEADER_MARKER] = '1';
-  return [{ src: '^/.*$', headers, continue: true }, ...documents.map(document => ({
-    src: regexForRoute(document.route),
-    headers: { 'Content-Security-Policy': contentSecurityPolicy(hashesForPolicy(document, fallbackHashes)), [HEADER_MARKER]: '1' },
-    continue: true,
-  }))];
+// Only share a route when the *entire* policy is identical. Keep each
+// alternative literal and bound the size of individual routing expressions.
+function groupedRules(documents, fallbackHashes) {
+  const groups = new Map();
+  for (const document of documents) {
+    const policy = contentSecurityPolicy(hashesForPolicy(document, fallbackHashes));
+    if (!groups.has(policy)) groups.set(policy, []);
+    groups.get(policy).push(regexForRoute(document.route).slice(1, -1));
+  }
+  const rules = [];
+  for (const [policy, alternatives] of groups) {
+    const emit = paths => rules.push({
+      src: '^(?:' + paths.join('|') + ')$',
+      headers: { 'Content-Security-Policy': policy, [HEADER_MARKER]: '1' },
+      continue: true, caseSensitive: true,
+    });
+    let batch = [];
+    let bytes = 6;
+    for (const pattern of alternatives) {
+      const size = Buffer.byteLength(pattern) + 1;
+      if (size + 6 > 4096) throw new Error('CSP path expression too long');
+      if (bytes + size > 4096) {
+        emit(batch);
+        batch = [];
+        bytes = 6;
+      }
+      batch.push(pattern);
+      bytes += size;
+    }
+    emit(batch);
+  }
+  return rules;
+}
+
+// The hit phase only runs on successful resolution. Keep the resource policy
+// away from every HTML route and from errors, including a missing *.json URL.
+const resourcePattern = String.raw`^/.*\.(?:aux|bbl|bib|css|docx|ico|jpe?g|js|jsonl?|lean|map|md|pdf|png|py|rsc|svg|tex|ttf|txt|webp|woff2?|xml|zip)/?$`;
+const resourceRule = {
+  src: resourcePattern,
+  headers: { 'Content-Security-Policy': contentSecurityPolicy(), [HEADER_MARKER]: '1' },
+  continue: true, important: true,
+};
+
+function adapterLayout({ config, documents, fallbackHashes }) {
+  const common = browserHeaders().filter(header => !policyKey(header.key));
+  const headers = Object.fromEntries(common.map(header => [header.key, header.value]));
+  const statics = documents.filter(document => document.kind === 'static');
+  const exact = groupedRules(statics, fallbackHashes);
+  const commonRule = { src: '^/.*$', headers: { ...headers, [HEADER_MARKER]: '1' }, continue: true };
+  const fallback = contentSecurityPolicy(fallbackHashes);
+  const result = [commonRule, ...exact];
+  let phase;
+  let has404 = false;
+  let hasHit = false;
+  for (const rule of config.routes) {
+    if (rule.handle) phase = rule.handle;
+    const error = phase === 'error' && [404, 500].includes(rule.status) && Boolean(rule.dest);
+    // Only generated header-only rules can be discarded. An error handler
+    // must keep its destination, status and position across repeated installs.
+    if (marked(rule) && !error) {
+      if (!rule.continue || rule.dest || rule.handle || rule.status) throw new Error('Unexpected marked adapter route');
+      continue;
+    }
+    const fields = { ...rule.headers };
+    const policies = Object.keys(fields).filter(policyKey);
+    if (policies.length > 1) throw new Error('Duplicate adapter CSP');
+    for (const key of policies) {
+      if (fields[key] !== contentSecurityPolicy() && !(error && previouslyGeneratedPolicy(fields, fields[key]))) {
+        throw new Error('Unexpected adapter CSP policy; review rather than replace it');
+      }
+      delete fields[key];
+    }
+    if (error) {
+      if (rule.status === 404) {
+        const target = documents.find(d => d.route === rule.dest);
+        if (!target || target.kind !== 'static' || !['/404', '/_not-found'].includes(rule.dest) ||
+            !['/.*', '^/.*$'].includes(rule.src) || rule.has || rule.missing || rule.continue) {
+          throw new Error('Unsupported Vercel 404 handler for CSP');
+        }
+        has404 = true;
+      }
+      fields['Content-Security-Policy'] = fallback;
+      fields[HEADER_MARKER] = '1';
+    }
+    result.push(rule.headers || error ? { ...rule, headers: fields } : rule);
+    if (rule.handle === 'hit') {
+      if (hasHit) throw new Error('Duplicate adapter hit phase');
+      hasHit = true;
+      result.push(resourceRule);
+    }
+  }
+  if (!has404 || !hasHit) throw new Error('Missing Vercel error or hit phase for CSP');
+  return result;
+}
+
+function adapterCounts({ config, documents, fallbackHashes }) {
+  const base = config.routes.filter(rule => !marked(rule) || rule.dest).length;
+  const statics = documents.filter(d => d.kind === 'static');
+  // Compare both routing-only strategies on exactly the same HTML and adapter.
+  return {
+    adapterBaseRouteCount: base,
+    perPageRouteCount: base + 1 + documents.length,
+    groupedRouteCount: base + 1 + groupedRules(documents, fallbackHashes).length,
+    prerenderHeaderCount: documents.length - statics.length,
+    staticPolicyRuleCount: groupedRules(statics, fallbackHashes).length,
+  };
+}
+
+// Check response coverage independently of the grouping algorithm. In
+// particular, a cached prerender must have ZERO matching route policies.
+function verifyAdapterCoverage(routes, documents, fallbackHashes) {
+  const policies = [];
+  let phase;
+  for (const rule of routes) {
+    if (rule.handle) phase = rule.handle;
+    if (!Object.keys(rule.headers ?? {}).some(policyKey)) continue;
+    if (phase === 'error') {
+      assertExpectedPolicy(rule.headers, contentSecurityPolicy(fallbackHashes), 'adapter error handler');
+    } else {
+      policies.push({ pattern: new RegExp(rule.src, rule.caseSensitive ? '' : 'i'), headers: rule.headers });
+    }
+  }
+  for (const document of documents) {
+    const expected = contentSecurityPolicy(hashesForPolicy(document, fallbackHashes));
+    const cached = document.kind === 'prerender';
+    if (cached) assertExpectedPolicy(document.prerenderConfig.initialHeaders, expected, 'prerender fallback ' + document.route);
+    for (const url of document.route === '/' ? ['/'] : [document.route, document.route + '/']) {
+      const matches = policies.filter(({ pattern }) => pattern.test(url));
+      if (matches.length !== (cached ? 0 : 1)) throw new Error('Missing or competing adapter CSP for ' + url);
+      if (!cached) assertExpectedPolicy(matches[0].headers, expected, 'static HTML ' + url);
+    }
+  }
 }
 
 function assertExpectedPolicy(headers, expected, context) {
@@ -193,11 +316,13 @@ export async function verifyBuiltSecurityHeaders(root = process.cwd()) {
   const generated = manifest.headers.filter(marked);
   if (generated.length !== documents.length || documents.length !== report.documentCount || Boolean(config) !== report.buildOutputPatched) throw new Error('Static CSP document inventory changed after postbuild');
   if (config) {
-    const expected = adapterPolicyRoutes(state);
-    // Presence alone is insufficient: a later baseline could overwrite all hashes.
-    if (!isDeepStrictEqual(config.routes.slice(0, expected.length), expected)) throw new Error('Missing, stale, or reordered Vercel output CSP/fallback policies');
-    if (config.routes.slice(expected.length).some(rule => marked(rule) || Object.keys(rule.headers ?? {}).some(policyKey))) throw new Error('Competing adapter CSP could overwrite generated hashes');
-    for (const document of documents.filter(document => document.kind === 'prerender')) assertExpectedPolicy(document.prerenderConfig.initialHeaders, contentSecurityPolicy(hashesForPolicy(document, fallbackHashes)), `prerender fallback ${document.route}`);
+    const expected = adapterLayout(state);
+    if (!isDeepStrictEqual(config.routes, expected)) throw new Error('Missing, competing, stale, or reordered Vercel output CSP policies');
+    verifyAdapterCoverage(config.routes, documents, fallbackHashes);
+    for (const [key, value] of Object.entries(adapterCounts(state))) {
+      if (report[key] !== value) throw new Error('Stale adapter CSP report: ' + key);
+    }
+    if (report.adapterRouteCount !== config.routes.length) throw new Error('Adapter CSP route count changed');
   }
   console.log(`Built security headers verified for ${documents.length} HTML routes (${config ? 'Vercel adapter output' : 'local Next output'}); no files changed.`);
   return documents.length;
@@ -221,19 +346,14 @@ export async function installSecurityHeaders(root = process.cwd()) {
   if (existing.length > CSP_ROUTE_RULE_BUDGET) throw new Error('CSP header-route budget exceeded; review hosting limits before deploying');
   manifest.headers = existing;
   if (config) {
-    const otherRoutes = config.routes.filter(rule => !marked(rule));
-    for (const rule of otherRoutes) {
-      for (const key of Object.keys(rule.headers ?? {})) {
-        if (!policyKey(key)) continue;
-        if (rule.headers[key] !== contentSecurityPolicy()) throw new Error('Unexpected adapter CSP policy; review rather than replace it');
-        delete rule.headers[key];
-      }
-    }
-    config.routes = [...adapterPolicyRoutes(state), ...otherRoutes];
+    const counts = adapterCounts(state);
+    console.log('Vercel adapter routing comparison', counts);
+    config.routes = adapterLayout(state);
     if (config.routes.length > CSP_ROUTE_RULE_BUDGET) throw new Error('Vercel CSP routing budget exceeded; review hosting limits before deploying');
     for (const document of documents.filter(document => document.kind === 'prerender')) {
       const headers = document.prerenderConfig.initialHeaders;
       const expected = contentSecurityPolicy(hashesForPolicy(document, fallbackHashes));
+      if (Object.keys(headers).filter(policyKey).length > 1) throw new Error('Duplicate prerender CSP: ' + document.route);
       for (const key of Object.keys(headers)) {
         if (policyKey(key)) {
           if (![contentSecurityPolicy(), expected].includes(headers[key]) && !previouslyGeneratedPolicy(headers, headers[key])) throw new Error(`Unexpected prerender CSP: ${document.route}`);
@@ -242,6 +362,7 @@ export async function installSecurityHeaders(root = process.cwd()) {
       }
       headers['Content-Security-Policy'] = expected; headers[HEADER_MARKER] = '1';
     }
+    verifyAdapterCoverage(config.routes, documents, fallbackHashes);
   }
   // All discovery/mapping/policy validation happens before writing any routing input.
   await fs.writeFile(path.join(build, 'routes-manifest.json'), JSON.stringify(manifest));
@@ -251,6 +372,10 @@ export async function installSecurityHeaders(root = process.cwd()) {
   }
   const routes = documents.map(document => ({ route: document.route, kind: document.kind, scriptHashes: hashesForPolicy(document, fallbackHashes).length, documentScriptHashes: document.hashes.length, policyBytes: Buffer.byteLength(contentSecurityPolicy(hashesForPolicy(document, fallbackHashes))) }));
   const report = { generatedAt: new Date().toISOString(), nextVersion: JSON.parse(await fs.readFile(path.join(root, 'node_modules/next/package.json'), 'utf8')).version, documentCount: documents.length, headerRuleCount: existing.length, adapterRouteCount: config?.routes.length ?? null, routeRuleBudget: CSP_ROUTE_RULE_BUDGET, maximumPolicyBytes: Math.max(...routes.map(row => row.policyBytes)), buildOutputPatched: Boolean(config), htmlLayout: config ? 'vercel-build-output' : 'legacy-next', routes };
+  if (config) {
+    Object.assign(report, adapterCounts(state));
+    console.log(`Vercel routes: ${report.adapterRouteCount}/${CSP_ROUTE_RULE_BUDGET}, ${report.prerenderHeaderCount} policies in initialHeaders, ${report.staticPolicyRuleCount} static HTML rules.`);
+  }
   await fs.writeFile(path.join(build, 'security-headers-report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(`Static CSP installed for ${documents.length} HTML routes (${report.htmlLayout}); largest policy ${report.maximumPolicyBytes} bytes.`);
   return report;

@@ -1,7 +1,7 @@
 # Browser policy and static-build integration
 
-Prepared 22 October 2026. This describes repository behavior. It is not evidence
-that the current public deployment has changed.
+Updated 15 December 2026. This describes the build in the repository.
+Hosted responses need a separate preview check.
 
 ## Why this approach preserves the existing site
 
@@ -50,17 +50,20 @@ PDFs can still be opened directly; embedding them in a frame is not enabled.
   gives the public route, with only root `index` mapped to `/`. Its `sourcePath`
   can name a dynamic parent such as `/papers/[slug]` and is not used as the child
   URL. Traced `.func` assets and RSC/JSON outputs are excluded.
-- Postbuild installs the policies in both the Next manifest and the adapter's
-  `.next/output/config.json`, which the Vercel builder consumes after the npm
-  build command completes. It also updates HTML prerender `initialHeaders`,
-  preserving their other metadata, so the cached fallback response carries the
-  same CSP. Generated adapter rules precede terminal routing handlers; the
-  original baseline CSP is removed from later rules to prevent it overwriting
-  the script hashes. Other headers, redirects and routing behavior are retained.
-- The global fallback and error routes include the known static error-page
-  hashes, covering missing URLs and the emitted 404/500 documents. `/500` is an
-  internal generated error document; a direct `/500` request can serve the site's
-  404, so its policy must permit both static error templates.
+- The Next manifest keeps its own local policies. The Vercel output uses
+  [initialHeaders](https://vercel.com/docs/build-output-api/primitives) for
+  each immutable HTML prerender. The only hash list allowed for a regular
+  page is the one computed from its own HTML. Each such response must match
+  zero CSP header routes. The catch-all keeps the other browser restrictions.
+- Static HTML uses anchored, escaped path alternatives. Paths can share a
+  rule only when the complete policies agree. Each static HTML path must
+  match exactly one policy. A separate rule in the adapter's hit phase
+  protects file resources. A collision with any HTML route fails the build.
+- The existing error handlers carry the policy for the error templates.
+  A missing path, even one ending in .json, must get the error policy.
+  Only error documents share their hashes because requesting a generated
+  error path such as `/500` can return the 404 template. No error policy
+  is installed as an adapter-wide default.
 - `vercel.json` explicitly selects `npm run build`. Do not replace this with a
   direct `next build`, skip npm lifecycle scripts, or deploy a stale `.next` tree.
 - `npm run verify:security` checks the generated policies without changing files.
@@ -80,13 +83,65 @@ for Hobby and Pro. Per-document hash policies and error coverage remain intact.
 Verification checks exact generated rule ordering, competing CSP rules, cached
 prerender response policies and changed HTML, rather than merely finding hashes
 somewhere in the route table. Its report is
-`.next/security-headers-report.json`. New runtime-generated HTML, ISR, third-party
+`.next/security-headers-report.json`. For an adapter build, compare these fields
+from the same run.
+
+| Field | Count |
+| --- | --- |
+| `adapterBaseRouteCount` | Rules supplied by the builder |
+| `perPageRouteCount` | Total under the former per-page scheme |
+| `groupedRouteCount` | Total if every document still used a rule, grouping identical policies only |
+| `adapterRouteCount` | Actual total in `.next/output/config.json` |
+| `prerenderHeaderCount` | Immutable HTML responses protected by their own metadata |
+| `staticPolicyRuleCount` | Exact rules for static HTML |
+| `headerRuleCount` | Separate local Next manifest count |
+
+For an accessible preview, run `node scripts/verify-security-headers.mjs https://<preview-host>`
+using the same revision's build inventory. The check expects direct access to the site.
+It rejects combined enforced policies and compares the script allowlist with
+each regular HTML response. Add `--same-build` after the base URL when serving
+the exact artifacts in the local build directory. This also requires the full
+error policy to match the verified manifest, including on missing .json paths.
+Load the homepage, a new reader, an older reader and a missing path
+in a browser to check script execution and navigation.
+
+New runtime-generated HTML, ISR, third-party
 resources, URL base paths or changes to hosting adapters require a reviewed
 policy change and another browser/HTTP verification pass.
 
-This integration intentionally uses generated framework routing artifacts.
-Compatibility is verified against the installed Next version recorded in the
-build report. Clean-install local builds using the official matching
+## Routing measurements for the 15 December 2026 fix
+
+The local build of `05ae93f` with the header fix used Next.js 16.4.5 and
+`@vercel/next@24.0.0`. On Windows the test harness used directory junctions
+for function symlinks and normalized relative fallback paths during export.
+The harness lives outside the project.
+
+The adapter supplied 76 entries. On the same 1,838 HTML documents the old
+generator produced a total of 1,915. Grouping identical policies saved only
+two entries because only the three error documents shared a policy.
+The final `.next/output/config.json` has **79 entries**. The three additions
+cover shared browser headers, static error documents and successful file
+requests. Existing error handlers keep their destinations. All 1,836
+immutable HTML prerenders use their own `initialHeaders`. The largest
+policy was 5,394 bytes. The separate Next manifest has 1,841 header rules,
+which are checked against the same 1,900 ceiling independently.
+
+The read-only verifier passed for all 1,838 HTML documents. A local HTTP
+model of the generated Vercel output passed 1,844 GET checks. Chrome
+received one enforced policy and reported zero CSP violations in 13 checks,
+including the homepage, the three new arithmetic readers, older readers,
+`/404`, `/500` and two missing paths. The model served local assets with
+external network access blocked and hosted analytics stubbed. A hosted
+Vercel preview still needs to confirm edge behavior.
+
+The inventory comparison retained all 1,882 Next paths, the existing
+redirects, every HTML body, 83 PDFs and 1,055 research data files.
+Both the sitemap and `graph.json` matched the original adapter output.
+
+## Adapter compatibility
+
+The build report records the installed Next version. The October 2026
+clean-install local builds using the official matching
 `@vercel/next@24.0.0` adapter completed all 599 static entries and installed
 policies for 581 served HTML documents. A preliminary 26.0.0 adapter build also
 passed. These are distinct from deployed Vercel responses.
@@ -140,7 +195,7 @@ script policy restrictions, route-regex escaping, repeated postbuild execution,
 stale-output detection, read-only verification, Vercel v3 static and prerender
 output without legacy HTML, override and dynamic-parent route mapping, missing
 fallbacks, error coverage, unsafe paths, header ordering and ISR rejection.
-See `CSP_FIX_REPORT.md` and `docs/csp-fix-20261022/` for this fix's build and
+See `CSP_FIX_REPORT.md` and `docs/csp-fix-20261022/` for the October build and
 served-response results. `SECURITY_VERIFICATION.md` also preserves the earlier
 website update's separate checks.
 

@@ -72,7 +72,7 @@ test('postbuild also protects generated Vercel Build Output API routes', async (
     for (const filename of ['index.html', 'notes/a.b.html', '_not-found.html']) {
       await fs.copyFile(path.join(root, '.next/server/app', filename), path.join(root, '.next/output/static', filename));
     }
-    await fs.writeFile(path.join(root, '.next/output/config.json'), JSON.stringify({ version: 3, overrides: { 'index.html': { path: '', contentType: 'text/html' }, 'notes/a.b.html': { path: 'notes/a.b', contentType: 'text/html' }, '_not-found.html': { path: '404', contentType: 'text/html' } }, routes: [{ src: '^/.*$', headers: { 'Content-Security-Policy': contentSecurityPolicy(), 'x-other': 'preserved' }, continue: true }, { handle: 'filesystem' }] }));
+    await fs.writeFile(path.join(root, '.next/output/config.json'), JSON.stringify({ version: 3, overrides: { 'index.html': { path: '', contentType: 'text/html' }, 'notes/a.b.html': { path: 'notes/a.b', contentType: 'text/html' }, '_not-found.html': { path: '404', contentType: 'text/html' } }, routes: [{ src: '^/.*$', headers: { 'Content-Security-Policy': contentSecurityPolicy(), 'x-other': 'preserved' }, continue: true }, { handle: 'filesystem' }, { handle: 'hit' }, { handle: 'error' }, { src: '/.*', dest: '/404', status: 404 }] }));
     const report = await installSecurityHeaders(root);
     assert.equal(report.buildOutputPatched, true);
     let config = JSON.parse(await fs.readFile(path.join(root, '.next/output/config.json'), 'utf8'));
@@ -80,7 +80,7 @@ test('postbuild also protects generated Vercel Build Output API routes', async (
     assert.equal(await verifyBuiltSecurityHeaders(root), 3);
     await installSecurityHeaders(root);
     config = JSON.parse(await fs.readFile(path.join(root, '.next/output/config.json'), 'utf8'));
-    assert.equal(config.routes.length, 6);
+    assert.equal(config.routes.length, 10);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
 
@@ -154,6 +154,7 @@ async function adapterFixture() {
     routes: [
       { src: '^/.*$', headers: { 'Content-Security-Policy': contentSecurityPolicy(), 'x-other': 'preserved' }, continue: true },
       { handle: 'filesystem' },
+      { handle: 'hit' },
       { handle: 'error' },
       { src: '/.*', dest: '/404', status: 404 },
     ],
@@ -161,9 +162,24 @@ async function adapterFixture() {
   return root;
 }
 
-function adapterPolicy(config, route) {
-  const matching = config.routes.filter(rule => rule.src && new RegExp(rule.src).test(route) && rule.headers?.[HEADER_MARKER]);
-  return matching.at(-1)?.headers['Content-Security-Policy'];
+function adapterPolicy(config, route, error = false) {
+  let phase;
+  const matching = [];
+  for (const rule of config.routes) {
+    if (rule.handle) phase = rule.handle;
+    if ((phase === 'error') !== error || !rule.src || !new RegExp(rule.src).test(route)) continue;
+    if (error && rule.status !== 404) continue;
+    for (const [name, value] of Object.entries(rule.headers ?? {})) {
+      if (name.toLowerCase() === 'content-security-policy') matching.push(value);
+    }
+  }
+  assert.ok(matching.length <= 1, 'Competing CSP rules for ' + route);
+  return matching[0];
+}
+
+async function cachedPolicy(root, name) {
+  const metadata = await jsonAt(root, '.next/output/functions/' + name + '.prerender-config.json');
+  return metadata.initialHeaders['Content-Security-Policy'];
 }
 
 test('adapter postbuild covers static and prerender fallbacks with legacy HTML directories absent', async () => {
@@ -175,8 +191,10 @@ test('adapter postbuild covers static and prerender fallbacks with legacy HTML d
     assert.equal(report.documentCount, 3);
     assert.equal(report.buildOutputPatched, true);
     const config = await jsonAt(root, '.next/output/config.json');
-    const homePolicy = adapterPolicy(config, '/');
-    const notePolicy = adapterPolicy(config, '/notes/a.b');
+    assert.equal(adapterPolicy(config, '/'), undefined);
+    const homePolicy = await cachedPolicy(root, 'index');
+    assert.equal(adapterPolicy(config, '/notes/a.b'), undefined);
+    const notePolicy = await cachedPolicy(root, 'notes/a.b');
     for (const hash of inlineScriptHashes(adapterHtml.home)) assert.ok(homePolicy?.includes(hash));
     for (const hash of inlineScriptHashes(adapterHtml.note)) assert.ok(notePolicy?.includes(hash));
     assert.ok(!adapterPolicy(config, '/notes/axb')?.includes(inlineScriptHashes(adapterHtml.note)[0]));
@@ -216,7 +234,7 @@ test('renamed adapter 404 template supplies fallback hashes for unknown routes a
   try {
     await installSecurityHeaders(root);
     const config = await jsonAt(root, '.next/output/config.json');
-    const unknown = adapterPolicy(config, '/not-an-existing-route');
+    const unknown = adapterPolicy(config, '/not-an-existing-route', true);
     const missing = adapterPolicy(config, '/404');
     for (const hash of inlineScriptHashes(adapterHtml.missing)) {
       assert.ok(unknown?.includes(hash));
@@ -237,8 +255,8 @@ test('adapter verification rejects fallback or exact-route CSP tampering and cha
         const config = await jsonAt(root, '.next/output/config.json');
         const generated = config.routes.filter(rule => rule.headers?.[HEADER_MARKER]);
         const target = change === 'fallback'
-          ? generated.find(rule => new RegExp(rule.src).test('/not-an-existing-route'))
-          : generated.find(rule => new RegExp(rule.src).test('/notes/a.b') && !new RegExp(rule.src).test('/not-an-existing-route'));
+          ? generated.find(rule => rule.status === 404)
+          : generated.find(rule => rule.caseSensitive && new RegExp(rule.src).test('/404'));
         assert.ok(target, `fixture has ${change} rule`);
         target.headers['Content-Security-Policy'] = contentSecurityPolicy();
         await writeJsonAt(root, '.next/output/config.json', config);
@@ -306,7 +324,7 @@ test('adapter output remains authoritative over stale legacy HTML and error temp
     const config = await jsonAt(root, '.next/output/config.json');
     const staleHash = inlineScriptHashes(stale)[0];
     assert.ok(!config.routes.some(rule => Object.values(rule.headers ?? {}).some(value => typeof value === 'string' && value.includes(staleHash))));
-    for (const hash of inlineScriptHashes(adapterHtml.home)) assert.ok(adapterPolicy(config, '/')?.includes(hash));
+    for (const hash of inlineScriptHashes(adapterHtml.home)) assert.ok((await cachedPolicy(root, 'index')).includes(hash));
     assert.equal(await verifyBuiltSecurityHeaders(root), 3);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
@@ -370,7 +388,7 @@ test('adapter routing budget failure leaves routing and cached-header inputs unc
   const root = await adapterFixture();
   try {
     const config = await jsonAt(root, '.next/output/config.json');
-    while (config.routes.length < CSP_ROUTE_RULE_BUDGET - 3) config.routes.push({ src: `^/fixture-${config.routes.length}$`, continue: true });
+    while (config.routes.length < CSP_ROUTE_RULE_BUDGET - 2) config.routes.push({ src: `^/fixture-${config.routes.length}$`, continue: true });
     await writeJsonAt(root, '.next/output/config.json', config);
     const paths = ['.next/routes-manifest.json', '.next/output/config.json', '.next/output/functions/index.prerender-config.json'];
     const before = await Promise.all(paths.map(relative => fs.readFile(path.join(root, relative), 'utf8')));
@@ -409,11 +427,11 @@ test('adapter rebuild rehashes previously generated cached CSP when immutable fa
     await installSecurityHeaders(root);
     const final = await jsonAt(root, '.next/output/config.json');
     const metadata = await jsonAt(root, relative);
-    for (const policy of [adapterPolicy(final, '/'), metadata.initialHeaders['Content-Security-Policy']]) {
-      assert.ok(policy.includes(newHash));
-      assert.ok(!policy.includes(oldHash));
-      assert.doesNotMatch(policy.split(';').find(value => value.trim().startsWith('script-src ')), /unsafe-/);
-    }
+    assert.equal(adapterPolicy(final, '/'), undefined);
+    const policy = metadata.initialHeaders['Content-Security-Policy'];
+    assert.ok(policy.includes(newHash));
+    assert.ok(!policy.includes(oldHash));
+    assert.doesNotMatch(policy.split(';').find(value => value.trim().startsWith('script-src ')), /unsafe-/);
     assert.equal(await verifyBuiltSecurityHeaders(root), 3);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
@@ -443,7 +461,7 @@ test('adapter accepts the exact reviewed budget and verifies above the former 95
   const root = await adapterFixture();
   try {
     const config = await jsonAt(root, '.next/output/config.json');
-    while (config.routes.length < CSP_ROUTE_RULE_BUDGET - 4) config.routes.push({ src: `^/fixture-${config.routes.length}$`, continue: true });
+    while (config.routes.length < CSP_ROUTE_RULE_BUDGET - 3) config.routes.push({ src: `^/fixture-${config.routes.length}$`, continue: true });
     await writeJsonAt(root, '.next/output/config.json', config);
     const report = await installSecurityHeaders(root);
     assert.equal(report.adapterRouteCount, CSP_ROUTE_RULE_BUDGET);
@@ -452,5 +470,62 @@ test('adapter accepts the exact reviewed budget and verifies above the former 95
     finalConfig.routes.push({ src: '^/overflow$', continue: true });
     await writeJsonAt(root, '.next/output/config.json', finalConfig);
     await assert.rejects(verifyBuiltSecurityHeaders(root), /Vercel CSP routing budget/);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('equal static policies group only exact paths and immutable prerenders use zero CSP rules', async () => {
+  const root = await adapterFixture();
+  try {
+    for (const slug of ['one.a', 'two+', 'third']) {
+      await fs.writeFile(path.join(root, '.next/output/static', slug + '.html'), slug === 'third' ? adapterHtml.note : adapterHtml.home);
+    }
+    const report = await installSecurityHeaders(root);
+    assert.equal(report.perPageRouteCount - report.groupedRouteCount, 3);
+    assert.equal(report.staticPolicyRuleCount, 3); // error, two identical documents, one distinct
+    assert.equal(report.prerenderHeaderCount, 2);
+    const config = await jsonAt(root, '.next/output/config.json');
+    for (const route of ['/one.a', '/one.a/', '/two+']) {
+      assert.equal(adapterPolicy(config, route), contentSecurityPolicy(inlineScriptHashes(adapterHtml.home)));
+    }
+    assert.equal(adapterPolicy(config, '/third'), contentSecurityPolicy(inlineScriptHashes(adapterHtml.note)));
+    for (const route of ['/oneXa', '/two', '/one.a/b', '/', '/notes/a.b', '/notes/a.b/']) {
+      assert.equal(adapterPolicy(config, route), undefined);
+    }
+    for (const path of ['/graph.json', '/_next/static/media/KaTeX.ttf', '/_next/static/media/KaTeX.woff2', '/paper.pdf']) {
+      assert.equal(adapterPolicy(config, path), contentSecurityPolicy());
+    }
+    assert.equal(adapterPolicy(config, '/missing.json', true), contentSecurityPolicy(inlineScriptHashes(adapterHtml.missing)));
+    assert.equal(await verifyBuiltSecurityHeaders(root), 6);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('rejects conflicting resource rules, duplicate cached CSP and missing 404 handler before writing', async () => {
+  for (const issue of ['collision', 'duplicate', 'missing']) {
+    const root = await adapterFixture();
+    try {
+      const config = await jsonAt(root, '.next/output/config.json');
+      if (issue === 'collision') await writePrerender(root, 'report.json', adapterHtml.note);
+      if (issue === 'duplicate') await writePrerender(root, 'index', adapterHtml.home, {
+        initialHeaders: { 'Content-Security-Policy': contentSecurityPolicy(), 'content-security-policy': contentSecurityPolicy() },
+      });
+      if (issue === 'missing') config.routes.pop();
+      await writeJsonAt(root, '.next/output/config.json', config);
+      await assert.rejects(installSecurityHeaders(root), /CSP/);
+      assert.deepEqual(await jsonAt(root, '.next/output/config.json'), config);
+    } finally { await fs.rm(root, { recursive: true, force: true }); }
+  }
+});
+
+test('many different immutable pages need only the shared headers, static error rule and resource rule', async () => {
+  const root = await adapterFixture();
+  try {
+    for (let i = 0; i < 32; i++) await writePrerender(root, 'reader/' + i, '<script>show(' + i + ')</script>');
+    const config = await jsonAt(root, '.next/output/config.json');
+    const report = await installSecurityHeaders(root);
+    assert.equal(report.adapterRouteCount, config.routes.length + 3);
+    for (let i = 0; i < 32; i++) {
+      assert.equal(await cachedPolicy(root, 'reader/' + i), contentSecurityPolicy(inlineScriptHashes('<script>show(' + i + ')</script>')));
+    }
+    assert.equal(await verifyBuiltSecurityHeaders(root), 35);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
