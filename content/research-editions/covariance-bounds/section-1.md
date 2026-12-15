@@ -1,0 +1,18 @@
+Two models can agree on every equilibrium measurement and disagree about what happens next. The disagreement comes from the coordinates that were discarded. A weighted average over time puts the two predictions in a definite order.
+Suppose we record the positions of just the first few particles in a chain at thermal equilibrium. A model of those particles alone can reproduce their joint distribution and still predict the wrong relaxation time. Forces transmitted through the rest of the chain introduce memory. How much can we learn about correlations from a model that omits it?
+Let $\xi_t$ denote the observed coordinates of a stationary linear Langevin system in finite dimensions with symmetric positive definite drift matrix. Write
+$R(\tau)=\mathbb E[\xi_t\xi_{t+\tau}^*],\qquad
+ \widehat R(s)=\int_0^\infty e^{-s\tau}R(\tau)\,d\tau .$
+For this centered process and any vector $v$, $v^*\widehat R(s)v$ measures the integrated autocovariance of $v^*\xi_t$ with lags weighted on the time scale $1/s$.
+We study two reduced equations introduced by Hudson and Li [1]. Both reproduce $R(0)$. The first also matches the initial slope $R'(0)$, whereas the second matches the integral $\widehat R(0)$. Our first result is that the two models bound the exact transform at every intermediate scale. Denoting their autocovariances by $R_1$ and $R_2$, we have
+$\widehat R_1(s)\preceq\widehat R(s)\preceq\widehat R_2(s)
+ \qquad (s>0).$(1.1)
+Here $P\preceq Q$ means that $Q-P$ is positive semidefinite. Retaining more coordinates in the models while measuring the same observables raises the lower bound and lowers the upper bound, both weakly (Theorem 3.1).
+The bracket is sharp. At each fixed $s>0$, every matrix in the interval (1.1) is a limit of exact transforms of finite systems with these same two reduced equations (Theorem 4.1).
+The approximating system may depend on $s$. For a single system the same hidden dynamics must account for the transform at every $s$.
+Additional information about the memory narrows the range of possible transforms. Write the transform of the memory kernel near zero as $\sum_{j\geq0}(-s)^j H_j$. The two models determine $H_0$. Given the first $2k$ coefficients from a finite system, the least number of hidden coordinates required to match them and the equilibrium covariance is
+$\rank [H_{i+j}]_{i,j=0}^{k-1}.$
+The minimal realization is unique up to an orthogonal change of hidden coordinates. It attains the least compatible transform simultaneously for all $s>0$. As more moments are prescribed, these lower bounds increase monotonically and eventually recover the exact transform (Theorem 4.2).
+The distinction between averaging and choosing a single lag is essential. At a fixed lag even the sign of the error can depend on the direction of observation. Section 5 identifies the subspaces that govern this sign near zero. Sections 6 and 7 give decaying error estimates and pointwise refinement results for chains. For a scalar observation the closer approximation changes exactly once when two rates are observed. With three or more rates it can change up to three times, and this bound is sharp (Section 8).
+Related work
+Hudson and Li [1] also asked how progressive coarse-graining affects the error. Google DeepMind's Formal Papers entry [2] gives counterexamples to their pointwise comparisons and identifies valid special cases. Appendix A records the precise correspondence. Our arguments use the distinction between spectral and operator Jensen inequalities [3, 4]. The transform comparisons are related to block quadrature bounds for resolvents [5], and the hidden realizations use Krylov reduction of Langevin memory [6] and the classical relation between moment rank and state dimension [7].

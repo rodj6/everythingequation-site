@@ -1,0 +1,1878 @@
+{
+  "covariance-bounds:theorem:3.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 3
+    },
+    "hypotheses": [
+      "Use the equilibrium projection of the reversible overdamped linear system in §2.",
+      "Take nested orthonormal observations Y = XΦ with XX* = I and compare at the same positive Laplace parameter s."
+    ],
+    "conclusion": "The first model gives a lower bound and the second an upper bound in Löwner order. Refinement tightens both. Equality with either transform at any positive s characterises zero coupling α.",
+    "techniques": [
+      "Schur complement",
+      "Order reversal under inversion",
+      "Variational comparison of nested subspaces"
+    ],
+    "proofOutline": "Compare the resolvents using the two positive differences in (3.3). Restrict the quadratic maximum to nested lifted subspaces for the final inequality.",
+    "limitations": [
+      "At s = 0 the second model is exact even with coupling.",
+      "Transform order need not hold at a specified time lag."
+    ],
+    "problem": "Which restricted drift classes guarantee the same order after Laplace inversion?"
+  },
+  "covariance-bounds:theorem:4.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4.2",
+      "page": 5
+    },
+    "hypotheses": [
+      "Fix B and the moments Hⱼ = Z* Tʲ Z through j = 2k − 1 for an integer k ≥ 1.",
+      "Assume a finite completion exists in the positive hidden dynamics of §4."
+    ],
+    "conclusion": "The least hidden dimension is the rank of the k by k block Hankel matrix. The minimal completion is unique up to orthogonal coordinates. Its covariance transform is least for every s > 0 and increases to exactness upon Krylov stabilisation.",
+    "techniques": [
+      "Gram factorisation",
+      "Krylov compression",
+      "Variational principle"
+    ],
+    "proofOutline": "Factor the Hankel matrix as the Gram matrix of Z, TZ, …, Tᵏ⁻¹Z. Preserve the last moment by inserting T in the inner product. Nested trial spaces give monotone bounds.",
+    "limitations": [
+      "Matching a finite target need not determine the entire covariance function.",
+      "Minimality is relative to the stated completion class."
+    ],
+    "logic": {
+      "requires": [
+        "langevin:finite-positive-moment-realisation"
+      ],
+      "provides": [
+        "langevin:krylov-minimal-compression"
+      ]
+    },
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A positive finite hidden operator T and its coupling Z, with observed drift B fixed",
+      "readout": "Hⱼ = Z* Tʲ Z for 0 ≤ j < 2k",
+      "target": "A completion of least hidden dimension matching the prescribed moments",
+      "fibres": "All admissible (T,Z) pairs with identical observed moments",
+      "preserved": "The truncated block Hankel matrix and its one-step shift",
+      "lost": "Orthogonal basis choices, inaccessible directions and potentially higher moments",
+      "obstruction": "Nonminimal completions can have distinct positive-lag responses",
+      "completion": "Factor the block Hankel matrix and use the shift to obtain a positive compressed operator",
+      "cost": "rank [Hᵢ₊ⱼ] for 0 ≤ i,j < k",
+      "stability": "Corollary 4.3 bounds transform error under a positive spectral bracket"
+    }
+  },
+  "covariance-bounds:corollary:4.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4.2",
+      "page": 6
+    },
+    "hypotheses": [
+      "Use the minimal moment compression of Theorem 4.2.",
+      "Take s > 0 and bounds 0 < ℓI ⪯ T ⪯ uI."
+    ],
+    "conclusion": "The positive remainder M − Mₖ is at most ρ²ᵏ M, with ρ = s(u − ℓ)/(2 + s(u + ℓ)). The covariance transform satisfies the corresponding operator norm estimate in the corollary.",
+    "techniques": [
+      "Polynomial approximation",
+      "Completing the square",
+      "Spectral diagonalisation"
+    ],
+    "proofOutline": "Approximate the variational maximiser by a polynomial in T of degree below k. Bound the residual in the energy norm before transferring to the inverse matrices.",
+    "limitations": [
+      "The estimate uses spectral bounds on T and concerns the Laplace domain."
+    ],
+    "logic": {
+      "requires": [
+        "langevin:krylov-minimal-compression",
+        "langevin:hidden-positive-spectral-bracket",
+        "langevin:positive-laplace-parameter"
+      ],
+      "provides": [
+        "langevin:geometric-transform-remainder"
+      ]
+    }
+  },
+  "envariance:theorem:2.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 2
+    },
+    "hypotheses": [
+      "Use a pure probe on at least two separable Hilbert spaces and independent local baths.",
+      "Each local channel is completely positive and trace preserving with normal adjoint."
+    ],
+    "conclusion": "Perfect probe return is equivalent to local unitary action on each occupied marginal support, with the tensor product preserving the probe up to one phase. Every local dilation factors there with one fixed bath vector.",
+    "techniques": [
+      "Stinespring dilation",
+      "Purity of marginal states",
+      "Operator norm multiplicativity"
+    ],
+    "proofOutline": "A pure returned vector factors from the baths. Comparing system–bath marginal norms forces each bath marginal to be pure. Equality of supports then gives surjectivity on the occupied support.",
+    "limitations": [
+      "Inputs outside the occupied supports can enter them. Perfect return alone does not imply a direct sum on the full space."
+    ]
+  },
+  "envariance:lemma:3.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 4
+    },
+    "hypotheses": [
+      "Fix an isometry V from the finite support S into the system and bath.",
+      "Use Bx = x ⊗ e for a unit bath vector e and d = ‖I − B*VV*B‖."
+    ],
+    "conclusion": "A unitary U on S approximates the reduced channel within √d in half diamond distance. The bound improves to d on an invariant support.",
+    "techniques": [
+      "Polar decomposition",
+      "Purification",
+      "Trace-distance contraction"
+    ],
+    "proofOutline": "Extend the polar factor of B*V to a unitary. Bound the dilation overlap on purified inputs. On invariant supports isolate the positive Kraus part and the remaining positive output.",
+    "limitations": [
+      "The linear estimate uses invariance of S."
+    ],
+    "logic": {
+      "requires": [
+        "envariance:finite-support-isometry-and-bath-vector"
+      ],
+      "provides": [
+        "envariance:angle-to-channel-estimate"
+      ]
+    }
+  },
+  "envariance:lemma:3.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 4
+    },
+    "hypotheses": [
+      "Use the finite marginal support of rank r ≥ 2, smallest weight p and largest weight λ.",
+      "The return F is greater than 1 − p."
+    ],
+    "conclusion": "A bath vector can be chosen with d ≤ (1 − F)/p and with the sharper one-variable overlap envelope in (3.2).",
+    "techniques": [
+      "Variational bound",
+      "Schmidt decomposition"
+    ],
+    "proofOutline": "Choose a bath direction for the dilation and bound the largest angle using the extremal marginal weights. Retain the envelope as well as the coarse angle bound.",
+    "limitations": [
+      "The argument excludes rank one, which admits a separate ray calculation."
+    ],
+    "logic": {
+      "requires": [
+        "envariance:rank-two-or-higher-return-above-1-minus-p"
+      ],
+      "provides": [
+        "envariance:finite-support-isometry-and-bath-vector",
+        "envariance:return-angle-envelope"
+      ]
+    }
+  },
+  "envariance:theorem:3.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 4
+    },
+    "hypotheses": [
+      "Let p be the least occupied eigenvalue on the finite marginal support S.",
+      "Require Fψ ≥ 1 − ε and 0 ≤ ε ≤ p/2."
+    ],
+    "conclusion": "With h = 1 − (1 − (1 − √(1 − ε))/p)², the support error is at most h for invariant S and √h in general. For rank one the invariant error vanishes.",
+    "techniques": [
+      "Polar decomposition",
+      "Scalar envelope optimisation",
+      "Sharpness witnesses"
+    ],
+    "proofOutline": "For rank at least two maximise the envelope of Lemma 3.3 at its endpoint and use Lemma 3.2. Handle the rank-one ray separately. A leakage rotation and a two-Kraus example attain the respective bounds.",
+    "limitations": [
+      "General sharpness uses a nonzero orthogonal complement. Invariant sharpness uses rank at least two."
+    ],
+    "logic": {
+      "requires": [
+        "envariance:angle-to-channel-estimate",
+        "envariance:return-angle-envelope",
+        "envariance:small-error-at-most-half-minimum-weight"
+      ],
+      "provides": [
+        "envariance:sharp-rank-two-or-higher-estimate"
+      ]
+    }
+  },
+  "envariance:corollary:4.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 8
+    },
+    "hypotheses": [
+      "Dimension n ≥ 2, pure probes of marginal rank at most r < n and a partner of dimension at least r."
+    ],
+    "conclusion": "The exact minimum is ⌈n/r⌉ probes for perfect certification and ⌊n/r⌋ + 1 probes for linear error control.",
+    "techniques": [
+      "Dimension count",
+      "Support spanning"
+    ],
+    "proofOutline": "Apply the three stability regimes to spanning supports. The exact multiple case distinguishes spanning from the stronger requirement for linear certification.",
+    "limitations": [
+      "At r = n a single full-rank probe suffices for either task."
+    ]
+  },
+  "bistochastic-dilations:theorem:2.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 3
+    },
+    "hypotheses": [
+      "Fix the initial preparation for each visible input, the block partition and the target Markov law.",
+      "Use passive readings, b = D − n and b* = maxᵢ(dᵢ − 1)."
+    ],
+    "conclusion": "A first mismatch at length r has a detecting schedule with ℓ intermediate readings satisfying r + ℓ ≤ b + 1 and ℓ ≤ b − b*. For one-time laws, b + 1 powers suffice.",
+    "techniques": [
+      "Invariant subspaces",
+      "Dimension counting"
+    ],
+    "proofOutline": "Track directions invisible to the block sums and bound the growth needed to delay detection until a later reading.",
+    "limitations": [
+      "The upper bounds need only column stochasticity. They price neither random transitions nor numerical precision."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A partitioned finite stochastic realisation with preparation for each visible input",
+      "readout": "Joint distributions for schedules with r + ℓ ≤ b + 1 and ℓ ≤ b − b*",
+      "target": "Agreement with the prescribed visible Markov history laws at all lengths",
+      "fibres": "Realizations with the same laws on the tested schedules and common size data",
+      "preserved": "Whether every history agrees with the specified target",
+      "lost": "Hidden labels and transitions invisible to these tests",
+      "obstruction": "One-time laws need not identify histories",
+      "completion": "Test the allowed intermediate observations in addition to the ending symbol",
+      "cost": "At most min(⌊b/2⌋, b − b*) intermediate readings"
+    }
+  },
+  "bistochastic-dilations:theorem:3.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 5
+    },
+    "hypotheses": [
+      "Take n ≥ 2 visible symbols and a finite transition horizon h with no reset.",
+      "Let c(0) consist of ones and round Tc(t) upwards coordinatewise with floor one to get c(t+1)."
+    ],
+    "conclusion": "There is a pure history realisation with dᵢ = cᵢ(h). Worst-case total size n + (n − 1)h and product environment size 1 + (n − 1)h are sharp for histories and powers.",
+    "techniques": [
+      "Integer rounding",
+      "Finite dilation"
+    ],
+    "proofOutline": "Allocate enough hidden states for the rounded incoming masses at each horizon and complete the transition matrix to a bistochastic one.",
+    "limitations": [
+      "The worst-case formulas need not equal the minimum for a specified T. Finite-horizon feasibility alone does not imply a fixed finite device works forever."
+    ]
+  },
+  "bistochastic-dilations:theorem:4.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 6
+    },
+    "hypotheses": [
+      "Use a finite target chain T and a finite bistochastic realisation with the fixed partition.",
+      "Let K sum the primitive positive stationary integers over the closed classes, with K infinite if a transient state or an irrational stationary weight prevents the construction."
+    ],
+    "conclusion": "A strictly positive rational stationary law characterises finite feasibility for pure powers, arbitrary-preparation pairs and arbitrary-preparation histories. Each has total minimum K and product minimum maxᵢ,ᶜ kᵢᶜ when finite.",
+    "techniques": [
+      "Stationary frequencies",
+      "Rational splitting"
+    ],
+    "proofOutline": "Compare class frequencies with the rational block frequencies of uniform finite components. Split each rational stationary mass into equal hidden shares for the converse.",
+    "limitations": [
+      "Matching powers with mixed preparation needs only absence of transients."
+    ]
+  },
+  "outcome-counts:theorem:1.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "1",
+      "page": 1
+    },
+    "hypotheses": [
+      "Choose N ≥ 4, rank r = N − 1, dimension d = 2N − 3 and m⋆ = N(N − 1)/2.",
+      "Use the smooth constant-rank two-parameter family constructed in §3 at the origin, with Q positive definite."
+    ],
+    "conclusion": "Every optimal POVM splits, relabels or adds null effects to the specified m⋆-outcome measurement. For m < m⋆ the trace loss is at least (m⋆ − m)/(24(N − 1)N⁶). The least projective implementation dimension is m⋆. Other models with the same d,r realise every minimum from d to m⋆.",
+    "techniques": [
+      "Positive block decomposition",
+      "Incidence constraints",
+      "Lagrange interpolation"
+    ],
+    "proofOutline": "Product columns of the Gram representation select a single graph edge. Completeness fixes each edge weight. For a suboptimal measurement, interpolation bounds the norm lost on deleting all but two rows at each outcome.",
+    "limitations": [
+      "This is an existence result for a constructed family. The lower bound allows unrestricted effect ranks."
+    ]
+  },
+  "outcome-counts:theorem:2.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2.2",
+      "page": 3
+    },
+    "hypotheses": [
+      "Let G be the active-space Gram matrix of (2.1) for a differentiable model at the chosen parameter.",
+      "Use m ≥ 1 outcomes and assign zero information at the point to zero-probability outcomes."
+    ],
+    "conclusion": "Exact attainment requires and suffices for G to have a regular decomposition (2.4) with at most m terms. Zero infimal loss allows singular terms. The rank-one projective criterion uses least rank-one length at most d.",
+    "techniques": [
+      "Least squares",
+      "Positive block decomposition",
+      "Compactness"
+    ],
+    "proofOutline": "Use the score residual identity (2.2) to translate equality into regular product columns. Closedness and approximation handle the infimal problem.",
+    "limitations": [
+      "A zero infimum alone does not assert attainment."
+    ]
+  },
+  "paths-records:theorem:2.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 3
+    },
+    "hypotheses": [
+      "Take n ≥ 2 symmetric one-dimensional Dirichlet traps with smooth real even potentials, positive widths and masses.",
+      "Use the two product levels in (2.1), positive normalised amplitudes a,b, quantum equilibrium and the undisturbed guidance law."
+    ],
+    "conclusion": "Almost every path is periodic with period 2π/Ω, possibly smaller. The sign law mixes frozen fair signs of mass 1 − A with a single moving sign of mass A. Its index has probabilities wᵢ = Δᵢ/Ω and its cosine threshold is uniform on [−1,1].",
+    "techniques": [
+      "Equivariance",
+      "Symmetry",
+      "Crossing analysis"
+    ],
+    "proofOutline": "Control crossings on the first half period and exploit time reversal. Conditional on which particle crosses, the crossing distribution yields the uniform cosine threshold.",
+    "limitations": [
+      "The sign process describes undisturbed paths. A record needs a specified measurement protocol."
+    ],
+    "logic": {
+      "requires": [
+        "traps:two-level-equilibrium-model"
+      ],
+      "provides": [
+        "traps:sign-history-mixture"
+      ]
+    }
+  },
+  "paths-records:theorem:3.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 5
+    },
+    "hypotheses": [
+      "Use the model of §2 and take one time per particle.",
+      "Compare the undisturbed signs with local position projectors acting on distinct factors."
+    ],
+    "conclusion": "Both laws are uniform plus a parity term. Its coefficient is −A Σᵢwᵢ cos(Ωtᵢ) for paths and −A cos(ΣᵢΔᵢtᵢ) for records. Their total variation distance is half the absolute difference of those coefficients.",
+    "techniques": [
+      "Binary indicator expansion",
+      "Parity symmetry",
+      "Compression to two levels"
+    ],
+    "proofOutline": "Apply the sign-history mixture to paths. For records, compress the sign operator on each factor. Every proper nonempty product has zero mean, leaving only parity.",
+    "limitations": [
+      "No particle is measured twice."
+    ],
+    "logic": {
+      "requires": [
+        "traps:sign-history-mixture",
+        "traps:distinct-factor-local-projectors"
+      ],
+      "provides": [
+        "traps:parity-distance-formula"
+      ]
+    }
+  },
+  "paths-records:theorem:3.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 5
+    },
+    "hypotheses": [
+      "Take the supremum over nonnegative schedules for the path and record laws of Theorem 3.1.",
+      "For rational weights take the least common denominator N."
+    ],
+    "conclusion": "The maximum is A for even N and A cos(π/(2N)) for odd N. If any weight is irrational the supremum is A, attained precisely when an integer combination of the weights is 1/2 modulo 1.",
+    "techniques": [
+      "Trigonometric optimisation",
+      "Bézout identity",
+      "Density of irrational rotations"
+    ],
+    "proofOutline": "Repeat rationally weighted times with their integer multiplicities and optimise the difference of cosines. Restore the repetitions by a congruence. Use density for the irrational supremum.",
+    "limitations": [
+      "A supremum of A does not guarantee a schedule attaining A."
+    ],
+    "logic": {
+      "requires": [
+        "traps:parity-distance-formula",
+        "traps:all-nonnegative-schedules"
+      ],
+      "provides": [
+        "traps:sharp-parity-supremum"
+      ]
+    }
+  },
+  "quintic:proposition:2.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 2
+    },
+    "hypotheses": [
+      "B is the smooth projective model of y² = 1 + x²(x − 3)(x − 1)(x − 4) over ℚ. Write J = Jac(B) and k = ℚ(α) for a root α of the quintic."
+    ],
+    "conclusion": "The field k is totally real with ring ℤ[α], discriminant 36497 and class number one. The splitting group is S₅. The prime 2 is inert.",
+    "techniques": [
+      "Minkowski bound",
+      "Inertia",
+      "Frobenius cycle type"
+    ],
+    "proofOutline": "Check irreducibility modulo 2, isolate the five real roots and use the prime discriminant. The only prime ideal below the Minkowski bound is principal. Inertia gives a transposition and Frobenius gives a 5-cycle.",
+    "limitations": [
+      "The explicit arithmetic checks use this particular defining polynomial."
+    ],
+    "logic": {
+      "requires": [
+        "quintic:specified-polynomial"
+      ],
+      "provides": [
+        "quintic:class-one-integral-power-basis",
+        "quintic:two-inert"
+      ]
+    }
+  },
+  "quintic:proposition:2.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 2
+    },
+    "hypotheses": [
+      "B is the smooth projective model of y² = 1 + x²(x − 3)(x − 1)(x − 4) over ℚ. Write J = Jac(B) and k = ℚ(α) for a root α of the quintic.",
+      "Use the odd-degree Kummer map based at infinity."
+    ],
+    "conclusion": "The image has representatives among norm-one units. The four units e₁ through e₄ displayed in the proposition form a basis of the norm-one unit squareclasses.",
+    "techniques": [
+      "Explicit two-descent",
+      "Even valuations",
+      "Quadratic characters"
+    ],
+    "proofOutline": "Show that the fractional ideal is a square and use class number one. Dirichlet gives dimension four. The four character rows certify independence.",
+    "limitations": [
+      "A four-dimensional ambient squareclass space alone is not a rank computation."
+    ],
+    "logic": {
+      "requires": [
+        "quintic:class-one-integral-power-basis",
+        "quintic:kummer-descent-map"
+      ],
+      "provides": [
+        "quintic:unit-mask-basis"
+      ]
+    }
+  },
+  "quintic:proposition:2.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 3
+    },
+    "hypotheses": [
+      "B is the smooth projective model of y² = 1 + x²(x − 3)(x − 1)(x − 4) over ℚ. Write J = Jac(B) and k = ℚ(α) for a root α of the quintic.",
+      "Index unit classes by the masks of Proposition 2.2 and localise at 2."
+    ],
+    "conclusion": "Only masks 0 through 7 survive for the global Kummer image. The residue of a finite abscissa and the parity of its denominator impose the further restrictions tabulated in the proposition.",
+    "techniques": [
+      "Localisation",
+      "Hensel lifting",
+      "Finite squareclass enumeration"
+    ],
+    "proofOutline": "Reduce units modulo squares in the integer ring modulo 8. Compare the global basis with the local Kummer image in the unramified quintic extension.",
+    "limitations": [
+      "A locally admissible mask need not contain a rational point of B."
+    ],
+    "logic": {
+      "requires": [
+        "quintic:unit-mask-basis",
+        "quintic:two-inert"
+      ],
+      "provides": [
+        "quintic:local-mask-restriction"
+      ]
+    }
+  },
+  "quintic:corollary:2.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 4
+    },
+    "hypotheses": [
+      "B is the smooth projective model of y² = 1 + x²(x − 3)(x − 1)(x − 4) over ℚ. Write J = Jac(B) and k = ℚ(α) for a root α of the quintic.",
+      "Use the independent Kummer classes from (0,1), (1,1), (3,1), the local restriction of Proposition 2.3 and absence of rational 2-torsion."
+    ],
+    "conclusion": "The Mordell–Weil rank of J(ℚ) is exactly three.",
+    "techniques": [
+      "Mordell–Weil theorem",
+      "Kummer map",
+      "Dimension bounds"
+    ],
+    "proofOutline": "Propositions 2.2 and 2.3 give dimension at most three modulo 2. The three points realise independent basis elements and give the matching lower bound.",
+    "limitations": [
+      "The rank result does not enumerate all rational points."
+    ],
+    "logic": {
+      "requires": [
+        "quintic:unit-mask-basis",
+        "quintic:local-mask-restriction",
+        "quintic:no-rational-two-torsion",
+        "quintic:three-realised-independent-classes"
+      ],
+      "provides": [
+        "quintic:rank-three"
+      ]
+    }
+  },
+  "quintic:theorem:1.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "1",
+      "page": 1
+    },
+    "hypotheses": [
+      "B is the smooth projective model of y² = 1 + x²(x − 3)(x − 1)(x − 4) over ℚ. Write J = Jac(B) and k = ℚ(α) for a root α of the quintic."
+    ],
+    "conclusion": "The Jacobian has rank three. The 17 rational points consist of infinity and both signs at each of the eight abscissas 0, 1, 2, 3, 4, 1/4, 4/9 and 7/9. The maximal finite logarithmic x-height is log 9.",
+    "techniques": [
+      "Two-cover descent",
+      "Elliptic Chabauty",
+      "Local arithmetic"
+    ],
+    "proofOutline": "Obtain rank by Kummer descent. Separate the realised classes and exclude further points using the specialised arithmetic arguments in the paper and its certificates.",
+    "limitations": [
+      "The bound concerns rational x-coordinates of this curve."
+    ],
+    "logic": {
+      "requires": [
+        "quintic:rank-three",
+        "quintic:all-descended-classes-exhausted",
+        "quintic:listed-points-check"
+      ],
+      "provides": [
+        "quintic:rank-and-full-point-list"
+      ]
+    }
+  },
+  "unsharpness:lemma:2.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 3
+    },
+    "hypotheses": [
+      "Use the white-noise visibility path and either of the two scores in §2, with g, b, x and qᵢ as defined there."
+    ],
+    "conclusion": "Monotonicity over the full path is equivalent to D = 2x − (1 + Σᵢqᵢ)/n ≥ 0. If D is negative the reversal interval is g/(b − g) < λ < 1.",
+    "techniques": [
+      "Quadratic optimisation",
+      "Spectral shift"
+    ],
+    "proofOutline": "Expand the score on the noisy measurement. The reversal is a quadratic in visibility, so its sign and vertex determine the interval and maximum.",
+    "limitations": [
+      "The visibility parameter decreases as white noise increases."
+    ],
+    "logic": {
+      "requires": [
+        "white-noise:finite-povm-and-score"
+      ],
+      "provides": [
+        "white-noise:quadratic-reversal"
+      ]
+    }
+  },
+  "unsharpness:theorem:4.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 5
+    },
+    "hypotheses": [
+      "Use the averaged score in dimension d, a visibility λ between 0 and 1 and all finite outcome counts n."
+    ],
+    "conclusion": "The supremum of n times the reversal is (1 − λ)/(4(1 + λ)) times the squared positive part of (√d − 1)λ − 2. The averaged score is monotone for every finite measurement precisely for d ≤ 9.",
+    "techniques": [
+      "Scalar minimisation",
+      "Norm and trace comparison"
+    ],
+    "proofOutline": "Scale effects by n and compare their mean and maximum eigenvalues. Minimise over the admissible range before taking the extremum over counts.",
+    "limitations": [
+      "The expression is a supremum over outcome counts. It is specific to the averaged score."
+    ],
+    "logic": {
+      "requires": [
+        "white-noise:quadratic-reversal",
+        "white-noise:averaged-score-all-counts"
+      ],
+      "provides": [
+        "white-noise:averaged-dimension-threshold"
+      ]
+    }
+  },
+  "unsharpness:theorem:7.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7",
+      "page": 10
+    },
+    "hypotheses": [
+      "For every input state retain the named probabilities and the coincidence values C₁ through Cₘ on fresh systems.",
+      "There are m unnamed effects in an n-outcome POVM."
+    ],
+    "conclusion": "These data recover all effects up to one permutation of the unnamed labels. For d ≥ 2, n ≥ 4 and 2 ≤ m ≤ n, order m is necessary even to decide monotonicity of the worst-input score under the allowed comparisons.",
+    "techniques": [
+      "Newton identities",
+      "Polynomial interpolation",
+      "Unique factorisation"
+    ],
+    "proofOutline": "Build the monic root polynomial from the power sums. Its coefficients extend from physical probes as polynomials. Unique monic factorisation identifies the affine forms under one common permutation.",
+    "limitations": [
+      "The lower bound allows the stated comparison protocols. It makes no general claim about additional coherent controls."
+    ],
+    "problem": "For a restricted probe set, which sampling designs determine all coefficient polynomials with controlled conditioning?",
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Labelled n-outcome POVM",
+      "readout": "Named probabilities and C₁ through Cₘ for every input state",
+      "target": "Effects up to a common permutation of the m unnamed outcomes",
+      "fibres": "Permutations fixing every named label",
+      "preserved": "The factor polynomial in affine probe coordinates",
+      "lost": "Names of the unnamed outcomes and all post-measurement updates",
+      "obstruction": "At lower order distinct measurements can have opposite score monotonicity",
+      "completion": "Obtain order-m fresh-preparation coincidences and recover the affine forms by polynomial factorisation",
+      "cost": "Order m is necessary for the stated worst-input decision for d ≥ 2, n ≥ 4, 2 ≤ m ≤ n",
+      "stability": "Theorem 7.2 gives a Hölder bound with exponent 1/m"
+    }
+  },
+  "unsharpness:theorem:7.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7.1",
+      "page": 11
+    },
+    "hypotheses": [
+      "Let 1 ≤ m ≤ n and use the uniform discrepancy ε of the named probabilities and moments up to order m over all input states.",
+      "Match effects in operator norm by permutations fixing all named labels."
+    ],
+    "conclusion": "The combined discrepancy of matched measurements, X and the two scores is at most K_{d,n} ε^(1/m). For d ≥ 2, n ≥ 4 and m ≥ 2 the exponent cannot improve even for either scalar score.",
+    "techniques": [
+      "Newton recursion",
+      "Root perturbation",
+      "Permutation matching"
+    ],
+    "proofOutline": "Bound every polynomial coefficient using the power sums. Control movement of the roots with multiplicity, then pass from probe-dependent matchings to a common relabelling.",
+    "limitations": [
+      "The bound uses uniform data over probes. It does not give this stability from a single state."
+    ]
+  },
+  "spherical-brst:theorem:2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 5
+    },
+    "hypotheses": [
+      "Take c > 0, R² > c, ℏ > 0 and the Scheme P positive-norm Fock representations.",
+      "Use the local derivative-free Wick potential and canonical point transformation (2.10)."
+    ],
+    "conclusion": "The Einstein potential fails the weight-(1,1) test. Its relative defect (2.13) is strictly negative even when the free central term cancels.",
+    "techniques": [
+      "Canonical transformation",
+      "Free-field weight test"
+    ],
+    "proofOutline": "Transform the kinetic block and evaluate the weight operator on the Einstein potential. Every term inside the bracket in (2.13) is positive.",
+    "limitations": [
+      "The obstruction concerns this local vertex class in Scheme P."
+    ],
+    "logic": {
+      "requires": [
+        "spherical:positive-norm-P-regular-patch"
+      ],
+      "provides": [
+        "spherical:Wick-vertex-obstruction"
+      ]
+    }
+  },
+  "spherical-brst:theorem:4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 8
+    },
+    "hypotheses": [
+      "Use Scheme C with c = −s², s > 0, R > 0 and nonnegative integer n.",
+      "Use the dilaton derivative in (3.10), prescribed separately when n = 0."
+    ],
+    "conclusion": "The gravitational block is nondegenerate and admits the global analytic flattening (3.9). On the radial patch the leading Weyl coefficient linear in the Einstein potential vanishes, with a remaining metric coefficient given in (3.11).",
+    "techniques": [
+      "Metric pullback",
+      "Dilaton equation",
+      "One-loop Weyl coefficient"
+    ],
+    "proofOutline": "Compute the block determinant, impose the fibre equation and evaluate the potential coefficient with the resulting radial derivative.",
+    "limitations": [
+      "This is a one-loop identity linear in the potential. For n > 1 the scalar curvature diverges at R = 0."
+    ]
+  },
+  "spherical-brst:theorem:5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 10
+    },
+    "hypotheses": [
+      "Use the free no-winding cylinder with n matter scalars, 0 ≤ n < 24, Q² = (24 − n)/12 and cancelling matter and ghost central charges.",
+      "Take real momentum on the level-N mass shell in Theorem 5 and the specified relative pairing."
+    ],
+    "conclusion": "Relative BRST cohomology is concentrated in ghost number zero. The matter Fock space has an isometric section there, with positive induced pairing and no exceptional real momenta.",
+    "techniques": [
+      "Contracting homotopy",
+      "Level filtration",
+      "Isometric section"
+    ],
+    "proofOutline": "The nonzero imaginary shift iQm keeps each denominator nonzero for real zero modes. The finite dressing series lifts transverse representatives and preserves their pairing.",
+    "limitations": [
+      "The result concerns the free representation. Interacting transport has separate hypotheses."
+    ]
+  },
+  "spherical-brst:theorem:20": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "8",
+      "page": 32
+    },
+    "hypotheses": [
+      "Use the twice differentiable leading one-loop similarity profiles in (8.4) with L > 0 and the matching at ξ = 0.",
+      "For the Abel reduction use ζ > 0 and the regular change of variables in (8.6). For the metric assertion use the positive-rate regular similarity slice and flat fibres specified in the theorem."
+    ],
+    "conclusion": "The reduced equation is y y′ − y = −1/σ − n/(4σ³). The warped metric admits the given soliton vector field but no local gradient replacement at the same positive expansion rate.",
+    "techniques": [
+      "Similarity reduction",
+      "Abel equation",
+      "Hessian obstruction"
+    ],
+    "proofOutline": "Eliminate the constrained component, pass to ζ and substitute y. Subtract the proposed gradient equation from the soliton equation and apply the mixed and fibre components to rule out a replacement potential.",
+    "limitations": [
+      "The specified expansion rate matters. The n = 4 cone also admits a steady gradient representation."
+    ],
+    "logic": {
+      "requires": [
+        "spherical:regular-leading-log-similarity"
+      ],
+      "provides": [
+        "spherical:reduced-similarity-equation"
+      ]
+    }
+  },
+  "spherical-brst:theorem:21": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "8",
+      "page": 34
+    },
+    "hypotheses": [
+      "Take the leading-logarithm system of Theorem 20 with W(0) = Q(0) = 0.",
+      "For the real positive branch assume n > 0 and impose ξ/ζ → 1."
+    ],
+    "conclusion": "For real n the formal origin series are unique. The Q series is Gevrey-1 and summable away from the negative direction. For n > 0 there is one real solution tending to zero at the origin on the positive half-line. Its quadrature maps positive ζ analytically and increasingly onto positive ξ.",
+    "techniques": [
+      "Formal recurrence",
+      "Borel summation",
+      "Scalar differential inequalities"
+    ],
+    "proofOutline": "Construct the directional sums with the stated Borel transform. Bound the positive solution between zero and √n/2 − 1 for n ≠ 4, then integrate the quadrature for ξ.",
+    "limitations": [
+      "The real positive branch is distinct from the negative-parameter problem. For n = 4 the formal series vanish."
+    ],
+    "logic": {
+      "requires": [
+        "spherical:reduced-similarity-equation",
+        "spherical:positive-n-origin-match"
+      ],
+      "provides": [
+        "spherical:positive-branch-uniqueness"
+      ]
+    }
+  },
+  "faraday:theorem:8": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 23
+    },
+    "hypotheses": [
+      "Use unpolarized two-Killing vacuum gravity in the regular patch with the normalized radial Family A or B packet, incoming polarization, slice domains, clock matching and either detector convention of §5.",
+      "Use critical Scheme C on the stated smooth or weak domains. Differentiate in ε² at zero for fixed packet and cutoff Λ ≥ 2. Remove the cutoff on that derivative before shrinking both widths."
+    ],
+    "conclusion": "For both detector conventions and packet families, the narrow-packet first variation is +8Δτ₀. It agrees with the reduced Einstein result for all five specified zero-mode orderings. The theorem also bounds the finite-width error.",
+    "techniques": [
+      "BRST cohomology",
+      "Azimuthal orthogonality",
+      "Moment estimates",
+      "Ordered limits"
+    ],
+    "proofOutline": "Retain the dressing and both slice contributions in the normalized pairing. Orthogonality removes the d-wave overlap at first order. Apply the cutoff cancellation and the moment bounds before taking the narrow-packet limit.",
+    "limitations": [
+      "The result compares phase-independent first variations in a specified order of limits. It does not assert full finite-width equality or all-order equivalence."
+    ],
+    "problem": "Which additional controls would bound higher variations uniformly as the oscillator cutoff is removed?"
+  },
+  "faraday:theorem:9": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7",
+      "page": 28
+    },
+    "hypotheses": [
+      "Restrict to the four-dimensional level-(1,1) velocity-matched locus at zero transverse momentum.",
+      "Preserve the independent pairings and intertwine all four initial Stokes generators. Work through order ε²."
+    ],
+    "conclusion": "The bridge is unique up to one global phase. With phase fixed, unquotiented ordered products agree for the tested Weyl choice c_E = −1/3. A scalar phase obstructs strict agreement for the other four tested orderings, while the projective comparison survives.",
+    "techniques": [
+      "Schur lemma",
+      "Trace invariance",
+      "Projective descent"
+    ],
+    "proofOutline": "The Stokes algebra fixes the intertwiner up to a scalar. Compare the scalar parts in each ordering and remove the common phase for projective observables.",
+    "limitations": [
+      "The obstruction concerns time-independent intertwiners on the stated matched domain."
+    ]
+  },
+  "faraday:theorem:A.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A",
+      "page": 35
+    },
+    "hypotheses": [
+      "Use the free Scheme C cohomology and real mass-shell hypotheses of Theorem A.1 with the two opposite null calibrations."
+    ],
+    "conclusion": "Both inverse readouts are unitary on physical cohomology. The transition between calibrations acts identically on transverse primaries and is generated by transverse Virasoro modes.",
+    "techniques": [
+      "Null calibration",
+      "Isometric sections",
+      "Unitary change of representation"
+    ],
+    "proofOutline": "Exchange the two null oscillators to construct the second section. Compare both inverse readouts on transverse representatives.",
+    "limitations": [
+      "The identity statement applies to transverse primaries. The transition need not be identity on every descendant."
+    ]
+  },
+  "observable-completion:theorem:2.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 12
+    },
+    "hypotheses": [
+      "Use a linear dynamical readout system in §2 with its paired state and observable spaces, allowed operations and initial tests.",
+      "Compare all finite words, including the empty word."
+    ],
+    "conclusion": "Agreement on all words is equivalent to difference in the annihilator N. It is the greatest invariant subspace invisible to the initial tests. The quotient carries the induced linear dynamics and is terminal among the specified surjective extensions.",
+    "techniques": [
+      "Annihilator duality",
+      "Invariant subspaces",
+      "Universal property"
+    ],
+    "proofOutline": "Close the initial tests under the adjoint operations. The annihilator is invariant, and each admissible extension has kernel contained in it, giving a unique factor to the quotient.",
+    "limitations": [
+      "Terminality is relative to the stated category. Positivity of states in a realised cone requires additional work."
+    ],
+    "shadow": {
+      "origin": "Author result, editorial notation guide",
+      "source": "Linear state s ∈ S",
+      "readout": "All pairings ⟨A_w s,o⟩ for allowed words w and initial tests o",
+      "target": "A state with autonomous operations reproducing every word readout",
+      "fibres": "Cosets s + N of the unobservable subspace",
+      "preserved": "All allowed word pairings",
+      "lost": "Differences in N",
+      "obstruction": "An initial test alone can lose a direction detectable under later operations",
+      "completion": "S/N with the uniquely induced operations",
+      "cost": "In finite dimension dim S − dim N coordinates, within the category of linear extensions"
+    }
+  },
+  "observable-completion:theorem:3.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 15
+    },
+    "hypotheses": [
+      "Split H as H_P ⊕ H_Q, use a bounded observation K with kernel H_Q and take a bounded linear generator L."
+    ],
+    "conclusion": "The invisible subspace is {0} ⊕ N_Q independently of PLP and QLP. The completed quotient has a bounded autonomous generator. In finite hidden dimension m, observability reduces to rank m of the unresolved observability map.",
+    "techniques": [
+      "Invariant subspace",
+      "Output injection",
+      "Quotient semigroup"
+    ],
+    "proofOutline": "A zero-output trajectory remains in H_Q, so the blocks acting on the P component have no effect there. Pass to the quotient by the largest such invariant subspace.",
+    "limitations": [
+      "Extension to unbounded generators needs domain control. The nonlinear obstructions are separate."
+    ]
+  },
+  "observable-completion:theorem:5.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "5",
+      "page": 28
+    },
+    "hypotheses": [
+      "Fix the finite stochastic instrument with states C and symbol matrices A_b of §5.",
+      "Form the all-word predictive classes and the associated point-class space W_pt."
+    ],
+    "conclusion": "SPC-2 Assumption 16.4 holds exactly when every A_b preserves W_pt. Failure forces 2 ≤ dim W < |Z∞| < |C|, hence at least four states.",
+    "techniques": [
+      "Subspace invariance",
+      "Dimension counting"
+    ],
+    "proofOutline": "Express equality of transitions into prediction classes as invariance of their indicator span. If all signatures are independent the two spaces agree. Strict separation gives the state bound.",
+    "limitations": [
+      "Equality of all future laws alone is weaker than the native fibre congruence."
+    ],
+    "logic": {
+      "requires": [
+        "stochastic:finite-instrument-class-space"
+      ],
+      "provides": [
+        "stochastic:failure-needs-four-states",
+        "stochastic:class-invariance-test"
+      ]
+    }
+  },
+  "observable-completion:theorem:5.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "5",
+      "page": 29
+    },
+    "hypotheses": [
+      "Use the four states and two rational symbol matrices in (5.2)."
+    ],
+    "conclusion": "The specified four-state instrument witnesses all-word three-tier separation at the minimum state count.",
+    "techniques": [
+      "Exact rational matrices",
+      "Invariant cone",
+      "Word induction"
+    ],
+    "proofOutline": "Use the explicit symbol matrices and the all-word invariance argument to distinguish the point and linear descriptions. Compare the size with Theorem 5.1.",
+    "limitations": [
+      "Checking the finitely many short words in the computational audit alone would not establish an all-word assertion."
+    ],
+    "logic": {
+      "requires": [
+        "stochastic:failure-needs-four-states",
+        "stochastic:explicit-witness-5.2-and-all-word-check"
+      ],
+      "provides": [
+        "stochastic:sharp-four-state-separation"
+      ]
+    }
+  },
+  "observable-completion:theorem:6.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 32
+    },
+    "hypotheses": [
+      "Use a finite-dimensional classical or quantum linear record system and the state and word-effect cones of §6."
+    ],
+    "conclusion": "The projected positive cone is proper and has dual W ∩ O₊. Exact positive-cone realisability holds exactly when the closed word-effect cone exhausts the positive observables in W.",
+    "techniques": [
+      "Bipolar theorem",
+      "Convex duality",
+      "Cone closure"
+    ],
+    "proofOutline": "Show that no nonzero positive state lies in the invisible subspace. Identify the projected dual and compare it with the closure of the generated word effects.",
+    "limitations": [
+      "This criterion requires the closed cone, rather than a fixed finite list of effects."
+    ]
+  },
+  "observable-completion:proposition:7.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7",
+      "page": 45
+    },
+    "hypotheses": [
+      "Fix a finite-alphabet quantum instrument on d by d matrices with d ≥ 2 and a finite integer horizon L ≥ 0."
+    ],
+    "conclusion": "At every finite horizon there are trace-one candidates failing positive semidefiniteness that pass the finite tests.",
+    "techniques": [
+      "Polyhedral obstruction",
+      "Convex separation"
+    ],
+    "proofOutline": "Only finitely many word inequalities remain at a finite horizon. They cannot cut out the nonpolyhedral quantum state space.",
+    "limitations": [
+      "The all-word intersection can still coincide with the quantum state space."
+    ]
+  },
+  "observable-completion:proposition:8.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "8",
+      "page": 54
+    },
+    "hypotheses": [
+      "Maintain the transitive controls and noisy one-step effects of (8.2), with 0 < η < 1 for the comparison."
+    ],
+    "conclusion": "Suffix collapse characterises a one-dimensional range measure-and-prepare branch. Coherent Lüders and classical readout-confusion updates with the same one-step effects can eliminate all pseudo-states at all-word scope.",
+    "techniques": [
+      "Adjoint completely positive maps",
+      "Repeated filtering",
+      "Cone generation"
+    ],
+    "proofOutline": "Compute normalized effects of repeated reads following a control word. The smaller eigenvalue decays relative to the larger one, giving rank-one limits. Use transitivity and cone closure.",
+    "limitations": [
+      "The equality concerns first-step effects. It does not give equal sequential instruments or finite detection horizons."
+    ]
+  },
+  "sequence-fields:theorem:5.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "5",
+      "page": 14
+    },
+    "hypotheses": [
+      "Use the labelled diagram A → K ← O and k = A ∩ O.",
+      "Take a homomorphism ρ : K× → E with ρ(x) ∈ Eₓ. For lifts rₓ in O require xrₓ + (1 − x)r₁₋ₓ ∈ k + kx whenever x differs from 0 and 1."
+    ],
+    "conclusion": "D ↦ (Dx/x mod A)ₓ is a natural k-linear bijection from the integral nonexpanding ℚ-derivations to the admissible families. Invariance of reconstructed values under translation by k off k singles out relative derivations.",
+    "techniques": [
+      "Logarithmic differentiation",
+      "Intersection of affine lines",
+      "Paired multiplicative compatibility"
+    ],
+    "proofOutline": "Recover the value at x outside k by intersecting F(x) + kx and F(x + 1) + k(x + 1), where F(x) = xrₓ. The pair test and multiplicative law constrain the extension.",
+    "limitations": [
+      "The whole labelled family is available. No finite list of arbitrary values is claimed to determine every derivation."
+    ]
+  },
+  "sequence-fields:theorem:6.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 16
+    },
+    "hypotheses": [
+      "Fix one two-ring diagram over B = k or ℚ.",
+      "Use commutative unital deformations flat at all three vertices, with special fibre identified."
+    ],
+    "conclusion": "Separation of Ω¹(K/B) by the diagram derivations is equivalent to the splitting of derivations into ring-preserving summands, the stated exact sequence, triviality over the dual numbers and compatible trivializations along the given B[t]/(tˡ⁺¹) towers.",
+    "techniques": [
+      "Infinitesimal automorphisms",
+      "Bounded affine compactness",
+      "Induction over nilpotent thickenings"
+    ],
+    "proofOutline": "Translate the lifting problem into two module-valued derivations. Solve on finite lists, pass to simultaneous solutions and correct each successive infinitesimal layer.",
+    "limitations": [
+      "For B = k separation is (R). The equivalence alone supplies neither separation nor uniqueness of a trivialization."
+    ],
+    "logic": {
+      "requires": [
+        "sequence:relative-separation-fixed-diagram"
+      ],
+      "provides": [
+        "sequence:relative-formal-rigidity-fixed-diagram"
+      ]
+    }
+  },
+  "sequence-fields:theorem:10.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "10",
+      "page": 36
+    },
+    "hypotheses": [
+      "Use a rational sequence field at a divergent height scale, its denominator ring A, norm ring O and k = A ∩ O.",
+      "Use the complex G of ordinary relative forms regular at both ends. No arithmetic rank hypothesis is required."
+    ],
+    "conclusion": "The field comparison is injective on H¹. Signed curvature identifies ℝ ⊗ℚ k with the kernel on H² and all products of two kernel classes vanish. Every line admits a connection, flat exactly at degree zero.",
+    "techniques": [
+      "Simultaneous line representatives",
+      "Spreading out relations",
+      "Removing poles after constant extension"
+    ],
+    "proofOutline": "Realize the degrees on a fixed elliptic curve, establish independence of the signed classes and remove the poles of a field primitive to identify the full kernel.",
+    "limitations": [
+      "Exactness stops at H²(G). The statement does not include surjectivity onto field cohomology."
+    ],
+    "logic": {
+      "requires": [],
+      "provides": [
+        "sequence:signed-degree-kernel"
+      ]
+    }
+  },
+  "sequence-fields:theorem:11.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "11",
+      "page": 39
+    },
+    "hypotheses": [
+      "Use the ordinary G and logarithmic L of §§10–11, with C = {α ∈ L¹ : dα ∈ G²}.",
+      "Let k′ be the relative algebraic closure of k in the residue field and use the normalized trace to k. No (R) is needed."
+    ],
+    "conclusion": "Residue identifies C/G¹ with k′ ⊗ℚ ℝ. If res α = Σ aⱼ ⊗ sⱼ then [dα] = c(Σ sⱼ ⊗ tr(aⱼ)). The kernel of this trace map consists exactly of residue classes admitting closed representatives.",
+    "techniques": [
+      "Residue exact sequence",
+      "Normalized trace",
+      "Logarithmic transgression"
+    ],
+    "proofOutline": "Identify residues in a local logarithmic frame. Pass through finite constant extensions using normalized trace so the degree coordinates are independent of the chosen extension.",
+    "limitations": [
+      "The full residue can be nonzero even for a closed primitive, as Example 11.2 shows."
+    ],
+    "logic": {
+      "requires": [
+        "sequence:signed-degree-kernel"
+      ],
+      "provides": [
+        "sequence:residue-transgression"
+      ]
+    }
+  },
+  "sequence-fields:theorem:14.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "14",
+      "page": 56
+    },
+    "hypotheses": [
+      "Keep one rational sequence field and its scale fixed.",
+      "Use the charts, mass bound, full partials and admissible tests of §14."
+    ],
+    "conclusion": "Separation (R) is equivalent to the qualitative frame assertion w139311 on these data with cost η + ε for every ε > 0. Empty exceptional sets and η = 0 suffice for the converse.",
+    "techniques": [
+      "Change of frame",
+      "Denominator clearing",
+      "Bounded affine compactness"
+    ],
+    "proofOutline": "Separating derivations give an invertible row change with controlled costs. Conversely frame estimates give simultaneous finite feasibility and hence separation.",
+    "limitations": [
+      "The equivalence is specific to the fixed field data. The independent input in §5.1 is OpenAI’s short-basis result."
+    ],
+    "logic": {
+      "requires": [
+        "sequence:qualitative-frames-on-fixed-field"
+      ],
+      "provides": [
+        "sequence:relative-separation-fixed-diagram"
+      ]
+    }
+  },
+  "sequence-fields:theorem:A.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A",
+      "page": 61
+    },
+    "hypotheses": [
+      "Let the family consist of pairwise commuting members of the relative diagram derivations."
+    ],
+    "conclusion": "Every such family kills a common b ∈ A with 1/2 ≤ λ(b) ≤ 2. Under the additional assumption (R), the full Lie algebra surjects onto sl₂(k).",
+    "techniques": [
+      "Cubic extension",
+      "Simultaneous rational approximation",
+      "Lie bracket obstruction"
+    ],
+    "proofOutline": "Use the conjugate norms of an approximation to the real cube root of two and the induced Lie algebra restrictions. The resulting fixed element lies outside k.",
+    "limitations": [
+      "The common fixed element can depend on the family. Only the second conclusion requires (R)."
+    ]
+  },
+  "sequence-fields:proposition:H.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "H",
+      "page": 92
+    },
+    "hypotheses": [
+      "Fix n = 7ʲ and retain the polarization, labels and reference Y. Assume full translation image (ℤ/n)ᵈ, d > 0, over a field containing the n-torsion.",
+      "Choose a primitive labelled character and compatible oriented period of pairing one."
+    ],
+    "conclusion": "The division field and its degree determine min(v₇(a),j). The scalar circle spectrum determines ±a mod n. The oriented character determines a mod n. With the hypotheses at every level the respective answers are v₇(a), |a| and a.",
+    "techniques": [
+      "Translation image count",
+      "Fourier frequencies",
+      "Inversion symmetry"
+    ],
+    "proofOutline": "Count the image of multiplication by a. Compare the least eigenvalue with the distance from a/n to the nearest integer and then retain the oriented phase.",
+    "limitations": [
+      "The labelled full-image hypotheses are conditional. The division-field calculation does not identify the field with a measured submodule."
+    ]
+  },
+  "sequence-fields:proposition:H.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "H",
+      "page": 94
+    },
+    "hypotheses": [
+      "Take n = 2h + 1 ≥ 3 and, up to reflection, 1 ≤ s ≤ h. Put dₙ(x) = minₘ |x − mn|.",
+      "Observe the pair of exact squared distances (dₙ(x)², dₙ(x+s)²) without modular reduction."
+    ],
+    "conclusion": "The minimum sup-norm distance between distinct outputs is min(s + 1{2 divides s}, n − 2s). At n = 7ʲ the optimal shift is (n − 1)/3 up to reflection and the gap is (n + 2)/3.",
+    "techniques": [
+      "Cycle triangle inequality",
+      "Parity of coordinate gaps",
+      "Closest-pair analysis"
+    ],
+    "proofOutline": "Distinguish tied from untied coordinates. The respective lower bounds are realized by explicit pairs. Rescale squared distances by 4π²/n² to compare least eigenvalues.",
+    "limitations": [
+      "Reducing the squares modulo n can create collisions. A uniform absolute error ε on each eigenvalue is admissible exactly for ε < 2π²δₛ/n²."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A residue x on an odd cycle",
+      "readout": "Least eigenvalues at x and x+s",
+      "target": "x mod n",
+      "fibres": "One spectral reading identifies a reflection pair",
+      "preserved": "The calibrated distances to the two references",
+      "lost": "One reading forgets orientation",
+      "obstruction": "Reflection invariance and a finite gap between neighbouring outputs",
+      "completion": "A second translated spectral reading with 2s nonzero modulo n",
+      "cost": "Two readings at n = 7ʲ",
+      "stability": "At half the minimum eigenvalue gap a midpoint report is ambiguous."
+    }
+  },
+  "sequence-fields:corollary:H.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "H",
+      "page": 95
+    },
+    "hypotheses": [
+      "Use the two complexes of §§10–11 and the hypotheses of Theorems 10.1 and 11.1.",
+      "Take x,y ∈ H²(G) with π(x) = π(y) in field cohomology, represented by ξ,η."
+    ],
+    "conclusion": "The kernel of H²(G) → H²(L) is exactly ker π. A logarithmic α with dα = ξ − η exists. Applying normalized trace to its residue gives c⁻¹(x − y), independently of the choices.",
+    "techniques": [
+      "Transgression",
+      "Trace surjectivity",
+      "Translation action on a fibre"
+    ],
+    "proofOutline": "Trace fixes k, so each signed degree difference has a logarithmic primitive. Correct its differential by an ordinary boundary and apply injectivity of signed curvature.",
+    "limitations": [
+      "A comparison requires extra data within a nonempty fibre. There is no preferred lift or asserted surjectivity of π."
+    ],
+    "logic": {
+      "requires": [
+        "sequence:signed-degree-kernel",
+        "sequence:residue-transgression"
+      ],
+      "provides": [
+        "sequence:relative-lift-comparison"
+      ]
+    },
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Ordinary cohomology classes in H²(G)",
+      "readout": "Comparison π to H² of the field",
+      "target": "Difference of two lifts in the same fibre",
+      "fibres": "Translates of c(ℝ ⊗ℚ k)",
+      "preserved": "The underlying field class",
+      "lost": "Signed degree coordinates",
+      "obstruction": "Every degree class is already exact over the field",
+      "completion": "Trace of the residue of a logarithmic primitive of the difference",
+      "cost": "The quotient by trace-zero residues suffices for this difference",
+      "stability": "Algebraic recovery only. No norm estimate is asserted."
+    }
+  },
+  "sequence-fields:corollary:H.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "H",
+      "page": 96
+    },
+    "hypotheses": [
+      "Assume (R) and the split elliptic curve, good primes and weighted support convention in H.7.",
+      "For point recovery take P ∈ E(K) outside E(k) and U ∈ E(ℚ) with 2U ≠ 0."
+    ],
+    "conclusion": "Every fixed query [m]P + V with rational V has mass 3m²h(P). Weights determine just the height. The labelled supports S(P), S(P+U) determine the nonconstant point.",
+    "techniques": [
+      "Quadratic heights",
+      "Sign orbits",
+      "Active translation"
+    ],
+    "proofOutline": "The height of a rational translate is unchanged. The first support determines the sign orbit and the translated support separates its two members.",
+    "limitations": [
+      "The translated reading requires a new operation on the source. On E(k) the supports vanish modulo negligible families."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Nonconstant point of the specified split elliptic curve",
+      "readout": "Total logarithmic weights at fixed multiples and rational translates",
+      "target": "The point P",
+      "fibres": "Points of equal height",
+      "preserved": "The full normalized height",
+      "lost": "Prime labels and sign",
+      "obstruction": "No adaptive choice of scalar weight queries can separate equal-height points",
+      "completion": "Retain prime labels and add one translate with 2U ≠ 0",
+      "cost": "Two labelled readings, one at P and one at P+U",
+      "stability": "The strict error threshold is given in Proposition H.6."
+    }
+  },
+  "sequence-fields:proposition:H.6": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "H",
+      "page": 97
+    },
+    "hypotheses": [
+      "Keep (R), the split curve and normalised weighted symmetric-difference distance from H.7.",
+      "Use nonconstant inputs, U ∈ E(ℚ) with 2U ≠ 0 and admissible reports with separate relative errors."
+    ],
+    "conclusion": "For distinct nonconstant points the maximum of the two support distances is at least 2/3 of the larger true mass. Errors strictly below one third of each true mass guarantee uniqueness. Equality can defeat even the full family of fixed multiples and rational translations.",
+    "techniques": [
+      "Weighted visit counts",
+      "Isogeny constraints",
+      "Two-torsion ambiguity"
+    ],
+    "proofOutline": "Bound common visits by reducing the two-point locus to an isogeny relation. Translate to resolve signs. For the boundary case intersect supports of P and P + T with T nonzero two-torsion.",
+    "limitations": [
+      "The inverse is set-theoretic in an ultralimit. The statement does not give a finite-height decoding algorithm."
+    ]
+  },
+  "measured-subspaces:theorem:1.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "1",
+      "page": 4
+    },
+    "hypotheses": [
+      "Use Definitions 2.16, 2.17 and 2.25, including the full finite-prime comparison and all specified uniformities."
+    ],
+    "conclusion": "One object preserves joins of two generating steps at every prime. Every arithmetic object admits a degree, and every such degree satisfies (M1)–(M9) with C = 2000.",
+    "techniques": [
+      "Four-cycle obstruction",
+      "Minimal flat",
+      "Binary preliminary model",
+      "Degree construction"
+    ],
+    "proofOutline": "Theorems 3.59 and 4.12 feed the preliminary model of 5.33 and the construction of 6.25. Start afresh with an arbitrary object in 7.19 and apply 8.16 to any chosen degree.",
+    "limitations": [
+      "The join identity belongs to the constructed example. Neither the object nor its degree is asserted unique.",
+      "Alpöge, Anonymous and Claude developed the original construction and results. Jeremy Rodgers reconstructs them in conventional mathematics."
+    ]
+  },
+  "measured-subspaces:theorem:4.12": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 89
+    },
+    "hypotheses": [
+      "Use the homogeneous flats and positions in the closed unit disk in §4. Fix a finite positioned test list and positive δ,κ.",
+      "For the estimate impose the log box bound N ≥ 1, the neighbourhood lower bound (4.8) and the prime-power hypothesis of Definition 4.2 with cost CN."
+    ],
+    "conclusion": "A closed family has a pointwise minimal member Φ satisfying (4.1). For the specified tests v* − κN ≤ max(s,0) with C independent of the height parameter and the finite prime set.",
+    "techniques": [
+      "Four-cycle obstruction",
+      "Spectral comparison",
+      "Finite test encoding"
+    ],
+    "proofOutline": "Select a minimal member and use the rational approximation bound of Proposition 4.11 to control the finite set of prime powers simultaneously.",
+    "limitations": [
+      "Minimality is within the chosen family. The estimate retains a box allowance. Paper III removes it with a separate argument.",
+      "Alpöge, Anonymous and Claude developed the original construction and results. Jeremy Rodgers reconstructs them in conventional mathematics."
+    ],
+    "logic": {
+      "requires": [],
+      "provides": [
+        "aac:distinguished-minimal-flat-with-finite-prime-estimate"
+      ]
+    }
+  },
+  "measured-subspaces:theorem:6.25": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 140
+    },
+    "hypotheses": [
+      "Begin with a stabilized model, or obtain one from a binary preliminary model using Theorems 6.3, 6.8 and 6.9."
+    ],
+    "conclusion": "The construction yields an arithmetic object whose integral comparison preserves joins of pairs of generating steps at every prime.",
+    "techniques": [
+      "Change of alphabet",
+      "Stabilisation",
+      "Integral and residual realization"
+    ],
+    "proofOutline": "Assemble the local places on the rational base of Corollary 6.10. Use the same choices for simultaneous weights and the residue comparisons.",
+    "limitations": [
+      "The assertion does not extend to all joins of arbitrary selected spaces.",
+      "Alpöge, Anonymous and Claude developed the original construction and results. Jeremy Rodgers reconstructs them in conventional mathematics."
+    ]
+  },
+  "measured-subspaces:theorem:7.19": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7",
+      "page": 148
+    },
+    "hypotheses": [
+      "Take any arithmetic object in Definition 2.16. No extra generating-step join identity is needed."
+    ],
+    "conclusion": "An invariant Arakelov degree in the sense of Definition 2.17 exists. An additive functional satisfying the six bounds defines it on generated spaces and it can be taken zero elsewhere.",
+    "techniques": [
+      "Ordered monoid separation",
+      "Group completion",
+      "Invariant additive functionals"
+    ],
+    "proofOutline": "Combine Lemmas 7.17 and 7.18. Opposite inequalities force additivity and invariance, and the remaining families give the degree bounds.",
+    "limitations": [
+      "This is an existence theorem. It does not select a unique degree.",
+      "Alpöge, Anonymous and Claude developed the original construction and results. Jeremy Rodgers reconstructs them in conventional mathematics."
+    ],
+    "logic": {
+      "requires": [],
+      "provides": [
+        "aac:every-arithmetic-object-admits-degree"
+      ]
+    }
+  },
+  "measured-subspaces:theorem:8.16": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "8",
+      "page": 163
+    },
+    "hypotheses": [
+      "Choose any arithmetic object and any admissible degree. Use Definition 2.25 with a common constant meeting both numerical lower bounds of Theorem 8.16."
+    ],
+    "conclusion": "The nine comparison estimates hold simultaneously. C = 2000 suffices.",
+    "techniques": [
+      "Uniform constants",
+      "Gaussian fourth moment",
+      "Comparison of local evaluation losses"
+    ],
+    "proofOutline": "Combine the individual estimates of §8 and use the standard normal fourth moment to control the first constant. The other sufficient bounds are at most 1856.",
+    "limitations": [
+      "No optimality of 2000 is claimed. The proof does not require the extra join identity.",
+      "Alpöge, Anonymous and Claude developed the original construction and results. Jeremy Rodgers reconstructs them in conventional mathematics."
+    ],
+    "logic": {
+      "requires": [],
+      "provides": [
+        "aac:every-admissible-degree-obeys-nine-estimates"
+      ]
+    }
+  },
+  "fixed-prime:theorem:2.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 5
+    },
+    "hypotheses": [
+      "Fix a prime p. Use all finite placed rational tensor formats and the invariances, nonnegativity, additivity, zero-width convention and subadditivity (2.1) of §2.1.",
+      "At positive width G take X,B integral of the same format, X ≡ B mod pᴶ, J ≥ 1 and 1 ≤ ‖X‖₂ < pᴶ. Write δ = 1 − log ‖X‖₂/(J log p) and u = R_H(B)/R_H(X)."
+    ],
+    "conclusion": "The global inequality Σᵥ cᵥ(T) ≥ 0 for every nonzero rational T is equivalent to the universal bound 2^δ ≤ 1 + 3u. Equivalently each fixed placement and each positive δ₀ ≤ 1 admit a positive lower bound on u for δ ≥ δ₀ uniform in alphabets and depth. The real and power criteria (i) and (ii) are also equivalent.",
+    "techniques": [
+      "Common tensor lengths",
+      "Word expansion",
+      "Denominator clearing after choosing a power",
+      "Dyadic differences"
+    ],
+    "proofOutline": "Use lower-value subtractions at a fixed prime to control the exponent, expand powers to obtain the quantitative bound and absorb denominators by repetition. The return to all places uses Lemmas 2.1 and 2.5.",
+    "limitations": [
+      "There is no upper size bound on B. One finite congruence is insufficient. The adelic extension requires the additional laws of Definition 3.1."
+    ],
+    "logic": {
+      "requires": [
+        "tensor:fixed-geometry-uniform-positive-retention-at-two"
+      ],
+      "provides": [
+        "tensor:fixed-geometry-rational-product-inequality"
+      ]
+    },
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A functional on rational placed tensors satisfying §2.1",
+      "readout": "Congruence tests at one chosen prime, over all required placements, alphabets, depths and gaps",
+      "target": "Whether the global product inequality holds",
+      "fibres": "Functionals with the same family of observations",
+      "preserved": "The truth value of the product inequality",
+      "lost": "The binary criterion alone does not specify all local values",
+      "obstruction": "A single depth or positive gap does not supply the quantifiers",
+      "completion": "Require uniform retention at each fixed positive gap, however small",
+      "cost": "One prime, unbounded test family",
+      "stability": "The quantitative version gives u ≥ (2^δ − 1)/3."
+    }
+  },
+  "fixed-prime:proposition:2.6": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "2",
+      "page": 8
+    },
+    "hypotheses": [
+      "In the positive-width two-site case of Theorem 2.2 assume R_H is ordinary rank."
+    ],
+    "conclusion": "The retained rank fraction is at least δ with optimal coefficient one. No uniform positive multiple of δ^α for α < 1 works under the two-site normalization.",
+    "techniques": [
+      "Determinant expansion",
+      "Hadamard inequality",
+      "Asymptotic rank examples"
+    ],
+    "proofOutline": "Expand a nonzero rank-sized minor. At least the rank drop many columns contribute a factor of the modulus. Compare with the Euclidean upper bound and pass to the examples in §2.",
+    "limitations": [
+      "The linear order at small gaps is sharp. The optimal constant for general functionals remains undetermined."
+    ]
+  },
+  "fixed-prime:theorem:3.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 10
+    },
+    "hypotheses": [
+      "Fix H on rational tensors as in Definition 3.1. In addition to §2, impose rational point-map monotonicity, degree-one homogeneity under common placement dilations and the required equality-label values."
+    ],
+    "conclusion": "The rational product inequality is equivalent both to an extension admitting comparison over some totally imaginary number field at one positive price and to a single extension admitting simultaneous comparisons over all number fields and prices, compatible by weighted restriction above each place.",
+    "techniques": [
+      "Local envelopes",
+      "Residual limits",
+      "Extension of tensor geometry",
+      "Compatible probability laws"
+    ],
+    "proofOutline": "Use the regularized local estimate for necessity. Extend the prescribed geometry and descend the height inequality, then construct compatible local laws in §§4–5.",
+    "limitations": [
+      "OpenAI’s comparison supplies its own choice of input. Here the rational functional is prescribed. This does not show uniqueness of the extension."
+    ],
+    "logic": {
+      "requires": [
+        "tensor:fixed-geometry-satisfies-definition-three-one",
+        "tensor:fixed-geometry-rational-product-inequality"
+      ],
+      "provides": [
+        "tensor:fixed-geometry-simultaneous-adelic-extension"
+      ]
+    }
+  },
+  "fixed-prime:theorem:6.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 22
+    },
+    "hypotheses": [
+      "The construction can use the arithmetic flat of Paper II, Theorem 4.12, or a functional satisfying Definition 3.1 and the rational product inequality.",
+      "Take any finite ordered spanning test with initial steps Uⱼ and integral columns vᵢ. Weights on V = [I | v₁ … vₙ] must vanish off support and have row sums one and the ordered column margins (6.1)."
+    ],
+    "conclusion": "There exists one arithmetic object in which each test admits a single w controlling the summed losses over all primes by A(V,w) + Ent(w)/2. Pairwise generating-step joins can be preserved. Universal bounds aA + b Ent require a ≥ 1 and b ≥ 1/2.",
+    "techniques": [
+      "Signed amplification",
+      "Supported matrix optimization",
+      "Stabilisation of local laws",
+      "Compactness across prime sets"
+    ],
+    "proofOutline": "Carry the stronger simultaneous bound through the preliminary and stabilized models. Pass to one common matrix across cuts and primes. The scalar test forces the entry coefficient and the two-column sign matrix forces the entropy coefficient.",
+    "limitations": [
+      "The entropy contribution alone is halved. The result does not upgrade every existing object or improve downstream abc or Vojta constants."
+    ],
+    "logic": {
+      "requires": [
+        "aac:distinguished-minimal-flat-with-finite-prime-estimate"
+      ],
+      "provides": [
+        "aac:existence-of-one-sharp-object"
+      ]
+    }
+  },
+  "fixed-prime:proposition:6.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 23
+    },
+    "hypotheses": [
+      "Use the arithmetic theorem of Alpöge, Anonymous and Claude in the form of Paper II, Definition 4.2 and Theorem 4.12.",
+      "Impose the test neighbourhood, log box bound, growth limits and simultaneous prime-power hypotheses of Proposition 6.2."
+    ],
+    "conclusion": "The cited construction gives a minimal H in a pointwise compact family with v* − κN ≤ max(s,0), where the cost constant can be fixed before choosing the tensor, size, prime set and remaining test parameters.",
+    "techniques": [
+      "Arithmetic flat",
+      "Finite neighbourhood estimate"
+    ],
+    "proofOutline": "Use the ambient box as the support box of the reconstructed theorem. The comparison rests on the cited finite-prime result.",
+    "limitations": [
+      "This is an imported arithmetic input of Alpöge, Anonymous and Claude. The subsequent removal of the box allowance uses a new argument."
+    ]
+  },
+  "fixed-prime:theorem:7.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7",
+      "page": 35
+    },
+    "hypotheses": [
+      "Use the distinguished rational H from Proposition 6.2. Fix a nonzero integral X, a finite set of primes and s < H(X).",
+      "Along an unbounded sequence of common positive m, match Xᵐ at prime p to an integral tensor of cost at most ms when nonzero, modulo p raised to exponent bₚ,ₘ ≥ 0."
+    ],
+    "conclusion": "The limsup of Σₚ bₚ,ₘ log p divided by m is at most log ‖X‖₂. The same H gives both the adelic comparison and a sharp measured system. More generally either construction can start from a Definition 3.1 geometry satisfying (2.6) universally at one fixed prime.",
+    "techniques": [
+      "Signed amplification",
+      "Disintegration of squared entries",
+      "Geometric monotonicity"
+    ],
+    "proofOutline": "Feed the conditional distributions of normalized squared entries to the arithmetic branch of Lemma 6.5. The size is m log ‖X‖₂. Remove the loss factor by taking the tolerance down to zero.",
+    "limitations": [
+      "This is a common sufficient input. It entails no uniqueness assertion about an underlying source."
+    ],
+    "logic": {
+      "requires": [
+        "aac:distinguished-minimal-flat-with-finite-prime-estimate"
+      ],
+      "provides": [
+        "tensor:distinguished-flat-both-comparisons"
+      ]
+    }
+  },
+  "fixed-prime:proposition:8.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "8",
+      "page": 36
+    },
+    "hypotheses": [
+      "Fix one ordered spanning test with supported row simplices, column margins m and total loss L as in §6."
+    ],
+    "conclusion": "A single matrix satisfying (6.3) exists exactly when L + m·z ≤ Σⱼ log ‖(Vⱼᵢ exp(zᵢ))ᵢ‖₂ for every real vector z. For feasible margins the infimum after subtracting m·z equals max_W C₂(V,w).",
+    "techniques": [
+      "Relative entropy",
+      "Convex separation",
+      "Column rescaling"
+    ],
+    "proofOutline": "Optimize each row with weights proportional to squared rescaled entries. Separate a violating pair of margins and loss from the closed downward feasible set.",
+    "limitations": [
+      "The optimizing prices need not be finite. The determinant interpretation uses the ordinary zero-step nonsingular square case."
+    ]
+  },
+  "fixed-prime:theorem:10.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "10",
+      "page": 45
+    },
+    "hypotheses": [
+      "Use a measured pair X of limiting rank R with admissible fixed-arity charts, graph and divergent height scale as in §§9–10."
+    ],
+    "conclusion": "One increasing family of actual induced subobjects simultaneously realizes every limiting mass s ∈ [0,R] and the maximum degree C_X(s). The reverse support transform holds. For interior s the normalized finite suprema converge along the ultrafilter for any prescribed masses converging to s.",
+    "techniques": [
+      "Mask interpolation",
+      "Concave majorants",
+      "Supporting lines",
+      "Diagonal choice of flags"
+    ],
+    "proofOutline": "Interpolate trials to control the concavity defect and use compact price intervals at interior masses. Obtain endpoint optimizers separately. Construct nested finite families and pass to a simultaneous flag.",
+    "limitations": [
+      "The endpoints may differ from the zero and full objects. Exact mass prescriptions at each index are treated separately from simultaneous limiting attainment."
+    ]
+  },
+  "fixed-prime:example:10.6": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "10",
+      "page": 47
+    },
+    "hypotheses": [
+      "Take Hᵢ = i log 2 and a step of mass 1/i. In its square take the graph of multiplication by 2^(i²). Use identity transitions."
+    ],
+    "conclusion": "The graph pair and its quotient in the square both have limiting rank zero. Their degrees are −1 and +1 respectively. The quotient and the zero object have the same support function.",
+    "techniques": [
+      "Vanishing mass",
+      "Projection loss",
+      "Additivity of degree"
+    ],
+    "proofOutline": "Multiplying the logarithm i² log 2 by 1/i gives the full height scale. The normalized contribution remains after the rank vanishes.",
+    "limitations": [
+      "The coefficient exceeds the height range of an ordinary scalar in K. The graph sequence is admissible."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "An admissible measured pair",
+      "readout": "Ordered slope distribution",
+      "target": "Total degree",
+      "fibres": "Pairs with the same slope distribution",
+      "preserved": "The integral of the interior slopes",
+      "lost": "Rank-zero endpoint contributions",
+      "obstruction": "The empty slope distribution occurs at degrees of opposite sign",
+      "completion": "Include both endpoint degrees in the integration formula (10.9)",
+      "cost": "Two endpoint contributions plus the interior integral",
+      "stability": "Even the support function can leave the right endpoint degree undetermined."
+    }
+  },
+  "fixed-prime:theorem:11.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "11",
+      "page": 48
+    },
+    "hypotheses": [
+      "Use two free lattices of ordinary rank r in a common K-space, with an A-basis expressed in O-coordinates. Represent the transition on full measured components."
+    ],
+    "conclusion": "For decreasing ordinary caps bⱼ, the polygon is C_X(s) = Σⱼ bⱼ min(1,max(0,s−j+1)) and the support is P_X(t) = Σⱼ max(0,bⱼ−t).",
+    "techniques": [
+      "Simultaneous basis",
+      "Ordinary line splitting",
+      "Support functions"
+    ],
+    "proofOutline": "Recover the scalar contributions in a common cap basis and add their supports. Linear interpolation gives the polygon at real masses.",
+    "limitations": [
+      "This concerns the ordinary pair inside measured geometry. The total degree by itself does not specify the caps."
+    ]
+  },
+  "fixed-prime:proposition:11.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "11",
+      "page": 49
+    },
+    "hypotheses": [
+      "Take the Euler pair M and finite-list data from Paper I §6.1. Use the rational measured system and residue comparisons in Paper II."
+    ],
+    "conclusion": "The residue optimization (11.4) computes C_M(s). Relative separation (R) holds exactly when C_M(r − 1/2) ≤ C_M(r) for every Euler list of positive rank r.",
+    "techniques": [
+      "Residue comparison",
+      "Ordinary caps",
+      "Finite obstruction criterion"
+    ],
+    "proofOutline": "Compute the residue term for the Euler directions. Paper I, Lemma 2.3 and Proposition 6.4 reduce surjectivity to nonnegative smallest cap. Formula (11.3) reads this sign in the last half unit.",
+    "limitations": [
+      "The equality of criteria does not establish that sign from the measured axioms alone."
+    ],
+    "logic": {
+      "requires": [
+        "sequence:uniform-euler-half-step-inequality"
+      ],
+      "provides": [
+        "sequence:relative-separation-fixed-diagram"
+      ]
+    }
+  },
+  "fixed-prime:proposition:11.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "11",
+      "page": 50
+    },
+    "hypotheses": [
+      "Use generated U,V ⊆ Wⁿ with masses u,v and w = μ(U ∩ V). Take positive integral N, B_N with rows (1,1),(N,2N) tensored with Iₙ, and f_N(x,y)=x+Ny."
+    ],
+    "conclusion": "The negative degree of B_N(U ⊕ V) is (u+v−2w) log N + O(n+h₀(U)+h₀(V)). The local row loss changes from its N = 1 value by (v−w) ordₚ(N).",
+    "techniques": [
+      "Shear of graphs",
+      "Composition of integral losses",
+      "Kernel correction"
+    ],
+    "proofOutline": "Compare the graph with graph lines through meets and joins. Factor the row through diag(1,N), subtracting the contribution of the kernel over U ∩ V.",
+    "limitations": [
+      "For N > 1 the weighted loss difference divided by log N is exact. Extracting the graph coefficient requires controlling its error."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A pair of generated subspaces",
+      "readout": "Their individual dimensions u and v",
+      "target": "The intersection mass w",
+      "fibres": "Pairs with the same two masses",
+      "preserved": "Each marginal mass",
+      "lost": "The joint overlap",
+      "obstruction": "Coincident and independent nondegenerate centred steps may have equal marginals",
+      "completion": "Adjoin g from the leading graph term to recover (u+v−g)/2, or h from the normalized difference of two row losses to recover v−h",
+      "cost": "One additional scalar given both margins",
+      "stability": "The row subtraction is exact for integral N > 1. The graph has a height-dependent additive error."
+    }
+  },
+  "fixed-prime:example:11.6": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "11",
+      "page": 51
+    },
+    "hypotheses": [
+      "Choose two unary steps with a centred bivariate Gaussian law, nonzero variances, zero thresholds and admissible correlation ρ. Set α = arccos ρ."
+    ],
+    "conclusion": "The two masses are 1/2. The leading graph coefficient is α/π and the normalized row loss increment is α/(2π). Independence gives 1/2 and 1/4, respectively.",
+    "techniques": [
+      "Rotational invariance",
+      "Angular sector measure",
+      "Graph and row formulas"
+    ],
+    "proofOutline": "The signs differ in two sectors of angle α. Substitute their probability into Proposition 11.5 and check the degenerate endpoints separately.",
+    "limitations": [
+      "The Gaussian formula is conditional on the joint law. It does not assert that every numerical angle is available in every arithmetic object."
+    ]
+  },
+  "fixed-prime:theorem:12.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "12",
+      "page": 52
+    },
+    "hypotheses": [
+      "Fix a generic isomorphism f : E → F of rank R measured diagrams as in §12.1.",
+      "Let I ⊆ (0,R) be any Lebesgue measurable set of length x. Choose each endpoint indicator independently in {0,1}."
+    ],
+    "conclusion": "The integral over I of q_F − q_E plus the chosen left and right endpoint degree increments is at most L_a(f,x) + L_b(f,x). For integrality on both charts the slope increments are nonnegative almost everywhere and endpoint increments are nonnegative, with equality on the full interval including both ends.",
+    "techniques": [
+      "Weighted flag increments",
+      "Finite sublattice interpolation",
+      "Supermodular maximization"
+    ],
+    "proofOutline": "Interpolate the two degree functions on a common finite lattice and choose flags representing the vertices. Apply Lemma 12.1 to the selected masses and pass to the limiting comparison.",
+    "limitations": [
+      "The reverse comparison uses f⁻¹. Even rank-zero factors enter the endpoint terms. With integrality and scalar clearings for both inverse chart maps, the endpoint increments vanish."
+    ]
+  },
+  "fixed-prime:theorem:12.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "12",
+      "page": 54
+    },
+    "hypotheses": [
+      "Use the generic isomorphism of §12 and lift its relation graph before projecting. Write Fᵢₚ± for the two truncated relative sizes (12.5).",
+      "For (12.7) take 0 < x < R. For (12.8) assume p_a(f) = 0 and take 0 < x ≤ R."
+    ],
+    "conclusion": "The finite-chart cost L_a(f,x) is the normalized ultralimit of the log-prime weighted integer-depth minima in (12.7). Under p_a(f) = 0 it reduces to the normalized weighted sum of min(x,bᵢₚ,ₕ⁺) over primes and positive depths.",
+    "techniques": [
+      "Integer valuation layers",
+      "Local rescaling",
+      "Summability of projection costs"
+    ],
+    "proofOutline": "Use Lemma 12.3 to split scalar rescaling into numerator and denominator valuations, justify the minimizing choices and sum the decreasing increments in the integral case.",
+    "limitations": [
+      "A single residue test can discard all higher layers. At rank zero use L_a(f,0) = p_a(f⁻¹)."
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Shadow Theory: Public Research Website
 
+**Updating EverythingEquation? Read [START_HERE_AI.md](START_HERE_AI.md) first.** The [research workflow](RESEARCH_INTEGRATION_MANUAL.md) applies to new and revised papers. Run `npm run research:update` after intentional source edits, followed by `npm run research:verify`. Check the [release instructions](RESEARCH_VERIFICATION_CHECKLIST.md) before handoff.
+
 The public home of **Shadow Theory**: a seven-paper mathematical framework for
 source–readout non-equivalence, target-relative obstruction, canonical minimal
 completion, geometric realization, exact projected dynamics, and internal
@@ -34,7 +36,7 @@ than silently producing an incomplete Atlas.
 ## Quick start
 
 ```bash
-npm install
+npm ci
 npm run dev          # http://localhost:3000
 npm run build        # full production build (run before pushing)
 ```

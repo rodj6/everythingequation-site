@@ -22,6 +22,201 @@ version: 2
 #     in src/config/quantum.ts; the registry here owns their editorial summaries.
 # ============================================================================
 papers:
+  # Current research editions. Exact metadata and web introductions in content/research-editions/catalog.json.
+  - id: paper:edition:covariance-bounds
+    slug: covariance-bounds
+    category: branch
+    visibility: public
+    title: "Covariance Bounds for Coarse-Grained Linear Langevin Dynamics"
+    role: "Two equilibrium models bracket the Laplace transform of the observed covariance. At a single time lag their ordering can fail."
+    summary: "For a linear projection of reversible overdamped Langevin dynamics, two Markov models put the transformed autocovariance between explicit matrix bounds. Each refinement tightens both bounds. At a fixed positive Laplace parameter, every matrix in the interval can be approached by compatible dynamics."
+    date: "2026-12-13"
+    zenodo: 25138240
+    doi: "10.5281/zenodo.25138240"
+    webUrl: /research/covariance-bounds
+    pdfUrl: /publications/research-editions/covariance-bounds.pdf
+    texUrl: /publications/research-editions/covariance-bounds.tex
+    supports: []
+
+  - id: paper:edition:envariance
+    slug: envariance
+    category: branch
+    visibility: public
+    title: "Certifying Local Unitarity by Envariance: Sharp Bounds for Finite and Thermal Probes"
+    role: "An entangled state nearly returns after two independent local operations. How close must each operation be to a unitary?"
+    summary: "On finite Schmidt support the smallest Schmidt probability enters the sharp small-error bound. Allowing leakage can turn a linear error into a square-root error. With several probes, the geometry of their supports decides whether the test covers the whole space and how quickly the error falls."
+    date: "2026-12-13"
+    zenodo: 25140516
+    doi: "10.5281/zenodo.25140516"
+    webUrl: /research/envariance
+    pdfUrl: /publications/research-editions/envariance.pdf
+    texUrl: /publications/research-editions/envariance.tex
+    supports: [quantum-measurement]
+
+  - id: paper:edition:bistochastic-dilations
+    slug: bistochastic-dilations
+    category: branch
+    visibility: public
+    title: "Finite Bistochastic Dilations of Markov Chains: Hidden States and Observable Histories"
+    role: "A fixed partition and a single preparation can reproduce prescribed visible dynamics. The required hidden space depends on how much of the history must agree."
+    summary: "For n visible states and h transitions, a bistochastic chain needs at most n + h(n − 1) states. The worst case attains that bound even when the observer checks just one time at once."
+    date: "2026-12-13"
+    zenodo: 25144820
+    doi: "10.5281/zenodo.25144820"
+    webUrl: /research/bistochastic-dilations
+    pdfUrl: /publications/research-editions/bistochastic-dilations.pdf
+    texUrl: /publications/research-editions/bistochastic-dilations.tex
+    supports: []
+
+  - id: paper:edition:faraday
+    slug: faraday
+    category: branch
+    visibility: public
+    title: "First-Order Gravitational Faraday Correspondence in Unpolarized Two-Killing Vacuum General Relativity"
+    role: "Two quantizations of the two-Killing vacuum sector give the same first-order polarization rotation in the velocity-matched narrow-packet limit."
+    summary: "The calculation begins with a normalizable packet and a regulated detector. Differentiate the full normalized pairing first, remove the oscillator cutoff on the derivative, then take the narrow-packet limit. Both detector choices give the same coefficient at finite width. The limiting value is eight times the clock interval Δτ₀ for all five canonical orderings."
+    date: "2026-11-23"
+    zenodo: 24484364
+    doi: "10.5281/zenodo.24484364"
+    webUrl: /research/faraday
+    pdfUrl: /publications/research-editions/faraday.pdf
+    supports: [quantum-gravity]
+
+  - id: paper:edition:observable-completion
+    slug: observable-completion
+    category: branch
+    visibility: public
+    title: "Observable-Quotient Dynamical Completion, Noncommuting Leakage Bounds, and the Five-Silo Realization Hierarchy"
+    role: "Two instruments with identical first readings tolerate different amounts of control noise when later records test positivity."
+    summary: "For the matched passive instruments studied here, coherent Lüders back-action tolerates control noise of order ε. Classical confusion on the same readout loses a logarithmic factor at the stated common pooled weight budget. The test has to work uniformly over trace-one Hermitian candidates with a negative eigenvalue of magnitude at least ε."
+    date: "2026-11-24"
+    zenodo: 24489917
+    doi: "10.5281/zenodo.24489917"
+    webUrl: /research/observable-completion
+    pdfUrl: /publications/research-editions/observable-completion.pdf
+    supports: [quantum-measurement]
+
+  - id: paper:edition:outcome-counts
+    slug: outcome-counts
+    category: branch
+    visibility: public
+    title: "How Many Outcomes Are Needed to Attain the Quantum Fisher Information?"
+    role: "Two real parameters can require quadratically many detector outcomes, even when each measurement effect can have arbitrary rank."
+    summary: "Each edge of a complete graph forces an outcome. The optimal measurement is unique up to splitting and relabelling, and deleting even one required outcome incurs a positive loss. A distance between Gram factorizations measures how close a smaller measurement can come."
+    date: "2026-12-13"
+    zenodo: 25141526
+    doi: "10.5281/zenodo.25141526"
+    webUrl: /research/outcome-counts
+    pdfUrl: /publications/research-editions/outcome-counts.pdf
+    texUrl: /publications/research-editions/outcome-counts.tex
+    supports: [quantum-measurement]
+
+  - id: paper:edition:paths-records
+    slug: paths-records
+    category: branch
+    visibility: public
+    title: "Bohmian Paths and Position Records at Different Times"
+    role: "In a family of symmetric traps, at most one undisturbed Bohmian particle changes sides. Local measurements give a different joint law across times."
+    summary: "For the specified superposition of ground and first excited products in symmetric Dirichlet traps, at most one particle ever crosses the centre. Given a crossing, each trap’s share of the total energy gap is exactly its chance of hosting that crossing. This determines the sign process and gives a closed expression for the trajectory curve in Helling’s experiment."
+    date: "2026-12-13"
+    zenodo: 25142677
+    doi: "10.5281/zenodo.25142677"
+    webUrl: /research/paths-records
+    pdfUrl: /publications/research-editions/paths-records.pdf
+    texUrl: /publications/research-editions/paths-records.tex
+    supports: [quantum-measurement]
+
+  - id: paper:edition:quintic
+    slug: quintic
+    category: independent
+    visibility: public
+    title: "Rational Points on a Rank-Three Genus-Two Quintic"
+    role: "A genus-two quintic has exactly seventeen rational points. Its Jacobian has rank three, beyond the usual classical Chabauty range."
+    summary: "The Jacobian has Mordell–Weil rank three, larger than the genus. Two-cover descent partitions the search into six realised squareclasses. Elliptic Chabauty at the completely split prime 1597 settles one class using an unconditional rank bound over the field of an unordered pair of roots."
+    date: "2026-12-10"
+    zenodo: 25039749
+    doi: "10.5281/zenodo.25039749"
+    webUrl: /research/quintic
+    pdfUrl: /publications/research-editions/quintic.pdf
+    texUrl: /publications/research-editions/quintic.tex
+    supports: []
+
+  - id: paper:edition:spherical-brst
+    slug: spherical-brst
+    category: branch
+    visibility: public
+    title: "Critical BRST Quantization, Perturbative Tidal Structure, and Non-Gradient Ricci-Soliton Renormalization Group Flow of Spherically Reduced Einstein–Scalar Gravity"
+    role: "The positive similarity branch of the one-loop flow has a unique real continuation and a finite, nonzero Kasner prefactor."
+    summary: "At leading logarithmic order the similarity equations reduce to a single Abel equation. Its positive branch continues for every positive similarity variable. The corresponding Lorentzian metrics admit a soliton vector field at the specified expansion rate, with no gradient potential at that rate. The exact n = 4 cone also admits a steady gradient representation."
+    date: "2026-12-13"
+    version: "Version 1.1"
+    zenodo: 25139657
+    doi: "10.5281/zenodo.25139657"
+    webUrl: /research/spherical-brst
+    pdfUrl: /publications/research-editions/spherical-brst.pdf
+    texUrl: /publications/research-editions/spherical-brst.tex
+    supports: [quantum-gravity]
+
+  - id: paper:edition:unsharpness
+    slug: unsharpness
+    category: branch
+    visibility: public
+    title: "Quantum Measurement Unsharpness Under White Noise: Sharp Bounds and Recovery from Coincidences"
+    role: "White noise can improve a measurement’s worst-input repeatability. Four outcomes suffice for this reversal in every dimension from two upwards."
+    summary: "The sharp bound for Mitra’s worst-input score fixes the largest possible reversal at each dimension, outcome count and noise level. For the maximally mixed input the threshold is quite different. The score stays monotone through dimension nine, and the first failure in dimension ten takes 91 outcomes."
+    date: "2026-12-13"
+    zenodo: 25146109
+    doi: "10.5281/zenodo.25146109"
+    webUrl: /research/unsharpness
+    pdfUrl: /publications/research-editions/unsharpness.pdf
+    texUrl: /publications/research-editions/unsharpness.tex
+    supports: [quantum-measurement]
+
+  - id: paper:edition:sequence-fields
+    slug: sequence-fields
+    category: independent
+    visibility: public
+    featured: true
+    title: "Arithmetic Geometry of Rational Sequence Fields: Derivations, Formal Rigidity and Curvature"
+    role: "Two rings remember arithmetic data that field cohomology loses. Signed curvature identifies the entire kernel, and a normalized residue trace recovers the difference between lifts."
+    summary: "One ring controls denominators, the other the normalized absolute value. Requiring forms to be regular on both sides leaves a record of degree. Pass to the field alone and that record can vanish. Theorems 10.1 and 11.1 identify exactly what disappears and how a logarithmic primitive recovers the difference between two lifts. Neither calculation assumes arithmetic separation."
+    date: "2026-12-15"
+    zenodo: 25220335
+    doi: "10.5281/zenodo.25220335"
+    webUrl: /research/sequence-fields
+    pdfUrl: /publications/research-editions/sequence-fields.pdf
+    supports: []
+
+  - id: paper:edition:measured-subspaces
+    slug: measured-subspaces
+    category: independent
+    visibility: public
+    featured: true
+    title: "An Arithmetic System of Measured Subspaces: Gaussian Filtrations, Local Comparison and Arakelov Degree - A Mathematical Reconstruction of the Alpöge–Anonymous–Claude Lean 4 Development"
+    role: "Jeremy Rodgers reconstructs the Lean 4 arithmetic system of Levent Alpöge, Anonymous and Claude. Gaussian probabilities measure intersections, and one rational system admits local models at every prime."
+    summary: "In the arithmetic system of Levent Alpöge, Anonymous and Claude, these probabilities coexist with integer matrices, integral models at each prime and reduction to residue fields. A four-cycle obstruction leads to a tensor functional that governs both the dimensions and the simultaneous losses at finite sets of primes."
+    date: "2026-12-15"
+    zenodo: 25220760
+    doi: "10.5281/zenodo.25220760"
+    webUrl: /research/measured-subspaces
+    pdfUrl: /publications/research-editions/measured-subspaces.pdf
+    supports: []
+
+  - id: paper:edition:fixed-prime
+    slug: fixed-prime
+    category: independent
+    visibility: public
+    featured: true
+    title: "A Fixed-Prime Criterion for Adelic Tensor Comparison: Sharp Entropy Bounds and Measured Lattices over Rational Sequence Fields"
+    role: "A uniform congruence test at one prescribed prime characterizes a global rational product inequality. A measured system attains the sharp entropy coefficient of one half."
+    summary: "Theorem 2.2 asks the same question for rational tensor geometry. Choose one prime, even 2. A positive retained fraction at every fixed positive size gap, uniform over the required finite formats and depths, characterizes the product inequality across all places. Under the additional geometric laws, one rational input supplies both adelic comparison and a measured arithmetic system."
+    date: "2026-12-15"
+    zenodo: 25228539
+    doi: "10.5281/zenodo.25228539"
+    webUrl: /research/fixed-prime
+    pdfUrl: /publications/research-editions/fixed-prime.pdf
+    supports: []
+
   - id: paper:consciousness:continuity-note
     slug: conscious-scaffolding-and-preference-for-continuity
     category: branch

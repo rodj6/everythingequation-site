@@ -703,7 +703,7 @@ a[id]:empty {
    SITE CHROME: header, menu, footer
    Tabs come from src/config/navigation.ts.
    Breakpoints here are in em, so a reader who has raised the browser's
-   default text size gets the roomier layout sooner (80em = 1280px at
+   default text size gets the roomier layout sooner (88em = 1408px at
    the usual 16px).
    ============================================================ */
 
@@ -749,8 +749,8 @@ a[id]:empty {
   display: flex;
   height: 100%;
   align-items: center;
-  padding: 0 0.5rem;
-  font-size: 0.78rem;
+  padding: 0 0.36rem;
+  font-size: 0.77rem;
   color: hsl(var(--muted-foreground));
   white-space: nowrap;
   transition: color 0.15s ease;
@@ -830,13 +830,13 @@ a[id]:empty {
   .site-header-bar { padding: 0 2rem; }
   .site-menu-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 80em) {
+@media (min-width: 88em) {
   .site-nav { display: block; }
   .site-menu-toggle, .site-menu, .site-menu-fallback { display: none; }
 }
 @media (min-width: 96em) {
-  .site-nav a { padding: 0 0.7rem; font-size: 0.875rem; }
-  .site-nav a[aria-current="page"]::after { left: 0.7rem; right: 0.7rem; }
+  .site-nav a { padding: 0 0.42rem; font-size: 0.81rem; }
+  .site-nav a[aria-current="page"]::after { left: 0.55rem; right: 0.55rem; }
   .site-nav li.site-nav-rule { margin: 0 0.6rem; }
 }
 

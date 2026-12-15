@@ -124,8 +124,12 @@ for (const route of ['/consciousness', '/consciousness/monograph', '/consciousne
 for (const document of documents) check(llms.includes(document.url), `Machine orientation omits ${document.url}`);
 for (const guide of editorial.guides) check(llms.includes(`/consciousness/guides/${guide.slug}`), `Machine orientation omits guide ${guide.slug}`);
 check(llms.includes('all admitted finite native continuations'), 'Machine orientation omits all-future scope');
-check(llms.includes('no new neural-data validation'), 'Machine orientation omits empirical status');
-check(feed.includes('10.5281/zenodo.22853774'), 'Feed omits current publication DOI');
+// The October revision supersedes the September edition and names its physical conditions explicitly.
+const currentDOI = '10.5281/zenodo.23755118';
+check(llms.includes(currentDOI) && llms.includes('not a derivation or independent validation of them') &&
+  llms.includes('Certification of a nominated implementation separately requires the existing A1 physical conditions'),
+  'Machine orientation omits conditional status or physical certification requirements');
+check(feed.includes(currentDOI), 'Feed omits current publication DOI');
 check(!sitemap.includes('/problems/consciousness-field-theorem</loc>'), 'Sitemap retains redirected current-facing predecessor route');
 check(manifest.documents.length === documents.length, 'Manifest disagrees with maintained document inventory');
 check(manifest.guides.length === editorial.guides.length, 'Manifest disagrees with maintained guide inventory');
@@ -148,7 +152,7 @@ check(archive.includes('not evidence or results of SPC-2'), 'Historical archive 
 check(archive.includes('noindex'), 'Historical archive should follow the existing noindex archive policy');
 const paper = (await read('/papers/shadow-theory-and-consciousness')).text;
 check(paper.includes('"@type":"Book"'), 'Current publication is not identified as a Book');
-check(paper.includes('https://doi.org/10.5281/zenodo.22853774'), 'Current paper DOI is incorrect');
+check(paper.includes('https://doi.org/' + currentDOI), 'Current paper DOI is incorrect');
 check(!paper.includes('href="undefined"'), 'Current paper contains an undefined download link');
 check(!paper.includes('noindex'), 'Current publication accidentally noindexed');
 check(paper.includes('/publications/consciousness/social.png'), 'Current publication social image is missing');

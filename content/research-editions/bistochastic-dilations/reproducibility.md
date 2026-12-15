@@ -1,0 +1,1 @@
+The supplement includes the manuscript source and exact arithmetic checks of the constructions, counterexamples and selected boundary cases. The arguments above do not rely on numerical searches or an independent Lean build. AI systems assisted with mathematical development, literature searches, proof checking, code and manuscript preparation.

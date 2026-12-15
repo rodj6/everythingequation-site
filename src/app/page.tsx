@@ -1,3 +1,5 @@
+import ResearchShelf from '@/components/research-shelf';
+import ArithmeticFeature from '@/components/arithmetic-feature';
 import SourceLiftFeature from '@/components/source-lift-feature';
 import RiemannHypothesisFeature from '@/components/riemann-hypothesis-feature';
 import NewReadingEditionFeatures from '@/components/new-reading-edition-features';
@@ -83,6 +85,7 @@ export default async function HomePage() {
           <nav className="home-start" aria-label="Where to start">
             <p className="section-label">Where to start</p>
             <ul>
+              <li><Link href="/arithmetic"><strong>The Arithmetic Behind the Shadows</strong><span>What one prime can tell us about all places.</span></Link></li>
               <li><Link href={rhPublication.route}><strong>Riemann Hypothesis in Lean</strong><span>The referee reconstruction in a chaptered reader.</span></Link></li>
               <li><Link href="/quantum-measurement"><strong>Quantum Measurement &amp; Born Rule</strong><span>Events, statistics and physical records.</span></Link></li>
               <li><Link href="/consciousness/ai-alignment"><strong>AI Alignment &amp; Consciousness</strong><span>Cooperation grounded in understanding.</span></Link></li>
@@ -164,7 +167,9 @@ export default async function HomePage() {
         </nav>
 
         <p className="home-band" id="home-research"><span>New research</span></p>
-      <NewReadingEditionFeatures />
+        <ArithmeticFeature />
+        <ResearchShelf domain="" />
+        <NewReadingEditionFeatures />
       <RiemannHypothesisFeature />
       <section aria-labelledby="source-readout-heading" className="card-surface relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
         <p className="section-label">Source–Readout Theory · Complete technical articles</p>

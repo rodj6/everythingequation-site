@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Papers",
   description:
-    "Papers and DOIs for AdS4 gravitational reconstruction, Haar unitary derivative moments, the Riemann Hypothesis reconstruction from Lean, and Shadow Theory research.",
+    "Read the papers, proofs and original publications in quantum measurement, source and readout, gravity, number theory and Shadow Theory.",
   alternates: { canonical: "/papers" },
 };
 
@@ -26,7 +26,9 @@ export default async function PapersPage() {
     .sort((a, b) => (a.number ?? 99) - (b.number ?? 99));
   const quantum = papers.filter((p) => p.researchProgramme === "quantum-measurement");
   const consciousness = papers.filter((p) => p.researchProgramme === "consciousness");
-  const branch = papers.filter((p) => p.category === "branch" && !p.researchProgramme);
+  const editions = papers.filter((p) => p.editionDomain);
+  const editionDomains = [...new Set(editions.map((p) => p.editionDomain))];
+  const branch = papers.filter((p) => p.category === "branch" && !p.researchProgramme && !p.editionDomain);
   const superseded = papers.filter((p) => p.category === "superseded");
   const historical = papers.filter((p) => p.category === "historical");
 
@@ -36,20 +38,31 @@ export default async function PapersPage() {
         <p className="section-label">Papers</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Paper index</h1>
         <p className="mt-4 text-lg leading-relaxed text-mute">
-          The seven canonical papers establish the source–readout foundation. The
-          follow-on Sealed or Leaky paper quantifies missing information and operational access. The
-          Quantum Measurement programme develops its own explicit physical constitutions,
-          with a complete monograph and two companion papers. The consciousness monograph
-          develops SPC-2 in the revised edition of 28 October 2026, integrating its later programme and affirmative AI argument.
-          Three companion papers examine relational boundaries, effective interface learning and
-          the identification of binary realizations. Further publications develop
-          conscious scaffolding, bounded agency and reflective AI alignment.
-          Superseded canonical versions are the June 2026 six-paper stack the
-          current sequence replaced. Historical papers are the earlier Everything
-          Equation / Tier-0 era archive, retained for the record and superseded as
-          authority.
+          Read the mathematics by subject or follow a paper back to its original publication.
+          The seven canonical papers establish the source–readout framework. Independent
+          mathematics and historical editions retain their own publication records.
         </p>
       </header>
+      <section aria-labelledby="edition-heading">
+        <Link href="/arithmetic" className="mb-6 block text-glow hover:underline">Featured programme · The Arithmetic Behind the Shadows →</Link>
+        <h2 id="edition-heading" className="text-2xl font-bold tracking-tight">Research editions</h2>
+        <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          {editionDomains.map(domain => (
+            <div key={domain}>
+              <h3 className="section-label">{domain}</h3>
+              <ul className="mt-3 divide-y divide-edge border-y border-edge">
+                {editions.filter(p => p.editionDomain === domain).map(p => (
+                  <li key={p.slug} className="py-4">
+                    <Link className="font-semibold leading-snug text-glow hover:text-glow-strong" href={p.webUrl!}>{p.displayTitle}</Link>
+                    <p className="mt-2 text-sm leading-relaxed text-mute">{p.role}</p>
+                    <Link className="mt-2 inline-block text-sm text-mute underline underline-offset-4 hover:text-fg" href={'/papers/' + p.slug}>Publication and DOI</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
       <NewReadingEditionFeatures />
       <RiemannHypothesisFeature />
       <SourceLiftFeature/>
@@ -70,9 +83,9 @@ export default async function PapersPage() {
       <SealedLeakyFeature />
 
       <section aria-labelledby="quantum-heading">
-        <p className="section-label">15 September 2026 · Version 2</p>
+        <p className="section-label">September and October 2026</p>
         <h2 id="quantum-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Quantum Measurement &amp; Born Rule</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-mute">Three complete, browser-readable publications. The monograph integrates the programme; each companion preserves its own proof sequence and publication provenance.</p>
+        <p className="mt-3 max-w-3xl leading-relaxed text-mute">The monograph and its companions develop the measurement programme. Later studies test its assumptions on preparation, equilibrium, dynamics and retained records.</p>
         <Link href="/quantum-measurement" className="mt-4 inline-block text-sm font-medium text-glow hover:text-glow-strong">Programme overview and reading paths →</Link>
         <div className="mt-6 grid gap-4 md:grid-cols-3">{quantum.map((paper) => <PaperCard key={paper.slug} paper={paper} />)}</div>
       </section>

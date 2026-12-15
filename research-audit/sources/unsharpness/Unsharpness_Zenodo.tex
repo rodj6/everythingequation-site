@@ -1,0 +1,1197 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,mathtools,amssymb}
+\usepackage[hmargin=1.11in,vmargin=1.04in,letterpaper]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ea}{\mathcal E'}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pp}[1]{[#1]_+}
+\hypersetup{pdftitle={Quantum measurement unsharpness under white noise: sharp bounds and recovery from coincidences},pdfauthor={Jeremy Rodgers},pdfsubject={Finite quantum measurements, repeatability and identification. DOI 10.5281/zenodo.25146109},pdfkeywords={POVMs, unsharpness, white noise, repeatability, measurement tomography}}
+\title[Quantum measurement unsharpness under white noise]{Quantum measurement unsharpness under white noise\\
+\large Sharp bounds and recovery from coincidences}
+\author{Jeremy Rodgers}
+\dedicatory{\normalfont\small Independent Researcher\\
+\footnotesize\href{https://everythingequation.com}{everythingequation.com}\enspace\textperiodcentered\enspace\doi{10.5281/zenodo.25146109}}
+\date{}
+\keywords{POVM, unsharpness, white noise, repeatability, measurement tomography}
+\begin{document}
+\begin{abstract}
+Uniform noise can make a measurement easier to repeat. We quantify this effect for Mitra's
+two instrument-independent unsharpness scores. For the worst input
+we find the largest possible reversal at every dimension, outcome
+count and noise level. We classify all maximizers when the reversal is positive.
+The minimum outcome count for a reversal is four in every dimension at least two. For the
+maximally mixed input the score is monotone for every measurement
+through dimension nine. We determine the first failing outcome count
+in every higher dimension, beginning with 91 in dimension ten.
+We then ask whether the reversal can be diagnosed from records that
+retain equality of outcomes. Even complete sequential L\"uders
+records of this kind can hide a maximal reversal. For irreducible measurements,
+exact laws up to a finite length identify both scores. With comparisons across
+fresh preparations, $m$ observations per record suffice for $m$
+unnamed outcomes. This order is necessary in general even to decide
+worst-input monotonicity. The sharp H\"older exponent for score recovery is $1/m$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Consider a qubit detector with four lights and diagonal effects. On one basis state it always
+lights the first. On the other it lights one of the remaining three,
+uniformly at random. To make a second reading agree with the first,
+one can prepare a state chosen in response to the first light.
+For each of the last three lights the best attainable probability of
+agreement is only one third. Now replace each output, independently with probability $1/4$,
+by a uniformly chosen light. The worst input's optimal
+agreement probability \emph{rises} from $1/3$ to $11/32$.
+The added chance to reach the first light more than offsets the
+reduction in its reliability.
+
+This example is due to Google DeepMind's Formal Papers entry
+\cite[Note 1]{fp}. It concerns a conjecture of Mitra \cite{mitra},
+who proposed measures of unsharpness that do not require assigning
+numerical values to the outcomes. Their operational basis is
+repeatability. One optimizes the measurement instrument for a given
+observable, then evaluates the failure probability on the worst input
+or on the maximally mixed input. Can adding uniform noise ever reduce
+either failure probability? Mitra gave a test for each observable
+and conjectured a negative answer for both scores on qubits.
+The Formal Papers entry refutes the worst-input assertion and proves
+the averaged one. A separate trureturing dossier \cite{tt} gives
+a four-outcome example with distinct positive definite effects.
+
+\subsection*{Results}
+We determine how large a reversal can be, when it is possible and
+which observations can reveal it. The answers distinguish three
+features of the experiment.
+
+\smallskip\noindent
+\emph{Choice of input.}
+For the worst input, Theorem~\ref{thm:worst} reduces the optimization to one integer.
+The opening example is extremal in the four-outcome problem even
+with no dimension limit. Theorems~\ref{thm:average} and
+\ref{thm:counts} give a sharp normalized bound and the averaged
+thresholds. Commuting effects suffice throughout Table~\ref{tab:counts}.
+
+\begin{table}[ht]
+\caption{Least number of outcomes permitting a strict decrease of
+unsharpness under some amount of uniform outcome noise. A dash
+means there is no such measurement.}\label{tab:counts}
+\centering
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Dimension & $1$ & $2$--$9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$--$16$ & $\ge17$\\
+\midrule
+Worst input & --- & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4\\
+Average & --- & --- & 91 & 56 & 28 & 10 & 6 & 5 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+\emph{Choice of score.}
+The two numbers needed for each noise curve are the original score
+and the robustness of measurement. They also give a closed formula
+for the greatest monotone lower bound. We give a best uniform
+monotone approximation in Section~\ref{sec:repair}.
+
+\smallskip\noindent
+\emph{Choice of records.}
+Independence of the numerical values of the outcomes does not settle
+whether their identities can be discarded. If the detector is used
+repeatedly on the same system, two experiments can agree on every
+pattern of equalities between successive or distant readings, at
+every noise level, yet give opposite answers to the monotonicity
+test. The obstruction can persist with just two unnamed outcomes.
+We identify what these records recover on irreducible sectors.
+Comparisons across independent preparations lead instead to a sharp
+finite order of identification and a stability bound
+(Sections~\ref{sec:single} and \ref{sec:reset}).
+
+\subsection*{Relation to prior work}
+Mitra's Theorems 3 and 4 supply the individual tests we use.
+The optimization over dimensions and outcomes and the comparison of
+record protocols are the questions pursued here. Our noise operation
+is uniform classical replacement of the outcome. The resource theory
+of Buscemi, Kobayashi and Minagawa \cite{bkm} allows more operations.
+Their Remarks 3 and 5 discuss a L\"uders autocorrelation, whereas
+we optimize over compatible instruments. Skrzypczyk and Linden
+\cite{sl} give the norm-sum formula for measurement robustness.
+Ziman, Heinosaari and Sedl\'ak \cite{zhs} distinguish labeled and
+unlabeled detectors in unambiguous comparison. Here the target is a
+functional of one unknown finite measurement. Appendix~\ref{app:source}
+specifies source versions and the distinction between the optimized
+and L\"uders experiments.
+
+\section{The repeat operator and the noise curve}\label{sec:curve}
+Let $A=(A_1,\ldots,A_n)$ be a positive operator valued measure
+(POVM) on $\C^d$, so $A_i\ge0$ and $\sum_i A_i=I$. We keep the
+outcome list fixed, allowing zero effects. The norm is the operator
+norm. Write
+\[
+ q_i=\norm{A_i},\qquad X=\sum_i q_i A_i,\qquad
+ R=\sum_i q_i-1,\qquad
+ A_i^\lambda=\lambda A_i+(1-\lambda)I/n,\quad 0\le\lambda\le1.
+\]
+The visibility $\lambda$ decreases as noise increases. The quantity
+$R$ is the robustness in \cite[Eq.~(7)]{sl}. The elementary bounds
+$q_i\le1$ and $q_i\le\tr A_i$ give $R\le\min(n,d)-1$.
+
+Given a first outcome $i$, no output state gives repeat probability
+greater than $q_i$. Preparing a top eigenstate of $A_i$ attains this
+bound for every input simultaneously. This defines a compatible
+instrument by sending $\rho$ to $\tr(\rho A_i)$ times that state.
+Thus the optimal repeat probability is $\tr(\rho X)$, including
+zero-probability outcomes by linearity \cite[Eq.~(39)]{mitra}.
+The two unsharpness scores are
+\begin{equation}\label{eq:scores}
+ \E(A)=1-\lambda_{\min}(X),\qquad
+ \Ea(A)=1-\tr(X)/d .
+\end{equation}
+For $p_i=\tr(\rho A_i)$ we have $\sum_i q_i p_i\ge\sum_i p_i^2
+\ge1/n$, whence $I/n\le X\le I$. A L\"uders implementation gives
+the generally smaller repeat operator $\sum_i A_i^2$.
+
+Use $U$ for either score, $x=1-U$, $g=x-1/n$, and $b=R/n$.
+We call $V_\lambda(U,A)=U(A)-U(A^\lambda)$ the reversal, with a
+positive sign indicating a failure of monotonicity. Define the margin
+$D=2g-b$. These quantities refer to the fixed list of $n$ outcomes.
+
+\begin{lemma}[Noise curve]\label{lem:curve}
+For either score,
+\begin{align}
+ g(A^\lambda)&=\lambda^2g+\lambda(1-\lambda)b,
+ &R(A^\lambda)&=\lambda R,\label{eq:curve}\\
+ V_\lambda(U,A)&=(1-\lambda)\{\lambda b-(1+\lambda)g\}.
+ \label{eq:reverse}
+\end{align}
+The score is nondecreasing with added noise along the whole path
+from $A$ if and only if
+\begin{equation}\label{eq:criterion}
+ D=2x-\frac{1+\sum_i q_i}{n}\ \ge 0 .
+\end{equation}
+If $D<0$, reversal occurs exactly for $g/(b-g)<\lambda<1$ and
+is largest at $\lambda=b/[2(b-g)]$.
+\end{lemma}
+\begin{proof}
+The noisy norms are $\lambda q_i+(1-\lambda)/n$. Multiplying out
+gives $X(A^\lambda)-I/n=\lambda^2(X-I/n)+\lambda(1-\lambda)bI$.
+This proves the identities. The derivative of the first quadratic
+is affine with endpoint values $b$ and $D$. Factoring its difference
+from $g$ gives the interval and the vertex. This is Mitra's test
+\cite[Thms.~3--4]{mitra} in the present notation.
+\end{proof}
+
+For comparison, physical input depolarization towards $I/d$ replaces
+$A_i$ by $\lambda A_i+(1-\lambda)p_i^0 I$, where $p_i^0=\tr(A_i)/d$.
+The averaged repeat probability then equals
+$\sum_i (p_i^0)^2+\lambda\sum_i p_i^0(q_i-p_i^0)$, which is always
+nondecreasing with visibility. The two noise paths agree for all
+visibilities precisely when the normalized traces are uniform.
+
+\section{Sharp reversal for the worst input}
+\begin{theorem}\label{thm:worst}
+For $n\ge2$, $d\ge1$ and $0\le\lambda\le1$ set
+\begin{equation}\label{eq:worst}
+ B_k=(1-\lambda)\frac{k\big((n-k-1)\lambda-1\big)}{n(n-k)},
+ \qquad
+ B=\max_{0\le k\le\min(d-1,n-2)}B_k
+\end{equation}
+with integer $k$. Then $\max_A V_\lambda(\E,A)=B$.
+If $B>0$, equality holds precisely when, for a maximizing $k$,
+one can order the effects so that
+\begin{enumerate}
+\item the first $k$ have norm one and a nonzero common kernel,
+\item the remaining $m=n-k$ have norm $1/m$.
+\end{enumerate}
+One extremizer consists of $k$ mutually orthogonal rank-one
+projections and $m$ copies of the complementary projection divided
+by $m$.
+\end{theorem}
+
+\begin{proof}
+The endpoint $\lambda=1$ is immediate. Let $\psi$ be a unit bottom
+eigenvector of $X$. Put $p_i=\langle\psi,A_i\psi\rangle$ in increasing
+order, $r_i=q_i-p_i$, and $a=\lambda/[n(1+\lambda)]$. By
+\eqref{eq:reverse},
+\begin{equation}\label{eq:slack}
+ \frac{V_\lambda(\E,A)}{1-\lambda^2}
+ =\frac1n-\sum_i p_i^2+\sum_i(a-p_i)r_i.
+\end{equation}
+We have $0\le r_i\le1$ and $\sum_i r_i=R\le d-1$. The last sum
+is at most $\sum_{i\le k}(a-p_i)$ for
+$k=\min(d-1,\#\{i:p_i<a\})$. Indeed, assigning a unit to each
+largest positive coefficient up to the budget maximizes the relaxed
+linear objective.
+
+Write $m=n-k$ and $t=\sum_{i\le k}p_i$. For $m\ge2$ the vector
+$p^*=(0,\ldots,0,1/m,\ldots,1/m)$ with $k$ leading zeros satisfies
+\begin{equation}\label{eq:decompose}
+ \sum_i p_i^2+t
+ =\frac1m+\norm{p-p^*}_2^2+(1-2/m)t\ \ge\ \frac1m .
+\end{equation}
+Substitution gives $B_k$. The only remaining possibility is $m=1$,
+since $a<1/n$. In that case
+$\sum p_i^2+t\ge t^2/(n-1)+(1-t)^2+t\ge1-(n-1)/(4n)$.
+This exceeds $1/n+(n-1)a$, so the reversal is negative.
+
+If $B>0$, then $k\ge1$ and $m\ge3$ for any maximizing index.
+Equality requires $p=p^*$, making the coefficients in
+\eqref{eq:slack} strictly positive on the first group and strictly
+negative on the rest. Thus $r_i=1$ on the first group and $0$
+elsewhere. Positivity puts $\psi$ in the stated kernel.
+Conversely, under the two conditions
+\[
+ X=I/m+(1-1/m)\sum_{i\le k}A_i,\qquad R=k ,
+\]
+which gives $B_k$. The projection construction realizes this value.
+When $B=0$, the uniform POVM attains zero.
+\end{proof}
+
+In particular, a reversal at fixed visibility is possible exactly
+when $d\ge2$, $n\ge4$ and $1/(n-2)<\lambda<1$. The case $n=1$
+is constant. For qubits the only positive candidate is $k=1$.
+Maximizing over visibility as well gives for $n\ge4$
+\[
+ \max_{\substack{A,\lambda\\d=2}}V_\lambda(\E,A)=
+ \frac{(n-3)^2}{4n(n-1)(n-2)},\qquad
+ \lambda_*=\frac{n-1}{2(n-2)} .
+\]
+For four outcomes in any dimension at least two the maximum is
+$1/96$ at $\lambda=3/4$. In dimension two the maximizing measurement
+is unique up to relabeling and a unitary. In fact for $k=d-1$ the
+unit eigenvectors of the first $k$ effects are mutually orthogonal
+and all other effects vanish on each such vector. The remaining
+line must carry probability $1/m$ on each of the last $m$ labels.
+
+\subsection{Stability of the maximizing structure}
+The nonnegative remainders in the proof control the entire POVM
+up to the freedom on a residual subspace. Distance between ordered
+POVMs means the maximum of the operator norm distances of their
+effects. Permutations are allowed in taking distance to a family.
+
+\begin{proposition}\label{prop:rigid}
+Fix $n,\lambda$ for which a positive reversal is possible.
+Whenever $B>0$, the distance of $A$ to the maximizing family is at
+most $C_{n,\lambda}\sqrt{B-V_\lambda(\E,A)}$ with a constant
+independent of $d$. No larger exponent works.
+\end{proposition}
+\begin{proof}
+Write $\Delta=(B-V_\lambda)/(1-\lambda^2)$. It suffices to treat
+small $\Delta$, since distances are at most one. For fixed
+$n,\lambda$ there are only finitely many candidate values and
+possible positive maxima as $d$ varies. Hence, for sufficiently small
+$\Delta$, the index from the proof is maximizing and $m\ge3$.
+By \eqref{eq:slack}--\eqref{eq:decompose},
+\[
+ \Delta=\norm{p-p^*}_2^2+(1-2/m)t+
+ \sum_{i\le k}(a-p_i)(1-r_i)+\sum_{i>k}(p_i-a)r_i .
+\]
+The last two sums together are the nonnegative linear optimization
+slack. Thus $t\le3\Delta$ and
+$\norm{p-p^*}_2\le\sqrt\Delta$. For small enough $\Delta$ all
+coefficients $a-p_i$ on the first group and $p_i-a$ on the last
+are at least $a/2$. Consequently
+$\sum_{i\le k}(1-r_i)+\sum_{i>k}r_i\le 2\Delta/a$.
+
+Let $P$ project onto $\psi$, and let $Y$ have columns
+$\sqrt{q_i}v_i$ for $i\le k$, where $v_i$ are unit top eigenvectors.
+Then $YY^*\le\sum_{i\le k}A_i\le I$.
+For $W=(I-P)Y$, we have $W^*W\le I$ and
+\[
+ \tr(I-W^*W)=\sum_{i\le k}(1-q_i)+\tr(PYY^*)\le 2\Delta/a+t.
+\]
+In the polar factorization $W=J_0(W^*W)^{1/2}$ the columns $u_i$
+of $J_0$ are therefore orthonormal for small $\Delta$ and perpendicular
+to $\psi$. Since $\langle u_i,A_i u_i\rangle\ge
+|[(W^*W)^{1/2}]_{ii}|^2$, the sum of their deficits from one is
+$O(\Delta)$, using $1-z^2\le 2(1-z)$ on $[0,1]$ and
+$(W^*W)^{1/2}\ge W^*W$.
+
+On $\mathcal S=\operatorname{span}\{u_1,\ldots,u_k,\psi\}$ take the
+projection construction of Theorem~\ref{thm:worst}. Its effects
+differ from $A_j$ on each $u_i$ by $O(\sqrt\Delta)$ in vector norm,
+since $A_j^2\le A_j$, $(I-A_j)^2\le I-A_j$ and the effects sum to
+$I$. On $\psi$ use $\norm{A_j\psi}^2\le p_j$ for $j\le k$, and for
+$j>k$ use $\norm{(q_jI-A_j)\psi}^2\le r_j$ and
+$|q_j-1/m|\le\sqrt\Delta+2\Delta/a$. Thus replacing the effects on
+$\mathcal S$ and deleting off-diagonal blocks costs $O(\sqrt\Delta)$, since
+$\dim\mathcal S\le n$. The compressed POVM on $\mathcal S^\perp$ has its last $m$
+norms at most $1/m+e$ with $e=\sqrt\Delta+2\Delta/a$. Mix it with
+the deterministic first outcome in proportion $me/(1+me)$ to enforce
+the cap $1/m$. The resulting direct sum is maximizing.
+
+Finally change two weights of the equally split projection by
+$+\eta,-\eta$. For small $\eta>0$, $R$ is fixed, $x$ rises by $2\eta^2$
+and a norm rises to $1/m+\eta$. The distance is at least $\eta$ by the
+norm profiles in the theorem, since the other possible maximizing
+indices have separated profiles. This proves sharpness.
+\end{proof}
+
+\section{The averaged score}\label{sec:avg}
+The average introduces a constraint that is absent from the
+worst-input calculation. An outcome's largest probability cannot
+exceed $d$ times its probability on the maximally mixed input.
+To see the consequences, use scaled effects and coordinates
+\[
+ H_i=nA_i,\qquad u_i=\tr(H_i)/d,\qquad v_i=\norm{H_i},
+ \qquad u_i\le v_i\le\min(du_i,n),\qquad \sum_i u_i=n .
+\]
+For $\alpha=1+\lambda$ put
+\[
+ f_\lambda(u,v)=\alpha(u-1)^2+(\alpha u-\lambda)(v-u).
+\]
+Expanding \eqref{eq:reverse} gives
+\begin{equation}\label{eq:trace}
+ V_\lambda(\Ea,A)=-\frac{1-\lambda}{n^2}\sum_i f_\lambda(u_i,v_i),
+ \qquad n^2D=\sum_i f_1(u_i,v_i).
+\end{equation}
+The normalization by $n$ in the next theorem is natural since
+$V_\lambda$ is at most $\lambda(1-\lambda)(d-1)/n$.
+
+\begin{theorem}[Sharp bound across outcome counts]\label{thm:average}
+In dimension $d$, for every $0\le\lambda\le1$,
+\begin{equation}\label{eq:tracebest}
+ \sup_{n,A} n V_\lambda(\Ea,A)=
+ \frac{1-\lambda}{4(1+\lambda)}
+ \pp{(\sqrt d-1)\lambda-2}^{\,2},\qquad [z]_+=\max(z,0).
+\end{equation}
+In particular the averaged score is monotone for all finite
+measurements precisely in dimensions $d\le9$.
+\end{theorem}
+
+\begin{proof}
+At fixed $u$, minimizing over $u\le v\le du$ gives the lesser of
+\[
+ h(u)=\alpha(u-1)^2,\qquad
+ l(u)=\alpha d u^2-[2\alpha+(d-1)\lambda]u+\alpha .
+\]
+If $(\sqrt d-1)\lambda\le2$ then $2\alpha+(d-1)\lambda\le2\alpha\sqrt d$,
+so both quadratics are nonnegative. The uniform measurement gives
+zero reversal. Otherwise put
+\[
+ y=\frac{(\sqrt d+1)\lambda}{2\alpha},\qquad
+ z=\frac{y}{\sqrt d},\qquad
+ T(u)=2\alpha(y-1)u+\alpha(1-y^2).
+\]
+Here $z<1<y$. The two identities
+\[
+ h(u)-T(u)=\alpha(u-y)^2,\qquad l(u)-T(u)=\alpha d(u-z)^2
+\]
+give a common tangent. Since the mean of $u_i$ is one, the mean
+of $f_\lambda$ is at least $T(1)=-\alpha(y-1)^2$. This gives the upper
+bound.
+
+To approach it, take $k$ a multiple of $d$, with $k/n$ tending to
+$(y-1)/(y-z)$ through values in $(0,1)$. Use $k/d$ copies of an
+orthonormal basis of rank-one projections scaled by $dz$ as the
+first $k$ matrices $H_i$. Take the others equal to
+$[(n-kz)/(n-k)]I$. These matrices sum to $nI$. Their two kinds
+approach the points of tangency, so the bound is sharp. When the
+right side is positive, equality at finite $n$ requires each effect
+to have $(u,v)=(z,dz)$ or $(y,y)$, by the two squares and linearity
+in $v$. Thus the first group is rank one and sums to a scalar
+matrix, and the second group is scalar. In particular exact
+attainment for some $n$ is equivalent to rationality of the required
+fraction. Finally there exists a $\lambda<1$ with
+$(\sqrt d-1)\lambda>2$ precisely when $d>9$.
+\end{proof}
+
+\begin{theorem}[First failing outcome counts]\label{thm:counts}
+A strict reversal of $\Ea$ is possible precisely for $d\ge10$ and
+$n\ge N_d$, where
+\[
+\begin{array}{c|rrrrrrrc}
+ d&10&11&12&13&14&15&16&\ge17\\ \hline
+ N_d&91&56&28&10&6&5&5&4
+\end{array}
+\]
+In every such case a commuting POVM with positive definite effects
+suffices.
+\end{theorem}
+
+\begin{proof}[Proof of existence]
+It suffices to give $H_i$ summing to $nI$ with
+\begin{equation}\label{eq:G}
+ G=\sum_i f(u_i,v_i)<0,\qquad
+ f(u,v)=2(u-1)^2+(2u-1)(v-u),
+\end{equation}
+by \eqref{eq:trace} and Lemma~\ref{lem:curve}. Appending $H=I$
+and dividing all scaled effects by the new count preserves $G$.
+A sufficiently small admixture of uniform noise preserves strict
+negativity and makes every effect positive definite.
+
+Take $n=N_d$. For $d=10,11$, let $P_i$ be the projections of an
+orthonormal basis. Set
+\[
+ c=\frac d{n-d},\qquad z=\frac{d+3+4c}{4(d+c)},\qquad
+ H_i=\begin{cases} dz P_i & i\le d,\\
+ (n-dz)I/(n-d)& i>d .\end{cases}
+\]
+This gives $G=-9/656,-5/92$, respectively. For the remaining
+dimensions fix a rank-one projection $P$ and set $Q=I-P$.
+At $d=12$ the following four types suffice, with the displayed
+multiplicities:
+\begin{equation}\label{eq:twelve}
+ \begin{array}{c|cccc}
+ 128 H_i &451 P&138 Q&97 P+134 Q&132 I\\
+ \text{multiplicity}&1&3&1&23
+ \end{array}
+\end{equation}
+The sums of the two coefficients are both $3584=28\cdot128$.
+Here $G=-1/98304$.
+
+For $13\le d\le16$ set $z=(d+2+2/(n-1))/(4d)$. For $d\ge17$
+set $z=4/d$. Take
+\begin{equation}\label{eq:highd}
+ H_1=dzP,\qquad H_i=\frac{nI-dzP}{n-1}\quad(2\le i\le n).
+\end{equation}
+In each case $dz\le n$ and
+\[
+ G=2dz^2-(d+2)z+2+\frac{2(1-z)}{n-1}.
+\]
+The values in order for $13$ through $16$ are
+$-49/8424,-1/700,-5/96,-89/512$. For $d\ge17$ the value is
+$4(16-d)/(3d)$. The converse, which must account for the joint
+normalization of the effects, is proved in Appendix~\ref{app:lower}.
+\end{proof}
+
+\section{Monotone approximations on each noise path}\label{sec:repair}
+Fix $d,n$ and either $U$. Call a function $F$ monotone here if
+$F(A^\lambda)\ge F(A)$ for every $A,\lambda$. This requirement
+compares measurements along the specified white-noise paths only.
+A user who can deliberately add noise before optimizing the
+instrument can achieve the failure probability
+$U_-(A)=\min_{0\le t\le1}U(A^t)$.
+
+\begin{proposition}\label{prop:repair}
+The greatest monotone minorant and least monotone majorant of $U$
+are respectively
+\begin{align}
+ U_-(A)&= U(A)-
+ \begin{cases}
+ (b-2g)^2/[4(b-g)] & 2g<b,\\
+ 0 & 2g\ge b ,
+ \end{cases}\label{eq:minor}\\
+ U_+(A)&=\max\{U(A),U(C)\},
+ \quad s=1-n\min_i\lambda_{\min}(A_i),\quad
+ C_i=\frac{A_i-(1-s)I/n}{s}.\label{eq:major}
+\end{align}
+For $s=0$ use $U_+=U$. Both bounds are continuous and have the
+same zero set as $U$. The midpoint is a best monotone approximation
+in the uniform norm with error $\frac12\max_{A,\lambda}V_\lambda(U,A)$.
+\end{proposition}
+\begin{proof}
+The identity $(A^t)^r=A^{tr}$ makes the downstream minimum monotone
+and bounds any monotone minorant by it. The vertex in
+Lemma~\ref{lem:curve} gives \eqref{eq:minor}. The corresponding
+upstream maximum is the least monotone majorant. For $s>0$, the
+POVM $C$ has a singular effect and $A=C^s$. Every upstream
+measurement is $C^t$ for $s\le t\le1$ by positivity. Its score is
+maximal at one of the endpoints by the derivative test of
+Lemma~\ref{lem:curve}. The uniform measurement has the largest
+possible score, which proves the formula there and continuity of
+$U_+$ there by squeezing. Continuity elsewhere follows from the
+formulas or compact minimization. For $n>1$ any positive noise
+makes all norms strictly less than one, so a zero can occur only at
+a noiseless endpoint. The case $n=1$ is immediate.
+
+Let $V_*$ be the maximum reversal. At every $A$ the two extremizing
+measurements for the bounds are comparable along a noise path,
+so $U_+-U_-\le V_*$. Their midpoint has error at most $V_*/2$.
+On a pair attaining $V_*$ any monotone function makes errors whose
+absolute values sum to at least $V_*$.
+\end{proof}
+
+For the opening detector (Figure~\ref{fig:curve}) the lower approximation replaces the
+portion of the score between visibility $3/4$ and $1$ by the
+constant $21/32$. It leaves every lower visibility unchanged.
+These approximations preserve the limitation concerning zero
+scores discussed in Appendix~\ref{app:source}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10.7cm,y=0.34cm,font=\small]
+\definecolor{ink}{RGB}{15,68,97}
+\definecolor{ochre}{RGB}{166,72,21}
+\fill[ink!7] (.75,0) rectangle (1,9);
+\foreach \y/\lab in {0/{21/32},1/{2/3},9/{3/4}}{
+ \draw[black!17] (0,\y)--(1,\y);
+ \node[left] at (0,\y) {$\lab$};}
+\draw[->] (0,-.5)--(0,10) node[above] {$\mathcal E$};
+\draw[->] (0,-.5)--(1.057,-.5) node[right] {$\lambda$};
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+ \draw (\x,-.5)--(\x,-.7) node[below] {$\lab$};}
+\draw[black!45,densely dashed] (.5,1)--(1,1);
+\draw[ink,very thick] plot[domain=0:1,samples=90] (\x,{16*(\x-.75)^2});
+\draw[ochre,thick,dashed] (.75,0)--(1,0);
+\fill[ink] (.75,0) circle(1.7pt);
+\fill[ink] (1,1) circle(1.7pt);
+\node[ink,anchor=west] at (.225,6) {$\E(A^\lambda)=\frac34-\frac{\lambda}4+\frac{\lambda^2}6$};
+\draw[->,ink] (.22,5.8)--(.17,5.4);
+\draw[->,ochre] (.865,3.7)--(.865,.18);
+\node[ochre] at (.865,4.6) {$U_-$};
+\draw[->] (.96,8.1)--(.58,8.1) node[midway,above]{added noise};
+\end{tikzpicture}
+\caption{Optimal repeat failure for the four-light detector. Read
+from right to left as noise increases. The score falls by $1/96$
+before rising. The dashed segment replaces the falling part in the
+monotone minorant.}\label{fig:curve}
+\end{figure}
+
+\section{What a single measurement history reveals}\label{sec:single}
+An outcome can be used in a comparison without ever being given
+a numerical value. We ask how much of the optimal repeat operator
+this reveals. Consider the following two experiments.
+\begin{enumerate}
+\item In a \emph{sequential record} the system starts in a chosen
+state. The same L\"uders measurement is repeated without intervening
+controls or new preparations. The record gives the equality pattern
+of the outcomes, for example that positions one and three agree
+but differ from position two.
+\item In a \emph{reset record} we can also compare outcomes across
+fresh, independent preparations within a record. Outcome identities
+are stable during that record.
+\end{enumerate}
+In either case there may also be a fixed subset of named labels.
+Formally, a word is observed up to a common permutation of all
+unnamed labels. No additional label comparisons across different
+records are available. We study identification from the exact laws
+for every input state. Order counts readings in a record, irrespective
+of how many trials are used to estimate its law. In this section
+only the first type of record is used.
+
+\subsection{Indistinguishable devices}
+For a diagonal measurement let $p^j_i$ be the $j$th diagonal entry
+of $A_i$. A L\"uders word $i_1,\ldots,i_\ell$ has probability
+\begin{equation}\label{eq:mix}
+ \sum_{j=1}^d \rho_{jj}\prod_{s=1}^{\ell}p^j_{i_s}.
+\end{equation}
+Indeed the square roots commute, and tracing the final state removes
+off-diagonal terms. Each row $p^j$ can therefore undergo its own
+permutation of unnamed outcomes without changing \emph{any} record
+law. This remains true if the visibility varies from reading to
+reading, since the replacement is uniform and commutes with each
+permutation. The optimized repeat operator, however, uses
+$q_i=\max_j p^j_i$ across the different rows.
+
+\begin{theorem}\label{thm:hide}
+Whenever the corresponding score admits a strict reversal at
+$(d,n)$ in Table~\ref{tab:counts}, two positive definite commuting
+POVMs exist with identical sequential record laws for every input,
+length and visibility schedule, but opposite strict signs of $D$.
+This holds even if only two labels are unnamed.
+For $\E$, with all labels unnamed, the pair can instead be chosen
+so that one member attains any positive maximum $B$ in
+\eqref{eq:worst} while the other is monotone, allowing zero effects.
+\end{theorem}
+\begin{proof}
+For the worst input let the two unnamed labels be $1,2$.
+Use two nonzero orthogonal sectors summing to the full space with
+respective rows
+\[
+ (1,0,\ldots,0),\qquad (0,1/(n-1),\ldots,1/(n-1)).
+\]
+Swap labels $1,2$ in the second row only. Before the swap
+$x=1/(n-1)$, afterwards $x=(2n-3)/(n-1)^2$. The margins are
+\[
+ \frac{3-n}{n(n-1)}<0,\qquad
+ \frac{n^2+n-4}{n(n-1)^2}>0.
+\]
+For a maximizing $k$ in Theorem~\ref{thm:worst}, use its projection
+example and relabel each of the $k$ deterministic rows to point to
+the same one of the $m=n-k$ split labels. The companion now has
+$x=(2m-1)/m^2$, $\sum q_i=2-1/m$ and $D>0$ since $n\ge m$.
+
+For the average use the threshold examples of
+Theorem~\ref{thm:counts}. At $d=10,11$, swap labels one and two
+on the first basis vector. Two orthogonal effects merge and one
+vanishes, preserving $X$ while decreasing the sum of scaled norms
+by $dz$. Thus the new $G$ is the old $G$ plus $dz$, which is
+positive. For $d\ge12$ swap the first two labels on $Q$ alone,
+using $138Q/128$ as the second scaled effect in \eqref{eq:twelve}.
+Direct substitution in \eqref{eq:G} gives, in order for
+$d=12,13,14,15,16$ and $d\ge17$,
+\[
+ \frac{581117}{98304},\quad \frac{2012681}{341172},\quad
+ \frac{63323}{8750},\quad \frac{4255}{512},\quad
+ \frac{72737}{8192},\quad \frac{64}{9}+\frac{128}{9d}.
+\]
+Appending scaled identities as before preserves both signs.
+Equation~\eqref{eq:mix} applies to every pair. For strict signs
+alone, a small common admixture of uniform noise gives positive
+definiteness without affecting indistinguishability.
+\end{proof}
+
+With just one unnamed label, one-shot probabilities on a spanning
+set of states recover all effects by normalization. Thus the
+two-label obstruction is sharp. In the opposite direction, the
+next result shows how a constraint on the device can remove it.
+
+\subsection{Recovery on irreducible sectors}
+Write $A_i=\bigoplus_\alpha A_i^\alpha$ in any orthogonal
+decomposition into irreducible common reducing subspaces, of
+dimensions $d_\alpha$. Irreducibility means that only scalar
+matrices commute with every restricted effect. Define
+\begin{equation}\label{eq:local}
+ X_{\rm loc}=\bigoplus_\alpha\sum_i\norm{A_i^\alpha}A_i^\alpha .
+\end{equation}
+
+\begin{theorem}\label{thm:local}
+Fix known $d,n$ and visibility one. If two POVMs give the same
+comparison laws for every input and every length up to $2nd^2$,
+they have the same $X_{\rm loc}$. Each comparison need only say
+whether a reading matches the first. This is an identifiability
+bound. The reconstruction below uses limits.
+The operator is independent of the decomposition, and $X_{\rm loc}\le X$,
+with equality precisely when every nonzero restriction of each effect
+has its full norm. For two irreducible POVMs the same hypothesis
+implies equality of $X$, $R$ and both noise curves.
+\end{theorem}
+\begin{proof}
+Use Heisenberg maps $\mathcal L_i(Y)=\sqrt{A_i}Y\sqrt{A_i}$ and
+$T=\sum_i \mathcal L_i$. On a sector $T$ is self-adjoint and nonnegative as
+a Hilbert--Schmidt operator, since each quadratic form is
+$\norm{A_i^{1/4}Y A_i^{1/4}}_{\rm HS}^2$. Moreover
+\[
+ \langle Y,(I_{\rm map}-T)Y\rangle_{\rm HS}
+ =\tfrac12\sum_i\norm{[\sqrt{A_i},Y]}_{\rm HS}^2 .
+\]
+Consequently the spectrum is in $[0,1]$ and the fixed matrices
+are exactly the commutant, a finite-dimensional instance of the
+fixed-point theory of quantum operations \cite{agg}. On each
+irreducible sector the restriction $T_\alpha$ has a simple
+eigenvalue one with projection $\Pi_\alpha(Y)=\tr(Y)I/d_\alpha$.
+For a gap of $\ell\ge1$ readings the spectral theorem gives
+\[
+ \norm{T_\alpha^\ell-\Pi_\alpha}_{\rm HS\to HS}
+ =\theta_\alpha^\ell ,
+\]
+where $\theta_\alpha$ is the second largest eigenvalue on that
+sector, taken as zero in dimension one. All iterates from the
+identity stay block diagonal, so the slowest sector controls the
+gap limit. On the full space the eigenvalue one can be multiple.
+
+After the first reading require $j$ more blocks of length $k$
+whose readings all agree with the first. Put $\ell$ unconstrained
+readings before each block. Summing the unspecified outcomes gives
+the effect $\sum_i \mathcal L_i (T^\ell  \mathcal L_i^k)^j(I)$, determined by the
+probabilities for all inputs. As $\ell$ tends to infinity it gives
+\[
+ M_{kj}=\bigoplus_\alpha\sum_i
+ \left(\frac{\tr((A_i^\alpha)^k)}{d_\alpha}\right)^j A_i^\alpha ,
+ \qquad k\ge1,\quad j\ge0,
+\]
+where at $j=0$ the coefficient is one. For fixed $k$, linear
+combinations in $j$ allow any polynomial of the parenthesized
+quantity. Approximate $t^{1/k}$ uniformly on $[0,1]$ by polynomials.
+The operator error is bounded by the uniform error since the effects
+sum to $I$. Letting $k$ tend to infinity now gives \eqref{eq:local}.
+This construction uses only the data, so no choice of sectors
+affects the result. The inequality and equality criterion follow
+by subtracting the positive terms sector by sector.
+
+For an irreducible POVM one also recovers the multiset of numbers
+$p_i^0=\tr(A_i)/d$ from $\tr(M_{1j})/d=\sum_i(p_i^0)^{j+1}$
+by Newton's identities. Now take $j$ single-reading blocks followed by $h$ blocks of
+length $k$, with a long gap before each block. In the gap limit
+this inserts the factor $(p_i^0)^j$ in each summand of $M_{kh}$.
+Applying the polynomial argument in $h$ and letting $k$ tend to
+infinity gives $\sum_i(p_i^0)^j q_i A_i$.
+Interpolate a polynomial taking value $1/t$ on the distinct
+positive $p_i^0$ and zero at zero. Applying it to these weights
+and taking normalized trace gives $\sum_i q_i$.
+
+It remains to justify the finite assertion. Conditional on first
+label $i$, a later comparison uses $\mathcal L_i$ for agreement and $T-\mathcal L_i$
+for disagreement. On $n$ copies of the real space of Hermitian
+matrices, start with $(I,\ldots,I)$, apply the corresponding
+block maps in reverse time order and output
+$\sum_i \mathcal L_i(Y_i)$. For two candidate POVMs take the direct sum
+of the representations and subtract their outputs. In dimension
+$2nd^2$ the span generated by words of length at most $l$ starts
+at dimension one and stabilizes by $l=2nd^2-1$, since any equality
+of consecutive spans makes it invariant. This is the usual linear
+representation argument \cite{kiefer}. Agreement up to this
+length of comparison words, plus the first reading, forces agreement
+at every length. The limits just used must therefore coincide.
+\end{proof}
+
+In the regimes of Theorem~\ref{thm:hide} this recovery is not
+uniformly stable at bounded length. Irreducible POVMs are dense for
+$n\ge3$. Mix towards a uniform POVM perturbed on three labels
+by small multiples of $D_0,B_0,-D_0-B_0$, where $D_0$ is diagonal
+with simple spectrum and $B_0$ is Hermitian with no off-diagonal
+zero. A full-rank minor of the commutator map on traceless matrices
+is nonzero at this endpoint, hence vanishes only finitely often
+along the segment. Approximating the pair in Theorem~\ref{thm:hide}
+makes their bounded-length data arbitrarily close by continuity of
+square roots, while their margins remain separated.
+
+\section{Comparing outcomes across fresh preparations}\label{sec:reset}
+In this section $m$ counts unnamed labels, indexed $1,\ldots,m$. We now allow
+comparisons across fresh preparations in the same record. For a
+state $\rho$ write
+\[
+ C_j(\rho)=\sum_{i=1}^m\big(\tr(\rho A_i)\big)^j .
+\]
+This is the probability that $j$ independent readings on copies of
+$\rho$ all yield the same unnamed outcome. In particular $C_1$ is
+the total unnamed probability. Retain also the individual
+probabilities of the named labels. These data make sense for any
+fixed implementation on fresh systems.
+
+\begin{theorem}[Order of identification]\label{thm:order}
+The named probabilities and $C_1,\ldots,C_m$ for all input states
+determine the POVM up to a permutation of the unnamed labels.
+For $d\ge2$, $n\ge4$ and $2\le m\le n$, order $m$ is necessary
+even to decide whether the worst-input score is monotone. This lower
+bound holds for positive definite commuting measurements and even
+if all equality patterns with the retained names are available,
+with arbitrary fresh input states, visibilities and uninterrupted
+L\"uders stretches between preparations.
+\end{theorem}
+\begin{proof}
+The named effects follow by linear tomography. For each state the
+unnamed power sums give
+\begin{equation}\label{eq:poly}
+ P_\rho(z)=\prod_{i=1}^m(z-\tr(\rho A_i))
+\end{equation}
+by Newton's identities. The coefficients are polynomials in real
+affine coordinates on trace-one Hermitian matrices. Their values
+on the open set of full-rank states determine them identically.
+Unique factorization, with every factor monic in $z$, recovers
+the affine forms up to one common permutation. These forms
+determine the effects. This is the polynomial moment construction
+for unordered tuples, here restricted to physical probes
+(cf.~\cite{amir}). A finite unisolvent set of states for polynomials
+of degree at most $m$ suffices, since evaluations on the open set
+span the dual of that polynomial space.
+
+For necessity choose real numbers
+\[
+ t_1=-1,\qquad 0<t_2<\cdots<t_n<1/2,\qquad
+ \sum_{i=2}^n t_i=1,\qquad S_0=\sum_{i=2}^n t_i^2<1/2.
+\]
+Small distinct perturbations of the equal positive weights with
+sum preserved suffice. Vary only the constant term of the monic
+polynomial with roots $t_1,\ldots,t_m$, keeping the remaining
+$t_i$ fixed. All roots stay real, simple and of the indicated signs
+for a small variation. Parameterize by $t_1=-r$ near $r=1$.
+This is possible since the first root is simple.
+The sum of all roots stays zero, and
+$S(r)=\sum_{i=2}^n t_i(r)^2$ satisfies
+\begin{equation}\label{eq:qchange}
+ S(1)=S_0,\qquad S'(1)=
+ \begin{cases}
+ -2 & m\ge3,\\
+ 2t_2 & m=2.
+ \end{cases}
+\end{equation}
+Indeed the sum of squares is fixed when $m\ge3$, while for $m=2$
+the second root changes by $r-1$.
+
+Let $Z=\diag(-2,1,0,\ldots,0)$ and set
+\begin{equation}\label{eq:roots}
+ A_i(r)=I/n+\delta t_i(r)Z,\qquad
+ \delta=\frac{3}{2n(2-S_0)}<1/n.
+\end{equation}
+The matrices sum to the identity and are positive definite for
+$r$ near one. Their norms use the eigenvalue $-2$ for the negative
+root and $1$ for the others. Hence
+\[
+ R=3\delta r,\qquad
+ X=\frac{1+3\delta r}{n}I+\delta^2(S(r)-2r^2)Z .
+\]
+The second coefficient is negative. For the worst input the margin is
+\[
+ D(r)=3\delta r/n+2\delta^2(S(r)-2r^2).
+\]
+By construction $D(1)=0$, and $D'(1)=
+2\delta^2(S'(1)-2-S_0)<0$. The two signs occur arbitrarily close
+to one.
+
+Each probability of a record of length $l$ is a symmetric polynomial
+of degree at most $l$ in the first $m$ roots. For a given word,
+\eqref{eq:mix} gives one factor linear in a root per reading within
+a stretch, and independent stretches multiply. Uniform noise
+preserves this degree bound. Summing over words with the prescribed
+pattern makes the polynomial symmetric in the unnamed roots.
+The argument also works along a branch on which preparations
+depend only on earlier retained data. By the fundamental theorem
+of symmetric polynomials, for $l<m$ only the first $m-1$ elementary
+symmetric functions can enter, and these are unchanged. Thus all
+those laws agree across the sign change.
+\end{proof}
+
+In particular, for four completely unnamed outcomes there are
+devices on opposite sides of the test even after all three-reading
+experiments of the stated kind. Coincidence probabilities of orders two through four
+on fresh preparations suffice. The lower bound makes no assertion
+about coherent controls applied to the postmeasurement system.
+
+\subsection{A sharp stability exponent}
+Let $\epsilon$ be the maximum absolute difference of the named
+probabilities and of $C_j$, $1\le j\le m$, over all states for
+two POVMs $A,B$. Let $\operatorname{dist}(A,B)$ be the minimum of
+$\max_i\norm{A_i-B_{\sigma(i)}}$ over permutations fixing named
+labels.
+
+\begin{theorem}\label{thm:holder}
+For $1\le m\le n$ there is a constant $K_{d,n}$ such that
+\[
+ \operatorname{dist}(A,B)+\norm{X(A)-X(B)}
+ +|\E(A)-\E(B)|+|\Ea(A)-\Ea(B)|
+ \le K_{d,n}\epsilon^{1/m}.
+\]
+For $d\ge2$, $n\ge4$, $m\ge2$ the exponent cannot be increased
+even for either scalar score alone.
+\end{theorem}
+\begin{proof}
+For each $\rho$, Newton's recursion on a bounded set gives
+$O_m(\epsilon)$ differences in the coefficients of \eqref{eq:poly}.
+The standard polynomial root estimate \cite{beau} matches roots
+within $O_m(\epsilon^{1/m})$. To see this directly, interpolate
+linearly between the two monic polynomials. All roots on the path
+are bounded by a constant depending only on $m$ by the coefficient
+bound. At any such root the absolute value of the initial polynomial
+is $O_m(\epsilon)$. Thus the path's roots remain in the union of
+disks of radius $O_m(\epsilon^{1/m})$ about the initial roots.
+Each connected component retains its root count by continuity with
+multiplicity, and its diameter is at most $2m$ times the radius.
+
+One state can be chosen to make these scalar matches good operator
+matches. For every nonzero cross difference $A_i-B_j$ between
+unnamed effects, normalize it to norm one. For a list of at most
+$m^2$ such matrices $L$, some state satisfies
+$|\tr(\rho L)|\ge c_{d,m}>0$ simultaneously. Indeed the maximum
+over states of the minimum of these absolute values is positive
+since finitely many proper affine zero sets cannot cover the state
+space. It depends continuously on the list, and the space of
+norm-one lists of any such fixed length is compact. Zero cross
+differences need no test. Apply root matching at this state and use
+direct norm control on the named effects. Finally
+$\norm{X(A)-X(B)}\le2n\operatorname{dist}(A,B)$ by the triangle
+inequality, and both scores are Lipschitz in $X$.
+
+For sharpness fix two distinct nearby $r$ values from
+\eqref{eq:roots}, now replacing $\delta$ by a common positive scale
+$\tau$ tending to zero. All orders below $m$ agree. By the binomial
+expansion the order-$m$ difference is $O(\tau^m)$ uniformly in
+$\rho$, since all lower power sums agree. Yet the scalar part of
+$X$ changes by $3\tau(r_1-r_2)/n$ and the other term is $O(\tau^2)$.
+Each score therefore changes to first order.
+\end{proof}
+
+\section{Scope and further questions}
+The choice of record matters even when the dynamics and noise model
+are fixed. A sequential record can conceal how outcome labels in
+different sectors correspond. A reset allows equality comparisons
+between sectors, with an exact cost in the order of a record.
+The exponent in Theorem~\ref{thm:holder} concerns the inverse from
+probabilities. Determining the sample cost for a prescribed margin
+in the sign test is a separate problem.
+
+For the averaged score, the first failing count and the sharp
+normalized bound across counts leave open the exact maximum at
+each fixed triple $(d,n,\lambda)$. The loss of equality in the
+common-tangent argument when the desired fraction cannot be
+realized is one issue. Another is the constraint that the extreme
+eigenvectors of the individual effects must fit into a single
+normalized measurement. The following proof uses that constraint.
+
+\appendix
+\section{Excluding smaller outcome counts for the average}\label{app:lower}
+We complete the proof of Theorem~\ref{thm:counts}. By
+\eqref{eq:trace} we must show that $G$ in \eqref{eq:G} is
+nonnegative. We can check only the largest count below each proposed
+threshold, since appending scaled identities preserves $G$.
+Dimension at most nine was settled in Theorem~\ref{thm:average}.
+For $n\le3$ the margin for the average is at least the worst-input
+margin, so Theorem~\ref{thm:worst} applies. This also settles all
+remaining lower bounds for $d\ge17$.
+
+\subsection{Two scalar bounds}
+Call an index low if $u_i<1/2$, high otherwise. Each high term
+is at least $2(u_i-1)^2$. We may assume the number $k$ of low
+indices satisfies $1\le k<n$. Denote their mean by $z$ and let
+$c=k/(n-k)$. The high terms together contribute at least
+$2kc(1-z)^2$ by the sum constraint. On low indices $f$ decreases
+in $v$, so $v\le du$ and convexity give
+\[
+ G/k\ \ge\ 2dz^2-(d+3)z+2+2c(1-z)^2 .
+\]
+The discriminant is $(d-1)(d-9-8c)$. For $k\ge d$ the only
+cases still needed have $(d,n)=(10,90),(11,55),(12,27)$.
+In each case $c\ge d/(n-d)$ makes the discriminant nonpositive.
+Alternatively, $v\le n$ gives
+\[
+ G/k\ \ge\ 2-n+(2n-3)z+2c(1-z)^2 .
+\]
+For $n=4$ and $k\ge2$ this is at least $z+2z^2$.
+
+\subsection{A projection constraint for fewer low indices than dimensions}
+For each low index choose one unit top eigenvector of $H_i$.
+Choose a rank $d-k$ projection $P_0$ orthogonal to all these
+vectors, whether or not they are independent. Write
+\[
+ w_i=\frac{\tr(P_0H_i)}{d-k}-u_i,\qquad
+ \sum_i w_i=0,\qquad
+ \mu=\frac k{d-k},\qquad J=\frac{k-1}{d-k+1}.
+\]
+Every index satisfies $-u\le w\le\min(v-u,\mu u)$, by positivity
+and the trace and norm bounds. For a low index the trace in
+$I-P_0$ includes a full top eigenvalue, hence
+\begin{equation}\label{eq:projection}
+ v\le ku-(d-k)w,\qquad -u\le w\le Ju .
+\end{equation}
+The last upper bound follows by combining the first with $v\ge u+w$.
+
+For parameters $y,\beta$ with $\beta\ge0$, put
+\[
+ \phi(u,v,w)=2(u-y)^2+(2u-1)(v-u)-\beta w,\qquad
+ G=\sum_i \phi(u_i,v_i,w_i)-2n(y-1)^2.
+\]
+Charge $2n(y-1)^2/k$ to each low term. We give three scalar
+certificates sufficient for $G\ge0$.
+
+On high indices, when $w\le0$ the shifted term is nonnegative.
+For $w\ge0$ use $v-u\ge w$ and minimize the resulting affine
+function on $[0,\mu u]$. The left endpoint gives a square, so it is
+enough to check
+\begin{equation}\label{eq:highcert}
+ 2(1+\mu)u^2-[4y+\mu(1+\beta)]u+2y^2\ge0\qquad (u\ge1/2).
+\end{equation}
+On low indices use the upper bound on $v$ in
+\eqref{eq:projection}. The resulting expression is again affine in
+$w$. With $C=2y^2-2n(y-1)^2/k$, the two endpoints $-u,Ju$ give
+the sufficient conditions
+\begin{align}
+ 2du^2-[4y+d-1-\beta]u+C&\ge0 && (u\le1/2),\label{eq:low1}\\
+ 2(1+J)u^2-[4y+J(1+\beta)]u+C&\ge0 && (u\le1/2).\label{eq:low2}
+\end{align}
+We check the full half-lines although only nonnegative $u$ occur.
+
+\begin{table}[ht]
+\caption{Exact parameters for \eqref{eq:highcert}--\eqref{eq:low2}.
+Terminating decimals denote rationals.}\label{tab:dual}
+\centering
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+$d$&$n$&$k$&$y$&$\beta$\\
+\midrule
+10&90&1--9&1.04&$1/k$\\
+11&55&1--4&1.03&0.80\\
+11&55&5--10&1.12&$0.12(11-k)$\\
+12&27&1&1.033&1.02\\
+12&27&2--6&1.09&$0.10(12-k)$\\
+12&27&7--11&1.15&$0.10(12-k)$\\
+13&9&1--8&1.10&$1.22-0.07k$\\
+14&5&1--4&1.20&1.16\\
+15&4&1--3&1.25&1.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For clarity, the entire finite check can be reproduced with the
+following rule. For each integer $k$ in Table~\ref{tab:dual} and
+each quadratic $Au^2-Bu+C_0$ above, record $4AC_0-B^2$ if
+$B/(2A)$ belongs to the indicated half-line, and $A-2B+4C_0$
+otherwise. These are positive multiples of the minima. The smallest
+recorded values for each dimension, in order from 10 to 15, are
+\[
+ \frac{1244}{50625},\quad\frac{5092}{30625},\quad
+ \frac{1581}{1890625},\quad\frac{263}{57600},\quad
+ \frac{15804}{105625},\quad\frac{2271}{19600}.
+\]
+This covers $3(9+10+11+8+4+3)=135$ rational tests. The supplement
+also evaluates them by exact substitution.
+
+\subsection{Four outcomes in dimension sixteen}
+Only $k=1$ remains. Set
+\[
+ y=5/\sqrt{15},\qquad \beta=20/(4+\sqrt{15})-1 .
+\]
+The left side of \eqref{eq:highcert} becomes
+$(32/15)(u-5/4)^2$. For the unique low term,
+$w=(u-v)/15$ since $I-P_0$ is the chosen eigenline.
+If $u\ge2/5$, the original low term is at least $f(u,4)=5u-2\ge0$,
+so we are done without shifting. Otherwise $2u-1+\beta/15<0$.
+Use $v\le\min(16u,4)$ to get
+\[
+ \phi\ \ge\ 2(u-y)^2+
+ (2u-1+\beta/15)\big(\min(16u,4)-u\big).
+\]
+The two pieces are convex and meet at $u=1/4$ with slopes
+$1-4y+\beta<0$ on the left and $9-4y-\beta/15>0$ on the right.
+The value there is $8(y-1)^2$, exactly the required charge.
+This completes the converse. \hfill$\square$
+
+\section{Source statements and conventions}\label{app:source}
+Numbering here refers to the arXiv version
+\cite{mitra}, v3. The autonomous AI-generated Formal Papers
+entry \cite{fp} identifies v1 as its source. We use its notes
+for attribution and give direct calculations. Mitra posed Conjecture 1 as an open question. Its resolution
+leaves the two individual monotonicity tests intact.
+
+\subsection{Conjecture 1}
+Equations (44) and (48) give \eqref{eq:scores}, and (50) and
+(60) give \eqref{eq:criterion} in the two cases. Propositions 1
+and 2 concern the dichotomic case, with qubit calculations.
+Theorem~\ref{thm:worst} covers two and three outcomes in all
+dimensions, also for the average since $\tr(X)/d\ge\lambda_{\min}(X)$.
+For the four-outcome example of \cite[Note 1]{fp},
+$X=\diag(1,1/3)$, $R=1$ and $g=1/12$ for $\E$.
+Thus $V_\lambda=(1-\lambda)(2\lambda-1)/12$.
+The averaged qubit assertion proved there follows here from
+Theorem~\ref{thm:average}. For comparison, the commuting example
+in \cite{tt} has the two rows $(12,13,14,1)/40$ and
+$(1,1,1,37)/40$. Substitution gives
+$V_\lambda=(1-\lambda)(107\lambda-73)/800$ for $\E$.
+
+\subsection{Zero effects and repeatability}
+As noted in \cite[Note 2]{fp}, the count in Remark 2 should
+use nonzero effects. Indeed both zero-score conditions are
+equivalent to $X=I$, or $\sum_i(1-q_i)A_i=0$. Thus every
+nonzero effect must have norm one, and this suffices.
+The unit eigenspaces are mutually orthogonal and each is killed
+by every other effect. If there are at least $d$ nonzero effects
+these subspaces exhaust the space and the measurement is projective.
+In dimension three the effects
+$\diag(1,1/2,0)$, $\diag(0,1/2,1)$ and $0$ have both scores
+zero although the first two effects are not projections. Counting the zero label would
+give the wrong conclusion. This distinction concerns repeatability
+and projectivity, two different choices of sharpness criterion.
+
+\subsection{Which operator is reconstructed}
+For the qubit L\"uders experiment in Section V write
+$L=\sum_i A_i^2=\left(\begin{smallmatrix}a&\bar c\\c&b\end{smallmatrix}\right)$
+with the same $b$ as in (66). If $p_{s,+}$ denotes the probability
+of agreement on the positive Pauli eigenstate along axis $s$, then
+$a=p_{z,+}$, $b=p_{z,-}$ and
+\[
+ c=p_{x,+}-(a+b)/2+\mathrm i\big(p_{y,+}-(a+b)/2\big).
+\]
+This follows by taking the two expectations with kets
+$(1,1)/\sqrt2$ and $(1,\mathrm i)/\sqrt2$. Equation (67) gives
+half this value, the discrepancy identified in \cite[Note 3]{fp}
+under different source numbering. This inversion determines $L$.
+To measure $X$ by immediate repeats one needs an optimal compatible
+instrument. Alternatively one can infer it from richer records as
+in Sections~\ref{sec:single}--\ref{sec:reset}. The distinction is
+in the data retained and the physical implementation.
+
+\subsection{Additional qualifications for the preliminaries}
+The qutrit POVM of Appendix~B.2 perfectly distinguishes the first
+and third basis states despite being nonprojective. The discrimination
+claim in Section VI holds for a complete orthonormal basis with one
+distinct effect per vector. Each effect must act as one on its assigned
+vector and zero on the others.
+
+Likewise, the matrix $F_\rho(A)$ in (3) has diagonal entries
+$\tr(\rho(A_i-A_i^2))$. Its vanishing at a single full-rank state
+forces projectivity, because each $A_i-A_i^2$ is positive. The
+converse follows by orthogonality of the projections. An arbitrary
+single state does not suffice. The first basis vector in the qutrit
+example gives a zero matrix. The same sign $A_i^2\le A_i$ applies
+after (5), as noted in \cite[Note 4]{fp}. The conditional probability
+in (5) is strictly below one exactly when the corresponding diagonal
+defect is positive, assuming a positive outcome probability.
+
+Finally the lower endpoint $-1/3$ for the depolarizing channel in
+Section II.B is specific to qubits. For $d\ge2$ and
+$\Phi_t(Y)=tY+(1-t)\tr(Y)I/d$, the normalized Choi matrix is
+$t|\Omega\rangle\langle\Omega|+(1-t)I_{d^2}/d^2$, with
+$\Omega=d^{-1/2}\sum_j e_j\otimes e_j$. Its eigenvalues are
+$t+(1-t)/d^2$ and $(1-t)/d^2$. The complete positivity interval
+is therefore $[-1/(d^2-1),1]$ by \cite{choi}. Only nonnegative
+visibilities enter the main results.
+
+\pagebreak[3]
+\section*{Reproducibility and contributions}
+The supplement contains the manuscript source and five checks.
+The scalar certificates in Appendix~\ref{app:lower} are evaluated
+with exact rational and quadratic-field arithmetic. The construction
+tests include the diagonal companions of Theorem~\ref{thm:hide},
+a noncommuting qubit example for Theorem~\ref{thm:local} and
+rational root brackets for Theorem~\ref{thm:order}. A separate
+floating-point script tests the reversal bounds and both monotone
+approximations on additional systems. A numerical search also
+tests diagonal measurements one outcome below each threshold in
+dimensions 10 through 16. The exclusions follow from the inequalities
+in Appendix~\ref{app:lower}, independently of the search.
+
+AI systems assisted with mathematical development, source comparison,
+verification code and manuscript preparation. The externally linked
+Lean formalization concerns Mitra's work. No independent Lean build
+or formal verification of the extensions is claimed.
+
+\begin{thebibliography}{10}
+\bibitem{mitra}
+A. Mitra, \emph{Quantifying unsharpness of observables in an
+outcome-independent way}, Int. J. Theor. Phys. \textbf{61} (2022),
+236. \doi{10.1007/s10773-022-05219-2}. Numbering from
+\arx{2201.02578v3}.
+\bibitem{fp}
+Google DeepMind, \emph{Formal Papers, entry for
+arXiv:2201.02578v1}, Formalization Notes 1--4,
+\href{https://github.com/google-deepmind/formal-papers-2022/tree/a21e82040a1aeee5094971a08c6eac4fb58fe3d4/arxiv/2201.02578}{commit
+\texttt{a21e820}}. Autonomous Lean 4 formalization and notes.
+\bibitem{tt}
+trureturing, \emph{Mitra's instrument-independent unsharpness
+measure is not monotone under white noise for qubit observables},
+\href{https://github.com/the-omega-institute/trureturing/blob/687878cf845802aba2692eeb304cb960d1306431/Problems/mitra-2022-unsharpness-white-noise-monotonicity-refutation.md}{problem dossier, commit \texttt{687878c}}.
+\bibitem{bkm}
+F. Buscemi, K. Kobayashi and S. Minagawa, \emph{A complete and
+operational resource theory of measurement sharpness},
+Quantum \textbf{8} (2024), 1235. \doi{10.22331/q-2024-01-25-1235}. \arx{2303.07737v2}.
+\bibitem{sl}
+P. Skrzypczyk and N. Linden, \emph{Robustness of measurement,
+discrimination games, and accessible information}, Phys. Rev. Lett.
+\textbf{122} (2019), 140403. \doi{10.1103/PhysRevLett.122.140403}.
+\bibitem{zhs}
+M. Ziman, T. Heinosaari and M. Sedl\'ak, \emph{Unambiguous comparison
+of quantum measurements}, Phys. Rev. A \textbf{80} (2009), 052102.
+\doi{10.1103/PhysRevA.80.052102}.
+\bibitem{agg}
+A. Arias, A. Gheondea and S. Gudder, \emph{Fixed points of quantum
+operations}, J. Math. Phys. \textbf{43} (2002), 5872--5881.
+\doi{10.1063/1.1519669}.
+\bibitem{kiefer}
+S. Kiefer, \emph{Notes on equivalence and minimization of weighted
+automata}, \arx{2009.01217} (2020).
+\bibitem{amir}
+T. Amir, S. J. Gortler, I. Avni, R. Ravina and N. Dym,
+\emph{Neural injective functions for multisets, measures and graphs
+via a finite witness theorem}, NeurIPS \textbf{36} (2023).
+\arx{2306.06529v2}.
+\bibitem{beau}
+B. Beauzamy, \emph{How the roots of a polynomial vary with its
+coefficients: a local quantitative result}, Canad. Math. Bull.
+\textbf{42} (1999), 3--12. \doi{10.4153/CMB-1999-001-6}.
+\bibitem{choi}
+M.-D. Choi, \emph{Completely positive linear maps on complex matrices},
+Linear Algebra Appl. \textbf{10} (1975), 285--290.
+\doi{10.1016/0024-3795(75)90075-0}.
+\end{thebibliography}
+\end{document}

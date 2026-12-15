@@ -1,0 +1,1626 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+
+% Running headers (matching house monograph style)
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Critical BRST quantization and Ricci-soliton RG flow}
+\rhead{\small J.\ Rodgers}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \cfoot{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Theorem environments: single sequential counter 1..22 for Theorems and Propositions
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}[section]
+
+% Mathematical macros
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Borel}{\mathcal{B}}
+\newcommand{\normalord}[1]{\mathopen{:}#1\mathclose{:}}
+
+\hypersetup{unicode=true,
+  pdftitle={Critical BRST Quantization, Perturbative Tidal Structure, and Non-Gradient Ricci-Soliton Renormalization Group Flow of Spherically Reduced Einstein\textendash Scalar Gravity},
+  pdfauthor={Jeremy Rodgers},
+  pdfsubject={DOI 10.5281/zenodo.25139657}}
+
+\begin{document}
+
+% ============================================================================
+% TITLE PAGE (House Style)
+% ============================================================================
+\thispagestyle{plain}
+\begin{center}
+  \vspace*{0.35cm}
+  {\LARGE Critical BRST Quantization, Perturbative Tidal Structure,\\[0.25em]
+  and Non-Gradient Ricci-Soliton Renormalization Group Flow\\[0.25em]
+  of Spherically Reduced Einstein--Scalar Gravity\par}
+  \vspace{0.9cm}
+  {\large Jeremy Rodgers\\[0.15em]
+  Independent Researcher\\[0.15em]
+  \href{https://everythingequation.com}{everythingequation.com}\\[0.23em]
+  {\normalsize DOI \href{https://doi.org/10.5281/zenodo.25139657}{10.5281/zenodo.25139657}}\par}
+  \vspace{0.6cm}
+  {\normalsize 21 November 2026 \quad$\cdot$\quad Version 1.1\par}
+\end{center}
+
+\vspace{0.5cm}
+\begin{abstract}
+\noindent
+The leading-logarithm, one-loop similarity equations of the spherically reduced Einstein--scalar target reduce to a scalar Abel equation. On the positive RG branch we prove real uniqueness, global continuation for positive similarity variable, and a finite nonzero prefactor for the Kasner power law. A constructive Borel argument sums the small-variable series off the negative Borel direction. The corresponding Lorentzian warped metrics admit a soliton vector field at the specified expansion rate and no gradient potential at that rate. The exact $n=4$ cone is included and also admits a steady gradient representation. For negative similarity variable we distinguish real exponentially small freedom, an exact de Sitter saddle, and a proved Borel singularity for $0<n<4$.
+
+The quantum construction begins with two choices of calibration representation. The positive-norm choice gives a local obstruction to the spherical Einstein potential. In the critical BRST choice the gravitational kinetic block is nondegenerate and the spherical potential satisfies the linear-in-potential, one-loop weight equation on the regular radial patch. The free relative cohomology has a positive pairing. The curvature expansion supplies a first-order Milne conjugacy, heat-family vertices, a quadratic tidal Laurent coefficient, a mixed cutoff-shift equation with a digamma contribution, and a cubic pair response. Curvature-order pairing transport and the cutoff-subtracted mixed state are formulated coefficientwise. On the undressed finite-radius target we give the level-zero Whittaker connection and, for a specified analytic continuation at $n=1$, the large-frequency pair-production asymptotic of the Jacobi equation. The finite-radius scattering and similarity endpoint have separate regimes of validity.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} spherically symmetric gravity; midisuperspace quantization; critical BRST cohomology; nonlinear sigma model; Weyl anomaly; anisotropic expanding Ricci soliton; Abel equation; Borel summability.
+
+\medskip
+\noindent\textbf{Funding:} No external funding.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% SECTION 1: INTRODUCTION
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+
+Spherical symmetry reduces four-dimensional Einstein gravity coupled to massless scalar fields to a constrained field theory in two dimensions. The reduced constraints retain the $R^2$-weighted scalar kinetic term and the exponential Einstein potential $-\Lambda^2/2$ associated with the curvature of the symmetry spheres. This combination distinguishes the problem from free parametrized field theory and from dilaton gravity with unweighted matter \cite{bcmn1972,teitelboim1973,hkt1976,kuchar1994,krv1997,gkv2002,mwz1994,fgkv2001,grumiller_jackiw2010}.
+
+A central result of this paper is the leading-logarithm reduction of the one-loop equations to
+\[
+ 8\zeta^2(1+Q)Q_\zeta=-Q-\zeta\big[4(1+Q)^2-n\big].
+\]
+Here $\zeta$ is the invariant similarity variable in Section~\ref{sec:rg_soliton}, and $Q$ in this display is a similarity function. The derivation fixes its radial gauge and its small-$\zeta$ normalization. On $\zeta>0$, the condition $Q\to0$ selects one real solution, which stays in an invariant strip and has a finite, nonzero Kasner prefactor. The sectorial Borel construction and the real selection proof are independent. The similarity geometry is non-gradient at the specified positive expansion rate. Its $n=1$ endpoint has a Milne leading warp together with a logarithmically divergent scalar curvature. For negative $\zeta$, the real flat family and the existence of a negative-direction Borel singularity are separate questions.
+
+\subsection{Relation to prior work and scope}
+
+Canonical reduction and the hypersurface-deformation algebra follow the classical treatments cited above. The Virasoro anomaly and the critical central-charge balance have established antecedents in parametrized systems and two-dimensional dilaton gravity \cite{kuchar1989,cjz1996,bjl1996}. We apply free BRST quartet methods \cite{goddard_thorn1972,kato_ogawa1983,fgz1986,polchinski1998} and the one-loop sigma-model equations \cite{friedan1985,cfmp1985}. The spherical part of the calculation is the simultaneous treatment of the weighted scalar fibre, the Einstein potential, and the target-space curvature. In Scheme~P the calibration is quantized with positive oscillator norm and the local weight test is elliptic. In Scheme~C the timelike coordinate has indefinite oscillator norm and the ghosts give the free critical relative complex. Its positive cohomology pairing is a statement about the asymptotic free representation.
+
+The first curvature correction is the infinitesimal Milne pullback with a calibration boost. Sections~\ref{sec:curvature_exp}--\ref{sec:third_order} compute perturbations in that frame, including fixed-chart and local coordinate-invariant pieces of the vacuum pair amplitude. The distinction between a formal transport of the free pairing and a state constructed by coefficientwise removal of a cutoff matters at mixed curvature--potential order. At finite radius (Section~\ref{sec:finite_R}), Whittaker and Bessel-type connection formulas are established tools \cite{dlmf_ch10,dlmf_ch13}. The spherical inputs are the separated radial operator and, on the prescribed $n=1$ continuation, the location and order of its controlling complex-time singularity.
+
+The soliton calculation uses the one-loop Ricci--dilaton equations and their diffeomorphism freedom. Riemannian gradient formulations on the space of worldsheet couplings and integrable two-dimensional flows provide comparison settings \cite{osw2005,osw2006,osw2007,bakas2005}. Lorentzian solitons and standard warped gradient equations have their own antecedents \cite{batat2011,brozos2013}. The rates, signature and matter-fibre scaling in Section~\ref{sec:rg_soliton} are fixed by the present reduction. Classical Abel classification and general rank-one summation theorems supply context \cite{polyanin_zaitsev2002,braaksma1992,costin1998,costin2009,balser2000}. The proofs below use the scalar equation directly to locate its summation domain and to separate the real-branch conclusions from large-order diagnostics.
+
+\subsection{Domains of the statements}
+
+The gravitational kinetic determinant, the full metric with its collapsing matter fibre, and a quantum Hilbert-space completion are distinct objects. The full target calculation is made on a regular areal-radius patch. Free no-ghost positivity, the special null evolution, and formal transport through cubic curvature order each specify their own domain. The finite-radius connection problem uses the undressed level-zero target. The bounce calculation specifies a separate continued Jacobi initial-value problem. The similarity analysis applies to the fixed-$\xi$, large-radius limit of the gauge-selected one-loop equations. Appendix~\ref{app:register} lists the scope of each of the 22 numbered results.
+
+\subsection{Conventions and roadmap}
+
+We set $G = 1$ in the spherical reduction and restore $\hbar$ and $\alpha' := \hbar/(2\pi)$ wherever loop orders or classical limits are tracked. From Section~\ref{sec:schemeC} onward we frequently set $\hbar = 1$, so that
+\begin{equation}\label{eq:conventions}
+  \alpha' = \frac{1}{2\pi}, \qquad
+  \varsigma := \frac{1}{2\sqrt{\pi}} = \sqrt{\frac{\alpha'}{2}}, \qquad
+  s^2 := |c| = \frac{24-n}{6}\alpha' = \frac{24-n}{12\pi}, \qquad
+  Q := \sqrt{\pi}\,s = \sqrt{\frac{24-n}{12}},
+\end{equation}
+and $\beta := 2/s$, satisfying the exact identity $Q\beta\varsigma = 1$. On the $(n+2)$-dimensional Scheme~C target $(\chi_1, \chi_2, f^1, \dots, f^n)$ (or local normal coordinates $(\chi_1, T, F^1, \dots, F^n)$), the flat target metric is $\eta = \mathrm{diag}(+,-,+,\dots,+)$, with $\chi_2$ (respectively $T$) timelike and $\chi_1, f^i$ spacelike. Target indices $a,b,c,\dots$ are raised and lowered with $\eta$ in perturbative expansions. Zero-mode positions $q^a$ and oscillator zero modes $\alpha^a_0$ obey $[\alpha^a_0, q^b] = -i\varsigma\eta^{ab}$, so $\alpha^a_0 = k^a - i\varsigma\partial^a$ on $e^{ip\cdot q}f(q)$ with $k^a = \varsigma\eta^{ab}p_b$. Our Riemann curvature convention is $R_{tftf} = -a a'' > 0$ for $-dt^2 + a(t)^2 df^2$ when $a'' < 0$ (as for the spherical warp $a(t) = R(t)$). Throughout, the bare $Q$ in the BRST sections denotes the free background charge, and $Q(\xi)$ or $Q(\zeta)$ in Section~\ref{sec:rg_soliton} denotes the similarity function.
+
+% ============================================================================
+% SECTION 2: SPHERICAL REDUCTION, ANOMALY COMPENSATION, AND SCHEME P NO-GO
+% ============================================================================
+\section{Spherical reduction, anomaly compensation, and the Scheme~P obstruction}\label{sec:schemeP}
+
+Consider four-dimensional spherically symmetric spacetime metrics in canonical Arnowitt--Deser--Misner form \cite{bcmn1972,kuchar1994}:
+\begin{equation}\label{eq:spherical_metric}
+  ds^2 = -N^2 dt^2 + \Lambda^2 (dr + N^r dt)^2 + R^2 d\Omega_2^2,
+\end{equation}
+where $\Lambda(t,r) > 0$ is the radial calibration (density of weight $1$ on the radial slice), $R(t,r) > 0$ is the areal radius (a scalar), and $f^1, \dots, f^n$ are $n$ minimally coupled massless spherical scalar fields. Denoting radial derivatives by primes and proper-distance derivatives by $\partial_s = \Lambda^{-1}\partial_r$, the classical gravitational constraints on a radial shell are \cite{kuchar1994}
+\begin{equation}\label{eq:kuchar_constraints}
+  H_G = \frac{\Lambda P_\Lambda^2}{2 R^2} - \frac{P_\Lambda P_R}{R} + \frac{R R''}{\Lambda} - \frac{R R' \Lambda'}{\Lambda^2} + \frac{R'^2}{2\Lambda} - \frac{\Lambda}{2},
+  \qquad
+  D_G = P_R R' - \Lambda P_\Lambda',
+\end{equation}
+coupled to the matter Hamiltonian and momentum densities $H_Q = \frac{1}{2\Lambda}\sum_{i=1}^n(\pi_i^2/R^2 + R^2 f_i'^2)$ and $D_Q = \sum_{i=1}^n \pi_i f_i'$. Defining the radial extrinsic-curvature variable
+\begin{equation}\label{eq:kappa_def}
+  \kappa := \frac{1}{\Lambda}\frac{\partial H_G}{\partial P_\Lambda} = \frac{P_\Lambda}{R^2} - \frac{P_R}{R\Lambda}
+\end{equation}
+and the calibration logarithm $u := \ln\Lambda$, the classical hypersurface-deformation algebra closes with no anomaly \cite{teitelboim1973,hkt1976}. Upon quantizing the $n$ matter fields in a coordinate-labelled Fock space on $[0,\pi]$ or the circle, the smeared matter stress tensor acquires a Virasoro central term proportional to $n\hbar/(12\pi)$ \cite{polchinski1998,carpi_weiner2005}, while the dilaton-coupled $R^2$ weights contribute additional terms \cite{mwz1994}. The following deformation addresses the universal Schwinger cocycle \cite{kuchar1989,krv1997,cjz1996,bjl1996}. The Poisson-bracket calculations use periodic smearings on a circle, or compactly supported smearings in the interior of a shell. Thus the displayed identities concern the bulk generators; endpoint charges require boundary data.
+
+\begin{proposition}[Anomaly-compensating gravitational deformation and Liouville equivalence]\label{prop:anom_deform}
+Let $c \in \mathbb{R}$ be a constant, $u = \ln\Lambda$, and define the deformed gravitational Hamiltonian density and its Liouville-corrected companion
+\begin{equation}\label{eq:HA_deform}
+  \boxed{
+  H_G^c := H_G + \frac{c}{2}\,\frac{\Lambda\kappa^2}{1 - c/R^2},
+  \qquad
+  H^A := H_G^c + \frac{c}{\Lambda}\!\left(u'' - \frac{1}{2}u'^2\right).
+  }
+\end{equation}
+Take smooth fields with $\Lambda>0$, $R>0$, and $R^2\ne c$, and the bulk smearing conditions just stated. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item With $\kappa_c := \Lambda^{-1}\partial H_G^c/\partial P_\Lambda = \kappa/(1 - c/R^2)$, the Poisson brackets of $H_G^c$ satisfy
+  \begin{align}
+    \{H_G^c[N], H_G^c[M]\} &= D_G\big[\Lambda^{-2}(NM' - MN')\big] - c\!\int \kappa_c\,(N_{ss} M - M_{ss} N)\,ds, \label{eq:HGc_bracket}\\
+    \{D_G[\xi], H_G^c[N]\} &= H_G^c[\xi N']. \label{eq:DG_HGc_bracket}
+  \end{align}
+  \item The Liouville-corrected generator $H^A$ removes the normal--normal anomaly completely and transfers the cocycle to the diffeomorphism--Hamiltonian bracket:
+  \begin{equation}\label{eq:HA_algebra}
+    \{H^A[N], H^A[M]\} = D_G\big[\Lambda^{-2}(NM' - MN')\big], \qquad
+    \{D_G[\xi], H^A[N]\} = H^A[\xi N'] - c\!\int \frac{N}{\Lambda}\,\xi'''\,dr.
+  \end{equation}
+  \item In velocity variables, $H_G^c$ is the normal Hamiltonian obtained by the Legendre transform of
+  \begin{equation}\label{eq:Lc_lagrangian}
+    L^c = L_G - \frac{c}{2}\,\frac{[\dot\Lambda-(\Lambda N^r)']^2}{N\Lambda} = L_G - \frac{c}{2}\,N\Lambda\,(K^s{}_s)^2,
+  \end{equation}
+  where $K^s{}_s=-[\dot\Lambda-(\Lambda N^r)']/(N\Lambda)$ in the convention of \cite{kuchar1994}. The shifted velocities are $D_t\Lambda=\dot\Lambda-(\Lambda N^r)'$ and $D_t R=\dot R-N^rR'$. Their kinetic matrix, with the factor $1/N$ removed, is $-\begin{pmatrix} c/\Lambda & R \\ R & \Lambda \end{pmatrix}$ with determinant $c-R^2$. Consequently, for $c > 0$, the Legendre map degenerates at $R^2 = c$ and changes signature from Lorentzian ($R^2 > c$) to definite ($R^2 < c$).
+  \item Under the coordinate change $r \mapsto s(r) = \int^r \Lambda(\tilde r)\,d\tilde r$, whose Schwarzian derivative is $\{s,r\} = u'' - \frac{1}{2}u'^2$, the Virasoro stress-tensor transformation law \cite{polchinski1998,carpi_weiner2005} yields, for $n$ unit-weight massless scalars on the fixed chart, using local subtraction and compatible circle Casimir conventions,
+  \begin{equation}\label{eq:schwarzian_shift}
+    \int N\,\normalord{T_{00}}_s\,ds = \int \frac{N}{\Lambda}\,\normalord{T_{00}}_r\,dr + \frac{n\hbar}{12\pi}\!\int \frac{N}{\Lambda}\!\left(u'' - \frac{1}{2}u'^2\right)dr.
+  \end{equation}
+  At $c=n\hbar/(12\pi)$ this reproduces the universal $\xi'''$ Schwinger-term cancellation between the gravitational correction and the unit-weight matter stress. The statement uses the calibration as a fixed smooth field in the ordering comparison and addresses that cocycle. The $R$-dependent anomaly terms of the coupled target are considered separately below.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any ultralocal correction $E[N] = \int N\Lambda\,\varepsilon(\kappa, R)\,dr$, $\{E[N], E[M]\} = 0$ identically because $E$ contains no spatial derivatives. Varying the potential part $V[N]$ of $H_G[N]$ gives $\delta V[N]/\delta\Lambda = R R_s N_s + \frac{1}{2}N(R_s^2 - 1)$ and $\delta V[N]/\delta R = \Lambda(N R_{ss} + N_{ss} R + N_s R_s)$, while $\partial(\Lambda\varepsilon)/\partial P_\Lambda = \Lambda\varepsilon_\kappa / R^2$ and $\partial(\Lambda\varepsilon)/\partial P_R = -\varepsilon_\kappa/R$. Antisymmetrizing in $(N,M)$ cancels all lower-derivative terms and produces the exact coboundary defect $-\int \varepsilon_\kappa (N_{ss}M - M_{ss}N)\,ds$. Choosing $\varepsilon = A(R)\kappa^2$ shifts $\kappa \mapsto \kappa(1 + 2A/R^2)$ and adds $-2A\kappa$ to the defect; requiring $-2A\kappa = -c\,\kappa(1 + 2A/R^2)$ uniquely fixes $A = \frac{c}{2}(1 - c/R^2)^{-1}$, proving (1).
+
+Adding $L_{\rm Liouv}[N] = c\int (N/\Lambda)(u'' - \frac{1}{2}u'^2)\,dr$ contributes $+c\int \kappa_c(N_{ss}M - M_{ss}N)\,ds$ to $\{H^A[N], H^A[M]\}$ (cancelling the defect of \eqref{eq:HGc_bracket} identically) and shifts the diffeomorphism bracket by $-c\int (N/\Lambda)\xi'''\,dr$, proving (2). For (3), the undeformed kinetic Lagrangian is $-N^{-1}[R(D_t\Lambda)(D_tR)+\Lambda(D_tR)^2/2]$. Inverting the shifted-velocity kinetic matrix after adding \eqref{eq:Lc_lagrangian} gives the momentum quadratic form in \eqref{eq:HA_deform}. The $N^r$ term is $N^r D_G$ after the bulk integration by parts. For (4), in the normalization of \eqref{eq:contractions_gamma}, the difference of current point-splitting subtractions is proportional to
+\[
+ \lim_{r'\to r}\left[\frac{s'(r)s'(r')}{(s(r)-s(r'))^2}
+                       -\frac{1}{(r-r')^2}\right]=\frac{\{s,r\}}6.
+\]
+Each chiral $\frac12\normalord{J^2}$ contributes $\hbar\{s,r\}/(24\pi)$ to the pulled-back stress. Summing the two chiralities and $n$ scalars gives \eqref{eq:schwarzian_shift}, with the lapse factor following from $ds=\Lambda\,dr$.
+\end{proof}
+
+The generator $H^A$ in Proposition~\ref{prop:anom_deform} isolates the local gravitational counterterm. A canonical point transformation exposes a free gravitational sector. In its positive-norm Fock representation (Scheme~P), a local conformal-weight test obstructs the classical Einstein potential.
+
+\begin{theorem}[Local Scheme~P obstruction for the Einstein potential]\label{thm:schemeP_nogo}
+Let $c>0$ and $R^2>c$. Use the canonical point transformation
+\begin{equation}\label{eq:schemeP_point}
+  \chi_1 := \sqrt c\!\left(\ln\Lambda+\frac{R^2}{2c}\right),
+  \qquad
+  \chi_2 := \frac{1}{\sqrt c}\int_{\sqrt c}^{R}\sqrt{\rho^2-c}\,d\rho,
+\end{equation}
+with momenta $p_1,p_2$. Scheme~P uses positive-norm Fock representations for both fields. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Flat kinetic variables.} With densitized lapse $\tilde N=N/\Lambda$,
+  \begin{equation}\label{eq:schemeP_free}
+  \begin{split}
+    \Lambda H^A &= -\tfrac12(p_1^2+\chi_1'^2)+\tfrac12(p_2^2+\chi_2'^2)
+                   +\sqrt c\,\chi_1''-\tfrac12\Lambda^2,\\
+    D_G &= p_1\chi_1'+p_2\chi_2'-\sqrt c\,p_1'.
+  \end{split}
+  \end{equation}
+  The kinetic metric in the energy convention is $-d\chi_1^2+d\chi_2^2$. Its pullback to $(u,R)$ becomes degenerate at $R^2=c$. With $n$ free unit-weight matter scalars, the universal central term of the free generators cancels at $c=n\hbar/(12\pi)$.
+
+  \item \emph{Local Wick-primary test.} In the free representation, the weight-$(1,1)$ condition for a local, derivative-free Wick potential $\mathcal V(\chi_1,\chi_2)$ is
+  \begin{equation}\label{eq:schemeP_elliptic}
+    \mathcal W_P\mathcal V=2\mathcal V,\qquad
+    \mathcal W_P=\sqrt c\,\partial_1-\frac{\hbar}{4\pi}(\partial_1^2+\partial_2^2).
+  \end{equation}
+  For $T=-\frac12\Lambda^2=-\frac12\exp(2\chi_1/\sqrt c-R(\chi_2)^2/c)$ and $\hbar>0$ the defect is
+  \begin{equation}\label{eq:schemeP_flat_defect}
+    \frac{(\mathcal W_P-2)T}{T}
+    =-\frac{\hbar}{4\pi}
+       \left[\frac4c+\frac{4R^2}{c(R^2-c)}+\frac{2c}{(R^2-c)^2}\right]<0.
+  \end{equation}
+  Therefore this class of vertices cannot realize the Einstein potential on any nonempty open set of the Lorentzian branch. There is a separate boundary cusp of order $\chi_2^{2/3}$ at $\chi_2=0$.
+
+  \item \emph{Module matrix elements.} Suppose the free gluing pairs two highest-weight modules of equal highest weight $h$ and equal central charge, with null vectors removed before inversion of the Gram matrices $G_N$. For a product of primaries $W_A\otimes W_\chi$ and primary test vectors $a\otimes b$, at every finite cutoff $M$ the descendant contribution is
+  \begin{equation}\label{eq:fourpt_block}
+   \big\langle a\otimes b,(W_A\otimes W_\chi)q^{2N}\Psi_0^{(\le M)}\big\rangle
+      = C_{aAh}C_{b\chi h}\sum_{N=0}^{M}q^{2N}
+       \gamma(\Delta_a,\Delta_A,h)^T G_N^{-1}\gamma(\Delta_b,\Delta_\chi,h).
+  \end{equation}
+  Here $\Psi_0^{(\le M)}$ is the inverse-Gram gluing vector through level $M$ and the two $\gamma$'s are vectors of descendant Ward coefficients at level $N$. This is the normalized four-point Virasoro block coefficient formula. An identity insertion on one factor kills the contributions with $N>0$ against a primary test vector. The boundary limit of other blocks requires separate data for the modules and couplings.
+
+  The one-sided calibration exponential $-\mu\normalord{e^{a\chi_1}}$ obeys \eqref{eq:schemeP_elliptic} when
+  \begin{equation}\label{eq:schemeP_liouville_root}
+    a=\frac{2\pi\sqrt c}{\hbar}\left(1\pm\sqrt{1-\frac{2\hbar}{\pi c}}\right).
+  \end{equation}
+  A real exponent at the anomaly-cancelling value of $c$ requires $n\ge24$. At fixed $c$ the smaller root tends to $2/\sqrt c$ as $\hbar\to0$, giving the calibration-only potential $-\mu\Lambda^2 e^{R^2/c}$. In the gravitational two-field system a calibration-only potential leaves the $\chi_2$ kinetic equation free.
+
+  \item \emph{Timelike calibration obstruction.} The Einstein exponent $2u$ has differential $k_1 d\chi_1+k_2 d\chi_2$ with
+  \begin{equation}\label{eq:spacelike_grad}
+    k_2^2-k_1^2=\frac{4}{R^2-c}>0.
+  \end{equation}
+  Its gradient is spacelike for the kinetic metric. A nonconstant one-sided exponential of a timelike calibration has timelike gradient under every boost of that metric. Such an exponential cannot equal the Einstein potential on any open set.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The canonical one-form gives $P_\Lambda=(\sqrt c/\Lambda)p_1$ and $P_R=(R/\sqrt c)p_1+\sqrt{(R^2-c)/c}\,p_2$. The spatial terms follow by differentiating \eqref{eq:schemeP_point}: the gradient terms in $\Lambda H^A$ combine into $(-\chi_1'^2+\chi_2'^2)/2$, and $R R''+R'^2+c\,u''=\sqrt c\,\chi_1''$. This gives \eqref{eq:schemeP_free}. For the positive-norm, negative-energy field the two frequency orientations of the chiral algebras reverse. Its contribution to the free constraint cocycle thus has opposite sign to that of $\chi_2$. The double contractions of the unit-weight matter fields give the remaining $n$ contribution. The improvement contributes the cocycle in \eqref{eq:HA_algebra}, giving the stated cancellation.
+
+In Scheme~P the two contractions have the same sign. For an exponential with covector $\gamma$, the sum of the two chiral anomalous weights is $\sqrt c\,\gamma_1-\hbar(\gamma_1^2+\gamma_2^2)/(4\pi)$ by the local calculation in Theorem~\ref{thm:vertex1}. Replacing $\gamma_j$ by $\partial_j$ gives \eqref{eq:schemeP_elliptic} on Wick coefficient functions for which the normal products and their derivatives exist as forms. Its constant-coefficient elliptic operator is analytically hypoelliptic on the interior. For the particular exponential $T$, the drift alone is $2T$, $\partial_1^2 T/T=4/c$, and
+\[
+ \partial_2\log(-T)=-\frac{2R}{\sqrt{c(R^2-c)}},
+ \qquad
+ \partial_2^2\log(-T)=\frac{2c}{(R^2-c)^2}.
+\]
+These identities give \eqref{eq:schemeP_flat_defect} pointwise. The cusp follows from $\chi_2\sim \frac{2\sqrt2}{3}c^{-1/4}(R-\sqrt c)^{3/2}$ near the boundary.
+
+For the gluing calculation the primary three-point coupling $C_{aAh}$ factors from
+$\langle a|W_A(1)L_{-\lambda_1}\cdots L_{-\lambda_\ell}|h\rangle$ by the Virasoro Ward identity. The remaining factor is $\prod_{i=1}^{\ell}(h+\sum_{j>i}\lambda_j+\lambda_i\Delta_A-\Delta_a)$; the second module gives the other Ward vector. Contracting with $G_N^{-1}$ gives \eqref{eq:fourpt_block}, as in the standard BPZ block construction \cite{hadasz_jaskolski_piatek2005}. The identity statement uses orthogonality of a primary to positive-level descendants under this pairing. A weight-zero primary is not assumed to be the identity. The real-root requirement follows by inserting $c=n\hbar/(12\pi)$ into the discriminant, and the fixed-$c$ limit follows by expanding the smaller root of \eqref{eq:schemeP_liouville_root}.
+
+Finally $k_1=2/\sqrt c$ and $k_2=-2R/\sqrt{c(R^2-c)}$ give \eqref{eq:spacelike_grad}. This last argument uses only the kinetic metric and the Einstein exponent. It is independent of the gluing matrix elements.
+\end{proof}
+
+\begin{remark}
+The no-go concerns the free Scheme~P Wick-primary realization of the specified Einstein potential and, independently, timelike one-field calibration exponentials. The conformal-block calculation supplies no representation-independent classification of admissible interacting vertices.
+\end{remark}
+
+% ============================================================================
+% SECTION 3: SCHEME C SIGMA MODEL, EXACT MARGINALITY, AND BRST QUANTIZATION
+% ============================================================================
+\section{One-loop Scheme~C potential coefficient and free critical BRST quantization}\label{sec:schemeC}
+
+To expose the exact role of the Fock-space norm signature, consider $N$ bosonic fields $X^a$ with conjugate momenta $P_a$ ($a = 1,\dots,N$), energy signs $\sigma_a = \pm 1$ ($\eta = \mathrm{diag}(\sigma_a)$), and a constant improvement (shift) vector $s^a$. Define the chiral currents and generators
+\begin{equation}\label{eq:chiral_currents}
+  \mathcal{J}^a_\pm := \frac{1}{\sqrt{2}}\big(\eta^{ab} P_b \pm X^{a\prime}\big), \qquad
+  \mathcal{T}_\pm := \frac{1}{2}\eta_{ab}\mathcal{J}^a_\pm\mathcal{J}^b_\pm \mp \frac{1}{\sqrt{2}} s_a\mathcal{J}^{a\prime}_\pm,
+\end{equation}
+so that $H = \mathcal{T}_+ + \mathcal{T}_- = \sum_a \sigma_a[\frac{1}{2}(P_a^2 + X_a'^2) - s_a X_a'']$ and $D = \mathcal{T}_+ - \mathcal{T}_- = P_a X^{a\prime} - s^a P_a'$. Quantize each field in a Fock representation with norm sign $\nu_a = \pm 1$, and set $\gamma^{ab} := \nu_a\delta^{ab}$ and $\kappa_a := \sigma_a\nu_a$. Then the equal-time commutators carry $\eta$, $[\mathcal{J}^a_\pm(x), \mathcal{J}^b_\pm(y)] = \pm i\hbar\eta^{ab}\delta'(x-y)$, while the two-point contractions carry $\gamma$:
+\begin{equation}\label{eq:contractions_gamma}
+  \langle \mathcal{J}^a_\pm(x)\mathcal{J}^b_\pm(y) \rangle = -\frac{\hbar}{2\pi}\frac{\gamma^{ab}}{(x - y \mp i\kappa_a 0)^2},
+  \qquad
+  \langle \mathcal{J}^a_\pm(x) X^b(y) \rangle = \mp \frac{\hbar}{2\sqrt{2}\pi}\frac{\gamma^{ab}}{x - y \mp i\kappa_a 0}.
+\end{equation}
+In Scheme~P, the negative-energy field has $(\sigma,\nu) = (-,+)$, so $\gamma = \delta$ (Euclidean contractions). In \emph{Scheme~C}, every field has $\nu_a = \sigma_a$ ($\kappa_a = +1$), so $\gamma = \eta$ (Lorentzian contractions).
+
+\begin{theorem}[First-order local vertex theorem]\label{thm:vertex1}
+Write $\delta^\pm_\xi := \frac{i}{\hbar}[\pm\mathcal{T}_\pm(\xi), \cdot\,]$, $E := \normalord{e^{k\cdot X}}$ for $k \in \mathbb{C}^N$. Use Wick forms on finite-level oscillator vectors and smooth, compactly supported zero-mode test packets. The coefficient functions below are understood in the class for which Wick normal products and their derivatives exist on these forms. Set
+\begin{equation}\label{eq:w_zeta_def}
+  w := \frac{1}{2} s \cdot k - \frac{\hbar}{8\pi}\,k\gamma k, \qquad
+  \zeta^a := \frac{1}{\sqrt{2}}\!\left(s^a - \frac{\hbar}{4\pi}\gamma^{ab} k_b\right).
+\end{equation}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item For any composite $\mathcal{O}_-$ built solely from the right-moving currents $\mathcal{J}_-$,
+  \begin{align}
+    \delta^+_\xi E &= \frac{1}{\sqrt{2}}\xi\,\normalord{(k\cdot\mathcal{J}_+)E} + w\,\xi'\,E, \label{eq:delta_E}\\
+    \delta^+_\xi\,\normalord{\mathcal{J}^a_+ \mathcal{O}_- E} &= \normalord{(\xi\mathcal{J}^a_+)'\mathcal{O}_- E} + \frac{1}{\sqrt{2}}\xi\,\normalord{\mathcal{J}^a_+\mathcal{O}_-(k\cdot\mathcal{J}_+)E} + w\,\xi'\,\normalord{\mathcal{J}^a_+\mathcal{O}_- E} + \zeta^a\xi''\,\normalord{\mathcal{O}_- E}, \label{eq:delta_JE}
+  \end{align}
+  with the mirror identities for $\delta^-_\xi$ (replacing $\zeta^a$ by $-\zeta^b$ on $\mathcal{J}^b_-$).
+  \item Deform $H \to H + \int F\,\mathcal{V}$ with $D$ unchanged, where $\mathcal{V} = -h_{ab}(X)\,\normalord{\mathcal{J}^a_+\mathcal{J}^b_-} + T(X)$ (corresponding to $G_{ab} = \eta_{ab} + h_{ab}$ plus potential $T$, all functions normal-ordered). The constraint relations close to first order in $(h,T)$, as identities between forms on finite-energy vectors, if and only if
+  \begin{equation}\label{eq:vertex1_conds}
+    \left[s^c\partial_c - \frac{\hbar}{4\pi}\gamma^{cd}\partial_c\partial_d\right]T = 2T, \qquad
+    \left[s^c\partial_c - \frac{\hbar}{4\pi}\gamma^{cd}\partial_c\partial_d\right]h_{ab} = 0, \qquad
+    s^b h_{ab} - \frac{\hbar}{4\pi}\gamma^{bc}\partial_c h_{ab} = 0.
+  \end{equation}
+  \item The conditions \eqref{eq:vertex1_conds} give conformal weight $(1,1)$ for $(\mathcal{T}_+,-\mathcal{T}_-)$. For the metric part the linearized covariant tensor is
+  \begin{equation}\label{eq:B_lin_def}
+    \mathfrak{B}_{ab}[h,\varphi] := \gamma^{cd} R^{\rm lin}_{cadb}[h] + 2\partial_a\partial_b\varphi - \frac{2}{\alpha'} s^c \Gamma^{\rm lin}_{c,ab}[h],
+  \end{equation}
+  where $\Gamma^{\rm lin}_{c,ab}=(\partial_a h_{bc}+\partial_b h_{ac}-\partial_c h_{ab})/2$. The tensor is invariant under $\delta h_{ab}=\partial_a\epsilon_b+\partial_b\epsilon_a$, $\delta\varphi=s^c\epsilon_c/\alpha'$ for constant $\gamma$. On the slice defined by the third condition and $\varphi=\gamma^{cd}h_{cd}/4$, its vanishing is the second condition of \eqref{eq:vertex1_conds}. In Scheme~C ($\gamma=\eta$) this is the linearized one-loop metric equation $\Ric_{ab}+2\nabla_a\nabla_b\Phi=0$ with $s^a=\alpha'\eta^{ab}\partial_b\Phi$ \cite{cfmp1985}. For $\gamma=\delta$ the formula is the corresponding linear Euclidean-contraction tensor.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\mathcal{T}_+$ is quadratic, its commutator with any normal-ordered operator equals the classical Poisson bracket plus double contractions. Using \eqref{eq:contractions_gamma} and $\sigma_a\kappa_a = \nu_a$, the double contraction of $\frac{1}{2}\eta_{cd}\mathcal{J}^c_+\mathcal{J}^d_+(x)$ with $E(y)$ gives
+\[
+  \frac{\hbar^2}{16\pi^2}\sum_c \sigma_c \nu_c^2 k_c^2\left[\frac{1}{(u - i\kappa_c 0)^2} - \frac{1}{(u + i\kappa_c 0)^2}\right]
+  = -\frac{i\hbar^2}{8\pi}\,(k\gamma k)\,\delta'(u),
+\]
+while the mixed contraction with $\mathcal{J}^a_+ E$ yields $\frac{\hbar^2}{4\sqrt{2}\pi^2}\sigma_a k_a[(u-i\kappa_a 0)^{-3} - (u+i\kappa_a 0)^{-3}] = \frac{i\hbar^2}{4\sqrt{2}\pi}(\gamma k)^a \delta''(u)$. Adding the improvement term $-\frac{1}{\sqrt{2}}s_a\mathcal{J}^{a\prime}_+$ contributes $\frac{1}{2}s\cdot k$ to $w$ and $s^a/\sqrt{2}$ to $\zeta^a$, proving \eqref{eq:delta_E}--\eqref{eq:delta_JE}.
+
+(2) At first order, the cross-chirality bracket with $\delta\mathcal{T}_\pm = \frac{1}{2}\mathcal{V}$ reads $\int G\,\delta^+_F(\delta\mathcal{T}_-) + \int F\,\delta^-_G(\delta\mathcal{T}_+) = 0$. Inserting (1) for $h_{ab} = \varepsilon_{ab}e^{k\cdot X}$ and $T = \tau e^{k\cdot X}$, the transport terms combine into a total derivative, leaving
+\[
+  -\frac{w}{2}\varepsilon_{ab}\!\int(FG)'\normalord{\mathcal{J}^a_+\mathcal{J}^b_- E}
+  -\frac{1}{2}\varepsilon_{ab}\zeta^a\!\int GF''\normalord{\mathcal{J}^b_- E}
+  +\frac{1}{2}\varepsilon_{ab}\zeta^b\!\int FG''\normalord{\mathcal{J}^a_+ E}
+  +\frac{\tau(w-1)}{2}\!\int(FG)' E = 0.
+\]
+Independence of the four operator and test-function structures forces $w=1$ for $T$ and $w=0$, $\varepsilon_{ab}\zeta^b=0$ for $h$, which are precisely \eqref{eq:vertex1_conds}. The same-chirality brackets yield the identical conditions.
+
+(3) Direct expansion of $R^{\rm lin}_{cadb}[h] = \frac{1}{2}(\partial_a\partial_d h_{cb} + \partial_c\partial_b h_{ad} - \partial_c\partial_d h_{ab} - \partial_a\partial_b h_{cd})$ verifies gauge invariance of \eqref{eq:B_lin_def} and its reduction to \eqref{eq:vertex1_conds} when $\varphi = \frac{1}{4}\gamma^{cd} h_{cd}$ and $s^b h_{ab} = \frac{\alpha'}{2}\gamma^{bc}\partial_c h_{ab}$ (verified symbolically in Script~02).
+\end{proof}
+
+We now apply the nonlinear one-loop sigma-model leading sigma-model Weyl coefficients \cite{cfmp1985,friedan1985,hellerman_swanson2008} to the exact classical spherical target space. In coordinates $(u, R, f^1, \dots, f^n)$ ($u = \ln\Lambda$), the energy target metric of Proposition~\ref{prop:anom_deform} with $R^2$-weighted scalars is
+\begin{equation}\label{eq:spherical_target}
+  ds^2_{\rm target} = -(c\,du^2 + 2R\,du\,dR + dR^2) + R^2 \sum_{i=1}^n (df^i)^2,
+\end{equation}
+with classical shift vector $s = \partial_u = \alpha' G^{ab}\partial_b\Phi_{\rm cl}$, classical dilaton $\Phi_{\rm cl} = -(cu + \frac{1}{2}R^2)/\alpha'$, and classical Einstein potential $T = -\frac{1}{2}e^{2u} = -\frac{1}{2}\Lambda^2$.
+
+\begin{theorem}[Scheme~C kinetic block and the one-loop Einstein-potential identity]\label{thm:schemeC_marginality}
+Let $c=-s^2$ with $s>0$, $R>0$, $n$ a nonnegative integer and $\Delta=R^2-c$. Write $\Phi=\Phi_{\rm cl}+\Phi_0(R)$ and $B_{ab}=\Ric_{ab}+2\nabla_a\nabla_b\Phi$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Nondegenerate gravitational block.} The determinant of the $(u,R)$ block is $c-R^2=-(R^2+s^2)$ for every real $R$. The transformation
+  \begin{equation}\label{eq:schemeC_point}
+    \chi_1=s\!\left(u-\frac{R^2}{2s^2}\right),\qquad
+    \chi_2=\frac{R\sqrt{R^2+s^2}+s^2\arsinh(R/s)}{2s}
+  \end{equation}
+  is a global analytic diffeomorphism of the extended $(u,R)$ plane, taking that block to $d\chi_1^2-d\chi_2^2$. The free gravitational improvement is $s\chi_1''$ and $\Lambda^2=\exp(2\chi_1/s+R(\chi_2)^2/s^2)$. In the given $(u,R,f)$ coordinates the full metric has determinant $-\Delta R^{2n}$, and its scalar curvature diverges at $R=0$ for $n>1$.
+
+  \item \emph{Fibre equation and remaining metric beta coefficient.} For $n\ge1$, $B_{ij}=0$ in the fibre directions is equivalent to
+  \begin{equation}\label{eq:Phi0_prime}
+    \Phi_0'(R)=\frac{(n-2)R^2-(n-1)c}{2R\Delta}.
+  \end{equation}
+  For $n=0$, take the same formula as a prescribed dilaton, since there is no fibre equation. It gives $B_{uu}=B_{uR}=0$ and
+  \begin{equation}\label{eq:BRR_exact}
+    B_{RR}=\frac{(4-n)R^4+(n-1)c(2R^2-c)}{R^2\Delta^2}
+           =\frac{4-n}{R^2}+\frac{6c}{R^4}
+             +O\!\left(\frac{c^2}{R^6}\right).
+  \end{equation}
+
+  \item \emph{Potential and asymptotic charge.} For $T=-\frac12e^{2u}$ the leading Weyl coefficient linear in $T$ vanishes identically on $R>0$:
+  \begin{equation}\label{eq:exact_marginality_C}
+    \boxed{-\frac{\alpha'}{2}\nabla^2 T+\alpha'\nabla\Phi\cdot\nabla T-2T=0.}
+  \end{equation}
+  The dilaton combination in the leading Weyl coefficients is
+  \begin{equation}\label{eq:dilaton_scalar}
+    \alpha'(\nabla\Phi)^2-\frac{\alpha'}2\nabla^2\Phi
+     =-\frac c{\alpha'}-\frac{\alpha' c^2}{2\Delta^3}.
+  \end{equation}
+  In the large-radius free linear-dilaton limit the matter-plus-gravity central charge is $n+2+6s^2/\alpha'$. Criticality after including the ghost charge $-26$ fixes
+  \begin{equation}\label{eq:critical_c}
+    \boxed{c=-s^2=-\frac{24-n}{6}\alpha'=-\frac{24-n}{12\pi}\hbar
+    \qquad (0\le n<24).}
+  \end{equation}
+
+  \item \emph{Euclidean-contraction comparison.} For $c>0$, $R^2>c$, let $G^E$ be the comparison metric with base $d\chi_1^2+d\chi_2^2$ in \eqref{eq:schemeP_point} and the same $R^2$ fibre. Use the classical dilaton slope $\Phi_{\rm cl}^E=(cu+R^2/2)/\alpha'$ so that $\alpha'(G^E)^{-1}d\Phi_{\rm cl}^E=\partial_u$. With \eqref{eq:Phi0_prime}, the corresponding covariant potential coefficient is
+  \begin{equation}\label{eq:schemeP_defect}
+    \frac{-\frac{\alpha'}{2}\nabla_E^2T+
+       \alpha'(\nabla\Phi\cdot\nabla T)_E-2T}{T}
+       =-\frac{4\alpha'}{c}=-\frac{24}{n}
+       \quad\left(c=\frac{n\hbar}{12\pi}>0\right).
+  \end{equation}
+  This is a curved Euclidean-contraction diagnostic. The free Scheme~P weight defect is \eqref{eq:schemeP_flat_defect}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+One has $d\chi_1=s\,du-(R/s)dR$ and $d\chi_2=(\sqrt{\Delta}/s)dR$. Since $d\chi_2/dR\ge1$ on the extended real line, this gives the claimed global gravitational chart and determinant. On $R>0$ the inverse base metric and volume density of \eqref{eq:spherical_target} are
+\[
+  (G^{AB})_{A,B=u,R}=\frac1{\Delta}
+  \begin{pmatrix}1&-R\\-R&c\end{pmatrix},\qquad
+  \sqrt{|\det G|}=R^n\sqrt{\Delta}.
+\]
+The base is flat and the only nonzero base Christoffel entries are
+$\Gamma^u_{RR}=-1/\Delta$ and $\Gamma^R_{RR}=R/\Delta$.
+The warped-product formulas $\Ric_{AB}=-n\nabla_A\nabla_BR/R$ and
+$\Ric_{ij}=-[R\nabla^2_{\rm base}R+(n-1)|dR|^2_{\rm base}]\delta_{ij}$ give
+\[
+ \Ric_{RR}=\frac n{\Delta},\qquad
+ \Ric_{ij}=\left(\frac{cR^2}{\Delta^2}
+                   -\frac{(n-1)c}{\Delta}\right)\delta_{ij},
+ \qquad \Ric_{uu}=\Ric_{uR}=0.
+\]
+Consequently $\operatorname{Scal}(G)=2nc/\Delta^2-n(n-1)c/(R^2\Delta)$, which gives the curvature statement. Since $\nabla\Phi_{\rm cl}=\partial_u/\alpha'$ is parallel, only $\Phi_0$ contributes to its fibre Hessian. Its fibre entries are $(Rc/\Delta)\Phi_0'\delta_{ij}$, and the resulting equation has nonzero coefficient of $\Phi_0'$ when $n\ge1$. Substitution yields \eqref{eq:BRR_exact} using $B_{RR}=n/\Delta+2(\Phi_0''-(R/\Delta)\Phi_0')$.
+
+For the linear potential coefficient, the conventions of \cite{cfmp1985,friedan1985,hellerman_swanson2008} give the operator in \eqref{eq:exact_marginality_C}. With the volume density above one obtains
+\[
+ \frac{\nabla^2T}{T}=\frac{2(1-n)}{\Delta}+\frac{2R^2}{\Delta^2},
+ \qquad
+ \frac{\nabla\Phi\cdot\nabla T}{T}
+      =\frac2{\alpha'}-\frac{2R}{\Delta}\Phi_0'.
+\]
+Equation \eqref{eq:Phi0_prime} is $\Phi_0'=(n-1)/(2R)-R/(2\Delta)$, which cancels the two displayed contributions after subtracting $2T$. Evaluating the norm and Laplacian of $\Phi$ with the same inverse metric gives \eqref{eq:dilaton_scalar}. The flat linear-dilaton slope at large $R$ obeys $\alpha'(\nabla\Phi)^2\to s^2/\alpha'$, giving \eqref{eq:critical_c} and the free algebra below. The nonzero residual \eqref{eq:BRR_exact} distinguishes this cancellation from vanishing of all finite-radius Weyl coefficients.
+
+For the Euclidean comparison, the two metrics with the same $c>0$ differ by $2d\chi_1^2$. Their inverse metrics in $(u,R)$ differ only in the $uu$ entry, by $2/c$, and their volume densities agree. With the stated signs the classical dilaton gradients both equal $\partial_u/\alpha'$, and all contractions involving $d\Phi_0$ are unchanged. Thus only the Laplacian term changes, by $-({\alpha'}/c)\partial_u^2T=-4\alpha' T/c$. Script~09 checks the printed geometric coefficients and the two potential defects.
+\end{proof}
+
+\begin{remark}[Free charge and scope of the one-loop identity]\label{rem:cjz_credit}
+The free-field background-charge construction in matter-coupled two-dimensional dilaton gravity is due to Cangemi, Jackiw, and Zwiebach \cite{cjz1996} and Benedict, Jackiw, and Lee \cite{bjl1996}. The spherical calculation here shows that this charge choice removes the gravitational degeneracy wall and that the radial dilaton selected by the fibre equation cancels the leading coefficient linear in the Einstein potential on $R>0$. The metric coefficient \eqref{eq:BRR_exact}, higher loops, and higher orders in the potential are separate equations. Free positive norm is a statement about BRST cohomology in the Krein-space representation described next.
+\end{remark}
+
+We now construct the free critical BRST physical Hilbert space of Scheme~C ($\hbar = 1$, $\alpha' = 1/2\pi$, $Q = \sqrt{\pi}\,s = \sqrt{(24-n)/12}$) and its unitary null-calibration readout. On the circle, expand the chiral currents $\mathcal{J}^a_+(x) = (2\pi)^{-1/2}\sum_{m\in\mathbb{Z}}\alpha^a_m e^{-imx}$ with $[\alpha^a_m, \alpha^b_{m'}] = m\eta^{ab}\delta_{m+m',0}$, $(\alpha^a_m)^\dagger = \alpha^a_{-m}$, real zero modes $\alpha^a_0 = k^a$, and similarly $\tilde\alpha^a_m$ for the right movers (no winding, $\tilde\alpha^a_0 = k^a$). The Virasoro generators are
+\begin{equation}\label{eq:Lm_free}
+  L_m = \frac{1}{2}\sum_{j\in\mathbb{Z}} \normalord{\alpha_{m-j}\cdot\alpha_j} + i Q m\,\alpha^1_m + \frac{1}{2}Q^2\delta_{m,0}, \qquad L_m^\dagger = L_{-m},
+\end{equation}
+with central charge $c_{\rm m} = n + 2 + 12Q^2 = 26$. Introduce target null oscillators $u_m := \alpha^1_m + \alpha^2_m$, $v_m := \alpha^1_m - \alpha^2_m$ satisfying $[u_m, u_{m'}] = [v_m, v_{m'}] = 0$ and $[u_m, v_{m'}] = 2m\delta_{m+m',0}$, together with standard reparametrization ghosts $b_m, c_m$ ($\{b_m, c_{m'}\} = \delta_{m+m',0}$) and the relative ($b_0 = 0$) BRST charge at fixed momentum $k$ and total level $N$:
+\begin{equation}\label{eq:BRST_charge}
+  \hat Q = \sum_{m\neq 0} c_{-m} L_m - \frac{1}{2}\sum_{\substack{m,m'\neq 0\\ m+m'\neq 0}} (m - m')\,\normalord{c_{-m} c_{-m'} b_{m+m'}}.
+\end{equation}
+
+\begin{theorem}[Critical BRST quantization, no-ghost theorem, and unitary null readout]\label{thm:brst_noghost}
+Let $0\le n<24$, $Q^2=(24-n)/12$, and $k\in\mathbb R^{n+2}$. Work in the free, no-winding cylinder representation with $c_{\rm m}=26$ and ghost charge $-26$. The relative pairing uses the ghost zero-mode insertion with the relative vacuum normalized to $1$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Cohomology and positivity \cite{goddard_thorn1972,kato_ogawa1983,fgz1986,polchinski1998}.} On the mass shell $\frac{1}{2}k^2 + \frac{1}{2}Q^2 + N = 1$, $\hat Q^2 = 0$ and the relative BRST cohomology vanishes outside ghost number $0$, where it is isomorphic to the level-$N$ matter Fock space $\mathcal{F}_f^{(N)}$. Because $Q \neq 0$ and $u_0 \in \mathbb{R}$, the denominators $u_0 + iQm$ never vanish, so there are no exceptional real momenta. Defining $\kappa_m := (u_0 + iQm)^{-1}$, $K := \sum_{m\neq 0} \kappa_m u_{-m} b_m$, $Q_0 := \frac{1}{2}\sum_{m\neq 0}(u_0 + iQm)c_{-m} v_m$, and the gravitational-plus-ghost level operator $\hat N = \{Q_0, K\}$ (with $\hat N^{-1}=0$ on its kernel), the finite series
+  \begin{equation}\label{eq:Dplus_def}
+    D_+\psi := \sum_{j \ge 0}\big(-\hat N^{-1} K(\hat Q - Q_0)\big)^j \psi \qquad (\psi \in \mathcal{F}_f^{(N)})
+  \end{equation}
+  is $\hat Q$-closed, ghost-free, contains no $v$-excitations ($u_m D_+\psi = 0$ for $m > 0$), satisfies $(L_m - \delta_{m0})D_+\psi = 0$ for all $m \ge 0$, and is isometric: $\langle D_+\psi, D_+\psi'\rangle = \langle\psi,\psi'\rangle$. Hence the induced inner product on $H^0(\hat Q)$ is positive definite.
+  \item \emph{Both chiralities and physical mass shell.} Combining left and right movers yields the level-$N$ physical fiber $\mathcal{F}_f^{(N)} \otimes \tilde{\mathcal{F}}_f^{(N)}$ (with $n$ transverse oscillator families per chirality and chiral generating function $\sum_N\dim\mathcal F_f^{(N)}q^N=\prod_{m\ge1}(1-q^m)^{-n}$) on the mass shell
+  \begin{equation}\label{eq:mass_shell}
+    \boxed{k_2^2 - k_1^2 = k_f^2 + 2N - \frac{n}{12} = L_0^f + \tilde L_0^f - \frac{n}{12} =: H_f.}
+  \end{equation}
+  The direct-integral physical Hilbert space $\mathcal H_{\rm phys}$ uses the positive measures on the two regular branches $k_2=\pm\omega$, $\omega=\sqrt{k_1^2+H_f}>0$, given by $dk_1\,d^n k_f/(2\omega)$. At $N=0$ the branches have $k_1^2+k_f^2>n/12$. At smooth turning points $k_2=0$ the invariant mass-shell measure can be read in a regular coordinate.
+  \item \emph{Unitary null-calibration readouts.} Exchanging $u \leftrightarrow v$ defines the mirror isometric section $D_-$ (with no $u$-excitations) and unitary inverses $R_\pm : \mathcal{H}_{\rm phys}(k) \to \mathcal{F}_f^{(N)} \otimes \tilde{\mathcal{F}}_f^{(N)}$ on cohomology classes. For any level-preserving matter operator $A$, $A \mapsto \mathcal{O}^\pm_A := R_\pm^{-1} A R_\pm$ is a $*$-isomorphism onto the corresponding algebra of fiberwise, level-preserving observables on cohomology. The transition unitary $U_k := R_- R_+^{-1}$ lies in the algebra generated by the matter Virasoro modes $L_m^f$, acts as the identity on every matter Virasoro primary, and at level $N=1$ takes the exact form
+  \begin{equation}\label{eq:Uk_level1}
+    U_k = 1 + \frac{2\,L^f_{-1} L^f_1}{-k_f^2 - 2i Q k_2},
+    \qquad
+    U_k (k_f \cdot \alpha_{-1})|k_f\rangle = e^{i\theta}(k_f\cdot\alpha_{-1})|k_f\rangle,
+    \qquad \theta = 2\arctan\!\left(\frac{k_f^2}{2 Q k_2}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assign degree $+1$ to $u_m, c_m$, degree $-1$ to $v_m, b_m$ ($m\neq 0$), and degree $0$ to matter oscillators. Then $\hat Q = Q_0 + Q_1 + Q_2$ with $Q_0^2 = 0$, and the canonical brackets give $\{Q_0, K\} = \sum_{m>0}[m(c_{-m}b_m + b_{-m}c_m) + \frac{1}{2}(u_{-m}v_m + v_{-m}u_m)] = \hat N$, with normal-ordering constants cancelling mode by mode. Since $u_0 \in \mathbb{R}$ and $Q > 0$, $\kappa_m = (u_0 + iQm)^{-1}$ is nonsingular for all $m \neq 0$, so $H^\bullet(Q_0) = \ker\hat N = \mathcal{F}_f^{(N)} \otimes |0\rangle_{\rm gh}$ concentrated at ghost number $0$. On the finite-dimensional level-$N$ space, the filtration spectral sequence collapses at the first page, proving cohomology concentration in ghost number $0$ \cite{fgz1986,polchinski1998}. Because $\bar\kappa_{-m} = \kappa_m$, we have $K^\dagger = K$ and $K^2 = 0$ (since $u_m$ commute, $b_m$ anticommute, and $\kappa_m\kappa_{m'}$ is symmetric). By the homological perturbation lemma with contracting homotopy $h = \hat N^{-1} K$, $D_+\psi$ terminates in at most $N$ steps, is $\hat Q$-closed, contains no $v$ or ghost excitations, and obeys $\langle D_+\psi, D_+\psi'\rangle = \langle\psi, \psi'\rangle$ because $\psi \perp \operatorname{im} K$ and $K^2 = 0$.
+
+Equation \eqref{eq:mass_shell} follows directly from $k_1^2 - k_2^2 + k_f^2 + Q^2 + 2N = 2$ and $Q^2 - 2 = -n/12$. For (3), uniqueness of $D_+$ follows because the radical of the Krein form on $\ker\hat Q$ meets $\operatorname{im} D_+$ trivially. Matter enters $\hat Q$ solely through $L^f_m$, so $D_+\psi = \sum_a P_a(u_-) A_a\psi$ and $D_-\varphi = \sum_b P'_b(v_-) B_b\varphi$ with $A_a, B_b$ polynomials in $L^f_m$ ($m > 0$); hence $\langle\varphi, U_k\psi\rangle = \langle D_-\varphi, D_+\psi\rangle$ belongs to the matter Virasoro algebra and reduces to $\langle\varphi,\psi\rangle$ on primaries. At level $N=1$, the additions to $e_f\cdot\alpha_{-1}|k\rangle$ in $D_+$ and $D_-$ are $-d\,u_{-1}|k\rangle/(u_0+iQ)$ and $-d\,v_{-1}|k\rangle/(v_0+iQ)$, respectively, with $d=k_f\cdot e_f$. This follows from $[L_1,u_{-1}]=u_0+iQ$, its mirror, and $[L_1,\alpha_{-1}^{f^i}]=k_f^i$. The mixed oscillator pairing contributes $2L_{-1}^f L_1^f/[(v_0-iQ)(u_0+iQ)]$. The mass shell gives $(v_0-iQ)(u_0+iQ)=-k_f^2-2iQk_2$, proving \eqref{eq:Uk_level1}. The displayed formula acts on one chirality, and the closed-string map is the tensor product of the two chiral maps.
+\end{proof}
+
+At large areal radius ($R \gg s$), inverting \eqref{eq:schemeC_point} gives $R^2/s^2 = 2\chi_2/s - \ln(2R/s) - \frac{1}{2} - s^2/(8R^2) + O(s^4/R^4)$, so the classical Einstein potential behaves asymptotically as an exponential of the \emph{null} target coordinate $\chi^+ := \chi_1 + \chi_2$:
+\begin{equation}\label{eq:null_asymp_pot}
+  -\frac{1}{2}\Lambda^2 = -\frac{s}{4\sqrt{e}\,R}\,e^{\beta\chi^+}\!\left(1 + O\!\left(\frac{s^2}{R^2}\right)\right), \qquad \beta := \frac{2}{s}.
+\end{equation}
+The pure null model below freezes the radial prefactor at a large reference shell. Denote the zero mode of $\chi^+$ by $q$ (with $[v_0, q] = -i/\sqrt{\pi}$ and $[u_0, q] = 0$). Let $\mathcal{V}_+$ be the space of finite-energy vectors with no $v$-excitations ($u_m\Psi = \tilde u_m\Psi = 0$ for $m > 0$), which contains $\operatorname{im} D_+$, and let $\hat{\mathcal{V}}_+$ denote formal sums over levels of elements of $\mathcal{V}_+$ with smooth dependence on $(q, u_0)$ ($u_0 \neq 0$). On $\hat{\mathcal{V}}_+$, the Krein form depends solely on the $u_-$-free component $\Psi^{[0]}$ (a vector in $\mathcal{F}_f \otimes \tilde{\mathcal{F}}_f \otimes \{\text{zero modes}\}$) and its radical $\mathcal{R}$ is the ideal generated by $u_{-m}, \tilde u_{-m}$.
+
+\begin{theorem}[Exact null-potential algebra and light-front dressing]\label{thm:null_potential}
+Let $V(x)=e^{\beta\chi^+(x)}$, $\beta=2/s$, and
+$V_m=\int_0^{2\pi}e^{imx}V(x)\,dx$. In the flat linear-dilaton theory deform
+$L_m^\mu=L_m+\mu V_m/2$ and $\tilde L_m^\mu=\tilde L_m+\mu V_{-m}/2$ for real $\mu$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Null marginality.} The potential has weights $(1,1)$, zero self-contraction, and $[V(x),V(y)]=0$. The two deformed Virasoro algebras commute and retain $c_{\rm m}=26$ as coefficientwise identities, at every $\mu$.
+  \item \emph{Mode similarity.} For $u_0\ne0$ define Laurent coefficients by
+  \[
+    \sum_{A\in\mathbb Z}P_A z^A
+      =\exp\!\left(-\frac{i\beta}{2\sqrt{\pi}}
+                   \sum_{r\ne 0}\frac{u_{-r}}{r}z^r\right),
+  \]
+  with the same definition for $\tilde P_B$ and $\tilde u$. The coefficients act on the graded oscillator completion specified below. Then
+  \begin{equation}\label{eq:Omega_mode}
+  \begin{split}
+    V_m &=2\pi e^{\beta q}\sum_{B-A=m}P_A\tilde P_B,\\
+    \Omega&=-\frac{2i\pi^{3/2}}{\beta}e^{\beta q}
+                 \sum_{A\in\mathbb Z}\frac{P_A\tilde P_A}{u_0+iQA}.
+  \end{split}
+  \end{equation}
+  The invertible map $S=e^{\mu\Omega}$ on this completion conjugates each free Virasoro mode to its deformed mode. With ghosts included, it intertwines the corresponding relative BRST differentials on their relative constraint spaces. On $\hat{\mathcal V}_+$ only the creation operators survive and $P_A=0$ for $A<0$.
+  \item \emph{Light-front physical quotient.} With $v_0=-(i/\sqrt\pi)\partial_q$, on the component free of null excitations the phase and zero-mode constraint are
+  \begin{align}
+    (S\Psi)^{[0]}&=S_0\Psi^{[0]},&
+    S_0(q,u_0)&=\exp\!\left(-\frac{2i\pi^{3/2}\mu}{\beta}
+                                       \frac{e^{\beta q}}{u_0}\right),
+       \label{eq:S0_phase}\\
+    0&=-\frac{i u_0}{\sqrt{\pi}}\partial_q\Psi^{[0]}
+            +(H_f+2\pi\mu e^{\beta q})\Psi^{[0]}.
+       \label{eq:lf_schrodinger}
+  \end{align}
+  The light-front solution quotient has the conserved positive norm with measure
+  $du_0\,d^nk_f/(2|u_0|)$ and transverse Fock inner product. On this quotient $S_0$ is unitary and the momentum acts on solutions by
+  \begin{equation}\label{eq:repaired_v0}
+    v_0\Psi^{[0]}=-\frac{H_f+2\pi\mu e^{\beta q}}{u_0}\Psi^{[0]}.
+  \end{equation}
+  Each $u_0\ne0$ sector evolves independently along $q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All $u_m,\tilde u_m,q$ commute, and Theorem~\ref{thm:vertex1}(1) gives $w=s\beta/2=1$. The vanishing of the null self-contraction is the usual exact-marginality mechanism for a lightlike exponential in a linear dilaton \cite[Sec.~3.1]{hellerman_swanson2008}. The two chiral Ward identities give
+$[L_m,V_n]-[L_n,V_m]=(m-n)V_{m+n}$ and
+$[L_m,V_{-n}]-[\tilde L_n,V_m]=0$. For the latter, the transport terms combine into the spatial derivative in
+$\int_0^{2\pi}e^{i(m-n)x}[-i\partial_x V+(m-n)V]\,dx=0$. With $[V_m,V_n]=0$ these give the stated algebra on the circle.
+
+For the domain of the mode formulas, use smooth zero-mode coefficients on the $u_0\ne0$ chart. Grade by total oscillator level and allow levelwise products with a uniform bound on the weighted occupation of the $v,\tilde v$ creation modes. In the ghost extension include the weighted occupation of the $b,\tilde b$ creators in that same bound, using the relative ghost vacuum. A mode of absolute index $r$ contributes $r$ to weighted occupation. The positive-index $u$ modes act as derivatives in $v$ creators, so their total weight in a nonzero term cannot exceed the bound. After moving them to the right, every fixed output level of \eqref{eq:Omega_mode} receives only finitely many terms. These operators preserve the bound. All nonconstant terms of $\Omega$ contain at least one creator or annihilator. In any product of such terms the total annihilator weight is bounded by the initial occupation, since all $u$ modes commute, and the total creator weight is bounded at a fixed output level. Thus the exponential of $\Omega$ minus its scalar term is defined coefficientwise by finite sums. The scalar term is exponentiated as an ordinary smooth phase.
+
+The current commutators are $[L_m,u_{-r}]=r u_{m-r}+iQm^2\delta_{m,r}$ and $[L_m,q]=-i u_m/(2\sqrt\pi)$. The latter supplies the $r=0$ term in the shifted Laurent sum. Writing $P(z)=\sum_A P_A z^A$ gives
+\[
+ [L_m,e^{\beta q}P(z)]
+ = e^{\beta q}z^m
+       \left[-\frac{i\beta}{2\sqrt\pi}u_0 P(z)
+                        +mP(z)+zP'(z)\right],
+ \qquad \frac{Q\beta}{2\sqrt\pi}=1 .
+\]
+Thus, for every integer $m$,
+\[
+ [L_m,e^{\beta q}P_A]
+       =-\frac{i\beta}{2\sqrt\pi}(u_0+iQA)e^{\beta q}P_{A-m}.
+\]
+The equal-time product has phases $P_A e^{iAx}$ and $\tilde P_B e^{-iBx}$. Substitution yields $[L_m,\Omega]=-V_m/2$ and
+$[\tilde L_m,\Omega]=-V_{-m}/2$. Since $[\Omega,V_m]=0$, conjugation terminates at the first commutator. The formal adjoint is $\Omega^\dagger=-\Omega$, since $P_A^\dagger=P_{-A}$ and $(u_0+iQA)^*=u_0-iQA$. This uses the levelwise pairing on finite-level test pairs. The fixed-$m$ free modes act on the stated completion, increasing the occupation bound by at most $|m|$. In $\sum_{m\ne0}c_{-m}L_m$, positive $m$ increases no bounded occupation and negative $m$ consumes at least $|m|$ of the $b$-occupation while adding at most that amount to the $v$-occupation. In the cubic ghost term any $b$ creation of positive weight is paid for by annihilating at least that much $b$-occupation via the $c$ modes. Thus the relative differential acts levelwise and preserves the combined bound. The potential part of the deformed differential also acts levelwise by the bound on annihilators, and $S$ commutes with the ghost modes. It maps the relative mass-shell kernels by the conjugation of the zero modes, proving the relative BRST identity on this domain.
+
+On the no-$v$ subspace $\Omega$ reduces to its nonnegative creation series. Its positive-degree terms map into the radical of the restricted form, proving \eqref{eq:S0_phase}. The positive constraints and the zero modes act on this subspace before and after deformation, and $S$ maps their solution spaces bijectively. The common $V_0$ contribution to both constraints leaves level matching unchanged. Reducing the sum of the two zero-mode constraints gives \eqref{eq:lf_schrodinger}, and direct differentiation gives $S_0^{-1}v_0S_0=v_0-(2\pi\mu/u_0)e^{\beta q}$. At fixed $H_f$, the free mass shell $u_0v_0=-H_f$ is parametrized in this chart by $k_1=(u_0-H_f/u_0)/2$ and $k_2=(u_0+H_f/u_0)/2$. Its measure satisfies $|dk_1|/(2|k_2|)=|du_0|/(2|u_0|)$ away from $k_2=0$, with the latter chart regular across such turning points for $u_0\ne0$. For $H_f<0$, $\operatorname{sgn}u_0$ and $\operatorname{sgn}k_2$ need not agree. The chart excludes any branch with $u_0=0$, which is present when $H_f=0$. The phase has unit modulus for real $\mu$, establishing the physical quotient statement.
+\end{proof}
+
+% ============================================================================
+% SECTION 4: CURVATURE EXPANSION, MILNE CHART, HEAT PRIMARIES, TIDAL INVARIANT
+% ============================================================================
+\section{Curvature expansion: inner Milne deformation, heat-family primaries, and tidal invariants}\label{sec:curvature_exp}
+
+Fix a large reference areal radius $R_0 \gg s$, rescale the matter fields by $f^i \to f^i / R_0$, and shift the timelike clock coordinate to $t := \chi_2 - \chi_2^0$. From $dR/d\chi_2 = s/\sqrt{R^2 + s^2}$, the logarithmic warp expands as
+\begin{equation}\label{eq:omega_eps}
+  \omega(t) := \ln\frac{R(t)}{R_0} = \epsilon t - \epsilon^2 t^2 + O(\epsilon^3),
+  \qquad
+  \epsilon := \omega'(0) = \frac{s}{R_0\sqrt{R_0^2 + s^2}} = \frac{s}{R_0^2}\!\left(1 + O\!\left(\frac{s^2}{R_0^2}\right)\right).
+\end{equation}
+Since $s^2 = O(\hbar)$ and fluctuations of $t$ are $O(\sqrt{\hbar})$, $\epsilon$ organizes the large-radius expansion in powers of $\hbar/R_0^2$. At first order in $\epsilon$, the spherical data of Theorem~\ref{thm:schemeC_marginality} give $h_{f^i f^j} = 2\epsilon t\,\delta_{ij}$, a clock improvement shift $\delta\hat s^{\,2} = \epsilon/(2\pi)$ (from $\hat\Phi = \Phi_0 - \frac{n}{2}\ln R = -\ln R + O(s^2/R^2)$), and a potential correction $T = \mu e^{\beta\chi^+}(1 - \epsilon t)$ (with $\mu < 0$ for the classical attractive sign $-\frac{1}{2}\Lambda^2$). Without the potential, the first-order deformed Virasoro generators are
+\begin{align}
+  L^{(1)}_m &= -\sum_{i=1}^n \int_0^{2\pi} e^{imx}\,\normalord{t\,J^i_+ J^i_-}\,dx - \frac{i}{2\sqrt{\pi}}\,m\,\alpha^t_m, \nonumber\\
+  \tilde L^{(1)}_m &= -\sum_{i=1}^n \int_0^{2\pi} e^{-imx}\,\normalord{t\,J^i_+ J^i_-}\,dx - \frac{i}{2\sqrt{\pi}}\,m\,\tilde\alpha^t_m, \label{eq:L1_warp}
+\end{align}
+where $\alpha^t_m := \alpha^2_m$ and $q_t$ is the zero mode of $t$.
+
+\begin{theorem}[Inner Milne diffeomorphism at order $\epsilon$]\label{thm:milne_inner}
+Define the symmetric matter--clock generator (with zero-mode positions ordered to the left of zero-mode momenta, so the last term Weyl-orders $q_f p_f$) and the anti-Hermitian calibration-plane boost generator:
+\begin{align}
+  G_W &:= \sum_{i=1}^n \int_0^{2\pi} \left[\normalord{t\,f_i\,\pi_i} + \frac{1}{2}\normalord{f_i^2}\,\pi_t\right]dx - \frac{in}{2}\,q_t, \label{eq:GW_def}\\
+  M &:= \sum_{m>0} \frac{1}{m}\big(\alpha^1_{-m}\alpha^2_m - \alpha^2_{-m}\alpha^1_m + \tilde\alpha^1_{-m}\tilde\alpha^2_m - \tilde\alpha^2_{-m}\tilde\alpha^1_m\big) + 2\sqrt{\pi}\,i\,(q_1\alpha^2_0 - q_2\alpha^1_0). \label{eq:M_boost_def}
+\end{align}
+Set $\Omega_{\rm M} := -i G_W + \theta M$ with boost angle $\theta := \frac{n - 2}{4\pi s}$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item For all $m \in \mathbb{Z}$, $[L_m, \Omega_{\rm M}] = L^{(1)}_m$ and $[\tilde L_m, \Omega_{\rm M}] = \tilde L^{(1)}_m$ as identities between forms on finite-level vectors with polynomial-times-plane-wave zero-mode dependence, and $\Omega_{\rm M}^\dagger = -\Omega_{\rm M}$. Thus $U := 1 - \epsilon\Omega_{\rm M}$ satisfies
+  \begin{equation}\label{eq:milne_inner_eq}
+    \boxed{L_m + \epsilon L^{(1)}_m = U L_m U^{-1} + O(\epsilon^2), \qquad \hat Q + \epsilon\hat Q_1 = U\hat Q U^{-1} + O(\epsilon^2).}
+  \end{equation}
+  \item For one fibre, $G_W$ generates to first order the Milne chart $T = (t + \epsilon^{-1})\cosh(\epsilon f) - \epsilon^{-1}$, $F = (t + \epsilon^{-1})\sinh(\epsilon f)$, under which $-dT^2 + dF^2 = -dt^2 + (1 + \epsilon t)^2 df^2$ is flat. For several fibres the simultaneous first-order map is $T=t+\epsilon\sum_i(f^i)^2/2$, $F^i=f^i+\epsilon tf^i$. Its pullback gives $-dt^2+(1+2\epsilon t)\sum_i(df^i)^2+O(\epsilon^2)$. The warp alone shifts the improvement by $n\epsilon/(4\pi)$, while the remaining discrepancy $(2-n)\epsilon/(4\pi)$ is absorbed identically by the calibration boost $\theta M$ (vanishing at $n=2$).
+  \item For every free physical state $D_+\psi$ of Theorem~\ref{thm:brst_noghost}, $\Psi^\epsilon := (1 - \epsilon\Omega_{\rm M})D_+\psi$ solves all constraints $(L_m + \epsilon L^{(1)}_m - \delta_{m0})\Psi^\epsilon = O(\epsilon^2)$ (and mirror) and transports the free pairing to first order by the anti-Hermitian form identity $\langle\Psi^\epsilon,\Psi'^\epsilon\rangle=\langle\psi,\psi'\rangle+O(\epsilon^2)$. Here and below such pairings are formal, evaluated on the stated common test domain. Genuine target curvature enters only at $O(\epsilon^2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating Theorem~\ref{thm:vertex1}(1) with respect to $k$ and applying it to $G = \frac{1}{\sqrt{2}}\int\eta_{ab}\normalord{\xi^a(X)(J^b_+ + J^b_-)}$ with $\mathcal{D}_s = \frac{1}{2}s\cdot\partial - \frac{1}{8\pi}\eta\partial\partial$ yields
+\[
+  i[\mathcal{T}_+(\zeta), G] = \frac{1}{2}\!\int \zeta\,(\partial_b\xi_c + \partial_c\xi_b)\normalord{J^b_+ J^c_-}
+  + \frac{1}{\sqrt{2}}\!\int \zeta'\,(\mathcal{D}_s\xi_b)(J^b_+ + J^b_-)
+  + \frac{1}{2}\!\int \zeta''\!\left(s\cdot\xi - \frac{1}{4\pi}\partial\cdot\xi\right).
+\]
+For the Milne vector field $\xi_t = -\frac{1}{2}\sum_i f_i^2$, $\xi_{f^i} = t f_i$, we have $s\cdot\xi = 0$, $\Box\xi_t = -n$, $\Box\xi_{f^i} = 0$, and $\partial\cdot\xi = nt$. Integrating the $\zeta''$ term by parts cancels the right-moving current $J^t_-$ identically, leaving $\frac{n}{4\pi\sqrt{2}}\int\zeta' J^t_+$. Setting $\zeta = e^{imx}$ and including the Weyl-ordering shift $-\frac{in}{2}q_t$ (since $[L_m, q_t] = -\frac{i}{2\sqrt{\pi}}\alpha^t_m$) gives $[L_m, -iG_W] = -\sum_i\int e^{imx}\normalord{t J^i_+ J^i_-} - \frac{in}{4\sqrt{\pi}}m\alpha^t_m$. Meanwhile, $[L_m, M] = i Q m \alpha^t_m$ with $\theta Q = \frac{n-2}{4\sqrt{\pi}}$; summing gives $-\frac{in}{4\sqrt{\pi}} + \frac{i(n-2)}{4\sqrt{\pi}} = -\frac{i}{2\sqrt{\pi}}$, matching \eqref{eq:L1_warp}. The mirror chirality is identical, and $\Omega_{\rm M}^\dagger = -\Omega_{\rm M}$ follows from $G_W^\dagger = G_W$ and $M^\dagger = -M$. Statements (2) and (3) follow immediately by direct pullback and conjugation (verified symbolically in Script~02).
+\end{proof}
+
+\begin{remark}[Perturbative order of the dilaton-scalar curvature term]\label{rem:prop86_fix}
+For the one-loop dilaton scalar \eqref{eq:dilaton_scalar}, set $x=s^2/R_0^2$, so that $\epsilon s=x/\sqrt{1+x}$. The exact identity and its expansion are
+\[
+  -\frac{\alpha' s^4}{2(R_0^2+s^2)^3}
+   = -\frac{\alpha' s}{2}\epsilon^3 (1+x)^{-3/2}
+   = -\frac{\alpha' s}{2}\epsilon^3
+     +\frac{3}{4}\alpha' s^2\epsilon^4+O(\epsilon^5).
+\]
+The leading contribution is cubic in the exact parameter \eqref{eq:omega_eps}. At quadratic order the logarithmic warp contribution $\alpha'n\epsilon^2\ln(L/a)$ agrees with $-\alpha'R_{tt}\ln(L/a)$ to the retained order.
+\end{remark}
+
+Returning to the flat Milne frame via $U$ of Theorem~\ref{thm:milne_inner} removes the $O(\epsilon)$ warp and shifts the Einstein potential correction to $U^{-1}(L_m^\mu + \epsilon L^{(1)}_m + \frac{\epsilon\mu}{2} V^T_m)U = L_m + \frac{\mu}{2}(V_m + \epsilon\,\delta V_m) + O(\epsilon^2)$, where $V^T = -\normalord{t e^{\beta\chi^+}}$ and
+\begin{equation}\label{eq:deltaV_flat}
+  \delta V = \normalord{e^{\beta\chi^+}\!\left(-t - \frac{\beta}{2}\sum_{i=1}^n f_i^2 - \theta\beta\,\chi^+\right)}.
+\end{equation}
+Crucially, rewriting the calibration factor naively as a single exponential $e^{k'\cdot X}$ with $k' = \beta n_+ + \epsilon(-\theta\beta, -1 - \theta\beta, 0,\dots,0)$ fails marginality already at $O(\epsilon)$: direct computation gives
+\begin{equation}\label{eq:wkprime_defect}
+  w(k') = 1 - \frac{n\epsilon}{4\pi s} + \epsilon^2\!\left(\frac{n}{8\pi^2 s^2} + \frac{1}{8\pi} - \frac{1}{4\pi^2 s^2}\right) \neq 1,
+\end{equation}
+because the matter term $-\frac{\beta}{2}\sum_i f_i^2$ is required to cancel the anomalous shift $-\frac{n\epsilon}{4\pi s}$. The matter term restores the flat-background weight at first order. The next theorem separates it as a heat-family primary and a calibration primary. Recall $H := L_0 + \tilde L_0$ and $\varsigma = 1/(2\sqrt{\pi})$. For $E_k = \normalord{e^{k\cdot X}}$, $e^{iH\tau} e^{k\cdot q} e^{-iH\tau} = e^{k\cdot q} e^{i\varpi\tau}$ with $\varpi(k, \alpha_0) := -2i\varsigma k\cdot\alpha_0 - \varsigma^2 k^2$.
+
+\begin{theorem}[M\o{}ller homotopy, exact heat family of primaries, and $O(\epsilon\mu, \epsilon\mu^2)$ states]\label{thm:moller_heat}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{M\o{}ller homotopy.} Let $W = \normalord{p(X)e^{k\cdot X}}$ ($p$ polynomial) be a primary of weight $(1,1)$ in the sense of Theorem~\ref{thm:vertex1}. On vectors of polynomial-times-plane-wave zero-mode dependence with $\varpi(k,\kappa) \notin \mathbb{Z}$ (in particular, for real $k,\kappa$ with $k\cdot\kappa\ne 0$), the operator $Y := -\ad_H^{-1} W_0$ is well-defined coefficientwise as a formal sum over levels, satisfies
+  \begin{equation}\label{eq:moller_comm}
+    [L_m, Y] = -\frac{1}{2} W_m, \qquad [\tilde L_m, Y] = -\frac{1}{2} W_{-m} \qquad (\forall m \in \mathbb{Z}),
+  \end{equation}
+  is unique in the nonresonant momentum-shifting form class and is formally anti-Hermitian for real $k,p$, on a pairing domain where both shifted terms can be paired. The same argument applies to null momentum shifts with level-dependent coefficients that commute with the null zero mode $u_0$.
+  \item \emph{Exact heat family.} For $g(\chi^+,f)$ polynomial in the matter fields with smooth coefficients in $\chi^+$, the vertex $T_g := \normalord{e^{\beta\chi^+} g(\chi^+, f)}$ ($\beta = 2/s$) is a primary of weight $(1,1)$ if and only if $g$ solves the heat equation on the matter target with null calibration $\chi^+$ as time:
+  \begin{equation}\label{eq:heat_family}
+    \boxed{s\,\partial_+ g = \frac{1}{4\pi}\,\Delta_f g.}
+  \end{equation}
+  For every solution of \eqref{eq:heat_family}, $L_m + \frac{\mu}{2}(T_g)_m$ and $\tilde L_m + \frac{\mu}{2}(T_g)_{-m}$ satisfy two commuting Virasoro algebras with $c_{\rm m} = 26$ \emph{exact as formal equal-time mode identities}. On the no-$v$ quotient the positive-mode construction reduces, on level-matched matter data, to
+  \begin{equation}\label{eq:heat_schrodinger}
+    \frac{i u_0}{\sqrt{\pi}}\,\partial_q\Psi^{[0]}
+      = \left[H_f + \mu e^{\beta q}\!\int_0^{2\pi}\normalord{g(q,f(x))}\,dx\right]\Psi^{[0]}.
+  \end{equation}
+  For real $g$ of degree at most two, $u_0\ne0$, and a compact null-time interval, this gives a unitary oscillator evolution. Heat-family examples are $1$, $f_i$, $\sum_i f_i^2+\frac{n}{2\pi s}\chi^+$ and, at $n=1$, $f^4+12\vartheta f^2+12\vartheta^2$ with $\vartheta=\chi^+/(4\pi s)$. The quartic example supplies a primary and formal mode identities.
+  \item \emph{Exact $(1,1)$ split of $\delta V$ and $O(\epsilon\mu, \epsilon\mu^2)$ physical states.} The flat-frame source \eqref{eq:deltaV_flat} has the following two $(1,1)$ components, with the heat polynomial normalized to have no constant term (removing the $O(\epsilon)$ marginality defect of \eqref{eq:wkprime_defect}):
+  \begin{equation}\label{eq:PA_PB_split}
+    \delta V = -\frac{\beta}{2}\,P_A + P_B,
+    \qquad
+    P_A := \normalord{e^{\beta\chi^+}\!\left(\sum_{i=1}^n f_i^2 + \frac{n}{2\pi s}\chi^+\right)},
+    \qquad
+    P_B := \normalord{e^{\beta\chi^+}\!\left(-t + \frac{\chi^+}{\pi s^2}\right)}.
+  \end{equation}
+  Here $P_A$ belongs to the heat family \eqref{eq:heat_family} and carries all $O(\epsilon\mu)$ matter--geometry coupling, while $P_B$ is purely gravitational and coincides to $O(\epsilon)$ with $e^{k_B\cdot X}$ for $k_B = \beta n_+ + \epsilon(\frac{1}{\pi s^2}, \frac{1}{\pi s^2} - 1, 0,\dots,0)$, which satisfies $k_B^2 = 2\beta\epsilon$ and $w(k_B) = 1 + \epsilon^2(\frac{1}{8\pi} - \frac{1}{4\pi^2 s^2}) = 1 + O(\epsilon^2)$. Use the full formal null homotopy $\Omega=-\ad_H^{-1}V_0$ on the nonresonant momentum-shifted forms, whose action on the no-$v$ domain is \eqref{eq:Omega_mode}. Setting $Y_1 := -\frac{\beta}{2}Y_A + Y_B$ ($Y_{A,B} = -\ad_H^{-1}(P_{A,B})_0$) and $Y_2 := -\ad_H^{-1}(e^{\beta\chi^+}[\Omega, t])_0$ (whose zero-mode value is $i\pi^{5/2} e^{2\beta q}/(\beta^2 u_0^3)$), the state
+  \begin{equation}\label{eq:eps_mu_state}
+    \Psi = U S\big(1 + \epsilon\mu Y_1 + \epsilon\mu^2 Y_2\big)D_+\psi
+  \end{equation}
+  satisfies the first-order-in-$\epsilon$ constraints coefficientwise through mixed orders $\epsilon\mu$ and $\epsilon\mu^2$, with formal preservation of the pairing at those orders. These statements use $u_0\ne0$ and the displayed first-order model.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) On a term of $W_0$ changing oscillator levels by $(N_L, N_R)$, $\ad_H$ acts as multiplication by $\varpi + N_L + N_R$ plus a nilpotent zero-mode polynomial operator, hence is invertible when $\varpi \notin \mathbb{Z}$. For a $(1,1)$ primary, $[L_m, W(x)] = e^{imx}(-\frac{i}{2}\partial_x W + \frac{1}{2}[H, W] + mW)$, so $[L_m, W_0] = \frac{m}{2} W_m + \frac{1}{2}[H, W_m]$. Setting $R_m := [L_m, Y] + \frac{1}{2}W_m$ and applying the Jacobi identity with $[H, L_m] = -mL_m$ and $[H, Y] = -W_0$ gives $[H, R_m] = -mR_m$; invertibility of $\ad_H + m$ on the momentum-shifted sector forces $R_m = 0$ and uniqueness. Hermiticity $Y^\dagger = -Y$ for real $(k,p)$ follows by commuting the denominator past $e^{k\cdot q}$, which shifts $k\cdot\alpha_0 \mapsto k\cdot\alpha_0 - i\varsigma k^2$ and reverses the overall sign.
+
+(2) Substituting $T_g = \normalord{e^{\beta\chi^+} g(\chi^+, f)}$ into the first condition of Theorem~\ref{thm:vertex1}(2), $[s\partial_1 - \frac{1}{4\pi}(\partial_1^2 - \partial_2^2 + \Delta_f)]T_g = 2T_g$, the $(1,2)$-plane d'Alembertian annihilates functions of $\chi^+$ and $s\beta = 2$, leaving exactly \eqref{eq:heat_family}. The equal-time commutator vanishes since the entries are coordinates only. Wick products of the matter polynomials give locally integrable powers of a logarithm and the null exponential has no self-contraction. Consequently the second-order equal-time commutator of the two perturbing modes vanishes, and the linear primary identity gives closure as a formal mode calculation. Modulo the null radical, the $\chi^+$ insertion reduces to $q$ and yields \eqref{eq:heat_schrodinger}. For a real quadratic $g$, diagonalize its constant matter Hessian (the heat equation makes the degree-two coefficients constant). The zero mode gives a finite-dimensional real quadratic Hamiltonian with its usual unitary propagator, and the nonzero modes obey time-dependent harmonic-oscillator equations with a bounded additive frequency-squared term on compact $q$ intervals. In the free interaction picture the off-diagonal entries of the normalized mode system are $O(j^{-1})$ uniformly on such intervals. The integral equation bounds the off-diagonal Bogoliubov coefficient by $C/j$, including finitely many low-frequency inverted modes through ordinary finite-dimensional evolution. The resulting off-diagonal sequence is square-summable, which is the bosonic implementability condition \cite{shale1962}.
+
+(3) Direct evaluation confirms $-\frac{\beta}{2}P_A + P_B = \delta V$ (since $-\frac{\beta n}{4\pi s} + \frac{1}{\pi s^2} = -\frac{n-2}{2\pi s^2} = -\theta\beta$), that $P_A$ satisfies \eqref{eq:heat_family}, and that $P_B$ satisfies $[s\partial_1 - \frac{1}{4\pi}(\partial_1^2 - \partial_2^2)]P_B = 2P_B$ identically (Script~01: all three symbolic residuals vanish identically). For the mixed calculation, use $\Omega$ on full momentum-shifted forms before restricting to a state. The commutative algebra generated by the null oscillators, $q$ and functions of $u_0$ is invariant under $\ad_H$; the modewise inverse on this algebra gives $[\Omega,V]=0$. Hence $[\Omega,P_A]=0$, and $[\Omega,t]$ lies in the same commutative algebra because $t$ is linear and its brackets with the generators are scalar or functions of $u_0$. In the inverse-M\o{}ller frame the two sources are $\delta V$ and $W_2=e^{\beta\chi^+}[\Omega,t]$. The first is a primary. To check compatibility of the second, the coordinate insertions $V$ and $\delta V$ have vanishing mutual equal-time commutator, by the same local integrability argument as for the heat family. The generators with both insertions therefore satisfy the linearized Ward identities through first order in $\epsilon$. Conjugating those identities by the formal $S$ shows that the modes of $W_2$ obey the first-order compatibility relations; the invertibility argument of (1) gives $Y_2$ from the zero mode, including both chiralities. At level zero $[\Omega_0,t]=-\pi e^{\beta q}/(\beta u_0^2)$, giving the stated $Y_2$ value. This calculation uses only the displayed mixed coefficients, with no Hilbert-space realization of the non-null source required.
+\end{proof}
+
+\begin{remark}[Matter mass and the Gaussian heat model]\label{rem:gaussian_planck}
+For $\mu<0$ the primary $P_A$ gives a mass term $M^2(q)=|\mu|\beta\epsilon e^{\beta q}$ in the quadratic light-front Hamiltonian. The corresponding Gaussian model keeps this exponential mass exactly. In the time $\tau=\sqrt\pi q/u_0$ with $u_0>0$, write $M^2=A_0 e^{\gamma\tau}$ with $\gamma=\beta u_0/\sqrt\pi>0$. For a nonzero matter mode $m$, first-order evolution relative to the instantaneous basis integrates the coupling $\dot M^2/(4m^2)$ against $e^{-2i|m|\tau}$. Its magnitude is
+\[
+ |\beta_m|=\frac{M^2(q)}{4m^2}\frac{u_0}{\sqrt{u_0^2+Q^2m^2}}+
+          O\big((\epsilon\mu)^2\big)
+\]
+on a fixed null-time interval with initial positive frequency at $q\to-\infty$. In the exact Gaussian model the change $z=2M/\gamma$ gives Bessel solutions $J_{\mp i\nu}(z)$ with $\nu=2|m|/\gamma=Q|m|/u_0$. Comparing the small-$z$ positive-frequency solution with the two Hankel branches at large $z$ gives a squared amplitude ratio $e^{-2\pi\nu}$. The unit Wronskian then gives occupation $(e^{2\pi\nu}-1)^{-1}$ for these model in/out states \cite{dlmf_ch10}. The Gaussian model retains the quadratic heat insertion independently of the non-null calibration insertion and higher spherical curvature terms.
+\end{remark}
+
+\begin{remark}[Classical homogeneous Schwarzschild wedge at $c=0$]\label{rem:c0_schw}
+At $c = 0$ ($n = 24$), the homogeneous (zero-mode) spherical constraint $H = p_u^2/(2R^2) - p_u p_R/R - \frac{1}{2}e^{2u}$ transforms via $y = \Lambda^2 R$, $w = R$ into $H = -\frac{2y}{w}(p_y p_w + \frac{1}{4})$, whose classical rays are the homogeneous Schwarzschild interior $\Lambda^2 = |A|(2M/R - 1)$ with Kucha\v{r}'s mass function $M = 2y p_y^2 + \frac{1}{2}w$ \cite{kuchar1994}. Quantizing $\hat C = \hat p_y \hat p_w + \frac{1}{4}$ yields $[\hat C, \hat M] = -2i\hat p_y \hat C$ and Bessel eigenfunctions $\Psi_M = Z_0(\sqrt{\Lambda^2 R(2M-R)})$ across the horizon $w = 2M$, while the $T=0$ target $-dx^+ dx^- + 2x^+\sum df_i^2$ ($x^+ = R^2/2$) is a borderline $1/(x^+)^2$ plane wave of the class studied by Papadopoulos, Russo, and Tseytlin \cite{prt2003}.
+\end{remark}
+
+Exponentiating the linearized calibration insertion $P_B$ defines a separate zero-mode model. Its Bessel connection problem specifies which frequencies the continuation mixes.
+
+\begin{proposition}[Non-null zero-mode equation: exact same-sheet Milne $\rho$-branch mixing]\label{prop:milne_mixing}
+On zero modes ($u_0 = -2i\varsigma\partial_{q^-}$, $v_0 = -2i\varsigma\partial_q$), the constraint with the attractive Einstein-sign exponential $\mu e^{k_B\cdot X}$ ($\mu < 0$, $b_+ = \beta + O(\epsilon) > 0$, $b_- = \epsilon/2 > 0$) transforms under $y^\pm := e^{b_\pm q^\pm}/b_\pm > 0$ into the Milne-wedge Klein--Gordon equation
+\begin{equation}\label{eq:wedge_pde}
+  \left(-4\varsigma^2\partial_{y^+}\partial_{y^-} + 2\pi\mu + \frac{H_f}{b_+ b_-\, y^+ y^-}\right)\Psi = 0,
+\end{equation}
+with positive squared mass $8\pi^2|\mu| > 0$ and Milne time $\rho := \sqrt{y^+ y^-}$. Its separated solutions are $e^{i\omega\eta} J_{\pm i\kappa}(2\pi\sqrt{2|\mu|}\,\rho)$ ($\eta = \frac{1}{2}\ln(y^+/y^-)$), where $\kappa^2 = \omega^2 - 4\pi H_f/(b_+ b_-)$ and $\kappa = \sqrt{\pi}(v_0/b_+ + u_0/b_-) \simeq 2\sqrt{\pi}u_0/\epsilon$, giving the branch ratio $|\beta_{\rm M}/\alpha_{\rm M}|^2=e^{-2\pi|\kappa|}$ when the large-$\rho$ Hankel solution is compared with the logarithmic-frequency basis at $\rho=0$, with $\kappa\ne0$. Crucially, for every physical state with $H_f > 0$ and $u_0 > 0$, flipping $\kappa \mapsto -\kappa$ at fixed $\omega$ maps $(u_0, v_0)$ to
+\begin{equation}\label{eq:same_sheet_flip}
+  \boxed{
+  u_0^{\rm new} = \frac{H_f b_-}{b_+ u_0} > 0, \qquad
+  v_0^{\rm new} = -\frac{b_+ u_0}{b_-} < 0, \qquad
+  k_2^{\rm new} = \frac{H_f b_-}{2 b_+ u_0} + \frac{b_+ u_0}{2 b_-} > 0,
+  }
+\end{equation}
+preserving the mass shell $u_0^{\rm new} v_0^{\rm new} = -H_f$ and remaining strictly on the \emph{same} $k_2 > 0$ sheet of the free mass shell. The mixing occurs between the two Milne $\rho$-frequency branches $e^{\pm i\kappa\ln\rho}$ on the same $k_2$-sheet of the free mass shell.
+\end{proposition}
+
+\begin{proof}
+Since $q^\pm = b_\pm^{-1}\ln(b_\pm y^\pm)$, we have $\partial_{q^\pm} = b_\pm y^\pm \partial_{y^\pm}$ and $e^{b_+ q^+ + b_- q^-} = b_+ b_- y^+ y^-$. Dividing $(-4\varsigma^2\partial_{q^+}\partial_{q^-} + H_f + 2\pi\mu e^{b_+ q^+ + b_- q^-})\Psi = 0$ by $b_+ b_- y^+ y^-$ gives \eqref{eq:wedge_pde} identically. In Milne coordinates $y^\pm = \rho e^{\pm\eta}$, $4\partial_{y^+}\partial_{y^-} = \partial_\rho^2 + \rho^{-1}\partial_\rho - \rho^{-2}\partial_\eta^2$; inserting $\Psi = e^{i\omega\eta}R(\rho)$ gives the Bessel equation of order $\pm i\kappa$ with $\kappa^2 = \omega^2 - 4\pi H_f/(b_+ b_-)$. Matching the free asymptotic plane wave $e^{i\sqrt{\pi}(v_0 q^+ + u_0 q^-)}$ fixes $\omega = \sqrt{\pi}(v_0/b_+ - u_0/b_-)$ and $\kappa = \sqrt{\pi}(v_0/b_+ + u_0/b_-)$, which indeed satisfy $\omega^2 - \kappa^2 = -4\pi u_0 v_0/(b_+ b_-) = 4\pi H_f/(b_+ b_-)$. Reversing $\kappa \mapsto -\kappa$ at fixed $\omega$ exchanges $v_0/b_+ \leftrightarrow -u_0/b_-$ (with $v_0 = -H_f/u_0$), giving \eqref{eq:same_sheet_flip} directly (verified symbolically in Script~01). For $\nu=|\kappa|>0$, $H^{(2)}_{i\nu}$ is proportional to $J_{-i\nu}-e^{-\pi\nu}J_{i\nu}$. The two Bessel coefficients at $\rho=0$ have equal normalization magnitudes, since $\Gamma(1-i\nu)$ and $\Gamma(1+i\nu)$ are complex conjugate. This gives the stated squared ratio \cite{dlmf_ch10}. Since $H_f, b_\pm, u_0 > 0$, both $u_0^{\rm new} > 0$ and $k_2^{\rm new} = \frac{1}{2}(u_0^{\rm new} - v_0^{\rm new}) > 0$.
+\end{proof}
+
+We now turn to $O(\epsilon^2)$, where genuine target curvature enters. Using $\omega(t) = \epsilon t - \epsilon^2 t^2 + O(\epsilon^3)$, the warp is $e^{2\omega} = 1 + 2\epsilon t + O(\epsilon^3)$, so the target $-dt^2 + (1 + 2\epsilon t)\sum_{i=1}^n (df^i)^2$ has Riemann curvature $\epsilon^2\mathsf{R}_{t f^i t f^j}=\epsilon^2\delta_{ij}$ and $\epsilon^2\mathsf{R}_{f^i f^j f^k f^l}=\epsilon^2(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk})$ at the reference point. Here $\mathsf{R}$ is the coefficient of $\epsilon^2$ in the curvature, with traces $\mathsf{R}_{ab}$ and $\mathsf{R}_{\mathrm{sc}}$. Use the unscaled normal-coordinate coefficient $h_{ab}=-\frac13\mathsf{R}_{acbd}X^c X^d$ and write $G=\eta+\epsilon^2 h$ at this order. Define \emph{line ordering} $\normalord{\cdot}_\ell$ from circle ordering $\normalord{\cdot}_c$ (zero-mode positions to the left of zero-mode momenta) by Wick's theorem with $\normalord{J^a_\pm X^b}_\ell := \normalord{J^a_\pm X^b}_c - \frac{i}{4\sqrt{2}\pi}\eta^{ab}$ (Weyl ordering of zero modes, so $(\normalord{J^a_\pm X^b}_\ell)^\dagger = \normalord{J^a_\pm X^b}_\ell$). Let $K := L^{(h)}_0 + \tilde L^{(h)}_0$ and $\mathcal{D} := -2i\varsigma k^a\partial_a - \varsigma^2\Box$ (the action of $H - 2$ on polynomials times an on-shell level-$0$ plane wave).
+
+\begin{theorem}[Covariant circle vertex and second-order physical states]\label{thm:cov_vertex_state2}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Covariant vertex on the circle.} Let $(h, \varphi)$ be a polynomial metric--dilaton perturbation satisfying $\mathfrak{B}_{ab}[h,\varphi] = 0$ (equation~\eqref{eq:B_lin_def} with $\gamma = \eta$). Set $\hat\varphi := \varphi - \frac{1}{4}\eta^{cd} h_{cd}$, $g_a := \frac{1}{4\pi}\partial^b h_{ab} - s^b h_{ab}$, $A_b := \frac{1}{2} g_b + \frac{1}{4\pi}\partial_b\hat\varphi$, $\mathcal{O} := s\cdot\partial - \frac{1}{4\pi}\Box$, and
+  \begin{equation}\label{eq:S_anomaly_def}
+    \mathfrak{S}[h, \varphi] := s^a g_a - \frac{1}{4\pi}\partial^a g_a + \frac{1}{\pi}\mathcal{O}\hat\varphi.
+  \end{equation}
+  Whenever $\mathfrak{S}$ is constant, setting $\delta(s^2) = -\mathfrak{S}$ (equivalently $\delta(Q^2) = -\pi\mathfrak{S}$), the generators
+  \begin{equation}\label{eq:Lh_cov}
+    L^{(h)}_m := -\frac{1}{2}\!\int_0^{2\pi} e^{imx}\normalord{h_{ab} J^a_+ J^b_-}_\ell
+    + \frac{im}{\sqrt{2}}\!\int_0^{2\pi} e^{imx}\normalord{A_b (J^b_+ + J^b_-)}_\ell
+    + \frac{m^2}{4\pi}\!\int_0^{2\pi} e^{imx}\normalord{\hat\varphi}
+    + i\,\delta Q\,m\,\alpha^1_m
+  \end{equation}
+  and their right-moving mirrors $\tilde L^{(h)}_m$ ($x \to -x$, $+\leftrightarrow -$) satisfy the first-order Virasoro closure relations with $L_m, \tilde L_m$ at unchanged $c_{\rm m} = 26$, and obey $(L^{(h)}_m)^\dagger = L^{(h)}_{-m}$. For the spherical coefficient $h_{ab}=-\frac13\mathsf{R}_{acbd}X^c X^d$ with $n$ scalars,
+  \begin{equation}\label{eq:S_spherical_n}
+    \varphi = -\frac14\big[n T^2+(n-2)F^2\big], \qquad
+    \mathfrak{S} = \frac{n(n-3)}{16\pi^2}, \qquad
+    \delta(Q^2)=\frac{n(3-n)}{16\pi}=\frac{\alpha'}4\Box\varphi.
+  \end{equation}
+  \item \emph{Dilaton-weighted zero-mode Laplacian.} On level $0$, the resonant part of $K$ is $K_{00} = -\alpha^a_0 h_{ab}(q)\alpha^b_0 + \frac{\varsigma^2}{4}\partial^a\partial^b h_{ab}$, and for the spherical coefficient above, $G=\eta+\epsilon^2h$ and $\Phi_{\rm red}=\epsilon^2\varphi$ (the correction with the linear background dilaton omitted) give
+  \begin{equation}\label{eq:dilaton_laplacian}
+    H_0 + \epsilon^2 K_{00} = -\varsigma^2 e^{-\epsilon^2\hat\varphi}\,\Delta_{G,\Phi_{\rm red}}\,e^{\epsilon^2\hat\varphi} + Q^2 + \epsilon^2\delta(Q^2) + O(\epsilon^4),
+    \qquad
+    \Delta_{G,\Phi_{\rm red}}:=e^{2\Phi_{\rm red}}\nabla_a(e^{-2\Phi_{\rm red}}\nabla^a),
+  \end{equation}
+  The unconjugated differential expression $\Delta_{G,\Phi_{\rm red}}$ is formally symmetric for $e^{-2\Phi_{\rm red}}\sqrt{|G|}\,d^{n+2}q$ on compactly supported smooth tests. Conjugation transfers its pairing to the flat measure at this order. For $n=1$, $K_{00} = \frac{1}{3}(B^2 - \frac{1}{2}\varsigma^2)$ with $B := q_F\alpha^T_0 - q_T\alpha^F_0$.
+  \item \emph{Exact $O(\epsilon^2)$ matter-vacuum state.} For $\Psi_0 = e^{ip\cdot q}|0\rangle$ with real on-shell $k$, $k_1 \neq 0$, and $\chi := e^{-ip\cdot q}K_{00}e^{ip\cdot q}$ (for $n=1$: $\chi = \frac{1}{3}[(q_F k_T - q_T k_F)^2 + i\varsigma(q_T k_T - q_F k_F)] - \frac{\varsigma^2}{6}$),
+  \begin{equation}\label{eq:Psi2_vacuum}
+    \Psi_2 := -\frac{i q_1}{2\varsigma k_1}\,\chi\,\Psi_0 - \sum_{N \ge 1} (2N + \mathcal{D})^{-1}\big[K\Psi_0\big]_{(N,N)}
+  \end{equation}
+  satisfies $(L_m - \delta_{m0})\Psi_2 = -L^{(h)}_m\Psi_0$ (and mirror) for all $m \ge 0$ at all levels, so $\Psi_0 + \epsilon^2\Psi_2$ is $\hat Q + \epsilon^2\hat Q_2$-closed to $O(\epsilon^4)$. At $q=0$, the coefficient of $\alpha^a_{-j}\tilde\alpha^b_{-j}$ in the physical-order correction $\epsilon^2\Psi_2$ is
+  \begin{equation}\label{eq:Psi2_pair_q0}
+    P_{ab}(0; j) = \frac{\epsilon^2\varsigma^2}{j^3} \mathsf{R}_{acbd}k^ck^d-\frac{\epsilon^2\varsigma^2}{3j^2}\mathsf{R}_{ab},
+  \end{equation}
+  and for $n=1$, $a=b=F$ at general $q$: $P_{FF}(q;j) = \epsilon^2\big(\frac{\varsigma^2 k_T^2}{j^3} + \frac{\varsigma^2}{3j^2} - \frac{2i\varsigma k_T q_T}{3j^2} - \frac{q_T^2}{6j}\big)$.
+  \item \emph{Excited relative BRST lifts.} At every matched level $N$ and real on-shell $k\ne0$, each free class has a first-order lift in the relative BRST complex of polynomial jets about $k$, completed coefficientwise in oscillator level. Two lifts with the same leading representative differ by a free relative cocycle. The construction allows ghosts in the correction.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Splitting $J^a_+ = (2\pi)^{-1/2}(\alpha^a_< + \alpha^a_\ge)$ and commuting with $L_m$ confirms that line ordering $\normalord{\cdot}_\ell$ removes the linear reordering shift $m(m+1) \to m^2$, so Theorem~\ref{thm:vertex1}(1)--(2) holds verbatim on the circle for line-ordered operators. For any polynomial vector field $\xi^a(X)$, $G_\xi := \frac{1}{\sqrt{2}}\int\eta_{ab}\normalord{\xi^a(J^b_+ + J^b_-)}_\ell$ obeys
+\begin{align*}
+  -i[L_m, G_\xi] &= -\frac{1}{2}\!\int e^{imx}(\partial_b\xi_c + \partial_c\xi_b)\normalord{J^b_+ J^c_-}_\ell
+  - \frac{im}{2\sqrt{2}}\!\int e^{imx}\normalord{(\mathcal{O}\xi_b)(J^b_+ + J^b_-)}_\ell \\
+  &\qquad + \frac{m^2}{2}\!\int e^{imx}\!\left(s\cdot\xi - \frac{1}{4\pi}\partial\cdot\xi\right).
+\end{align*}
+Solving $\mathcal{O}\xi_a = 2A_a + \delta s\,\delta_{a1}$ and $s\cdot\xi - \frac{1}{4\pi}\partial\cdot\xi = -\frac{1}{2\pi}(\hat\varphi + 2\pi\delta s\,\chi_1)$ has compatibility condition $\mathfrak{S}+2s\,\delta s=0$. To see sufficiency, solve the first equation on polynomials by integrating in $\chi_1$ and iterating the degree-lowering term $-\Box/(4\pi)$. The error $B$ in the second equation then lies in $\ker\mathcal O$. A correction to $\xi^1$ of $-(s-\partial_1/(4\pi))^{-1}B$ leaves the first equation intact and cancels the error, since the inverse is a finite polynomial series and commutes with $\mathcal O$. Then $h' = h + \partial\xi + \partial\xi$ satisfies the primary conditions of Theorem~\ref{thm:vertex1}(2), and $L^{(h)}_m = \frac{1}{2}W'_m + [L_m, iG_\xi]$ closes at $c_{\rm m} = 26$. Substituting $h_{ab} = -\frac{1}{3}R_{acbd}X^c X^d$ yields \eqref{eq:S_spherical_n} directly (verified symbolically in Script~02).
+
+(2) Weyl ordering gives $K_{00}=\varsigma^2\partial_a(h^{ab}\partial_b)+(\varsigma^2/4)\partial_a\partial_b h^{ab}$. The density is $1-2\epsilon^2\hat\varphi+O(\epsilon^4)$, so the conjugation removes its first-derivative drift and adds $\epsilon^2\Box\hat\varphi$. For the normal-coordinate coefficient,
+$\partial_a\partial_b h^{ab}=\mathsf{R}_{\mathrm{sc}}/3$,
+$\Box\hat\varphi=\Box\varphi+\mathsf{R}_{\mathrm{sc}}/6$, and $\Box\varphi=-\mathsf{R}_{\mathrm{sc}}/2$. Thus $\varsigma^2(\frac14\partial_a\partial_b h^{ab}+\Box\hat\varphi)=-\varsigma^2\mathsf{R}_{\mathrm{sc}}/4=\delta(Q^2)$, which gives \eqref{eq:dilaton_laplacian}. In two dimensions the quadratic form of the boost $B$ quantizes with the Weyl constant $-\varsigma^2/2$ in $3K_{00}$.
+
+(3) First-order closure gives $[L_m, K] + [L^{(h)}_m, H] = m L^{(h)}_m$. If $(H-2)\Psi_2 = -K\Psi_0$, the remainder $R_m := L_m\Psi_2 + L^{(h)}_m\Psi_0$ obeys $(H - 2 + m)R_m = 0$; on level $(a,b)$, $H - 2 + m = a + b + m + \mathcal{D}$ with $\mathcal{D}$ nilpotent, forcing $R_m = 0$ for every $m > 0$. The inverse $2N+\mathcal D$ for $N\ge1$ is a terminating series on each polynomial. In the spherical normal-coordinate coefficient, $h$ is independent of $q_1$ and its Weyl symbol satisfies $k\cdot\partial(h_{ab}k^ak^b)=0$ by the Riemann symmetries. The flat kinetic operator is quadratic, so its commutator with the Weyl-ordered $K_{00}$ vanishes. It follows that $\mathcal D\chi=0$ and $\partial_1\chi=0$. Therefore $\mathcal D(q_1\chi)=-2i\varsigma k^1\chi$, giving the resonant term of \eqref{eq:Psi2_vacuum} with its stated sign. Level matching supplies the separate $m=0$ equations. The contraction and resolvent computation \eqref{eq:Sab_exact} yields \eqref{eq:Psi2_pair_q0} for quadratic $h$; substituting $h_{FF}=-T^2/3$, $h_{TF}=TF/3$, $h_{TT}=-F^2/3$ gives the displayed $n=1$ polynomial.
+
+(4) Write $C$ for the sum of the two ghost-inclusive intercept-subtracted zero-mode operators, and impose the vanishing difference of these two operators. Start with a free representative and solve the inhomogeneous zero-mode equations using a ghost-free correction $\psi_2^*$: the two sources on the representative coincide by level matching, and $C$ is a nonzero constant plus a degree-lowering polynomial operator off the resonant level. At resonance, $\mathcal D$ is onto on polynomials for $k\ne0$. Indeed choose a real coordinate $\ell$ with $k\cdot\partial\ell=1$, integrate the first derivative in $\ell$, and iterate the remaining second derivatives, each application lowering degree. For the linearized total BRST operator $Q_1$, the residual $Q_1\psi_0+Q_{\rm free}\psi_2^*$ is closed by linearized nilpotence. Its anticommutators with both $b_0$ modes vanish by the two zero-mode equations. It is therefore relative and lies on the free zero-mode shell. On the resonant shell, the leading polynomial of each element of $\ker\mathcal D$ is in $\ker(k\cdot\partial)$. Conversely, each homogeneous polynomial in this latter kernel lifts to $\ker\mathcal D$ by correcting at successively lower degrees with the same $\ell$-integration. The associated graded relative complex is thus this polynomial space tensored with the free plane-wave complex. The free quartet calculation of Theorem~\ref{thm:brst_noghost} has cohomology only in physical ghost degree. The graded cocycle of one higher degree is exact. Lifting its primitive and iterating down the finite polynomial filtration removes the residual and gives the claimed relative lift.
+\end{proof}
+
+\begin{remark}[OPE derivation vs.\ finite-cutoff verification (Caveat C2)]\label{rem:caveat_c2_thm10}
+The circle and BRST calculations are performed on finite-level tests with formal output in oscillator level. For $n=1$ the $-\,\epsilon^2q_T^2/(6j)$ pair component is not square-summable in the original oscillator Hilbert majorant where $q_T\ne0$, since a two-oscillator creation state has norm weight $j^2$. At the reference point the pair coefficient is square-summable. Proposition~\ref{prop:weyl_eikonal_norm4} gives a separate formal pairing transport for the vacuum sector.
+\end{remark}
+
+The vacuum pair response has a Laurent coefficient that obstructs removing the quadratic curvature by the local conjugacies stated below.
+
+\begin{proposition}[Semiclassical Jacobi comparison and diffeomorphism-invariant ${[j^{-3}]}$ tidal tensor]\label{prop:tidal_invariant}
+Let $v^a:=2\varsigma k^a$ be the zero-mode velocity conjugate to $H$. In the vacuum polynomial calculation, a local generator $\Xi$ is a finite sum of integrals of normally ordered monomials in $X$, $J_\pm$ and nonnegative powers of spatial differentiation, at fixed circle mode convention. Take translation-invariant generators so that the matched level is preserved.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Semiclassical Jacobi and Hankel comparison.} To $O(\epsilon^2)$ and leading order in $\hbar$, the oscillator squeezing at $q=0$ in \eqref{eq:Psi2_pair_q0} reproduces the ground state of $H_{\rm free} + \frac{1}{2}M^2_{ab}\int\normalord{X^a X^b}$ with Jacobi tidal mass matrix $M^2_{ab}=\epsilon^2\mathsf{R}_{acbd}v^cv^d$ on the transverse fluctuation block, as a first-order response at fixed nonzero $j$. For $n=1$ and $k_F = 0$, the full $q_T$-dependent part $\epsilon^2[\frac{v^2}{4j^3} - \frac{q_T^2}{6j} - \frac{i v q_T}{3j^2}]$ of $P_{FF}(q;j)$ matches the indicated local large-$j$ terms of the positive-frequency Hankel branch of $\ddot y_j+(j^2+1/(4\sigma^2))y_j=0$, written in the original $F_j$ frame ($\sigma = \tau + (2\epsilon v)^{-1}$), while the momentum-independent term $-\frac{\epsilon^2\varsigma^2}{3j^2}\mathsf{R}_{ab}$ is a purely quantum $O(\hbar)$ shift.
+  \item \emph{Local non-removability at quadratic curvature order.} For the quadratic normal-coordinate perturbation, $P_{ab}(0; j)$ admits a finite terminating Laurent expansion in $j^{-1}$ whose $j^{-3}$ Laurent coefficient
+  \begin{equation}\label{eq:laurent_tidal}
+    \boxed{\mathcal{T}_{ab}(k) := [j^{-3}]\,P_{ab}(0; j) = \epsilon^2\varsigma^2\mathsf{R}_{acbd}\,k^c k^d}
+  \end{equation}
+  is invariant under the stated local inner deformations of both chiralities, including polynomial infinitesimal target diffeomorphisms at this order. If the curvature term could be removed by one such local generator on an open set of admitted momenta on the vacuum shell, its curvature tensor would vanish at the reference point.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $n=1$, along $T=v\tau$, the quadratic matter Lagrangian for one nonzero mode is $\frac12 A(\dot F^2-j^2F^2)+B F\dot F-\frac12 C F^2$ with $A=1-\epsilon^2 v^2\tau^2/3$, $B=\epsilon^2v^2\tau/3$ and $C=\epsilon^2v^2/3$. With $y=\sqrt A F$, the mixed term is $b y\dot y$ with $b=B/A-\dot A/(2A)=2\epsilon^2v^2\tau/3+O(\epsilon^4)$. Removing the total derivative gives frequency squared $j^2+C/A+\dot b+O(\epsilon^4)=j^2+\epsilon^2v^2+O(\epsilon^4)$, the retained-order expansion of $j^2+1/(4\sigma^2)$. The large-$j$ width in $y$ is $j+\epsilon^2 v^2/(2j)$ at this order. Transforming the Gaussian back to $F$ gives width $A(j+\epsilon^2v^2/(2j)-ib)$, so the pair coefficient $(\Omega_F-j)/(2j^2)$ is the stated expression. The momentum-independent term in \eqref{eq:Psi2_pair_q0} comes from the Wick/Weyl contributions to \eqref{eq:Sab_exact}.
+
+(2) Matching the oscillator constraint after adding $[L_m,\Xi]$ shifts the first variation of the state by $-\Xi\Psi_0$, up to a homogeneous vacuum jet, which carries no pair. A term of a normally ordered monomial contributing to an exact $(j,j)$ pair has two creation factors. Each undifferentiated $X$ among those factors costs one power of $j^{-1}$, currents cost none, and spatial derivatives add nonnegative powers. Remaining factors act on zero modes. Hence the correction has powers $j^d$ with $d\ge-2$. It cannot change $[j^{-3}]P_{ab}$, even though $\lim j^3P_{ab}$ generally fails to exist. For quadratic $h$ the coefficient calculated by \eqref{eq:Sab_exact} is the Riemann contraction in \eqref{eq:laurent_tidal}. If that contraction vanishes on an open subset of the on-shell quadric, homogeneity extends the vanishing to a momentum cone when the shell is non-null. In the spherical curvature calculation the tensor has no $\chi_1$ index. Thus even at null vacuum mass shell the projection onto $(k^T,k_f)$ contains an open set, obtained by varying $k^1\ne0$ on shell. The resulting polynomial identity in these momenta implies zero curvature by polarization and the Riemann symmetries.
+\end{proof}
+
+% ============================================================================
+% SECTION 5: CUTOFF-SHIFT WEYL ANOMALY AND BOSE DIGAMMA RUNNING
+% ============================================================================
+\section{Regulated mixed curvature and potential}\label{sec:mixed_order}
+
+This section keeps the spherical quadratic curvature vertex and the null Einstein potential at order $\epsilon^2\mu$. Strip the factor $\epsilon^2$ from the curvature jet $(h,\varphi,A,\delta Q)$, and put $E=\normalord{e^{k\cdot X}}$, where $k^a=\beta(1,-1,0,\ldots,0)$ and $\beta=2/s$. We write $\hat N=N_L+N_R$, $P_\Lambda=\mathbf{1}_{\hat N\le\Lambda}$, $h^{kk}=h_{ab}k^ak^b$, $\ell_\Lambda=\ln(\Lambda/2)+\gamma_E$, and
+\[
+ \mathcal O_k=s\cdot\partial-\frac{1}{2\pi}k\cdot\partial-\frac{1}{4\pi}\Box.
+\]
+The working space consists of forms tested against fixed finite levels, with the zero modes acting on polynomial jets of plane waves. The potential carries a complex momentum shift. Differentiating the scalar vertex commutator with respect to momentum gives
+\begin{equation}\label{eq:Lm_pE}
+ [L_m,\normalord{p E}(x)]=e^{imx}\left\{(\ad_{L_0}+m)\normalord{p E}+\frac m2\normalord{(\mathcal O_k p)E}\right\}.
+\end{equation}
+For the fixed regulator, the mixed consistency calculation separates an exact finite-cutoff identity from its large-cutoff remainder.
+
+\begin{theorem}[Cutoff shell and mixed tachyon consistency]\label{thm:cutoff_shift}
+Let $\mathcal W=-\normalord{h_{ab}J^a_+J^b_-}_c$ for the spherical quadratic curvature jet in Theorem~\ref{thm:cov_vertex_state2}, and use its line-ordered covariant vertex $L_m^{(h)}$ and $K=L^{(h)}_0+\tilde L^{(h)}_0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+ \item In each finite-level matrix element the leading regulated products are
+ \begin{equation}\label{eq:lin_div_WE}
+  \mathcal W_m e^{-\tau\hat N} E_n=\frac{\varsigma^2}{2\tau}(h^{kk}E)_{m+n}+O(\ln\tau^{-1}),\qquad
+  \mathcal W_m P_\Lambda E_n=\frac{\varsigma^2\Lambda}{2}(h^{kk}E)_{m+n}+O(\ln\Lambda).
+ \end{equation}
+ The reversed products have the same leading coefficients. The symmetric heat regulator produces no $\delta'$ term in the equal-time commutator of these densities.
+ \item Put $\Pi_{\Lambda,m}=P_\Lambda-P_{\Lambda-m}$, a signed shell for $m<0$. Since $L_m P_\Lambda=P_{\Lambda-m}L_m$,
+ \begin{equation}\label{eq:regulator_noncov}
+  [L_m,A_0P_\Lambda B_0]=[L_m,A_0]P_\Lambda B_0+A_0P_\Lambda[L_m,B_0]-A_0\Pi_{\Lambda,m}L_mB_0
+ \end{equation}
+ for any such finite matrix-element product. The leading pair weight is $\varsigma^2h^{kk}E$ per spacing of two in total level. Averaging cutoffs $\Lambda,\Lambda+1$ gives
+ \begin{equation}\label{eq:shell_limit_repaired}
+  \lim_{\Lambda\to\infty}^{\rm avg}\mathcal W_n\Pi_{\Lambda,m}E_{n'}=\frac m2\varsigma^2(h^{kk}E)_{n+n'} .
+ \end{equation}
+ \item With the same parity prescription define
+ \begin{equation}\label{eq:Dm_def}
+  \mathfrak D_m(\Lambda)=L^{(h)}_mP_\Lambda E_0-\frac12 K P_{\Lambda-m}E_m+\frac12 E_mP_\Lambda K-E_0P_{\Lambda-m}L_m^{(h)} .
+ \end{equation}
+ Its finite-level asymptotic is
+ \begin{equation}\label{eq:Dm_asymp}
+  \mathfrak D_m(\Lambda)=m\left(\left[\frac12\varsigma^2h^{kk}+A\cdot k+\varsigma k^1\delta Q+
+    \frac{\ell_\Lambda}{2\pi}k\cdot\partial(A\cdot k)\right]E\right)_m+o(1)
+ \end{equation}
+ after averaging each side over $\Lambda,\Lambda+1$.
+ \item Suppose a free physical $\Psi_0$ and first-order corrections $\Psi_\mu,\Psi_2$ satisfy
+ $(H-2)\Psi_\mu=-E_0\Psi_0$, $L_m\Psi_\mu=-E_m\Psi_0/2$, $(H-2)\Psi_2=-K\Psi_0$, and $L_m\Psi_2=-L^{(h)}_m\Psi_0$ for $m>0$, with the mirror relations. For $V_2=\normalord{p_2E}$ set $S_m^\Lambda=L_m^{(h)}P_\Lambda\Psi_\mu+E_mP_\Lambda\Psi_2/2+V_{2,m}\Psi_0/2$ for $m>0$, and $S_0^\Lambda=KP_\Lambda\Psi_\mu+E_0P_\Lambda\Psi_2+V_{2,0}\Psi_0$. At every finite cutoff,
+ \begin{equation}\label{eq:exact_consistency_Lam}
+ (H-2+m)S_m^\Lambda-L_m S_0^\Lambda
+ =-\left[\mathfrak D_m(\Lambda)+\frac m2((\mathcal O_k p_2)E)_m\right]\Psi_0 .
+ \end{equation}
+ A polynomial counterterm that cancels the local defect \eqref{eq:Dm_asymp} solves
+ \begin{equation}\label{eq:mixed_tachyon_eq}
+ \mathcal O_k p_2=-\varsigma^2h^{kk}-2A\cdot k-2\varsigma k^1\delta Q-\frac{\ell_\Lambda}{\pi}k\cdot\partial(A\cdot k).
+ \end{equation}
+ One such pure potential counterterm for the spherical vertex is
+ \begin{equation}\label{eq:p2_exact_n}
+ p_2=\frac{\beta}{6}F^2T-\frac{n(3-n)}{16\pi s}T-\frac{\beta^2}{12\pi}\ell_\Lambda F^2 .
+ \end{equation}
+ Polynomial homogeneous solutions of $\mathcal O_k p=0$ express finite prescription freedom.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the double-current contraction under heat regularization put $u=x-y$, $z=e^{-\tau-iu}$, $\rho=-i\varsigma/\sqrt{2\pi}$. The kernels, including the zero-mode ordering term, are $c_+=\rho/(1-z)$, $c_-=\rho/(1-\bar z)$ in the first order and $c'_+=-\rho\bar z/(1-\bar z)$, $c'_-=-\rho z/(1-z)$ in the reverse order. For the circle Poisson kernel $P_\tau(u)$, $c_\pm-c'_\pm=2\pi\rho P_\tau$ and $c_+c_--c'_+c'_-=-\varsigma^2P_\tau$. Moreover $-c_+c_-=\varsigma^2P_\tau/(1-e^{-2\tau})$. The $X$--$X$ contraction is $\varsigma^2\eta^{ab}g_\tau$, where $g_\tau=-\ln|1-z|^2$. With the spherical jet, $h^{kk}=-\beta^2 F^2/3$ has no derivative along $k$, so double-current contraction leaves no additional contraction. A single contracted current leaves at most one $X$ contraction along $k$, since $k^ah_{ab}$ has degree at most one in $T$ for each $b$. With no contracted current there are at most two $X$ contractions. For fixed output and input levels, any large intermediate momentum therefore enters through a single pair with opposite chirality. Its weight is $O(j^{-1})$ if only one current is contracted and $O(j^{-2})$ if neither is contracted; zero-mode and bounded oscillator terms do not affect this count. In the heat commutator the non-absolutely-summable single-current kernel is proportional to $P_\tau g_\tau$. Its evenness and vanishing first moment exclude a $\delta'$ contribution, as do the even double-current commutator kernel and the $O(\tau)$ external heat factors multiplying the leading Poisson term. These estimates prove \eqref{eq:lin_div_WE}, since the constant-weight pair has regulator $e^{-2\tau j}$ up to a bounded shift in its level.
+
+The projector identity is exact by the level shift $[\hat N,L_m]=-mL_m$. For a fixed contraction and any bounded integer offset $c_0$, the number of pairs $2j+c_0$ in the signed shell is $\lfloor(\Lambda-c_0)/2\rfloor-\lfloor(\Lambda-m-c_0)/2\rfloor$. Its parity average is $m/2$, giving \eqref{eq:shell_limit_repaired}. Terms with weight $O(j^{-1})$ vanish in the shell limit.
+
+For item~(3), first consider the double-current contributions. Fix a term of the two external normal symbols in a finite-level matrix element, and write $a$ for its Fourier index at the curvature vertex. The two contraction levels obey $|j_L-j_R|=|a+m|$ when the curvature mode is $m$, and $|j_L-j_R|=|a|$ for curvature mode zero. The total intermediate level is twice the smaller level plus this absolute difference and a bounded offset from the chosen external term. The latter is the same within each order of the products. The parity-averaged pair-count differences in the two product orders of \eqref{eq:Dm_def} are respectively $(m+|a|-|a+m|)/2$ and $(m+|a+m|-|a|)/2$. They add to $m$. Multiplying by the current-current weight $\varsigma^2 h^{kk}E/2$ gives the first term of \eqref{eq:Dm_asymp}. If one contracted index is zero, it contributes a common lower endpoint in the forward order and cancels in the difference of mode assignments.
+
+For the nonconstant-weight curvature contractions the bounded shifts of the sharp cutoff change the commutator by $o(1)$. Its single-current part is local and independent of the mode split: the heat kernel is a multiple of $P_\tau$ or $P_\tau g_\tau$, evaluated against the smooth external symbol. After removing its common constant or harmonic sum, the nonconstant Fourier differences tend to zero. Explicitly, for fixed integer $a$ the relevant coefficients in $P_\tau g_\tau$ are proportional to
+ $\sum_{j\ge1}j^{-1}(e^{-\tau(j+|a-j|)}+e^{-\tau(j+|a+j|)})$.
+ Subtracting the $a=0$ coefficient gives $o(1)$ by $|\,|a\pm j|-j\,|\le|a|$. Passing from heat to sharp cutoffs changes the same harmonic sum in all mode splits, since large levels have spacing two and finite relative offsets. Thus these curvature terms cancel between $[\mathcal W_m,E_0]$ and $[\mathcal W_0,E_m]$ in \eqref{eq:Dm_def}. The explicit improvement $\frac{im}{\sqrt2}\normalord{A_b(J^b_++J^b_-)}_m$ has no zero-mode counterpart. Its single-current contraction gives $m(A\cdot k\,E)_m$, and the extra contraction of the affine $A$ with $E$ gives $\frac m{2\pi}H_{\lfloor\Lambda/2\rfloor}(k\cdot\partial(A\cdot k)E)_m$, using the two opposite-chirality contractions above. The scalar improvement's cutoff commutator tends to zero since it has only $X$--$X$ contractions, and the calibration improvement gives the exact commutator $m\varsigma k^1\delta Q E_m$. These terms give \eqref{eq:Dm_asymp} with $H_{\lfloor\Lambda/2\rfloor}=\ell_\Lambda+o(1)$.
+
+For item~(4), use the first-order closure identity $L_m K=K L_m+(H-2+m)L_m^{(h)}-L_m^{(h)}(H-2)$, the primary vertex identity \eqref{eq:Lm_pE}, and $L_mP_\Lambda=P_{\Lambda-m}L_m$ in the left side of \eqref{eq:exact_consistency_Lam}, then apply the stated lower-order equations. The parity-averaged cutoff defect gives \eqref{eq:mixed_tachyon_eq}. For the spherical jet, $h^{kk}=-\beta^2 F^2/3$, $A\cdot k=n\beta T/(24\pi)$, and $2\varsigma\beta\delta Q=\delta(Q^2)/Q^2$. The identities $\mathcal O_k(F^2T)=\beta F^2/(2\pi)-nT/(2\pi)$, $\mathcal O_k T=\beta/(2\pi)$, and $\mathcal O_k F^2=-n/(2\pi)$ verify \eqref{eq:p2_exact_n}. The reflected calculation uses the opposite Fourier convention and gives the same polynomial.
+\end{proof}
+
+\begin{theorem}[Mixed-order vacuum coefficient and digamma factor]\label{thm:mix_state_digamma}
+Let $\Psi_0=e^{ip\cdot q}|0\rangle$ be a free level-zero state with on-shell $k^a=\varsigma\eta^{ab}p_b$, $u_0=k^1+k^T\ne0$, and $k^1\ne0$. Fix the vacuum curvature representative $\Psi_2$ with resonant polynomial $-iq_1\chi/(2\varsigma k^1)$, $\chi=e^{-ip\cdot q}K_{00}e^{ip\cdot q}$, and use $p_2$ of \eqref{eq:p2_exact_n}. Then $S_m=\lim_{\Lambda\to\infty}S_m^\Lambda$ exists on each fixed finite-level output. The coefficient $\Psi_{21}=-(H-2)^{-1}S_0$ in the momentum-shifted sector makes the mode constraints, including both zero modes, hold at $\epsilon^2\mu$ with the stated lower-order states. The coefficient is unique in that sector for the specified representatives and counterterm.
+
+For $n=1$, set $\varpi_0=-2iu_0/Q$, $\widehat H(\varpi)=\psi(1+\varpi/2)+\gamma_E$, and write $S_0|_{00}=2\pi e^{\beta q}\sigma(q)\Psi_0$. With $\chi'$ the same curvature polynomial at the shifted momentum $k'=k-i\varsigma k_{\rm vec}$, where $k_{\rm vec}=\beta(1,-1,0)$ is the potential vector, the result is
+\begin{align}
+ \sigma(q)&=-\frac{\chi'(q)}{\varpi_0}-\frac{iq_1}{2\varsigma k^1}\chi(q)+\frac{\beta}{6}q_F^2q_T-\frac{q_T}{8\pi s}\nonumber\\
+ &\quad+\varsigma^2\beta^2\Bigg[-\frac{q_F^2}{6}\widehat H(\varpi_0)-\frac{2i\varsigma k_F q_F+\varsigma^2}{3\varpi_0}\widehat H(\varpi_0)
+   -\frac{2\varsigma^2 k_F^2}{3\varpi_0}\left(\zeta(2)-\frac{2\widehat H(\varpi_0)}{\varpi_0}\right)\nonumber\\
+ &\hspace{31mm}+\left(\frac{2i\varsigma k_F q_F+\varsigma^2}{3}\right)\zeta(2)-\varsigma^2k_F^2\zeta(3)\Bigg] .\label{eq:sigma_digamma}
+\end{align}
+If $\mathcal D_F=-2i\varsigma k_F\partial_{q_F}-\varsigma^2\partial_{q_F}^2$, the part proportional to $\widehat H$ can be written as
+\begin{equation}\label{eq:sigma_tr}
+ \sigma_{\widehat H}=\frac{\varsigma^2}{2}\widehat H(\varpi_0)\,\varpi_0(\varpi_0+\mathcal D_F)^{-1}h^{kk}.
+\end{equation}
+For $y=u_0/Q>0$, the real and imaginary parts have the relations
+\begin{equation}\label{eq:digamma_bose}
+ \mathrm{Re}\,\widehat H(-2iy)=\ln y+\gamma_E+O(y^{-2}),\qquad
+ \mathrm{Im}\,\widehat H(-2iy)=\frac1{2y}-\frac\pi2\coth(\pi y)
+   =\frac1{2y}-\frac\pi2-\frac{\pi}{e^{2\pi y}-1}.
+\end{equation}
+The real part is even in $y$ and the imaginary part is odd. This is a Bose factor in a selected constraint coefficient.
+\end{theorem}
+
+\begin{proof}
+The spherical curvature jet is independent of $q_1$, and its resonant operator $K_{00}$ commutes with the quadratic Hamiltonian on its metric symbol: $k\cdot\partial h_{kk}=0$ by the Riemann antisymmetry. Hence $\mathcal D\chi=0$ and $\partial_{q_1}\chi=0$, proving the stated resonant solution of $\mathcal D\psi_{\rm res}=-\chi$. For a fixed finite output, each high-pair resolvent on the intermediate level acts as $(2j)^{-1}+O(j^{-2})$ on the finite-degree jets, even in the shifted sector. The contraction classification in Theorem~\ref{thm:cutoff_shift} therefore makes the double-current terms the only divergent sums after inversion. Each of $KP_\Lambda\Psi_\mu$ and $E_0P_\Lambda\Psi_2$ contributes $-\frac12\varsigma^2H_{\lfloor\Lambda/2\rfloor}(h^{kk}E)_0\Psi_0$ up to a convergent part, and the same estimate for $S_m^\Lambda$ carries half the zero-mode prefactor. The logarithmic term $\ell_\Lambda h^{kk}/(4\pi)$ in $p_2$ cancels these sums. The remainders converge since each unshifted large pair contributes $O(j^{-2})$ after the leading term is removed, and shifting the cutoff or pair level by a fixed integer changes the end terms by $O(\Lambda^{-1})$.
+
+In the momentum-shifted jet space $H-2$ acts at levels $(a,b)$ as $a+b+\varpi_0+\mathcal D'$, with $\mathcal D'$ lowering polynomial degree. Since $\varpi_0$ is nonzero imaginary, this and its shifts by $m$ have finite polynomial inverses. Take the parity-averaged limit of \eqref{eq:exact_consistency_Lam}. For $m>0$ it gives
+ $(H-2+m)(L_m\Psi_{21}+S_m)=0$, and inversion proves the desired constraint. The zero-mode difference $L_0-\tilde L_0$ vanishes on the level-matched source, while the resolvent solves the zero-mode sum. The corresponding mirror proof is identical.
+
+For the explicit scalar coefficient, only one pair can connect the mixed products to the vacuum. From the level-zero potential expansion its coefficient in $\Psi_\mu$ is $2\pi\varsigma^2\beta^2/[j^2(2j+\varpi_0)]$ times the exponential and the two null creation operators. In $K$ both currents may remove the pair, one current and one time-coordinate factor may remove it, or two matter-current zero modes leave both annihilations to $h$. These contributions give the numerator
+ \[
+  \widetilde s_j=\frac{q_F^2}{3}-\frac{2i\varsigma k_Fq_F+\varsigma^2}{3j}-\frac{2\varsigma^2k_F^2}{3j^2}.
+ \]
+ For the other product the time-time pair in the curvature state is
+ \[
+  P_{TT}(q;j)=-\frac{q_F^2}{6j}-\frac{2i\varsigma k_Fq_F+\varsigma^2}{3j^2}+\frac{\varsigma^2 k_F^2}{j^3}.
+ \]
+ This follows by applying the finite inverse $-(2j+\mathcal D)^{-1}$ to the quadratic source of \eqref{eq:Sab_exact}. After removal by the potential the pair sums in $\sigma$ are $\varsigma^2\beta^2\sum_{j=1}^{\lfloor\Lambda/2\rfloor}[\widetilde s_j/(2j+\varpi_0)-P_{TT}(q;j)]$. The remaining terms in $\sigma$ come from level zero and \eqref{eq:p2_exact_n}. The digamma identity $\widehat H(\varpi)=\sum_{j\ge1}(1/j-1/(j+\varpi/2))$ yields
+ \[
+ \sum_{j=1}^{L}\left(\frac1{2j+\varpi}+\frac1{2j}\right)-H_L\ \longrightarrow\ -\frac12\widehat H(\varpi),\qquad
+ \sum_{j\ge1}\frac1{j(2j+\varpi)}=\frac{\widehat H(\varpi)}{\varpi}.
+ \]
+ A further partial fraction gives $\sum_{j\ge1}1/[j^2(2j+\varpi)]=[\zeta(2)-2\widehat H(\varpi)/\varpi]/\varpi$. This proves \eqref{eq:sigma_digamma}. The terminating inverse on $F^2$ gives \eqref{eq:sigma_tr}. Lastly, recurrence and reflection give $\psi(1-iy)-\psi(1+iy)=i/y-i\pi\coth(\pi y)$, and the large-argument digamma expansion gives the real part in \eqref{eq:digamma_bose}.
+\end{proof}
+
+\begin{remark}[Scope of the mixed construction (Caveat C3)]\label{rem:caveat_c3}
+The state statement is at order $\epsilon^2\mu$ in the vacuum sector of the stated lower-order model. The cutoff limit concerns individual finite-level components. No convergent Hilbert-space vector or positive mixed physical pairing follows from these estimates, and the Bose factor here gives no matter production or thermal probability law.
+\end{remark}
+
+
+% ============================================================================
+% SECTION 6: THIRD-ORDER EINSTEIN BACKGROUND, CUBIC PAIR AMPLITUDE, EIKONAL
+% ============================================================================
+\section{Third-order Einstein background, complete pair amplitude, and Weyl eikonal intertwiner}\label{sec:third_order}
+
+At cubic curvature order the Scheme~C expansion has three contributions: (i)~the exact warp $R(t)$ contains an $O(\epsilon^3)$ term from $c\,du^2$ that shifts the sectional curvature without generating a $\kappa\epsilon^3 t^3$ cubic warp term; (ii)~the cubic Ricci tensor is not a Hessian, so the one-loop Ricci identity forces a unique $\chi_1$-directed dressing component $R_{1F_i T F_j}$; and (iii)~the cubic pair amplitude acquires a quantum Ricci-derivative bracket alongside the classical Jacobi terms at all derivative orders.
+
+In this section we restore $s$ and $\alpha'$ explicitly alongside $\epsilon := \omega'(0) = s/(R_0\sqrt{R_0^2+s^2})$ and $\delta := s^2/R_0^2 = \epsilon s + \frac{1}{2}\epsilon^2 s^2 + O(\epsilon^3)$. On a patch where $dA$ and $d\Phi$ are independent, choose the \emph{invariant gauge} $A=r$ and $\Phi=(s^2u-\frac12r^2)/\alpha'+\Phi_0(r)$, with $\Phi_0$ from \eqref{eq:Phi0_prime} and the reference surface fixed:
+\begin{equation}\label{eq:invariant_gauge_metric}
+  g_{\rm base} = (s^2 + p)\,du^2 + 2(-r + q)\,du\,dr + (-1 + w)\,dr^2, \qquad U := u - u_0,
+\end{equation}
+with $w_k(0,r)=0$ on the reference surface $u=u_0$ and $p_k(U,r)\to0$ as $r\to\infty$ at fixed $U$ for each perturbative coefficient. The exact one-loop Weyl-invariance conditions on the warped product $g_{\rm base} + r^2\sum_{i=1}^n (df^i)^2$ read $B_{ab} = \Ric_{ab} - n\nabla_a\nabla_b A/A + 2\nabla_a\nabla_b\Phi = 0$ on the base and $E := -[\Box A/A + (n-1)(\nabla A)^2/A^2] + 2\nabla A\cdot\nabla\Phi/A = 0$ on the fibre. At first order in $\alpha'$, $p_1 = q_1 = 0$ and $w_1 = -U B_{rr}$ (where $B_{rr}$ is \eqref{eq:BRR_exact} with $c = -s^2$); the exact all-$r$ closed form of $(p_2, q_2, w_2)$ through $O(\alpha'^2)$ is proved independently from Theorem~\ref{thm:schemeC_marginality} in Theorem~\ref{thm:dress_alpha2} (Section~\ref{sec:rg_soliton}) and provides the $O(\epsilon^3)$ background expansion used below.
+
+\begin{theorem}[Exact warp, third-order Einstein background, and unique Ricci-identity sign]\label{thm:einstein3}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact classical-form warp.} With $t = \chi_2 - \chi_2^0$ and $a^2(t) := R(t)^2/R_0^2$, the relation $dR/dt = s/\sqrt{R^2 + s^2}$ yields the exact differential equation and expansion
+  \begin{equation}\label{eq:exact_warp_ode}
+    \frac{d(a^2)}{dt} = 2\epsilon\sqrt{\frac{(1+\delta)\,a^2}{a^2 + \delta}},
+    \qquad
+    a^2(t) = 1 + 2\epsilon t + s\epsilon^3 t^2 - \epsilon^4\!\left(\frac{1}{2}s^2 t^2 + \frac{4}{3} s t^3\right) + O(\epsilon^5).
+  \end{equation}
+  In particular, the $\epsilon^3 t^3$ coefficient vanishes identically ($\kappa = 0$), while the exact sectional curvature of the classical-form target at every radius is $R_{\hat t\hat f\hat t\hat f} = -R''/R = s^2/(R^2 + s^2)^2$ (giving $R_{tftf}(0) = \epsilon^2 - s\epsilon^3$ and $\nabla_t R_{tftf}(0) = -4\epsilon^3$).
+  \item \emph{Exact Ricci identity and forced dressing.} For the selected dressed background, normal coordinates fix the metric jet through cubic degree by $R_{abcd}(0)$ and $\nabla_e R_{abcd}(0)$. In our curvature convention ($R_{tftf} = -aa'' > 0$), combining the Ricci identity with $R_{ab} + 2\nabla_a\nabla_b\Phi = 0$ yields the unique-sign identity
+  \begin{equation}\label{eq:ricci_id_sign}
+    \boxed{\nabla_c R_{ab} - \nabla_b R_{ac} = -2\,R_{cba}{}^{d}\nabla_d\Phi.}
+  \end{equation}
+  The $T,F_i$ antisymmetrization fixes $R_{1F_i T F_j}$ in the matter-isotropic frame for the given Ricci jet, using $\nabla\Phi=(s/\alpha')e_1+O(\epsilon)$ and the vanishing of the leading longitudinal component. The antisymmetrized derivative is nonzero for $n\ne3$.
+  \item \emph{Normal-coordinate Einstein background through $O(\epsilon^3)$.} Expanding the one-loop dressed solution (Theorem~\ref{thm:dress_alpha2}) around $R_0$ at $U = \upsilon = O(1)$ in the orthonormal frame $e_1 \parallel \nabla\Phi$, $e_T$ in the base, and $e_{F_i} = \partial_{f^i}/A$, the invariant components are independent of $\upsilon$ and read (with modulus $r_3 := \frac{(4-n)\alpha'}{2s} - s = -\frac{(n+6)\alpha'}{3s}$)
+  \begin{align}
+    R_{T F_i T F_j} &= \delta_{ij}\,\epsilon^2(1 + r_3\epsilon), \quad
+    R_{1 F_i T F_j} = \delta_{ij}\,\frac{(3-n)\alpha'}{s}\epsilon^3, \quad
+    R_{F_i F_j F_k F_l} = \epsilon^2(\delta_{ik}\delta_{jl} - \delta_{il}\delta_{jk}), \label{eq:R_einstein3}\\
+    \nabla_T R_{T F_i T F_j} &= -4\epsilon^3\delta_{ij}, \quad
+    \nabla_T R_{F_i F_j F_i F_j} = -4\epsilon^3, \quad
+    \nabla_{F_i} R_{T F_j F_i F_j} = -2\epsilon^3 \;\;(i \neq j), \label{eq:nablaR_einstein3}
+  \end{align}
+  with central-charge anomaly functional
+  \begin{equation}\label{eq:S_order3}
+    \mathfrak{S} = \frac{n(n-3)}{16\pi^2}\,\epsilon^2 - \frac{n\alpha'^2}{2}\,r_3\,\epsilon^3,
+    \qquad
+    \delta(Q^2)^{(3)} = -\pi\mathfrak{S}^{(3)} = \frac{n r_3}{8\pi}\,\epsilon^3 \neq 0.
+  \end{equation}
+  In normal coordinates, $h_{ab} = -\frac{1}{3}R_{acbd}X^c X^d - \frac{1}{6}\nabla_e R_{acbd} X^c X^d X^e$ and $\varphi = \frac{1}{2}\Phi_{ab} X^a X^b + \frac{1}{6}\Phi_{abc} X^a X^b X^c$ ($\Phi_{ab} = -\frac{1}{2}R_{ab}$) satisfy $\mathfrak{B}_{ab}[h,\varphi] = 0$ identically through $O(\epsilon^3)$; for $n=1$ at $O(\epsilon^3)$,
+  \begin{align}
+    h_{1T}^{(3)} &= -\frac{2\alpha'}{3s} F^2, \qquad
+    h_{1F}^{(3)} = \frac{2\alpha'}{3s} TF, \qquad
+    h_{TT}^{(3)} = \frac{2}{3} T F^2 - \frac{r_3}{3} F^2, \nonumber\\
+    h_{TF}^{(3)} &= -\frac{2}{3} T^2 F + \frac{r_3}{3} TF + \frac{2\alpha'}{3s}\chi_1 F, \qquad
+    h_{FF}^{(3)} = \frac{2}{3} T^3 - \frac{r_3}{3} T^2 - \frac{4\alpha'}{3s}\chi_1 T, \label{eq:h3_n1}\\
+    \varphi^{(3)} &= -\frac{1}{3} T F^2 + \frac{1}{3} T^3 - \frac{\alpha'}{s}\chi_1 T + \frac{r_3}{4}(F^2 - T^2). \nonumber
+  \end{align}
+  Equivalently, in terms of $R_0$, the target tidal curvature receives its first quantum correction $R_{TFTF} = \frac{s^2}{R_0^4}[1 - \frac{(n+36)\alpha'}{6 R_0^2} + O(R_0^{-4})]$.
+  \item \emph{Dependence on the branch.} The cubic coefficients above are fixed for the gauge, reference calibration, and dressing of Theorem~\ref{thm:dress_alpha2}. In particular, $r_3$ combines the classical $c\,du^2$ contribution $-s$ with the contribution $(4-n)\alpha'/(2s)$ of the selected $w_1$. The Ricci identity by itself does not classify solutions of the one-loop metric equation with other data.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Squaring $dR/dt = s/\sqrt{R^2 + s^2}$ and expressing $R^2 = R_0^2 a^2$, $s^2 = \delta R_0^2$, $\epsilon^2 = \delta/[R_0^2(1+\delta)]$ immediately yields \eqref{eq:exact_warp_ode}. Differentiating $dR/dt$ once gives $R'' = -s^2 R/(R^2+s^2)^2$, hence $R_{\hat t\hat f\hat t\hat f} = -R''/R = s^2/(R^2+s^2)^2$ (verified symbolically in Script~02).
+
+(2) Differentiating $R_{ab} = -2\nabla_a\nabla_b\Phi$ and antisymmetrizing in $(b,c)$ yields $\nabla_c R_{ab} - \nabla_b R_{ac} = -2[\nabla_c, \nabla_b]\nabla_a\Phi$. In our convention ($R_{tftf} = -aa'' > 0$, i.e.\ $R^d{}_{abc} = \partial_b\Gamma^d_{ac} - \partial_c\Gamma^d_{ab} + \cdots$), $[\nabla_c, \nabla_b]\nabla_a\Phi = +R_{cba}{}^d\nabla_d\Phi$, fixing the unique minus sign in \eqref{eq:ricci_id_sign} (explicitly verified on the exact warped metric in Script~02, resolving an ambiguous $\pm$ sign in earlier notes).
+
+(3)--(4) Use the undressed coordinates $\chi_1=su-r^2/(2s)$ and $dt=\sqrt{r^2+s^2}\,dr/s$ before aligning the frame with the dilaton. At fixed $U=O(1)$ the leading first dressing in these coordinates is
+\[
+ \delta g_{tt}=-(4-n)\alpha' U\,\frac{s^2}{r^4}+O(r^{-6}),\qquad
+ \partial_{\chi_1}U=\frac1s,\qquad \partial_tU=\frac{r}{s\sqrt{r^2+s^2}} .
+\]
+The $O(r^{-4})$ contributions from $p_2,q_2$ in these coordinates are $U$-independent. Their first derivatives are $O(r^{-6})$. For $w_2$, the $U$-linear and $U^2$ terms in $\delta g_{tt}$ start at $r^{-6}$ and $r^{-8}$ respectively. The base curvature receives no contribution at $r^{-6}$, because the first dressing is linear in $U$ with its leading second derivatives $O(r^{-6})$ only in terms differentiated at least once in $t$; the linearized base curvature involves $\partial_{\chi_1}^2\delta g_{tt}$, $\partial_t\partial_{\chi_1}\delta g_{\chi_1t}$, and $\partial_t^2\delta g_{\chi_1\chi_1}$. These are $O(r^{-8})$. The warped-product components $R_{aF_i bF_j}=-r^{-1}(\nabla_a\nabla_b r)\delta_{ij}$ then give the same correction $(4-n)\alpha'\epsilon^3/(2s)$ to $R_{tF_i tF_j}$ and $R_{\chi_1F_i tF_j}$ before aligning the frame. The timelike coefficient of the spacelike unit vector $e_1\parallel\nabla\Phi$ is $-(n-2)\alpha'\epsilon/(2s)+O(\epsilon^2)$, because $\partial_t\Phi_0=(n-2)\epsilon/2+O(\epsilon^2)$. The resulting first-order boost changes only the mixed entry at the order displayed and gives $(3-n)\alpha'\epsilon^3/s$. The fibre sectional curvature is $(r'/r)^2+O(\epsilon^4)$, and differentiating the leading curvature in the warped orthonormal frame gives \eqref{eq:nablaR_einstein3}. This also gives $r_3=(4-n)\alpha'/(2s)-s=-(n+6)\alpha'/(3s)$.
+
+The normal-coordinate Taylor formulas give \eqref{eq:h3_n1}. Inserting the Taylor jets in the linearized equation $R^{\rm lin}_{ab}+2\partial_a\partial_b\varphi-2\Gamma^{1,{\rm lin}}_{ab}s/\alpha'=0$ checks the cubic coefficients and fixes the cubic dilaton jet up to its constant and linear calibration. Evaluating \eqref{eq:S_anomaly_def} gives \eqref{eq:S_order3} in the normalization $\alpha'=1/(2\pi)$. The corresponding generator statement uses the linearized circle construction and is at vanishing potential $T=0$.
+\end{proof}
+
+\begin{remark}[Third-order circle generators]\label{rem:prop116}
+The third-order Einstein pair and the charge coefficient in \eqref{eq:S_order3} give the formal generators $L_m+\epsilon^2 L^{(h)}_m+\epsilon^3 L^{(3)}_m$ using \eqref{eq:Lh_cov}. At $\mu=0$ the linearized closure identities determine the algebra through cubic order, since a product of two curvature corrections starts at order $\epsilon^4$. The finite-level scripts check selected coefficients of these formulas.
+\end{remark}
+
+We now derive the complete pair amplitude of the physical vacuum state for an arbitrary polynomial metric perturbation $h_{ab}$ (at all adiabatic orders and through $O(\epsilon^3)$ across all tensor components and all $n$).
+
+\begin{theorem}[Linearized Jacobi derivative expansion and cubic pair-amplitude Ricci bracket]\label{thm:cubic_pair_amp}
+Let $h_{ab}(X)$ be a polynomial metric perturbation, $K = L^{(h)}_0 + \tilde L^{(h)}_0$ in line ordering, $\Psi_0 = e^{ip\cdot q}|0\rangle$, and let $P_{ab}(q; j)$ be the coefficient of $\alpha^a_{-j}\tilde\alpha^b_{-j}$ in $-(H-2)^{-1} K\Psi_0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact operator formula.} With $\mathcal{D} = -2i\varsigma k\cdot\partial - \varsigma^2\Box$, one has $P_{ab} = -(2j + \mathcal{D})^{-1} S_{ab}$, where the Weyl-ordered zero-mode source is
+  \begin{equation}\label{eq:Sab_exact}
+    S_{ab} = -h_{ab} + \frac{i\varsigma}{j}\!\left(k^c - \frac{i\varsigma}{2}\partial^c\right)(\partial_a h_{cb} + \partial_b h_{ac})
+    + \frac{\varsigma^2}{j^2}\!\left(k^c k^d - i\varsigma k^d\partial^c - \frac{\varsigma^2}{4}\partial^c\partial^d\right)\partial_a\partial_b h_{cd}.
+  \end{equation}
+  \item \emph{Leading-momentum Jacobi derivative expansion.} Assume normal-coordinate jets $h_{ab}(0)=\partial_c h_{ab}(0)=0$. The terms of highest degree in $k$ at $q = 0$ sum to
+  \begin{equation}\label{eq:leading_tower}
+    P_{ab}^{\rm lead}(0; j) = \frac{\varsigma^2}{j^3}\sum_{m \ge 0}\!\left(\frac{i\varsigma\,k\cdot\partial}{j}\right)^m R^{\rm lin}_{acbd} k^c k^d\Big|_{q=0}
+    = \frac{1}{4j^2}\cdot\frac{1}{j}\!\left(1 - \frac{i}{2j}\frac{d}{d\tau}\right)^{-1} M^2_{ab}(\tau)\Big|_{\tau=0},
+  \end{equation}
+  where $M^2_{ab}=R^{\rm lin}_{acbd}v^cv^d$, $v^a=2\varsigma k^a$, and $d/d\tau=v\cdot\partial$. The inverse derivative operator is a formal expansion, terminating on the polynomial curvature jet. The series is the derivative expansion of $\delta=(2j-i\,d/d\tau)^{-1}M^2$ for the linearized oscillator Riccati equation $i\dot\delta=2j\delta-M^2$, with $P^{\rm lead}=\delta/(2j^2)$ at the reference point. In the leading warp model $a^2=1+2\epsilon v\tau$, one has $M^2=1/(4\sigma^2)$, $\sigma=\tau+(2\epsilon v)^{-1}$, and modes $\sqrt{\sigma}H^{(1,2)}_0(j\sigma)$ on $\sigma>0$. Selecting a Hankel branch specifies a late-time frequency; a production coefficient needs a second frequency prescription.
+  \item \emph{Complete $O(\epsilon^3)$ pair amplitude and quantum Ricci-derivative bracket.} For a homogeneous cubic perturbation $h_{ab}(q)$ at $q=0$, the exact pair amplitude across all symmetric components $(a,b)$ and all $n$ is
+  \begin{equation}\label{eq:cubic_pair_complete}
+    \boxed{
+    P_{ab}^{(3)}(0; j) = \frac{i\varsigma^3}{j^4}\,k^e\nabla_e R^{\rm lin}_{acbd} k^c k^d
+    - \frac{i\varsigma^3}{j^3}\!\left[k^e\nabla_e R^{\rm lin}_{ab} - \frac{1}{2}k^c(\nabla_a R^{\rm lin}_{cb} + \nabla_b R^{\rm lin}_{ca})\right],
+    }
+  \end{equation}
+  while a quadratic part contributes $\frac{\varsigma^2}{j^3} R^{\rm lin}_{acbd} k^c k^d - \frac{\varsigma^2}{2j^2}[R^{\rm lin}_{ab} + \frac{1}{2}\partial_a\partial_b\tr h]$ ($= -\frac{\varsigma^2}{3j^2} R^{\rm lin}_{ab}$ in normal coordinates). There are no other terms. Both the $j^{-4}$ term ($i\dot M^2/(8j^4)$) and the linear-in-momentum $j^{-3}$ bracket are unchanged by linearized target diffeomorphisms of these jets, with the reference frame and momentum identified. The quadratic jet also has a chart-dependent $j^{-2}$ contribution through $\tr h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The three terms of \eqref{eq:Sab_exact} collect the three contraction channels producing $\alpha^a_{-j}\tilde\alpha^b_{-j}$ from $-\frac{1}{2}\int\normalord{h_{cd} J^c_+ J^d_-}_\ell$ and its mirror: both currents creating; one current on a zero mode ($k^c - \frac{i\varsigma}{2}\partial^c$ in Weyl ordering) and $h$ supplying one oscillator; and both currents on zero modes with $h$ supplying both oscillators. Improvement terms vanish at $m=0$.
+
+(2) Expanding $(2j + \mathcal{D})^{-1} = \sum_{r \ge 0}(-\mathcal{D})^r / (2j)^{r+1}$ and keeping only the leading-in-$k$ part $-\mathcal{D} \to 2i\varsigma k\cdot\partial$, the $r$-th term applies $(2i\varsigma k\cdot\partial)^r$ to $-h_{ab}$, $(2i\varsigma k\cdot\partial)^{r-1}$ to $\frac{i\varsigma}{j}k^c(\partial_a h_{cb} + \partial_b h_{ac})$, and $(2i\varsigma k\cdot\partial)^{r-2}$ to $\frac{\varsigma^2}{j^2} k^c k^d \partial_a\partial_b h_{cd}$. For every $r \ge 2$, the three pieces combine via the linearized Riemann identity $(k\cdot\partial)^2 h_{ab} - k\cdot\partial(\partial_a h_{kb} + \partial_b h_{ka}) + \partial_a\partial_b h_{kk} = -2 R^{\rm lin}_{akbk}$ into \eqref{eq:leading_tower}.
+
+(3) For a homogeneous cubic polynomial $h_{ab}(q)$, evaluating $-(2j + \mathcal{D})^{-1} S_{ab}$ at $q=0$ retains only $r = 3$ (three derivatives on $h$): the $k^3$-piece is $\frac{i\varsigma^3}{j^4} k^e\nabla_e R^{\rm lin}_{acbd} k^c k^d$ from (2), while collecting every term linear in $k$ (one factor of $2i\varsigma k\cdot\partial$ or $k^c$ paired with one factor of $\varsigma^2\Box$ or $\partial^c$) yields
+\[
+  \frac{i\varsigma^3}{j^3}\!\left[\frac{1}{2}k\cdot\partial\Box h_{ab} - \frac{1}{4}k^c\Box(\partial_a h_{cb} + \partial_b h_{ca}) - \frac{1}{4}k\cdot\partial(\partial_a\partial^c h_{cb} + \partial_b\partial^c h_{ca}) + \frac{1}{2}k^d\partial^c\partial_a\partial_b h_{cd}\right],
+\]
+which simplifies algebraically to $-\frac{i\varsigma^3}{j^3}[k^e\nabla_e R^{\rm lin}_{ab} - \frac{1}{2}k^c(\nabla_a R^{\rm lin}_{cb} + \nabla_b R^{\rm lin}_{ca})]$ using $R^{\rm lin}_{ab} = \frac{1}{2}(\partial_a\partial^c h_{cb} + \partial_b\partial^c h_{ca} - \Box h_{ab} - \partial_a\partial_b\tr h)$. Notice that the second half $+\frac{i\varsigma^3}{2j^3}k^c(\nabla_a R^{\rm lin}_{cb} + \nabla_b R^{\rm lin}_{ca})$ vanishes for $a=b=F$, $n=1$, but is nonzero in general (e.g.\ $+2i\varsigma^3 k_F/j^3$ in the $TF$ component). All six symmetric components for generic cubic $h_{ab}$ have been verified symbolically to residual $0$ in Script~04 (\texttt{receipts/04\_verify\_thm117\_and\_prop118.json}).
+\end{proof}
+
+To complete the perturbative analysis through $O(\epsilon^3)$ and delineate the exact fourth-order barrier, we construct the Weyl eikonal intertwiner (with the explicit hypothesis $k^1 \neq 0$ and Lorentzian contraction $\partial_{q^a}\partial_{k_a} = \eta^{ab}\partial_{q^a}\partial_{k^b}$ repaired and verified in Script~04) and compute the $O(\epsilon^4)$ pair-norm divergences.
+
+\begin{proposition}[Weyl eikonal intertwiner, formal pairing, and pair-sector divergences]\label{prop:weyl_eikonal_norm4}
+Let $h_{ab}(q)$ be a real polynomial metric perturbation, $\alpha^a_0 = k^a - i\varsigma\partial^a$ on $e^{ip\cdot q}f(q)$, and let $\Op_W(f)$ denote Weyl quantization of a symbol polynomial in $q$ with smooth momentum coefficients on $k^1\ne0$. For adjoints, use smooth momentum packets compactly supported in that open set and the flat, dilaton-conjugated zero-mode pairing.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact Weyl eikonal intertwiner.} On level $0$, $K_{00} = -\alpha^a_0 h_{ab}(q)\alpha^b_0 + \frac{\varsigma^2}{4}\partial^a\partial^b h_{ab} = -\Op_W(h_{ab}(q)k^a k^b)$ identically, and $[H_0, \Op_W(f)] = \Op_W(-2i\varsigma\,k\cdot\partial f)$. For every momentum with \emph{nonzero calibration component $k^1 \neq 0$}, define the real polynomial eikonal phase
+  \begin{equation}\label{eq:Lambda_eikonal}
+    \Lambda(q, k) := \int_0^{q^1/k^1} h_{ab}(q - \lambda k)\,k^a k^b\,d\lambda \qquad (k^1 \neq 0),
+  \end{equation}
+  so $k\cdot\partial\Lambda = h_{kk}$. Then $Y_{\rm res} := -\frac{i}{2\varsigma}\Op_W(\Lambda)$ obeys $[H_0, Y_{\rm res}] = K_{00}$, $Y_{\rm res}^\dagger = -Y_{\rm res}$, and the exact level-$0$ physical wave-function correction is
+  \begin{equation}\label{eq:psi_res_weyl}
+    \boxed{
+    \psi_{\rm res}(q) = \frac{i}{2\varsigma} e^{-ip\cdot q}\,\Op_W(\Lambda)\,e^{ip\cdot q}
+    = \frac{i}{2\varsigma}\exp\!\left(-\frac{i\varsigma}{2}\eta^{ab}\partial_{q^a}\partial_{k^b}\right)\Lambda(q, k),
+    }
+  \end{equation}
+  satisfying $\mathcal{D}\psi_{\rm res} = -e^{-ip\cdot q} K_{00} e^{ip\cdot q}$ identically (where $\partial_{q^a}\partial_{k_a} = \eta^{ab}\partial_{q^a}\partial_{k^b}$ uses the Lorentzian metric $\eta$ when parameterized by contravariant $k^a$).
+  \item \emph{Formal preservation of the vacuum-sector pairing.} Use the level-changing operator $Y_{\rm nr}=\ad_H^{-1}K_{\rm nr}$, with $[H,Y_{\rm nr}]=K_{\rm nr}$ and $Y_{\rm nr}^\dagger=-Y_{\rm nr}$ as forms. Combining it with $Y_{\rm res}$ gives the curvature-order corrections in the form $\Psi^\epsilon=(1-\epsilon^2Y_2-\epsilon^3Y_3)\Psi_0$. Their pairing has the same coefficients as the free pairing through cubic order in $\epsilon$. The leading coefficient on free physical packets is positive, by Theorem~\ref{thm:brst_noghost}. This coefficientwise statement does not provide an interacting norm on a completed state space.
+  \item \emph{Exact $O(\epsilon^4)$ pair-norm divergence and Shale obstruction.} Let $N(q;\Lambda)=\sum_{2j\le\Lambda}j^2P_{ab}(q;j)\bar P^{ab}(q;j)$ be the signed pair-sector norm density at total-level cutoff $\Lambda$, and write $L=\lfloor\Lambda/2\rfloor$. By Theorem~\ref{thm:cubic_pair_amp}(1), $P_{ab} = h_{ab}(q)/(2j) + O(j^{-2})$, whence
+  \begin{equation}\label{eq:N_q_Lam}
+    N(q;\Lambda) = \frac{L}{4}\,h_{ab} h^{ab}(q) - \frac{\varsigma^2}{2}\,h_{ab}\!\left(R^{{\rm lin}\,ab}+\frac12\partial^a\partial^b\tr h\right)\!(q)\ln L + N_{\rm fin}(q)+o(1).
+  \end{equation}
+  For the $n=1$ quadratic Einstein vertex ($h_{ab} h^{ab} = \frac{1}{9}\epsilon^4(T^2 - F^2)^2$), both divergences vanish at the reference point $q = 0$, where the pair-sector norm density is strictly finite and positive for all real $k$:
+  \begin{equation}\label{eq:N_at_0}
+    N(0) = \epsilon^4\varsigma^4\!\left[\zeta(4)(k_T^2 - k_F^2)^2 + \frac{2}{3}\zeta(3)(k_T^2 - k_F^2) + \frac{2}{9}\zeta(2)\right].
+  \end{equation}
+  The leading term $P^{\rm frame}_{ab}=h_{ab}(q)/(2j)$ is the infinitesimal fixed-frame squeezing term of a constant metric perturbation. In unit-normalized oscillator variables its off-diagonal block is $jP^{\rm frame}_{ab}=h_{ab}(q)/2$ for every $j$. For $h(q)\ne0$ this fails square summability in an auxiliary positive oscillator norm, the Hilbert--Schmidt condition of Shale's criterion for a bosonic Fock implementation \cite{shale1962}. The subtracted pair amplitude $j(P-P^{\rm frame})=O(j^{-1})$ is square summable. This addresses the pair sector of this frame change.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Expanding the four equal-weight Weyl terms $h_{ab}\alpha^a_0\alpha^b_0$, $\alpha^a_0h_{ab}\alpha^b_0$, $\alpha^b_0h_{ab}\alpha^a_0$, and $\alpha^a_0\alpha^b_0h_{ab}$ gives $\Op_W(h_{ab}k^a k^b) = \alpha^a_0 h_{ab}\alpha^b_0 - \frac{\varsigma^2}{4}\partial^a\partial^b h_{ab} = -K_{00}$ identically. Because $H_0 = \alpha_0\cdot\alpha_0 + Q^2$ is quadratic, its Moyal bracket with any Weyl symbol equals the classical Poisson bracket, yielding $[H_0, \Op_W(f)] = \Op_W(-2i\varsigma\,k\cdot\partial f)$. For $k^1 \neq 0$, the integral \eqref{eq:Lambda_eikonal} is a well-defined real polynomial in $q$ satisfying $k\cdot\partial\Lambda = h_{kk}$, so $[H_0, Y_{\rm res}] = \Op_W(-h_{kk}) = K_{00}$ and $Y_{\rm res}^\dagger = -Y_{\rm res}$. Converting $\Op_W(\Lambda)$ to left-ordered symbol form via the standard Weyl-to-normal exponential $\exp(-\frac{i\varsigma}{2}\eta^{ab}\partial_{q^a}\partial_{k^b})$ gives \eqref{eq:psi_res_weyl} (verified to exact residual $0$ for both quadratic and cubic metrics in Script~04).
+
+(2) On a block with nonzero total level difference $d$, $\ad_H$ is $d$ plus a nilpotent derivation on the polynomial zero-mode symbols at hand. Its finite inverse satisfies $(\ad_H^{-1}K_{\rm nr})^\dagger=-\ad_H^{-1}K_{\rm nr}$ because $H$ and $K$ are formally Hermitian and taking an adjoint reverses the commutator. Thus $[H,Y_j]=K_j$ gives $(H-2)(-Y_j\Psi_0)=-K_j\Psi_0$. The vacuum closure argument of Theorem~\ref{thm:cov_vertex_state2} applies in each order. Anti-Hermiticity cancels the terms linear in $Y_2,Y_3$ in the pairing, using a common finite intermediate cutoff for each calculation. Pairings between two order-$\epsilon^2$ corrections first enter in degree four.
+
+(3) Expanding $P_{ab} = -(2j + \mathcal{D})^{-1} S_{ab}$ of Theorem~\ref{thm:cubic_pair_amp}(1) through $O(j^{-2})$ yields $P_{ab} = \frac{h_{ab}}{2j} + \frac{1}{2j^2}[i\varsigma(k\cdot\partial h_{ab} - k^c\partial_a h_{cb} - k^c\partial_b h_{ac}) - \varsigma^2(R^{\rm lin}_{ab} + \frac{1}{2}\partial_a\partial_b\tr h)] + O(j^{-3})$. Computing $\sum_{j=1}^{\lfloor\Lambda/2\rfloor} j^2 P_{ab}\bar P^{ab}$ produces \eqref{eq:N_q_Lam} directly (the $O(j^{-1})$ cross term with $i\varsigma$ is purely imaginary and cancels in the real contraction). At $q=0$ for $n=1$, $P_{TT} = -\epsilon^2\varsigma^2(j - 3k_F^2)/(3j^3)$, $P_{TF} = -\epsilon^2\varsigma^2 k_T k_F/j^3$, and $P_{FF} = \epsilon^2\varsigma^2(j + 3k_T^2)/(3j^3)$; summing $j^2(P_{TT}^2 - 2P_{TF}^2 + P_{FF}^2)$ over $j\ge1$ evaluates to \eqref{eq:N_at_0}. For $x=k_T^2-k_F^2$, the summand divided by $\epsilon^4\varsigma^4$ is $j^{-4}[(x+j/3)^2+j^2/9]$, proving strict positivity of this particular density at the reference point.
+\end{proof}
+
+\begin{remark}[Fourth-order pair obstruction (Caveat C4)]\label{rem:caveat_c4}
+For the vacuum-sector pairing this is the first order at which the square of the quadratic curvature correction enters. The fixed-frame pair divergence does not determine whether a physical completion exists in another representation or after the remaining sectors and counterterms are included. At this order the two-loop metric beta function also permits a curvature-squared contribution \cite{friedan1985}. Determining a continuum physical pairing and compatibility of its renormalization with the local constraints requires further work.
+\end{remark}
+
+% ============================================================================
+% SECTION 7: FINITE AREAL RADIUS — WHITTAKER SECTOR AND BOUNCE PRODUCTION
+% ============================================================================
+\section{Finite areal radius: Whittaker modes and Jacobi scattering}\label{sec:finite_R}
+
+The large-radius expansion can be compared with two finite-radius problems on the undressed Scheme~C target. The first is the separated level-zero constraint on $R>0$. The second is the scattering problem for a transverse Jacobi mode along a specified ray of the analytic $n=1$ extension.
+
+\begin{theorem}[Whittaker separation on the undressed target]\label{thm:whittaker}
+Consider $d\chi_1^2-dt^2+R(t)^2\sum_{i=1}^n(df^i)^2$ on $R>0$, with $dR/dt=s/\sqrt{R^2+s^2}$ and dilaton $\Phi=s\chi_1/\alpha'+\Phi_0(R)$ from Theorem~\ref{thm:schemeC_marginality}. The level-zero constraint $-\frac{\alpha'}{2}\Box\Psi+\alpha'\nabla\Phi\cdot\nabla\Psi=2\Psi$ separates under $\Psi=e^{\kappa\chi_1+ik_f\cdot f}y(R)$ into
+\begin{equation}\label{eq:whittaker_ode}
+ y''+\frac1R y'+\left[\frac{e R^2}{s^2}+e+\frac{k^2}{s^2}+\frac{k^2}{R^2}\right]y=0,
+ \qquad e=\frac{2}{\alpha'}\left(s\kappa-\frac{\alpha'\kappa^2}{2}-2\right),\qquad k=|k_f|.
+\end{equation}
+At fixed $(s,e,k)$ the equation has no explicit $n$ dependence.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item The Einstein potential $-\frac12\Lambda^2$ has $\kappa=2/s$, $k=0$, $e=-4/s^2$, and $y=e^{R^2/s^2}$, up to a constant multiplier. In the $\chi_1$ Fourier representation of the dilaton-weighted measure, the generalized modes have $\kappa=s/\alpha'+ip$, $p\in\mathbb R$, so $e=p^2-n/(6\alpha')=4\pi(k_1^2-n/12)$ in the quantum normalization. The asymptotic radial clock frequency for $e>0$ is $\sqrt e$, in agreement with the level-zero shell \eqref{eq:mass_shell}.
+  \item For $e>0$, set $Z=\sqrt e\,R^2/s$, $z=iZ$, and $y=R^{-1}W(z)$. The Whittaker parameters are
+  \begin{equation}\label{eq:whittaker_params}
+    \kappa_W=-i\eta,\qquad \mu_W=\pm ik/2,\qquad
+    \eta=\frac{e s^2+k^2}{4s\sqrt e}\ge k/2 .
+  \end{equation}
+  For $k>0$ the near-horizon modes have leading powers $R^{\pm ik}$. For $k=0$ the repeated root gives a regular mode and a logarithmic mode. The two large-$R$ clock modes have leading phases $\exp[\mp i(Z/2+\eta\ln Z)]$ and amplitudes proportional to $R^{-1}$.
+  \item Let $k>0$ and select the horizon mode $R^{-ik}$ up to normalization. The ratio of absolute fluxes of its positive-exponent and negative-exponent large-$R$ components in the two modes just defined is
+  \begin{equation}\label{eq:whittaker_R}
+    \mathcal R=e^{-\pi k}\frac{\cosh\pi(\eta-k/2)}{\cosh\pi(\eta+k/2)}
+       = e^{-2\pi k}\left[1+O(e^{-2\pi(\eta-k/2)})\right]
+       \quad(\eta-k/2\longrightarrow\infty).
+  \end{equation}
+  Selecting the conjugate horizon mode inverts the ratio.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The inverse radial coefficient is $G^{RR}=-s^2/(R^2+s^2)$ and $\sqrt{|G|}=R^n\sqrt{R^2+s^2}/s$. The combination $\Phi'_0-n/(2R)=-(2R^2+s^2)/[2R(R^2+s^2)]$ gives
+\[
+ -\frac{1}{\sqrt{|G|}}\partial_R(\sqrt{|G|}G^{RR}y')+2G^{RR}\Phi'_0 y'
+   =\frac{s^2}{R^2+s^2}\left(y''+\frac1R y'\right).
+\]
+Adding the separated $\chi_1$ and fibre contributions yields \eqref{eq:whittaker_ode}. The Einstein profile follows by substitution, and conjugating the $\chi_1$ weight $e^{-2s\chi_1/\alpha'}$ to constant measure gives the stated Fourier modes. The substitution $y=R^{-1}W(z)$ gives $W''+[-1/4-i\eta/z+(1+k^2)/(4z^2)]W=0$. Frobenius exponents at $R=0$ and the principal large-argument Whittaker asymptotic $W_{\kappa_W,\mu_W}(z)\sim e^{-z/2}z^{\kappa_W}$ give item~(2) \cite[\S\S 13.14, 13.19]{dlmf_ch13}. The logarithmic term in the large-radius phase is retained even though its $t$-derivative vanishes as $R\to\infty$.
+
+For item~(3), put $\mu_W=-ik/2$ and choose the rotation $ze^{-i\pi}=-iZ$. The connection formula \cite[Eq.~13.14.32]{dlmf_ch13} gives
+\begin{align*}
+ \frac{M_{-i\eta,-ik/2}(z)}{\Gamma(1-ik)}
+ &=\frac{i e^{-\pi(\eta-k/2)}}{\Gamma(\frac12-i\eta-ik/2)}W_{-i\eta,-ik/2}(iZ)\\
+ &\quad+\frac{e^{-\pi\eta}}{\Gamma(\frac12+i\eta-ik/2)}W_{i\eta,-ik/2}(-iZ).
+\end{align*}
+The two $W$ solutions are conjugates since $W_{\kappa,\mu}=W_{\kappa,-\mu}$. Their absolute fluxes for the conserved current $R\,\mathrm{Im}(\bar y y')$ are therefore equal. The gamma modulus identity $|\Gamma(\frac12+ix)|^2=\pi/\cosh(\pi x)$ yields \eqref{eq:whittaker_R}.
+\end{proof}
+
+\begin{remark}[Dressing and flux prescription (Caveat C5)]\label{rem:caveat_c5}
+The flux ratio uses a specified near-horizon mode and the large-radius frequency basis for the undressed level-zero operator. It does not count matter particles. The invariant-gauge dressing of Theorem~\ref{thm:dress_alpha2} depends on $U$, and $u$ depends on both $\chi_1$ and $R$ in the undressed chart. The proof of separation therefore applies only to the undressed model. The scale $\alpha'/(R^2+s^2)$ reaches $6/(24-n)$ as $R\to0$ and gives no small-radius parametric suppression for fixed $n$. Oscillator and dressed wave-equation corrections are outside this calculation.
+\end{remark}
+
+\begin{proposition}[Analytic $n=1$ extension and high-frequency Jacobi scattering]\label{prop:bounce_production}
+Take the undressed $n=1$ metric $-dt^2+R(t)^2df^2$ with $t(0)=0$ and noncompact $f$. Continue the timelike ray of fixed $f$ through the Milne bifurcation point, with signed $t=v\tau$ and $v>0$. Put $t=s\theta$, $R=s\varrho$, and $J=js/v=jQ/k_T>0$. The transverse Jacobi oscillator has the scattering equation
+\begin{equation}\label{eq:bounce_ode}
+ x_{\theta\theta}+(J^2+V(\theta))x=0,\qquad
+ V(\theta)=(1+\varrho(\theta)^2)^{-2},\qquad
+ \theta(\varrho)=\tfrac12[\varrho\sqrt{1+\varrho^2}+\arsinh\varrho].
+\end{equation}
+Here $\int_{\mathbb R}V\,d\theta=2$ and $V(\theta)\sim1/(4\theta^2)$. The asymptotic plane-wave prescriptions at $\theta=\pm\infty$ give a Bogoliubov coefficient with
+\begin{equation}\label{eq:bounce_law}
+ |\beta(J)|=3^{1/6}\Gamma(\tfrac23)(2J)^{-2/3}e^{-\pi J/2}
+      [1+O(J^{-2/3})],
+ \qquad |\beta(J)|^2 \sim 1.049494\ldots\,J^{-4/3}e^{-\pi J}.
+\end{equation}
+The metric extends analytically through $R=0$ in Milne coordinates. Its continuation into $R^2<0$ has real curvature singularities at $R^2=-s^2$, corresponding to the first complex branch points $\theta=\pm i\pi/4$ of the Jacobi potential.
+\end{proposition}
+
+\begin{proof}
+The exact warped curvature is $-R''(t)/R(t)=s^2/(R^2+s^2)^2$. In a parallel frame along the ray the mode equation is $\ddot x+[j^2+v^2s^2/(R^2+s^2)^2]x=0$ in $\tau$, giving \eqref{eq:bounce_ode}. Changing variables to $\varrho$ evaluates the integral as $\int_{\mathbb R}(1+\varrho^2)^{-3/2}d\varrho=2$ and gives the tails.
+
+Write $b=\pi/4$ and continue $\theta(\varrho)$ to $|\mathrm{Im}\,\varrho|<1$. Its derivative $\sqrt{1+\varrho^2}$ has positive real part there, so integration along a straight chord proves injectivity. For $\varrho=x+iy$,
+\[
+ \mathrm{Im}\,\theta(x+iy)=\int_0^y \mathrm{Re}\sqrt{1+(x+iu)^2}\,du,\qquad
+ \mathrm{Re}\sqrt{1+(x+iu)^2}\ge\sqrt{1-u^2}\quad(|u|<1).
+\]
+Each horizontal line $|\mathrm{Im}\,\theta|<b$ thus lifts to a graph $y=y(x)$, and its real coordinate is strictly increasing in $x$ by the Cauchy--Riemann equations. The real coordinate tends to $\pm\infty$ at the two ends since $\theta(x+iy)$ grows as $\mathrm{sgn}(x)x^2/2$ in real part, uniformly for $|y|\le1$. This proves holomorphy of $V$ on the physical inverse branch in the strip. On its upper boundary the only singularity is at $\theta=ib$. Integrating $\theta'=\sqrt{1+\varrho^2}$ near $\varrho=i$, and fixing the branch on $\theta=i(b-d)$ with $d>0$, gives
+\[
+ V(\theta)=3^{-4/3}(b+i\theta)^{-4/3}+O(|\theta-ib|^{-2/3}).
+\]
+This is a local Puiseux expansion, so the derivative of the remainder is $O(|\theta-ib|^{-5/3})$. The estimates are uniform away from the lower boundary near $\theta=-ib$. At infinity, $V=O(|\theta|^{-2})$ and $V'=O(|\theta|^{-3})$ uniformly on the upper half of the strip, by the inverse equation. If $V_b=3^{-4/3}(b+i\theta)^{-4/3}$ and $0<d<b/2$, then
+\[
+ \|V(\,\cdot+i(b-d))\|_1=O(d^{-1/3}),\qquad
+ \|(V-V_b)'(\,\cdot+i(b-d))\|_1=O(d^{-2/3}).
+\]
+
+To control the Born approximation at the exponentially small scale, take the right Jost function $e^{iJz}m(z)$ and solve the horizontal Volterra equation
+\[
+ m(z)=1-\frac1{2iJ}\int_0^\infty(e^{2iJu}-1)V(z+u)m(z+u)\,du.
+\]
+On each closed substrip the iterated integrals converge locally uniformly, with the $k$-th iteration bounded by $(\|V\|_1/J)^k/k!$ on its horizontal line. This yields a holomorphic solution with $\|m-1\|_\infty\le e^{\|V\|_1/J}-1$. The opposite-frequency coefficient on the left is $-\frac1{2iJ}\int_{\mathbb R}e^{2iJz}V(z)m(z)\,dz$. Move the contour to $\mathrm{Im}\,z=b-J^{-1}$, using the decay at horizontal infinity. There $\|V\|_1=O(J^{1/3})$, so replacing $m$ by $1$ changes the coefficient by $O(J^{-4/3}e^{-2Jb})$.
+
+In the resulting first Born integral, the transform of the model term is
+\[
+ \int_{\mathbb R} e^{2iJx} V_b(x)\,dx
+    =\frac{2\pi\,3^{-4/3}}{\Gamma(4/3)}(2J)^{1/3}e^{-2Jb},
+\]
+by the Laplace representation of $(b+ix)^{-4/3}$ and Fourier inversion. For the remainder, move to the same contour and integrate by parts once. Its absolute contribution to the integral is $O(J^{-1/3}e^{-2Jb})$ by the derivative estimate. These bounds give \eqref{eq:bounce_law}, with $\frac{2\pi\,3^{-4/3}}{\Gamma(4/3)}=3^{1/6}\Gamma(2/3)$. Wronskian conservation identifies the magnitude of the opposite-frequency coefficient with the Bogoliubov coefficient for the two specified asymptotic bases.
+
+Finally, $t^2$ is analytic in $R^2$ with unit derivative at $R^2=0$, and $R^2-t^2=O(t^4)$. In $X^\pm=t e^{\pm f}$ one has
+\[
+ -dt^2+R^2df^2=-dX^+dX^-+
+  \frac{R^2-t^2}{4t^4}(X^-dX^+-X^+dX^-)^2,
+ \qquad t^2=X^+X^- .
+\]
+This extends nondegenerately to a neighborhood of the axes at the bifurcation point and along the negative-$t^2$ branch while $-s^2<R^2<0$. The hyperbolas $X^+X^-=-\pi^2s^2/16$ are reached at $\varrho=\pm i$, where curvature and $\Phi_0=-\frac14\ln(R^2+s^2)+\mathrm{const}$ diverge. Their proper distance along the continued constant-rapidity spacelike ray is $\pi s/4$.
+\end{proof}
+
+\begin{remark}[Numerical scattering check]
+A direct contour integration of \eqref{eq:bounce_ode} gives $|\beta|^2\approx4.60\times10^{-4}$, $4.74\times10^{-10}$, and $1.80\times10^{-68}$ at $J=2,6,48$. The corresponding ratios to the leading amplitude in \eqref{eq:bounce_law} are approximately $0.769$, $0.869$, and $0.963$. Script~08 gives the finite-interval prescriptions and checks their endpoint sensitivity.
+\end{remark}
+
+\begin{remark}[Continuation and perturbative control (Caveat C6)]\label{rem:caveat_c6}
+The scattering prescription concerns the classical-form Jacobi equation on a chosen smooth ray. The one-loop first dressing can preserve the intrinsic relation between $R$ and proper time on the reference surface without preserving ambient curvatures there. For example, at $U=0$ use the first-order base $d\chi_1^2+g_{rr}\,dr^2$, where $g_{rr}=-(r^2+s^2)/s^2-\alpha' U B_{rr}^{(0)}$. The normalized radial--fibre curvature is $-(\partial_r g_{rr})/(2rg_{rr}^2)$, with the derivative at fixed $\chi_1$. Since $\partial_r U|_{\chi_1}=r/s^2$ and $B_{rr}^{(0)}=3r^2/(r^2+s^2)^2$, its first correction on the reference surface is $3\alpha'r^2s^2/[2(r^2+s^2)^4]$. It scales as $(\theta-ib)^{-8/3}$ and dominates the undressed term as $\theta\to ib$. The proof of \eqref{eq:bounce_law} therefore gives no uniform dressed-core asymptotics. Data restricted to the past Milne wedge are insufficient for a full wave-equation solution in the future wedge. Such a solution needs an appropriate larger Cauchy domain or additional characteristic data and a specified treatment of any singular boundary reached by that domain.
+\end{remark}
+
+
+% ============================================================================
+% SECTION 8: ONE-LOOP RG FLOW — NON-GRADIENT RICCI SOLITON, ABEL ODE, BOREL
+% ============================================================================
+\section{One-loop dressing and leading-logarithm Ricci solitons}\label{sec:rg_soliton}
+
+We solve the metric Weyl equation, \(B_{AB}=R_{AB}+2\nabla_A\nabla_B\Phi=0\), in the one-loop truncation of the sigma model \cite{friedan1985,cfmp1985}. Its radial and fibre components in the gauge \eqref{eq:invariant_gauge_metric} are \(B_{ab}=0\) and \(E=0\), with \(a,b\in\{u,r\}\) and \(B_{ij}=r^2 E\delta_{ij}\). We take \(1\le n<24\) for the spherical model with a fibre. The coefficient identities extend algebraically in \(n\) when the fibre equation is retained. At \(n=0\) the model has no fibre equation, so this algebraic extension is an auxiliary prescription. Below \(u\) is the invariant target coordinate defined by the warp and dilaton. A reduced Ricci-flow time arises only after the leading-logarithm limit.
+
+\begin{theorem}[One-loop metric dressing through second order in \(\alpha'\)]\label{thm:dress_alpha2}
+Let \(r>0\), \(s>0\), \(D=r^2+s^2\), and write
+\[
+ B_{rr}^{(0)}=\frac{(4-n)r^4-(n-1)s^2(2r^2+s^2)}{r^2D^2}.
+\]
+This is \eqref{eq:BRR_exact} at \(c=-s^2\). Expand \((p,q,w)=\sum_{k\ge1}\alpha'^k(p_k,q_k,w_k)\) at fixed \(r,U,s\). Use \(w_k(0,r)=0\) and \(p_k(U,r)\to0\) as \(r\to\infty\) at fixed \(U\) as the normalization conditions.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item The linear equations at each order, with sources from lower orders, determine \(\partial_U p_k,\partial_r p_k,q_k,\partial_U w_k\) in sequence when the sources are compatible.
+  \item At first order \(p_1=q_1=0\) and \(w_1=-U B_{rr}^{(0)}\). At second order,
+  \begin{equation}\label{eq:pqw2_exact}
+    p_2 = \frac{s^2\Pi_p}{4 r^2 D^3},\qquad
+    q_2 = \frac{U s^2\Pi_1-r^2D\Pi_2}{2r^3 D^4},\qquad
+    w_2 = \frac{U[Us^2\Pi_3 + r^2D\Pi_4]}{r^4D^5},
+  \end{equation}
+  where
+  \begin{align}
+    \Pi_p &= (n-4)r^4+2(n-2)r^2s^2+(n-1)s^4,\nonumber\\
+    \Pi_2 &= (n-4)r^4+(2n-3)r^2s^2+(n-1)s^4,\nonumber\\
+    \Pi_1 &= (2n-8)r^6+(5n-2)r^4s^2+4(n-1)r^2s^4+(n-1)s^6,\label{eq:Pi_polys}\\
+    \Pi_3 &= (32-8n)r^8+(2-23n)r^6s^2-(n-1)(24r^4s^4+11r^2s^6+2s^8),\nonumber\\
+    \Pi_4 &= (3n-12)r^6+(7n-4)r^4s^2+(5n-5)r^2s^4+(n-1)s^6.\nonumber
+  \end{align}
+  These coefficients are unique with the stated data. The normalized residuals \(\alpha'B_{ab}\) and \(\alpha'E\) of the truncated metric are \(O(\alpha'^3)\). In general \(p_2\) and \(q_2(0,r)\) are nonzero. The reference condition specifies the radial metric coefficient, with the other two coefficients determined by the component equations and the asymptotic normalization.
+  \item Set \(\xi=\alpha'Us^2/r^4\), and let \(t_0\) denote undressed proper time, \(dt_0=\sqrt{D}\,dr/s\). In the fixed-\(\xi\) scaling at large \(r\), the first two leading-log coefficients of the radial metric are
+  \begin{equation}\label{eq:leading_logs_alpha2}
+    g_{t_0t_0}=-1-(4-n)\xi+8(4-n)\xi^2+\cdots .
+  \end{equation}
+  \item At \(n=1\) the displayed truncation of the metric and dilaton extends analytically across the real Milne coordinate boundary by means of a local inertial Milne chart. At integers \(n\ge 2\), the undressed dilaton contains \((n-1)\ln r/2\) and a fibre sectional curvature is \(s^2/(r^2D)\), both singular at \(r=0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The classical dilaton \(\Phi_{\rm cl}=(s^2u-r^2/2)/\alpha'\) has \(\alpha'\nabla\Phi_{\rm cl}=\partial_u\) in the undressed metric. This vector is Killing. Put \(v_a=\delta g_{au}\), with its index raised by the undressed base metric. Varying \(2\nabla_a\nabla_b\Phi_{\rm cl}\) and \(2\nabla r\cdot\nabla\Phi_{\rm cl}/r\) at fixed scalar coordinates gives the linear operators
+\[
+ \partial_u\delta g_{ab}-\nabla_a v_b-\nabla_b v_a,
+ \qquad -2v^r/r
+\]
+after multiplication by \(\alpha'\). Here \(v^u=(p_k-rq_k)/D\), \(v^r=-(rp_k+s^2q_k)/D\) at order \(k\). With \(S_{ab},S_E\) the residual coefficients from lower orders, the components yield
+\[
+ (p_k)_U=S_{uu},\qquad (p_k)_r=S_{ur},\qquad
+ v^r=rS_E/2,\qquad
+ (w_k)_U=2(q_k)_r+2v^u-S_{rr}.
+\]
+An admissible source must satisfy \((S_{uu})_r=(S_{ur})_U\) and the boundary normalization. In the homogeneous system the boundary condition fixes the constant \(p_k\) to zero. The remaining equations then give \(q_k=w_k=0\). In order one, the only nonzero source is \(S_{rr}=B_{rr}^{(0)}\).
+
+For order two let \(b=w_1=-UB_{rr}^{(0)}\) and \(k_0=n/r-2\Phi'_0=(2r^2+s^2)/(rD)\). The diagonal base coordinate \(x=su-r^2/(2s)\) puts the first-order metric in the form \(dx^2+(-D/s^2+\alpha'b)dr^2\). Its base Ricci tensor starts at order \(\alpha'^2\), since \(b\) is affine in \(x\). For a metric \(dx^2+j\,dr^2\) the relevant connections are \(\Gamma^r_{xr}=j_x/(2j)\) and \(\Gamma^r_{rr}=j_r/(2j)\). Expanding these and returning to \(u,r\) gives
+\begin{align*}
+ S_{uu}&=0, &
+ S_{ur}&=-\frac{s^2k_0}{2D}b_U,\\
+ S_{rr}&=-\frac{s^2k_0}{2D}\left(b_r-\frac{r}{s^2}b_U-\frac{2r}{D}b\right), &
+ S_E&=\frac{s^4}{2rD^2}\left(b_r+\frac{r}{s^2}b_U-\frac{2r}{D}b\right).
+\end{align*}
+These sources have the required mixed-derivative compatibility. Differentiating \(p_2,w_2\) in \eqref{eq:pqw2_exact} and substituting \(q_2\) gives the four source equations and both normalization conditions. This also checks that the raw residuals \(B_{ab},E\) have zero coefficients at powers \(-1,0,1\) of \(\alpha'\). The coefficient of \(\alpha'^2\) in a raw residual would also receive a term from the third-order metric via \(\Phi_{\rm cl}\).
+
+In the undressed diagonal base chart,
+\(g_{t_0t_0}=-1+w s^2/D\), up to the \(p,q\) contributions. At fixed \(\xi\), those contributions are subleading when \(r\to\infty\). The \(U\) term of \(w_1\) and the \(U^2\) term of \(w_2\) give \eqref{eq:leading_logs_alpha2}. At \(n=1\), inspection of \eqref{eq:pqw2_exact} shows that \(p\), \(q/r\), \(w/r^2\) and \(\Phi_0=-\tfrac14\ln D+\mathrm{const}\) are analytic in \(r^2\) near zero at fixed finite \(u\). In \(T=r\cosh f\), \(Z=r\sinh f\) the block \(-dr^2+r^2 df^2\) is \(-dT^2+dZ^2\), and \(r^2=T^2-Z^2\), \(r\,dr=T\,dT-Z\,dZ\). The metric corrections are analytic combinations of \(du^2\), \(du\,d(r^2)\) and \(d(r^2)^2\). The resulting chart has nondegenerate Lorentzian metric near the Milne origin at the perturbative order considered. For \(n\ge2\) the stated singular terms follow from \eqref{eq:Phi0_prime} and the warped product curvature.
+\end{proof}
+
+We next keep the leading powers of \(r\) at fixed \(\xi\) in the nonlinear one-loop equations. This determines a similarity problem with a cone asymptotic condition inherited from the normalization at \(\xi=0\).
+
+\begin{theorem}[Leading-logarithm reduction and fixed-rate non-gradient soliton]\label{thm:ricci_soliton_abel}
+Set \(\xi=\alpha'Us^2/r^4\). For twice differentiable similarity profiles put
+\begin{equation}\label{eq:sim_ansatz}
+  w=\frac{r^2}{s^2}W(\xi),\qquad
+  q=\frac{\alpha'}{r}Q(\xi),\qquad
+  p=\frac{\alpha'^2s^2}{r^4}P(\xi),\qquad L=1-W .
+\end{equation}
+Work on a regular interval where \(L>0\). The matching at \(\xi=0\) is \(W(0)=Q(0)=0\) with \(P(0)=(n-4)/4\).
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item The leading one-loop equations \(E=B_{rr}=0\), with primes denoting \(\xi\)-derivatives, are
+  \begin{equation}\label{eq:WQ_system}
+    \xi W'=Q L,\qquad W'=n-4(1+Q)^2-8\xi Q'.
+  \end{equation}
+  The other two components require \((\xi P)'=Q(1+Q)/(4\xi)\) and \(PL=[n-4(1+Q)^2]/4\). The constraint propagates along \eqref{eq:WQ_system}.
+  \item Define \(\zeta=\xi/L\). Geometrically \(\zeta=\alpha'U|\nabla A|_h^2/A^2\), where \(|\nabla A|_h^2=-h(\nabla A,\nabla A)\) and \(h\) is the reduced metric below. On intervals with \(1+Q\ne0\) and \(\xi\ne0\), the system becomes
+  \begin{equation}\label{eq:Q_zeta_ode}
+    \boxed{\begin{gathered}
+      8\zeta^2(1+Q)Q_\zeta=-Q-\zeta[4(1+Q)^2-n],\\
+      \frac{d\ln|\xi|}{d\ln|\zeta|}=\frac{1}{1+Q},\qquad
+      W=1-\frac{\xi}{\zeta}.
+    \end{gathered}}
+  \end{equation}
+  For \(\zeta>0\), set \(\sigma=(2\sqrt{\zeta})^{-1}\), \(y=(1+Q)/\sigma\). The resulting Abel equation of the second kind \cite{polyanin_zaitsev2002} is
+  \begin{equation}\label{eq:abel_canonical}
+    y\,y_\sigma-y=-\sigma^{-1}-\frac{n}{4}\sigma^{-3}.
+  \end{equation}
+  Equivalently for \(\xi>0\), \(z=\ln(L/\xi)\) satisfies
+  \(8\vartheta^2z-4(\vartheta z)^2+e^z(\vartheta z+1)+n=0\), with \(\vartheta=\xi\,d/d\xi\).
+  \item For \(U>0\), set \(\tau=\alpha'U/2\) and \(\lambda=1/(2\tau)\). On each similarity slice the \((n+1)\)-dimensional metric is
+  \[
+    h=-L\,\frac{r^2}{s^2}\,dr^2+r^2\delta_{ij}df^idf^j
+      =-dt^2+a(t)^2\delta_{ij}df^idf^j,\qquad
+    dt=\frac{r}{s}\sqrt L\,dr,\quad a(t)=r .
+  \]
+  The fixed-rate expanding soliton equation is
+  \begin{equation}\label{eq:nongrad_soliton}
+    2\Ric(h)+2\Hess_h F+\mathcal L_X h+2\lambda h=0,\qquad
+    X=-\frac{\lambda}{2}f^i\partial_{f^i},
+  \end{equation}
+  with \(F\) radial. This is a local equation on the real flat-fibre chart. The vector field \(X\) is defined on \(\mathbb R^n\). There is no alternative local gradient potential for \(h\) at the same positive \(\lambda\). Writing \(H=\dot a/a>0\) and \(K=\dot F-nH\), the equation and its similarity dictionary are
+  \begin{align}
+      \dot H&=HK-\frac{\lambda}{2}, & \dot K&=nH^2+\lambda,\label{eq:HK_system}\\
+      \zeta&=H^2/\lambda, & Q&=-1-\frac{K}{2H}+\frac{\lambda}{4H^2}.\label{eq:HK_to_Qzeta}
+  \end{align}
+  \item At \(n=4\), \(W=Q=P=0\) gives the exact leading-log cone \(a(t)=\sqrt{2st}\) on \(t>0\) and the invariant hyperbola
+  \begin{equation}\label{eq:n4_hyperbola}
+    K+2H=\frac{\lambda}{2H}.
+  \end{equation}
+  The same cone admits the steady gradient potential \(F_0=\ln(t/t_\star)\) at rate zero. Another invariant curve of the positive-rate system is the line \(K+2H=0\), on which \(\dot H=-2H^2-\lambda/2\) and solutions have a tangent pole in finite time.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let a prime denote differentiation of a profile and use
+\(\xi_u=\alpha's^2/r^4\), \(\xi_r=-4\xi/r\) in the base Christoffel formula. 
+The determinant of the base block has leading term \(-Lr^2\). At fixed \(\xi\),
+\begin{align*}
+ \frac{r^4}{2s^2}E
+ &=\frac{LQ+\xi L'}{L^2}+O(r^{-2}),\\
+ r^2B_{rr}
+ &=-L'+4Q+8\xi Q'-n+4-\frac{4(1+Q)\xi L'}{L}
+   +O(r^{-2}),\\
+ \frac{r^5}{\alpha's^2}B_{ur}
+ &=4(\xi P)'+\frac{(1+Q)L'}{L}+O(r^{-2}).
+\end{align*}
+Using the leading equations from these three entries and their first derivatives, the remaining coefficient simplifies to
+\[
+ \frac{r^8}{\alpha'^2s^4}B_{uu}
+ =\frac{PL-[n-4(1+Q)^2]/4}{\xi L}+O(r^{-2}).
+\]
+From \(\xi L'=-QL\) we obtain \(d\ln|\zeta|/d\ln|\xi|=1+Q\). Substitution into the second equation of \eqref{eq:WQ_system} gives \eqref{eq:Q_zeta_ode}. If \(I=PL-[n-4(1+Q)^2]/4\), the differential equation for \(P\) and \eqref{eq:WQ_system} give \(\xi I'=-(1+Q)I\), so \(I\zeta\) is constant. Boundedness of \(I\) at \(\zeta=0\) imposes the constraint. For the Abel substitution, \(\zeta=1/(4\sigma^2)\) gives \(d/d\zeta=-2\sigma^3d/d\sigma\), \(Q=\sigma y-1\), and \(Q_\sigma=y+\sigma y_\sigma\). The two sides of the first equation of \eqref{eq:Q_zeta_ode} become \(-y(y+\sigma y_\sigma)\) and \(1-\sigma y-y^2+n/(4\sigma^2)\). Cancelling \(-y^2\) and dividing by \(-\sigma\) proves \eqref{eq:abel_canonical}.
+
+For the soliton identification, use \(x=su-r^2/(2s)\). The leading spatial block on this chart is \(h\), and the mixed base coefficient is \(g_{xr}=\alpha'Q/(sr)+O(r^{-3})\). The vector \(2\nabla\Phi\) has leading \(x\)-component \(2s/\alpha'\) and radial component \(s^2[2Q-(n-2)]/(r^3 L)\). The spatial equations can therefore be written
+\[
+ \partial_\tau h=-2\Ric(h)+\mathcal L_V h,\qquad
+ V=\frac{s^2(n-2-2Q)}{r^3L}\partial_r.
+\]
+Here each spatial component is kept at its own leading order. In particular \(\partial_x=(1/s)\partial_u\) at fixed \(r\), so the time part of \(\mathcal L_{2\nabla\Phi}g\) contributes \(\partial_\tau h\). The leading spatial Ricci components are those of \(h\). The \(x\)-derivatives in the Ricci tensor are subleading in the fixed-\(\xi\) limit.
+
+The map \(S_\mu(r,f)=(\sqrt{\mu}\,r,\sqrt{\mu}\,f)\) satisfies \(S_\mu^*h(\mu^2\tau)=\mu^2h(\tau)\) since \(\xi\) is invariant under the joint scaling. In particular, at \(\xi=0\) the cone has the anisotropic homogeneity
+\begin{equation}\label{eq:parabolic_scaling}
+ t\mapsto\mu t,\qquad f^i\mapsto\mu^{1/2} f^i,\qquad
+ S_\mu^* h_{\rm cone}=\mu^2h_{\rm cone}.
+\end{equation}
+Differentiation yields \(\partial_\tau h=2\lambda h-\lambda\mathcal L_{\mathcal D}h\), with \(\mathcal D=(r\partial_r+f^i\partial_{f^i})/2\). Combining the two evolution equations, the soliton vector is \(-V-\lambda\mathcal D=\nabla_h F+X\). Its radial covector gives
+\[
+ F_r=\frac{\lambda Lr^3}{2s^2}+\frac{n-2-2Q}{r}.
+\]
+Since \(H=s/(r^2\sqrt L)\), this yields \eqref{eq:HK_to_Qzeta}. Direct evaluation on the warped metric gives
+\begin{align*}
+ \Ric_{tt}&=-n(\dot H+H^2), & \Ric_{ij}/a^2&=(\dot H+nH^2)\delta_{ij},\\
+ (\Hess F)_{tt}&=\ddot F, & (\Hess F)_{ij}/a^2&=-H\dot F\,\delta_{ij},\\
+ (\mathcal L_Xh)_{tt}&=0, & (\mathcal L_Xh)_{ij}/a^2&=-\lambda\delta_{ij}.
+\end{align*}
+This proves \eqref{eq:HK_system}. Differentiation along that system gives \(\dot\zeta=-4\sqrt\lambda\,\zeta^{3/2}(1+Q)\) on \(H>0\) and recovers the first equation of \eqref{eq:Q_zeta_ode} where the scalar reduction applies.
+
+To test all local gradient potentials, suppose \(\Ric(h)+\Hess_h \widetilde F+\lambda h=0\) and put \(G=\widetilde F-F\) in a product neighbourhood. Subtraction gives \(\Hess_h G=\tfrac12\mathcal L_Xh\), so \(G_{tt}=0\) and \(\partial_t\partial_iG=H\partial_iG\). Consequently \(\partial_i G=a(t)c_i(f)\), with \(a''(t)c_i(f)=0\). The warp cannot be affine on an interval. If \(a''=0\) there, then \(\dot H=-H^2\) and \(K=-H+\lambda/(2H)\), whence \((1-n)H^2=\lambda/2\). This is impossible for \(n\ge1\); even for formal \(0<n<1\), it forces \(H\) constant, in conflict with \(\dot H=-H^2\). Thus each \(c_i=0\), and \(G=ct+d\). The fibre components now require \(cH=\lambda/2\), forcing \(H\) constant. A constant positive \(H\) forces \(K=\lambda/(2H)\) constant in \eqref{eq:HK_system}, while the same system gives \(\dot K=nH^2+\lambda>0\). The contradiction establishes the fixed-rate local result.
+
+For \(n=4\), let \(J_1=K+2H\) and \(J_2=J_1-\lambda/(2H)\). Equations \eqref{eq:HK_system} give
+\(\dot J_1=2H J_1\) and
+\(\dot J_2=(2H+\lambda/(2H))J_2\).
+On \(J_1=0\), one has \(Q=1/(4\zeta)\) and the stated tangent equation for \(H\). On \(J_2=0\), one has \(Q=0\) and \(\dot H=-2H^2\). In the latter case \(H=1/(2t)\) after fixing the time origin, and \eqref{eq:HK_system} gives \(F=\ln(t/t_\star)+\lambda t^2/2\). The above curvature components verify \(\Ric(h)+\Hess_h\ln(t/t_\star)=0\) directly. The steady and expanding equations at this cone differ by its homothetic vector, with \(\mathcal L_{t\partial_t+(f^i/2)\partial_{f^i}}h=2h\).
+\end{proof}
+
+\begin{remark}[Loop order and similarity regime]\label{rem:caveat_c7_loops}
+The construction is an equation for the leading coefficient in the one-loop metric system at fixed \(\xi\) and large \(r/s\). On a regular compact similarity interval the leading warped curvature has scale \(s^2/r^4\), so \(\alpha'|\mathrm{curvature}|\) has scale \(|\xi/U|\) where the leading curvature is nonzero. This gives a local power-counting estimate for higher curvature powers at fixed \(\xi\) and large \(|U|\). Uniform control at a singular endpoint and estimates for the higher-loop equations require additional analysis.
+\end{remark}
+
+The scalar equation \eqref{eq:Q_zeta_ode} has an irregular singular point at $\zeta=0$. We construct its positive real branch and its Borel sum by independent arguments. The real proof gives the endpoint rate needed for a finite, nonzero power-law prefactor.
+
+\begin{theorem}[Borel summability and global positive similarity profile]\label{thm:borel_kasner}
+Set $m=4-n$. The following statements concern the leading-logarithm system of Theorem~\ref{thm:ricci_soliton_abel}.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Formal solution.} For every real $n$, the origin conditions $W(0)=Q(0)=0$ select unique formal series. In their respective variables they start with
+  \begin{align}
+    \widehat W(\xi)&=-m\xi+8m\xi^2-\frac{4}{3}m(7m+96)\xi^3
+      +2m(5m^2+224m+1536)\xi^4+O(\xi^5),\label{eq:W_formal}\\
+    \widehat Q(\zeta)&=-m\zeta+16m\zeta^2+12m(n-36)\zeta^3+O(\zeta^4).\label{eq:Q_formal}
+  \end{align}
+  At $n=4$ both series vanish identically.
+  \item \emph{Directional Borel summability.} The formal series $\widehat Q$ is Gevrey-$1$. Its order-one Borel transform, with convention $\mathcal B[\zeta^k](p)=p^{k-1}/(k-1)!$, is holomorphic on $\mathbb C\setminus(-\infty,-1/8]$ and of exponential type on each closed sector strictly inside $|\arg p|<\pi$. It is $1$-summable in each direction $-\pi<\theta<\pi$. The directional sums solve \eqref{eq:Q_zeta_ode}, and their continuations give one sectorial germ on each $|\arg\zeta|<\pi-\delta$, $0<\delta<\pi$.
+  \item \emph{Unique positive branch.} For $n>0$ there is a unique real solution on $\zeta>0$ with $Q\to0$ at the origin. It agrees near the origin with the positive-axis Borel sum. Set $b=\sqrt n/2$ and $Q_*=b-1$. For $n\ne4$, $Q$ lies strictly between $0$ and $Q_*$ on the open half-line. For $n=4$, $Q=0$. In either case the quadrature with $\xi/\zeta\to1$ gives a real-analytic increasing bijection $\zeta\mapsto\xi$ of $(0,\infty)$ and a real-analytic $W(\xi)$ on that interval.
+  \item \emph{Far endpoint.} For $n>0$, as $\zeta\to\infty$,
+  \begin{equation}\label{eq:kasner_approach}
+    Q(\zeta)-Q_*=-\frac{b-1}{8b}\,\frac{\log\zeta}{\zeta}
+       +O(\zeta^{-1}).
+  \end{equation}
+  There are finite positive constants $C_n$ and $A_n$ (at fixed $\alpha'U,s$) such that
+  \begin{equation}\label{eq:kasner_law}
+     L=1-W(\xi)\sim C_n\,\xi^{1-b}\quad(\xi\to\infty),
+     \qquad
+     a(t)\sim A_n t^{1/\sqrt n}\quad(t\downarrow0)
+  \end{equation}
+  in proper time measured from the endpoint of the similarity metric. The $n=1$ leading warp is Milne, with scalar curvature $\operatorname{Scal}(h)=-(\lambda/2)\log\zeta+O(\lambda)$ at fixed $\lambda>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $W=\sum_{k\ge1}w_k\xi^k$ and $Q(\zeta(\xi))=\sum_{k\ge1}v_k\xi^k$. Equation~\eqref{eq:WQ_system} gives
+\[
+v_k=k w_k+\sum_{j=1}^{k-1} w_jv_{k-j},\qquad
+(k+1)w_{k+1}=(n-4)\delta_{k0}-8(k+1)v_k-4\sum_{j=1}^{k-1}v_jv_{k-j}.
+\]
+Here $v_0=0$ and empty sums vanish. For the $\zeta$-series the coefficient of order $k$ in \eqref{eq:Q_zeta_ode} contains $-q_k$ and otherwise only lower coefficients. This gives \eqref{eq:W_formal}--\eqref{eq:Q_formal}, including agreement with the first two logarithms of \eqref{eq:leading_logs_alpha2}.
+
+\emph{Borel-plane construction.} Rank-one summability belongs to the general theory of \cite{braaksma1992,costin1998}. Here a direct scalar argument gives the stated domain. Use $x=1/\zeta$, $q_1=n-4$, $q_2=-16(n-4)$, and $Q=q_1/x+q_2/x^2+u(x)$. The exact equation in $x$ is
+\[
+Q_x=\frac{Q}{8(1+Q)}+\frac{4(1+Q)^2-n}{8x(1+Q)}.
+\]
+Expanding in $u$ gives
+\begin{equation}\label{eq:prepared_ode}
+u_x=\frac18 u+\frac{\alpha_1}{x}u+f_0(x)+f_1(x)u+\sum_{k\ge2} f_k(x)u^k,
+\qquad \alpha_1=\frac{12-n}{8},
+\end{equation}
+where $f_0(x)=\frac32(n-36)(n-4)x^{-3}+O(x^{-4})$, $f_1(x)=O(x^{-2})$, and $f_k(x)=c_k+O(x^{-1})$ with $c_k=(-1)^{k-1}/8$ for $k\ge2$. The functions are coefficients of an analytic germ in $(1/x,u)$, since the denominator is $1+q_1/x+q_2/x^2+u$.
+
+Let $B=\mathcal B[u]$, $F_0=\mathcal B[f_0]$, $F_1=\mathcal B[f_1]$ and $F_k=\mathcal B[f_k-c_k]$ for $k\ge2$. Differentiation, multiplication by $x^{-1}$, and products in $x$ correspond respectively to multiplication by $-p$, convolution with $1$, and convolution of Borel transforms. The fixed-point equation is
+\begin{equation}\label{eq:borel_fixed_point}
+ B=\mathcal T[B]=-\frac{F_0+\alpha_1(1*B)+F_1*B+
+                 \sum_{k\ge2}(c_k B^{*k}+F_k*B^{*k})}{p+1/8}.
+\end{equation}
+Cauchy estimates in a fixed smaller polydisc in $(1/x,u)$ bound each Taylor coefficient of $f_k-c_k$ by $C A^\ell \rho^k$ at order $x^{-\ell}$. Consequently the $F_k$ are entire of exponential type, with $|F_k(p)|\le C\rho^k e^{A|p|}$ for $k\ge2$, and $|F_j(p)|\le C|p|^{2-j}e^{A|p|}$ for $j=0,1$.
+
+Fix $0<d<1/8$ and $0<\delta<\pi/2$. On the star-shaped open set
+\[
+D_{d,\delta}=\{|p|<d\}\cup\{p\ne0:|\arg p|<\pi-\delta\},
+\]
+use the space of holomorphic functions with finite norm
+$\|B\|_\nu=\sup_{p\in D_{d,\delta}}(1+|p|^2)e^{-\nu|p|}|B(p)|$.
+It is complete by locally uniform convergence of Cauchy sequences and passage to the bound in the limit. Convolution runs along the segment from $0$ to $p$ and is holomorphic. Its norm satisfies $\|B*C\|_\nu\le M\|B\|_\nu\|C\|_\nu$ for an absolute $M$, since splitting at $r/2$ gives
+\[
+(1+r^2)\int_0^r\frac{ds}{(1+s^2)(1+(r-s)^2)}
+ \le 8\int_0^\infty\frac{ds}{1+s^2}.
+\]
+Moreover $\|1*B\|_\nu\le C\nu^{-1}\|B\|_\nu$ for $\nu\ge1$, by using $(1+r^2)/(1+(r-s)^2)\le2(1+s^2)$ and integrating against $e^{-\nu s}$. The inverse of $p+1/8$ is bounded on $D_{d,\delta}$ by $\max\{(1/8-d)^{-1},\,8/\sin\delta\}$. For large $\nu$ the kernel bounds give $\|F_0\|_\nu=O(\nu^{-2})$, $\|F_1\|_\nu=O(\nu^{-1})$, and $\|F_k\|_\nu\le C\rho^k$. On $\|B\|_\nu\le\nu^{-1}$, the nonlinear series has norm $O(\nu^{-2})$ and Lipschitz constant $O(\nu^{-1})$, by the convolution bound and the telescoping expansion of $B^{*k}-C^{*k}$. Thus $\mathcal T$ maps the ball into itself and is a contraction for sufficiently large $\nu$.
+
+The fixed point is holomorphic at $0$. In \eqref{eq:borel_fixed_point} convolution raises Taylor order at least once, so its Taylor coefficients are fixed successively and coincide with the formal transform. This gives a Gevrey-$1$ bound by Cauchy estimates. Any two choices of $d,\delta$ have a connected intersection containing a disc, so their transforms agree by the identity theorem. Taking $d\uparrow1/8$ and $\delta\downarrow0$ gives the asserted slit domain and exponential estimates on all strict closed subsectors. Singularity on the boundary of this domain requires separate evidence.
+
+For a ray $p=re^{i\theta}$ strictly inside the slit, $\int_{0}^{e^{i\theta}\infty}e^{-xp}B(p)\,dp$ converges whenever $\operatorname{Re}(xe^{i\theta})>\nu$. For sufficiently large $\operatorname{Re}(xe^{i\theta})$ absolute convergence justifies differentiation and the convolution identities. The Laplace integral solves \eqref{eq:prepared_ode} there and Watson's lemma gives the Gevrey-$1$ expansion on strict angular subsectors. Nearby contours agree where $\operatorname{Re}(xe^{i\varphi})>\nu$ for intermediate angles $\varphi$, by Cauchy's theorem and exponential decay on the joining arcs. A closed interval of admissible directions has a common growth bound. Gluing their Laplace integrals on the overlapping sectors gives, for each $\delta$, a common analytic germ on a sufficiently small sector $|\arg\zeta|<\pi-\delta$.
+
+\emph{Real branch.} Write $Q_\zeta=G(\zeta,Q)$ using \eqref{eq:Q_zeta_ode}. On the positive half-line and for $n>0,\ Q>-1$,
+\begin{equation}\label{eq:dF_dQ_neg}
+\partial_QG(\zeta,Q)=-\frac{1+\zeta[4(1+Q)^2+n]}{8\zeta^2(1+Q)^2}<0 .
+\end{equation}
+Near the origin, two real solutions tending to zero have $|Q_j|\le1/2$, and their difference $D$ satisfies $(D^2)'\le-D^2/(9\zeta^2)$. The quantity $e^{-1/(9\zeta)}D^2$ is nonincreasing and tends to zero at the left endpoint, forcing $D=0$. Ordinary uniqueness propagates the equality wherever $Q>-1$.
+
+For existence when $n\ne4$, let $c_\pm=q_1\pm\varepsilon$ with $0<\varepsilon<|q_1|$. In a sufficiently small interval the lines $c_\pm\zeta$ are lower and upper barriers, since $G(\zeta,c\zeta)-c=(q_1-c)/(8\zeta)+O(1)$. Both lie in the open interval between $0$ and $Q_*$. On its boundary $Q=0$ the vector field has the sign of $n-4$, and at $Q=Q_*$ it has the opposite sign by $8\zeta^2 b\,G(\zeta,Q_*)=-Q_*$. Solutions started at $Q=q_1\varepsilon_j$ on a sequence $\varepsilon_j\downarrow0$ remain between the barriers near the origin and in the strip for all later $\zeta$. The strip is bounded away from $Q=-1$. Compact-interval ODE bounds and diagonal Arzel\`a--Ascoli yield a limit solving the equation, with $Q\to0$ at the origin. It is strictly inside the strip by the inward signs. For $n=4$ the zero solution gives existence directly. The positive-axis Laplace integral yields a real solution by complex conjugation and tends to zero, so the independent uniqueness argument identifies it with this branch. Analyticity at positive $\zeta$ follows from the analytic ODE. The quadrature is
+\[
+\log\frac{\xi}{\zeta}=\int_0^\zeta
+     \left(\frac{1}{1+Q(v)}-1\right)\frac{dv}{v}.
+\]
+It converges at the origin because $Q=O(\zeta)$. The derivative $d\log\xi/d\log\zeta$ is positive and bounded above and below on the strip. Thus the inverse exists and is real-analytic on the full positive half-line.
+
+\emph{Endpoint rate and prefactor.} Put $A=1+Q$ and $D=A-b$. The scalar equation has the exact differential identity
+\begin{equation}\label{eq:kasner_log_ode}
+ \frac{d}{d\zeta}\big[\zeta(A^2-b^2)\big]=-\frac{Q}{4\zeta}.
+\end{equation}
+The strip bound gives $A^2-b^2=O((\log\zeta)/\zeta)$ as $\zeta\to\infty$. Since $A+b$ is bounded below by a positive constant, the same estimate holds for $D$. Thus $\int_1^\infty |D(v)|\,dv/v<\infty$. Integrating the identity again, with $Q=b-1+D$, gives $\zeta(A^2-b^2)=-(b-1)\log\zeta/4+O(1)$. Division by $A+b=2b+O((\log\zeta)/\zeta)$ proves \eqref{eq:kasner_approach}. For $\eta=\log\zeta$ the quadrature gives
+\[
+ \frac{d}{d\eta}\left(\log\xi-\frac{\eta}{b}\right)=\frac1A-\frac1b=O(D).
+\]
+The expression in parentheses therefore has a finite real limit, which yields a finite, strictly positive $C_n$ in \eqref{eq:kasner_law}. At fixed $U>0$, $\xi=\alpha'Us^2/r^4$ gives $dt/dr=\sqrt{L}\,r/s\sim c\,r^{2b-1}$ with $c>0$. Integrating from $r=0$ yields the stated proper-time law. For $n=1$ the scalar curvature in \eqref{eq:HK_system} is $2(\dot H+H^2)=-4\lambda\zeta D$ because $b=1/2$. Equation~\eqref{eq:kasner_approach} yields the logarithmic divergence. These endpoint limits characterize the similarity metric. Remark~\ref{rem:caveat_c7_loops} gives the fixed-$\xi$ regime of the original expansion.
+\end{proof}
+
+Numerical integration gives $C_1\approx1.02922$, $C_2\approx1.25844$, and $C_3\approx1.17530$ (Script~05).
+
+The homogeneous term of \eqref{eq:prepared_ode} gives the scale $x^{\alpha_1} e^{x/8}$. The candidate factorial shifts are $\alpha_1$ for the $\zeta$-series of $Q$ and $\alpha_1-1$ for the $\xi$-series of $W$, the latter corresponding to the extra power from the quadrature. These exponents alone do not determine a singular coefficient. Table~\ref{tab:borel_verification} records finite-order diagnostics, including the cases $\alpha_1=0,-1$. The conformal map uses $8p=4u/(1-u)^2$. The comparison evaluates the conformal Borel approximation and an independent Radau evolution at $\zeta=0.025$.
+
+\begin{table}[htbp]
+\centering
+\caption{Series, Pad\'e, and integration diagnostics from Script~03. The shift columns compare the homogeneous-mode candidate with a finite-order Richardson estimate. The amplitude fit uses the $W$ coefficients at order 140. The pole is the leading real negative pole of the $[14/14]$ approximant and $N_+$ counts its positive real poles. Values in this table are numerical.}\label{tab:borel_verification}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$n$ & $Q$ shift & $W$ shift & Amplitude fit & Pole & $N_+$ & $|Q_{\rm Borel}-Q_{\rm ODE}|$ \\
+\midrule
+$1$  & $1.375/1.374961$ & $0.375/0.374965$ & $+0.488777$ & $-0.12929$ & $0$ & $3.61\times10^{-16}$ \\
+$2$  & $1.250/1.249972$ & $0.250/0.249977$ & $+0.306179$ & $-0.12866$ & $0$ & $2.50\times10^{-16}$ \\
+$3$  & $1.125/1.124985$ & $0.125/0.124989$ & $+0.140376$ & $-0.12768$ & $0$ & $9.96\times10^{-16}$ \\
+$5$  & $0.875/0.875018$ & $-0.125/{-0.124989}$ & $-0.107337$ & $-0.12474$ & $0$ & $7.98\times10^{-16}$ \\
+$12$ & $0.000/0.000243$ & $-1.000/{-0.999911}$ & $+0.149857$ & $-0.12506$ & $0$ & $2.50\times10^{-16}$ \\
+$20$ & $-1.000/{-0.999177}$ & $-2.000/{-1.999826}$ & $-0.472685$ & $-0.12689$ & $0$ & $4.77\times10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Negative real profiles, a Borel obstruction, and the de Sitter saddle]\label{prop:negative_U_dS}
+For $U<0$ and $n>0$ the following hold in the leading similarity system.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item On a negative interval ending at zero, there is a one-parameter family of real solutions with the same formal expansion $\widehat Q$. For distinct members the difference satisfies, with a real $C\ne0$,
+  \begin{equation}\label{eq:negative_flat_difference}
+  Q_1(\zeta)-Q_2(\zeta)=C\,|\zeta|^{-\alpha_1}e^{-1/(8|\zeta|)}
+       \bigl(1+O(|\zeta|)\bigr).
+  \end{equation}
+  \item For $0<n<4$, the Borel transform of $\widehat Q$ has a singularity at $p=-1/8$, and ordinary Borel summation directly along the negative axis fails. At $n=4$, $\widehat Q=0$ is summable in every direction. For $n>4$ the result on differences in (1) does not decide whether the formal series is singular on that axis.
+  \item System \eqref{eq:WQ_system} has the exact solution
+  \begin{equation}\label{eq:dS_saddle}
+    W(\xi)=1+n\xi,\qquad Q(\xi)=-1\qquad(\xi<0).
+  \end{equation}
+  Its metric is a flat-slicing de Sitter patch, shrinking when time is oriented toward decreasing $r$. In the autonomous system in $\log|\xi|$ the solution is a hyperbolic saddle, with eigenvalues
+  \begin{equation}\label{eq:dS_eigenvalues}
+    \mu_\pm=\frac{n\pm\sqrt{n^2+32n}}{16}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1) use $z=1/|\zeta|=-x>0$. The differential equation becomes
+\[
+Q_z=g(z,Q)=-\frac{Q}{8(1+Q)}+
+         \frac{4(1+Q)^2-n}{8z(1+Q)} .
+\]
+For $z\ge Z$ sufficiently large, the vector field points inward at $Q=\pm1/4$, and $\partial_Q g\le-\kappa<0$ throughout that strip. Every initial value in its interior at $Z$ defines a global forward solution. Comparing with $Q=0$ by variation of constants gives $Q=O(z^{-1})$. For each polynomial truncation $P_N(z)=\sum_{k=1}^N q_k(-z)^{-k}$, the residual $P_N'-g(z,P_N)$ is $O(z^{-N-1})$. For sufficiently large $z$ both profiles are inside the strip. The analogous comparison gives $Q-P_N=O(z^{-N-1})$, since convolution of a power-decaying forcing against $e^{-\kappa(z-v)}$ has the same power order. For two actual profiles the mean $\partial_Qg$ on the interval joining them is $-1/8+\alpha_1/z+O(z^{-2})$ using their first coefficient. Integrating the exact difference equation proves \eqref{eq:negative_flat_difference}. Uniqueness for an initial value makes $C$ nonzero for distinct profiles.
+
+For (2), let $\widehat Q(-v)=\sum_{k\ge1}r_k v^k$. Equation~\eqref{eq:Q_zeta_ode} gives
+\begin{equation}\label{eq:negative_coefficients}
+ r_1=4-n,\qquad
+ r_{k+1}=8(k+1)r_k+4(k+1)\sum_{i=1}^{k-1}r_i r_{k-i}.
+\end{equation}
+The convolution term follows by symmetrizing the coefficients of $\widehat Q(-v)\frac{d}{dv}\widehat Q(-v)$. For $0<n<4$ all $r_k$ are positive and $r_k\ge(4-n)8^{k-1}k!$. Hence the Borel Taylor series has radius at most $1/8$. The slit-plane construction in Theorem~\ref{thm:borel_kasner} gives radius at least $1/8$ and continuation through every point of the circle except $-1/8$. Analytic continuation through that remaining point would give a larger disc, a contradiction. The proof establishes divergence and the singular point for this range without assuming an exact factorial equivalent or a nonzero amplitude fit. For $n=4$ the same recurrence gives $r_k=0$ for every $k$, although (1) still gives distinct real solutions beyond all powers.
+
+For (3), substitute \eqref{eq:dS_saddle} in \eqref{eq:WQ_system}. Here $L=-n\xi$ and $dt/dr=\sqrt{n\alpha'|U|}/r$, so $a(t)=a_0\exp(t/\sqrt{n\alpha'|U|})$ for time increasing with $r$. The change to \eqref{eq:Q_zeta_ode} degenerates on this solution because $\zeta=-1/n$ is constant. In $v=(W-1)/\xi$ and $q=1+Q$ the original system is
+\[
+\frac{dv}{d\log|\xi|}=-qv,\qquad
+\frac{dq}{d\log|\xi|}=\frac{n-4q^2+(q-1)v}{8}.
+\]
+Its Jacobian at $(v,q)=(n,0)$ is $\left(\begin{smallmatrix}0&-n\\-1/8&n/8\end{smallmatrix}\right)$ and has characteristic polynomial $\mu^2-(n/8)\mu-n/8$. This proves \eqref{eq:dS_eigenvalues} and the existence of a local stable manifold.
+\end{proof}
+
+Numerical trajectories from opposite sides of the de Sitter stable curve illustrate departure toward the small-$v$ regime or toward large negative $q$ for $n=1,2,3$ (Script~05). These computations sample the phase portrait at finite integration times. Global matching of either fate to specified boundary data for the dressed target is a separate problem.
+
+\section{Discussion and reproducibility}\label{sec:discussion}
+
+\subsection{Verification and build}\label{subsec:verification}
+
+The accompanying package contains the editable source, bibliography, verification code, fresh machine-readable receipts, and clean-build instructions. The scripts check selected symbolic identities and run numerical diagnostics for the calculations summarized in Table~\ref{tab:verification_suites}. The function-space, domain, inverse, and continuation arguments appear in the analytical proofs. Finite computations use the parameters and cutoffs recorded in their receipts.
+
+\begin{table}[htbp]
+\centering
+\caption{Scope of the reproducibility checks.}\label{tab:verification_suites}
+\normalsize
+\begin{tabular}{@{}p{.265\linewidth}p{.68\linewidth}@{}}
+\toprule
+Calculation & Selected executable checks \\
+\midrule
+Kinetic and perturbative algebra & Anomaly-deformed determinant, linear weight equations, Milne pullback, heat primaries, finite-level coefficient formulas, shell counting, Weyl ordering, and the cubic tensor expression. \\
+Finite-radius models & Radial separation, Whittaker and digamma identities, and coefficients in the large-frequency Jacobi calculation. \\
+One-loop geometry & Gauge-dressing residuals, Abel substitution, proper-time soliton identities and the exact cone. \\
+Similarity ODE & Formal recursions, prepared rank-one equation, real estimates and saddle linearization. Finite-order Pad\'e, large-order ratios and numerical integrations are diagnostics. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Remaining analytic questions}\label{subsec:open_problems}
+
+Beyond cubic order the vacuum pairing involves quadratic contributions from the first curvature correction. The local frame tail in Proposition~\ref{prop:weyl_eikonal_norm4} fails the oscillator implementability condition on the reference representation. A fourth-order construction must specify the physical completion and address the two-loop curvature-squared term. The mixed cutoff-subtracted state likewise raises a separate pairing question.
+
+The negative-similarity equation has a real flat parameter at the small-variable end. A condition from the full finite-radius problem would be needed to select it. The de Sitter saddle describes the local phase portrait, while global selection and the large-order behavior for $n>4$ remain open. The fixed-$\xi$ derivation also leaves open an estimate uniform into the similarity endpoint and an all-loop construction.
+
+\subsection{Conclusion}\label{subsec:conclusion}
+
+In the spherical target, the positive-norm representation and the critical representation give different local equations for the same Einstein potential. The critical representation yields a positive free relative cohomology and a useful null asymptotic problem. At the retained curvature orders the calculation gives local vertices, formal states and pair amplitudes, with a distinct cutoff prescription at mixed order. Finite-radius Whittaker reflection and the Jacobi scattering asymptotic refer to explicitly specified undressed problems.
+
+The gauge-selected one-loop equations have an explicit second-order dressing and a closed leading-logarithm similarity reduction. For positive similarity variable the invariant strip controls the entire real branch and an integrable error gives the Kasner prefactor. The same branch is represented near the origin by a sectorial Borel sum. Its non-gradient character holds at the fixed expanding rate, and the exact $n=4$ cone distinguishes that statement from the existence of a steady gradient description. On the negative branch the real flat freedom and the proved range of Borel non-summability follow from different arguments.
+
+% ============================================================================
+% DECLARATIONS
+% ============================================================================
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+
+\noindent\textbf{Author and affiliation.} Jeremy Rodgers, Independent Researcher (\href{https://everythingequation.com}{everythingequation.com}).
+
+\smallskip
+\noindent\textbf{Funding.} No external funding.
+
+\smallskip
+\noindent\textbf{Availability.} The editable LaTeX, bibliography, verification scripts, machine-readable receipts, and build instructions accompany this manuscript.
+
+\smallskip
+\noindent\textbf{Preparation and verification.} Generative AI assisted mathematical verification, manuscript preparation, and verification-code development. The mathematical evidence consists of the displayed arguments and the documented executions. Independent external peer review and proof-assistant certification are not claimed.
+
+% ============================================================================
+% APPENDIX A: ASSUMPTION, CAVEAT, AND THEOREM-STATUS REGISTER
+% ============================================================================
+\appendix
+\section{Assumptions and theorem-status register}\label{app:register}
+
+The status in Table~\ref{tab:theorem_register} identifies the main proof and the domain of the corresponding result. The one-loop qualifier applies to the target Weyl and RG equations. Formal mode identities act coefficientwise on the indicated test spaces.
+
+For reference, the standing assumptions used across sections are as follows.
+
+\begin{enumerate}[label=(C\arabic*),leftmargin=2.8em,itemsep=2pt]
+  \item The free oscillator space is indefinite before the relative BRST quotient. The free positive pairing is defined on this quotient.
+  \item Local vertex and curvature-state identities are formal mode statements. Finite oscillator tests check selected coefficients.
+  \item Mixed-order sums converge coefficientwise in the vacuum construction with a fixed subtraction. Positivity of the mixed pairing remains open.
+  \item Cubic-order pairing transport is formal. The quadratic curvature correction has an ultraviolet tail in the reference Fock majorant whose squared contribution first enters at fourth order.
+  \item The Whittaker connection uses the undressed level-zero metric, with the radial branch data stated in Section~\ref{sec:finite_R}.
+  \item The bounce uses the specific analytic Jacobi problem of Proposition~\ref{prop:bounce_production}. The dressing is singular at its controlling complex-time point. Full-field evolution requires separate data.
+  \item Section~\ref{sec:rg_soliton} concerns the gauge-selected one-loop equations and their fixed-$\xi$ leading limit. Similarity endpoint statements concern the limiting geometry.
+\end{enumerate}
+
+\begingroup
+\normalsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\caption{Scope of the 22 numbered results.}\label{tab:theorem_register}\\
+\toprule
+Result & Proof basis & Domain and status \\
+\midrule
+\endfirsthead
+\toprule
+Result & Proof basis & Domain and status \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\itshape Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Prop.~\ref{prop:anom_deform} & Legendre transform and anomaly-compensating improvement. & Regular gravitational block. The central term uses the specified ordering and representation. \\
+Thm.~\ref{thm:schemeP_nogo} & Explicit local elliptic weight defect and finite-level block identity. & Positive-norm calibration on $R^2>c$. The weight obstruction is independent of any convergence claim for conformal blocks. \\
+Thm.~\ref{thm:vertex1} & Wick calculation and linearized curvature identity. & First-order metric and potential deformations of a flat linear-dilaton target. \\
+Thm.~\ref{thm:schemeC_marginality} & Point transformation and covariant weight calculation. & Gravitational kinetic block through all real $R$. Full fibre and one-loop linear potential equation on the regular patch. The metric equation has a radial residual. \\
+Thm.~\ref{thm:brst_noghost} & Critical relative quartet contraction and null readouts. & Positive pairing of the free cohomology at real on-shell momenta. \\
+Thm.~\ref{thm:null_potential} & Commuting null-mode expansion and light-front phase. & Exact algebraic flat-null similarity on the bounded-occupation completion. Unitary phase on the light-front quotient with $u_0\ne0$. \\
+Thm.~\ref{thm:milne_inner} & First-order pullback and calibration boost. & Free potential-off expansion and formal pairing transport. \\
+Thm.~\ref{thm:moller_heat} & Nonresonant mode inversion and heat equation. & Formal closure and mixed coefficients in the null expansion. Finite-time unitary oscillator evolution for real quadratic heat data. \\
+Prop.~\ref{prop:milne_mixing} & Bessel connection in Milne coordinates. & Exponentiated zero-mode model at $b_\pm>0$, comparing specified branches. \\
+Thm.~\ref{thm:cov_vertex_state2} & Polynomial gauge completion, Weyl Laplacian, zero-mode inversion and relative BRST filtration. & Formal vacuum correction and excited relative jets. Operator and state formulas use a fixed ordering. \\
+Prop.~\ref{prop:tidal_invariant} & Jacobi Gaussian comparison and local mode-power counting. & Quadratic curvature order. Extracted Laurent coefficient in the stated class of local deformations. \\
+Thm.~\ref{thm:cutoff_shift} & Mode cutoff shift and local tachyon equation. & Spherical quadratic curvature vertex, total-level cutoff and parity-averaged shell prescription. \\
+Thm.~\ref{thm:mix_state_digamma} & Shifted polynomial resolvent and harmonic sums. & Coefficientwise vacuum construction with the stated null and calibration momenta. The explicit digamma term uses $n=1$. The mixed pairing is open. \\
+Thm.~\ref{thm:einstein3} & Curvature and dilaton jets, Ricci identity and chosen dressing. & Third curvature order in the one-loop gauge-selected expansion. \\
+Thm.~\ref{thm:cubic_pair_amp} & Weyl-ordered source, terminating resolvent and Ricci derivatives. & Exact first-order polynomial pair response and formal linearized adiabatic series. \\
+Prop.~\ref{prop:weyl_eikonal_norm4} & Weyl eikonal identity and pair-sector mode sum. & Formal vacuum pairing through cubic order at $\mu=0$. The reference-frame divergence constrains a proposed continuum implementation. \\
+Thm.~\ref{thm:whittaker} & Weighted radial operator and Whittaker connection. & Undressed level zero with specified separation and radial branches. \\
+Prop.~\ref{prop:bounce_production} & Continued Jacobi equation and large-frequency scattering estimate. & $n=1$ undressed continuation with specified in/out sectors. Dressing is singular at the controlling complex point. \\
+Thm.~\ref{thm:dress_alpha2} & Triangular one-loop quadratures and symbolic residuals. & Fixed-$U,r$ formal dressing through $\alpha'^2$ with gauge and radial data fixed. \\
+Thm.~\ref{thm:ricci_soliton_abel} & Similarity equations, proper-time tensor components and Hessian obstruction. & Fixed-$\xi$ one-loop limit. Non-gradient at the stated positive rate, including the exact cone. \\
+Thm.~\ref{thm:borel_kasner} & Borel convolution contraction, independent real strip, integrated endpoint estimate. & $n>0$. Sectorial summation and real continuation on the positive half-line, with the exact branch at $n=4$. \\
+Prop.~\ref{prop:negative_U_dS} & Real flat family, coefficient lower bound and saddle linearization. & Negative direction. Proved Borel singularity for $0<n<4$. Finite-trajectory evidence for the global phase portrait is numerical. \\
+\end{longtable}
+\endgroup
+
+\bibliographystyle{plainnat}
+\bibliography{references_verified}
+
+\end{document}

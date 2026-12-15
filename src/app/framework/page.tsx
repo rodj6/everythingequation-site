@@ -133,6 +133,7 @@ export default async function FrameworkPage() {
           instantiates that architecture within Randall–Sundrum gravity.
         </p>
         <p className="mt-4 leading-relaxed text-mute">Five constructive papers carry those questions into explicit quantum sources, bounded phase-sensitive readers, feedback policies, retained-record certification and exact finite readout design. The foundation and its constructive development are presented together, with complete technical articles and connected reading paths.</p>
+        <p className="mt-5"><Link className="text-glow hover:underline" href="/arithmetic#shadows">Explore the same reconstruction questions in arithmetic →</Link></p>
         <div className="mt-6 flex flex-wrap gap-3"><Link href="/source-readout" className="rounded-lg bg-[hsl(var(--accent))] px-5 py-2.5 text-sm font-semibold text-ink">Read Source–Readout Theory →</Link><Link href="/source-readout/origins" className="rounded-lg border border-edge px-5 py-2.5 text-sm font-medium text-glow">From the Everything Equation →</Link></div>
       </section>
 <PaperIntegrationFeature compact ids={["block-universe", "whole-field", "temporal-passage"]}/>

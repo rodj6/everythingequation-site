@@ -1,0 +1,24 @@
+# Publication evidence for The Arithmetic Behind the Shadows
+
+On 15 December 2026 each supplied version DOI resolved to its corresponding public Zenodo record with HTTP 200. Initial resolver requests timed out. The full retry returned all three landing pages. Each [record in the local evidence file](arithmetic-publications.json) gives the Zenodo API and DataCite API links, deposit filename, byte count, registered DOI and parent DOI, MD5 and local SHA-256.
+
+Both services agreed on the titles, author Jeremy Rodgers, issue date 15 December 2026, parent and version-specific DOIs and CC BY 4.0 licence. Each deposit had one PDF and no supplementary manuscript source. Neither service assigned an extra version label. The publication DOI identifies the precise version. The local copies under public/publications/research-editions were byte-identical to the three supplied PDFs. All matched their respective Zenodo MD5 and size. The three titles and abstract passages were checked against rendered first pages. The deposited titles supply punctuation and title case. Paper II includes the reconstruction attribution as a separate italic line on the first page. The web citation uses the full title recorded by Zenodo and DataCite.
+
+| Web edition | Pages | Deposit | Version DOI | All versions |
+|---|---:|---|---|---|
+| /research/sequence-fields | 102 | [Zenodo](https://zenodo.org/records/25220335) | [10.5281/zenodo.25220335](https://doi.org/10.5281/zenodo.25220335) | [10.5281/zenodo.25220334](https://doi.org/10.5281/zenodo.25220334) |
+| /research/measured-subspaces | 163 | [Zenodo](https://zenodo.org/records/25220760) | [10.5281/zenodo.25220760](https://doi.org/10.5281/zenodo.25220760) | [10.5281/zenodo.25220759](https://doi.org/10.5281/zenodo.25220759) |
+| /research/fixed-prime | 58 | [Zenodo](https://zenodo.org/records/25228539) | [10.5281/zenodo.25228539](https://doi.org/10.5281/zenodo.25228539) | [10.5281/zenodo.25228538](https://doi.org/10.5281/zenodo.25228538) |
+
+The three all-versions DOI links also returned HTTP 200 and resolved to the corresponding published versions on the verification date. A future deposit could change those destinations. Cite the version DOI when referring to a numbered result.
+
+## Reading and attribution notes
+
+- Paper I, page 4, separates the degree calculation from hypotheses used in the arithmetic applications. Pages 36 and 39 give Theorems 10.1 and 11.1. Corollary H.4 on pages 95 and 96 compares lifts, without selecting a canonical lift. For the split elliptic curve of Appendix H.7 and H.8 the one-third error bound in Proposition H.6 is strict and assumes separation. The research contributions are described on page 100.
+- Paper II, page 4, separates existence with a join identity from the two universal statements of Theorem 1.1. Section 1.7 on page 8 assigns the original construction and proofs to Levent Alpöge, Anonymous and Claude (Anthropic), and the mathematical reconstruction and additional intermediate arguments to Jeremy Rodgers. Page 163 identifies help from OpenAI’s Codex. The attribution is also present in the citation record and the reader.
+- Paper III, pages 5 and 22, supplies the fixed-prime and sharp entropy formulas for the Atlas. A prescribed prime requires uniformity over formats and depths at every fixed positive gap. Theorem 6.1 asserts existence with prescribed margins, and sharp coefficients in the specified universal class. Section 7 on page 35 gives the common input. Theorems 10.4, 12.2 and 12.4 on pages 45, 52 and 54 address attainment, ordered comparison including endpoints, and depth. Example 11.6 on page 51 and Section 13 on page 57 distinguish the measurements. Section 14 and the contribution statement appear on page 57.
+- These are preprints. Publication, transcription and metadata checks cannot certify the mathematical arguments or their independent review. The reading editions add editorial introductions, chapter navigation and searchable transcripts. Where symbolic extraction is ambiguous, use the deposited typesetting.
+
+## Offline repeat checks
+
+Use Node 24 from the site root. Run `node research-audit/arithmetic-metadata.mjs --catalog-only` to compare the records with the frozen bibliographic evidence, hash the PDFs, check registry and Atlas identities and render the four Atlas equations and twelve abstract expressions with KaTeX. After conversion run `node research-audit/arithmetic-metadata.mjs --source` to check chapter anchors and vector symbols and scan for unsafe targets and private paths. After a current production build run `node research-audit/arithmetic-metadata.mjs` to include the metadata, canonical and social URLs, full citations, structured article records and graph exports. A successful full run writes arithmetic-metadata.json. The offline checks do not contact either service. A revised manuscript needs fresh registry and deposit verification before updating the evidence.

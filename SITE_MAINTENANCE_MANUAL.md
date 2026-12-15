@@ -1,5 +1,7 @@
 # Site Maintenance Manual: Shadow Theory Website
 
+**Start with [START_HERE_AI.md](START_HERE_AI.md) and the [research manual](RESEARCH_INTEGRATION_MANUAL.md).** These instructions supersede older publication and release steps below. Preserve versions, update the mathematical index with `npm run research:update` and complete the [release checks](RESEARCH_VERIFICATION_CHECKLIST.md). A production build cannot certify mathematical coverage. Transfer, commits, pushes and deployment are for the site owner unless expressly requested.
+
 This manual explains how the redesigned site works and how to update it. It is
 written so that you (or any AI you hand it to) can make correct changes months
 from now without remembering the internals.

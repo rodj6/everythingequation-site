@@ -1,0 +1,1236 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array}
+\usepackage{mathtools,amssymb}
+\usepackage[hmargin=1.12in,vmargin=1.04in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\usepackage{tikz}
+\definecolor{rec}{RGB}{12,78,118}
+\definecolor{pathc}{RGB}{178,75,17}
+\numberwithin{equation}{section}
+\newcommand{\signs}[1]{\sidesigns#1}
+\newcommand{\sidesigns}[4]{{#1}\mkern1mu{#2}\mkern1mu{#3}\mkern1mu{#4}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pa}{\mathrm{path}}
+\newcommand{\reco}{\mathrm{rec}}
+\newcommand{\TV}{d_{\rm TV}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spn}{span}
+\hypersetup{pdftitle={Bohmian paths and position records at different times},
+pdfauthor={Jeremy Rodgers},pdfsubject={Multi-time sign correlations and local measurement models},
+pdfkeywords={Bohmian mechanics, quantum measurements, GHZ states, position correlations, Bell inequalities}}
+\title[Paths and position records]{Bohmian paths and position records\\ at different times}
+\author{Jeremy Rodgers}
+\dedicatory{\normalfont\small Independent Researcher\\
+\footnotesize\href{https://everythingequation.com}{everythingequation.com}\enspace$\cdot$\enspace
+\href{https://doi.org/10.5281/zenodo.25142677}{DOI 10.5281/zenodo.25142677}}
+\date{}
+\keywords{Bohmian mechanics, position measurements, GHZ states, multi-time correlations, quantum equilibrium, Bell inequalities}
+\begin{document}
+\begin{abstract}
+Consider one particle in each of several symmetric one-dimensional
+Dirichlet traps, in a superposition of the product of all ground
+states and the product of all first excited states. We compare the
+sides occupied by undisturbed Bohmian particles at different times
+with the results of local position measurements. At most one
+particle ever changes sides in the undisturbed system. Conditional
+on a change, the probability that it occurs in a given trap is its share
+of the total energy gap. This yields the full sign process, a closed
+formula for the simulated curve in Helling's three-box experiment,
+and a sharp supremum for the total variation distance between paths and
+records. For the box we construct smooth finite-duration local couplings
+that reproduce the record probabilities exactly on the two-mode input
+space. In a second, two-particle example, we give one classical sign
+model for all pairs of times and determine the smallest spectral cutoff
+that restores the four-event contradiction for equal-visibility
+Pauli quadratures.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Suppose three particles move in separate boxes. At time zero we ask
+which half of the first box contains its particle. At a later time we
+ask the same question of the other two. Is the product of the three
+answers distributed as it would be if we followed all three particles
+without intervening?
+
+Helling \cite[Fig.~5]{helling} compared a quantum correlation with a
+numerical average over a thousand undisturbed Bohmian trajectories.
+The two curves separate visibly. Section~4 of that paper asks for a
+calculation of the quantum curve within the dynamics of a system and
+its apparatus. We give analytic expressions for both curves and a
+finite-time apparatus construction. The difference between the two
+experiments survives even when one uses the same guidance law and
+quantum equilibrium throughout.
+
+In Helling's box of length $\pi$, let $\Delta=3/(2m)$ be the gap
+between the first two energy levels, with $\hbar=1$. Write $c=8/(3\pi)$
+and let $s$ be the delay. For the state in \eqref{eq:state} with three
+identical boxes and equal amplitudes, the expectations are
+\begin{equation}\label{eq:two}
+ C_{\pa}(0,s,s)=-\frac{c^3}{3}\bigl(1+2\cos(3\Delta s)\bigr),
+ \qquad C_{\reco}(0,s,s)=-c^3\cos(2\Delta s).
+\end{equation}
+At $\Delta s=\pi/2$ the two values are $-0.204$ and $+0.612$ to
+three decimals. The corresponding distributions differ in total
+variation by about $0.408$. Figure~\ref{fig:two} plots the formulas.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=9.6cm,y=2.55cm,font=\small]
+\draw[gray!55] (0,-.72)--(0,.72);
+\foreach \yy in {-.6,-.3,0,.3,.6}{
+ \draw[gray!23] (0,\yy)--(1,\yy);
+ \node[left] at (0,\yy) {\pgfmathprintnumber{\yy}};}
+\foreach \xx/\lb in {0/0,0.25/{\pi/8},0.5/{\pi/4},0.75/{3\pi/8},1/{\pi/2}}{
+ \draw[gray!55] (\xx,-.69)--(\xx,-.72) node[below,black] {$\lb$};}
+\draw[rec,very thick] plot[domain=0:1,samples=110] (\x,{-0.611584653*cos(180*\x)});
+\draw[pathc,very thick,dashed] plot[domain=0:1,samples=110] (\x,{-0.611584653*(1+2*cos(270*\x))/3});
+\node[rec,anchor=west] at (.035,.51) {Detector records};
+\draw[rec,thick] (.05,.39)--(.17,.39);
+\node[pathc,anchor=west] at (.035,.21) {Undisturbed paths};
+\draw[pathc,thick,dashed] (.05,.09)--(.17,.09);
+\node at (.5,-1.03) {Delay in phase units $\Delta s$};
+\end{tikzpicture}
+\caption{Three-box sign correlations for the schedule $(0,s,s)$.
+Both curves are analytic. The horizontal coordinate removes the
+dependence on the choice of mass.}\label{fig:two}
+\end{figure}
+
+The mechanism behind the first curve is particularly simple. In
+identical boxes only the particle initially closest to its midpoint
+can change sides. For different traps a transformed distance plays
+the same role. Its distribution under the interference term in the
+density gives the probability of each possible crossing. We obtain
+the entire history of signs in law, including repeated samples on
+one path (Section~\ref{sec:law}). The largest possible discrepancy
+over all schedules depends on the arithmetic of the energy gaps
+(Section~\ref{sec:sharp}).
+
+The second curve is the mean product of final pointer signs.
+Section~\ref{sec:pointer} first derives an approximation bound and
+then removes the error on the two-mode input space by two small
+calibration pulses. This exact statement concerns outcome statistics.
+The detector need not return the undisturbed position on each run
+or implement a prescribed state update. Sections~\ref{sec:fr}
+and~\ref{sec:sector} test the importance of the encoding in the
+two-particle example of \cite[Appendix]{helling}. Appendix~\ref{sec:audit}
+collects the comparisons with the source and its formalization.
+
+\subsection*{Related work}
+Correggi and Morchio \cite{cm} studied different-time correlations
+of compatible observables. Kiukas and Werner \cite{kw} used position
+tests at two times for Bell violations. The distinction between an
+unmeasured path and the result of a position experiment is established
+in the Bohmian literature \cite{dgz,comment}. In particular,
+Bostr\"om \cite{bostrom} gives an apparatus analysis for a stationary
+two-particle example. We use the separable first integrals of Cesa,
+Martin and Struyve \cite[Eqs.~(7)--(11), (44)]{cms}. Our calculation
+uses their ordering together with a probability law for the minimum
+to identify the crossing particle and its switching times.
+The Google DeepMind formalization \cite{deep} already gives a
+Mermin obstruction, a projected-state calculation and five corrections
+for \cite{helling}. In particular, Note~5 gives the exact condition
+$q^2>6/7$ for violation of the two-box union bound, where $q$ is
+the local visibility, and constructs a classical joint law at
+$q=8/(3\pi)$. Proposition~\ref{prop:quad} supplies an explicit
+joint law throughout the complementary range $q^2\le6/7$.
+A contradiction for a common assignment of signs
+leaves open both the law of a particular flow and the dynamics needed
+to generate a record. These are the two questions we address first.
+\section{The sign process of the undisturbed system}\label{sec:law}
+
+Let $n\ge2$. On $(-b_i,b_i)$ take the Dirichlet Hamiltonian
+$H_i=-\partial_i^2/(2m_i)+V_i$, with $m_i,b_i>0$ and smooth real even
+potential on the closed interval. Let $g_i$ be its positive normalized
+ground state, $e_i$ its normalized first excited state, real and
+positive on $(0,b_i)$. They are even and odd respectively by
+one-dimensional oscillation theory. Write $\Delta_i>0$ for the energy
+gap and set
+\[
+ \Omega=\sum_i\Delta_i,\qquad w_i=\Delta_i/\Omega,\qquad
+ c_i=\int g_i|e_i|\dd x,\qquad A=2ab\prod_i c_i .
+\]
+Here $a,b>0$, $a^2+b^2=1$. We omit a global phase from the solution
+of the uncoupled Schr\"odinger equation and write
+\begin{equation}\label{eq:state}
+ \Psi_t=aG-b e^{-\ii\Omega t}E,\qquad
+ G(x)=\prod_i g_i(x_i),\quad E(x)=\prod_i e_i(x_i).
+\end{equation}
+The balanced case is a spatial Greenberger--Horne--Zeilinger (GHZ)
+state. A different initial relative phase amounts to shifting the
+time origin. Use quantum equilibrium $Q(0)\sim|\Psi_0|^2\dd x$ and
+evolve by
+\begin{equation}\label{eq:guidance}
+ \dot Q_i(t)=\frac{1}{m_i}\operatorname{Im}
+ \frac{\partial_i\Psi_t}{\Psi_t}(Q(t)).
+\end{equation}
+Put $S_i(t)=\sgn Q_i(t)$. We may set $\sgn 0=0$ on a crossing.
+At any fixed time that event is null.
+
+\begin{theorem}[Law of all sign histories]\label{thm:law}
+Almost every configuration has a global trajectory of period
+$2\pi/\Omega$ (possibly with a smaller period). Its signs have the
+following law.
+\begin{enumerate}
+\item With probability $1-A$ take $n$ independent fair signs and
+keep each constant.
+\item With probability $A$ draw an index $J$ with
+$\Prob(J=i)=w_i$. Independently draw $\xi$ uniformly on $[-1,1]$
+and independent fair signs $\eps_j$ for $j\ne J$. Set
+\begin{equation}\label{eq:draw}
+ S_j(t)=\eps_j\quad(j\ne J),\qquad
+ S_J(t)=\Big(\prod_{j\ne J}\eps_j\Big)\sgn(\xi-\cos\Omega t).
+\end{equation}
+\end{enumerate}
+In particular, in the second case the same particle crosses twice
+per period. For all $s,t$,
+\[
+ \Prob\{S_i(s)\ne S_i(t)\}
+   =\tfrac12 A w_i|\cos\Omega t-\cos\Omega s|.
+\]
+\end{theorem}
+
+The random choices in this description represent the law induced
+by the initial configuration. They add no noise to the motion.
+We first record a version of the standard current argument
+\cite{teufel} that also applies to the detectors below.
+
+\begin{lemma}[Equivariance on a bounded rectangle]\label{lem:flow}
+Let a normalized wave be smooth on the closed rectangle over every
+compact time interval, vanish on its walls and obey the continuity
+equation with density $\rho=|\Psi|^2$ and currents
+$j_i=\operatorname{Im}(\overline\Psi\,\partial_i\Psi)/m_i$.
+Then \eqref{eq:guidance} has a unique global solution for almost
+every initial condition in equilibrium, with density $\rho_t$ at
+each time.
+\end{lemma}
+\begin{proof}
+Off the nodes the velocity $v=j/\rho$ is smooth. Until exit from
+this open set, the Jacobian identity
+$\rho_t(Q(t))\det DQ(t)=\rho_0(Q(0))$ follows by differentiation,
+where the derivative is in the initial position. Uniqueness gives
+injectivity, so the density of surviving paths is bounded by $\rho_t$.
+On a bounded forward time interval the expected total variation
+of $\log\rho_t(Q(t))$ up to exit is at most
+\[
+ \int\!\!\int_{\rho>0}\left(|\partial_t\rho|+
+    \sum_i\frac{|j_i\partial_i\rho|}{\rho}\right)\dd x\dd t
+ \ \le\ \int\!\!\int\left(|\partial_t\rho|
+              +\sum_i 2|\partial_i\Psi|^2/m_i\right)\dd x\dd t<\infty .
+\]
+This estimate follows first on compact exhaustions and then by
+monotone convergence. A finite maximal time entails a sequence
+approaching a node or wall by compactness and local continuation.
+There $\log\rho$ tends to $-\infty$, which the estimate excludes
+almost surely. The reverse argument covers negative time. Intersect
+over integer horizons. Conservation of total mass upgrades the
+surviving-density bound to equality.
+\end{proof}
+
+\subsection{Ordering the particles}
+Define $r_i=e_i/g_i$ and let $W_i=g_i e_i'-e_i g_i'$.
+The eigenvalue equations and the boundary conditions give
+\begin{equation}\label{eq:w}
+ W_i'=-2m_i\Delta_i g_i e_i,\quad
+ W_i(b_i)=0,\qquad W_i(0)=m_i\Delta_i c_i .
+\end{equation}
+Thus $W_i$ is even and positive in the interior and
+$r_i'=W_i/g_i^2>0$. Define the even function
+\begin{equation}\label{eq:h}
+ h_i(x)
+  :=m_i\int_0^x\frac{r_i(u)}{r_i'(u)}\dd u
+  =-\frac{1}{2\Delta_i}\log\frac{W_i(x)}{W_i(0)} .
+\end{equation}
+It increases strictly from zero to infinity as $|x|$ runs from
+zero to $b_i$. For a box of length $\pi$, $r_i(x)=2\sin x$ and
+$h_i(x)=-m_i\log\cos x$.
+
+Set $R=\prod_i r_i$ and
+$D=a^2+b^2 R^2-2abR\cos\Omega t$. Direct differentiation gives
+\begin{equation}\label{eq:vel}
+ v_i=\frac{ab\sin\Omega t}{m_i D}\,\partial_i R,\qquad
+ \frac{\mathrm d}{\mathrm dt}h_i(Q_i(t))=
+       \frac{abR\sin\Omega t}{D}.
+\end{equation}
+The second identity uses $h_i'\partial_i R=m_i R$ even when a
+coordinate vanishes. Differences $h_i-h_j$ therefore stay constant,
+as in \cite{cms}. With probability one the initial values have a
+unique minimum, since ties have Lebesgue measure zero. Call its
+index $I$. Only $Q_I$ can cross the midpoint.
+
+The velocity reverses sign under time reflection about each
+$k\pi/\Omega$, $k\in\mathbb Z$. Uniqueness through these times
+on the full-measure set from Lemma~\ref{lem:flow} implies reflection
+symmetry of the trajectories and hence periodic return. On the
+first open half-period, $R(Q(t))$ is nondecreasing since
+\[
+ \dot R=\frac{ab\sin\Omega t}{D}\sum_i(\partial_i R)^2/m_i .
+\]
+Every zero is a strict crossing since all other coordinates are
+nonzero and $r_I'(0)>0$. Almost surely neither endpoint is a crossing.
+Thus the parity $P(t)=\prod_i S_i(t)$ can only change from $-1$
+to $+1$ on that half-period.
+
+\subsection{The distribution of the crossing index}
+\begin{proof}[Proof of Theorem~\ref{thm:law}]
+Under the auxiliary probability measure
+\[
+ \dd\mu(x)=\prod_i\frac{g_i(x_i)|e_i(x_i)|}{c_i}\dd x_i
+\]
+the variables $h_i$ are independent exponentials of rates
+$2\Delta_i$. Indeed for $0\le x<b_i$, \eqref{eq:w} gives
+\[
+ \mu\{|x_i|>x\}=\frac{2}{c_i}\int_x^{b_i}g_i e_i\dd u
+      =\frac{W_i(x)}{W_i(0)}=e^{-2\Delta_i h_i(x)}.
+\]
+Consequently $\mu(I=i)=\int_0^\infty 2\Delta_i e^{-2\Omega u}\dd u=w_i$.
+This auxiliary probability need not equal the equilibrium probability
+of having the smallest $h_i$.
+
+The index can be evaluated at any time along the flow. Integrate
+$P(t)\mathbf1_{\{I=i\}}$ against the instantaneous density.
+The $G^2$ and $E^2$ terms vanish by reflection, while
+$P GE=G|E|$ almost everywhere. Equivariance gives
+\begin{equation}\label{eq:par}
+ \E[P(t)\mathbf1_{\{I=i\}}]=-A w_i\cos\Omega t .
+\end{equation}
+Subtracting the value at zero and dividing by two gives
+$A w_i(1-\cos\Omega t)/2$ for the probability of index $i$ and a
+crossing by time $t$ in the first half-period. Its endpoint value
+is $A w_i$. Conditional on such a crossing, the cosine of its time
+in phase units is uniform on $[-1,1]$. The paths with index $i$
+and no crossing have balanced parity, since the crossing paths
+account for the entire expectation at zero in \eqref{eq:par}.
+
+Reflecting any even number of coordinates preserves the wave and
+acts equivariantly on the flow. With $I=i$ this group acts transitively
+on the remaining $n-1$ signs, fixing the entire parity history.
+Thus those signs are independent and fair conditional on $I$ and
+that history. Reflection in time now gives \eqref{eq:draw} on all
+periods, and the uniform threshold gives the stated probability
+of a sign change.
+\end{proof}
+\section{Paths, records and the largest separation}\label{sec:sharp}
+
+A schedule $\mathbf t=(t_1,\ldots,t_n)$ specifies one time for
+each particle. Let $P_{\pa}$ be the joint law of $(S_i(t_i))_i$
+in Theorem~\ref{thm:law}. For the record experiment, write $S$ for
+multiplication by $\sgn x$ in a single trap and put
+\[
+ B_i(t)=e^{\ii H_it}S e^{-\ii H_it},\qquad
+ P_{\reco}(\boldsymbol\eps)=
+ \left\langle\Psi_0,\bigotimes_i\frac{1+\eps_i B_i(t_i)}{2}\Psi_0\right\rangle .
+\]
+These projectors act on distinct tensor factors. No repeated
+measurement rule on one particle is assumed.
+
+\begin{theorem}[Two laws for a schedule]\label{thm:schedule}
+For $\alpha=\pa,\reco$ and $\eps_i=\pm1$,
+\begin{align}
+ P_\alpha(\boldsymbol\eps)
+   &=2^{-n}\left(1+C_\alpha(\mathbf t)\prod_i\eps_i\right),
+     \label{eq:binary}\\
+ C_{\pa}(\mathbf t)&=-A\sum_i w_i\cos(\Omega t_i),
+ & C_{\reco}(\mathbf t)&=-A\cos\left(\sum_i\Delta_i t_i\right).
+ \label{eq:pair}
+\end{align}
+Consequently $\TV(P_{\pa},P_{\reco})=|C_{\pa}-C_{\reco}|/2$.
+\end{theorem}
+\begin{proof}
+The moving part of \eqref{eq:draw} has parity
+$\sgn(\xi-\cos\Omega t_J)$, and the frozen part has zero mean parity.
+All nonempty proper products have mean zero by even sign symmetry.
+For the records the compression of $B_i(t)$ in the ordered pair
+$(g_i,e_i)$ is
+\begin{equation}\label{eq:compression}
+ c_i\begin{pmatrix}0&e^{-\ii\Delta_i t}\\e^{\ii\Delta_i t}&0\end{pmatrix}.
+\end{equation}
+The diagonal vanishes by spatial parity. In a proper nonempty product,
+the cross terms vanish by orthogonality in an omitted trap. The full
+product gives the second expression in \eqref{eq:pair}. Expanding
+the binary indicators proves \eqref{eq:binary}. Sum half the absolute
+differences to obtain the distance.
+\end{proof}
+
+For the box on $(-\pi/2,\pi/2)$ we have
+$g=\sqrt{2/\pi}\cos x$, $e=\sqrt{2/\pi}\sin 2x$, and integration
+gives $c=8/(3\pi)$. Substitution proves \eqref{eq:two}. At equal
+times both laws always coincide. The discrepancy for a small spread
+of times can be bounded without assuming equal gaps. With
+$\bar t=\sum_iw_i t_i$, Taylor's formula gives
+\[
+ \TV(P_{\pa},P_{\reco})\le
+   \frac{A\Omega^2}{4}\sum_i w_i(t_i-\bar t)^2.
+\]
+The linear terms cancel and the coefficient is attained to leading
+order near a common phase zero.
+
+\begin{theorem}[Sharp separation over schedules]\label{thm:max}
+Take the supremum of the total variation distance over nonnegative
+times. If all weights are rational, write $w_i=p_i/N$ in common
+lowest terms, so $\sum_i p_i=N$ and $\gcd_i p_i=1$. The maximum is
+\begin{equation}\label{eq:max}
+ \begin{cases}
+ A,&N\text{ even},\\
+ A\cos(\pi/(2N)),&N\text{ odd}.
+ \end{cases}
+\end{equation}
+If some weight is irrational, the supremum is $A$. It is attained
+exactly when there exist integers $k_i$ with
+$\sum_i w_i k_i\equiv 1/2\pmod 1$. In the rational case an optimal
+schedule can always be chosen with all sample times congruent
+modulo the period of the undisturbed flow.
+\end{theorem}
+\begin{proof}
+Set $x_i=\Omega t_i$. In the rational case repeat each $x_i$
+exactly $p_i$ times, giving $y_1,\ldots,y_N$. We first maximize
+the absolute value of
+\[
+ F=\cos\mu-N^{-1}\sum_j\cos y_j,\qquad \mu=N^{-1}\sum_j y_j,
+\]
+allowing these $N$ entries to vary freely. Each has period $2\pi N$
+in $F$. At a nonzero extremum $\sin y_j=\sin\mu$ for every $j$.
+If $\ell$ entries equal $\pi-\mu$ modulo $2\pi$ and the rest
+equal $\mu$ modulo $2\pi$, then
+\[
+ \ell(\pi-2\mu)\equiv0\pmod{2\pi},\qquad
+ |F|=(2\ell/N)|\cos\mu|.
+\]
+For $\ell=N$ this gives the bound in \eqref{eq:max} after multiplying
+by $A/2$. Smaller $\ell$ cannot improve it since
+$N\cos(\pi/(2N))>N-1$ for $N\ge2$ by $\cos u\ge1-u^2/2$.
+
+To respect the repetitions take $x_i=\beta+2\pi k_i$, with
+$\beta=0$ for even $N$ and $\beta=\pi/(2N)$ for odd $N$.
+Choose nonnegative $k_i$ satisfying
+$\sum_i p_i k_i\equiv\lfloor N/2\rfloor\pmod N$, possible by
+B\'ezout's identity. The two cosines being compared are then
+$\cos\beta$ and $-\cos\beta$.
+
+For an irrational weight, vary its time through integer periods
+with all other times zero. Density of the irrational rotation gives
+the asserted supremum. Equality requires all individual cosines
+to be the same extreme sign and the cosine of the mean to be opposite.
+Removing a common phase of zero or $\pi$ gives the congruence.
+Conversely a solution can be made nonnegative by a common integer
+shift and used with $x_i=2\pi k_i$.
+\end{proof}
+
+For three identical boxes the maximum is $\sqrt3\,c^3/2$.
+For example take $\Omega t_i=\pi/6$ at two sites and $13\pi/6$
+at the third. The free configuration has returned exactly between
+the two times. The recorded correlation has the opposite sign.
+For any coupling of the two outcome vectors, their probability of
+differing is at least the distance just computed, since every event
+probability difference is bounded by that mismatch probability.
+This is a constraint on matching output laws, without a preferred
+coupling of the two experiments.
+
+\subsection{How much of the discrepancy is forced by common signs?}
+The distance between the laws in Figure~\ref{fig:two} concerns a specific flow.
+One can separate the cost of assigning signs in advance from
+the additional restrictions of the guidance equation.
+
+\begin{proposition}\label{prop:best}
+For the balanced three-box experiment let $v=c^3$. Give each
+site the choices $X$ at time zero and $Y$ at $\pi/(2\Delta)$.
+Among all joint laws of six signs reproducing both equal-time
+record laws, the smallest worst-case total variation error from
+the record laws over the eight schedules is
+\[
+ \frac{2v-1}{3}\simeq 0.0744 .
+\]
+For the undisturbed Bohmian law that worst-case error is
+$2v/3\simeq0.4077$.
+\end{proposition}
+\begin{proof}
+The records have parity means $-v,0,v,0$ according to whether
+zero, one, two or three sites are late. For common signs let
+$Z_i=X_i\prod_{j\ne i}Y_j$. Since $\prod Z_i=\prod X_i$,
+the pointwise Mermin inequality $\sum Z_i-\prod Z_i\le2$
+gives $\sum\E Z_i\le2-v$. At least one of the three means
+therefore falls short of $v$ by $(4v-2)/3$ or more. Half
+that shortfall bounds the distance below by considering the
+positive parity event.
+
+Take the all-positive $Z$ triple with probability $(1-v)/2$
+and each single-minus triple with probability $(1+v)/6$.
+Independently draw three fair $Y_i$ and set
+$X_i=Z_i\prod_{j\ne i}Y_j$. Then the two-early and all-late
+parity means vanish, the all-early mean is $-v$, and each
+$\E Z_i=(2-v)/3$. Each nonempty proper product within a schedule
+contains a fair sign to an odd power. Thus these means determine
+the eight laws as in \eqref{eq:binary} and attain the lower bound.
+Finally \eqref{eq:pair} gives the four path means
+$-v,-2v/3,-v/3,0$, proving the comparison.
+\end{proof}
+\section{Position records from finite-duration local potentials}\label{sec:pointer}
+
+We now specialize to boxes of length $\pi$. A measurement at an
+assigned time $t$ means a local procedure starting at $t$ whose
+final binary pointer has the position-sign probabilities for the
+input at $t$. Calibration will hold on the entire subspace
+$\mathcal L=\spn\{g,e\}$, where $g,e$ are the two box modes above.
+In particular the procedure can be tested with inputs other than
+the GHZ state.
+
+\begin{theorem}[Local calibration]\label{thm:pointer}
+For a system box of mass $m>0$, a second Dirichlet box and smooth
+real time-dependent multiplication potentials suffice to realize
+the two effects
+\begin{equation}\label{eq:eff}
+ \left.\Pi_{\mathcal L}\frac{I\pm S}{2}\right|_{\mathcal L}
+      =\frac12\begin{pmatrix}1&\pm c\\ \pm c&1\end{pmatrix},
+ \qquad c=\frac{8}{3\pi},
+\end{equation}
+by the final side of the second particle. The pulses have positive
+duration and finite strength. For any finite time grid
+$0,L,\ldots,NL$, $L>0$, the same initial pointer state, masses,
+pulse shapes and common final read time work for every choice of
+grid time. Only the pulse start times shift.
+
+Independent copies for identical system boxes at different sites give $P_{\reco}$ for every
+input supported on $\bigotimes_i\mathcal L_i$, with $P_{\reco}$
+understood as the corresponding Born law. In particular one choice
+of apparatus works for all eight choices of early or late readings
+at three identical sites for any fixed delay $s>0$.
+\end{theorem}
+
+The Hamiltonian is the sum of the kinetic energies and the local
+potentials within each pair. The guidance velocities can still
+depend on the entire configuration through the entangled wave. The full
+configuration follows \eqref{eq:guidance}. We use no collapse rule.
+The proof starts with a calculable short-pulse limit, then solves
+the two real calibration equations at positive duration.
+
+\subsection{A pointer with a common read time}
+Use a pointer coordinate $y$ of mass $M$ in $(-\pi/2,\pi/2)$.
+Let $J$ reflect $y$ and $U_M$ be its free propagator. The Dirichlet
+eigenvalues are $k^2/(2M)$ for $k=1,2,\ldots$. Odd $k$ give even
+functions of $y$, even $k$ odd functions. Thus
+\begin{equation}\label{eq:revive}
+ U_M(4\pi M)=I,\qquad
+ U_M(\pi M)=\frac{1-\ii}{2}I-\frac{1+\ii}{2}J.
+\end{equation}
+These are full and fractional revivals \cite{robinett}.
+
+Take a normalized real even $\phi\in C_c^\infty$ supported away
+from zero in the pointer interval. At the nominal sensing time
+the freely prepared pointer will be $\phi$. Let $h$ be smooth,
+odd, bounded by one in absolute value, constant near the walls and
+equal to $\sgn y$ on a neighborhood of the support of $\phi$.
+For $0<\delta<\pi/2$ choose $f_\delta$ smooth, odd, nondecreasing,
+equal to $\sgn x$ when $|x|\ge\delta$.
+First consider multiplication at the sensing time by
+\begin{equation}\label{eq:kick}
+ e^{-\ii F},\qquad F(x,y)=\gamma f_\delta(x)h(y),\qquad \gamma=\pi/4 .
+\end{equation}
+After free pointer evolution for $\pi M$, \eqref{eq:revive} gives
+the pointer amplitude at fixed $x$ as
+\[
+ -\ii\bigl(\cos\beta+\sgn(y)\sin\beta\bigr)\phi(y),
+ \qquad \beta=\gamma f_\delta(x).
+\]
+Here and below any free system evolution after the interaction can
+be removed from the pointer expectation by unitarity. The expected
+pointer sign at fixed $x$ is $\sin(2\beta)$. Thus its effective
+observable is multiplication by $a_\delta=\sin(\pi f_\delta/2)$.
+The compression has zero diagonal and off-diagonal $c_\delta$ with
+\begin{equation}\label{eq:cd}
+ c_\delta=\langle g,a_\delta e\rangle,\qquad
+ 0\le c-c_\delta\le4\delta^2/\pi.
+\end{equation}
+Indeed the loss is confined to $|x|\le\delta$, where
+$|ge|\le 4|x|/\pi$ and $|S-a_\delta|\le1$. The ideal sharp limit
+implements the sign on the whole box at the level of probabilities.
+
+Let $t_{\rm d}\ge0$ be a fixed delay from the assigned time to the start
+of sensing. We first take $t_{\rm d}=0$ and later allow preparatory
+controls during this delay. For the grid in Theorem~\ref{thm:pointer}
+choose
+\begin{equation}\label{eq:grid}
+ M=L/(4\pi),\quad \phi_{\rm in}=U_M(-t_{\rm d})\phi,\qquad
+ T=t_{\rm d}+NL+\pi M .
+\end{equation}
+The pointer is ready at $t+t_{\rm d}$ for every permitted $t$.
+The excess free time at the end consists of whole periods. This
+remains true for a fixed sensing duration $\tau<\pi M$ in the
+sense that the remaining free pointer propagator is always
+$U_M(\pi M-\tau)$. For a single specified, possibly nonlattice
+schedule one can instead choose any sufficiently late $T$ and
+set $M_i=(T-t_i-t_{{\rm d},i})/\pi$, preparing each pointer backwards
+from its own sensing time. The grid version avoids any such
+setting-dependent preparation. The common-grid joint construction here uses identical system masses.
+
+\subsection{A quantitative approximation}
+To implement a phase of spatial profile $F$ at start time $t_0$,
+use the potential
+\begin{equation}\label{eq:pulse}
+ V(s,x,y)=\tau^{-1}b_0((s-t_0)/\tau)F(x,y)
+\end{equation}
+with $b_0\ge0$ smooth of integral one, supported in $[0,1]$,
+flat at both endpoints. Write $H_0$ for the free pair Hamiltonian.
+For a smooth Dirichlet input $\chi$, the actual pulse propagator
+$U_F^\tau$ satisfies
+\begin{equation}\label{eq:duh}
+ \|(U_F^\tau-e^{-\ii\tau H_0}e^{-\ii F})\chi\|
+ \le 2\tau\sup_{0\le q\le1}\|H_0 e^{-\ii q F}\chi\|.
+\end{equation}
+Indeed use as trial solution $e^{-\ii q(s) F}\chi$, with $q(s)$
+the accumulated pulse fraction. Integrating the residual by
+unitarity gives one copy of the bound without the factor two.
+Free evolution of the final phased vector for time $\tau$ costs
+at most the same amount. This comparison keeps all subsequent
+start times fixed.
+
+For \eqref{eq:kick}, a normalized input in $\mathcal L\otimes\phi$
+gives the following upper bound on the supremum, valid also with
+spectator factors.
+\[
+ K_\delta=
+ \frac{4+4\gamma\|f_\delta'\|_\infty+
+ \gamma\|f_\delta''\|_\infty+\gamma^2\|f_\delta'\|_\infty^2}{2m}
+ +\frac{\|\phi''\|_2}{2M}.
+\]
+This follows by the product rule, the bounds $2,4$ for the first
+and second derivative norms on $\mathcal L$, and constancy of $h$
+on each part of the packet. With $t_{\rm d}=0$, telescoping over local
+pairs, followed by the binary measurement, gives for arbitrary
+joint inputs on the mode spaces
+\begin{equation}\label{eq:tvbound}
+ \TV(P_{\rm pulse},P_{\reco})\le
+ \sum_i\bigl(2\tau_i K_{\delta_i}+2\delta_i^2/\pi\bigr).
+\end{equation}
+For the first term, the distance between outcome laws is at most
+the norm difference of unit vectors by Cauchy--Schwarz applied
+to the measured components, with purification for mixed inputs.
+For the second, substitute one binary effect pair at a time.
+Condition on the results at all other sites. The variation in
+the remaining binary law is at most the norm of the change in its
+positive effect, $(c-c_{\delta_i})/2$. For rescaled fixed profiles
+and fixed masses, $\delta=\tau^{1/4}$ gives an $O(\sqrt\tau)$
+bound at fixed $n$.
+
+\subsection{Exact calibration at positive duration}
+\begin{proof}[Proof of Theorem~\ref{thm:pointer}]
+Use dimensionless system time $s=t/(2m)$ for the ideal controls and
+write $U(s)=\exp(-\ii s(-\partial_x^2))$.
+The sensing delay will be $t_{\rm d}=2m d$, where $d=2\pi/3$.
+Set $d_2=\pi/4$ and $V(x)=\cos 2x$. Apply two preliminary phase
+controls, of strengths $u,v$, at dimensionless offsets $0,d-d_2$
+from the assigned time. For ideal instantaneous controls the
+system propagator up to sensing is
+\[
+ \mathcal U(u,v)=U(d_2)e^{-\ii vV}U(d-d_2)e^{-\ii uV}.
+\]
+The sharp ideal pointer then gives the complex response
+$z(u,v)=\langle \mathcal U(u,v)g,S \mathcal U(u,v)e\rangle$.
+Since $3d=2\pi$ we have $z(0,0)=c$. Reflection gives zero
+diagonal. For the finite pulses this conclusion still holds:
+simultaneous reflection of $x,y$ preserves the Hamiltonian, the
+initial pointer is even, and the pointer sign is odd. Thus the
+single complex number suffices.
+
+For a control with remaining time $\ell=d$ or $d_2$, the corresponding
+first derivative at zero is
+\begin{equation}\label{eq:tangent}
+ \frac{\ii c}{2}\left(1-\frac35 e^{8\ii\ell}
+                          -\frac25 e^{-12\ii\ell}\right).
+\end{equation}
+To see this, write $g_3=\sqrt{2/\pi}\cos3x$ and
+$e_4=\sqrt{2/\pi}\sin4x$. Then $Vg=(g+g_3)/2$, $Ve=e_4/2$.
+Integration gives $\langle g_3,Se\rangle=-3c/5$ and
+$\langle g,Se_4\rangle=2c/5$. Differentiating the bra and ket
+yields \eqref{eq:tangent} with energy differences $9-1$ and $16-4$.
+In real and imaginary coordinates the derivative matrix is
+\[
+ J_0=c\begin{pmatrix}-3\sqrt3/20&0\\9/20&2/5\end{pmatrix},
+\]
+which is invertible.
+
+Replace the two preliminary phases and the sensing phase by
+\eqref{eq:pulse} in physical time, with profiles $uV,vV,F$,
+respectively. Choose the common duration $\tau$ smaller than both
+start-time spacings and $\pi M$. Let $z_{\delta,\tau}(u,v)$ denote
+the actual off-diagonal pointer response. On any fixed compact
+disk of controls it is continuous by the unitary perturbation
+formula. Uniformly on that disk,
+\begin{equation}\label{eq:limits}
+ \lim_{\delta\downarrow0}\limsup_{\tau\downarrow0}
+     \sup_{(u,v)\,\text{in the disk}} |z_{\delta,\tau}(u,v)-z(u,v)|=0 .
+\end{equation}
+For fixed $\delta$, telescope the three substitutions in
+\eqref{eq:duh}, using the ideal inputs up to each substitution.
+They have uniformly bounded second derivatives because free
+evolution preserves the Dirichlet graph norm and smooth phase
+multipliers are bounded in that norm uniformly on the disk.
+For the remaining ideal response, $a_\delta\to S$ strongly by
+dominated convergence. Boundedness makes convergence uniform on
+the compact sets of vectors $\mathcal U(u,v)g,\mathcal U(u,v)e$. This proves
+\eqref{eq:limits} in the indicated order.
+
+Identify $\C$ with $\R^2$. For $p=(u,v)$ choose any sufficiently
+small radius $\eta>0$ so that
+$\|J_0^{-1}(z(p)-c)-p\|\le\eta/2$ throughout the closed disk
+of radius $\eta$, by differentiability. Choose $\delta$ and then
+$\tau$ positive so that the change in $J_0^{-1}(z(p)-c)$ is at
+most $\eta/2$. The continuous map
+\[
+ p\longmapsto p-J_0^{-1}(z_{\delta,\tau}(p)-c)
+\]
+takes the disk into itself. A Brouwer fixed point realizes
+$z_{\delta,\tau}=c$ exactly. The two preliminary integrated strengths
+can therefore be made arbitrarily small. The peak potentials are
+finite for each realization and need not stay bounded as
+$\tau\downarrow0$.
+
+Finally, the full wave is smooth up to the walls. Extend it oddly
+across each wall to a torus, extending potentials evenly.
+The phase profiles are flat there or, for $\cos2x$, even about
+each wall. The initial finite system modes and the freely propagated
+pointer packets have smooth odd extensions. Free evolution preserves
+each Sobolev norm, and multiplication by these smooth potentials
+is bounded on each Sobolev space on finite time intervals. The
+integral equation and Gronwall's inequality thus preserve smoothness
+and the wall symmetries. Lemma~\ref{lem:flow} gives the joint
+pointer law from the final wave. Pair propagators factor across
+sites, so pulling the final signs back through them gives exactly
+the tensor product of the local effects \eqref{eq:eff}, conjugated
+by the free evolution to the assigned times. This holds for entangled
+inputs and extends by linearity to statistical mixtures.
+\end{proof}
+
+In particular the right side of \eqref{eq:two} for the records
+follows from a single evolving wave on six coordinates. Neither
+feedback from the actual coordinates into the wave equation nor
+a projection of the wave at the earlier time is needed. The design
+uses a prescribed read time. It does not claim indefinitely stable
+memory, a unique measurement instrument, or one apparatus with
+fixed parameters for a continuum of delays.
+\section{A single classical model for all pairs of times}\label{sec:fr}
+
+The three-box experiment excludes a single joint assignment to
+all its settings, as reviewed in Appendix~\ref{sec:audit}. Does
+the two-box example in the appendix of \cite{helling} do so as well?
+Keep its two original modes but allow arbitrary sampling times.
+A \emph{classical sign model} means random functions $A(t),B(u)$
+on one probability space giving the required joint distribution
+for each pair $(t,u)$. No dynamics is built into this definition.
+
+\subsection{The two-particle state}
+Use $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+$Y=\left(\begin{smallmatrix}0&-\ii\\\ii&0\end{smallmatrix}\right)$.
+In a real orthonormal pair $(g,e)$ set $f=(g+\ii e)/\sqrt2$ and
+$\bar f=(g-\ii e)/\sqrt2$. Take the following version of the
+spatial Frauchiger--Renner (FR) state \cite{fr,helling}:
+\begin{equation}\label{eq:fr}
+ \Phi=\frac{f\otimes\bar f+\bar f\otimes f-\ii\bar f\otimes\bar f}{\sqrt3}.
+\end{equation}
+This is the complex conjugate of the displayed spatial state in
+\cite{helling}. Conjugation compensates for reversing the Heisenberg
+time convention there (Appendix~\ref{sec:audit}). The all-time
+conclusions hold for either state by reversing both time arguments.
+
+Let $q\in[0,1]$ scale the equatorial observables
+$q(X\cos\alpha+Y\sin\alpha)$. In the original box $q=c$ and
+$\alpha=\Delta t$ by \eqref{eq:compression}. With setting $0$
+denoting phase zero and setting $1$ phase $\pi/2$, the cross-party
+moments, including the constant first entry on each side, satisfy
+\begin{equation}\label{eq:mom}
+ \E\left[\begin{pmatrix}1\\ A_0\\ A_1\end{pmatrix}
+       \begin{pmatrix}1&B_0&B_1\end{pmatrix}\right]
+ =\frac13\begin{pmatrix}3&-2q&-q\\-2q&2q^2&2q^2\\-q&2q^2&-q^2\end{pmatrix}.
+\end{equation}
+This notation prescribes only the individual entries at this stage.
+The coefficient matrix of \eqref{eq:fr} in $(g,e)$ is
+$\left(\begin{smallmatrix}2-\ii&-1\\-1&2+\ii\end{smallmatrix}\right)/(2\sqrt3)$.
+Multiplying by $I,X,Y$ on the two factors gives \eqref{eq:mom}.
+The pair probabilities follow from
+$\Prob(A_j=s,B_k=t)=(1+s\E A_j+t\E B_k+st\E A_jB_k)/4$.
+
+\begin{proposition}[Fixed quadratures]\label{prop:quad}
+The four pair laws in \eqref{eq:mom} admit a common joint law
+if and only if $q^2\le6/7$.
+\end{proposition}
+\begin{proof}
+In order, let $p_1,p_2,p_3,p_4$ be the probabilities of
+$(A_1,B_0)=(-,+)$, $(A_1,B_1)=(+,+)$, $(A_0,B_1)=(+,-)$ and
+$(A_0,B_0)=(+,+)$. Then
+\begin{align}
+ p_1=p_3&=\tfrac14-\tfrac{q}{12}-\tfrac{q^2}{6},&
+ p_2&=\tfrac14-\tfrac{q}{6}-\tfrac{q^2}{12},&
+ p_4&=\tfrac14-\tfrac{q}{3}+\tfrac{q^2}{6}.\label{eq:probs}
+\end{align}
+The last event is contained in the union of the first three for
+common assignments. As calculated in \cite[Notes 3 and 5]{deep},
+the margin $p_1+p_2+p_3-p_4=(6-7q^2)/12$ gives necessity.
+
+Note~5 of \cite{deep} gives a joint law at the box value. To prove
+sufficiency on the whole interval, first construct a law at the
+endpoint $q_\star=\sqrt{6/7}$. In the order $(A_0,A_1,B_0,B_1)$
+take the four strings $v_j$ and assign masses $(w_j\pm d_j)/2$
+to $\pm v_j$, respectively, where
+\[
+ (v_j)=(\signs{++++},\signs{+++-},\signs{+-++},\signs{+--+}),\quad
+ w=\tfrac1{14}(5,3,3,3),\quad d=-q_\star(1/3,1/6,1/6,0).
+\]
+All masses are nonnegative. Summing the strings with weights $d_j$
+and the cross-products with weights $w_j$ gives \eqref{eq:mom}
+at $q=q_\star$. Multiply each of the four signs by an independent sign
+of mean $q/q_\star$ to obtain the full interval.
+\end{proof}
+
+\subsection{A continuum of settings}
+Rotate phase coordinates to the orthonormal axes
+$(2,1)/\sqrt5$ and $(-1,2)/\sqrt5$. If $\theta,\varphi$ denote angles
+in these axes, the desired means and products become
+\begin{equation}\label{eq:axes}
+ m(\theta)=-\tfrac{\sqrt5}{3}q\cos\theta,\qquad
+ K(\theta,\varphi)=q^2\bigl(\cos\theta\cos\varphi
+                    -\tfrac23\sin\theta\sin\varphi\bigr).
+\end{equation}
+Indeed these axes diagonalize the lower right block of
+\eqref{eq:mom}. The next certificate uses the finite-polytope
+method of \cite{hirsch}.
+
+\begin{theorem}[All pairs of times]\label{thm:oct}
+The laws \eqref{eq:axes} admit a classical sign model whenever
+\[
+ q^2\le \frac{3(1+\sqrt2)}{10}.
+\]
+In particular this holds for $q=8/(3\pi)$. For the eight directions
+$j\pi/4$ in the rotated axes the sharp threshold is $q^2=3\sqrt2/5$.
+\end{theorem}
+\begin{proof}
+Write $\kappa=\sqrt2$, $\lambda=\sqrt{3\kappa}$, $\nu=\kappa\lambda$, $z=\lambda/\sqrt5$.
+For $q=z$ take strings of signs for directions $j\pi/4$, $0\le j<4$,
+and assign the opposite directions the negatives. Draw a row of the
+following table with probability equal to its last entry divided by 60.
+\[
+\begin{array}{ccc}
+\toprule
+ a&b&60\,\Prob(\text{row})\\\midrule
+ \signs{++++}&\signs{++--}&30+3\kappa-10\nu\\
+ \signs{++++}&\signs{+---}&-15+6\kappa-10\lambda+10\nu\\
+ \signs{++++}&\signs{----}&24-15\kappa\\
+ \signs{-+++}&\signs{---+}&18-27\kappa+10\nu\\
+ \signs{-+++}&\signs{----}&-9+21\kappa+10\lambda-10\nu\\
+ \signs{--++}&\signs{--++}&24-9\kappa\\
+ \signs{--++}&\signs{---+}&-18+24\kappa\\
+ \signs{+-++}&\signs{-++-}&6-3\kappa\\\bottomrule
+\end{array}
+\]
+The entries sum to 60. Positivity follows by substituting
+$1.414<\kappa<1.415$, $2.059<\lambda<2.061$ and $2.911<\nu<2.916$.
+With probability $1/2$ interchange parties and independently with
+probability $1/2$ reflect both strings by
+$\mathcal R(a)=(a_0,-a_3,-a_2,-a_1)$.
+Putting $\widehat a=(1,a_0,a_1,a_2,a_3)^{\mathsf T}$,
+$u=(1,\kappa/2,0,-\kappa/2)^{\mathsf T}$, $v=(0,\kappa/2,1,\kappa/2)^{\mathsf T}$,
+the finite sum to check is
+\begin{align*}
+ &\sum_{\rm rows}\frac{\Prob(\text{row})}{4}
+ \sum_{P\in\{I,\mathcal R\}}
+ \bigl(\widehat{Pa}\,\widehat{Pb}^{\mathsf T}
+      +\widehat{Pb}\,\widehat{Pa}^{\mathsf T}\bigr)\\
+ &\hspace{25mm}=
+ \begin{pmatrix}
+ 1&-\lambda u^{\mathsf T}/3\\
+ -\lambda u/3&z^2(uu^{\mathsf T}-2vv^{\mathsf T}/3)
+ \end{pmatrix}.
+\end{align*}
+This follows by substitution using $\kappa^2=2$ and $\nu=\kappa\lambda$.
+It supplies precisely \eqref{eq:axes}. For the reverse bound take
+Alice's angles $0,\pi/2$ and Bob's $-\pi/4,\pi/4$. The sum of the
+first three products minus the fourth, in row order, has expectation
+$5\sqrt2\,q^2/3$ and absolute value two for deterministic signs.
+This proves sharpness on the octagon, with smaller radii obtainable
+by independent local randomization.
+
+For the full circle put $n_\theta=(\cos\theta,\sin\theta)$.
+The convex hull of $z n_{j\pi/4}$ contains the disk of radius
+$z\cos(\pi/8)$. Resolve $q n_\theta$ in the triangle consisting
+of the center and the two adjacent vertices. Use the same
+barycentric weights on zero and the two assigned signs as a
+conditional mean. This mean is continuous and piecewise analytic
+in the angle. Convert it to a binary sign using a uniform variable
+on $[0,1]$ at each party, independent between parties and of the
+table, but reused at all angles of that party. Linearity of means
+and bilinearity of products prove \eqref{eq:axes} simultaneously.
+Squaring the inradius gives the claimed constant. The box lies
+strictly inside, since $\pi>3.14$ and $\sqrt2>1.414$ imply
+$64/(9\pi^2)<3(1+\sqrt2)/10$. The two sides are approximately
+$0.7205$ and $0.7243$, respectively, a margin of about $0.0038$
+in squared visibility.
+\end{proof}
+
+The optimal circle radius is left open. The two-setting correlation
+test already excludes $q^2>3/\sqrt{13}$. Indeed the sum and
+difference of two unit vectors are orthogonal, of lengths
+$2\cos u,2\sin u$ for some $u\in[0,\pi/2]$. Align the other party's
+two vectors with their images under $\diag(1,-2/3)$ and optimize
+over $u$. The maximum is twice $q^2$ times the Frobenius norm of
+that matrix, namely $2q^2\sqrt{13}/3$.
+
+\begin{corollary}[Continuous position paths]\label{cor:continuous}
+For the two lowest box modes and \eqref{eq:fr}, there is a probability
+law on continuous position paths with the exact equal-time Born
+density at every time and all the required different-time sign
+pairs, one sign from each site.
+\end{corollary}
+\begin{proof}
+Given the randomized strings, let $p_i(t)$ denote the conditional
+positive probability from the triangle construction. Strict disk
+inclusion keeps $0<p_i(t)<1$ uniformly. With independent uniforms
+$\xi_i$ as above, declare the sign positive for $\xi_i<p_i(t)$ and
+negative for $\xi_i>p_i(t)$. Set
+\[
+ u_i=\begin{cases}
+ (p_i-\xi_i)/p_i,&\xi_i\le p_i,\\
+ (\xi_i-p_i)/(1-p_i),&\xi_i>p_i .
+ \end{cases}
+\]
+These are continuous functions of time. At each fixed time,
+conditional on the strings and the quadrant, the two $u_i$ are
+independent uniforms. To glue the quadrants, put
+\[
+ l=\min(u_1,u_2),\quad \zeta=2l-l^2,\quad
+ \eta=\tfrac12\left(1+\frac{u_1-u_2}{1-l}\right),
+\]
+\[
+ (v_1,v_2)=\sqrt \zeta\bigl(\min(1,2\eta),\min(1,2-2\eta)\bigr).
+\]
+Almost surely $0<\xi_i<1$, so $l<1$ throughout. Conditional on $l$,
+either index is equally likely to be the minimum and the larger
+value is uniform on $[l,1]$. Thus $\zeta,\eta$ are independent uniforms.
+The last map gives a uniform square by splitting at $\eta=1/2$
+and using the maximum coordinate $\sqrt \zeta$. Both $v_i$ tend to
+zero at a crossing of either sign.
+
+In each quadrant map this square to the instantaneous conditional
+Born law of the two absolute positions by inverse distribution
+functions, first the marginal in the first variable, then the
+conditional law in the second. These inverses are continuous in
+time and the arguments for $v_i<1$ and send $(0,0)$ to $(0,0)$.
+Indeed the two-mode coefficient matrix in \eqref{eq:fr} is
+invertible and remains so under local free evolution. The vector
+$(g(x),e(x))$ never vanishes in the interior. Hence every interior
+vertical slice, including $x=0$, has a nonzero analytic amplitude
+as a function of the other position. Its density integrates
+positively on every subinterval. This gives strict increase and
+continuity of the distribution functions and hence continuity of
+their inverses, including at lower endpoints.
+Attach the quadrant signs and set both positions to zero at ties.
+The four maps glue continuously there. At each fixed time ties
+are null, and the quadrant probabilities are the Born probabilities
+by Theorem~\ref{thm:oct}. This proves both assertions.
+\end{proof}
+
+The construction deliberately sends both coordinates through the
+origin at a crossing. It prescribes neither the Schr\"odinger current
+nor Bohmian velocities. It shows how little the equal-time density
+and the indicated sign pairs alone determine the dynamics.
+\section{Recovering a contradiction by changing the encoding}\label{sec:sector}
+
+Keep the same box, the same sign detector and the same
+quadrature time $T_*=\pi m/3$. Vary only the two-dimensional
+local subspace and prepare \eqref{eq:fr} in the chosen basis.
+Set $u=x+\pi/2$, $\phi_k(u)=\sqrt{2/\pi}\sin(ku)$ on $(0,\pi)$,
+and $S=\sgn(u-\pi/2)$ as a multiplication operator.
+Write $U=e^{-\ii H T_*}$, $S_*=U^* S U$. Thus
+$U\phi_k=e^{-\ii\pi k^2/6}\phi_k$. Call $K$ a spectral cutoff
+when only $\phi_1,\ldots,\phi_K$ may be used in the initial code.
+
+\begin{theorem}[Least cutoff for equal-visibility quadratures]\label{thm:cut}
+Among all two-dimensional compressions of $(S,S_*)$ unitarily
+equivalent to $(qX,qY)$, the least cutoff permitting $q^2>6/7$
+is five. Four occupied modes suffice.
+\end{theorem}
+\begin{proof}
+For the upper bound take
+\[
+ g'=(2\phi_1-\phi_5)/\sqrt5,\qquad
+ e'=(-3\phi_2+2\phi_4)/\sqrt{13}.
+\]
+They have opposite reflection parity and the same two evolution
+phases as the lowest pair. The sign matrix between rows $(1,5)$
+and columns $(2,4)$ is
+\[
+ \frac1\pi\begin{pmatrix}-8/3&16/15\\8/21&-16/9\end{pmatrix}.
+\]
+Indeed for opposite parities the entry for $j,k$ is
+$-\tfrac{2}{\pi}\bigl(\sin((j-k)\pi/2)/(j-k)
+-\sin((j+k)\pi/2)/(j+k)\bigr)$ by integrating on the left half.
+Thus $q=\langle g',Se'\rangle=7864/(315\pi\sqrt{65})>0.985$.
+The two compressions are $qX,qY$, and
+Proposition~\ref{prop:quad} gives the contradiction.
+
+For the lower bound let $P_4$ project onto the first four modes.
+Any such compression requires
+$q\le\|P_4(S+\ii S_*)P_4/2\|$, since $(X+\ii Y)/2$ has norm one.
+In row order $(1,3)$ and column order $(2,4)$ the sign block is
+$R_4/\pi$, with
+\[
+ R_4=\begin{pmatrix}-8/3&16/15\\-8/5&-16/7\end{pmatrix}.
+\]
+The corresponding entries of $S_*$ acquire multipliers $-\ii$
+and $e^{5\pi\ii/6}$ respectively on the two rows. The two
+off-diagonal blocks of $P_4(S+\ii S_*)P_4/2$ therefore have norms
+\[
+ \|\diag(1,1/2)R_4\|/\pi,\qquad
+ \|R_4^{\mathsf T}\diag(0,\sqrt3/2)\|/\pi.
+\]
+Both are strictly below $\sqrt{6/7}$. For the first, putting
+$B=\diag(1,1/2)R_4$, the leading minors of
+$(6/7)(157/50)^2 I-BB^{\mathsf T}$ are
+$15923/78750$ and $2312184967/4823437500$.
+For the second use the Euclidean length of the second row of $R_4$
+and $\pi>157/50$. The diagonal blocks vanish, so the larger
+off-diagonal norm bounds every smaller cutoff as well.
+\end{proof}
+
+The restriction to a common visibility and these two quadratures
+limits the scope of this minimum to the stated measurement class.
+The calibrated apparatus of Section~\ref{sec:pointer} was proved
+exact on the two lowest modes only. Here the sign tests are the
+ideal position measurements. The positive contradiction margin
+also survives sufficiently accurate finite pulses. On any fixed
+finite mode space \eqref{eq:duh} and strong convergence of
+$a_\delta$ give convergence of all four probabilities.
+
+\subsection{The exact Pauli subspace}
+There is a further distinction between exceeding the threshold
+and realizing perfect qubit observables. We determine the whole
+subspace on which these two signs anticommute. Write $P$ for
+reflection $u\mapsto\pi-u$, $\Pi_3$ for the projection onto the modes
+with $3\mid k$, and $\Pi$ for the projection onto
+$\mathcal K=\ker \Pi_3\cap\ker(S\Pi_3 S)$.
+
+\begin{theorem}[Exact sector and kinetic energy]\label{thm:sector}
+For every $\psi\in L^2(0,\pi)$,
+\begin{equation}\label{eq:rigid}
+ \|(SS_*+S_*S)\psi\|^2=\tfrac{32}{9}\|(I-\Pi)\psi\|^2 .
+\end{equation}
+The space $\mathcal K$ reduces both signs. It consists of independent
+profiles on $(\pi/6,\pi/2)$ and $(\pi/2,5\pi/6)$ symmetric about
+$\pi/3$ and $2\pi/3$ respectively, and zero elsewhere. The minimum
+kinetic form energy among its normalized $H_0^1(0,\pi)$ vectors
+is $9/(2m)$.
+\end{theorem}
+\begin{proof}
+Put $\omega=e^{2\pi\ii/3}$ and $C=I+(\omega-1)\Pi_3$.
+Squares modulo twelve give
+\[
+ U=e^{-\ii\pi/6}(P_+-\ii P_-)C,\qquad P_\pm=(I\pm P)/2 .
+\]
+Since $PS=-SP$ and $PC=CP$, this gives $S_*=\ii C^*SC P$.
+With $\mathcal W=S C^* S C$ we obtain
+$SS_*+S_*S=\ii(\mathcal W-\mathcal W^*)P$.
+
+Fold a function into the triple of values at
+$u,2\pi/3-u,2\pi/3+u$, $0<u<\pi/3$. This is a unitary identification
+with a three-component function on the shorter interval. Each
+$\phi_{3k}$ becomes a scalar times the fixed unit vector
+$\mathbf v=(1,-1,1)^{\mathsf T}/\sqrt3$, and sine completeness there
+makes $\Pi_3$ the pointwise projection onto $\mathbf v$. The diagonal sign
+matrix in each triple has one sign differing from the others
+almost everywhere, so $|\langle \mathbf v,S\mathbf v\rangle|=1/3$.
+Thus $\mathcal W$ fixes the orthogonal complement of $\spn\{\mathbf v,S\mathbf v\}$.
+On the span it is a product of two rank-one phase rotations with
+determinant one and trace
+\[
+ 2+(\bar\omega-1)+(\omega-1)+|\omega-1|^2/9=-2/3 .
+\]
+Its two eigenvalues are $-1/3\pm2\sqrt2\,\ii/3$. The complementary
+line is the folded $\mathcal K$. Both $S$ and $P$ preserve
+$\mathcal K$ by its definition and $C$ acts there as the identity.
+This proves reduction and \eqref{eq:rigid}.
+
+For $u<\pi/6$ orthogonality to $\mathbf v,S\mathbf v$ sets the first component
+to zero and equates the last two. For $u>\pi/6$ it sets the last
+to zero and equates the first two. This gives the stated profiles.
+In the form domain the outer traces vanish by continuity, and
+symmetry then forces both middle traces to vanish. The sharp
+Dirichlet inequality on either interval of length $\pi/3$ gives
+$\int|\psi'|^2\ge9\int|\psi|^2$. A first sine arch on either
+interval, extended by zero, attains equality in the form domain.
+\end{proof}
+
+Choose any real normalized even profile $g'\in\mathcal K$ (even
+about $\pi/2$) and set $e'=Sg'$. These are orthogonal and
+$S,S_*$ restrict to $X,Y$ on their span, since $S_*=\ii SP$
+there. Conversely a compression to $X,Y$ preserves norms for
+both operators and hence is invariant and contained in $\mathcal K$.
+Thus \eqref{eq:fr} can realize $(p_1,p_2,p_3,p_4)=(0,0,0,1/12)$
+with genuine position signs in the original box. Smooth profiles
+supported away from the cuts can approach the minimum energy by
+symmetric form approximation to the sine arches. No nonzero
+finite sine polynomial belongs to $\mathcal K$, since it would
+vanish on an open interval.
+\section{What the comparison establishes}
+
+The same product state components give two different ways for
+time to enter a correlation. In the free flow only one coordinate
+can transmit a change of parity. Its random index gives the
+weighted average of cosines in \eqref{eq:pair}. In the record
+experiment the two product amplitudes acquire a relative phase
+from every local setting. The cosine is taken after adding those
+phases. Equal-time equilibrium alone cannot choose between these
+operations.
+
+There are also two distinct limitations on inference from the
+observations. Helling's balanced three-box GHZ records rule out a common set of preassigned
+local signs, yet admit a dynamical realization with a separate
+local coupling at each site. The two-mode FR records admit common
+signs even for a continuum of settings, yet this compatibility
+depends on the encoding. The distinction concerns particular
+probability laws. None of these conclusions requires choosing
+between interpretations of quantum mechanics.
+
+\appendix
+\section{Comparison with the source calculations}\label{sec:audit}
+
+We use the numbering of Helling's v2 PDF \cite{helling}. We credit
+all five discrepancies and their basic repairs to the AI-generated
+Formal Papers entry \cite{deep}. Its remarks concern this version,
+and the following calculations can be checked independently of Lean.
+
+\subsection{Mass and orientation of time}
+For the Hamiltonian $-\partial_x^2$ in Section~3 of \cite{helling}
+one has $m=1/2$, $\Delta=3$ and $T_*=\pi/6$. The plotted quantum
+curves of Figs.~4 and 5 and the appendix time $\pi/3$ instead
+correspond to $m=1$ with $\Delta=3/2$ \cite[Note 1]{deep}.
+Using $\Delta s$ gives \eqref{eq:two} in either convention, and
+the equal-time curve is $-c^3\cos(3\Delta s)$.
+
+Equations~(3.4)--(3.5) of \cite{helling} conjugate $S$ by
+$e^{-\ii Ht}$ on the left, giving the time reverse of
+\eqref{eq:compression}. The GHZ correlation is unchanged by this
+simultaneous reversal. For the complex spatial FR state it matters.
+With the original state and the forward convention, reverse the
+two late sign labels at $T_*$ to recover \eqref{eq:mom}. Without
+that relabelling the late means change sign and the mixed early--late
+products change sign. The late--late product does not.
+Equivalently conjugate the state as in \eqref{eq:fr}.
+In the qubit identities of the appendix the consistent left ket
+is $(\ket{\uparrow}-\ket{\downarrow})/\sqrt2$ if the printed
+coefficients are kept \cite[Note 2]{deep}. A phase change of the
+ket alone preserves its projector but changes expansions in which
+the coefficients are held fixed.
+
+\subsection{The three-box inference}
+In Eqs.~(3.8)--(3.10) the correlations have magnitude $v=c^3<1$.
+Individual runs do not obey deterministic GHZ parity equations.
+For any common signs $X_i,Y_i$, write $Z_1=X_1Y_2Y_3$ and define
+$Z_2,Z_3$ by cycling indices. Then $X_1X_2X_3=Z_1Z_2Z_3$ and
+$\sum Z_i-Z_1Z_2Z_3\le2$, the Mermin bound \cite{mermin}.
+If each $\E Z_i=v$, the sharp lower bound for $\E X_1X_2X_3$
+here is $3v-2\simeq-0.165$ \cite[Note 4]{deep}. To see sharpness
+give each single-minus triple of $Z$ probability $(1-v)/2$
+and the all-plus triple the remaining mass. Take independent fair
+$Y_i$ independent of the triple and set $X_i=Z_i\prod_{j\ne i}Y_j$.
+This preserves zero one-site and two-site means across distinct
+sites. The sign of the lower bound invalidates the positive-mean
+inference after (3.10), but $-v<3v-2$ still excludes the requested
+four correlations. The obstruction assumes setting-independent
+signs on a common probability space. The pulses in
+Theorem~\ref{thm:pointer} enter the dynamics, so their records
+need not satisfy that assumption.
+
+\subsection{The two-box inference}
+For $c=8/(3\pi)$, \eqref{eq:probs} gives $p_4\simeq0.0871$,
+whereas $1/12$ belongs to $q=1$. The classical union margin is
+positive, approximately $0.0797$. Notes 3 and 5 of \cite{deep} correct
+the probability and give a common distribution at the original
+two settings. Theorem~\ref{thm:oct} retains the original encoding
+and allows all times. Theorem~\ref{thm:cut} retains the two times
+and changes the encoding. These statements concern the spatial
+experiment in \cite{helling}, without drawing conclusions about
+the full multi-agent protocol of \cite{fr}.
+
+\section*{Reproducibility and contributions}
+The supplement includes direct integrations of the guidance
+equation, finite-grid pulse calculations and algebraic checks of
+the sign laws, certificates and spectral bounds. The analytic
+proofs do not rely on numerical convergence. No independent Lean
+build is claimed. AI systems assisted with mathematical development,
+literature searches, proof checking, code and manuscript preparation.
+\begin{thebibliography}{99}
+\bibitem{helling}
+R. C. Helling, Bohmian Mechanics fails to compute multi-time
+correlations, \arx{2502.14449v2} (2025).
+\bibitem{deep}
+Google DeepMind, \href{https://github.com/google-deepmind/formal-papers-2025/tree/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2502.14449}{\emph{Formal Papers}, Lean 4 entry for arXiv:2502.14449v2},
+Formalization Notes 1--5 and accompanying modules, commit
+\texttt{c35046c6f54f} (2026).
+\bibitem{cm}
+M. Correggi and G. Morchio,
+Quantum mechanics and stochastic mechanics for compatible observables
+at different times, \emph{Ann. Phys.} \textbf{296} (2002), 371--389.
+\arx{quant-ph/0112021}.
+\bibitem{kw}
+J. Kiukas and R. F. Werner, Maximal violation of Bell inequalities
+by position measurements, \emph{J. Math. Phys.} \textbf{51} (2010),
+072105. \arx{0912.3740}.
+\bibitem{dgz}
+D. D\"urr, S. Goldstein and N. Zangh\`i, Quantum equilibrium and
+the origin of absolute uncertainty, \emph{J. Stat. Phys.}
+\textbf{67} (1992), 843--907. \arx{quant-ph/0308039}.
+\bibitem{comment}
+D. D\"urr, S. Goldstein, T. Maudlin, R. Schlenga, D. V. Tausk,
+R. Tumulka and N. Zangh\`i, Comment on: Maximal violation of Bell
+inequalities by position measurements, \arx{1408.1651} (2014).
+\bibitem{bostrom}
+K. J. Bostr\"om, Is Bohmian Mechanics an empirically adequate theory?,
+\arx{1503.00201v2} (2015).
+\bibitem{cms}
+A. Cesa, J. Martin and W. Struyve,
+Chaotic Bohmian trajectories for stationary states,
+\emph{J. Phys. A} \textbf{49} (2016), 395301. \arx{1603.01387v2}.
+\bibitem{teufel}
+S. Teufel and R. Tumulka,
+Simple proof for global existence of Bohmian trajectories,
+\emph{Commun. Math. Phys.} \textbf{258} (2005), 349--365.
+\href{https://doi.org/10.1007/s00220-005-1302-0}{doi:10.1007/s00220-005-1302-0}.
+\arx{math-ph/0406030}.
+\bibitem{robinett}
+R. W. Robinett, Quantum wave packet revivals,
+\emph{Phys. Rep.} \textbf{392} (2004), 1--119. \arx{quant-ph/0401031}.
+\bibitem{fr}
+D. Frauchiger and R. Renner, Quantum theory cannot consistently
+describe the use of itself, \emph{Nat. Commun.} \textbf{9} (2018),
+3711. \arx{1604.07422}.
+\bibitem{hirsch}
+F. Hirsch, M. T. Quintino, T. V\'ertesi, M. F. Pusey and N. Brunner,
+Algorithmic construction of local hidden variable models for entangled
+quantum states, \emph{Phys. Rev. Lett.} \textbf{117} (2016), 190402.
+\arx{1512.00262}.
+\bibitem{mermin}
+N. D. Mermin, Extreme quantum entanglement in a superposition of
+macroscopically distinct states, \emph{Phys. Rev. Lett.}
+\textbf{65} (1990), 1838--1840.
+\href{https://doi.org/10.1103/PhysRevLett.65.1838}{doi:10.1103/PhysRevLett.65.1838}.
+\end{thebibliography}
+\end{document}

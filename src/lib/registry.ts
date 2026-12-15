@@ -24,6 +24,7 @@ import { alignment } from '@/lib/alignment';
 import { researchPapers } from '@/lib/consciousness-research';
 import { rhPublication } from '@/lib/riemann-hypothesis';
 import { ads4Edition, newReadingEditions } from '@/config/new-reading-editions';
+import editions from '@content/research-editions/catalog.json';
 
 export type Visibility = 'draft' | 'public';
 export type PaperCategory = 'canonical' | 'branch' | 'independent' | 'superseded' | 'historical';
@@ -67,6 +68,9 @@ export interface LoadedPaper {
   webUrl?: string;
   pdfUrl?: string;
   supplementPdfUrl?: string;
+  supplementUrl?: string;
+  conceptDoi?: string;
+  editionDomain?: string;
   texUrl?: string;
   markdownUrl?: string;
   researchProgramme?: 'quantum-measurement' | 'consciousness' | 'source-readout';
@@ -182,6 +186,14 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
   for (const raw of items) {
     const rawId: string = raw.id || '';
     let slug: string = raw.slug || rawId.replace(/^paper:/, '').replace(/:/g, '-');
+    const edition = rawId.startsWith('paper:edition:') ? editions.find(p => p.id === slug) : undefined;
+    if (rawId.startsWith('paper:edition:') && (!edition || rawId !== 'paper:edition:' + slug ||
+      edition.doi !== raw.doi || edition.title !== raw.title || edition.date !== raw.date ||
+      edition.pdf !== raw.pdfUrl || edition.tex !== (raw.texUrl ?? null) ||
+      raw.webUrl !== '/research/' + slug || edition.recordUrl !== 'https://zenodo.org/records/' + raw.zenodo ||
+      (edition.version ? 'Version ' + edition.version : undefined) !== raw.version)) {
+      throw new Error('Reconcile papers.yaml with research-editions/catalog.json for ' + rawId);
+    }
     const quantumResearch = quantumResearchPublications.find(p => p.paperSlug === slug);
     const quantum = quantumPublications.find((publication) => publication.paperSlug === slug);
     const consciousness = slug === consciousnessPublication.paperSlug ? consciousnessPublication : undefined;
@@ -200,7 +212,16 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
 
     // Zenodo metadata: cache first, network as fallback (never fatal).
     let metadata: ZenodoMetadata | null = null;
-    if (rh) {
+    if (edition && zenodoId) {
+      metadata = {
+        id: zenodoId, title: edition.title, doi: edition.doi, url: edition.recordUrl,
+        creators: [edition.author], published: edition.date, files: [
+          { filename: slug + '.pdf', url: edition.pdf },
+          ...(edition.tex ? [{ filename: slug + '.tex', url: edition.tex }] : []),
+          ...(edition.supplement ? [{ filename: 'Public supplement', url: edition.supplement }] : []),
+        ],
+      };
+    } else if (rh) {
       // DataCite and the public Zenodo record confirm this deposit's title and date.
       metadata = {
         id: zenodoId!,
@@ -291,6 +312,9 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
       webUrl: sourceReadout ? paperUrl(sourceReadout) : rh?.route ?? readingEdition?.route ?? integrated?.url ?? research?.url ?? publication?.webUrl ?? raw.webUrl,
       pdfUrl: rh?.pdfUrl ?? readingEdition?.pdfUrl ?? sourceReadout?.pdfUrl ?? integrated?.pdfUrl ?? research?.pdfUrl ?? publication?.pdfUrl ?? raw.pdfUrl,
       supplementPdfUrl: raw.supplementPdfUrl,
+      supplementUrl: edition?.supplement ?? undefined,
+      editionDomain: edition?.domain,
+      conceptDoi: edition?.conceptDoi,
       texUrl: sourceReadout?.texUrl ?? research?.texUrl ?? publication?.texUrl ?? raw.texUrl,
       markdownUrl: rh?.markdownUrl ?? readingEdition?.markdownUrl ?? sourceReadout?.markdownUrl ?? integrated?.markdownUrl ?? research?.markdownUrl ?? publication?.markdownUrl ?? raw.markdownUrl,
       researchProgramme: slug===ads4Edition.id || slug==='yang-mills'||sourceReadout || integrated?.programme === 'source-readout' ? 'source-readout' : quantum || quantumResearch ? 'quantum-measurement' : consciousness || research || developmental || agential || reflective || relational || continuity || integrated ? 'consciousness' : undefined,

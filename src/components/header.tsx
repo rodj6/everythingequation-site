@@ -42,7 +42,7 @@ export default function Header() {
   }, [open]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 80em)");
+    const desktop = window.matchMedia("(min-width: 88em)");
     const closeAtDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };

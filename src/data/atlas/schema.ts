@@ -231,6 +231,7 @@ export const stageMeta: Record<AtlasStage, { symbol: string; label: string; titl
 };
 
 export const groupMeta: Record<string, { label: string; stage: AtlasStage; order: number; blurb: string }> = {
+  arithmetic: { label: "Arithmetic geometry", stage: "overview", order: 1.5, blurb: "Rational points, sequence fields, measured subspaces and the passage from one prime to all places." },
   frame: { label: "The whole model", stage: "overview", order: 0, blurb: "Four explanatory stages, ordered by dependence." },
   foundation: { label: "Foundation · the seven papers", stage: "overview", order: 1, blurb: "Exact mathematics of sources, readouts and completion." },
   source: { label: "Source", stage: "source", order: 2, blurb: "The pre-geometric formation package." },

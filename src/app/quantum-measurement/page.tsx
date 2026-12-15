@@ -1,3 +1,4 @@
+import ResearchShelf from '@/components/research-shelf';
 import type { Metadata } from "next";
 import Link from "next/link";
 import QuantumProgramme from "@/components/quantum-programme";
@@ -72,6 +73,8 @@ export default function QuantumMeasurementPage() {
         <p className="qm-author">Jeremy Rodgers · Independent Researcher · Updated {updatedLabel}</p>
       </div><CompletionPortrait/>
     </header>
+<ResearchShelf domain="Quantum Measurement" />
+
     <nav className="qm-index-bar" aria-label="Programme contents"><a href="#the-question"><span>01</span>The question</a><a href="#two-completions"><span>02</span>Two completions</a><a href="#retained-archives"><span>03</span>Four new papers</a><a href="#new-results"><span>04</span>Equilibrium and events</a><a href="#reading-paths"><span>05</span>Reading paths</a><a href="#publications"><span>06</span>Publications</a><a href="#research-status"><span>07</span>Research status</a></nav>
     <section id="the-question" className="qm-section">
       <div className="qm-section-head"><div><p className="qm-eyebrow">01 / The measurement question</p><h2>Three questions. One complete experiment.</h2></div><p>The Born rule connects wave weights to outcome statistics. A complete measurement theory also needs actual events and material records.</p></div>

@@ -1,0 +1,47 @@
+.ed-reader{--rh-rule:hsl(var(--border-strong));--rh-quiet:hsl(var(--muted-foreground));max-width:51rem;margin:auto;min-width:0;overflow-wrap:anywhere}
+/* Printed glyph dimensions are in PDF points. Bring their x-height up to the reading size. */
+.ed-reader .rh-formula-original .rh-notation-vector{zoom:1.65}
+.ed-reader .rh-reading-body .rh-formula-transcript{max-width:100%;overflow-x:auto}
+.ed-reader .rh-reading-body h2{font-size:1.45em;font-weight:560}
+.ed-reader .rh-reading-body table{font:1rem/1.55 var(--font-sans);text-align:left}
+.ed-reader .rh-reading-body th,.ed-reader .rh-reading-body td{padding:.6rem}
+.ed-reader .rh-formula-original:focus-visible,.ed-reader .edition-formula:focus-visible{outline:2px solid hsl(var(--accent))}
+.ed-reader a{color:hsl(var(--accent));text-underline-offset:.22em}
+.ed-reader a:hover{text-decoration:underline}
+.ed-reader header{padding:3rem 0 2rem}
+.ed-reader h1,.ed-reader h2,.ed-text h3,.ed-text h4{font-family:var(--font-serif);font-weight:570;line-height:1.15;text-wrap:pretty}
+.ed-reader h1{margin:1rem 0 1.65rem;font-size:clamp(2rem,5.1vw,3.7rem);letter-spacing:-.036em}
+.ed-reader h2,.ed-text h3{margin:2.2rem 0 1rem;font-size:1.7rem}
+.ed-summary{color:hsl(var(--lamp));font:1.38rem/1.55 var(--font-serif)}
+.ed-text{font:var(--reading-size)/var(--reading-leading) var(--font-serif)}
+.ed-text p{margin:.94em 0}
+.ed-text h4{font-size:1.25em;color:hsl(var(--lamp))}
+.ed-text [id]{scroll-margin:6rem}
+.ed-text :target{background:hsl(var(--brass)/.12)}
+.ed-text .ed-lead{color:hsl(var(--lamp));font-size:1.18em;line-height:1.48;margin:0 0 1.7em}
+.ed-text ol.explicit-steps{list-style:none;padding-left:.8em}
+.ed-text ol{padding-left:1.45em;list-style:decimal}
+.edition-result{border-left:2px solid hsl(var(--brass));padding:.7rem 0 .1rem 1.35rem;margin:2rem 0}
+.edition-proof{margin-bottom:2rem}
+.edition-proof h4{font-size:1.1em;font-style:italic}
+.edition-proof::after{content:'□';display:block;text-align:right;color:hsl(var(--brass))}
+.edition-formula,.edition-table{max-width:100%;overflow-x:auto;margin:1.3em 0;display:flex;align-items:center;gap:.3rem}
+.edition-formula>.katex-display{overflow:visible;margin:1em auto;flex:none}
+.ed-text .katex{font-size:1.03em}
+.ed-text :is(p,h3,h4,li)>.katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;overflow-y:hidden;padding:.16em 0}
+.eq-nos{font: .83rem/2.2 var(--font-mono);color:hsl(var(--brass));white-space:nowrap}
+.ed-text figure{margin:2em 0}
+.ed-text img{background:white;border-radius:6px;width:100%}
+.ed-text figcaption,.ed-reader footer,.ed-related{font:1rem/1.65 var(--font-sans);color:hsl(var(--muted-foreground));margin:1em 0}
+.ed-text table{font:1rem/1.5 var(--font-sans);min-width:32rem;margin:auto}
+.ed-text th,.ed-text td{padding:.65rem;border-bottom:1px solid hsl(var(--border-strong));text-align:left;vertical-align:top}
+.ed-reader summary{cursor:pointer;color:hsl(var(--accent))}
+.ed-contents{margin:1rem 0 2rem}
+.ed-contents a{display:grid;align-items:baseline;grid-template-columns:2em 1fr auto;gap:.45em;padding:1rem 0;border-bottom:1px solid hsl(var(--border-strong));font-size:1.07rem}
+.ed-contents a[aria-current]{color:hsl(var(--lamp))}
+.ed-contents a span:first-child,.ed-contents small{color:hsl(var(--brass));font: .8rem var(--font-mono)}
+.ed-links,.ed-pager{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font: .96rem/1.5 var(--font-sans);margin:1rem 0}
+.ed-first{padding:.68rem 1rem;background:hsl(var(--surface-raised));border-radius:4px}
+.ed-pager,.ed-reader footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid hsl(var(--border-strong));justify-content:space-between}
+.ed-pager a{max-width:46%}
+.ed-pager a:last-child{text-align:right}

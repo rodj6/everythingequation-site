@@ -1,0 +1,7 @@
+[1] T. Hudson and X. H. Li, Dynamical properties of coarse-grained linear SDEs, arXiv:2302.06535v2 (2023). Accepted manuscript, Warwick Research Archive Portal. Journal reference: Multiscale Model. Simul. 22 (2024), 406–435, doi:10.1137/23M1549249.
+[2] Google DeepMind, Formal Papers, entry for arXiv:2302.06535v2 at commit \texttt{07aeb63. The project overview describes limitations of the automated translation. See the formalization remarks and the files MatrixJensen.lean, GlobalBounds.lean, GlobalCoarsening.lean and TwoDimensionalAsymptotics.lean.
+[3] J. Antezana, P. Massey and D. Stojanoff, Jensen's inequality for spectral order and submajorization, J. Math. Anal. Appl. 331 (2007), 297–307. doi:10.1016/j.jmaa.2006.08.029.
+[4] F. Hansen and G. K. Pedersen, Jensen's operator inequality, Bull. London Math. Soc. 35 (2003), 553–564. doi:10.1112/S0024609303002200.
+[5] J. Zimmerling, V. Druskin and V. Simoncini, Monotonicity, bounds and acceleration of block Gauss and Gauss–Radau quadrature for computing $B^T\phi(A)B$, J. Sci. Comput. 103 (2025), article 5. doi:10.1007/s10915-025-02799-z.
+[6] L. Ma, X. Li and C. Liu, Coarse-graining Langevin dynamics using reduced-order techniques, J. Comput. Phys. 380 (2019), 170–190. doi:10.1016/j.jcp.2018.11.035.
+[7] B. L. Ho and R. E. Kalman, Effective construction of linear state-variable models from input/output functions, Regelungstechnik 14 (1966), 545–548. doi:10.1524/auto.1966.14.112.545.

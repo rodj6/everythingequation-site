@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPapers, loadProblems, getPaper } from "@/lib/registry";
 import { site } from "@/config/site";
+import { arithmeticPreview, arithmeticProgramme, arithmeticPublication } from "@/lib/arithmetic-publications";
 import {liftEditions} from "@/lib/source-lift";
 import { gravityEditions } from "@/config/paper-integrations";
 import { Badge } from "@/components/cards";
@@ -30,14 +31,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const paper = await getPaper(slug);
   if (!paper) return {};
+  const arithmetic = arithmeticPublication(slug);
   const description =
     paper.summary?.trim() || paper.role || site.description;
   return {
     title: paper.displayTitle,
     description,
     alternates: { canonical: `/papers/${paper.slug}` },
+    ...(arithmetic ? {
+      keywords: arithmetic.keywords,
+      authors: [{ name: arithmetic.author.name }],
+      twitter: { card: "summary_large_image", title: paper.displayTitle, description, images: [arithmeticPreview] },
+    } : {}),
     openGraph: {
       type: "article",
+      ...(arithmetic ? { images: [arithmeticPreview], publishedTime: arithmetic.datePublished, authors: [arithmetic.author.name] } : {}),
       title: paper.displayTitle,
       description,
       url: `${site.url}/papers/${paper.slug}`,
@@ -65,7 +73,8 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
   const supported = problems.filter((p) => paper.supports.includes(p.slug));
   const loader = (manualPapers as Record<string, (() => Promise<any>) | undefined>)[paper.slug];
 
-  const jsonLd = {
+  const arithmetic = arithmeticPublication(slug);
+  const jsonLd = arithmetic ? { "@context": "https://schema.org", ...arithmetic } : {
     "@context": "https://schema.org",
     "@type": paper.slug === "yang-mills" ? "Collection" : paper.slug === "quantum-measurement-monograph" || paper.slug === consciousnessPublication.paperSlug ? "Book" : "ScholarlyArticle",
     ...(paper.slug === "yang-mills" ? {"@id":site.url+"/papers/yang-mills#publication",hasPart:liftEditions.map(p=>({"@type":"Book","@id":site.url+p.url,name:p.title,url:site.url+p.url,encoding:{"@type":"MediaObject",encodingFormat:"application/pdf",contentUrl:site.url+p.pdfUrl}}))} : {}),
@@ -98,8 +107,9 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
     encoding: paper.pdfUrl ? [
       { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: `${site.url}${paper.pdfUrl}` },
       ...(paper.supplementPdfUrl ? [{"@type":"MediaObject",encodingFormat:"application/pdf",contentUrl:`${site.url}${paper.supplementPdfUrl}`,name:"Technical supplement"}] : []),
-      { "@type": "MediaObject", encodingFormat: "text/html", contentUrl: `${site.url}${paper.webUrl}` },
-      { "@type": "MediaObject", encodingFormat: "text/markdown", contentUrl: `${site.url}${paper.markdownUrl}` },
+      ...(paper.webUrl ? [{ "@type": "MediaObject", encodingFormat: "text/html", contentUrl: site.url + paper.webUrl }] : []),
+      ...(paper.markdownUrl ? [{ "@type": "MediaObject", encodingFormat: "text/markdown", contentUrl: site.url + paper.markdownUrl }] : []),
+      ...(paper.texUrl ? [{ "@type": "MediaObject", encodingFormat: "application/x-tex", contentUrl: site.url + paper.texUrl }] : []),
     ] : undefined,
     isPartOf:
       paper.category === "canonical"
@@ -149,6 +159,16 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
         {paper.subtitle ? (
           <p className="mt-3 text-lg leading-relaxed text-mute">{paper.subtitle}</p>
         ) : null}
+        {arithmetic && (
+          <div className="mt-5 space-y-3 leading-relaxed text-mute">
+            <p>{arithmetic.author.name} · Zenodo preprint · {arithmetic.pageEnd} pages</p>
+            <p>{arithmetic.creditText}</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-glow">
+              <Link href="/arithmetic">{arithmeticProgramme.name} →</Link>
+              <Link href={`/discovery?paper=${slug}#index`}>Mathematical index →</Link>
+            </div>
+          </div>
+        )}
         {isRiemannHypothesis && (
           <div className="mt-5 space-y-3 leading-relaxed text-mute">
             <p>Jeremy Rodgers, Independent Researcher. The underlying mathematical argument is credited to Levent Alpöge and Claude.</p>
@@ -250,6 +270,8 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
             {correctedEdition?.supplementUrl && <a href={correctedEdition.supplementUrl} download className="hover:text-glow-strong">{correctedEdition.supplementDescription} ↓</a>}
             {paper.supplementPdfUrl ? <a href={paper.supplementPdfUrl} download className="hover:text-glow-strong">Technical supplement PDF ↓</a> : null}
             {paper.texUrl ? <a href={paper.texUrl} download className="hover:text-glow-strong">LaTeX source ↓</a> : null}
+            {paper.supplementUrl && <a href={paper.supplementUrl} className="hover:text-glow-strong">Zenodo supplement (ZIP) ↓</a>}
+            {paper.conceptDoi && <a href={'https://doi.org/' + paper.conceptDoi} className="hover:text-glow-strong">All versions DOI</a>}
             {paper.markdownUrl ? <a href={paper.markdownUrl} download className="hover:text-glow-strong">{isRiemannHypothesis || readingEdition ? 'Markdown transcription ↓' : 'Complete Markdown ↓'}</a> : null}
             {isRiemannHypothesis && <a href={rhPublication.manifestUrl} className="hover:text-glow-strong">Chapter inventory →</a>}
             {readingEdition && <a href={readingEdition.manifestUrl} className="hover:text-glow-strong">Chapter inventory →</a>}
@@ -294,7 +316,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
       {paper.role ? (
         <section className="card-surface mt-8 border-l-4 border-l-[hsl(var(--accent))] px-5 py-4">
           <p className="m-0 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-glow">
-            Authority role
+            {paper.editionDomain ?? "Authority role"}
           </p>
           <p className="mt-2 text-[0.97rem] leading-relaxed text-fg/90">{paper.role}</p>
         </section>

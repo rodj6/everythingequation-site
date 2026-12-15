@@ -33,6 +33,205 @@
 version: 1
 entries:
 
+  # Publication dates come from the issued version DOI.
+  - id: covariance-bounds
+    tier: tier1
+    group: readers
+    paper: covariance-bounds
+    label: "Bounds on hidden memory"
+    eyebrow: "Source and Readout · 13 December 2026"
+    status: theorem
+    statusNote: "The matrix order holds at positive Laplace parameters for projected reversible linear Langevin dynamics."
+    relations:
+      - { to: foundation-projected-dynamics, label: "memory after projection", type: conceptual, note: "Eliminating source variables introduces memory. The Langevin calculation places sharp limits on its covariance signature." }
+    added: "2026-12-15"
+
+  - id: envariance
+    tier: tier1
+    group: measurement
+    paper: envariance
+    label: "What an entangled probe certifies"
+    eyebrow: "Quantum Measurement · 13 December 2026"
+    status: theorem
+    statusNote: "The thermal asymptotic holds for a number ladder with fixed positive inverse temperature and input energy bound."
+    relations:
+      - { to: reader-certification, label: "another certification problem", type: conceptual, note: "Both problems ask how a restricted set of observations can constrain a device. Here the evidence comes from entangled return tests." }
+    added: "2026-12-15"
+
+  - id: bistochastic-dilations
+    tier: tier1
+    group: readers
+    paper: bistochastic-dilations
+    label: "How much memory does a Markov chain need?"
+    eyebrow: "Source and Readout · 13 December 2026"
+    status: theorem
+    statusNote: "The hidden chain has a uniform invariant law, one initial preparation and a fixed observation partition."
+    relations:
+      - { to: foundation-minimal-completion, label: "compare minimal extensions", type: conceptual, note: "The quotient construction orders sufficient extensions by refinement. A bistochastic realisation also has to respect a prescribed hidden dynamics." }
+      - { to: observable-completion, label: "compare histories", type: conceptual, note: "The three-tier hierarchy separates one-time laws, pair laws and full histories for a fixed model. The dilation problem asks for the existence of a finite device." }
+    added: "2026-12-15"
+
+  - id: faraday
+    tier: tier1
+    group: gravity
+    paper: faraday
+    label: "Gravitational Faraday rotation"
+    eyebrow: "Gravity · 23 November 2026"
+    status: conditional
+    statusNote: "The two quantizations agree to first order after the ordered limits and velocity matching."
+    relations:
+      - { to: spherical-brst, label: "another symmetry reduction", type: conceptual, note: "Compare the treatment of the BRST pairing in two different gravitational reductions. The spherical target has its own potential and cohomology conditions." }
+      - { to: gravity-einstein-1916, label: "classical starting point", type: conceptual, note: "Start with the classical field equations before imposing the two Killing symmetries and comparing the two quantizations." }
+    added: "2026-12-15"
+
+  - id: observable-completion
+    tier: tier1
+    group: readers
+    paper: observable-completion
+    label: "What a record can certify"
+    eyebrow: "Source and Readout · 24 November 2026"
+    status: theorem
+    statusNote: "The control-noise comparison fixes a passive instrument, a gapped control alphabet and a common pooled-event weight budget."
+    relations:
+      - { to: foundation-projected-dynamics, label: "extends the completion question", type: conceptual, note: "The original completion question is which source distinctions determine future readouts. Here the analysis extends to semigroups and unbounded generators." }
+      - { to: cscf-operator-origin, label: "revisits leakage bounds", type: conceptual, note: "The leakage analysis revisits Theorem 11.2 and separates degenerate eigenspaces and non-normal carriers." }
+      - { to: bistochastic-dilations, label: "compare histories", type: conceptual, note: "Compare the hierarchy for one device with the existence question for a finite bistochastic realisation." }
+    added: "2026-12-15"
+
+  - id: outcome-counts
+    tier: tier1
+    group: measurement
+    paper: outcome-counts
+    label: "The cost of keeping all the Fisher information"
+    eyebrow: "Quantum Measurement · 13 December 2026"
+    status: theorem
+    statusNote: "The exact lower bound holds for the constructed two-parameter models in odd dimension at least five."
+    relations:
+      - { to: reader-readout-design, label: "compare target preservation", type: conceptual, note: "Compare the cost of retaining a designated target with the exact outcome budget for attaining a Fisher matrix." }
+      - { to: unsharpness, label: "compare outcome budgets", type: conceptual, note: "The outcome count also governs whether white noise can reverse a repeatability score. The optimisation target changes." }
+    added: "2026-12-15"
+
+  - id: paths-records
+    tier: tier1
+    group: measurement
+    paper: paths-records
+    label: "A path and a position record"
+    eyebrow: "Quantum Measurement · 13 December 2026"
+    status: theorem
+    statusNote: "The one-crossing-particle result assumes the specified two-product superposition in symmetric Dirichlet traps."
+    relations:
+      - { to: material-records, label: "compare retained records", type: conceptual, note: "The retained-record construction follows position information through a physical reset. The box model isolates the distinction between a trajectory and an apparatus reading." }
+    added: "2026-12-15"
+
+  - id: sequence-fields
+    tier: frame
+    group: arithmetic
+    paper: sequence-fields
+    label: "The degree a field forgets"
+    eyebrow: "Arithmetic geometry · Paper I · 15 December 2026"
+    status: theorem
+    statusNote: "The degree kernel and normalized residue trace require no separation hypothesis. The elliptic reconstruction in Appendix H.7 and H.8 assumes separation."
+    note: "For two lifts of a field class, the normalized trace of the residue of a logarithmic primitive measures their difference."
+    equations:
+      - tag: "I · 10.2"
+        title: "The curvature kernel"
+        tex: '\ker\!\left(H^2(G)\to H^2_{\mathrm{dR}}(K/k)\right)=c(\mathbb R\otimes_{\mathbb Q} k)'
+        interpretation: "The ordinary complex G uses forms regular at both rings. Passage to the field kills precisely the signed degree classes."
+    read:
+      - { label: "Complete web edition", href: "/research/sequence-fields" }
+      - { label: "Arithmetic manifestations of Shadow Theory", href: "/research/sequence-fields/appendix-h" }
+      - { label: "The Arithmetic Behind the Shadows", href: "/arithmetic" }
+    relations:
+      - { to: foundation-minimal-completion, label: "coarsest sufficient reading", type: conceptual, note: "Appendix H.1 uses constancy on observation fibres and the joint image of the observation and its targets." }
+      - { to: fixed-prime, label: "supplies the two rings", type: mathematical, note: "Paper III, Section 9, uses the denominator and norm rings of Paper I to define measured lattice pairs." }
+    added: "2026-12-15"
+
+  - id: measured-subspaces
+    tier: frame
+    group: arithmetic
+    paper: measured-subspaces
+    label: "When dimension is a probability"
+    eyebrow: "Arithmetic geometry · Paper II · 15 December 2026"
+    status: construction
+    statusNote: "A mathematical reconstruction by Jeremy Rodgers. The construction and original proofs are due to Levent Alpöge, Anonymous and Claude (Anthropic)."
+    equations:
+      - tag: "II · 1.2"
+        title: "Dimension and intersection"
+        tex: '\mu(S\vee T)+\mu(S\wedge T)=\mu(S)+\mu(T)'
+        interpretation: "In a common measured lattice, knowing the separate dimensions leaves the intersection undetermined. For generating steps the joint Gaussian law supplies it."
+    read:
+      - { label: "Complete web edition", href: "/research/measured-subspaces" }
+      - { label: "Construction, dependencies and attribution", href: "/research/measured-subspaces/section-1" }
+      - { label: "The Arithmetic Behind the Shadows", href: "/arithmetic" }
+    relations:
+      - { to: fixed-prime, label: "supplies the measured construction", type: mathematical, note: "Theorem 6.1 of Paper III uses the geometric construction and local realizations of Sections 5 and 6 to obtain a system with a stronger entropy estimate." }
+      - { to: foundation-target-necessity, label: "a joint target", type: conceptual, note: "Two marginal dimensions leave room for different intersections. Paper III, Section 13, identifies an additional measurement that recovers the joint dimension." }
+    added: "2026-12-15"
+
+  - id: fixed-prime
+    tier: frame
+    group: arithmetic
+    paper: fixed-prime
+    label: "From one prime to all places"
+    eyebrow: "Arithmetic geometry · Paper III · 15 December 2026"
+    status: theorem
+    statusNote: "The fixed-prime condition quantifies over all required placements, finite alphabets and depths. The sharper estimate is an existence theorem for a measured system."
+    note: "Under the geometric laws, the same rational functional can supply the adelic comparison and the measured construction. Its uniqueness remains unproved."
+    equations:
+      - tag: "III · 2.6"
+        title: "The retained fraction"
+        tex: '2^\delta\leq 1+3u,\qquad u=\frac{R_H(B)}{R_H(X)}'
+        interpretation: "For integral tensors of the same positive-width format congruent modulo pᴶ, the gap δ is one minus the logarithm of the Euclidean norm of X divided by J log p. The norm ranges from 1 up to, but excluding, pᴶ."
+      - tag: "III · 6.3"
+        title: "The simultaneous estimate"
+        tex: '\mathcal L\leq A(V,w)+\tfrac12\operatorname{Ent}(w)'
+        interpretation: "For each ordered test reaching full space, one supported matrix with the prescribed margins controls the total weighted loss over all primes. The coefficient on the entry term stays at one."
+    read:
+      - { label: "Complete web edition", href: "/research/fixed-prime" }
+      - { label: "The fixed-prime criterion", href: "/research/fixed-prime/section-2" }
+      - { label: "The sharp estimate", href: "/research/fixed-prime/section-6" }
+      - { label: "The Arithmetic Behind the Shadows", href: "/arithmetic" }
+    relations:
+      - { to: foundation-non-equivalence, label: "what the measurements lose", type: conceptual, note: "Section 13 gives examples of different joint dimensions at the same marginal masses and different degrees at the same slope distribution." }
+    added: "2026-12-15"
+
+  - id: quintic
+    tier: frame
+    group: arithmetic
+    paper: quintic
+    label: "Seventeen rational points"
+    eyebrow: "Number Theory · 10 December 2026"
+    status: theorem
+    statusNote: "The rank and enumeration concern the smooth projective curve defined by this specific squarefree quintic."
+    note: "An independent arithmetic result. The comparison uses two-cover descent and local logarithms."
+    added: "2026-12-15"
+
+  - id: spherical-brst
+    tier: tier1
+    group: gravity
+    paper: spherical-brst
+    label: "The spherical Einstein–scalar flow"
+    eyebrow: "Gravity · 13 December 2026"
+    status: conditional
+    statusNote: "The similarity result concerns the positive branch of the leading-logarithm one-loop system."
+    relations:
+      - { to: faraday, label: "compare BRST pairings", type: conceptual, note: "Two-Killing vacuum gravity gives a separate setting in which a BRST pairing can be compared with a reduced Einstein calculation." }
+      - { to: gravity-transport-projective, label: "classical starting point", type: conceptual, note: "The transport construction recovers classical Einstein–matter dynamics. The spherical analysis takes the reduced Einstein–scalar system as its starting point." }
+    added: "2026-12-15"
+
+  - id: unsharpness
+    tier: tier1
+    group: measurement
+    paper: unsharpness
+    label: "When noise improves repeatability"
+    eyebrow: "Quantum Measurement · 13 December 2026"
+    status: theorem
+    statusNote: "The reversal thresholds concern Mitra’s two instrument-independent scores under uniform outcome noise."
+    relations:
+      - { to: observable-completion, label: "compare records and back-action", type: conceptual, note: "Identical initial outcome probabilities can lead to different abilities to certify positivity with later records." }
+      - { to: outcome-counts, label: "compare resource limits", type: conceptual, note: "An outcome budget can also restrict how much Fisher information survives a measurement." }
+    added: "2026-12-15"
+
   # ───────────────────────────── The whole model ─────────────────────────────
 
   - id: frame-ground

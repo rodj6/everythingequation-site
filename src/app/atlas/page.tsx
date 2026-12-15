@@ -108,6 +108,7 @@ export default function AtlasPage() {
         <AtlasViewSections />
 
         <AtlasIndex />
+        <p className="my-8 text-mute">Follow a specific result into its proof, assumptions and related problems in the <Link className="text-glow" href="/discovery">mathematical index →</Link></p>
 
         <section className="atlas-status-key" aria-labelledby="atlas-status-heading">
           <p className="section-label">Status</p>

@@ -1,3 +1,4 @@
+import ResearchShelf from '@/components/research-shelf';
 import SourceLiftFeature from '@/components/source-lift-feature';
 import Link from 'next/link';
 import type {Metadata} from 'next';
@@ -25,6 +26,8 @@ export default function GravityAndHolography() {
           <Link href={holographyAtlas}>Atlas horizon and entropy readouts →</Link>
         </div>
       </header>
+<ResearchShelf domain="Gravity" />
+
       <SourceLiftFeature/>
       <div className="sr-publication-body">
         <section id="same-balls" aria-labelledby="same-balls-heading">

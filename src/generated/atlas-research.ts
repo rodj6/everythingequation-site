@@ -4,6 +4,605 @@ import type { AtlasResearchEntry } from "@/data/atlas/schema";
 
 export const atlasResearchEntries: AtlasResearchEntry[] = [
   {
+    "id": "covariance-bounds",
+    "tier": "tier1",
+    "group": "readers",
+    "label": "Bounds on hidden memory",
+    "eyebrow": "Source and Readout · 13 December 2026",
+    "status": "theorem",
+    "statusNote": "The matrix order holds at positive Laplace parameters for projected reversible linear Langevin dynamics.",
+    "summary": "Two equilibrium models bracket the Laplace transform of the observed covariance. At a single time lag their ordering can fail.",
+    "description": "For a linear projection of reversible overdamped Langevin dynamics, two Markov models put the transformed autocovariance between explicit matrix bounds. Each refinement tightens both bounds. At a fixed positive Laplace parameter, every matrix in the interval can be approached by compatible dynamics.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/covariance-bounds"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/covariance-bounds"
+      }
+    ],
+    "relations": [
+      {
+        "to": "foundation-projected-dynamics",
+        "label": "memory after projection",
+        "type": "conceptual",
+        "note": "Eliminating source variables introduces memory. The Langevin calculation places sharp limits on its covariance signature."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "covariance-bounds",
+      "title": "Covariance Bounds for Coarse-Grained Linear Langevin Dynamics",
+      "doi": "10.5281/zenodo.25138240",
+      "date": "2026-12-13",
+      "url": "/papers/covariance-bounds"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "envariance",
+    "tier": "tier1",
+    "group": "measurement",
+    "label": "What an entangled probe certifies",
+    "eyebrow": "Quantum Measurement · 13 December 2026",
+    "status": "theorem",
+    "statusNote": "The thermal asymptotic holds for a number ladder with fixed positive inverse temperature and input energy bound.",
+    "summary": "An entangled state nearly returns after two independent local operations. How close must each operation be to a unitary?",
+    "description": "On finite Schmidt support the smallest Schmidt probability enters the sharp small-error bound. Allowing leakage can turn a linear error into a square-root error. With several probes, the geometry of their supports decides whether the test covers the whole space and how quickly the error falls.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/envariance"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/envariance"
+      }
+    ],
+    "relations": [
+      {
+        "to": "reader-certification",
+        "label": "another certification problem",
+        "type": "conceptual",
+        "note": "Both problems ask how a restricted set of observations can constrain a device. Here the evidence comes from entangled return tests."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "envariance",
+      "title": "Certifying Local Unitarity by Envariance: Sharp Bounds for Finite and Thermal Probes",
+      "doi": "10.5281/zenodo.25140516",
+      "date": "2026-12-13",
+      "url": "/papers/envariance"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "bistochastic-dilations",
+    "tier": "tier1",
+    "group": "readers",
+    "label": "How much memory does a Markov chain need?",
+    "eyebrow": "Source and Readout · 13 December 2026",
+    "status": "theorem",
+    "statusNote": "The hidden chain has a uniform invariant law, one initial preparation and a fixed observation partition.",
+    "summary": "A fixed partition and a single preparation can reproduce prescribed visible dynamics. The required hidden space depends on how much of the history must agree.",
+    "description": "For n visible states and h transitions, a bistochastic chain needs at most n + h(n − 1) states. The worst case attains that bound even when the observer checks just one time at once.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/bistochastic-dilations"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/bistochastic-dilations"
+      }
+    ],
+    "relations": [
+      {
+        "to": "foundation-minimal-completion",
+        "label": "compare minimal extensions",
+        "type": "conceptual",
+        "note": "The quotient construction orders sufficient extensions by refinement. A bistochastic realisation also has to respect a prescribed hidden dynamics."
+      },
+      {
+        "to": "observable-completion",
+        "label": "compare histories",
+        "type": "conceptual",
+        "note": "The three-tier hierarchy separates one-time laws, pair laws and full histories for a fixed model. The dilation problem asks for the existence of a finite device."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "bistochastic-dilations",
+      "title": "Finite Bistochastic Dilations of Markov Chains: Hidden States and Observable Histories",
+      "doi": "10.5281/zenodo.25144820",
+      "date": "2026-12-13",
+      "url": "/papers/bistochastic-dilations"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "faraday",
+    "tier": "tier1",
+    "group": "gravity",
+    "label": "Gravitational Faraday rotation",
+    "eyebrow": "Gravity · 23 November 2026",
+    "status": "conditional",
+    "statusNote": "The two quantizations agree to first order after the ordered limits and velocity matching.",
+    "summary": "Two quantizations of the two-Killing vacuum sector give the same first-order polarization rotation in the velocity-matched narrow-packet limit.",
+    "description": "The calculation begins with a normalizable packet and a regulated detector. Differentiate the full normalized pairing first, remove the oscillator cutoff on the derivative, then take the narrow-packet limit. Both detector choices give the same coefficient at finite width. The limiting value is eight times the clock interval Δτ₀ for all five canonical orderings.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/faraday"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/faraday"
+      }
+    ],
+    "relations": [
+      {
+        "to": "spherical-brst",
+        "label": "another symmetry reduction",
+        "type": "conceptual",
+        "note": "Compare the treatment of the BRST pairing in two different gravitational reductions. The spherical target has its own potential and cohomology conditions."
+      },
+      {
+        "to": "gravity-einstein-1916",
+        "label": "classical starting point",
+        "type": "conceptual",
+        "note": "Start with the classical field equations before imposing the two Killing symmetries and comparing the two quantizations."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "faraday",
+      "title": "First-Order Gravitational Faraday Correspondence in Unpolarized Two-Killing Vacuum General Relativity",
+      "doi": "10.5281/zenodo.24484364",
+      "date": "2026-11-23",
+      "url": "/papers/faraday"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "observable-completion",
+    "tier": "tier1",
+    "group": "readers",
+    "label": "What a record can certify",
+    "eyebrow": "Source and Readout · 24 November 2026",
+    "status": "theorem",
+    "statusNote": "The control-noise comparison fixes a passive instrument, a gapped control alphabet and a common pooled-event weight budget.",
+    "summary": "Two instruments with identical first readings tolerate different amounts of control noise when later records test positivity.",
+    "description": "For the matched passive instruments studied here, coherent Lüders back-action tolerates control noise of order ε. Classical confusion on the same readout loses a logarithmic factor at the stated common pooled weight budget. The test has to work uniformly over trace-one Hermitian candidates with a negative eigenvalue of magnitude at least ε.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/observable-completion"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/observable-completion"
+      }
+    ],
+    "relations": [
+      {
+        "to": "foundation-projected-dynamics",
+        "label": "extends the completion question",
+        "type": "conceptual",
+        "note": "The original completion question is which source distinctions determine future readouts. Here the analysis extends to semigroups and unbounded generators."
+      },
+      {
+        "to": "cscf-operator-origin",
+        "label": "revisits leakage bounds",
+        "type": "conceptual",
+        "note": "The leakage analysis revisits Theorem 11.2 and separates degenerate eigenspaces and non-normal carriers."
+      },
+      {
+        "to": "bistochastic-dilations",
+        "label": "compare histories",
+        "type": "conceptual",
+        "note": "Compare the hierarchy for one device with the existence question for a finite bistochastic realisation."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "observable-completion",
+      "title": "Observable-Quotient Dynamical Completion, Noncommuting Leakage Bounds, and the Five-Silo Realization Hierarchy",
+      "doi": "10.5281/zenodo.24489917",
+      "date": "2026-11-24",
+      "url": "/papers/observable-completion"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "outcome-counts",
+    "tier": "tier1",
+    "group": "measurement",
+    "label": "The cost of keeping all the Fisher information",
+    "eyebrow": "Quantum Measurement · 13 December 2026",
+    "status": "theorem",
+    "statusNote": "The exact lower bound holds for the constructed two-parameter models in odd dimension at least five.",
+    "summary": "Two real parameters can require quadratically many detector outcomes, even when each measurement effect can have arbitrary rank.",
+    "description": "Each edge of a complete graph forces an outcome. The optimal measurement is unique up to splitting and relabelling, and deleting even one required outcome incurs a positive loss. A distance between Gram factorizations measures how close a smaller measurement can come.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/outcome-counts"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/outcome-counts"
+      }
+    ],
+    "relations": [
+      {
+        "to": "reader-readout-design",
+        "label": "compare target preservation",
+        "type": "conceptual",
+        "note": "Compare the cost of retaining a designated target with the exact outcome budget for attaining a Fisher matrix."
+      },
+      {
+        "to": "unsharpness",
+        "label": "compare outcome budgets",
+        "type": "conceptual",
+        "note": "The outcome count also governs whether white noise can reverse a repeatability score. The optimisation target changes."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "outcome-counts",
+      "title": "How Many Outcomes Are Needed to Attain the Quantum Fisher Information?",
+      "doi": "10.5281/zenodo.25141526",
+      "date": "2026-12-13",
+      "url": "/papers/outcome-counts"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "paths-records",
+    "tier": "tier1",
+    "group": "measurement",
+    "label": "A path and a position record",
+    "eyebrow": "Quantum Measurement · 13 December 2026",
+    "status": "theorem",
+    "statusNote": "The one-crossing-particle result assumes the specified two-product superposition in symmetric Dirichlet traps.",
+    "summary": "In a family of symmetric traps, at most one undisturbed Bohmian particle changes sides. Local measurements give a different joint law across times.",
+    "description": "For the specified superposition of ground and first excited products in symmetric Dirichlet traps, at most one particle ever crosses the centre. Given a crossing, each trap’s share of the total energy gap is exactly its chance of hosting that crossing. This determines the sign process and gives a closed expression for the trajectory curve in Helling’s experiment.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/paths-records"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/paths-records"
+      }
+    ],
+    "relations": [
+      {
+        "to": "material-records",
+        "label": "compare retained records",
+        "type": "conceptual",
+        "note": "The retained-record construction follows position information through a physical reset. The box model isolates the distinction between a trajectory and an apparatus reading."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "paths-records",
+      "title": "Bohmian Paths and Position Records at Different Times",
+      "doi": "10.5281/zenodo.25142677",
+      "date": "2026-12-13",
+      "url": "/papers/paths-records"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "sequence-fields",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "The degree a field forgets",
+    "eyebrow": "Arithmetic geometry · Paper I · 15 December 2026",
+    "status": "theorem",
+    "statusNote": "The degree kernel and normalized residue trace require no separation hypothesis. The elliptic reconstruction in Appendix H.7 and H.8 assumes separation.",
+    "summary": "Two rings remember arithmetic data that field cohomology loses. Signed curvature identifies the entire kernel, and a normalized residue trace recovers the difference between lifts.",
+    "description": "One ring controls denominators, the other the normalized absolute value. Requiring forms to be regular on both sides leaves a record of degree. Pass to the field alone and that record can vanish. Theorems 10.1 and 11.1 identify exactly what disappears and how a logarithmic primitive recovers the difference between two lifts. Neither calculation assumes arithmetic separation.",
+    "note": "For two lifts of a field class, the normalized trace of the residue of a logarithmic primitive measures their difference.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/sequence-fields"
+      },
+      {
+        "label": "Arithmetic manifestations of Shadow Theory",
+        "href": "/research/sequence-fields/appendix-h"
+      },
+      {
+        "label": "The Arithmetic Behind the Shadows",
+        "href": "/arithmetic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/sequence-fields"
+      }
+    ],
+    "relations": [
+      {
+        "to": "foundation-minimal-completion",
+        "label": "coarsest sufficient reading",
+        "type": "conceptual",
+        "note": "Appendix H.1 uses constancy on observation fibres and the joint image of the observation and its targets."
+      },
+      {
+        "to": "fixed-prime",
+        "label": "supplies the two rings",
+        "type": "mathematical",
+        "note": "Paper III, Section 9, uses the denominator and norm rings of Paper I to define measured lattice pairs."
+      }
+    ],
+    "equations": [
+      {
+        "tag": "I · 10.2",
+        "title": "The curvature kernel",
+        "tex": "\\ker\\!\\left(H^2(G)\\to H^2_{\\mathrm{dR}}(K/k)\\right)=c(\\mathbb R\\otimes_{\\mathbb Q} k)",
+        "interpretation": "The ordinary complex G uses forms regular at both rings. Passage to the field kills precisely the signed degree classes."
+      }
+    ],
+    "paper": {
+      "slug": "sequence-fields",
+      "title": "Arithmetic Geometry of Rational Sequence Fields: Derivations, Formal Rigidity and Curvature",
+      "doi": "10.5281/zenodo.25220335",
+      "date": "2026-12-15",
+      "url": "/papers/sequence-fields"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "measured-subspaces",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "When dimension is a probability",
+    "eyebrow": "Arithmetic geometry · Paper II · 15 December 2026",
+    "status": "construction",
+    "statusNote": "A mathematical reconstruction by Jeremy Rodgers. The construction and original proofs are due to Levent Alpöge, Anonymous and Claude (Anthropic).",
+    "summary": "Jeremy Rodgers reconstructs the Lean 4 arithmetic system of Levent Alpöge, Anonymous and Claude. Gaussian probabilities measure intersections, and one rational system admits local models at every prime.",
+    "description": "In the arithmetic system of Levent Alpöge, Anonymous and Claude, these probabilities coexist with integer matrices, integral models at each prime and reduction to residue fields. A four-cycle obstruction leads to a tensor functional that governs both the dimensions and the simultaneous losses at finite sets of primes.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/measured-subspaces"
+      },
+      {
+        "label": "Construction, dependencies and attribution",
+        "href": "/research/measured-subspaces/section-1"
+      },
+      {
+        "label": "The Arithmetic Behind the Shadows",
+        "href": "/arithmetic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/measured-subspaces"
+      }
+    ],
+    "relations": [
+      {
+        "to": "fixed-prime",
+        "label": "supplies the measured construction",
+        "type": "mathematical",
+        "note": "Theorem 6.1 of Paper III uses the geometric construction and local realizations of Sections 5 and 6 to obtain a system with a stronger entropy estimate."
+      },
+      {
+        "to": "foundation-target-necessity",
+        "label": "a joint target",
+        "type": "conceptual",
+        "note": "Two marginal dimensions leave room for different intersections. Paper III, Section 13, identifies an additional measurement that recovers the joint dimension."
+      }
+    ],
+    "equations": [
+      {
+        "tag": "II · 1.2",
+        "title": "Dimension and intersection",
+        "tex": "\\mu(S\\vee T)+\\mu(S\\wedge T)=\\mu(S)+\\mu(T)",
+        "interpretation": "In a common measured lattice, knowing the separate dimensions leaves the intersection undetermined. For generating steps the joint Gaussian law supplies it."
+      }
+    ],
+    "paper": {
+      "slug": "measured-subspaces",
+      "title": "An Arithmetic System of Measured Subspaces: Gaussian Filtrations, Local Comparison and Arakelov Degree - A Mathematical Reconstruction of the Alpöge–Anonymous–Claude Lean 4 Development",
+      "doi": "10.5281/zenodo.25220760",
+      "date": "2026-12-15",
+      "url": "/papers/measured-subspaces"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "fixed-prime",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "From one prime to all places",
+    "eyebrow": "Arithmetic geometry · Paper III · 15 December 2026",
+    "status": "theorem",
+    "statusNote": "The fixed-prime condition quantifies over all required placements, finite alphabets and depths. The sharper estimate is an existence theorem for a measured system.",
+    "summary": "A uniform congruence test at one prescribed prime characterizes a global rational product inequality. A measured system attains the sharp entropy coefficient of one half.",
+    "description": "Theorem 2.2 asks the same question for rational tensor geometry. Choose one prime, even 2. A positive retained fraction at every fixed positive size gap, uniform over the required finite formats and depths, characterizes the product inequality across all places. Under the additional geometric laws, one rational input supplies both adelic comparison and a measured arithmetic system.",
+    "note": "Under the geometric laws, the same rational functional can supply the adelic comparison and the measured construction. Its uniqueness remains unproved.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/fixed-prime"
+      },
+      {
+        "label": "The fixed-prime criterion",
+        "href": "/research/fixed-prime/section-2"
+      },
+      {
+        "label": "The sharp estimate",
+        "href": "/research/fixed-prime/section-6"
+      },
+      {
+        "label": "The Arithmetic Behind the Shadows",
+        "href": "/arithmetic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/fixed-prime"
+      }
+    ],
+    "relations": [
+      {
+        "to": "foundation-non-equivalence",
+        "label": "what the measurements lose",
+        "type": "conceptual",
+        "note": "Section 13 gives examples of different joint dimensions at the same marginal masses and different degrees at the same slope distribution."
+      }
+    ],
+    "equations": [
+      {
+        "tag": "III · 2.6",
+        "title": "The retained fraction",
+        "tex": "2^\\delta\\leq 1+3u,\\qquad u=\\frac{R_H(B)}{R_H(X)}",
+        "interpretation": "For integral tensors of the same positive-width format congruent modulo pᴶ, the gap δ is one minus the logarithm of the Euclidean norm of X divided by J log p. The norm ranges from 1 up to, but excluding, pᴶ."
+      },
+      {
+        "tag": "III · 6.3",
+        "title": "The simultaneous estimate",
+        "tex": "\\mathcal L\\leq A(V,w)+\\tfrac12\\operatorname{Ent}(w)",
+        "interpretation": "For each ordered test reaching full space, one supported matrix with the prescribed margins controls the total weighted loss over all primes. The coefficient on the entry term stays at one."
+      }
+    ],
+    "paper": {
+      "slug": "fixed-prime",
+      "title": "A Fixed-Prime Criterion for Adelic Tensor Comparison: Sharp Entropy Bounds and Measured Lattices over Rational Sequence Fields",
+      "doi": "10.5281/zenodo.25228539",
+      "date": "2026-12-15",
+      "url": "/papers/fixed-prime"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "quintic",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "Seventeen rational points",
+    "eyebrow": "Number Theory · 10 December 2026",
+    "status": "theorem",
+    "statusNote": "The rank and enumeration concern the smooth projective curve defined by this specific squarefree quintic.",
+    "summary": "A genus-two quintic has exactly seventeen rational points. Its Jacobian has rank three, beyond the usual classical Chabauty range.",
+    "description": "The Jacobian has Mordell–Weil rank three, larger than the genus. Two-cover descent partitions the search into six realised squareclasses. Elliptic Chabauty at the completely split prime 1597 settles one class using an unconditional rank bound over the field of an unordered pair of roots.",
+    "note": "An independent arithmetic result. The comparison uses two-cover descent and local logarithms.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/quintic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/quintic"
+      }
+    ],
+    "relations": [],
+    "equations": [],
+    "paper": {
+      "slug": "quintic",
+      "title": "Rational Points on a Rank-Three Genus-Two Quintic",
+      "doi": "10.5281/zenodo.25039749",
+      "date": "2026-12-10",
+      "url": "/papers/quintic"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "spherical-brst",
+    "tier": "tier1",
+    "group": "gravity",
+    "label": "The spherical Einstein–scalar flow",
+    "eyebrow": "Gravity · 13 December 2026",
+    "status": "conditional",
+    "statusNote": "The similarity result concerns the positive branch of the leading-logarithm one-loop system.",
+    "summary": "The positive similarity branch of the one-loop flow has a unique real continuation and a finite, nonzero Kasner prefactor.",
+    "description": "At leading logarithmic order the similarity equations reduce to a single Abel equation. Its positive branch continues for every positive similarity variable. The corresponding Lorentzian metrics admit a soliton vector field at the specified expansion rate, with no gradient potential at that rate. The exact n = 4 cone also admits a steady gradient representation.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/spherical-brst"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/spherical-brst"
+      }
+    ],
+    "relations": [
+      {
+        "to": "faraday",
+        "label": "compare BRST pairings",
+        "type": "conceptual",
+        "note": "Two-Killing vacuum gravity gives a separate setting in which a BRST pairing can be compared with a reduced Einstein calculation."
+      },
+      {
+        "to": "gravity-transport-projective",
+        "label": "classical starting point",
+        "type": "conceptual",
+        "note": "The transport construction recovers classical Einstein–matter dynamics. The spherical analysis takes the reduced Einstein–scalar system as its starting point."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "spherical-brst",
+      "title": "Critical BRST Quantization, Perturbative Tidal Structure, and Non-Gradient Ricci-Soliton Renormalization Group Flow of Spherically Reduced Einstein–Scalar Gravity",
+      "doi": "10.5281/zenodo.25139657",
+      "date": "2026-12-13",
+      "url": "/papers/spherical-brst"
+    },
+    "added": "2026-12-15"
+  },
+  {
+    "id": "unsharpness",
+    "tier": "tier1",
+    "group": "measurement",
+    "label": "When noise improves repeatability",
+    "eyebrow": "Quantum Measurement · 13 December 2026",
+    "status": "theorem",
+    "statusNote": "The reversal thresholds concern Mitra’s two instrument-independent scores under uniform outcome noise.",
+    "summary": "White noise can improve a measurement’s worst-input repeatability. Four outcomes suffice for this reversal in every dimension from two upwards.",
+    "description": "The sharp bound for Mitra’s worst-input score fixes the largest possible reversal at each dimension, outcome count and noise level. For the maximally mixed input the threshold is quite different. The score stays monotone through dimension nine, and the first failure in dimension ten takes 91 outcomes.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/unsharpness"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/unsharpness"
+      }
+    ],
+    "relations": [
+      {
+        "to": "observable-completion",
+        "label": "compare records and back-action",
+        "type": "conceptual",
+        "note": "Identical initial outcome probabilities can lead to different abilities to certify positivity with later records."
+      },
+      {
+        "to": "outcome-counts",
+        "label": "compare resource limits",
+        "type": "conceptual",
+        "note": "An outcome budget can also restrict how much Fisher information survives a measurement."
+      }
+    ],
+    "equations": [],
+    "paper": {
+      "slug": "unsharpness",
+      "title": "Quantum Measurement Unsharpness Under White Noise: Sharp Bounds and Recovery from Coincidences",
+      "doi": "10.5281/zenodo.25146109",
+      "date": "2026-12-13",
+      "url": "/papers/unsharpness"
+    },
+    "added": "2026-12-15"
+  },
+  {
     "id": "frame-ground",
     "tier": "frame",
     "group": "frame",

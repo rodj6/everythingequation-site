@@ -1,0 +1,40 @@
+# EverythingEquation · mathematical research access
+
+Use /llms.txt for site navigation. /graph.json is the publication and Reality Atlas graph. Follow its mathematics.manifest field to /research-data/manifest.json. Paths beginning with / resolve against the current origin. All files are static. No client, authentication or JavaScript is required.
+
+## First request
+
+Read /research-data/catalog.json for works, the structure vocabulary and counts. For a streaming alternative use /research-data/papers.jsonl. Each JSONL line is one UTF-8 JSON value. Check status and provenance before using a work. Several versions of an argument can coexist. Follow the paper DOI, publication date, author and edition links in the work index. Credit the source authors. Respect individual publication licences and attribution. Web adaptations and machine extractions may differ from the original typesetting.
+
+## Focus on one result
+
+1. Request /research-data/work/envariance.json. Look for records[].id equal to envariance:theorem:3.1. Use parts[record.part] to retrieve just its block of records. Find the same id in that JSON array. The section, URL and page locate the statement. A page can be the opening page of a section when the exact theorem page was unavailable.
+2. Inspect its text and annotation. Test the invariant-support assumption before carrying a linear error estimate into another model. Read any hypothesis and conclusion records with parent equal to the theorem ID in the context of the complete statement.
+3. Read relations[] URLs from the work index. Select edges where sources includes the ID or target equals it. For proof-of edges, the proof points towards its statement. Follow the proof record back to the printed argument. Across works, the prefix before the first colon is the work ID.
+4. Find the section ID in textParts[].sections. Fetch that part and read the full chapter including notation, adjacent lemmas and supporting calculations. TeX macros are defined in the original source linked by texUrl where supplied. The HTML reader contains accessible equations or vector typesetting with a transcript. Check signs, exponents and matrix layout against the source, particularly for PDF extractions.
+5. Cite the author, title, exact version DOI, section, result number, page when confirmed and full website URL. Include the manifest revision for reproducible index queries. Work checksums cover the indexed representation. PDF digests cover the original bytes.
+
+## The Arithmetic Behind the Shadows
+
+Start at /arithmetic for interactive calculations and /arithmetic#publications for the three preprints and attribution. Fetch the individual work indexes at /research-data/work/sequence-fields.json, /research-data/work/measured-subspaces.json and /research-data/work/fixed-prime.json. Use each work's parts, textParts and relations as described above.
+
+- For the lost cohomology classes start at sequence-fields:theorem:10.1, sequence-fields:theorem:11.1 and sequence-fields:corollary:H.4. Separate the unconditional kernel and trace statements from the prime support recovery under (R) in Appendix H.7–H.8.
+- For the measured construction follow measured-subspaces:theorem:1.1 and Definition 2.16. Credit the original construction to Alpöge, Anonymous and Claude. Rodgers supplied the mathematical reconstruction. Read fixed-prime:theorem:6.1 and fixed-prime:proposition:8.1 for the later existence theorem, optimal entropy coefficient and rescaling test. The new theorem concerns one constructed system.
+- For the prescribed rational input compare fixed-prime:theorem:2.2, fixed-prime:theorem:3.3 and fixed-prime:theorem:7.1. Do not omit the dimensions, modulus depths or relative gap quantifiers. A particular matrix example cannot witness the full criterion.
+- For measured lattices read fixed-prime:theorem:10.4, fixed-prime:theorem:12.2 and fixed-prime:theorem:12.4 with the endpoint example in §10.4. Compare fixed-prime:example:11.6 with §13, then test whether the available marginal data fix a joint measurement. The discussion concerns arithmetic reconstruction. It does not establish a physical interpretation.
+
+## Cross-disciplinary questions
+
+For the least hidden dimension consistent with a finite moment list, inspect covariance-bounds:theorem:4.2 and the source chapter preceding the theorem. Compare its Hankel rank with the rank appearing in an outcome budget. The objects, admissible factorisations and positivity constraints differ. Construct a translation of operations in both directions before claiming equivalence.
+
+Use /research-data/structures.jsonl to pick a structural facet. Its index maps work IDs to counts by type. In each work filter the records on structures, then retrieve only the selected parts. To find reusable methods inspect techniques.jsonl and the linked proof. A reference can be a discussion or a quotation. It need not be a dependency.
+
+For open questions, start at /research-data/problems.jsonl and /research-data/ingredients.jsonl. Check whether a later publication already answers the question. Read the named constraints, partial results, failed approaches and potential counterexamples. Investigate candidate matches via /research-data/discoveries.jsonl. For a chain of results require every premise, respecting variable scope, the same objects, quantifiers, units, boundary cases and regime. Multiple sources can be jointly required. Reject circular justifications. Test any proposed transfer against obstructions.jsonl and counterexamples.jsonl. See translations.jsonl and source-readout.jsonl for optional comparisons.
+
+## Evidence and limitations
+
+Published, extracted and independently verified have different meanings. An extracted record identifies a passage to inspect. Its boundaries, label, classification and any proposed logical decomposition can be wrong. Preserve the complete original quantifiers, regularity conditions, domain and exception classes. Do not present a structure tag, editorial annotation, speculative match or model-generated argument as an established claim. A source-reference reports a documented link, not independent verification. An extracted-from edge identifies provenance. Explicitly separate verified arguments from possible extensions. Historical and superseded records are for comparison. Check for revisions before reusing results. A missing search hit never establishes absence.
+
+## Complete downloads
+
+The manifest lists available JSONL streams and compact JSON parts with byte lengths and SHA-256 digests. The results stream combines the theorem, proposition, lemma, corollary and claim streams. Deduplicate by id. The corpus stream is ordered by work and section. Connections exclude automatically generated discovery proposals, which have their own stream. Some extracted references within connections are provisional too. Always inspect status. The compact schema and field meanings are at /research-schema.json.

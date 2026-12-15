@@ -1,0 +1,933 @@
+{
+  "sha256": "47c95d20be41b84faaad117d92d24bb6b42c9b3ef1aa4f20a643fa7f1d9c55dc",
+  "texSha256": "1aa8afac3073f09bc3a0fb8bbac9dafdbb9fe31db295f8b7b45f02abad85a1f5",
+  "toc": [
+    [
+      "Introduction",
+      3
+    ],
+    [
+      "Spherical reduction, anomaly compensation, and the Scheme P obstruction",
+      4
+    ],
+    [
+      "One-loop Scheme C potential coefficient and free critical BRST quantization",
+      7
+    ],
+    [
+      "Curvature expansion: inner Milne deformation, heat-family primaries, and tidal invariants",
+      13
+    ],
+    [
+      "Regulated mixed curvature and potential",
+      20
+    ],
+    [
+      "Third-order Einstein background, complete pair amplitude, and Weyl eikonal intertwiner",
+      24
+    ],
+    [
+      "Finite areal radius: Whittaker modes and Jacobi scattering",
+      28
+    ],
+    [
+      "One-loop dressing and leading-logarithm Ricci solitons",
+      31
+    ],
+    [
+      "Discussion and reproducibility",
+      38
+    ],
+    [
+      "Declarations",
+      39
+    ],
+    [
+      "Assumptions and theorem-status register",
+      39
+    ]
+  ],
+  "pages": 43,
+  "labels": {
+    "sec:intro": [
+      "1",
+      3
+    ],
+    "eq:conventions": [
+      "1.1",
+      4
+    ],
+    "sec:schemeP": [
+      "2",
+      4
+    ],
+    "eq:spherical_metric": [
+      "2.1",
+      4
+    ],
+    "eq:kuchar_constraints": [
+      "2.2",
+      4
+    ],
+    "eq:kappa_def": [
+      "2.3",
+      4
+    ],
+    "prop:anom_deform": [
+      "1",
+      4
+    ],
+    "eq:HA_deform": [
+      "2.4",
+      4
+    ],
+    "eq:HGc_bracket": [
+      "2.5",
+      4
+    ],
+    "eq:DG_HGc_bracket": [
+      "2.6",
+      4
+    ],
+    "eq:HA_algebra": [
+      "2.7",
+      5
+    ],
+    "eq:Lc_lagrangian": [
+      "2.8",
+      5
+    ],
+    "eq:schwarzian_shift": [
+      "2.9",
+      5
+    ],
+    "thm:schemeP_nogo": [
+      "2",
+      5
+    ],
+    "eq:schemeP_point": [
+      "2.10",
+      5
+    ],
+    "eq:schemeP_free": [
+      "2.11",
+      6
+    ],
+    "eq:schemeP_elliptic": [
+      "2.12",
+      6
+    ],
+    "eq:schemeP_flat_defect": [
+      "2.13",
+      6
+    ],
+    "eq:fourpt_block": [
+      "2.14",
+      6
+    ],
+    "eq:schemeP_liouville_root": [
+      "2.15",
+      6
+    ],
+    "eq:spacelike_grad": [
+      "2.16",
+      6
+    ],
+    "sec:schemeC": [
+      "3",
+      7
+    ],
+    "eq:chiral_currents": [
+      "3.1",
+      7
+    ],
+    "eq:contractions_gamma": [
+      "3.2",
+      7
+    ],
+    "thm:vertex1": [
+      "3",
+      7
+    ],
+    "eq:w_zeta_def": [
+      "3.3",
+      7
+    ],
+    "eq:delta_E": [
+      "3.4",
+      7
+    ],
+    "eq:delta_JE": [
+      "3.5",
+      8
+    ],
+    "eq:vertex1_conds": [
+      "3.6",
+      8
+    ],
+    "eq:B_lin_def": [
+      "3.7",
+      8
+    ],
+    "eq:spherical_target": [
+      "3.8",
+      8
+    ],
+    "thm:schemeC_marginality": [
+      "4",
+      8
+    ],
+    "eq:schemeC_point": [
+      "3.9",
+      9
+    ],
+    "eq:Phi0_prime": [
+      "3.10",
+      9
+    ],
+    "eq:BRR_exact": [
+      "3.11",
+      9
+    ],
+    "eq:exact_marginality_C": [
+      "3.12",
+      9
+    ],
+    "eq:dilaton_scalar": [
+      "3.13",
+      9
+    ],
+    "eq:critical_c": [
+      "3.14",
+      9
+    ],
+    "eq:schemeP_defect": [
+      "3.15",
+      9
+    ],
+    "rem:cjz_credit": [
+      "3.1",
+      10
+    ],
+    "eq:Lm_free": [
+      "3.16",
+      10
+    ],
+    "eq:BRST_charge": [
+      "3.17",
+      10
+    ],
+    "thm:brst_noghost": [
+      "5",
+      10
+    ],
+    "eq:Dplus_def": [
+      "3.18",
+      10
+    ],
+    "eq:mass_shell": [
+      "3.19",
+      11
+    ],
+    "eq:Uk_level1": [
+      "3.20",
+      11
+    ],
+    "eq:null_asymp_pot": [
+      "3.21",
+      11
+    ],
+    "thm:null_potential": [
+      "6",
+      12
+    ],
+    "eq:Omega_mode": [
+      "3.22",
+      12
+    ],
+    "eq:S0_phase": [
+      "3.23",
+      12
+    ],
+    "eq:lf_schrodinger": [
+      "3.24",
+      12
+    ],
+    "eq:repaired_v0": [
+      "3.25",
+      12
+    ],
+    "sec:curvature_exp": [
+      "4",
+      13
+    ],
+    "eq:omega_eps": [
+      "4.1",
+      13
+    ],
+    "eq:L1_warp": [
+      "4.2",
+      13
+    ],
+    "thm:milne_inner": [
+      "7",
+      14
+    ],
+    "eq:GW_def": [
+      "4.3",
+      14
+    ],
+    "eq:M_boost_def": [
+      "4.4",
+      14
+    ],
+    "eq:milne_inner_eq": [
+      "4.5",
+      14
+    ],
+    "rem:prop86_fix": [
+      "4.1",
+      14
+    ],
+    "eq:deltaV_flat": [
+      "4.6",
+      14
+    ],
+    "eq:wkprime_defect": [
+      "4.7",
+      15
+    ],
+    "thm:moller_heat": [
+      "8",
+      15
+    ],
+    "eq:moller_comm": [
+      "4.8",
+      15
+    ],
+    "eq:heat_family": [
+      "4.9",
+      15
+    ],
+    "eq:heat_schrodinger": [
+      "4.10",
+      15
+    ],
+    "eq:PA_PB_split": [
+      "4.11",
+      15
+    ],
+    "eq:eps_mu_state": [
+      "4.12",
+      15
+    ],
+    "rem:gaussian_planck": [
+      "4.2",
+      16
+    ],
+    "rem:c0_schw": [
+      "4.3",
+      17
+    ],
+    "prop:milne_mixing": [
+      "9",
+      17
+    ],
+    "eq:wedge_pde": [
+      "4.13",
+      17
+    ],
+    "eq:same_sheet_flip": [
+      "4.14",
+      17
+    ],
+    "thm:cov_vertex_state2": [
+      "10",
+      17
+    ],
+    "eq:S_anomaly_def": [
+      "4.15",
+      18
+    ],
+    "eq:Lh_cov": [
+      "4.16",
+      18
+    ],
+    "eq:S_spherical_n": [
+      "4.17",
+      18
+    ],
+    "eq:dilaton_laplacian": [
+      "4.18",
+      18
+    ],
+    "eq:Psi2_vacuum": [
+      "4.19",
+      18
+    ],
+    "eq:Psi2_pair_q0": [
+      "4.20",
+      18
+    ],
+    "rem:caveat_c2_thm10": [
+      "4.4",
+      19
+    ],
+    "prop:tidal_invariant": [
+      "11",
+      19
+    ],
+    "eq:laurent_tidal": [
+      "4.21",
+      20
+    ],
+    "sec:mixed_order": [
+      "5",
+      20
+    ],
+    "eq:Lm_pE": [
+      "5.1",
+      20
+    ],
+    "thm:cutoff_shift": [
+      "12",
+      20
+    ],
+    "eq:lin_div_WE": [
+      "5.2",
+      21
+    ],
+    "eq:regulator_noncov": [
+      "5.3",
+      21
+    ],
+    "eq:shell_limit_repaired": [
+      "5.4",
+      21
+    ],
+    "eq:Dm_def": [
+      "5.5",
+      21
+    ],
+    "eq:Dm_asymp": [
+      "5.6",
+      21
+    ],
+    "eq:exact_consistency_Lam": [
+      "5.7",
+      21
+    ],
+    "eq:mixed_tachyon_eq": [
+      "5.8",
+      21
+    ],
+    "eq:p2_exact_n": [
+      "5.9",
+      21
+    ],
+    "thm:mix_state_digamma": [
+      "13",
+      22
+    ],
+    "eq:sigma_digamma": [
+      "5.10",
+      22
+    ],
+    "eq:sigma_tr": [
+      "5.11",
+      23
+    ],
+    "eq:digamma_bose": [
+      "5.12",
+      23
+    ],
+    "rem:caveat_c3": [
+      "5.1",
+      23
+    ],
+    "sec:third_order": [
+      "6",
+      24
+    ],
+    "eq:invariant_gauge_metric": [
+      "6.1",
+      24
+    ],
+    "thm:einstein3": [
+      "14",
+      24
+    ],
+    "eq:exact_warp_ode": [
+      "6.2",
+      24
+    ],
+    "eq:ricci_id_sign": [
+      "6.3",
+      24
+    ],
+    "eq:R_einstein3": [
+      "6.4",
+      24
+    ],
+    "eq:nablaR_einstein3": [
+      "6.5",
+      24
+    ],
+    "eq:S_order3": [
+      "6.6",
+      24
+    ],
+    "eq:h3_n1": [
+      "6.7",
+      25
+    ],
+    "rem:prop116": [
+      "6.1",
+      25
+    ],
+    "thm:cubic_pair_amp": [
+      "15",
+      25
+    ],
+    "eq:Sab_exact": [
+      "6.8",
+      26
+    ],
+    "eq:leading_tower": [
+      "6.9",
+      26
+    ],
+    "eq:cubic_pair_complete": [
+      "6.10",
+      26
+    ],
+    "prop:weyl_eikonal_norm4": [
+      "16",
+      27
+    ],
+    "eq:Lambda_eikonal": [
+      "6.11",
+      27
+    ],
+    "eq:psi_res_weyl": [
+      "6.12",
+      27
+    ],
+    "eq:N_q_Lam": [
+      "6.13",
+      27
+    ],
+    "eq:N_at_0": [
+      "6.14",
+      27
+    ],
+    "rem:caveat_c4": [
+      "6.2",
+      28
+    ],
+    "sec:finite_R": [
+      "7",
+      28
+    ],
+    "thm:whittaker": [
+      "17",
+      28
+    ],
+    "eq:whittaker_ode": [
+      "7.1",
+      28
+    ],
+    "eq:whittaker_params": [
+      "7.2",
+      28
+    ],
+    "eq:whittaker_R": [
+      "7.3",
+      28
+    ],
+    "rem:caveat_c5": [
+      "7.1",
+      29
+    ],
+    "prop:bounce_production": [
+      "18",
+      29
+    ],
+    "eq:bounce_ode": [
+      "7.4",
+      29
+    ],
+    "eq:bounce_law": [
+      "7.5",
+      29
+    ],
+    "rem:caveat_c6": [
+      "7.3",
+      30
+    ],
+    "sec:rg_soliton": [
+      "8",
+      31
+    ],
+    "thm:dress_alpha2": [
+      "19",
+      31
+    ],
+    "eq:pqw2_exact": [
+      "8.1",
+      31
+    ],
+    "eq:Pi_polys": [
+      "8.2",
+      31
+    ],
+    "eq:leading_logs_alpha2": [
+      "8.3",
+      31
+    ],
+    "thm:ricci_soliton_abel": [
+      "20",
+      32
+    ],
+    "eq:sim_ansatz": [
+      "8.4",
+      32
+    ],
+    "eq:WQ_system": [
+      "8.5",
+      32
+    ],
+    "eq:Q_zeta_ode": [
+      "8.6",
+      32
+    ],
+    "eq:abel_canonical": [
+      "8.7",
+      32
+    ],
+    "eq:nongrad_soliton": [
+      "8.8",
+      33
+    ],
+    "eq:HK_system": [
+      "8.9",
+      33
+    ],
+    "eq:HK_to_Qzeta": [
+      "8.10",
+      33
+    ],
+    "eq:n4_hyperbola": [
+      "8.11",
+      33
+    ],
+    "eq:parabolic_scaling": [
+      "8.12",
+      34
+    ],
+    "rem:caveat_c7_loops": [
+      "8.1",
+      34
+    ],
+    "thm:borel_kasner": [
+      "21",
+      34
+    ],
+    "eq:W_formal": [
+      "8.13",
+      34
+    ],
+    "eq:Q_formal": [
+      "8.14",
+      34
+    ],
+    "eq:kasner_approach": [
+      "8.15",
+      35
+    ],
+    "eq:kasner_law": [
+      "8.16",
+      35
+    ],
+    "eq:prepared_ode": [
+      "8.17",
+      35
+    ],
+    "eq:borel_fixed_point": [
+      "8.18",
+      35
+    ],
+    "eq:dF_dQ_neg": [
+      "8.19",
+      36
+    ],
+    "eq:kasner_log_ode": [
+      "8.20",
+      36
+    ],
+    "tab:borel_verification": [
+      "1",
+      37
+    ],
+    "prop:negative_U_dS": [
+      "22",
+      37
+    ],
+    "eq:negative_flat_difference": [
+      "8.21",
+      37
+    ],
+    "eq:dS_saddle": [
+      "8.22",
+      37
+    ],
+    "eq:dS_eigenvalues": [
+      "8.23",
+      37
+    ],
+    "eq:negative_coefficients": [
+      "8.24",
+      38
+    ],
+    "sec:discussion": [
+      "9",
+      38
+    ],
+    "subsec:verification": [
+      "9.1",
+      38
+    ],
+    "subsec:open_problems": [
+      "9.2",
+      38
+    ],
+    "tab:verification_suites": [
+      "2",
+      39
+    ],
+    "subsec:conclusion": [
+      "9.3",
+      39
+    ],
+    "app:register": [
+      "A",
+      39
+    ],
+    "tab:theorem_register": [
+      "3",
+      40
+    ],
+    "cite.bakas2005": [
+      "bakas2005",
+      41
+    ],
+    "cite.balser2000": [
+      "balser2000",
+      41
+    ],
+    "cite.batat2011": [
+      "batat2011",
+      41
+    ],
+    "cite.bcmn1972": [
+      "bcmn1972",
+      41
+    ],
+    "cite.bjl1996": [
+      "bjl1996",
+      41
+    ],
+    "cite.braaksma1992": [
+      "braaksma1992",
+      41
+    ],
+    "cite.brozos2013": [
+      "brozos2013",
+      41
+    ],
+    "cite.carpi_weiner2005": [
+      "carpi_weiner2005",
+      42
+    ],
+    "cite.cfmp1985": [
+      "cfmp1985",
+      41
+    ],
+    "cite.cjz1996": [
+      "cjz1996",
+      42
+    ],
+    "cite.costin1998": [
+      "costin1998",
+      42
+    ],
+    "cite.costin2009": [
+      "costin2009",
+      42
+    ],
+    "cite.dlmf_ch10": [
+      "dlmf_ch10",
+      43
+    ],
+    "cite.dlmf_ch13": [
+      "dlmf_ch13",
+      43
+    ],
+    "cite.fgkv2001": [
+      "fgkv2001",
+      42
+    ],
+    "cite.fgz1986": [
+      "fgz1986",
+      42
+    ],
+    "cite.friedan1985": [
+      "friedan1985",
+      42
+    ],
+    "cite.gkv2002": [
+      "gkv2002",
+      42
+    ],
+    "cite.goddard_thorn1972": [
+      "goddard_thorn1972",
+      42
+    ],
+    "cite.grumiller_jackiw2010": [
+      "grumiller_jackiw2010",
+      42
+    ],
+    "cite.hadasz_jaskolski_piatek2005": [
+      "hadasz_jaskolski_piatek2005",
+      42
+    ],
+    "cite.hellerman_swanson2008": [
+      "hellerman_swanson2008",
+      42
+    ],
+    "cite.hkt1976": [
+      "hkt1976",
+      42
+    ],
+    "cite.kato_ogawa1983": [
+      "kato_ogawa1983",
+      42
+    ],
+    "cite.krv1997": [
+      "krv1997",
+      43
+    ],
+    "cite.kuchar1989": [
+      "kuchar1989",
+      42
+    ],
+    "cite.kuchar1994": [
+      "kuchar1994",
+      42
+    ],
+    "cite.mwz1994": [
+      "mwz1994",
+      43
+    ],
+    "cite.osw2005": [
+      "osw2005",
+      43
+    ],
+    "cite.osw2006": [
+      "osw2006",
+      43
+    ],
+    "cite.osw2007": [
+      "osw2007",
+      43
+    ],
+    "cite.polchinski1998": [
+      "polchinski1998",
+      43
+    ],
+    "cite.polyanin_zaitsev2002": [
+      "polyanin_zaitsev2002",
+      43
+    ],
+    "cite.prt2003": [
+      "prt2003",
+      43
+    ],
+    "cite.shale1962": [
+      "shale1962",
+      43
+    ],
+    "cite.teitelboim1973": [
+      "teitelboim1973",
+      43
+    ]
+  },
+  "bibliography": "\\begin{thebibliography}{36}\n\\providecommand{\\natexlab}[1]{#1}\n\\providecommand{\\url}[1]{\\texttt{#1}}\n\\expandafter\\ifx\\csname urlstyle\\endcsname\\relax\n  \\providecommand{\\doi}[1]{doi: #1}\\else\n  \\providecommand{\\doi}{doi: \\begingroup \\urlstyle{rm}\\Url}\\fi\n\n\\bibitem[Bakas(2005)]{bakas2005}\nIoannis Bakas.\n\\newblock Ricci flows and their integrability in two dimensions.\n\\newblock \\emph{Comptes Rendus Physique}, 6\\penalty0 (2):\\penalty0 175--184,\n  2005.\n\\newblock \\doi{10.1016/j.crhy.2005.02.004}.\n\n\\bibitem[Balser(2000)]{balser2000}\nWerner Balser.\n\\newblock \\emph{Formal Power Series and Linear Systems of Meromorphic Ordinary\n  Differential Equations}.\n\\newblock Universitext. Springer, New York, 2000.\n\\newblock ISBN 978-0-387-98690-6.\n\n\\bibitem[Batat et~al.(2011)Batat, Brozos-V{\\'a}zquez, Garc{\\'i}a-R{\\'i}o, and\n  Gavino-Fern{\\'a}ndez]{batat2011}\nW.~Batat, Miguel Brozos-V{\\'a}zquez, Eduardo Garc{\\'i}a-R{\\'i}o, and Sandra\n  Gavino-Fern{\\'a}ndez.\n\\newblock Ricci solitons on lorentzian manifolds with large isometry groups.\n\\newblock \\emph{Bulletin of the London Mathematical Society}, 43\\penalty0\n  (6):\\penalty0 1219--1227, 2011.\n\\newblock \\doi{10.1112/blms/bdr057}.\n\n\\bibitem[Benedict et~al.(1996)Benedict, Jackiw, and Lee]{bjl1996}\nE.~Benedict, R.~Jackiw, and H.-J. Lee.\n\\newblock Functional {S}chr\\\"odinger and {BRST} quantization of\n  $(1+1)$-dimensional gravity.\n\\newblock \\emph{Physical Review D}, 54\\penalty0 (10):\\penalty0 6213--6225,\n  1996.\n\\newblock \\doi{10.1103/PhysRevD.54.6213}.\n\n\\bibitem[Berger et~al.(1972)Berger, Chitre, Moncrief, and Nutku]{bcmn1972}\nBeverly~K. Berger, D.~M. Chitre, Vincent~E. Moncrief, and Yavuz Nutku.\n\\newblock Hamiltonian formulation of spherically symmetric gravitational\n  fields.\n\\newblock \\emph{Physical Review D}, 5\\penalty0 (10):\\penalty0 2467--2472, 1972.\n\\newblock \\doi{10.1103/PhysRevD.5.2467}.\n\n\\bibitem[Braaksma(1992)]{braaksma1992}\nBoele L.~J. Braaksma.\n\\newblock Multisummability of formal power series solutions of nonlinear\n  meromorphic differential equations.\n\\newblock \\emph{Annales de l'Institut Fourier}, 42\\penalty0 (3):\\penalty0\n  517--540, 1992.\n\\newblock \\doi{10.5802/aif.1301}.\n\n\\bibitem[Brozos-V{\\'a}zquez et~al.(2013)Brozos-V{\\'a}zquez, Garc{\\'i}a-R{\\'i}o,\n  and Gavino-Fern{\\'a}ndez]{brozos2013}\nMiguel Brozos-V{\\'a}zquez, Eduardo Garc{\\'i}a-R{\\'i}o, and Sandra\n  Gavino-Fern{\\'a}ndez.\n\\newblock Locally conformally flat lorentzian gradient ricci solitons.\n\\newblock \\emph{Journal of Geometric Analysis}, 23:\\penalty0 1196--1212, 2013.\n\\newblock \\doi{10.1007/s12220-011-9283-z}.\n\n\\bibitem[Callan et~al.(1985)Callan, Friedan, Martinec, and Perry]{cfmp1985}\nCurtis~G. Callan, Daniel Friedan, Emil~J. Martinec, and Malcolm~J. Perry.\n\\newblock Strings in background fields.\n\\newblock \\emph{Nuclear Physics B}, 262\\penalty0 (4):\\penalty0 593--609, 1985.\n\\newblock \\doi{10.1016/0550-3213(85)90506-1}.\n\n\\bibitem[Cangemi et~al.(1996)Cangemi, Jackiw, and Zwiebach]{cjz1996}\nDaniel Cangemi, Roman Jackiw, and Barton Zwiebach.\n\\newblock Physical states in matter-coupled dilaton gravity.\n\\newblock \\emph{Annals of Physics}, 245\\penalty0 (2):\\penalty0 408--444, 1996.\n\\newblock \\doi{10.1006/aphy.1996.0015}.\n\n\\bibitem[Carpi and Weiner(2005)]{carpi_weiner2005}\nSebastiano Carpi and Mih\\'aly Weiner.\n\\newblock On the uniqueness of diffeomorphism symmetry in conformal field\n  theory.\n\\newblock \\emph{Communications in Mathematical Physics}, 258\\penalty0\n  (1):\\penalty0 203--223, 2005.\n\\newblock \\doi{10.1007/s00220-005-1335-4}.\n\n\\bibitem[Costin(1998)]{costin1998}\nOvidiu Costin.\n\\newblock On {B}orel summation and {S}tokes phenomena for rank-$1$ nonlinear\n  systems of ordinary differential equations.\n\\newblock \\emph{Duke Mathematical Journal}, 93\\penalty0 (2):\\penalty0 289--344,\n  1998.\n\\newblock \\doi{10.1215/S0012-7094-98-09311-5}.\n\n\\bibitem[Costin(2009)]{costin2009}\nOvidiu Costin.\n\\newblock \\emph{Asymptotics and {B}orel Summability}.\n\\newblock Chapman \\& Hall/CRC, Boca Raton, FL, 2009.\n\\newblock ISBN 978-1-4200-7031-6.\n\n\\bibitem[Fischer et~al.(2001)Fischer, Grumiller, Kummer, and\n  Vassilevich]{fgkv2001}\nP.~Fischer, D.~Grumiller, W.~Kummer, and D.~V. Vassilevich.\n\\newblock S-matrix for s-wave gravitational scattering.\n\\newblock \\emph{Physics Letters B}, 521\\penalty0 (3--4):\\penalty0 357--363,\n  2001.\n\\newblock \\doi{10.1016/S0370-2693(01)01242-7}.\n\\newblock Erratum: Phys. Lett. B 532 (2002) 373.\n\n\\bibitem[Frenkel et~al.(1986)Frenkel, Garland, and Zuckerman]{fgz1986}\nIgor~B. Frenkel, Howard Garland, and Gregg~J. Zuckerman.\n\\newblock Semi-infinite cohomology and string theory.\n\\newblock \\emph{Proceedings of the National Academy of Sciences of the United\n  States of America}, 83\\penalty0 (22):\\penalty0 8442--8446, 1986.\n\\newblock \\doi{10.1073/pnas.83.22.8442}.\n\n\\bibitem[Friedan(1985)]{friedan1985}\nDaniel~H. Friedan.\n\\newblock Nonlinear models in $2+\\epsilon$ dimensions.\n\\newblock \\emph{Annals of Physics}, 163\\penalty0 (2):\\penalty0 318--419, 1985.\n\\newblock \\doi{10.1016/0003-4916(85)90384-7}.\n\n\\bibitem[Goddard and Thorn(1972)]{goddard_thorn1972}\nP.~Goddard and C.~B. Thorn.\n\\newblock Compatibility of the dual {P}omeron with unitarity and the absence of\n  ghosts in the dual resonance model.\n\\newblock \\emph{Physics Letters B}, 40\\penalty0 (2):\\penalty0 235--238, 1972.\n\\newblock \\doi{10.1016/0370-2693(72)90420-0}.\n\n\\bibitem[Grumiller et~al.(2002)Grumiller, Kummer, and Vassilevich]{gkv2002}\nD.~Grumiller, W.~Kummer, and D.~V. Vassilevich.\n\\newblock Dilaton gravity in two dimensions.\n\\newblock \\emph{Physics Reports}, 369\\penalty0 (4--5):\\penalty0 327--430, 2002.\n\\newblock \\doi{10.1016/S0370-1573(02)00267-3}.\n\n\\bibitem[Grumiller and Jackiw(2010)]{grumiller_jackiw2010}\nDaniel Grumiller and Roman Jackiw.\n\\newblock Liouville gravity from {E}instein gravity.\n\\newblock In Subir Ghosh and Gautam Kar, editors, \\emph{Recent Developments in\n  Theoretical Physics}, volume~9 of \\emph{Statistical Science and\n  Interdisciplinary Research}, pages 331--343. World Scientific, Singapore,\n  2010.\n\\newblock \\doi{10.1142/9789814287333_0015}.\n\n\\bibitem[Hadasz et~al.(2005)Hadasz, Jask{\\'o}lski, and Pi{\\k\n  a}tek]{hadasz_jaskolski_piatek2005}\nLeszek Hadasz, Zbigniew Jask{\\'o}lski, and Marcin Pi{\\k a}tek.\n\\newblock Analytic continuation formulae for the {BPZ} conformal block.\n\\newblock \\emph{Acta Physica Polonica B}, 36\\penalty0 (3):\\penalty0 845--864,\n  2005.\n\\newblock URL \\url{https://arxiv.org/abs/hep-th/0409258}.\n\n\\bibitem[Hellerman and Swanson(2008)]{hellerman_swanson2008}\nSimeon Hellerman and Ian Swanson.\n\\newblock Cosmological solutions of supercritical string theory.\n\\newblock \\emph{Physical Review D}, 77:\\penalty0 126011, 2008.\n\\newblock \\doi{10.1103/PhysRevD.77.126011}.\n\\newblock URL \\url{https://arxiv.org/abs/hep-th/0611317}.\n\n\\bibitem[Hojman et~al.(1976)Hojman, Kucha\\v{r}, and Teitelboim]{hkt1976}\nSergio~A. Hojman, Karel Kucha\\v{r}, and Claudio Teitelboim.\n\\newblock Geometrodynamics regained.\n\\newblock \\emph{Annals of Physics}, 96\\penalty0 (1):\\penalty0 88--135, 1976.\n\\newblock \\doi{10.1016/0003-4916(76)90112-3}.\n\n\\bibitem[Kato and Ogawa(1983)]{kato_ogawa1983}\nMitsuhiro Kato and Kaku Ogawa.\n\\newblock Covariant quantization of string based on {BRS} invariance.\n\\newblock \\emph{Nuclear Physics B}, 212\\penalty0 (3):\\penalty0 443--460, 1983.\n\\newblock \\doi{10.1016/0550-3213(83)90680-6}.\n\n\\bibitem[Kucha\\v{r}(1989)]{kuchar1989}\nKarel~V. Kucha\\v{r}.\n\\newblock Dirac constraint quantization of a parametrized field theory by\n  anomaly-free operator representations of spacetime diffeomorphisms.\n\\newblock \\emph{Physical Review D}, 39\\penalty0 (8):\\penalty0 2263--2280, 1989.\n\\newblock \\doi{10.1103/PhysRevD.39.2263}.\n\n\\bibitem[Kucha\\v{r}(1994)]{kuchar1994}\nKarel~V. Kucha\\v{r}.\n\\newblock Geometrodynamics of {S}chwarzschild black holes.\n\\newblock \\emph{Physical Review D}, 50\\penalty0 (6):\\penalty0 3961--3981, 1994.\n\\newblock \\doi{10.1103/PhysRevD.50.3961}.\n\n\\bibitem[Kucha\\v{r} et~al.(1997)Kucha\\v{r}, Romano, and Varadarajan]{krv1997}\nKarel~V. Kucha\\v{r}, Joseph~D. Romano, and Madhavan Varadarajan.\n\\newblock Dirac constraint quantization of a dilatonic model of gravitational\n  collapse.\n\\newblock \\emph{Physical Review D}, 55\\penalty0 (2):\\penalty0 795--808, 1997.\n\\newblock \\doi{10.1103/PhysRevD.55.795}.\n\n\\bibitem[Mukhanov et~al.(1994)Mukhanov, Wipf, and Zelnikov]{mwz1994}\nV.~Mukhanov, A.~Wipf, and A.~Zelnikov.\n\\newblock On {4D}-{H}awking radiation from effective action.\n\\newblock \\emph{Physics Letters B}, 332\\penalty0 (3--4):\\penalty0 283--291,\n  1994.\n\\newblock \\doi{10.1016/0370-2693(94)91255-6}.\n\n\\bibitem[{NIST Digital Library of Mathematical Functions}(2024)]{dlmf_ch13}\n{NIST Digital Library of Mathematical Functions}.\n\\newblock Chapter 13: Confluent hypergeometric functions (sections\n  13.14--13.21, {W}hittaker functions), authored by {A. B. Olde Daalhuis}.\n\\newblock \\url{https://dlmf.nist.gov/13}, 2024.\n\\newblock Release 1.2.0, F. W. J. Olver et al., eds.\n\n\\bibitem[Oliynyk et~al.(2005)Oliynyk, Suneeta, and Woolgar]{osw2005}\nTodd~A. Oliynyk, V.~Suneeta, and Eric Woolgar.\n\\newblock Irreversibility of world-sheet renormalization group flow.\n\\newblock \\emph{Physics Letters B}, 610\\penalty0 (1--2):\\penalty0 115--121,\n  2005.\n\\newblock \\doi{10.1016/j.physletb.2005.01.077}.\n\n\\bibitem[Oliynyk et~al.(2006)Oliynyk, Suneeta, and Woolgar]{osw2006}\nTodd~A. Oliynyk, V.~Suneeta, and Eric Woolgar.\n\\newblock A gradient flow for worldsheet nonlinear sigma models.\n\\newblock \\emph{Nuclear Physics B}, 739\\penalty0 (3):\\penalty0 441--458, 2006.\n\\newblock \\doi{10.1016/j.nuclphysb.2006.01.036}.\n\n\\bibitem[Oliynyk et~al.(2007)Oliynyk, Suneeta, and Woolgar]{osw2007}\nTodd~A. Oliynyk, V.~Suneeta, and Eric Woolgar.\n\\newblock Metric for gradient renormalization group flow of the worldsheet\n  sigma model beyond first order.\n\\newblock \\emph{Physical Review D}, 76\\penalty0 (4):\\penalty0 045001, 2007.\n\\newblock \\doi{10.1103/PhysRevD.76.045001}.\n\n\\bibitem[Olver and Maximon(2024)]{dlmf_ch10}\nF.~W.~J. Olver and L.~C. Maximon.\n\\newblock Bessel functions.\n\\newblock NIST Digital Library of Mathematical Functions, Chapter 10, 2024.\n\\newblock URL \\url{https://dlmf.nist.gov/10}.\n\\newblock Release 1.2.0, F. W. J. Olver et al., eds.\n\n\\bibitem[Papadopoulos et~al.(2003)Papadopoulos, Russo, and Tseytlin]{prt2003}\nG.~Papadopoulos, J.~G. Russo, and A.~A. Tseytlin.\n\\newblock Solvable model of strings in a time-dependent plane-wave background.\n\\newblock \\emph{Classical and Quantum Gravity}, 20\\penalty0 (5):\\penalty0\n  969--1016, 2003.\n\\newblock \\doi{10.1088/0264-9381/20/5/313}.\n\n\\bibitem[Polchinski(1998)]{polchinski1998}\nJoseph Polchinski.\n\\newblock \\emph{String Theory, Volume 1: An Introduction to the Bosonic\n  String}.\n\\newblock Cambridge University Press, Cambridge, 1998.\n\\newblock ISBN 978-0-521-63303-1.\n\n\\bibitem[Polyanin and Zaitsev(2002)]{polyanin_zaitsev2002}\nAndrei~D. Polyanin and Valentin~F. Zaitsev.\n\\newblock \\emph{Handbook of Exact Solutions for Ordinary Differential\n  Equations}.\n\\newblock Chapman \\& Hall/CRC, Boca Raton, FL, 2nd edition, 2002.\n\\newblock ISBN 978-1-58488-297-8.\n\n\\bibitem[Shale(1962)]{shale1962}\nDavid Shale.\n\\newblock Linear symmetries of free boson fields.\n\\newblock \\emph{Transactions of the American Mathematical Society},\n  103\\penalty0 (1):\\penalty0 149--167, 1962.\n\\newblock \\doi{10.1090/S0002-9947-1962-0137504-6}.\n\n\\bibitem[Teitelboim(1973)]{teitelboim1973}\nClaudio Teitelboim.\n\\newblock How commutators of constraints reflect the spacetime structure.\n\\newblock \\emph{Annals of Physics}, 79\\penalty0 (2):\\penalty0 542--557, 1973.\n\\newblock \\doi{10.1016/0003-4916(73)90096-1}.\n\n\\end{thebibliography}\n",
+  "pageMatches": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "missingWords": {
+    "calibration": 1,
+    "intertwiner": 1,
+    "satisfy": 1,
+    "zquez": 2,
+    "ndez": 2,
+    "dinger": 1,
+    "disciplinary": 1,
+    "lski": 1
+  },
+  "additionalWords": {
+    "twiner": 1,
+    "satisfying": 1,
+    "ibration": 1,
+    "azquez": 2,
+    "andez": 2,
+    "odinger": 1,
+    "gautam": 1,
+    "interdisciplinary": 1,
+    "olski": 1,
+    "piatek": 1
+  }
+}

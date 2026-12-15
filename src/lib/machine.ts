@@ -12,6 +12,7 @@ import { rhChapters, rhChapterUrl, rhFinalAssemblyUrl, rhLiteratureAuditUrl, rhP
 import { rhMuseum } from '@/config/rh-museum';
 import { exhibits as museumExhibits } from '@/lib/rh-museum/exhibits';
 import museumChapters from '@/generated/rh-museum/manuscript.json';
+import {researchEditions} from '@/lib/research-editions';
 import { ads4Edition, newReadingEditions, readingChapterUrl } from '@/config/new-reading-editions';
 /**
  * MACHINE-READABLE ENDPOINT GENERATORS
@@ -85,6 +86,7 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
   const articles = listArticles();
 
   const urls: Array<{ loc: string; lastmod?: string; priority: string }> = [
+    ...researchEditions.flatMap(p=>[p.route,...p.chapters.map(c=>p.route+'/'+c.slug)].map(loc=>({loc,lastmod:p.date,priority:'0.8'}))),
     ...newReadingEditions.flatMap(edition => {
       const lastmod = edition.publicationDate ?? edition.date;
       return [
@@ -132,7 +134,7 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
       priority:
         n.href === '/'
           ? '1.0'
-          : n.href === '/monograph' || n.href === '/atlas' || n.href === '/quantum-measurement' || n.href === '/consciousness'
+          : n.href === '/arithmetic' || n.href === '/monograph' || n.href === '/atlas' || n.href === '/quantum-measurement' || n.href === '/consciousness'
             ? '0.9'
             : '0.8',
     })),
@@ -186,6 +188,7 @@ export async function generateFeed(baseUrl: string): Promise<string> {
   const canonical = await getCanonicalPapers();
 
   const entries = [
+    ...researchEditions.map(p=>({title:p.title,url:canonicalBase+p.route,date:p.date,summary:p.summary})),
     ...newReadingEditions.map(edition => ({
       title: edition.title,
       url: canonicalBase + edition.route,
@@ -310,6 +313,13 @@ export async function generateLlmsTxt(): Promise<string> {
     `> ${site.tagline}`,
     '',
     site.description,
+    '',
+    '## Mathematical discovery',
+    '- [The Arithmetic Behind the Shadows]('+baseUrl+'/arithmetic) · Three preprints. Distinguish the independent two-ring geometry, reconstruction of the Alpöge–Anonymous–Claude system and fixed-prime extensions. See /arithmetic#publications for attribution.',
+    '- [Retrieval and citation guide]('+baseUrl+'/llms-full.txt)',
+    '- [Dataset manifest]('+baseUrl+'/research-data/manifest.json) · [Human explorer]('+baseUrl+'/discovery)',
+    'Read the source passage and proof before citing any indexed statement. Proposed links are research questions.',
+    ...researchEditions.map(p=>'- ['+p.title+']('+baseUrl+p.route+') · [Index]('+baseUrl+'/research-data/work/'+p.id+'.json)'),
     '',
     '## AdS4 gravitational reconstruction and Haar unitary derivative moments',
     ...newReadingEditions.flatMap(edition => [
@@ -560,6 +570,8 @@ export async function generateGraph() {
   const publicProblemSlugs = new Set(problems.map((problem) => problem.slug));
 
   const nodes = [
+    {id:'arithmetic',type:'research-programme',title:'The Arithmetic Behind the Shadows',url:baseUrl+'/arithmetic'},
+    ...researchEditions.flatMap(p=>p.chapters.map(c=>({id:'edition:'+p.id+':'+c.slug,type:'reading-chapter',title:c.title,url:baseUrl+p.route+'/'+c.slug,paper:'paper:'+p.id}))),
     ...newReadingEditions.flatMap(edition => edition.chapters.map(chapter => ({
       id: `article:${edition.id}:${chapter.slug}`,
       type: 'manuscript-reading-chapter',
@@ -809,6 +821,12 @@ export async function generateGraph() {
     relation: string;
     [key: string]: unknown;
   }> = [];
+  for (const p of researchEditions) {
+    if (['sequence-fields','measured-subspaces','fixed-prime'].includes(p.id)) {
+      edges.push({from:'arithmetic',to:'paper:'+p.id,relation:'contains-publication'})
+    }
+    for (const c of p.chapters) edges.push({from:'paper:'+p.id,to:'edition:'+p.id+':'+c.slug,relation:'contains-reading-chapter'})
+  }
   for (const edition of newReadingEditions) {
     const articleId = `article:${edition.id}`;
     edges.push({ from: articleId, to: `paper:${edition.id}`, relation: 'publication-record' });
@@ -1084,6 +1102,7 @@ export async function generateGraph() {
     description: site.description,
     url: baseUrl,
     generated: 'build-time',
+    mathematics:{manifest:baseUrl+'/research-data/manifest.json',guide:baseUrl+'/llms-full.txt',explore:baseUrl+'/discovery',status:'Proposed connections are separate from publication authority.'},
     author: { ...site.author, url: `${baseUrl}/about` },
     authority: {
       canonicalStack: site.canonicalStack,

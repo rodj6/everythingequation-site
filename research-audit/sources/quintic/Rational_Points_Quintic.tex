@@ -1,0 +1,1299 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array}
+\usepackage{mathtools,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\title[Rational points on a rank-three genus-two quintic]{Rational points on a rank-three genus-two quintic}
+\author{Jeremy Rodgers}
+\address{Independent researcher}
+\urladdr{https://everythingequation.com}
+\subjclass[2020]{11G30, 11G10, 14G05}
+\keywords{Rational points, genus two, two-cover descent, elliptic Chabauty}
+\date{}
+\begin{document}
+\begin{abstract}
+We determine the rational points of the smooth projective genus-two curve
+\(y^2=1+x^2(x-3)(x-1)(x-4)\) and prove that its Jacobian has Mordell--Weil
+rank three. Two-cover descent leaves six realized squareclasses. One
+class is resolved by elliptic Chabauty at the completely split prime
+\(1597\), using an unconditional rank bound over the field of an
+unordered pair of roots. For the other five classes, a dyadic
+logarithm quotient and the global Kummer bounds restrict the first
+nonzero digit, without requiring Mordell--Weil generators for the
+auxiliary elliptic curves. There are exactly seventeen rational
+points. The sharp logarithmic height of a finite abscissa is
+\(\log 9\).
+\end{abstract}
+\maketitle
+\begin{center}
+\small \href{https://everythingequation.com}{everythingequation.com}
+\qquad
+DOI \href{https://doi.org/10.5281/zenodo.25039749}{\nolinkurl{10.5281/zenodo.25039749}}
+\end{center}
+
+\section{Introduction}
+Let
+\[
+ F(x)=1+x^2(x-3)(x-1)(x-4)=x^5-8x^4+19x^3-12x^2+1
+\]
+and let \(B/\Q\) be the smooth projective curve of function field
+\(\Q(x,\sqrt{F(x)})\). The discriminant computation below shows that
+\(F\) is squarefree. The double cover \(x:B\to\mathbb P^1\) is ramified
+at its five roots and at infinity. Thus \(B\) has genus two and a
+unique point \(\infty\) above the pole of \(x\), which is rational.
+Write \(J=\operatorname{Jac}(B)\).
+
+\begin{theorem}\label{thm:main}
+The group \(J(\Q)\) has rank three. The rational points on \(B\) are
+\(\infty\) and the points \((x,\pm y_+)\) in the following table.
+In particular, \(\#B(\Q)=17\), and
+\(\max_{P\in B(\Q)\setminus\{\infty\}}h(x(P))=\log 9\).
+\[
+\begin{array}{c|rrrrrrrr}
+x & 0 & 1 & 2 & 3 & 4 & 1/4 & 4/9 & 7/9 \\
+\midrule
+y_+ & 1 & 1 & 3 & 1 & 1 & 23/32 & 13/243 & 47/243
+\end{array}
+\]
+Here \(h(a/c)=\log\max(|a|,c)\) for relatively prime integers
+\(a,c\) with \(c>0\), and \(\log\) is natural.
+\end{theorem}
+
+The rank is already larger than the genus, so the usual rank
+hypothesis for classical Chabauty on \(J\) is not available. We use
+two-cover descent and pass to elliptic curves over number fields, as
+in \cite{bruisint2004,bruin2003}. The six descent classes are all
+realized, so deciding whether each cover has a rational point does not
+suffice. For the class marked by \(3\), a bound on the full global
+elliptic Kummer image is sharp and identifies the relevant logarithm
+span at \(1597\). For each other class, we retain the entire computed
+Kummer upper space and use a first-digit obstruction after taking the
+quotient by the saturated span of particular rational points. This is
+a relative use of the Selmer-group Chabauty principle
+of \cite{stollselmer}. It does not assume that the known points span
+the full group.
+
+The proof combines exact arithmetic in number fields with finite
+computations in local residue rings. The numbered sections specify
+the input to each computation and the inference made from its
+output. The separate supplement gives the executable certificate
+chain. In particular, agreement of exported unit rows is checked
+before the exclusions are run on regenerated data.
+
+\section{The quintic field and the rank of the Jacobian}\label{sec:rank}
+
+Write \(f=F\) and put \(k=\Q(\alpha)\)
+with \(f(\alpha)=0\), and write \(J=\operatorname{Jac}(B)\).
+Throughout, the roots \(\alpha_i\) are numbered in their increasing
+real order when a real embedding is in use.
+
+\begin{proposition}\label{prop:quintic-field}
+The field \(k\) is totally real, with ring of integers \(\Z[\alpha]\),
+discriminant \(36497\), and class number one. The splitting field of
+\(f\) has Galois group \(S_5\). The prime \(2\) is inert in \(k\).
+\end{proposition}
+\begin{proof}
+Modulo 2 the polynomial is \(X^5+X^3+1\). It has no root in
+\(\mathbb F_2\) and is not divisible by \(X^2+X+1\), so it is
+irreducible. The resultant \(\operatorname{Res}(f,f')=36497\) is
+prime (trial division through 191); in particular the index of
+\(\Z[\alpha]\) in \(\mathcal O_k\) is one. Evaluating \(f\) at the
+endpoints gives one root in each of
+\[
+ (-1,0),\quad (0,1/2),\quad (1/2,1),\quad (3,7/2),\quad (7/2,4).
+\]
+The Minkowski bound is \(5!\sqrt{36497}/5^5<8\). Modulo
+\(3,5,7\) the lists of roots are respectively \(\{2\},\varnothing,
+\varnothing\). Inertness at 2 excludes any prime above 2 below
+the bound. Thus the only prime ideal of norm at most 7 has norm 3,
+and \(\operatorname{N}_{k/\Q}(1-2\alpha)=-3\) shows that it is
+principal.
+
+At \(q=36497\) the residue factorization is
+\[
+ f(X)\equiv (X-15966)(X+2697)(X+4371)(X+4445)^2\pmod q.
+\]
+Its three simple roots lift to \(\Q_q\); the remaining quadratic
+factor has discriminant of valuation one, since all inter-factor
+resultants are units. Inertia therefore acts by a transposition.
+At 2 Frobenius acts by a 5-cycle. The conjugates of the
+transposition by this 5-cycle give edge transpositions in a
+connected graph on five vertices (the endpoints differ by a
+nonzero step modulo 5). These generate \(S_5\).
+\end{proof}
+
+\begin{proposition}\label{prop:global-quintic-kummer}
+For the Kummer map of \(J\), every image in \(k^\times/k^{\times2}\)
+is represented by a norm-one unit. The norm-one unit classes have
+basis
+\[
+ e_1=-\alpha,\qquad e_2=1-\alpha,\qquad e_3=3-\alpha,
+ \qquad e_4=1-\alpha-3\alpha^2+\alpha^3.
+\]
+Write \(e(m)=\prod_{i=1}^4e_i^{m_i}\) for the class with
+\emph{mask} \(m=\sum_{i=1}^4 2^{i-1}m_i\), \(m_i\in\{0,1\}\).
+\end{proposition}
+\begin{proof}
+For an odd-degree monic hyperelliptic model, the usual explicit
+2-descent identifies the injection
+\[
+ J(\Q)/2J(\Q)\hookrightarrow
+ \ker\bigl(k^\times/k^{\times 2}\xrightarrow{\operatorname{N}}
+                    \Q^\times/\Q^{\times 2}\bigr)
+\]
+with evaluation of \(X-\alpha\) on degree-zero divisors
+\cite[\S\S2--4]{stoll2001}. The contribution at the point at
+infinity \(O\) is normalized to 1. For a closed point the
+evaluation is a norm from its residue algebra over \(k\).
+Rational divisor classes have rational representatives since \(O\)
+is rational; one may move their supports away from the zeros and
+poles before evaluating. The descent and evaluation commute with
+extension to local fields.
+
+For a place of \(k\) above a rational prime \(p\), extend to the
+local factors of the residue algebra of a point in a chosen
+divisor. If its abscissa \(x\) has negative valuation, then
+\(2v(y)=5v(x)\); consequently \(v(x-\alpha)=v(x)\) is even.
+If \(x\) is integral, then \(x-\alpha\) is a unit unless its
+reduction is zero. When \(\alpha\) reduces to a simple root, the
+quotient \(f(x)/(x-\alpha)\) is a unit in this case, so
+\(v(x-\alpha)=v(y^2)\) is again even. Norms back to the component
+of \(k\) preserve even valuations. This covers all finite primes
+other than the one ramified prime above \(q\), including the
+prime over 2. Above \(q\) the single untreated component has
+residue degree one by the displayed factorization in the integral power basis.
+Its valuation in the Kummer class is even because the norm to
+\(\Q\) is a square and all other components have even valuations.
+Hence the fractional ideal of any representative is a square.
+The class number is one, so dividing by an element square gives
+a unit, whose norm is necessarily 1.
+
+Dirichlet's unit theorem gives dimension 4 for the norm-one unit
+classes, since \(k\) is totally real of degree five and \(-1\)
+has norm \(-1\). For each displayed \(e_i\) the determinant of
+multiplication in the basis \(1,\alpha,\ldots,\alpha^4\) is 1.
+Quadratic characters at the four degree-one places
+\((p,\bar\alpha)=(3,2),(13,12),(23,6),(29,8)\) distinguish their
+products. Index the rows by these places and the columns by
+\(e_1,e_2,e_3,e_4\). Coding a nonsquare by 1 gives
+\[
+ \begin{pmatrix}
+ 0&1&0&0\\
+ 0&1&0&1\\
+ 1&0&1&1\\
+ 1&0&0&0
+ \end{pmatrix}.
+\]
+Its integer determinant is \(1\), so it has rank four over
+\(\mathbb F_2\).
+\end{proof}
+
+\begin{proposition}\label{prop:quintic-dyadic}
+The global Kummer image is restricted to masks \(0,\ldots,7\)
+by localization at 2. The local Kummer classes of finite
+rational abscissas with odd denominator have the following
+description: for \(x\equiv 0,4\pmod 8\) the masks possible are
+\(1,6\); for \(x\equiv1,5\pmod 8\) they are \(2,5\); for
+\(x\equiv2,3,6,7\pmod 8\) they are \(3,4\). Finite rational
+abscissas with even denominator can only have masks \(0,7\).
+\end{proposition}
+\begin{proof}
+Put \(k_2=k\otimes_\Q\Q_2\), an unramified quintic field, and
+\(R=(\Z/8\Z)[X]/(f)\), its integer ring modulo 8. For units in
+\(\mathcal O_{k_2}\), equality of squareclasses is equivalent to
+equality modulo the squares of \(R^\times\). In one direction
+this is reduction; in the other, Hensel's inequality for
+\(Z^2-b\) at \(Z=1\) shows that \(1+8\mathcal O_{k_2}\) consists
+of squares.
+
+Here is a finite table of that squareclass calculation. Take the
+lexicographically least coefficient vector in the coset modulo
+unit squares, with coefficients in \(\{0,\ldots,7\}\) starting at
+degree zero. To obtain the vectors, square all elements with
+coefficients in \(\{0,1,2,3\}\) not all even and reduce modulo
+\((8,f)\). This gives 496 distinct squares; multiply each
+representative by these squares and minimize. In the table \(u\)
+lists the residues of \(u-\alpha\) that belong to the coset.
+\[
+\begin{array}{c|c|c}
+ \text{coefficient vector}&\text{masks}&u\bmod 8\\ \hline
+ (0,0,0,0,1)&0,7&\text{--}\\
+ (0,0,0,7,0)&1,6&0,4\\
+ (0,0,0,1,1)&2,5&1,5\\
+ (0,0,0,3,1)&3,4&2,3,6,7\\
+ (0,0,2,0,1)&8,15&\text{--}\\
+ (0,1,0,7,2)&9,14&\text{--}\\
+ (0,0,2,2,5)&10,13&\text{--}\\
+ (0,0,5,2,2)&11,12&\text{--}
+\end{array}
+\]
+The class of \(1-4\alpha\) is the first row. The table and
+unit computations are implemented in the supplement's
+\path{check_full_log_twists.py}.
+
+For the whole Jacobian, \(J(\Q_2)[2]=0\) because \(f\) is
+irreducible over \(\Q_2\). Indeed its 2-torsion is the module
+of even subsets of the five finite branch points, with the
+usual representative avoiding \(O\). An open formal subgroup
+of \(J(\Q_2)\) is isomorphic, by the logarithm on a sufficiently
+small neighbourhood, to \(\Z_2^2\). Applying multiplication by
+2 to this subgroup and the finite quotient gives
+\(\#(J(\Q_2)/2J(\Q_2))=2^2\#J(\Q_2)[2]=4\).
+The identity and the classes of the three points with
+\(x=0,1,3\), \(y=1\), give all four distinct local rows in
+the first part of the table. Thus the last four rows cannot
+occur for any global Kummer class.
+
+For a finite rational point use the denominator form
+\(x=u/b^2\), \(y=c/b^5\) with coprime \(u,b\), \(b>0\): its
+denominator follows from \(2v_p(y)=5v_p(x)\) whenever
+\(v_p(x)<0\). The squared denominator does not change the
+Kummer class, and \(u-b^2\alpha\) is a unit at 2. If \(b\)
+is odd then \(b^2\equiv1\pmod8\), giving the last-column test.
+If \(b\) is even, the identity \(c^2=b^{10}f(u/b^2)\) reduces
+to \(c^2\equiv u^5\pmod 8\), using the coefficient \(-8\) of
+\(X^4\). Thus \(u\equiv1\pmod 8\) and \(u-b^2\alpha\) reduces
+to \(1-4\alpha\) or \(1\), both in the identity row.
+\end{proof}
+
+\begin{corollary}\label{cor:jacobian-rank}
+The group \(J(\Q)\) has rank exactly three.
+\end{corollary}
+\begin{proof}
+The group has no rational 2-torsion, since it has none over
+\(\Q_2\). By Mordell--Weil, the rank is the dimension of
+\(J(\Q)/2J(\Q)\). Propositions \ref{prop:global-quintic-kummer}
+and \ref{prop:quintic-dyadic} bound this dimension by three.
+The rational points \((0,1),(1,1),(3,1)\), based at \(O\),
+have Kummer images \(e_1,e_2,e_3\), respectively, which are
+independent in \(k^\times/k^{\times2}\).
+\end{proof}
+
+\section{The six signed classes}\label{sec:descent}
+
+Write \(F(X)=1+X^2(X-3)(X-1)(X-4)\), and write \(O\) for the point above \(x=\infty\). For a finite rational point, take \(x=u/v\) with \(\gcd(u,v)=1\) and \(v>0\). If a prime \(\ell\) divides \(v\), the leading term of the monic quintic has strictly smaller valuation than every other term. Thus \(2v_\ell(y)=-5v_\ell(v)\), and \(v=b^2\) for a unique integer \(b>0\). Then
+\begin{equation}\label{eq:weighted-quintic}
+ z=b^5y\in\Z,\qquad
+ z^2=b^{10}+u^2(u-3b^2)(u-b^2)(u-4b^2),\qquad
+ \gcd(u,b)=\gcd(z,b)=1.
+\end{equation}
+In particular \([x-\alpha]=[u-b^2\alpha]\) in \(k^\times/k^{\times2}\). The point \(O\) has class \(1\), by the normalized Kummer evaluation. There is no rational branch abscissa, since \(F\) is irreducible.
+
+Use the unit generators and binary masks of Section~\ref{sec:rank}, with the generators \(e_1=-\alpha,\ e_2=1-\alpha,\ e_3=3-\alpha\) assigned weights \(1,2,4\). The global and dyadic Kummer conditions (Propositions~\ref{prop:global-quintic-kummer} and~\ref{prop:quintic-dyadic}) restrict the mask to \(0,\ldots,7\). The signs of \(e_1,e_2,e_3\) at the roots in increasing order are \(+----,\ +++--,\ +++--\). The signs of \(x-\alpha_i\) must be an initial string of pluses followed by minuses, with an even number of minuses since \(F(x)=y^2>0\). The only possibilities are \(+++++,\ +++--,\ +----\). Masks \(3,5\) instead have signs \(+--++\) and are excluded.
+
+Use the following marks, with \(d=h-k_0\alpha\) at \(m=h/k_0\) in lowest terms and \(d=1\) at infinity. Put \(b_m=\sqrt{k_0}\) at the finite marks and \(b_\infty=1\). Write \(c>0\) for the square root of \(N_{k/\Q}(d)\), so \(c=b_m^5y(m)\) with the positive ordinate at a finite mark. The dyadic domains are necessary conditions, as shown below.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c c l c l}
+\hline
+Mask & \(m\) & \(d\) & \(c\) & finite dyadic domain \\
+\hline
+0 & \(\infty\) & \(1\) & \(1\) & \(2\mid b,\ u\equiv1\pmod8\) \\
+1 & \(0\) & \(-\alpha\) & \(1\) & \(x\equiv0,4\pmod8\) \\
+2 & \(1\) & \(1-\alpha\) & \(1\) & \(x\equiv1,5\pmod8\) \\
+4 & \(3\) & \(3-\alpha\) & \(1\) & \(x\equiv2,3,6,7\pmod8\) \\
+6 & \(4\) & \(4-\alpha\) & \(1\) & \(x\equiv0,4\pmod8\) \\
+7 & \(1/4\) & \(1-4\alpha\) & \(23\) & \(2\mid b,\ u\equiv1\pmod8\) \\
+\hline
+\end{tabular}
+\caption{Signed classes and dyadic domains. In each of the four integral dyadic rows \(b\) is odd.}\label{tab:dyadic-domains}
+\end{table}
+
+For the marks \(0,1,3\) the indicated mask is the defining unit. The class of \(4-\alpha\) has dyadic masks \(1,6\) by Proposition~\ref{prop:quintic-dyadic}. At the degree-one prime \((3,\alpha-2)\), its reduction is a nonsquare, while the mask \(1\) has square reduction. Thus the mask is \(6\). The class of \(1-4\alpha\) has dyadic masks \(0,7\). Its real signs are \(+----\): \(1/4\) lies between the first and third roots by the isolations of Section~\ref{sec:rank}, and the positive value \(F(1/4)=(23/32)^2\) puts it below the second root. Thus its mask is \(7\). These points and \(O\) realize all six classes.
+
+For \(b\) odd the class of \(u-b^2\alpha\) is locally represented by \(u-\alpha\bmod 8\). The corresponding representative can match \(d\) only if their quotient in \(\bigl(\Z/8\Z\bigr)[\alpha]\) is a unit square. For \(b\) even, \eqref{eq:weighted-quintic} gives \(u\equiv1\bmod 8\), as an odd square is \(1\bmod8\) and \(z^2\equiv u^5\bmod8\). The two possible reductions are \(1-4\alpha\) and \(1\). The unit-square comparison in Proposition~\ref{prop:quintic-dyadic} now gives Table~\ref{tab:dyadic-domains}, checked directly from the marks in \path{check_mordell_height_output.py}. The dyadic ring is unramified of degree five. In it, a unit is a square if and only if its reduction modulo \(8\) is a unit square, since \(1+8\mathcal O\) consists of squares by Hensel's lemma. In the even-denominator rows take
+\begin{equation}\label{eq:even-param}
+ x=1/t^2,\qquad t=b/\sqrt u\in2\Z_2\setminus\{0\}.
+\end{equation}
+Both choices of \(\sqrt u\) are allowed. The value \(t=0\) is a local parameter value above the geometric infinity, not a finite rational abscissa.
+
+\section{Signed covers and elliptic models}\label{sec:models}
+
+Fix a class with mark \(m\), and put \(\delta_i=m-\alpha_i\) for a finite mark and \(\delta_i=1\) at infinity, where \(\alpha_i\) denotes a conjugate of \(\alpha\). Thus \(d_i=b_m^2\delta_i\) in all cases. For any finite point in this class a single \(U\in k\) satisfies
+\[
+ u-b^2\alpha=dU^2.
+\]
+Write \(U_i\) for its conjugates, and put \(v_i=b_mU_i/b\). Then \(v_i^2=(x-\alpha_i)/\delta_i\). There are only the two choices \(U,-U\) over the number field. Taking norms gives \(z^2=c^2(\prod_i U_i)^2\), and the two choices give opposite values of \(z\). This constructs the signed lift using a single element of \(k\), as needed for descent to the elliptic base fields. Over a split local algebra, all componentwise signs have to be considered for an upper bound.
+
+For later use the following particular roots, in the weighted convention \(dU^2=u-b^2\alpha\), are verified by multiplication modulo \(F\).
+\begin{equation}\label{eq:signed-lifts}
+\begin{array}{c c l}
+m& x & U\\ \hline
+0 & 4/9 & 3-8\alpha+2\alpha^2\\
+3 & 2 & -1-4\alpha+13\alpha^2-7\alpha^3+\alpha^4\\
+3 & 7/9 & -1-6\alpha+18\alpha^2-12\alpha^3+2\alpha^4.
+\end{array}
+\end{equation}
+At the finite marks themselves one takes \(U=1\). The numerator here is \(u=4,2,7\), respectively, and \(b=3,1,3\).
+
+Over a splitting field the signed cover is the normalization of the simultaneous equations \(v_i^2=(x-\alpha_i)/\delta_i\). It is geometrically connected because the five linear factors have independent square classes, detected by valuations at the five finite branch points. The equations with conjugate coordinates descend to \(\Q\), and \(y=(c/b_m^5)\prod_i v_i\) gives its map to \(B\). At a finite nonbranch point \(x\) is a local coordinate, and at \(x=\alpha_j\) one can use \(v_j\), substituting \(x=\alpha_j+\delta_j v_j^2\) in the other equations. At infinity use \(1/v_1\) and the unit ratios \(v_i/v_1\), whose limiting squares are \(\delta_1/\delta_i\). These charts include the branches of the signed cover tested at the odd prime. A rational point of a signed cover over \(O\) requires the identity class. Indeed \(\tau=x^2/y\) is a local parameter at \(O\), and the limiting value of \(\tau^2(x-\alpha)\) there is \(1\). Thus evaluation of the conjugate entries of \(\tau v\) at a rational lift would give a square root of \(\delta^{-1}\) in \(k\).
+
+\subsection{The native quartic}
+
+Retain the four roots other than a distinguished root \(\alpha_i\). The product gives the \(k\)-point
+\begin{equation}\label{eq:native-model}
+ W^2=d_i\prod_{j\ne i}(x-\alpha_j),\qquad
+ W=\frac{c}{b^4}\prod_{j\ne i}U_j .
+\end{equation}
+The formula follows from \(\prod_i d_i=c^2\) and is invariant under permutations of the four other roots. The quartic is nonsingular, with a \(k\)-point chosen as origin. At a finite mark use \(t=x-m\) and \(w=W/W_m\), where \(W_m=c/b_m^4\). At the infinity mark use \(t=1/x\) and \(w=W/x^2\). In each case the origin has \((t,w)=(0,1)\) and
+\[
+ w^2=1+\lambda_1t+\lambda_2t^2+\lambda_3t^3+\lambda_4t^4
+     =\prod_{j\ne i}(1+\gamma_jt),
+ \qquad
+ \gamma_j=
+ \begin{cases}
+  (m-\alpha_j)^{-1}& m\ne\infty,\\
+  -\alpha_j& m=\infty.
+ \end{cases}
+\]
+For \(t\ne0\), set
+\begin{equation}\label{eq:quartic-weierstrass}
+ A=\frac{w+1+\lambda_1t/2}{t^2},\qquad
+ X=2A,\qquad Y=2(A^2-\lambda_4)t-\lambda_1 A-\lambda_3.
+\end{equation}
+Substitution into the quartic gives
+\[
+ (A^2-\lambda_4)t^2-(\lambda_1 A+\lambda_3)t+
+                   \lambda_1^2/4-2A-\lambda_2=0.
+\]
+Taking its discriminant in \(t\) yields the cubic
+\[
+  Y^2=X^3+\lambda_2X^2+(\lambda_1\lambda_3-4\lambda_4)X
+                    +\lambda_3^2+\lambda_1^2\lambda_4-4\lambda_2\lambda_4.
+\]
+Its three roots are \(-(\gamma_a\gamma_b+\gamma_c\gamma_d)\), for the three partitions of the other four labels into unordered pairs. They are distinct since their differences factor as products of differences of original roots. Equation~\eqref{eq:quartic-weierstrass} has a rational inverse from the formula for \(Y\), and identifies the smooth curves, sending \((0,1)\) to the elliptic origin. Implicit differentiation of the quadratic in \(t\) gives \(Y\,dt=-2w\,dA\), so \(dX/(2Y)=-dt/(2w)\). If \(T_0\) is the Abel image of \((0,-1)\), changing \(w\) to \(-w\) sends a point \(P\) to \(T_0-P\) in the elliptic group, by the divisor of the ratio of two fibres of \(t\).
+
+Let \(z_0=\alpha_a\alpha_b+\alpha_c\alpha_d\) denote the partition value. At a finite mark the cubic roots are a common translate of \(-d_i z_0/W_m^2\), since
+\[
+ \gamma_a\gamma_b+\gamma_c\gamma_d
+ =\frac{2m^2-m\sum_{j\ne i}\alpha_j+z_0}
+        {\prod_{j\ne i}(m-\alpha_j)},\qquad
+ \prod_{j\ne i}(m-\alpha_j)=W_m^2/d_i .
+\]
+At the infinity mark the cubic roots are just \(-z_0\). A common translation followed by scaling the coordinates by \(W_m^2,W_m^3\) at a finite mark identifies the model with the one having roots \(-d_i z_0\). These changes preserve the Kummer conditions after the indicated coordinate transformation.
+
+\subsection{The complementary-pair elliptic curve}
+
+Take an omitted pair \(\{r,s\}\) of roots, and let \(I\) be the other three labels. Let \(\Delta=\prod_{j\notin I}d_j\). Over the field \(K\) of that unordered pair, use the monic cubic
+\begin{equation}\label{eq:pair-model}
+ E_m:\quad V^2=\prod_{i\in I}(X-\Delta\alpha_i),\qquad
+ X=\Delta x,\quad V=\frac{\Delta c}{b^3}\prod_{i\in I}U_i.
+\end{equation}
+The threefold product is invariant under the stabilizer of the omitted pair. On squaring the displayed ordinate, \(\prod_{i\in I}d_i=c^2/\Delta\), which proves the equation. The elliptic origin is its point at infinity, and changing the common sign of \(U\) negates the image. The conjugates of one \(K\)-point give the ten evaluations at the ten pairs. At the split prime it is convenient to set \(W_I=\prod_{i\in I}v_i\), so
+\[
+ W_I^2=\prod_{i\in I}\frac{x-\alpha_i}{\delta_i},
+ \qquad D'=\Big(\prod_{i\in I}\delta_i\Big)^{-1},
+ \qquad (X',Y')=(D'x,D'W_I).
+\]
+These also give a monic cubic, with \(dX'/(2Y')=dx/(2W_I)\). In fact \(D'=(b_m^3/c)^2\Delta\) and
+\[
+ (X',Y')=\bigl((b_m^3/c)^2X,\ (b_m^3/c)^3V\bigr).
+\]
+For the dyadic calculation with \eqref{eq:pair-model}, an integral abscissa can be evaluated with \(b=1\). In \eqref{eq:even-param} take \(u=1,\ b=t\), with \(U_i^2=(1-\alpha_i t^2)/d_i\). The differential \(4\,dX/(2V)\) then equals \(-4\,dt/(c\prod_{i\in I}U_i)\).
+
+\subsection{Fields and coordinate bases}
+
+The group \(S_5\) of the splitting field, established in Proposition~\ref{prop:quintic-field}, has a degree-five root action, a degree-ten unordered-pair action, a degree-fifteen action on a distinguished root and a partition of the other four into pairs, and a degree-thirty action on an unordered pair and a distinguished remaining root. The corresponding stabilizers are \(S_4\), \(S_2\times S_3\), \(D_8\) of order eight, and \(S_2\times S_2\), respectively. Write \(T\) for the degree-fifteen field and \(L\) for the degree-thirty field.
+
+The root field \(k\) uses the power basis in \(\alpha\). The field \(K\) is generated by \(r+s\). The pair sums are all distinct: equality for overlapping pairs contradicts distinctness of the roots, and for disjoint pairs apply a transposition replacing a root on just one side by the unused root. The relative cubic algebra over \(K\) for \eqref{eq:pair-model} is \(L=K(\alpha_i)\) with \(i\in I\). Its ordered absolute coordinate basis in the unit export is \((r+s)^j\alpha_i^\ell\) for \(0\le j<10\), \(0\le\ell<3\), with \(j\) varying faster. The auxiliary \(K\)-point used in the dyadic test is expressed in the symmetric basis
+\[
+ \frac{r^a s^b-r^b s^a}{r-s}\qquad (1\le a\le4,\ 0\le b<a),
+\]
+ordered by \((a,b)\). The matrix of its evaluations at all pairs is invertible: before division by \(r-s\) it is the second exterior power of the five-root Vandermonde matrix, up to order and sign.
+
+For the native quartic the relative cubic algebra is \(T=k(z_0)\). If the monic quartic \(\prod_{j\ne i}(X-\alpha_j)=X^4+aX^3+b_0X^2+c_0X+d_0\), then the relative polynomial of \(z_0\) is
+\[
+ z^3-b_0z^2+(ac_0-4d_0)z+4b_0d_0-a^2d_0-c_0^2.
+\]
+This follows by taking elementary symmetric polynomials in the three partition values. Distinctness of those values follows from the same root-difference identity used for the native cubic. The native unit export uses \(\alpha^j z_0^\ell\) for \(0\le j<5,\ 0\le\ell<3\), with \(j\) varying faster. The distinguished root and omitted pair of \(L\) determine the partition of the other four, giving \(T\subset L\) and \([L:T]=2\). The stabilizer actions are transitive on each relative cubic, so none of these elliptic curves has nontrivial global rational \(2\)-torsion over its base field.
+
+\section{Unconditional bounds for the elliptic Kummer images}
+\label{sec:kummer}
+
+Put \(p_0=36497\) and let \(M\) be the splitting field of \(F\), with
+roots \(\alpha_1,\ldots,\alpha_5\). In this section the fields are
+subfields of \(M\); the choice of a label identifies a field up to
+conjugation. In addition to the root field \(k\), use the following:
+\begin{center}
+\begin{tabular}{ccl}
+\(\text{Field}\)&\(\text{Degree}\)&Label whose stabilizer fixes the field\\ \hline
+\(K\)&10&An omitted unordered pair \(\{r,s\}\)\\
+\(L\)&30&An omitted unordered pair and one distinguished retained root\\
+\(T\)&15&A distinguished root and a partition of the other four into two pairs\\
+\(U\)&6&A Sylow \(5\)-subgroup of \(S_5\)
+\end{tabular}
+\end{center}
+Thus \(L/K\) is cubic, \(T/k\) is cubic, and \(L/T\) is quadratic,
+the last map forgetting which pair was omitted. Transitivity on the
+three retained roots, respectively on the three partitions, gives
+irreducibility of both relative cubic algebras. In particular, neither
+elliptic model has nontrivial \(2\)-torsion over its base field.
+
+We use the relative cubic polynomials and ordered bases of
+Section~\ref{sec:models}.
+For the two class-number computations over \(K\) and \(U\), the
+absolute polynomials are
+\begin{align*}
+ P_{10}(Z)={}&Z^{10}-32Z^9+441Z^8-3428Z^7+16507Z^6-50819Z^5\\
+             &{}+99435Z^4-118672Z^3+79124Z^2-25001Z+2659,\\
+ P_6(Z)={}&Z^6-3Z^5-157Z^4-552Z^3+113Z^2+1955Z+1116.
+\end{align*}
+The supplement verifies that these represent the specified fields.
+In particular, the six values for the Sylow-\(5\) resolvent are
+\(A(19-A)\), where \(A\) is the sum of the five edge products of a
+pentagon of roots. A cyclic subgroup of order five determines two
+complementary pentagons, with edge sums \(A\) and \(19-A\). The
+field-identification check verifies all six values and an exact polynomial
+change from the sextic used for the class-number calculation. It also
+checks that the pair-sum polynomial is the product over the ten distinct
+pair sums. These coefficient checks lift from modulus \(1597^8\):
+the five roots lie between \(-1\) and \(4\), so the pair sums have
+absolute value at most \(8\), and the pentagon products at most
+\(6400\). The corresponding elementary-symmetric coefficient bounds
+are less than half the modulus.
+
+\subsection{The ordinary \texorpdfstring{\(2\)}{2}-class groups of \texorpdfstring{\(T\)}{T} and \texorpdfstring{\(L\)}{L}}
+
+\begin{proposition}\label{prop:kummerclass}
+The class groups satisfy
+\[
+ \operatorname{Cl}(T)(2)\simeq \mathbb Z/2\mathbb Z,
+ \qquad \operatorname{Cl}(L)(2)=0 ,
+\]
+where \((2)\) denotes the \(2\)-primary part.
+\end{proposition}
+\begin{proof}
+All fields are totally real. The only ramified rational prime is
+\(p_0\), at which the quintic discriminant has valuation one.
+In fact the corank of the Sylvester matrix for \(F,F'\)
+modulo \(p_0\) is the degree of their greatest common divisor,
+and is at most that discriminant valuation. Thus exactly one
+double root occurs modulo \(p_0\), and the other roots are
+simple. The Hensel factor for the repeated root is quadratic
+with discriminant of valuation one; it supplies a tame
+ramified quadratic over the maximal unramified completion.
+Inertia in \(M\) is therefore generated by a transposition. Its numbers
+of fixed labels on \(K,U,T,L\) are \(4,0,3,6\), respectively.
+The discriminant exponent is the number of nontrivial inertia orbits
+of length two. Thus
+\[
+ D_K=p_0^3,\quad D_U=p_0^3,\quad D_T=p_0^6,\quad D_L=p_0^{12}.
+\]
+The tower discriminant formula gives trivial relative discriminant
+for \(L/T\). In particular \(L/T\) is unramified at finite
+primes and split at the real primes.
+
+Let \(\mathbb Q[X]\) denote the permutation representation on the
+embeddings of a labelled field \(X\). For all elements of \(S_5\)
+one has the character equality
+\[
+ \mathbb Q[T]+\mathbf 1=\mathbb Q[K]+\mathbb Q[U].
+\]
+For the use of such character relations in class-number comparisons,
+see \cite{brauer1951}. The finite check in the supplement counts fixed labels for each of the
+120 permutations. It gives
+\(\zeta_T\zeta_{\mathbb Q}=\zeta_K\zeta_U\), including the
+ramified Euler factors by taking inertia invariants. By the analytic
+class-number formula, total reality, and \(D_T=D_KD_U\), it follows that
+\begin{equation}\label{eq:kummerbrauer}
+ h_TR_T=h_Kh_UR_KR_U .
+\end{equation}
+The calls to \texttt{bnfcertify} with default flag for \(K\) and
+\(U\) certify the class groups and full fundamental unit systems
+\cite{pari}; their class numbers are \(1\) and \(8\).
+The same default certification gives \(h_k=1\) in the partition
+descent program. There is no use of \texttt{bnfcertify} on \(T\)
+or \(L\).
+
+For the regulator comparison, transfer an element of \(K\) or \(U\)
+to \(T\) by multiplying its two conjugate values on the unique orbit
+of size two of the stabilizer of a partition label. For \(K\) this
+orbit consists of the two matched edges; the stabilizer's full orbit
+sizes on the two fields are \((2,4,4)\) and \((2,4)\). This
+product lies in \(T\), and is a unit if the original element is.
+In logarithmic coordinates these maps are incidence matrices
+with two ones in each row. Their columns sum uniformly, so they
+map the sum-zero spaces to the sum-zero space. Delete the last
+output coordinate and eliminate the last input coordinate in each
+sum-zero space by the sum relation. The combined \(14\)-by-\(14\)
+matrix has absolute determinant \(2048\). The supplement constructs
+it by translating the two orbits to every partition label and
+computes its determinant over \(\mathbb Z\). Hence the transferred
+fourteen fundamental units generate a lattice of regulator
+\(2048R_KR_U\).
+
+Let \(U_0\) be the subgroup of \(\mathcal O_T^\times\) generated by
+the fourteen candidate units computed for \(T\) and by \(-1\).
+These are genuine units, not an assumed fundamental system:
+only the latter claim would require a completeness certification
+of the \texttt{bnfinit} data.
+The PARI/GP calculation factors the source polynomial over \(T\)
+and uses its unique quadratic factor to compute each transfer as a
+relative norm. The exponent relations in \(U_0\) are checked by
+multiplying back the units in the field. The absolute determinant
+of the exponent matrix on the free part is \(512\). Moreover the
+fifteen generators have fifteen independent quadratic residue
+characters at degree-one primes of odd residue characteristic.
+Such characters vanish on squares, so this proves independence in
+the global unit group modulo squares. Dirichlet's theorem then
+shows \(I=[\mathcal O_T^\times:U_0]\) is odd. In particular,
+the computation does not assert that \(U_0=\mathcal O_T^\times\).
+Comparing the two regulators for the transferred units gives
+\(512 I R_T=2048R_KR_U\). Equation~\eqref{eq:kummerbrauer}
+therefore yields \(h_T=2I\).
+
+For the ordinary class tower of \(T\), take the maximal unramified
+pro-\(2\) extension split at the real places. Its abelianization
+has order two by class field theory \cite{neukirch}. A finite \(2\)-group with
+cyclic abelianization is cyclic, by the Frattini generator
+criterion; consequently each finite quotient of the tower group
+has order at most two. Thus \(L/T\) is the full tower. Were
+there an ordinary unramified quadratic extension of \(L\), its
+normal closure over \(T\) would still be unramified and split at
+the reals, and would have degree a power of two. This contradicts
+the tower calculation.
+\end{proof}
+
+\subsection{Support of the Kummer classes}
+
+For a number field \(A\) denote the even-valuation squareclasses by
+\[
+ A(2)=\bigl\{c\in A^\times/A^{\times2}:
+             v_{\mathfrak p}(c)\equiv0\pmod2\text{ for every finite }
+             \mathfrak p\bigr\}.
+\]
+For an elliptic curve in the monic form
+\(Y^2=g(X)\) with irreducible separable cubic and root \(\rho\)
+in its cubic algebra, the usual \(2\)-descent embeds the global
+group modulo doubling in the kernel of the norm on squareclasses
+via \(P\mapsto [X(P)-\rho]\), sending the origin to \(1\)
+\cite{silvermanaec}. The local map is the same, with the
+continuous extension or the product-of-differences convention at
+a local \(2\)-torsion point.
+
+The roots of the pair model are \(D\alpha_j\), where \(D\) is the
+product of the two omitted mark factors. We use the corresponding
+native model with roots \(-d_i z\) for the distinguished root
+\(\alpha_i\); the normalization in the map from the quartic
+changes this model by a translation and a square scaling, which
+do not change the Kummer squareclasses. The following support
+argument holds for \emph{every} global point of these elliptic
+models, not only for points known to come from a signed cover.
+
+For either model the twist is a unit at every finite place except
+possibly above \(23\) for the mark \(1/4\). Indeed
+\(\operatorname{Norm}(h-k_0\alpha)=1\) for the integral marks, whereas
+\(\operatorname{Norm}(1-4\alpha)=23^2\). The latter element
+can vanish only at the degree-one prime for \(\alpha=1/4\)
+modulo \(23\), which is simple since \(23\nmid D_k\).
+It has valuation two there and zero elsewhere. Each local twist
+valuation, including in the pair field, is therefore even.
+If the twist has valuation \(2e\), replace \((X,Y)\) by
+\((X/\pi^{2e},Y/\pi^{3e})\) for a local uniformizer \(\pi\).
+This makes the twist a unit without changing the Kummer class.
+We apply the following arguments after that rescaling.
+
+At a finite place with distinct reduced roots, a nonintegral
+\(X\) has even valuation since \(v(g(X))=3v(X)\). For
+integral \(X\) there is either no nonunit factor or exactly one
+simple root congruent to \(X\). The latter root belongs to the
+base completion by Hensel's lemma. The curve equation makes the
+valuation of that factor even.
+
+At \(p_0\) only one pair of original roots coalesces. A collision
+in the pair model occurs only when both these roots are retained.
+Then inertia fixes the omitted pair label, so the base
+completion is unramified. The colliding pair is exchanged by
+inertia, at distance of valuation one in the ramified quadratic
+over an unramified completion. Its midpoint is unramified and
+each root differs from it by an element of valuation one in that
+quadratic. A base \(X\) reducing to the collision differs from the
+midpoint by an element of valuation at least two there. Each
+colliding factor would thus have valuation one and the quadratic
+norm would have odd valuation in the base, with the third factor
+a unit. This is incompatible with \(g(X)\) being a square. For
+the partition model, a difference of two partition roots is a
+product of two original differences times the unit twist. A
+collision occurs only when the distinguished root is fixed by
+inertia. Then the two colliding partitions are exchanged and
+their difference again has valuation one in a ramified
+quadratic. The identical midpoint argument excludes reduction to
+that collision. If the distinguished root is moved by inertia,
+the other four roots have distinct reductions. These midpoint
+arguments can be made after unramified base change to split the
+noncolliding factors; such a change does not affect valuation
+parity. Hence the Kummer classes at all places belong to
+\(L(2)\) and \(T(2)\), respectively.
+
+The exact sequence
+\[
+ 1\longrightarrow \mathcal O_A^\times/\mathcal O_A^{\times2}
+ \longrightarrow A(2)
+ \longrightarrow \operatorname{Cl}(A)[2]
+ \longrightarrow 1
+\]
+sends a class with \((c)=\mathfrak a^2\) to \([\mathfrak a]\).
+Proposition~\ref{prop:kummerclass} and Dirichlet's theorem give
+\(\dim_{\mathbb F_2} L(2)=30\) and
+\(\dim_{\mathbb F_2} T(2)=16\). The pair export uses twenty-nine
+units and \(-1\); the partition export uses fourteen units,
+\(-1\), and a generator of a squared ideal. The squared-ideal
+equality is verified in the field, without assuming a class-number
+claim from \texttt{bnfinit}. In each export quadratic residue
+characters at degree-one primes prove independence of the full
+displayed family. Thus these families are bases of the two
+even-valuation spaces regardless of any odd index in the unit
+groups. The same residue-character check shows that the unit
+family used to express pair-field norms gives a basis modulo
+squares.
+
+\subsection{Local linear tests}
+\label{sec:kummerlocal}
+
+Starting with these bases, impose only necessary conditions on the
+global Kummer image. The relative norm must be a square. To compute
+this condition, take the resultant of the monic relative cubic
+and the relative-basis expression of each element. For partition
+classes this norm can have a nontrivial square ideal; remove the
+square of a generator of its ideal square root, using \(h_k=1\).
+The norm coordinates in the chosen units are verified by
+multiplying back in both exports. For each real embedding of
+the base, the factor at the least root of the monic cubic must be
+positive. Indeed a real point with all three factors nonzero
+cannot have abscissa below all three. The real labels in the
+exports are ordered using rational separating cuts checked by
+Sturm counts, and the least-root test uses the sign of the twist
+to choose the correct order.
+
+At \(2\), \(F\) is irreducible and the Frobenius acts as a
+\(5\)-cycle. There is one quintic completion of \(k\), where
+the three partition roots split, and two quintic completions of
+\(K\), represented by the omitted pairs
+\((\alpha,\phi\alpha)\) and \((\alpha,\phi^2\alpha)\) for
+Frobenius \(\phi\). Each retained triple splits in its
+completion. In each case let \(\mathcal O\) be the ring of
+integers of the unramified quintic. A unit is a square if and
+only if its residue is a square modulo \(8\), by Hensel's lemma.
+We compute unit squareclasses in
+\((\mathbb Z/8\mathbb Z)[x]/(F)\); the export checks have odd
+denominators in their relative-basis reductions mod \(8\).
+There are \(64\) classes of units. The local elliptic quotient
+modulo doubling has dimension \(5+2=7\). Indeed the formal
+group supplies an open subgroup isomorphic to \(\mathbb Z_2^5\),
+and the finite-quotient exact sequence for doubling gives
+\(\#(E/2E)=2^5\#E[2]\). The local roots split, so \(\#E[2]=4\).
+
+For each local model the finite test exhibits seven independent
+local Kummer values. It samples ordinary integral abscissas,
+abscissas \(u/4\), and abscissas close to a branch root of the
+form \(\rho+4u\), with \(u\) a suitable unit. In the pair
+test these expressions refer to the variable \(X/D\). At
+\(u/4\) the common square denominator is removed before taking
+unit classes; at a branch the factor \(4\) is removed from the
+one corresponding entry. In each case the three unit classes
+have square product precisely when the corresponding ordinate
+exists locally. Thus the seven independent sample words are
+actual Kummer values, and their span is the \emph{full} local
+image. Evaluating the global basis at the same mod-\(8\)
+embeddings and taking preimages gives the necessary dyadic
+conditions. All these are binary linear tests, not restrictions
+on the rational primes occurring in a rational abscissa.
+
+Write \(S\) for the resulting intersection of the norm, sign,
+and dyadic conditions. The ranks used below are as follows.
+The intermediate dimensions shown for the pair models apply
+the two dyadic completions in order.
+\begin{center}
+\begin{tabular}{ccrrrr}
+model & mark & norm & real & first dyadic & \(\dim S\)\\ \hline
+pair & \(1\)    &20&10&5&3\\
+pair & \(3\)    &20&10&5&3\\
+pair & \(1/4\)  &20&11&6&3\\
+native & \(\infty\) &--&--&--&4\\
+native & \(0\)  &--&--&--&3\\
+native & \(4\)  &--&--&--&3
+\end{tabular}
+\end{center}
+The supplement regenerates the \(30\) pair and \(16\) partition
+data rows and computes these dimensions and the corresponding
+localized spaces. The inclusion \(E/2E\hookrightarrow S\)
+is an upper bound and makes no claim about equality with a
+Selmer group. In particular the rank-three upper bound on the
+pair curve for the mark \(3\) holds for the entire global
+Mordell--Weil group.
+
+\section{The logarithmic restriction and the dyadic lattice}\label{sec:local}
+
+For each of the three native rows and the three pair rows, write \(E/H\)
+for its elliptic curve over \(H=k\) or \(H=K\), respectively. Let
+\(S\) be the upper space for its global Kummer image constructed in
+Section~\ref{sec:kummer}. The relative cubic is irreducible, so
+\(E(H)[2]=0\). Consequently \(\Gamma=E(H)/E(H)_{\rm tors}\) satisfies
+\[
+ \Gamma/2\Gamma\lhook\joinrel\longrightarrow S .
+\]
+The rank bound furnished by \(S\) will suffice directly for mark \(3\).
+For the other rows a finer use of its local image is needed. We use
+elliptic Chabauty \cite{bruin2003} with a restriction on the first
+nonzero digit of a projected logarithm, as in Selmer group Chabauty
+\cite{stollselmer}.
+
+\begin{lemma}[First nonzero digit in the saturated quotient]\label{lem:log-first-digit}
+Let \(N\) be the direct sum over the dyadic places of the lattices
+\(4\log E(H_v)\) for the chosen Weierstrass differentials. For a
+subgroup \(G\subseteq\Gamma\) generated by known points, put
+\[
+ G_s=\Gamma\cap(\Q G),\qquad
+ N_s=N\cap(\Q_2\log G),\qquad N'=N/N_s ,
+\]
+where the span in the definition of \(N_s\) uses the simultaneous local
+logarithms. Let \(A\) denote the image of \(S\) in \(N'/2N'\) under
+localization followed by the local logarithms and projection. If
+\(\dim A=\dim S-\operatorname{rank}G\), then for any \(P\in E(H)\)
+with nonzero projected logarithm \(2^e v\), \(v\in N'\setminus 2N'\),
+one has \(\bar v\in A\).
+\end{lemma}
+
+\begin{proof}
+All local logarithms annihilate torsion, and reduction modulo twice
+the logarithm lattice factors through \(E(H_v)/2E(H_v)\). As \(G_s\)
+is primitive in \(\Gamma\), it supplies \(\operatorname{rank}G\)
+independent classes in \(S\), all of them in the kernel of
+\(S\longrightarrow N'/2N'\). The dimension hypothesis shows that these
+classes are the entire kernel. Thus \(\Gamma/G_s\longrightarrow N'\)
+is injective modulo \(2\). If a projected logarithm is divisible by
+\(2\), the originating class in \(\Gamma/G_s\) is divisible by \(2\).
+Repeat this \(e\) times and then reduce the resulting localization
+modulo \(2\), proving the assertion.
+\end{proof}
+
+The native marks \(\infty,0,4\) use their respective reversed marked
+point \(T_0\) in \(G\). Add two native quartic points for \(\infty\),
+the signed quartic point at \(4/9\) for \(0\), and one native quartic
+point for \(4\). The precise additional points are listed by triples
+\((n,d,y_0)\) in \path{check_mordell_native_complete_classes.py}.
+The entries are in the power basis of \(k\), and the triples encode
+\((x,W)=(n/d,y_0/d^2)\). Membership uses the exact homogenized
+quartic equation, not the search that found the points. In the pair
+row \(1\) use the mark and one further point. In the Schur basis
+\[
+ \frac{r^a s^b-r^b s^a}{r-s},\qquad
+ 1\leq a\leq 4,\quad 0\leq b<a
+\]
+ordered by \((a,b)\), its two vectors are
+\[
+ (7,-13,12,7,-7,0,-1,1,0,0),\qquad
+ (3,-9,13,6,-7,0,-1,1,0,0).
+\]
+They specify \((x,V/\Delta)\) on the monic pair model of
+Section~\ref{sec:models}. Direct multiplication verifies its cubic
+equation. The pair row \(1/4\) uses only the marked point.
+
+\paragraph{Local coordinates and precision.}
+Each dyadic completion used is the unramified quintic, with ring of
+integers \(\mathcal O\) and basis \(1,\alpha,\ldots,\alpha^4\) at the
+chosen embedding of \(k\). The two embeddings of the pair field into
+this local field, up to Frobenius, are obtained by omitting the roots
+\((\alpha,\phi\alpha)\) and \((\alpha,\phi^2\alpha)\), where \(\phi\)
+is the Frobenius automorphism. The split cubic Kummer quotient at
+each place has dimension \(5+2=7\): the local group contains an open
+formal subgroup of \(\Z_2\)-rank five and has two independent local
+points of order two. The local representatives for the logarithm
+lattice are constructed by square testing the product of the three
+normalized factors at ordinary integral abscissas, at \(u/4\), and
+near an exact root at \(\beta+4u\). Here \(u\) is chosen from unit
+representatives and \(\beta\) is a root of the monic model. Whenever
+all valuations are even and the remaining product is a square unit
+modulo \(8\), the value lifts to an actual local point. Seven
+independent Kummer words are kept at each place. This gives the
+entire local Kummer image, including any classes represented by the
+local torsion.
+
+For the integral Weierstrass equation \(Y^2=g(X)\) used locally, the
+formal parameter \(z=-X/Y\) has differential
+\[
+ \frac{dX}{2Y}=\left(1+\sum_{j\geq1}a_{2j}z^{2j}\right)dz,
+ \qquad a_{2j}\in\mathcal O .
+\]
+Here the formal group is that of the integral equation at the
+identity. Integrality is the formal Weierstrass expansion, and
+evenness follows from inversion \(z\mapsto-z\). Its integral
+\(\lambda(z)\) has odd degrees, integral coefficients and linear
+term \(z\), hence is bijective on \(2\mathcal O\) and satisfies
+\(v_2(\lambda(z)-z)\geq3v_2(z)\) there. Thus each local factor of
+\(N\) contains \(8\mathcal O\). The logarithms of the seven
+representatives, multiplied by \(4\), generate the factor modulo
+twice itself. Adjoining the five generators of \(8\mathcal O\)
+therefore gives the exact lattice, by Nakayama's lemma.
+
+The certificate computes in \(\mathcal O/2^{104}\mathcal O\),
+Hensel-lifting simple roots and unit square roots, and uses weighted
+coordinates \((A:B:C)\) with affine coordinates
+\(X=A/C^2,\ Y=B/C^3\). For a doubling on
+\(Y^2=X^3+aX^2+bX+c\), put
+\[
+ \begin{split}
+ T&=3A^2+2aAC^2+bC^4,\\
+ C'&=2BC,\\
+ A'&=T^2-a(C')^2-8AB^2,\\
+ B'&=T(4AB^2-A')-8B^4.
+ \end{split}
+\]
+Each normalization by \((2^{2v},2^{3v},2^v)\) costs at most
+\(3v\) bits. After sixteen doublings the supplement explicitly
+checks the formal chart: \(B\) is a unit and \(v_2(C)>0\).
+If its parameter \(z\) is
+known to precision \(2^a\), it checks \(v_2(z)\geq14\) and
+\(\min(3v_2(z),a)\geq 33\). Since
+\(4\log P=2^{-14}\lambda(z)\), this justifies replacing
+\(\lambda(z)\) by \(z\) to compute \(4\log P\bmod 2^{19}\).
+An early return after \(j<16\) doublings checks formal
+valuation and accuracy at least \(40\), enough for the logarithm
+at the retained precision to vanish. The code also charges the
+precision lost in forming the input coordinates, including dividing
+off even valuations before a square root. Replacing a computed log
+generator by a lift differing modulo \(2^{19}\mathcal O\) does not
+change the lattice, because \(8\mathcal O\) is already adjoined.
+Lattice coordinates cost
+at most three bits on ambient differences by
+\(8\mathcal O\subseteq4\log E(H_v)\).
+
+The computation of \(N'\) takes the known logarithms in lattice
+coordinates, divides each pivot by its power of \(2\) content,
+normalizes a unit pivot to one, and eliminates that coordinate.
+This is integral elimination of the primitive directions, not
+reduction by the potentially smaller generated lattice. The
+successful pivots certify logarithmic independence. The
+corresponding exact projection is integral on lattice coordinates,
+so the quotient operation entails no further loss of valuation on
+ambient differences in those coordinates. In computing the
+projection matrix itself, the code starts at twelve bits and
+subtracts the pivot contents from the retained precision.
+The resulting quotient precisions and dimensions are as follows.
+\[
+\begin{array}{c|r|r|r|r|r}
+ m&\dim S&\dim\operatorname{im}(S\to N/2N)&
+ \operatorname{rank}G&\dim A&\text{quotient bits}\\ \hline
+ \infty&4&3&3&1&11\\
+ 0&3&2&2&1&10\\
+ 1&3&3&2&1&12\\
+ 4&3&2&2&1&11\\
+ 1/4&3&2&1&2&11
+\end{array}
+\]
+The lattice and projection calculations are in
+\path{check_mordell_pair_two_logs.py},
+\path{check_mordell_pair_selmer_disks.py}, and
+\path{check_mordell_native_selmer_disks.py}. For the native
+rows an additional log calculation at \(1597\) checks the independence
+of the same quartic points. In all five rows the dimensions give
+the hypothesis of Lemma~\ref{lem:log-first-digit}.
+
+\section{Exclusion on all dyadic disks}\label{sec:dyadic-disks}
+
+Write \(\pi\) for the projection to \(N'\). It extends over
+\(\Q_2\), and an ambient difference of valuation \(a\) has
+projected valuation at least \(a-3\) in quotient lattice
+coordinates. A word means the first nonzero digit of a projected
+logarithm, reduced modulo \(A\) by the binary echelon procedure
+in the supplement. A nonzero reduced word is incompatible with
+a global point by Lemma~\ref{lem:log-first-digit}.
+Both overall square-root signs in the quintic completion are
+covered: \(U\mapsto-U\) negates the pair point and leaves the
+fourfold native ordinate unchanged. Even changing the native
+ordinate \(w\) itself to \(-w\) sends \(P\) to \(T_0-P\),
+so its projected logarithm merely changes sign, since \(T_0\in G\).
+A sign chosen at a residue representative can be continued
+over the specified ball using the binomial series. These sign
+changes do not affect a first nonzero binary digit.
+
+\paragraph{One analytic primitive on each ball.}
+We first justify using one expansion for a logarithm difference
+throughout each ball, not just knowing its derivative near each point.
+For a finite pair ball in this section the centre has \(V_c\) a unit.
+Both monic coordinates are integral. Writing \(s=x-x_c\) with
+\(v_2(s)\geq3\), the binomial branch has \(V-V_c\in4\mathcal O\).
+On the difference \(P-P_c\) the addition slope
+\(\ell=(V+V_c)/(\Delta s)\) is \(2/s\) times an analytic unit. The addition
+formulas give new \(X,V\) of the form \(\ell^2\) and \(-\ell^3\)
+times analytic units, respectively; for example the \(X\) factor is
+\(1-(a+X+X_c)/\ell^2\) for the quadratic coefficient \(a\) of the
+cubic. Thus the formal parameter of \(P-P_c\) is \(1/\ell\) times an
+analytic unit, extends over \(s=0\), and lies in \(2\mathcal O\).
+
+For a native quartic ball in its normalized parameter, write the
+centre as \((t_c,w_c)\) and set \(s=t-t_c,\ w'=w/w_c\).
+Then \((w')^2=\prod_j(1+c'_j s)\), with
+\(c'_j=c_j/(1+c_jt_c)\in\mathcal O\).
+Apply the quartic-to-cubic map of Section~\ref{sec:models} with
+this new origin. Let \(d'_j\) denote the coefficients of the
+shifted product. On \(s\in8\mathcal O\), \(w'-1\in4\mathcal O\),
+and
+\[
+ u=(w'+1+d'_1s/2)/2\in1+2\mathcal O.
+\]
+The monic coordinates are \(X'=4u/s^2,\ Y'=8g/s^3\) with
+\[
+ g=u^2-\frac{d'_1}{4}us-\frac{d'_3}{8}s^3
+      -\frac{d'_4}{4}s^4\in1+2\mathcal O .
+\]
+Thus \(-X'/Y'=-(s/2)u/g\) extends analytically over the whole ball
+and lies in \(2\mathcal O\). This is the formal chart with origin
+\(P_c\). The original invariant differential is the shifted one
+multiplied by \(1/w_c\), so, after this scaling, the formal
+logarithm computes \(\log P-\log P_c\) on the entire ball.
+The pair argument above gives the same conclusion for finite
+pair balls. Hence integrating the local differential series term
+by term with constant term zero gives the actual log difference.
+For the pair mark \(1/4\), the monic coordinates below instead
+give the single formal parameter
+\(-t/(23\prod_{i\in I}U_i)\) throughout every even disk on its
+binomial branch. This also justifies termwise integration there.
+
+\paragraph{Finite marks \(0,1,4\).}
+The congruences of Section~\ref{sec:descent} give integral \(x\)
+in the following residues modulo \(8\): \(0,4\) at marks
+\(0,4\), and \(1,5\) at mark \(1\). All contributing square-root
+factors are units in \(\mathcal O\). On a ball with
+\(s=x-x_c\) of valuation \(n\geq3\), the derivative of the
+unprojected \(4\log\) is \(2/W_I\) on a pair factor and
+\(-2/w\) on a native factor with normalized quartic ordinate \(w\).
+Expand the inverse square roots at \(x_c\) as products of
+\((1+A s)^{-1/2}\), \(A\in\mathcal O\). The degree-\(j\)
+coefficient before multiplying by the leading factor of valuation
+one has valuation at least \(-2j\), by
+\(\binom{-1/2}{j}=(-1)^j\binom{2j}{j}/4^j\). Integration
+shows that the error after the constant and linear terms has
+ambient valuation at least \(2n-2\), since for \(j\geq1\),
+\[
+ 1-2j+(j+1)n-v_2(j+1)\ \geq\ 2n-2.
+\]
+The projected error therefore has valuation at least \(2n-5\);
+the total projected variation on a disk modulo \(128\) has
+valuation at least \(5\).
+
+The native program checks every \(x\bmod128\) outside the
+balls modulo \(64\) at \(0,4/9\) for mark \(0\), and
+at \(4\) for mark \(4\). The pair program does the same
+outside the ball modulo \(128\) at \(1\) for mark \(1\).
+Every locally admissible disk so checked has a nonzero reduced word
+with exponent less than \(5\). This word stays unchanged
+throughout the disk by the variation bound just proved.
+
+At the centres the projected logarithm is zero because the selected
+lifts belong to \(G\) or differ by one of the described involutions.
+The slope calculations give the following (reduced word, exponent)
+in the quotient lattice. The words are printed as binary masks.
+To evaluate a derivative in lattice coordinates, the program first
+multiplies it by \(8\), computes and projects its lattice coordinates,
+and then subtracts three from the exponent.
+\[
+\begin{array}{c|c|r}
+ m&x_c&(\text{word},\text{exponent})\\ \hline
+ 0&0&(3,-1)\\
+ 0&4/9&(1,-1)\\
+ 1&1&(68,-2)\\
+ 4&4&(1,-1)
+\end{array}
+\]
+For every noncentral point in one of these balls, \(n\geq6\)
+(and \(n\geq7\) at mark \(1\)). At the native centres the
+checker requires the slope exponent \(e<1\), which gives
+\(n+e<2n-5\). At mark \(1\) the verified exponent \(e=-2\)
+satisfies the same strict inequality. Thus the projected linear term
+has strictly lower valuation than the remainder. Multiplication by
+the odd part of \(s\) does not change its first digit. The derivative word excludes all the
+noncentral annuli, including arbitrarily deep ones.
+
+\paragraph{Native infinity.}
+For a finite input in this class the denominator is even and the
+numerator is a square in \(\Z_2^\times\). Use \(x=t^{-2}\),
+\(t\in2\Z_2\), and the normalized native quartic coordinate
+\(s=t^2\). The log derivative with respect to \(s\) is
+\(-2/w\), and the expansion bound just proved applies. At \(s=0\)
+the derivative is \(-2\) and the quotient slope has reduced word
+\(2\) at exponent \(-2\). For \(t\in8\Z_2\setminus\{0\}\),
+one has \(n=v_2(s)\geq6\). The nonzero leading word at
+exponent \(n-2\) therefore excludes every such input. For all
+other even residues \(t\bmod128\) the program checks a nonzero
+reduced word of exponent less than \(6\). Replacing \(t\) by
+another point in its disk changes \(s\) by a multiple of \(2^9\),
+hence changes the projected log by a multiple of \(2^7\).
+This leaves only the centre at infinity.
+
+\paragraph{Pair mark \(1/4\).}
+Use \(x=t^{-2}\) here also. The homogeneous square roots satisfy
+\[
+ U_i^2=\frac{1-\alpha_i t^2}{1-4\alpha_i},\qquad
+ 4\,d\log=-\frac{4\,dt}{23\prod_{i\in I}U_i}
+\]
+in the two respective pair factors. The derivative follows using
+\(X=\Delta/t^2\), \(V=23\Delta\prod_{i\in I}U_i/t^3\).
+At an even centre \(t_c\) and with \(s=t-t_c\), each inverse
+square root is a unit constant times \((1-A(2t_c s+s^2))^{-1/2}\)
+for some \(A\in\mathcal O\). Its degree-\(j\) coefficient
+has valuation at least \(-j\): in the term with \(r\) quadratic
+and \(k-r\) linear factors, \(j=k+r\), the integrality of
+\(A\) and \(v_2(2t_c)\geq2\) give valuation at least
+\(-2k+2(k-r)=-2r\geq-j\). The linear coefficient is
+integral. These bounds pass to the product. After the leading
+factor of valuation two, integration and quotient projection show
+that the remainder at \(n=v_2(s)\geq4\) has valuation at least
+\(2n-2\). Indeed the first integrated coefficient is governed
+by the integral linear coefficient, and in degrees \(j+1\geq3\)
+one uses \(2-j+(j+1)n-v_2(j+1)-3\geq2n-2\).
+Consequently on disks modulo \(128\) the total projected
+variation has valuation at least \(6\).
+
+For all \(40\) even residues outside the balls modulo \(16\) at
+\(t_c=0,2,-2\), the checker requires a positive obstruction word and
+an exponent \(0\leq e<6\). A value with no first nonzero digit
+does not count as an obstruction. The exponents obtained are
+\(2,3,4\). At the three centres the projected logarithm is zero:
+\(t=0\) gives the elliptic origins and \(t=\pm2\) gives the marked
+pair point up to sign. The reduced derivative words are \(1,4,4\)
+with exponents \(0,1,1\), respectively. The checker requires each
+slope exponent to be strictly less than \(2\), so the linear term
+has valuation \(n+e<2n-2\) whenever \(n\geq4\). It therefore
+dominates the projected remainder and excludes every noncentral
+point in these three balls. The two centres \(\pm2\) give
+\(x=1/4\). The centre \(t=0\) is the same geometric infinity
+of \(B\), whose global class is the identity, not this row.
+
+The finite calculations in this section are made by
+\path{check_mordell_native_complete_classes.py} and
+\path{check_mordell_two_complete_classes.py}, with their
+bounded arithmetic routines. They test residue words and derivative
+words, not a stopping condition on the height of \(x\).
+
+\section{The split-prime exclusion for mark 3}\label{sec:split-disks}
+
+The mark-\(3\) pair curve has rank at most three by
+Section~\ref{sec:kummer}. Work at \(p=1597\), where \(F\) has
+five distinct roots and all \(\delta_i=3-\alpha_i\) are units.
+The ten embeddings of \(K\) correspond to the ten retained triples
+\(I\). On a signed cover put
+\[
+ v_i^2=(x-\alpha_i)/\delta_i,\qquad W_I=\prod_{i\in I}v_i .
+\]
+Here the roots denote their local lifts. The monic model over the
+factor corresponding to \(I\) is
+\((X',Y')=(d_I x,d_I W_I)\), \(d_I=(\prod_{i\in I}\delta_i)^{-1}\);
+the differential is \(dx/(2W_I)\). The ten reduced curve
+orders are
+\[
+ 1676,\ 1612,\ 1536,\ 1576,\ 1564,\ 1540,\ 1676,\ 1596,\ 1536,\ 1644,
+\]
+in the certificate's root and triple order. They are prime to
+\(p\), so each local logarithm takes values in \(p\Z_p\).
+If \(P=(X',Y')\) reduces to an ordinary point of order
+\(a>2\), then
+\[
+ \frac{\log P}{p}
+ \equiv
+ \frac{(X'([a-1]P)-X'(P))/p}{-2Y'(P)a}\pmod p .
+\]
+Indeed \([a-1]P\) and \(-P\) lie in the same residue disk,
+and the first integral of the invariant differential between
+them has this first term after division by \(ap\).
+Terms beyond the linear term before dividing by \(p\) vanish
+modulo \(p^2\). At the exact branch centres where the elliptic
+point is a point of order two its logarithm vanishes, as it does
+at the origin. Thus arithmetic modulo \(p^2\) suffices for
+all the first digits.
+
+Let \(U\subseteq\Q_p^{10}\) be the \(\Q_p\)-span of the
+simultaneous local logarithms of the signed points at \(2,3,7/9\).
+The square roots are given in \eqref{eq:signed-lifts}. The local
+certificate checks their identities modulo \(p^2\)
+and that the three columns of logarithms divided by \(p\) are
+independent modulo \(p\). In particular the three points are
+independent and the global rank upper bound is attained.
+All global logarithms lie in \(U\). In the divided coordinates,
+a unit maximal minor of the three columns means their
+\(\Z_p\)-span is precisely \(U\cap\Z_p^{10}\). Hence reduction
+in the quotient by the three columns over \(\F_p\) gives a
+necessary membership test.
+
+To exhaust the signed local points, at each ordinary integral
+residue \(x_0\) check the five units
+\((x_0-\alpha_i)/\delta_i\) for square residues. If all pass,
+Hensel-lift each and take all \(2^5\) residual signs. In that
+disk let \(x=x_0+pz\), and let \(b\) denote the log divided
+by \(p\) at the lifted centre, modulo \(p\). The slope
+vector before quotient reduction is
+\(a_I=1/(2W_I)\). At a branch residue \(\alpha_j\) the
+centre is the exact lifted root and the disk parameter is
+\(v_j=pz\), so the slope is
+\(\delta_j/\prod_{i\in I\setminus\{j\}}v_i\) if \(j\in I\)
+and zero otherwise. The four nonzero roots account for
+\(2^4\) signs there. In the disk at infinity use \(1/v_1\)
+as parameter and test that all \(\delta_1/\delta_i\) are
+square units. If they are, with \(u_i\) the limiting
+\(v_i/v_1\) the slope is \(-\delta_1/\prod_{i\in I}u_i\).
+This test accounts also for nonintegral \(x\): the leading
+ratios \(v_i/v_1\) must be these square roots in \(\Q_p\).
+At mark \(3\) it gives no infinite disk.
+
+For each disk the verifier reduces both \(a\) and \(b\) modulo
+the column span and solves \(b+za=0\) over \(\F_p\).
+Of \(1664\) ordinary disks, \(16\) finite branch disks and no
+infinite disks, precisely the following pairs survive, each on
+two opposite signed sheets:
+\[
+ (x\bmod p,z\bmod p)=(2,0),\ (3,0),\ (888,1419).
+\]
+All surviving projected slopes are nonzero. The last pair is
+\(7/9\bmod p^2\) in these coordinates. The retained triples
+carry both simultaneous sign choices at those rational points.
+
+For completeness, an exact integral annihilator of the three
+columns can be chosen to detect any such nonzero reduced slope.
+Indeed solve for the entries at a unit maximal minor of the
+three columns, lifting a reduced annihilator that detects the
+slope. The elliptic models have good reduction at \(p\).
+Subtracting the disk centre therefore takes each image into the
+formal group over \(\Z_p\) and gives a single analytic logarithm
+difference across that disk. The displayed parameter expansions
+give integral differentials on the entire disk. The resulting
+scalar analytic function of
+\(z\) has unit linear coefficient. Every term of degree \(j\geq2\)
+has coefficient in \(p\Z_p\), because the differential has
+integral coefficients in the local parameter and integration
+after scaling by \(p\) and dividing the log by \(p\) introduces
+the factor \(p^{j-1}/j\). Subtracting its values at distinct
+\(z,z'\in\Z_p\) gives \((z-z')\) times a unit, so the
+function has at most one zero on the disk. Each surviving disk
+already has a signed point above the corresponding known
+abscissa. This analytically excludes all deeper possibilities
+and proves the asserted exhaustiveness for mark \(3\).
+The arithmetic tests at this prime are in
+\path{check_mordell_pair_log_disks.py} with \(m=3\).
+
+\section{Completion of the proof and heights}\label{sec:finish}
+
+The following table records the endpoint of each descent row.
+The native elliptic curves are over the quintic field, and the pair
+elliptics are over the field of an unordered pair.
+\[
+\begin{array}{ccll}
+\toprule
+\text{Mark} & \text{Class mask} & \text{Elliptic test} & \text{Retained abscissas} \\
+\midrule
+\infty & 0 & \text{Native, at }2 & \infty \\
+0 & 1 & \text{Native, at }2 & 0,\ 4/9 \\
+1 & 2 & \text{Pair, at }2 & 1 \\
+3 & 4 & \text{Pair, at }1597 & 2,\ 3,\ 7/9 \\
+4 & 6 & \text{Native, at }2 & 4 \\
+1/4 & 7 & \text{Pair, at }2 & 1/4 \\
+\bottomrule
+\end{array}
+\]
+Sections~\ref{sec:descent} and~\ref{sec:models} assign each rational
+point to a row and give its elliptic evaluation. The global bounds
+of Section~\ref{sec:kummer} apply to these evaluations without
+imposing any restriction on the prime support of a rational
+abscissa. The logarithm and disk calculations of Sections~\ref{sec:local}--\ref{sec:split-disks}
+exclude all other abscissas. Since \(F\) is irreducible, there is no
+finite rational branch point. For each remaining finite abscissa
+direct substitution gives the listed positive ordinate, so its
+negative gives a second and distinct point. The unique point at
+infinity adds one to the count. This proves the point and height
+claims of Theorem~\ref{thm:main}. The rank claim is proved in
+Section~\ref{sec:rank}.
+
+\begin{corollary}\label{cor:height}
+In the embedding
+\(\iota:B\hookrightarrow\mathbb P^4\) given by
+\(1,x,x^2,x^3,y\) as sections of \(\mathcal O_B(6\infty)\),
+the maximum logarithmic projective height on \(\iota(B(\Q))\)
+is \(\log 729\).
+\end{corollary}
+
+\begin{proof}
+The pole orders at \(\infty\) are \(0,2,4,6,5\), respectively.
+The sections are independent and their number is
+\(\ell(6\infty)=5\) by Riemann--Roch. A divisor of degree
+\(6\ge 2g+1\) is very ample. At \(\infty\) only the section of pole
+order six is nonzero in a local trivialization, so the image there
+is \([0:0:0:1:0]\), of height zero.
+For a primitive integral coordinate vector the height convention is
+the logarithm of its largest absolute coordinate. The five integral
+abscissas give largest coordinate at most \(64\). The other
+three primitive vectors are
+\[
+ (64,16,4,1,\pm46),\quad
+ (729,324,144,64,\pm39),\quad
+ (729,567,441,343,\pm141).
+\]
+Thus the last two pairs attain \(\log 729\).
+\end{proof}
+
+\section{Certificate and replay guide}\label{sec:replay}
+
+The companion ZIP contains the editable paper, the bibliography,
+and a supplement that runs from the defining polynomials and the
+explicit rational sample points. The quintic checks certify the
+global descent classes, the Jacobian rank, the dyadic parameter
+domains, and exact substitutions. The field and incidence checks
+identify the auxiliary fields and verify the character and
+determinant calculations. The three PARI/GP scripts certify the
+specified small-field data, multiply back the unit-transfer
+identities, and export the exact squareclass representatives and norm
+coordinates used by the Python verifiers. These verifiers recover
+the finite Kummer linear algebra and execute the disk tests with the
+newly generated exports. The accompanying README gives the
+commands, relevant versions and the expected results, as well as a
+saved-data mode for checking the downstream computations separately.
+
+The prior independent Linux replay reported by the project used
+PARI/GP~2.19.1. It reported that all 46 regenerated export rows
+matched the archived rows and that all six exclusions passed using
+the regenerated data. During preparation of this manuscript the full chain
+was rerun independently with the official PARI/GP~2.19.1 release and
+CPython~3.12.16. All 46 \texttt{UNIT} rows and the six header rows
+matched, and the six exclusions passed on regenerated data, with an
+additional explicit check of formal-chart membership in the dyadic
+logarithm routine. For the referee revision the full chain was rerun
+with the stricter dyadic assertions and the explicit character-matrix
+check. All export rows again matched and all six exclusions passed.
+The transcript for the revised checkers is in the supplement.
+The archive executable was not used.
+
+\medskip
+\noindent\textbf{Author contributions and AI assistance.} Jeremy Rodgers established the research direction and coordinated the investigation. AI systems assisted with mathematical derivations, proof development, computational verification, certificate preparation and manuscript drafting.
+
+\noindent\textbf{Funding.} No external research funding was received.
+Independent mathematical review and computational replication are welcome.
+
+\bibliographystyle{amsplain}
+\bibliography{Quintic_References}
+\end{document}

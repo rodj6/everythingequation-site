@@ -1,3 +1,5 @@
+import ResearchShelf from '@/components/research-shelf';
+import ArithmeticFeature from '@/components/arithmetic-feature';
 import ContinuityNoteFeature from '@/components/continuity-note-feature';
 import RelationalAwarenessFeature from '@/components/relational-awareness-feature';
 import ShadowModelOverview from '@/components/shadow-model-overview';
@@ -77,6 +79,9 @@ export default async function ResearchMapPage() {
           calls for.
         </p>
       </header>
+<ArithmeticFeature />
+        <ResearchShelf domain="" />
+
       <ShadowModelOverview compact />
       <SealedLeakyFeature />
 

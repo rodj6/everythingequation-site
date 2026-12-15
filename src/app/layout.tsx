@@ -44,6 +44,7 @@ const websiteJsonLd = {
   url: site.url,
   description: site.description,
   hasPart: [
+    { "@type": "CreativeWorkSeries", name: "The Arithmetic Behind the Shadows", url: `${site.url}/arithmetic` },
     { "@type": "ScholarlyArticle", name: continuityNote.title, url: `${site.url}${continuityNote.url}`, sameAs: continuityNote.doiUrl },
     { "@type": "ScholarlyArticle", name: "From Physical Comparison to Relational Appearance: A Defeasible Current-Act Account", url: `${site.url}/consciousness/relational-awareness`, sameAs: "https://doi.org/10.5281/zenodo.23408737" },
     { "@type": "ScholarlyArticle", name: "Reflective Alignment and AI Consciousness", url: `${site.url}/consciousness/ai-alignment`, sameAs: "https://doi.org/10.5281/zenodo.23294465" },

@@ -1,0 +1,1321 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array}
+\usepackage{mathtools,amssymb}
+\usepackage[hmargin=1.12in,vmargin=1.04in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Covariance bounds for coarse-grained linear Langevin dynamics},
+ pdfauthor={Jeremy Rodgers},
+ pdfsubject={Laplace bounds and minimal hidden realizations. DOI 10.5281/zenodo.25138240},
+ pdfkeywords={coarse-graining, Langevin dynamics, autocovariance, matrix moments, model reduction}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\R}{\mathbb R}
+\numberwithin{equation}{section}
+
+\title[Covariance bounds for coarse-grained Langevin dynamics]
+{Covariance bounds for coarse-grained\\linear Langevin dynamics}
+\author{Jeremy Rodgers}
+\dedicatory{\normalfont\small Independent Researcher\\
+\footnotesize\href{https://everythingequation.com}{everythingequation.com}\qquad
+DOI \href{https://doi.org/10.5281/zenodo.25138240}{\nolinkurl{10.5281/zenodo.25138240}}}
+\date{}
+\keywords{Langevin dynamics, coarse-graining, autocovariance, matrix moments, minimal realization}
+
+\begin{document}
+\begin{abstract}
+We study the equilibrium autocovariance of a linear projection of a
+reversible overdamped Langevin system. Two Markovian models with the
+correct equilibrium law give lower and upper bounds in the L\"owner order
+for the Laplace transform of this autocovariance. Both bounds tighten
+under nested refinement. At each fixed positive Laplace parameter, the
+closure of the set of transforms compatible with the two models is the
+entire order interval between them. Prescribing further coefficients of
+the memory transform raises the lower bound monotonically. For the first
+$2k$ moments, the minimum hidden dimension is the rank of a block Hankel
+matrix, and the minimal realization attains the least compatible transform
+at every positive parameter. At individual time lags the matrix order can
+fail. We give pointwise error bounds, recover refinement inequalities for
+chains, and show that for a scalar observation the more accurate model
+can switch at most three times. Three switches occur with three rates.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Suppose we record the positions of just the first few particles in a
+chain at thermal equilibrium. A model of those particles alone can
+reproduce their joint distribution and still predict the wrong relaxation
+time. Forces transmitted through the rest of the chain introduce memory.
+How much can we learn about correlations from a model that omits it?
+
+Let $\xi_t$ denote the observed coordinates of a stationary linear
+Langevin system in finite dimensions with symmetric positive definite drift matrix. Write
+\[
+ R(\tau)=\mathbb E[\xi_t\xi_{t+\tau}^*],\qquad
+ \widehat R(s)=\int_0^\infty e^{-s\tau}R(\tau)\,d\tau .
+\]
+For this centered process and any vector $v$,
+$v^*\widehat R(s)v$ measures the integrated autocovariance of $v^*\xi_t$
+with lags weighted on the time scale $1/s$.
+
+We study two reduced equations introduced by Hudson and Li~\cite{original}.
+Both reproduce $R(0)$. The first also matches the initial slope $R'(0)$,
+whereas the second matches the integral $\widehat R(0)$. Our first result
+is that the two models bound the exact transform at every intermediate
+scale. Denoting their autocovariances by $R_1$ and $R_2$, we have
+\begin{equation}\label{eq:bracket}
+ \widehat R_1(s)\preceq\widehat R(s)\preceq\widehat R_2(s)
+ \qquad (s>0).
+\end{equation}
+Here $P\preceq Q$ means that $Q-P$ is positive semidefinite. Retaining
+more coordinates in the models while measuring the same observables
+raises the lower bound and lowers the upper bound, both weakly
+(Theorem~\ref{thm:nested}).
+
+The bracket is sharp. At each fixed $s>0$, every matrix in the interval
+\eqref{eq:bracket} is a limit of exact transforms of finite systems with
+these same two reduced equations (Theorem~\ref{thm:attainable}).
+
+The approximating system may depend on $s$. For a single system the
+same hidden dynamics must account for the transform at every $s$.
+
+Additional information about the memory narrows the range of possible
+transforms. Write the transform of the memory kernel near zero
+as $\sum_{j\geq0}(-s)^j H_j$. The two models determine $H_0$.
+Given the first $2k$ coefficients from a finite system, the least
+number of hidden coordinates required to match them and the equilibrium
+covariance is
+\[
+ \rank [H_{i+j}]_{i,j=0}^{k-1}.
+\]
+The minimal realization is unique up to an orthogonal change of hidden
+coordinates. It attains the least compatible transform simultaneously
+for all $s>0$. As more moments are prescribed, these lower bounds
+increase monotonically and eventually recover the exact transform
+(Theorem~\ref{thm:rank}).
+
+The distinction between averaging and choosing a single lag is essential.
+At a fixed lag even the sign of the error can depend on the direction
+of observation. Section~\ref{sec:counter} identifies the subspaces that
+govern this sign near zero. Sections~\ref{sec:time} and \ref{sec:chains}
+give decaying error estimates and pointwise refinement results for chains.
+For a scalar observation the closer approximation changes exactly once
+when two rates are observed. With three or more rates it can change up to
+three times, and this bound is sharp (Section~\ref{sec:two-modes}).
+
+\subsection*{Related work}
+Hudson and Li~\cite{original} also asked how progressive coarse-graining
+affects the error. Google DeepMind's Formal Papers entry~\cite{formal}
+gives counterexamples to their pointwise comparisons and identifies
+valid special cases. Appendix~\ref{sec:source}
+records the precise correspondence. Our arguments use the distinction
+between spectral and operator Jensen inequalities~\cite{ams,hp}.
+The transform comparisons are related to block quadrature bounds for
+resolvents~\cite{zimmerling}, and the hidden realizations use Krylov
+reduction of Langevin memory~\cite{ma} and the classical relation between
+moment rank and state dimension~\cite{ho}.
+
+\section{Observed dynamics and the two reduced equations}\label{sec:model}
+We use $*$ for transpose, $\|\cdot\|_2$ for the spectral norm of a
+matrix and $\|\cdot\|_F$ for its Frobenius norm. The inverse temperature
+$\beta$ is fixed throughout.
+
+Let $A=A^*>0$ on $\R^N$, $\beta>0$, and let $W$ be standard Brownian
+motion independent of the initial state. Write
+\[
+ dq_t=-Aq_t\,dt+\sigma\,dW_t,\qquad \sigma=\sqrt{2/\beta}.
+\]
+Let $\Phi$ have $n<N$ orthonormal rows. Complete it with $\Psi$ to an
+orthogonal matrix. In these coordinates write
+\[
+ \binom{\xi}{\zeta}=\binom{\Phi}{\Psi}q,\qquad
+ \begin{pmatrix}A_0&\alpha\\ \alpha^*&A_1\end{pmatrix}
+ =\binom{\Phi}{\Psi} A\begin{pmatrix}\Phi^*&\Psi^*\end{pmatrix},
+ \qquad
+ \begin{cases}
+ B=A_0-\alpha A_1^{-1}\alpha^*,\\
+ C=(I+\alpha A_1^{-2}\alpha^*)^{-1}.
+ \end{cases}
+\]
+
+Block inversion gives
+\begin{equation}\label{eq:moment}
+ \Phi A^{-1}\Phi^*=B^{-1},\qquad
+ \Phi A^{-2}\Phi^*=B^{-1}C^{-1}B^{-1}.
+\end{equation}
+Indeed, the first block row of the inverse is
+$(B^{-1},-B^{-1}\alpha A_1^{-1})$. Thus $B>0$ and $0<C\preceq I$.
+
+\subsection{Stationary covariances}
+Following \cite{original}, we call the two choices of mobility $M=I$
+and $M=C$ Approaches 1 and 2, respectively. Their equations on the
+observed space are
+\[
+ dZ^{(i)}_t=-M B Z^{(i)}_t\,dt+\sigma M^{1/2}dW'_t,
+ \qquad (i,M)=(1,I),\ (2,C),
+\]
+with $W'$ standard in $\R^n$. The drift $MB$ is similar to the positive
+definite $M^{1/2}BM^{1/2}$. The Lyapunov equation gives the unique
+invariant covariance $\beta^{-1}B^{-1}$ since
+${MB B^{-1}+B^{-1}BM=2M}$. Exponential stability and the Gaussian
+stochastic convolution give convergence to the corresponding centered
+Gaussian. The full equation similarly has invariant covariance
+$\beta^{-1}A^{-1}$.  In particular both reduced
+equations give the equilibrium law of $\xi$ by \eqref{eq:moment}.
+
+For the earlier time in the first argument of the stationary covariance,
+conditioning on that state gives, for $\tau\geq0$,
+\begin{equation}\label{eq:R}
+ \begin{aligned}
+ \beta R(\tau)&=\Phi A^{-1}e^{-\tau A}\Phi^*,\\
+ \beta R_1(\tau)&=B^{-1}e^{-\tau B},\\
+ \beta R_2(\tau)&=B^{-1}e^{-\tau BC}
+ =B^{-1/2}e^{-\tau B^{1/2}CB^{1/2}}B^{-1/2}.
+ \end{aligned}
+\end{equation}
+No commutation of $B,C$ is assumed. In particular $R_1'(0)=R'(0)=-I/\beta$,
+whereas $R_2'(0)=-C/\beta$. For $\alpha\ne0$ the first error is
+quadratic and the second linear at zero in Frobenius norm. This also
+holds for relative errors since $\|R(0)\|_F>0$.
+
+\subsection{Memory of the eliminated coordinates}
+The distinction between the two mobilities can be read directly from
+the equation for $\xi$.
+Put $W_0=\Phi W$, $W_1=\Psi W$ and $\eta=\zeta+A_1^{-1}\alpha^*\xi$.
+Then
+\[
+ d\xi=-B\xi\,dt-\alpha\eta\,dt+\sigma dW_0,\quad
+ d\eta=-A_1\eta\,dt+A_1^{-1}\alpha^*d\xi+\sigma dW_1 .
+\]
+Variation of constants, with the integral against $\xi$ understood
+in the semimartingale sense, gives
+\begin{align}
+ d\xi_t&=-\left[B\xi_t+\int_0^t G(t-u)\,d\xi_u\right]dt
+          +F_t\,dt+\sigma\,dW_{0,t},\label{eq:memory}\\
+ G(t)&=\alpha e^{-tA_1} A_1^{-1}\alpha^*,\qquad
+ F_t=-\alpha\left[e^{-tA_1}\eta_0+
+ \sigma\int_0^t e^{-(t-u)A_1}\,dW_{1,u}\right].\notag
+\end{align}
+At equilibrium, completing the square in $q^*Aq$ shows that
+$\eta_0$ is independent of $\xi_0$ with covariance $\beta^{-1}A_1^{-1}$.
+The process in brackets is a stationary Ornstein--Uhlenbeck process,
+so $\mathbb E F_t F_u^*=\beta^{-1}G(|t-u|)$.
+The integrated memory is $\int_0^\infty G(t)\,dt=C^{-1}-I$.
+Thus the first model discards the memory term, while the second
+uses its integral as an additional friction. The next section gives
+an exact comparison of the resulting autocovariances.
+
+\section{Laplace bounds and nested observations}\label{sec:laplace}
+For any exponentially decaying matrix function we use the Laplace
+transform convention of Section~1. When comparing observations we
+write $R^\Phi$ for the exact covariance at $\Phi$ and $R_i^\Phi$ for
+the covariance obtained by reducing directly to $\Phi$. The inverse
+of the observed block of the resolvent is the Schur complement
+\[
+ K(s)=A_0+sI-\alpha(A_1+sI)^{-1}\alpha^*
+      =B+s(I+\widehat G(s)).
+\]
+The two approximations replace $\widehat G(s)$ by zero and by
+$\widehat G(0)$, respectively. Their corresponding matrices are
+\[
+ K_1(s)=B+sI,\qquad K_2(s)=B+sC^{-1}.
+\]
+
+For $s>0$, $K(s)^{-1}=\Phi(A+sI)^{-1}\Phi^*$. Integrating
+\eqref{eq:R} or using the transforms of the derivatives gives
+\begin{equation}\label{eq:green}
+ \beta s\widehat R=B^{-1}-K^{-1},\qquad
+ \beta s\widehat R_i=B^{-1}-K_i^{-1}.
+\end{equation}
+
+Suppose $Y=X\Phi$ with $XX^*=I_d$. We can either reduce directly
+to $Y$, or retain the $n$ coordinates selected by $\Phi$ and apply
+$X$ only when measuring the correlation. The following comparison
+places all five covariances on the same $d$-dimensional space.
+
+\begin{theorem}[Nested Laplace comparisons]\label{thm:nested}
+Let $XX^*=I_d$ and $Y=X\Phi$. At every $s>0$,
+\begin{equation}\label{eq:five}
+ \widehat R_1^Y
+ \preceq X\widehat R_1^\Phi X^*
+ \preceq \widehat R^Y
+ \preceq X\widehat R_2^\Phi X^*
+ \preceq \widehat R_2^Y .
+\end{equation}
+At $s=0$, $\beta\widehat R=\beta\widehat R_2=B^{-1}C^{-1}B^{-1}$
+and $\beta\widehat R_1=B^{-2}$ for each readout.
+For a single readout equality of the full transform with either reduced
+transform at even one $s>0$ is equivalent to $\alpha=0$.
+\end{theorem}
+\begin{proof}
+The differences
+\begin{equation}\label{eq:resdiff}
+ K-K_1=s\alpha A_1^{-1}(A_1+sI)^{-1}\alpha^*,\qquad
+ K_2-K=s^2\alpha A_1^{-2}(A_1+sI)^{-1}\alpha^*
+\end{equation}
+are positive semidefinite and vanish only for zero coupling.
+Inverse order and \eqref{eq:green} give both bounds at one level.
+At $s=0$ use \eqref{eq:moment} or continuity.
+
+For the first refinement inequality, treat $B$ as the full drift at
+the intermediate level. Its reduction by $X$ has drift
+$(XB^{-1}X^*)^{-1}=(YA^{-1}Y^*)^{-1}$, so the single-level lower
+bound applies. For the last inequality, let
+$\mathcal{L}_\Phi=A^{-1}\Phi^* B$. Then
+$\Phi \mathcal{L}_\Phi=I$, $\mathcal{L}_\Phi^*A \mathcal{L}_\Phi=B$ and $\mathcal{L}_\Phi^*\mathcal{L}_\Phi=C^{-1}$.
+For any $z\in\R^d$ the maximum of
+\[
+ 2z^*Yv-v^*(A+sI)v
+\]
+over $\ran \mathcal{L}_\Phi$ is $z^*X K_2^\Phi(s)^{-1}X^*z$, by substituting
+$v=\mathcal{L}_\Phi w$ and completing the square. Restricting to the smaller
+space $\ran \mathcal{L}_Y\subseteq\ran \mathcal{L}_\Phi$ gives $z^*K_2^Y(s)^{-1}z$.
+Subtract from the common static term as in \eqref{eq:green}.
+\end{proof}
+
+In particular the Frobenius norm of either adjacent difference on one
+side of the exact transform is bounded by the norm of the total difference
+on that side. Indeed $0\preceq P\preceq Q$ implies
+$\tr(Q^2-P^2)=\tr((Q-P)(Q+P))\geq0$. This is a comparison of
+\emph{norms of transforms}. It does not compare transforms of norms.
+Mixtures of the inequalities with nonnegative weights remain valid
+whenever the integrals exist. In particular, finer models give certified
+two-sided bounds for exponentially weighted equilibrium correlations.
+
+\section{Sharpness and the minimum hidden dimension}\label{sec:minimal}
+We now keep the observed coordinates fixed and vary the full system.
+The question is which values of $\widehat R(s)$ are compatible with
+the two reduced equations. Fix the inverse temperature and the observed
+dimension.
+A completion in this section means a symmetric positive definite drift
+on the observed coordinates plus finitely many hidden coordinates,
+with unit mobility and the same noise convention as in Section~\ref{sec:model}.
+We allow zero hidden coordinates. The target is the observed equilibrium
+autocovariance as a function of lag. Unobservable coordinates need not be reconstructed.
+
+\subsection{The attainable interval at a fixed parameter}
+Fix $B>0$ and $0<C\preceq I$. These parameters specify both reduced
+models. Equivalently, by \eqref{eq:moment}, they specify $R(0)$ and
+$\widehat R(0)$. Write
+\[
+ T=A_1^{-1},\qquad Z=A_1^{-1}\alpha^*,\qquad
+ P=C^{-1}-I=Z^*Z,\qquad
+ \mathcal{M}(s)=Z^*(I+sT)^{-1}Z .
+\]
+Then $\widehat G(s)=\mathcal{M}(s)$ and $K(s)=B+s(I+\mathcal{M}(s))$.
+Conversely, for any $T>0$ and rectangular $Z$ with $Z^*Z=P$,
+\begin{equation}\label{eq:completion}
+ A(T,Z)=\begin{pmatrix}
+ B+Z^*T^{-1}Z & Z^*T^{-1}\\ T^{-1}Z & T^{-1}
+ \end{pmatrix}
+\end{equation}
+has positive Schur complement $B$ and realizes exactly those data.
+
+\begin{theorem}[Attainable responses]\label{thm:attainable}
+Fix $s>0$ and $r=\rank P$. On $\ker P$ the matrix $\mathcal{M}(s)$ vanishes.
+On $\ran P$ its possible values are exactly the symmetric matrices
+$Q$ with $0\prec Q\prec P|_{\ran P}$. Every such response requires
+at least $r$ hidden coordinates and can be realized with exactly $r$.
+For fixed $B,C$ the closure of the set of possible $\widehat R(s)$ is
+the entire matrix order interval
+\[
+ [\widehat R_1(s),\widehat R_2(s)].
+\]
+Thus any universal bound at that $s$ using only the two reduced
+models must allow both endpoints as limits.
+\end{theorem}
+\begin{proof}
+Since $0\prec(I+sT)^{-1}\prec I$, necessity follows by taking the
+quadratic form on $Zx$. The rank lower bound follows from $Z^*Z=P$.
+For $r>0$ identify $\ran P$ with $\R^r$ and choose $Z=P^{1/2}$
+with codomain restricted to that range. On it put
+\[
+ \Omega=P^{-1/2} Q P^{-1/2},\qquad T=s^{-1}(\Omega^{-1}-I).
+\]
+Here $0\prec\Omega\prec I$, so $T>0$, and \eqref{eq:completion} gives
+the desired value. For $P=0$ the system with drift $B$ suffices.
+
+Every $0\preceq Q\preceq P$ kills $\ker P$ and is approximated by
+$(1-\epsilon)Q+\epsilon P/2$ as $\epsilon\downarrow0$.
+The affine change to $K$, inversion on positive definite matrices
+and the affine change in \eqref{eq:green} take this closed interval
+bijectively to the indicated closed interval. Both inversions of
+order, first by matrix inverse and then by subtraction, are reversible.
+\end{proof}
+
+There is no requirement that $Q$ commute with $B$ or $P$.
+Different $s$ cannot in general be prescribed independently. For example,
+in one observed dimension, $B=1$, $P=1$, and $T=[u]$, $Z=[1]$ give
+the same two reduced models for every $u>0$ but
+$\mathcal{M}(s)=1/(1+su)$. No rule based on the two models alone can recover even
+the response at one positive Laplace parameter on this family. If spectral information
+$0<\ell I\preceq T\preceq u I$ is given, then
+\[
+ (1+su)^{-1}P\preceq \mathcal{M}(s)\preceq(1+s\ell)^{-1}P .
+\]
+Both bounds are attained by constant $T$ at the respective endpoints.
+
+\subsection{Matching further response coefficients}
+The freedom in Theorem~\ref{thm:attainable} comes from varying the
+hidden dynamics while keeping $Z^*Z$ fixed. Additional data constrain
+the same matrix function at all parameters. Near zero it has the expansion
+\[
+ \mathcal{M}(s)=\sum_{j\geq0}(-s)^j H_j,\qquad H_j=Z^*T^jZ
+       =\alpha A_1^{-(j+2)}\alpha^*
+\]
+for $|s|\|T\|_2<1$. Fix $B$ and the first $2k$ moments
+$H_0,\ldots,H_{2k-1}$, $k\geq1$, assumed to come from a finite
+completion. Equivalently we have fixed the coefficients of $K$ through
+degree $2k$. By \eqref{eq:green} these specify the Taylor coefficients
+of $\widehat R$ through degree $2k-1$, and the implication reverses
+when $B$ is fixed.
+
+\begin{theorem}[Minimal realization from moments]\label{thm:rank}
+The least hidden dimension among completions matching this target is
+\[
+ r_k=\rank\mathcal H_k,\qquad
+ \mathcal H_k=[H_{i+j}]_{i,j=0}^{k-1}.
+\]
+The minimal completion is unique up to orthogonal changes of hidden
+coordinates. Its covariance transform $\widehat R^{[k]}$ satisfies
+for all $s>0$
+\begin{equation}\label{eq:lowerhier}
+ \widehat R_1\preceq\widehat R^{[k]}
+ \preceq\widehat R^{[k+1]}\preceq\widehat R\preceq\widehat R_2 .
+\end{equation}
+In fact $\widehat R^{[k]}$ is the least transform at every positive $s$
+among all completions of this finite target. The hierarchy terminates
+at the exact response once the generated subspace stabilizes.
+\end{theorem}
+\begin{proof}
+Let $W_k=[Z,TZ,\ldots,T^{k-1}Z]$.
+Its Gram matrix is $\mathcal H_k$, giving the lower bound.
+Let $V_k$ be an isometry onto $\mathcal K_k=\ran W_k$ and set
+$T_k=V_k^* T V_k$, $Z_k=V_k^* Z$. If $Z=0$ use the zero-dimensional
+realization throughout. Otherwise $T_k>0$. By induction
+$V_kT_k^iZ_k=T^iZ$ for $i<k$.
+Hence all moments through $2k-2$ match by inner products, and for
+the last moment insert $T$ between two copies of $T^{k-1}Z$.
+Using \eqref{eq:completion} proves existence with dimension $r_k$.
+
+For an explicit construction using the data alone choose any full-row-rank
+factor $W$ with $W^*W=\mathcal H_k$ and any right inverse $J_W$.
+Take the first block of $W$ as $Z_k$ and put
+\[
+ T_k=J_W^*[H_{i+j+1}]_{i,j=0}^{k-1}J_W .
+\]
+Indeed all minimal Gram factors agree up to an orthogonal map, since
+the correspondence between their columns preserves inner products and
+spans both spaces. The shifted matrix is $W^*T_k W$ in the constructed
+realization, which proves the formula, positivity, independence of
+the right inverse and uniqueness.
+
+For $x\in\R^n$, the restricted maximum of
+$2v^*Zx-v^*(I+sT)v$ over $\mathcal K_k$ equals
+$x^* \mathcal{M}_k(s)x$ for $\mathcal{M}_k(s)=Z_k^*(I+sT_k)^{-1}Z_k$.
+The unrestricted maximum is $x^* \mathcal{M}(s)x$. Nested subspaces therefore
+give $0\preceq \mathcal{M}_k\preceq \mathcal{M}_{k+1}\preceq \mathcal{M}$. The order-preserving
+map in Theorem~\ref{thm:attainable} proves \eqref{eq:lowerhier}.
+This works inside any realization of the same data, and uniqueness
+makes the compressed response the same for all of them.
+If $\mathcal K_{k+1}=\mathcal K_k$, then $\mathcal K_k$ is $T$-invariant
+and contains $\ran Z$. The unrestricted maximizer belongs to it for
+every $x,s$. Finite dimensionality guarantees eventual stabilization.
+\end{proof}
+
+\begin{corollary}[An explicit remainder]\label{cor:rem}
+If $0<\ell I\preceq T\preceq uI$, let
+$\rho=s(u-\ell)/(2+s(u+\ell))$. Then
+\[
+ 0\preceq \mathcal{M}-\mathcal{M}_k\preceq\rho^{2k} \mathcal{M},\qquad
+ \|\beta(\widehat R-\widehat R^{[k]})\|_2
+ \leq\frac{\rho^{2k}\|P\|_2}{(1+s\ell)(\lambda_{\min}(B)+s)^2}.
+\]
+\end{corollary}
+\begin{proof}
+Set $M_s=I+sT$, $v_*=M_s^{-1}Zx$, $\omega=2/(2+s(u+\ell))$.
+The difference of maxima is the minimum squared $M_s$-norm of
+$v_*-v$ over $v\in\mathcal K_k$ by completing the square.
+Use $v=[I-(I-\omega M_s)^k]v_*$, which is a polynomial of degree
+at most $k-1$ in $T$ applied to $Zx$. The residual has $M_s$-norm
+at most $\rho^k\|v_*\|_{M_s}$ by diagonalization, and
+$\|v_*\|_{M_s}^2=x^*\mathcal{M} x$. For the transform use
+$K_k=B+s(I+\mathcal{M}_k)$ and
+$\beta(\widehat R-\widehat R^{[k]})=K_k^{-1}(\mathcal{M}-\mathcal{M}_k)K^{-1}$,
+then bound each inverse and $\mathcal{M}$.
+\end{proof}
+
+This result concerns a precise choice of target. Matching a finite
+number of coefficients can leave the covariance at positive lags undetermined. For the entire
+covariance function, the stabilized rank is necessary since an exact
+model must match every finite target. It is sufficient by uniqueness
+of the Laplace transform. Hidden modes orthogonal to the generated
+space have no effect on this statistic. The minimality statement does
+not range over arbitrary nonlinear encodings or general nonreversible
+state-space models.
+
+\section{Pointwise obstructions and short-lag signs}\label{sec:counter}
+The order in \eqref{eq:bracket} cannot in general be inverted to give
+the corresponding order at each lag. To see where it fails, write
+$E_i(\tau)=\beta(R(\tau)-R_i(\tau))$ for the signed errors. Set
+\[
+ H=A_0,\quad D=H-B=\alpha A_1^{-1}\alpha^*,\quad J=I-C,\quad L=A_0-CBC .
+\]
+
+Both $D$ and $J$ are positive semidefinite with kernel $\ker\alpha^*$.
+With $P_k=\Phi A^k\Phi^*$, the power series used below are
+\begin{equation}\label{eq:counter-taylor}
+ E_i(\tau)=\sum_{k=0}^\infty\frac{(-\tau)^{k+1}}{(k+1)!}
+ (P_k-Q_{i,k}),\qquad
+ Q_{1,k}=B^k,\quad Q_{2,k}=C(BC)^k .
+\end{equation}
+They follow by expanding the matrix exponentials and cancelling the
+equal zero-lag covariances. In particular $P_0=I$, $P_1=H$ and
+$P_2=H^2+\alpha\alpha^*$.
+
+\subsection{A three-site and a four-site chain}
+The pointwise bounds proposed in \cite[Theorem 4]{original} are
+\begin{equation}\label{eq:pointclaims}
+ 0\preceq E_1(\tau)\preceq \tfrac12\tau^2D,\qquad
+ -\tau J\preceq E_2(\tau)\preceq-\tau J+\tfrac12\tau^2L.
+\end{equation}
+Their derivation uses the compression inequality
+$f(\Phi A\Phi^*)\preceq\Phi f(A)\Phi^*$ for scalar monotone convex
+$f$. A failure of that inequality would invalidate the argument.
+The next calculation tests the covariance bounds themselves.
+
+Let $T_N$ be the $N\times N$ tridiagonal matrix with diagonal $2$ and
+both adjacent diagonals $1$. It is positive definite since its
+quadratic form is $x_1^2+x_N^2+\sum_{j=1}^{N-1}(x_j+x_{j+1})^2$.
+Take $A=T_N$ and retain the first $N-1$ coordinates.
+
+\begin{proposition}\label{prop:chain-counter}
+For $N=3$ the compression inequality fails for $f(x)=x^3$, and
+all four inequalities in \eqref{eq:pointclaims} fail at every
+sufficiently small positive lag. For $N=4$ even the weaker upper
+bound $E_2(\tau)\preceq\tau J$ fails at every sufficiently small
+positive lag.
+\end{proposition}
+
+\begin{proof}
+For $N=3$ one obtains
+\[
+ P_3-H^3=\begin{pmatrix}0&1\\1&6\end{pmatrix},\quad
+ B=\begin{pmatrix}2&1\\1&3/2\end{pmatrix},\quad
+ C=\operatorname{diag}(1,4/5).
+\]
+The first matrix has determinant $-1$ despite convexity and
+monotonicity of $x^3$ on the positive axis.
+For Approach~1, \eqref{eq:counter-taylor} gives
+\[
+ E_1(\tau)=
+ \begin{pmatrix}
+ \tau^4/48+O(\tau^5)&-\tau^3/12+O(\tau^4)\\
+ -\tau^3/12+O(\tau^4)&\tau^2/4+O(\tau^3)
+ \end{pmatrix}.
+\]
+Its determinant is $-\tau^6/576+O(\tau^7)$, and the $(1,1)$ entry
+of $\tau^2 D/2-E_1(\tau)$ is negative for small positive $\tau$.
+Thus neither side of $0\preceq E_1(\tau)\preceq \tau^2D/2$ holds.
+
+For Approach~2 put $M_k=P_k-Q_{2,k}$. Direct multiplication gives
+\[
+ M_1=\begin{pmatrix}0&1/5\\1/5&26/25\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}1/5&36/25\\36/25&526/125\end{pmatrix}.
+\]
+The proposed lower and upper inequalities require, respectively,
+\begin{align*}
+ E_2(\tau)+\tau J&=\tfrac12\tau^2 M_1+O(\tau^3)\succeq0,\\
+ \tfrac12\tau^2 M_1-\tau J-E_2(\tau)&=\tfrac16\tau^3 M_2+O(\tau^4)\succeq0.
+\end{align*}
+Both leading matrices have negative determinant. This also refutes
+the lower side of the separate short-lag estimate.
+
+For $N=4$ one has $C=\operatorname{diag}(1,1,4/5)$ and
+$B=H-\operatorname{diag}(0,0,1/2)$. On coordinates $1,2$ the
+principal block of $\tau J-E_2(\tau)$ is
+\[
+ \begin{pmatrix}
+ \tau^5/600+O(\tau^6)&-\tau^4/120+O(\tau^5)\\
+ -\tau^4/120+O(\tau^5)&\tau^3/30+O(\tau^4)
+ \end{pmatrix}.
+\]
+Indeed the first nonzero coefficients of $(M_k)_{11}$, $(M_k)_{12}$,
+$(M_k)_{22}$ occur at $k=4,3,2$, respectively, and all three equal
+$1/5$. The block determinant is $-\tau^8/72000+O(\tau^9)$.
+\end{proof}
+
+\subsection{Which subspaces control the initial bias?}
+
+Call a matrix inequality local if it holds for all $0<\tau<\varepsilon$
+for some $\varepsilon>0$ depending on the system.
+Keep $M_k=P_k-Q_{2,k}$ and set $\mathcal{V}=\operatorname{ran}\alpha$ and $\mathcal{W}=\mathcal{V}+H\mathcal{V}$.
+For positive definite $I-C$, the entry~\cite[GlobalBounds.lean]{formal}
+gives local nonpositivity of $E_2$. In that case $\mathcal{V}=\R^n$. The following
+criterion includes singular $I-C$ and gives the converse in terms of
+invariant subspaces.
+
+\begin{theorem}\label{thm:local-sign}
+Each of the following three conditions is equivalent to the other two.
+\begin{enumerate}
+\item $E_1(\tau)\succeq0$ locally.
+\item $E_2(\tau)\preceq0$ locally.
+\item $H\mathcal{V}\subseteq \mathcal{V}$.
+\end{enumerate}
+The weaker local inequality $E_2(\tau)\preceq\tau J$ holds if and
+only if $H\mathcal{W}\subseteq \mathcal{W}$.
+\end{theorem}
+
+\begin{proof}
+Every $H$-invariant subspace $U$ containing $\mathcal{V}$ reduces $H$, since
+$H$ is symmetric. On $U^\perp$, $\alpha^*$ vanishes, $B=H$ and $C=I$.
+Thus the full dynamics split off this summand, and both errors vanish
+on it, including all cross terms. If $H\mathcal{V}\subseteq \mathcal{V}$, on $\mathcal{V}$ the leading
+terms of $E_1$ and $-E_2$ are $\tau^2 D/2$ and $\tau J$ with strictly
+positive definite coefficients. This proves both local signs,
+including the trivial case $\mathcal{V}=\{0\}$.
+
+If $H\mathcal{V}\nsubseteq \mathcal{V}$, symmetry gives $v\in \mathcal{V}^\perp$ with $w=Hv$
+having a nonzero component in $\mathcal{V}$. Write $d=w^*Dw>0$ and $j=w^*Jw>0$.
+The quadratic forms of $E_1$ and $-E_2$ in the ordered pair $(v,w)$
+have the following leading entries, with each displayed entry having
+a remainder one power of $\tau$ higher.
+\[
+ d\begin{pmatrix}\tau^4/24&-\tau^3/6\\-\tau^3/6&\tau^2/2\end{pmatrix},
+ \qquad
+ j\begin{pmatrix}\tau^3/6&-\tau^2/2\\-\tau^2/2&\tau\end{pmatrix}.
+\]
+For the first matrix, $A\Phi^*v=\Phi^*w$ and $Bv=w$ imply
+$v^*(P_3-B^3)v=w^*Dw$ and $v^*(P_2-B^2)w=w^*Dw$.
+For the second matrix, $Cv=v$ also gives $v^*M_2v=w^*Jw$
+and $v^*M_1w=w^*Jw$. All lower powers vanish in the corresponding
+entries of \eqref{eq:counter-taylor}. Both leading determinants are
+negative, proving necessity for the first two signs.
+
+For the last assertion, a useful identity is
+\begin{equation}\label{eq:first-contact}
+ u^*M_k z=
+ \begin{cases}
+ 0,&0\leq k<p+q,\\
+ (H^p u)^*JH^q z,&k=p+q,
+ \end{cases}
+\end{equation}
+whenever $H^i u\perp \mathcal{V}$ for $0\leq i<p$ and $H^i z\perp \mathcal{V}$ for
+$0\leq i<q$. Indeed $A^i\Phi^*u=\Phi^*H^i u$ and
+$(BC)^iu=H^i u$ up to and including $i=p$, with the corresponding
+identities up to $q$ for $z$. Split $k=i+\ell$ with $i\leq p$ and
+$\ell\leq q$ and use $Q_{2,k}=((BC)^i)^*C(BC)^\ell$.
+This gives \eqref{eq:first-contact} because $J$ kills $\mathcal{V}^\perp$.
+
+Suppose first that $H\mathcal{W}\subseteq \mathcal{W}$. Restrict to $\mathcal{W}$ and decompose
+it as $\mathcal{V}\oplus (\mathcal{W}\cap \mathcal{V}^\perp)$. For $x\in \mathcal{V}$ and
+$y\in \mathcal{W}\cap \mathcal{V}^\perp$, test $\tau J-E_2(\tau)$ on
+$\tau^{-1/2}x+\tau^{-3/2}y$. By \eqref{eq:first-contact} the
+resulting form converges, uniformly on the unit sphere of pairs, to
+\[
+ 2\|a\|^2-\langle a,b\rangle+\tfrac16\|b\|^2
+ =2\|a-b/4\|^2+\tfrac1{24}\|b\|^2,
+\]
+where $a=J^{1/2}x$ and $b=J^{1/2}Hy$. If $b=0$, then $Hy\perp \mathcal{V}$, hence $y\perp H\mathcal{V}$ and $y=0$.
+Likewise $a=0$ implies $x=0$. The limiting form is positive definite,
+which proves the desired local upper bound by invertibility of the
+scaling for $\tau>0$.
+
+If $H\mathcal{W}\nsubseteq \mathcal{W}$, then $H^2 \mathcal{V}\nsubseteq \mathcal{W}$. Choose
+$v\in \mathcal{W}^\perp$ with $H^2v\notin \mathcal{V}^\perp$ and put $w=Hv\perp \mathcal{V}$.
+Now \eqref{eq:first-contact} applies with depths $2$ and $1$.
+In the pair $(v,w)$, the leading entries of $\tau J-E_2(\tau)$ are
+\[
+ \|J^{1/2}H^2v\|^2
+ \begin{pmatrix}
+ \tau^5/120&-\tau^4/24\\-\tau^4/24&\tau^3/6
+ \end{pmatrix},
+\]
+again with one higher order of remainder in each entry. The determinant
+is negative for sufficiently small $\tau>0$, as required.
+\end{proof}
+
+\subsection{Refinement at a fixed lag}
+For $Y=X\Phi$ as in Theorem~\ref{thm:nested}, write
+$U=R^Y(\tau)$, $V=XR_1^\Phi(\tau)X^*$ and $W=R_1^Y(\tau)$.
+The proposed progressive comparison~\cite[Corollary 5]{original} is
+\begin{equation}\label{eq:progress}
+ \|U-V\|_F\leq\|U-W\|_F,\qquad
+ \|V-W\|_F\leq\|U-W\|_F.
+\end{equation}
+
+\begin{proposition}\label{prop:progressive-counter}
+There is a system with a scalar final observation for which both
+ratios of the left-hand sides in \eqref{eq:progress} to their common
+right-hand side tend to infinity as $\tau\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Set $\beta=1$ and choose
+\[
+ A^{-1}=\operatorname{diag}(3,2,1),\qquad
+ \Phi=\begin{pmatrix}0&1/\sqrt2&1/\sqrt2\\
+ 2/\sqrt6&-1/\sqrt6&1/\sqrt6\end{pmatrix},
+ \qquad X=(1,0),\quad Y=X\Phi.
+\]
+These maps have orthonormal rows. Write
+$f_\tau(x)=x e^{-\tau/x}$. At the final readout the full,
+intermediate and coarsest Approach~1 covariances are respectively
+\[
+ u=Yf_\tau(A^{-1})Y^*=e^{-\tau/2}+\tfrac12 e^{-\tau},\quad
+ v=Xf_\tau(\Phi A^{-1}\Phi^*)X^*,\quad
+ w=f_\tau(3/2).
+\]
+Strict scalar convexity gives $u>w$ for $\tau>0$. The matrix
+\[
+ \Phi A^{-1}\Phi^*=\begin{pmatrix}
+ 3/2&-1/\sqrt{12}\\-1/\sqrt{12}&5/2
+ \end{pmatrix}
+\]
+has largest eigenvalue $\mu>5/2$, with a normalized eigenvector whose
+first coordinate has squared modulus $p>0$. Hence
+$v\geq p\mu e^{-\tau/\mu}$ while $u\leq (3/2)e^{-\tau/2}$.
+It follows that $v/u\to\infty$. Both $|u-v|/(u-w)$ and
+$|v-w|/(u-w)$ diverge, disproving both comparisons. The intermediate
+model brings a slower mode into a readout that does not see this
+mode in the full dynamics.
+\end{proof}
+
+\section{Pointwise bounds that survive compression}\label{sec:time}
+
+For an isometry $V$ and a positive matrix $T$ put
+\[
+ S=V^*TV,\qquad \Delta(f)=V^*f(T)V-f(S).
+\]
+Operator convexity guarantees $\Delta(f)\succeq0$ by operator
+Jensen~\cite{hp}. For a general full-row-rank map $Q$, take
+$V=Q^*(QQ^*)^{-1/2}$ and apply congruence by $(QQ^*)^{1/2}$ to recover
+the normalized version under this hypothesis. For scalar convexity
+alone the diagonal of $\Delta(f)$ in \emph{any eigenbasis of $S$}
+is nonnegative. Indeed, for a unit eigenvector $u$, the spectral weights of
+$Vu$ have mean $u^*Su$, so scalar Jensen applies. This gives a trace
+inequality but says nothing about the signs of arbitrary quadratic forms.
+
+\begin{theorem}[Directional and trace comparisons]\label{thm:directional}
+Set $E_i=\beta(R-R_i)$, $D=A_0-B$, $J=I-C$ and $L=A_0-CBC$.
+For every $\tau\geq0$,
+\begin{align}
+ 0&\leq\tr E_1\leq \tfrac12\tau^2\tr D,\label{eq:tr1}\\
+ -\tau\tr(BJ)&\leq\tr(BE_2)
+ \leq-\tau\tr(BJ)+\tfrac12\tau^2\tr(BL).\label{eq:tr2}
+\end{align}
+The first line holds with the trace replaced by evaluation on each
+eigenvector of $B$. The second holds with $\tr(B\,\cdot)$ replaced
+by evaluation on $B^{1/2}u$ for each eigenvector $u$ of $B^{1/2}CB^{1/2}$.
+If $B,C$ commute, the ordinary trace works in the second line as well.
+If all compressed spectral projections of $A$ commute with one another,
+both matrix comparisons in \eqref{eq:pointclaims} hold for all lags.
+\end{theorem}
+
+\begin{proof}
+Take $T=A^{-1}$. For $V=\Phi^*$, $S=B^{-1}$ and
+$E_1=\Delta(f_1)$ with $f_1(x)=x e^{-\tau/x}$. Since
+$f_1''(x)=\tau^2 x^{-3}e^{-\tau/x}$, both $f_1$ and
+$\tau^2/(2x)-f_1(x)$ are convex, and $\Delta(1/x)=D$.
+
+For the second model use the isometry
+$U=A^{-1/2}\Phi^*B^{1/2}$ in place of $V$. By \eqref{eq:moment},
+\[
+ S=U^*TU=(B^{1/2}CB^{1/2})^{-1},\qquad
+ B^{1/2}E_2 B^{1/2}=\Delta(f_2),\quad f_2(x)=e^{-\tau/x}.
+\]
+Now $\Delta(1/x)=B^{1/2}JB^{1/2}$ and
+$\Delta(1/x^2)=B^{1/2}LB^{1/2}$. Both $h(x)=f_2(x)+\tau/x$ and
+$\tau^2/(2x^2)-h(x)$ are convex. In fact, writing $z=\tau/x$,
+\[
+ 0\leq h''(x)=\tau x^{-3}\{2(1-e^{-z})+ze^{-z}\}
+ \leq 3\tau^2x^{-4}.
+\]
+The diagonal comparisons and their sums follow. When $B,C$ commute,
+take a common eigenbasis and divide each inequality by the corresponding
+positive eigenvalue of $B$. Finally, if the matrices $\Phi P_\lambda\Phi^*$
+for the spectral projections $P_\lambda$ of $A$ commute, they are
+simultaneously diagonalizable. So are both moments in \eqref{eq:moment},
+$B,C$, and all the covariance matrices in \eqref{eq:R}. The directional
+inequalities are then matrix inequalities in that basis.
+\end{proof}
+
+The last assertion extends the invariant case of
+\cite[MatrixJensen.lean]{formal}. An invariant row space gives orthogonal
+compressed projections and exact models. Commutativity alone permits error.
+
+The first trace bound~\cite[GlobalBounds.lean]{formal} orders the scalar
+mean-squared displacements for stationary and deterministic full-zero
+starts. In \eqref{eq:tr2}, $\alpha\ne0$ implies $\tr(BJ)>0$, so Approach 2
+initially overestimates the normalized trace even for singular $J$.
+
+\subsection{Controlling all entries}
+To control the off-diagonal entries as well, we estimate the compression
+error in Frobenius norm.
+\begin{lemma}\label{lem:dd}
+Let $f$ be twice continuously differentiable on a positive interval
+containing the spectrum of $T$. If $|f''(x)|\leq 2a/x^3$ there, then
+\[
+ \|\Delta(f)\|_F\leq a\tr \mathcal{D},\qquad \mathcal{D}=V^*T^{-1}V-S^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Diagonalize $S$ and $T$ separately, with eigenvalues $x_i$ and $y_k$,
+and let $v_{ki}$ denote the resulting entries of $V$. In entry $i,j$
+subtract the affine interpolant to $f$ at $x_i,x_j$ (the tangent if
+equal). Affine functions have zero defect. The interpolation identity
+and the two convex functions $a/x\pm f(x)$ give
+\[
+ \Delta(f)_{ij}=\sum_k v_{ki}v_{kj}(y_k-x_i)(y_k-x_j)
+ f[x_i,y_k,x_j],\qquad |f[x,y,z]|\leq \frac{a}{xyz}.
+\]
+Here brackets denote second divided differences, continued at repeated
+nodes. The bound follows since the divided difference of $1/x$ is
+$1/(xyz)$ and convex functions have nonnegative second divided differences.
+For the diagonal,
+$\mathcal{D}_{ii}=\sum_k v_{ki}^2(y_k-x_i)^2/(x_i^2 y_k)$.
+Thus Cauchy--Schwarz gives $|\Delta(f)_{ij}|\leq a\sqrt{\mathcal{D}_{ii}\mathcal{D}_{jj}}$.
+Squaring and summing proves the claim.
+\end{proof}
+
+\begin{theorem}[Decaying pointwise bounds]\label{thm:norm}
+Write $m=\lambda_{\min}(A)$, $M=\lambda_{\max}(A)$ and put
+\[
+ a_1(\tau)=\tfrac12\tau^2e^{-m\tau},\qquad
+ a_2(\tau)=\tfrac{\tau}{2}\max_{m\leq r\leq M}|\tau r-2|e^{-\tau r}.
+\]
+For all $\tau\geq0$,
+\begin{align*}
+ \|E_1\|_F&\leq a_1(\tau)\tr D,\\
+ \|B^{1/2}E_2 B^{1/2}\|_F&\leq a_2(\tau)\tr(BJ),\\
+ \|E_2\|_F&\leq \|B^{-1}\|_2\,a_2(\tau)\tr(BJ).
+\end{align*}
+Here $\|\cdot\|_2$ denotes the spectral norm. The first two bounds
+have optimal leading constants as $\tau\downarrow0$ for rank-one
+nonzero coupling.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:dd} in the two isometries of
+Theorem~\ref{thm:directional}, on $[1/M,1/m]$. For $f_2$,
+$x^3 f_2''(x)=\tau(\tau/x-2)e^{-\tau/x}$.
+Undo the congruence for the last bound. The leading coefficients of
+$E_1$ and $B^{1/2}E_2B^{1/2}$ are $D/2$ at order two and
+$-B^{1/2}JB^{1/2}$ at order one. A rank-one positive semidefinite
+matrix has Frobenius norm equal to its trace.
+\end{proof}
+
+The interval maximum can be evaluated at the endpoints and, when in
+range, $r=3/\tau$ for $\tau>0$. In particular both envelopes are
+integrable on $[0,\infty)$. For a window of length
+$T>0$ define the mean absolute and relative integrated errors by
+\begin{equation}\label{eq:windows}
+ \frac{1}{T}\int_0^T\|R(t)-R_i(t)\|_F\,dt,\qquad
+ \frac{\int_0^T\|R(t)-R_i(t)\|_F\,dt}{\int_0^T\|R(t)\|_F\,dt}.
+\end{equation}
+For the first, integrate the bound on $\|E_i(t)\|_F$ and divide by
+$\beta T$. For the second, divide the same integrated bound by
+$\int_0^T\|\beta R(t)\|_F dt$, which is at least
+$\|B^{-1}\|_F(1-e^{-MT})/M$ by \eqref{eq:R} and positive matrix order.
+
+\begin{corollary}[Error bounds under refinement]
+Let $XX^*=I_d$, $Y=X\Phi$ and set $D_\Phi=A_0-B$,
+$D_Y=YAY^*-(YA^{-1}Y^*)^{-1}$ and
+$D_X=XBX^*-(XB^{-1}X^*)^{-1}$. At any lag,
+\begin{align*}
+ \beta\|XR_1^\Phi X^*-R_1^Y\|_F
+ &\leq a_1(\tau)\tr D_X\leq a_1(\tau)\tr D_Y,\\
+ \beta\|R^Y-XR_1^\Phi X^*\|_F
+ &\leq a_1(\tau)\min\{\tr D_\Phi,\tr D_Y+\tr D_X\}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Use $D_Y=XD_\Phi X^*+D_X$, $\lambda_{\min}(B)\geq m$,
+and Theorem~\ref{thm:norm} on both levels. The second line follows
+by compression and independently by the triangle inequality through $R_1^Y$.
+\end{proof}
+
+\section{Pointwise refinement for Stieltjes matrices}\label{sec:chains}
+A Stieltjes matrix here is a real symmetric positive definite matrix
+with nonpositive off-diagonal entries. We write $\leq_{\rm e}$ for
+entrywise order. Work in a single orthonormal basis adapted to the
+nested readouts, so that $\Phi$ and $Y$ select the first $n$ and $d$
+coordinates. A common change of coordinate signs is allowed, with
+the same signs used for the displayed entries at all levels.
+
+\begin{theorem}[Progressive comparison for chains]\label{thm:chain}
+Suppose $A$ is Stieltjes in this basis. Then for every $\tau\geq0$,
+\begin{equation}\label{eq:eorder}
+ 0\leq_{\rm e} R_1^Y(\tau)\leq_{\rm e} XR_1^\Phi(\tau)X^*
+ \leq_{\rm e} R^Y(\tau).
+\end{equation}
+In particular both inequalities in \eqref{eq:progress} hold.
+If $C_\Phi$ and $C_Y$ are diagonal, put
+$\mathcal I(T)=\int_0^T R(t)\,dt$ and similarly for the models.
+Then for every $T\geq0$,
+\begin{equation}\label{eq:cumulative}
+ \mathcal I_1^Y\leq_{\rm e} X\mathcal I_1^\Phi X^*
+ \leq_{\rm e} \mathcal I^Y
+ \leq_{\rm e} X\mathcal I_2^\Phi X^*
+ \leq_{\rm e} \mathcal I_2^Y .
+\end{equation}
+Both conclusions apply to positive definite tridiagonal paths with
+nested prefix observations, including the geometries of
+\cite[\S\S6.2--6.3]{original}.
+\end{theorem}
+\begin{proof}
+For a Stieltjes matrix $H$, $e^{-tH}$ is entrywise nonnegative:
+shift $-H$ by a sufficiently large scalar multiple of $I$ and use the
+exponential series. Integration gives $H^{-1}\geq_{\rm e}0$.
+In particular $A_1^{-1}\geq_{\rm e}0$ and $B$ is Stieltjes since
+$\alpha\leq_{\rm e}0$. The covariance entries of the full and first
+models are nonnegative.
+
+Write $\star$ for ordered time convolution, $(P\star Q)(t)=
+\int_0^t P(t-u)Q(u)\,du$. Equations \eqref{eq:green}--\eqref{eq:resdiff}
+and the difference of inverses yield the exact identity
+\begin{equation}\label{eq:convolution}
+ \beta(R-R_1)=
+ (\Phi e^{-tA}\Phi^*)\star
+ (\alpha A_1^{-1}e^{-tA_1}\alpha^*)\star e^{-tB}.
+\end{equation}
+Indeed its transform is $K^{-1}(K-K_1)K_1^{-1}/s$.
+All factors are entrywise nonnegative. Apply the same argument
+to $B$ with readout $X$ and use the reduction identity in
+Theorem~\ref{thm:nested}. This proves \eqref{eq:eorder}.
+Each componentwise error is bounded by the total error, hence so
+are the Frobenius norms, which are unaffected by the sign changes.
+
+For the other side, the corresponding identity is
+\[
+ \beta(\mathcal I_2-\mathcal I)=
+ (\Phi e^{-tA}\Phi^*)\star
+ (\alpha A_1^{-2}e^{-tA_1}\alpha^*)\star(e^{-tCB} C).
+\]
+Its transform is $K^{-1}(K_2-K)K_2^{-1}/s^2$.
+The last factor is entrywise nonnegative for diagonal $C$ by the
+same exponential argument. This gives the comparison to the full
+system at either cut.
+
+For clarity, the last refinement in \eqref{eq:cumulative} requires
+tracking the mobility. Put $\Gamma=C_\Phi^{-1}$, $\Gamma_0=X\Gamma X^*$ and
+$\widetilde A=\Gamma^{-1/2}B \Gamma^{-1/2}$. This is again Stieltjes.
+In coordinates multiplied by $\Gamma^{1/2}$ the intermediate second model
+has unit mobility and drift $\widetilde A$.
+Let $\mathcal S_X(P)=(XP^{-1}X^*)^{-1}$ be the leading Schur complement.
+Then
+\[
+ \mathcal S_X(K^\Phi(s))=K^Y(s),\qquad
+ K^\Phi(s)=B+s\Gamma+O(s^2).
+\]
+The first identity follows by compressing the inverse. Inversion is
+smooth at a positive definite matrix, so
+$\mathcal S_X(B+s\Gamma)=B_Y+sC_Y^{-1}+O(s^2)$.
+Since $\Gamma$ is diagonal,
+\[
+ \mathcal S_X(\widetilde A+sI)
+ =\Gamma_0^{-1/2}\mathcal S_X(B+s\Gamma)\Gamma_0^{-1/2}.
+\]
+The constant and linear coefficients are precisely the reduced drift
+parameter and inverse mobility of the second approximation for
+$\widetilde A$ at $X$, by \eqref{eq:resdiff}. The latter is diagonal.
+Thus its reduced covariance is $\Gamma_0^{1/2}R_2^Y \Gamma_0^{1/2}$, and its
+full observed covariance is
+$\Gamma_0^{1/2} X R_2^\Phi X^*\Gamma_0^{1/2}$, by \eqref{eq:green} or direct
+coordinate transformation. Apply the single-cut cumulative inequality
+and undo the positive diagonal scaling. Integrating \eqref{eq:eorder}
+finishes the proof.
+
+On a path, successive sign choices make all edge entries nonpositive.
+Only the last retained coordinate couples to the discarded tail, so
+$\alpha A_1^{-2}\alpha^*$ has at most one nonzero entry.
+\end{proof}
+
+In particular the positive off-diagonal parameter in (6.2) of
+\cite{original} is handled by alternating signs. The spring matrix
+with a fixed right endpoint already has the required signs.
+The conclusion about Approach 2 concerns integrals of the matrices
+before taking norms. Cancellation matters. It gives no order for the
+integrals of absolute errors in \eqref{eq:windows}.
+
+\section{Scalar observations and changes of accuracy}\label{sec:two-modes}
+Which model gives the smaller absolute error at a given lag? With two
+observed rates the answer changes exactly once. We first quantify
+the errors in this setting, then prove the crossing result and determine
+the sharp bound for an arbitrary number of rates.
+
+\subsection{Two rates}
+Rescale time so that the slower rate is one. In the parametrization
+of \cite[(5.1)--(5.2)]{original}, write
+\[
+ A=\operatorname{diag}(1,\lambda),\qquad \Phi=(\cos\theta,\sin\theta),\qquad
+ a=\cos^2\theta,\quad b=\sin^2\theta,\quad h=b/a,\quad \epsilon=1/\lambda.
+\]
+Assume $\lambda>1$ and $ab>0$. The excluded cases $\lambda=1$ or $ab=0$
+are exact for both models. Put $m=a+b\epsilon$ and
+$d=BC=m/(a+b\epsilon^2)$. Direct substitution gives
+\begin{equation}\label{eq:two-exact}
+ \beta R(\tau)=a e^{-\tau}+b\epsilon e^{-\lambda\tau},\qquad
+ \beta R_1(\tau)=m e^{-B\tau},\qquad
+ \beta R_2(\tau)=m e^{-d\tau},\qquad B=1/m .
+\end{equation}
+Here $1<d<B<\lambda$ since $a+b\epsilon^2-m^2=ab(1-\epsilon)^2>0$.
+Write $\mathcal{A}_i=|R-R_i|=|E_i|/\beta$ and $e_i=\mathcal{A}_i/R$. Asymptotics are for
+$\epsilon\downarrow0$ at fixed angle. The estimates below for the errors
+are uniform for $a$ bounded away from zero.
+
+\begin{proposition}[Uniform estimates and the exceptional lag]\label{prop:two-lag}
+For all $\tau\geq0$ the following expansions have uniform remainders:
+\begin{align*}
+ \beta \mathcal{A}_1(\tau)&=a(e^{-\tau}-e^{-\tau/a})+O(\epsilon),
+ &e_1(\tau)&=1-e^{-h\tau}+O(\epsilon),\\
+ \beta \mathcal{A}_2(\tau)&=b\epsilon\left|e^{-\lambda\tau}-(1-\tau)e^{-\tau}\right|
+ +O(\epsilon^2).
+\end{align*}
+A uniform relative comparison for the second model is the exact identity
+\begin{equation}\label{eq:two-relative}
+ e_2(\tau)=\left|1-\frac{(1+h\epsilon)e^{-\delta\tau}}
+ {1+h\epsilon e^{-(\lambda-1)\tau}}\right|,
+ \qquad
+ \delta=d-1=\frac{h\epsilon(1-\epsilon)}{1+h\epsilon^2}.
+\end{equation}
+For each fixed $\tau>0$ this gives $e_2(\tau)=h|1-\tau|\epsilon+O(\epsilon^2)$.
+At unit lag,
+\begin{equation}\label{eq:two-exception}
+ e_2(1)=\left|h(1-h/2)\epsilon^2+(h^2+h^3/3)\epsilon^3\right|+O(\epsilon^4).
+\end{equation}
+For $0\leq\tau\leq\epsilon$ one has
+\begin{align*}
+ \beta \mathcal{A}_1&=\tfrac12 b(\lambda-1)\tau^2+O(\tau^2+\lambda^2\tau^3),
+ & e_1&=\tfrac12 h(\lambda-1)\tau^2+O(\tau^2+\lambda^2\tau^3),\\
+ \beta \mathcal{A}_2&=b\tau+O(\epsilon\tau+\lambda\tau^2),
+ & e_2&=h\tau+O(\epsilon\tau+\lambda\tau^2).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The weights $a/m,b\epsilon/m$ on the rates $1,\lambda$ have mean $B$.
+Strict convexity of $x\mapsto e^{-x\tau}$ gives $R>R_1$ for $\tau>0$.
+Since $B=1/a+O(\epsilon)$ and $B\geq1$, the absolute expansion follows
+from the boundedness of $\tau e^{-\tau}$. For the relative expansion,
+$R_1/R$ has the quotient in \eqref{eq:two-relative} with $\delta$ replaced
+by $B-1=h(1-\epsilon)/(1+h\epsilon)$. The change from $e^{-h\tau}$
+to $e^{-(B-1)\tau}$ costs $O(\epsilon)$ uniformly, by the mean value
+theorem applied to $u\mapsto e^{-uh\tau}$ near $u=1$.
+
+Dividing \eqref{eq:two-exact} gives \eqref{eq:two-relative}. In the absolute
+error, the factor $e^{-\tau}$ makes the Taylor remainder uniform since
+$0\leq e^{-x}-1+x\leq x^2/2$ for $x\geq0$ and $\tau^2e^{-\tau}$ is bounded.
+At fixed positive lag the fast exponential is smaller than every power of
+$\epsilon$. At $\tau=1$, the Taylor expansion of
+$\log(1+h\epsilon)-\delta$ gives the polynomial in \eqref{eq:two-exception},
+and exponentiation contributes only $O(\epsilon^4)$ beyond it.
+
+Finally the Taylor coefficients at the origin give
+\[
+ \beta(R-R_1)=\tfrac12(a+b\lambda-B)\tau^2+O(\lambda^2\tau^3),\qquad
+ \beta(R_2-R)=(1-C)\tau+O(\lambda\tau^2).
+\]
+The fast term in $\beta R$ has weight $b/\lambda$, which saves a power
+of $\lambda$ in the cubic remainder. Use $1-C=b+O(\epsilon)$ and
+$(\beta R)^{-1}=1/a+O(\epsilon+\tau)$ on the stated interval.
+\end{proof}
+
+The distinction between fixed and growing lags is significant.
+For example, at $\tau=\lambda$ formula \eqref{eq:two-relative}
+gives the limit $1-e^{-h}$, whereas the fixed-lag linear approximation
+capped at one gives $\min(1,h)$. At $\tau=1$ the quadratic coefficient
+in \eqref{eq:two-exception} vanishes for $h=2$, leaving a cubic error.
+At fixed nondegenerate angle the short-lag remainders are of smaller
+order than the leading terms whenever $0<\tau=o(1/\lambda)$.
+
+\begin{theorem}[Exact crossover and integrated errors]\label{thm:two-crossover}
+For every nondegenerate two-mode system above there is a unique
+$\tau_*>0$ such that $\mathcal{A}_1=\mathcal{A}_2$ at $\tau_*$. Approach~1 is strictly more
+accurate for $0<\tau<\tau_*$ and Approach~2 for $\tau>\tau_*$. There is
+also a unique $\tau_0>0$ such that $R(\tau_0)=R_2(\tau_0)$, and
+$\tau_*<\tau_0$. For fixed $ab>0$,
+\[
+ \lambda\tau_*\longrightarrow z_*,
+ \qquad z_*=2(1-e^{-z_*}),\quad z_*>0
+ \quad (z_*\simeq1.594).
+\]
+For all sufficiently large $\lambda$, each of the two integrated error
+criteria in \eqref{eq:windows} changes preference exactly once,
+from Approach~1 to Approach~2 at a common lag $T_*$. Then
+\[
+ \lambda T_*\longrightarrow w_*,
+ \qquad w_*^2/2-2w_*+2(1-e^{-w_*})=0,\quad w_*>0
+ \quad (w_*\simeq2.557).
+\]
+\end{theorem}
+
+\begin{proof}
+Since $R_2>R_1$ at positive lags, the sign of $\mathcal{A}_1^2-\mathcal{A}_2^2$ is the sign
+of $\chi=2R-R_1-R_2$. Put $\psi=R-R_2$. Both functions vanish at zero with
+derivative $(C-1)/\beta<0$ and are positive for sufficiently large lag,
+by the slowest rate in \eqref{eq:two-exact}. Neither function can have
+three distinct zeros. Indeed, writing $\partial_\tau=d/d\tau$,
+\[
+ (\partial_\tau+B)(\partial_\tau+d)R
+ =\beta^{-1}\big[a(B-1)(d-1)e^{-\tau}
+  +b\epsilon(B-\lambda)(d-\lambda)e^{-\lambda\tau}\big]>0 .
+\]
+This operator annihilates both approximants. Three zeros would yield a
+zero of the transformed function by two applications of Rolle's theorem,
+using $(\partial_\tau+c)f=e^{-c\tau}(e^{c\tau}f)'$. Thus both positive crossings
+are unique. At $\tau_0$ one has $\chi=R-R_1>0$.
+
+For $\tau=\epsilon z$, expansion of \eqref{eq:two-exact} gives, uniformly
+on bounded $z\geq0$,
+\[
+ \frac{\beta \mathcal{A}_1(\epsilon z)}{b\epsilon}=z-1+e^{-z}+O(\epsilon),\qquad
+ \frac{\beta \mathcal{A}_2(\epsilon z)}{b\epsilon}=1-e^{-z}+O(\epsilon).
+\]
+Their scaled difference tends to $p(z)=z-2+2e^{-z}$. This strictly convex
+function starts at zero with negative derivative and has exactly one
+positive root. Bracketing that root proves the first limit. The integrated
+difference $\int_0^T(\mathcal{A}_1-\mathcal{A}_2)\,dt$ decreases strictly up to $\tau_*$
+and then increases strictly. At $T=\epsilon w$, multiplication by
+$\beta/(b\epsilon^2)$ gives the limit $\int_0^w p(z)\,dz$, whose unique
+positive root is $w_*$. Bracketing again proves existence for large
+$\lambda$ and the second limit. The two criteria divide the same
+integrals by positive factors common to both models.
+\end{proof}
+
+For direct evaluation let $L_r(T)=(1-e^{-rT})/r$,
+$\mathcal{J}(T)=aL_1(T)+b\epsilon L_\lambda(T)$ and
+$\mathcal{U}(T)=mL_d(T)-\mathcal{J}(T)$. The sign changes just proved yield
+\[
+ \beta\int_0^T \mathcal{A}_1(t)\,dt=\mathcal{J}(T)-mL_B(T),\qquad
+ \beta\int_0^T \mathcal{A}_2(t)\,dt=2\mathcal{U}(\min\{T,\tau_0\})-\mathcal{U}(T).
+\]
+Thus the integrated errors require at most one scalar crossing calculation.
+
+\paragraph{When the integrated errors never cross.}
+Put $q=a+b/\lambda^2=m/d$. The total errors multiplied by $\beta$ on
+$[0,\infty)$ are $q-m^2$ and $2\mathcal{U}(\tau_0)$ since $\mathcal{U}(\infty)=0$.
+By the strict decrease and subsequent increase of the integrated
+difference, a finite positive crossing occurs if and only if
+$q-m^2>2\mathcal{U}(\tau_0)$. This need not hold at fixed $\lambda$.
+For example, let $\lambda=10$ and take $a$ small and positive.
+Then $(q-m^2)/a\to(1-1/10)^2=0.81$, whereas differentiating
+$\mathcal{U}(T)=a e^{-T}+b\lambda^{-2}e^{-\lambda T}-q e^{-dT}$ at $a=0$ gives
+\[
+ \lim_{a\downarrow0}\frac{2\mathcal{U}(1/2)}a
+ =2(e^{-1/2}-(1+9/2)e^{-5})>1.
+\]
+The inequality follows already from $e^{-1/2}>3/5$ and $e^5>100$.
+Since $\mathcal{U}(\tau_0)$ is the maximum, Approach~1 has smaller
+integrated error on every window $[0,T]$ with $T>0$ in this regime,
+although Approach~2 is closer at all sufficiently large individual lags.
+
+\subsection{An arbitrary number of rates}
+The two-rate result raises a natural question. How many times can the
+preferred model change as we add more observed rates?
+
+\begin{proposition}[Sharp crossing bound for any scalar readout]
+\label{prop:three-rates}
+Suppose the scalar readout sees at least two distinct eigenvalues of $A$.
+There are at most three positive lags where the two absolute errors agree.
+If no observed rate lies strictly between $BC$ and $B$, there is exactly
+one such lag. Three changes of preference are possible with three rates.
+\end{proposition}
+
+\begin{proof}
+Let $x_j$ be the distinct observed rates, $P_j$ the corresponding spectral
+projections, and $p_j=B\Phi P_j\Phi^*/x_j$. They are positive weights
+summing to one since $\Phi A^{-1}\Phi^*=1/B$. From $\Phi\Phi^*=1$ and
+the first block row of $A^{-1}$ we have
+\[
+ B=\sum_j p_j x_j,\qquad
+ C^{-1}=B^2\Phi A^{-2}\Phi^*,\qquad d=BC=\Big(\sum_j p_j/x_j\Big)^{-1}.
+\]
+Thus $\min_j x_j<d<B<\max_j x_j$. The normalized covariances satisfy
+\[
+ \beta B(R,R_1,R_2)=\Big(\sum_j p_j e^{-x_j\tau},e^{-B\tau},e^{-d\tau}\Big).
+\]
+As above $\chi=2R-R_1-R_2$ starts at zero with negative derivative and is
+eventually positive. The operator $(\partial_\tau+B)^2(\partial_\tau+d)^2$ annihilates both
+approximants and maps $R$ to a strictly positive function, because each
+spectral weight is multiplied by $(B-x_j)^2(d-x_j)^2$ and the extreme
+weights remain positive. By repeated Rolle's theorem $\chi$ has at most
+four distinct zeros including the origin. If the interval $(d,B)$
+contains no $x_j$, the same argument works with $(\partial_\tau+B)(\partial_\tau+d)$.
+
+For sharpness take $x=(5/277,2,100)$ and $p=(1,89,10)/100$. Set
+$A=\operatorname{diag}(x)$, $B=\sum_j p_j x_j$ and
+$\Phi_j=\sqrt{p_jx_j/B}$. This realizes the chosen weights with
+$B>11$ and $d=1$. The sign of $\mathcal{A}_1-\mathcal{A}_2$ at positive lag is the sign of
+\[
+ r(\tau)-\tfrac12(1+e^{-(B-1)\tau}),\qquad
+ r(\tau)=\sum_j p_j e^{(1-x_j)\tau}.
+\]
+This difference starts at zero with strictly negative derivative.
+At $\tau=1/10$ it is positive since $r(1/10)>0.89(1-0.1)>(1+e^{-1})/2$.
+At $\tau=1$ it is negative since $r(1)<0.01e+0.99/e<1/2$.
+Finally $r(6)>0.01e^5>1$. This gives three changes of preference.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Comparison with the original coarse-graining results}\label{sec:source}
+
+We compare with Hudson and Li, arXiv:2302.06535v2~\cite{original}.
+Their Theorems 3 and 4 and Corollary 5 also appear in the accepted manuscript.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.285\linewidth}>{\raggedright\arraybackslash}p{.665\linewidth}@{}}
+\toprule
+Hudson and Li & Results in this article\\
+\midrule
+Proposition 1, Lemma 2 & Stationary laws (Section~\ref{sec:model} and the initial data discussion below).\\
+Theorem 3 & Compression counterexample (Proposition~\ref{prop:chain-counter}) and valid Jensen inequalities (Section~\ref{sec:time}).\\
+Theorem 4 & Short-lag signs (Theorem~\ref{thm:local-sign}), directional and norm bounds (Theorems~\ref{thm:directional} and~\ref{thm:norm}).\\
+Corollary 5 and Section 6 & Counterexample (Proposition~\ref{prop:progressive-counter}), nested transform bounds (Theorem~\ref{thm:nested}) and chains (Theorem~\ref{thm:chain}).\\
+Theorems 6 and 7 & Lag ranges and error expansions (Proposition~\ref{prop:two-lag}), with crossings in Theorem~\ref{thm:two-crossover}.\\
+Memory approximation & Attainable transforms and minimum hidden dimension (Theorems~\ref{thm:attainable} and~\ref{thm:rank}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Attribution}
+The Formal Papers entry~\cite{formal} uses the labels 4.1, 4.2 and
+Corollary 1 for Theorems 3, 4 and Corollary 5 of the PDF. We credit
+it for the three-site example, the slow-mode mechanism behind the
+progressive counterexample, scalar and trace comparisons, and the
+asymptotic corrections below. Our progressive example uses a different
+spectrum. The four-site example separates the two short-lag bounds.
+The project cautions that its autonomously generated AI notes can contain
+translation errors. We checked the claims directly against v2.
+
+\subsection*{Initial data and displacement}
+Approach 0 in \cite{original} uses $M=I$ and $A_0$ in place of $B$.
+Its equilibrium covariance is $\beta^{-1}A_0^{-1}$ by the calculation
+in Section~\ref{sec:model}. It agrees with the observed covariance
+precisely when $\alpha A_1^{-1}\alpha^*=0$, equivalently $\alpha=0$,
+or equivalently $\ran\Phi^*$ is $A$-invariant.
+
+With $W_1$ fixed as in (2.6) of \cite{original}, substitution of (2.7)
+in (2.8) gives a minus sign on the coloured noise in (2.9).
+Changing $W_1$ to $-W_1$ preserves its law. Retaining the hidden initial
+forcing when approximating the convolutions gives
+$-M\alpha e^{-tA_1}\zeta_0\,dt$ in (3.3)--(3.6) after multiplication
+by the mobility. Its response for Approaches 1 and 2 is
+\[
+ H_M(t)=-\int_0^t e^{-(t-u)MB}M\alpha e^{-uA_1}\,du .
+\]
+Even with the sign printed in (3.6), the Approach 2 mean in Section 4.4
+requires $C$ before $\alpha$. The response decays to zero even at
+coincident rates. For finite second moments this forcing preserves
+the limiting law. Stationarity in Section~\ref{sec:model} refers to
+the homogeneous equation.
+
+For a deterministic full zero start the mean-squared displacement is
+$\tr[R(0)-R(2t)]$, with the same substitution for each reduced model.
+Indeed the finite-time noise covariance follows by subtracting the
+propagated equilibrium covariance from the stationary one. At stationarity
+the displacement is $2\tr[R(0)-R(t)]$. For $\xi_0=0$ and random hidden
+start add $\mathbb E\|H(t)\zeta_0\|^2$ to the zero-start result, with
+$H(t)=\Phi e^{-tA}\Psi^*$ or $H_M(t)$, respectively. In general a raw
+second moment must be centered to give a covariance, and squared mean
+displacement contributes to the scalar displacement. These distinctions
+matter for (2.3) and Table 1. The traces in that table are necessary in
+Section 4.4, and $\mathbb E\zeta_0=0$ alone does not remove the extra term.
+
+\pagebreak[3]
+\subsection*{Lag dependence}
+The fixed-lag conclusions of (5.7)--(5.10) hold, including the modulus
+in (5.9). Its capped linear relative approximation is not uniform on
+$\tau\gg\lambda^{-1}$, as the choice $\tau=\lambda$ after
+Proposition~\ref{prop:two-lag} shows. The short-lag estimates retain
+the leading terms of (5.11)--(5.14). With nonzero coupling, the linear
+and quadratic short-lag errors in Section~\ref{sec:model} limit the
+comparison favouring Approach 2 in Section 6.3 of \cite{original} to the
+sampled lags. The chain results use the structure of the examples
+without requiring reproduction of the plots.
+
+As recorded in \cite[items 4--6]{formal}, the second-order coefficient
+of $\beta R_2$ in Appendix A.4 of \cite{original} should be
+$b\tau e^{-\tau}[1+(\tau/2-1)h]$. The absolute value leaves (5.10)
+valid. The summary (5.16) requires the $O(\lambda^{-3})$ remainder
+of (5.10). The reciprocal in Appendix A.5 requires an $O(\lambda^{-1})$
+term even at zero lag.
+
+\section*{Reproducibility and contributions}
+The supplementary script \texttt{verify\_covariance.py} checks the chain
+coefficients by exact arithmetic and the unit-lag expansion by symbolic
+series. It tests Theorem~\ref{thm:local-sign} at 60 decimal digits in
+three rank-deficient coupling regimes. Further tests cover dense
+systems, nested chains, scalar crossings and moment realizations.
+The proofs are independent of the computations.
+
+Jeremy Rodgers set the research question and direction. AI systems
+assisted with literature screening, mathematical derivations, drafting,
+proof checks and verification code. The extensions in this paper have
+not been formally verified in Lean.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{original}
+T. Hudson and X. H. Li,
+\emph{Dynamical properties of coarse-grained linear SDEs},
+\href{https://arxiv.org/abs/2302.06535v2}{arXiv:2302.06535v2} (2023).
+\href{https://wrap.warwick.ac.uk/id/eprint/180956/}{Accepted manuscript}, Warwick Research Archive Portal.
+Journal reference: Multiscale Model. Simul. \textbf{22} (2024), 406--435,
+\href{https://doi.org/10.1137/23M1549249}{doi:10.1137/23M1549249}.
+
+\bibitem{formal}
+Google DeepMind, \emph{Formal Papers}, entry for
+\href{https://github.com/google-deepmind/formal-papers-2023/tree/07aeb63067d9f2b6e2e31b0f56f66747f4ec7bfc/arxiv/2302.06535}{arXiv:2302.06535v2 at commit \texttt{07aeb63}}.
+The \href{https://github.com/google-deepmind/formal-papers#formalization-accuracy-expect-mistakes}{project overview} describes limitations of the automated translation.
+See the formalization remarks and the files
+\texttt{MatrixJensen.lean}, \texttt{GlobalBounds.lean},
+\texttt{GlobalCoarsening.lean} and \texttt{TwoDimensionalAsymptotics.lean}.
+
+\bibitem{ams}
+J. Antezana, P. Massey and D. Stojanoff,
+Jensen's inequality for spectral order and submajorization,
+J. Math. Anal. Appl. \textbf{331} (2007), 297--307.
+\href{https://doi.org/10.1016/j.jmaa.2006.08.029}{doi:10.1016/j.jmaa.2006.08.029}.
+
+\bibitem{hp}
+F. Hansen and G. K. Pedersen,
+Jensen's operator inequality, Bull. London Math. Soc. \textbf{35} (2003), 553--564.
+\href{https://doi.org/10.1112/S0024609303002200}{doi:10.1112/S0024609303002200}.
+
+\bibitem{zimmerling}
+J. Zimmerling, V. Druskin and V. Simoncini,
+Monotonicity, bounds and acceleration of block Gauss and Gauss--Radau
+quadrature for computing $B^T\phi(A)B$, J. Sci. Comput. \textbf{103}
+(2025), article 5.
+\href{https://doi.org/10.1007/s10915-025-02799-z}{doi:10.1007/s10915-025-02799-z}.
+
+\bibitem{ma}
+L. Ma, X. Li and C. Liu,
+Coarse-graining Langevin dynamics using reduced-order techniques,
+J. Comput. Phys. \textbf{380} (2019), 170--190.
+\href{https://doi.org/10.1016/j.jcp.2018.11.035}{doi:10.1016/j.jcp.2018.11.035}.
+
+\bibitem{ho}
+B. L. Ho and R. E. Kalman,
+Effective construction of linear state-variable models from
+input/output functions, Regelungstechnik \textbf{14}
+(1966), 545--548.
+\href{https://doi.org/10.1524/auto.1966.14.112.545}{doi:10.1524/auto.1966.14.112.545}.
+\end{thebibliography}
+\end{document}

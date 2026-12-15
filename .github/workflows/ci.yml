@@ -57,6 +57,8 @@ jobs:
           echo "NEXT_ADAPTER_PATH=$adapter_dir/node_modules/@vercel/next/dist/adapter/index.js" >> "$GITHUB_ENV"
       - name: Build complete website
         run: npm run build
+      - name: Verify mathematical research resources
+        run: npm run research:verify
       - name: Verify generated security headers without modifying output
         run: npm run verify:security
       - name: Type check

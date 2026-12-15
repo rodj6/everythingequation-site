@@ -1,0 +1,3 @@
+We determine the rational points of the smooth projective genus-two curve $y^2=1+x^2(x-3)(x-1)(x-4)$ and prove that its Jacobian has Mordell–Weil rank three. Two-cover descent leaves six realized squareclasses. One class is resolved by elliptic Chabauty at the completely split prime $1597$, using an unconditional rank bound over the field of an unordered pair of roots. For the other five classes, a dyadic logarithm quotient and the global Kummer bounds restrict the first nonzero digit, without requiring Mordell–Weil generators for the auxiliary elliptic curves. There are exactly seventeen rational points. The sharp logarithmic height of a finite abscissa is $\log 9$.
+everythingequation.com
+DOI 10.5281/zenodo.25039749

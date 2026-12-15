@@ -32,6 +32,8 @@ export const navigationGroups: Array<{ id: NavGroupId; label: string }> = [
 ];
 
 export const navigation: NavItem[] = [
+  { href: "/arithmetic", label: "Arithmetic", group: "programmes", description: "One prime, a sharp entropy bound and the geometry of measured lattices." },
+  { href: "/discovery", label: "Discovery", group: "library", description: "Find results, proofs and open questions across disciplines." },
   { href: "/", label: "Home" },
   { href: "/framework", label: "Framework", group: "theory", description: "The full model in plain language." },
   { href: "/source-readout", label: "Source & Readout", group: "theory", description: "The mathematical foundation and its papers." },
@@ -59,6 +61,7 @@ export function groupedNavigation(): Array<{ id: NavGroupId; label: string; item
 
 /** Secondary links rendered in the footer only. */
 export const footerLinks: NavItem[] = [
+  { href: "/research-data/manifest.json", label: "Mathematical datasets" },
   { href: "/source-readout/manifest.json", label: "Source–readout text inventory" },
   { href: "/sitemap.xml", label: "Sitemap" },
   { href: "/feed.xml", label: "Feed" },

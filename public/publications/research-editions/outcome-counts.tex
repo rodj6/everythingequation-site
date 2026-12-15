@@ -1,0 +1,1231 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array}
+\usepackage{mathtools,amssymb}
+\usepackage[hmargin=1.12in,vmargin=1.04in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\R}{\mathbb R}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathsf M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\F}{F_{\mathrm C}}
+\newcommand{\factdist}{d_{\sigma}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\hypersetup{pdftitle={How many outcomes are needed to attain the quantum Fisher information?},
+pdfauthor={Jeremy Rodgers},pdfsubject={Optimal measurements in multiparameter quantum estimation},
+pdfkeywords={quantum Fisher information, measurement outcomes, partial commutativity, Gram matrices}}
+\title[Outcome counts in quantum estimation]{How many outcomes are needed to attain\\ the quantum Fisher information?}
+\author{Jeremy Rodgers}
+\dedicatory{\normalfont\small Independent Researcher\\
+\footnotesize\href{https://everythingequation.com}{everythingequation.com}\enspace$\cdot$\enspace
+\href{https://doi.org/10.5281/zenodo.25141526}{DOI 10.5281/zenodo.25141526}}
+\date{}
+\keywords{Quantum metrology, Fisher information, optimal measurements, partial commutativity, separable matrices, outcome complexity}
+\begin{document}
+\begin{abstract}
+A measurement that preserves all the Fisher information about two real
+parameters can require quadratically many outcomes in the dimension of the
+quantum system. For every odd $d\ge5$ we construct a smooth model in which
+the exact minimum is $(d+1)(d+3)/8$, even with unrestricted effect ranks.
+The optimum is unique up to splitting and relabelling, and a smaller
+outcome budget incurs an explicit positive loss. The construction assigns
+one indispensable outcome to each edge of a complete graph.
+More generally, we express the least Fisher loss at a given budget as a
+squared distance between Gram factorizations. The formula distinguishes exact
+attainment from limits involving rare outcomes. It also gives models
+with identical dimension counts and partial commutativity for which a
+projective measurement suffices, a larger measurement is necessary, or
+a positive loss is unavoidable. Finally, adding an orthogonal classical flag to a variant
+of a model of Conlon et al.\ gives a unitary model with partial
+commutativity whose loss per copy stays positive at every finite
+copy number and decays exponentially.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A detector may need to distinguish many outcomes even if the experiment
+is designed to estimate just two numbers. How many outcomes are necessary
+to extract all the information available in a single quantum system?
+A projective measurement on a $d$-dimensional space has at most $d$
+nonzero outcomes. A general positive operator-valued measure (POVM) has
+no such restriction. When the symmetric logarithmic derivative (SLD)
+Fisher information is achievable, an elementary reduction gives an
+upper bound of $d^2$ outcomes. We show that the quadratic order is
+necessary already for two parameters.
+
+We consider finite POVMs locally at a specified parameter value.
+Write $Q$ for the SLD Fisher matrix and $\F$ for the classical Fisher
+matrix of the measurement. We count distinct recorded outcomes, including
+any randomization labels retained by the estimator. A measurement attains
+the information if $\F=Q$. We use ordinary scores at positive-probability
+outcomes and specify the convention at zero probability in
+Section~\ref{sec:gram}.
+
+\begin{theorem}[Quadratic outcome requirement]\label{thm:main}
+Let $N\ge4$, $r=N-1$, $d=2N-3$ and $m_\star=\binom N2$.
+There is a smooth constant-rank $r$ two-parameter model in dimension
+$d$, with $Q>0$, for which the following hold at the origin.
+\begin{enumerate}
+\item A rank-one POVM with $m_\star$ positive-probability outcomes attains $Q$.
+Every attaining POVM is obtained from it by splitting effects into
+proportional parts, relabelling and adjoining zero effects.
+\item Every POVM with at most $m<m_\star$ outcomes, of any ranks, satisfies
+\begin{equation}\label{eq:cost}
+ \tr(Q-\F)\ \ge\ \frac{m_\star-m}{24(N-1)N^6}.
+\end{equation}
+\item The smallest dimension of a projective implementation on a direct
+sum extension is $m_\star$. At the same $d,r$ one can realize every integer
+from $d$ to $m_\star$ as the exact minimum number of outcomes.
+\end{enumerate}
+\end{theorem}
+
+The bound \eqref{eq:cost} uses the parameter scale in Section~\ref{sec:graph}.
+The threshold $m_\star$ is exact. We make no sharpness claim for the loss
+constant. For example, the models in dimensions $5,7,9$ require
+$6,10,15$ outcomes respectively. The mechanism is a completeness
+constraint. An optimal outcome can account for only one pair of vertices,
+whereas the identity on the support requires a nonzero entry for every
+pair. The proof also quantifies how much of a missing entry can be
+supplied by a nearly optimal detector.
+
+\subsection*{Context and further results}
+The outcome equations of Yang, Pang, Zhou and Jordan \cite{ypzj} and
+the simultaneous hollowization approach of Yang, Imai and Pezzè
+\cite{yip} motivate the problem. Hollowization asks that specified
+operators have zero expectation on every measurement vector.
+Google DeepMind's Formal Papers entry \cite{deepmind} refutes the
+dimension-based sufficiency claims of Theorem~3 and Observation~3
+of \cite{yip} by adjoining unused dimensions to an obstructed model.
+We give a replacement criterion and separate the possible behaviours
+even when the support and its first-order responses span the whole
+space (Section~\ref{sec:dimension}). Appendix~\ref{app:audit} details
+the comparison with the cited version.
+
+Suzuki, Yang and Hayashi \cite[Appendix~B]{syh} discuss commutation
+on an extended space. Conlon et al.\ \cite{extended} give examples
+separating projective and general measurements. Hayashi and Ouyang
+\cite{ho} developed a separable-cone formulation of local estimation.
+Conlon et al.\ \cite[Theorem C.2]{hard} relate real separability to
+commuting completions for an off-diagonal model and establish a
+computational hardness result. Related Gram constructions occur in
+\cite[Appendix E]{gap}. The length of a separable decomposition is a
+classical question in its own right \cite{length}. Ha and Kye
+\cite{hk} study uniqueness via the product vectors in a subspace,
+including six rays spanning five dimensions in the $3\otimes3$ case.
+Our formulation keeps
+the state block alongside the responses, allows complex support vectors,
+and distinguishes the number of outcomes from the sum of the effect ranks.
+It yields an exact loss formula at each finite budget.
+
+Yamagata \cite{yamagata} gives quadratic-order sufficient support sizes
+for local risk optimization. Our lower bound concerns models attaining
+the SLD bound, a subclass in which it establishes the worst-case order.
+It leaves open the best general constant and the necessity of additive
+terms in general risk bounds. Section~\ref{sec:score} treats a different
+resource, the size of a score, in Yamagata's nonattainment example.
+Section~\ref{sec:copies} addresses the finite-copy sufficiency question
+raised in \cite[Sec.~II, following Eq.~(21)]{iyp}. A flagged model with
+partial commutativity has a strict gap at every finite copy number, even
+though its informative component attains the bound on two copies.
+
+\section{A criterion with an outcome budget}\label{sec:gram}
+Let $\rho_\theta$ be a differentiable family of states on $\HH=\C^d$
+near $0\in\R^s$. Write $\rho=\rho_0=J\sigma J^*$ with $J:\C^r\to\HH$
+an isometry and $\sigma>0$ of trace one. Choose Hermitian SLDs
+$L_i$ satisfying $2\partial_i\rho=L_i\rho+\rho L_i$ at zero. The
+kernel-to-kernel blocks are immaterial. Set
+\begin{equation}\label{eq:gram}
+ A_0=J\sqrt\sigma,\qquad A_i=L_i A_0,\qquad
+ A=[A_0\ \cdots\ A_s],\qquad G=A^*A,\qquad Q_{ij}=\Re\tr G_{ij}
+ \quad(i,j\ge1).
+\end{equation}
+We call $\K=\ran A$ the active space and $k=\rank G$ its dimension.
+Compressing a POVM to $\K$ preserves probabilities and their first
+derivatives. Conversely a POVM on $\K$ extends to $\HH$ by adding the
+inactive projection to any one effect. Partial commutativity (PCC)
+means $J^*[L_i,L_j]J=0$ for all $i,j$. Equivalently
+$G_{ij}=G_{ji}$ for all block indices, including zero since $G_{0i}$
+is Hermitian.
+
+\subsection{Scores and the loss identity}
+Let $\M=(E_a)$ be a finite POVM, so $E_a\ge0$ and $\sum_a E_a=I$.
+Write $p_a=\tr(\rho E_a)$ and $s_{ai}=\partial_i p_a/p_a$ when
+$p_a>0$. We use
+\[
+ \F=\sum_{p_a>0}p_a s_a s_a^\T,\qquad D(\M)=\tr(Q-\F).
+\]
+At a zero probability the first derivatives vanish. We assign that
+outcome zero classical information at the point. No directional limit
+of a quotient at zero is built into this definition.
+For $U_{ai}=E_a^{1/2}A_i$ we have $p_a=\|U_{a0}\|_{\HS}^2$ and
+$\partial_i p_a=\Re\tr U_{a0}^* U_{ai}$. Real least squares gives
+\begin{equation}\label{eq:residual}
+ D(\M)=\min_{c_a\in\R^s}
+ \sum_a\sum_{i=1}^s\|U_{ai}-c_{ai}U_{a0}\|_{\HS}^2,
+\end{equation}
+where $a$ ranges over all outcomes and $i$ over parameters. The scores
+minimize the expression, with arbitrary choices at null outcomes.
+Applying the same identity in each direction gives $Q-\F\succeq0$.
+In particular $D=0$ is equivalent to matrix equality. An attaining
+null effect vanishes on $\K$.
+
+For $Q>0$, this convention corresponds to ordinary local unbiasedness.
+Indeed for an estimator with mean zero and derivative of its mean
+equal to $I$ at the origin, its cross moment with the score is $I$.
+Thus $\F$ must be nonsingular and its covariance $V$ satisfies
+$V\succeq\F^{-1}$ by least squares, with equality for $\F^{-1}s_a$ at positive probabilities and arbitrary values at nulls.
+For every weight $W>0$,
+\begin{equation}\label{eq:risk}
+ \tr W(V-Q^{-1})\ \ge\
+ \frac{\lambda_{\min}(W)}{\|Q\|_{\rm op}^2}D(\M).
+\end{equation}
+Indeed $\F^{-1}-Q^{-1}\succeq Q^{-1}(Q-\F)Q^{-1}$ by applying
+$x^{-1}-1\ge1-x$ to $Q^{-1/2}\F Q^{-1/2}$.
+
+The infimal trace loss is unchanged if general measurable POVMs
+are allowed. Indeed, relative to the finite trace measure of a POVM
+its matrix entries have a positive matrix density, by the scalar
+Radon--Nikodym theorem applied entrywise and positivity on a countable
+dense set of vectors. The same square identity integrated against
+this measure makes each ordinary score square integrable under the
+outcome law. Finite partitions replace the score by its conditional
+mean. Approximating the score vector in $L^2$ by simple functions
+on such partitions therefore approximates its Fisher matrix. We use
+this observation only for infima, without changing the pointwise
+convention for nulls.
+
+\subsection{Positive decompositions}
+Let $\G_m$ consist of the sums
+\begin{equation}\label{eq:blocks}
+ H=\sum_{a=1}^m x_a x_a^\T\otimes B_a,\qquad
+ x_a\in\R^{s+1},\quad B_a\succeq0\ \text{on }\C^r .
+\end{equation}
+Zero terms are allowed. Call a representation \emph{regular} if each
+nonzero term has $x_{a0}\ne0$, in which case we can rescale to
+$x_a=(1,c_a)$. Write $\G_m^{\rm reg}$ for this subset. We use the same notation for
+any specified number of blocks, with a distinguished zeroth block
+when regularity is required. The least number
+of terms and the least sum of ranks of the $B_a$ are generally
+different. The latter is the least length when all nonzero $B_a$ are
+rank one. Each $\G_m$ is closed since we can normalize $x_a$ to unit
+length and then $\sum_a\tr B_a=\tr H$. The union $\G_\infty$ is also
+closed. By conic Carathéodory, at most $(s+1)^2r^2$ rank-one terms
+suffice, by the dimension of the ambient real Hermitian space.
+
+\begin{theorem}[Exact attainment and closure]\label{thm:gram}
+For every $m\ge1$ the following statements hold.
+\begin{enumerate}
+\item A POVM with at most $m$ outcomes attains $Q$ if and only if
+$G\in\G_m^{\rm reg}$.
+\item The infimum of $D$ over those POVMs is zero if and only if
+$G\in\G_m$.
+\item A rank-one projective measurement in dimension $d$ attains $Q$
+if and only if the least regular rank-one length of $G$ is at most $d$.
+For zero infimal loss over such measurements the corresponding length
+allows $x_{a0}=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of exact attainment]
+If $D=0$, all minimizing residuals in \eqref{eq:residual} vanish. Thus
+$A^*E_a A=(1,c_a)(1,c_a)^\T\otimes A_0^*E_aA_0$, using column
+notation. Summing gives a regular representation.
+Conversely for any decomposition $G=\sum H_a$ into positive terms,
+each $\ran H_a\subseteq\ran G$. The map $A^*|_\K$ is an isomorphism
+onto this range. Denote its inverse by $R$, extended by zero on the
+orthogonal complement. The operators $R H_aR^*$ sum to $I_\K$
+and satisfy $A^*R H_a R^* A=H_a$. For regular terms as in
+\eqref{eq:blocks} the residuals vanish, as is seen by expanding their
+squared norms. This proves part one.
+
+For the projective assertion, given rank-one terms write $R H_a R^*=v_a v_a^*$. The vectors form a
+Parseval frame, meaning $\sum v_a v_a^*=I_\K$. If their number is
+at most $d$, append zeros to length $d$. The analysis map with rows
+$v_a^*$ is isometric on $\K$ and extends to a unitary on $\HH$.
+Its rows give the desired projective measurement. Conversely a basis
+gives at most $d$ rank-one terms by compression. A projective
+measurement of larger ranks may always be refined to a basis in the
+exact case, by \eqref{eq:residual}.
+\end{proof}
+
+\subsection{A distance formula}
+For positive block matrices $G,H$ with $G_{00}=H_{00}=\sigma$, put
+\begin{equation}\label{eq:distance}
+ \factdist(G,H)^2=\min_{\substack{X^*X=G,\ Y^*Y=H\\X_0=Y_0}}
+                 \sum_{i=1}^s\|X_i-Y_i\|_{\HS}^2 .
+\end{equation}
+The factors have a common output space. Twice the total column count
+suffices by compression to the joint range. The minimum exists by
+compactness. The common zeroth block keeps the state fixed when the
+responses are compared.
+
+\begin{proposition}[Least loss at fixed size]\label{prop:distance}
+For arbitrary effect ranks,
+\begin{equation}\label{eq:inf}
+ \inf_{\#\M\le m}D(\M)=
+ \min_{\substack{H\in\G_m\\ H_{00}=\sigma}}\factdist(G,H)^2.
+\end{equation}
+In particular, any given POVM with $m$ outcomes supplies a regular
+$H$ with
+\begin{equation}\label{eq:trace}
+ \|G-H\|_1\le 2\sqrt{\tr G\,D(\M)} ,
+\end{equation}
+where $\|\cdot\|_1$ is the trace norm.
+\end{proposition}
+\begin{proof}
+Stack the $U_{ai}$ in the outcome index to form $X_i$, set $Y_0=X_0$,
+and stack $s_{ai}U_{a0}$ to form $Y_i$, using zero scores at nulls.
+Then $H=Y^*Y$ is regular, the squared error is $D(\M)$, and
+$\|Y\|_{\HS}\le\|X\|_{\HS}$. Expanding $X^*X-Y^*Y$ and applying
+Hölder gives \eqref{eq:trace}.
+
+Conversely suppose $H$ is regular. Factor each $B_a=C_a^*C_a$
+and realize $Y_i$ by stacking $x_{ai}C_a$ with $x_{a0}=1$.
+Any minimizing pair in \eqref{eq:distance} may be put in this form by
+a common isometry after enlarging the row space, since equal Gram
+matrices give isometric families. Extra rows may be assigned to any
+outcome. Write $X=UA$ with $U$ isometric on $\K$. Pull the row-block
+projections back by $U$ to obtain a POVM there. Since $X_0=Y_0$,
+the trial coefficients $x_{ai}$ in \eqref{eq:residual} give loss at
+most $\factdist(G,H)^2$.
+
+For a nonregular representation replace each zero first coordinate
+by $\ep$, leaving the other coordinates fixed. The new zeroth
+diagonal block $S_\ep$ tends to $\sigma$. Right-multiply every block
+of the stacked factor by $S_\ep^{-1/2}\sqrt{\sigma}$, restoring
+the prescribed block. This gives regular factors converging to $Y$.
+Rotate $X$ by unitaries tending to the identity so that its zeroth
+block equals the perturbed zeroth block. Such unitaries exist since
+right multiplication by $\sigma^{-1/2}$ gives orthonormal frames
+converging to the same frame. Complete them by Gram--Schmidt against
+a fixed basis of the limiting complement. This rotation leaves the
+one-block-per-outcome form of the perturbed $Y$ intact.
+The converse inequality follows by passage to the limit. In a
+minimizing sequence the norms of $Y$ are bounded by the triangle
+inequality, so closedness and compactness give a minimum.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:gram}]
+Equation~\eqref{eq:inf} proves part two. For a sequence of bases of
+vanishing loss, the regular approximants in \eqref{eq:trace} have at
+most $d$ rank-one terms, a closed length bound when zero first
+coordinates are allowed. Conversely factor such a decomposition of
+$G$ in exactly $d$ rows, padding with zeros. Take $X=Y$ initially and keep those $d$ rows throughout the
+perturbation, rotating $X$ as above to match the new zeroth block.
+Each rotated $X$ has the form $UA$ with $U$ isometric on $\K$,
+hence extendible to a unitary. The row projections then give bases
+of vanishing loss.
+\end{proof}
+
+\subsection{Evaluating the distance}
+Equation~\eqref{eq:distance} can be evaluated without searching over
+factorizations. Write $G$ in state and response blocks as
+$\left(\begin{smallmatrix}\sigma&C_G\\C_G^*&G_{++}\end{smallmatrix}\right)$,
+where $+$ collects indices $1,\ldots,s$. Set $S_G=G_{++}-C_G^*\sigma^{-1}C_G$, with analogous notation for $H$.
+Then
+\begin{align}
+ \factdist(G,H)^2&=\|\sigma^{-1/2}(C_G-C_H)\|_{\HS}^2
+       +\tr S_G+\tr S_H \nonumber\\
+ &\hspace{28mm}-2\tr\sqrt{S_G^{1/2} S_H S_G^{1/2}}.
+ \label{eq:closed}
+\end{align}
+Indeed, projection of the response columns onto the common zeroth
+range gives the first squared norm. The orthogonal residuals have
+Grams $S_G,S_H$. In a sufficiently large complement they are
+isometric images of $S_G^{1/2},S_H^{1/2}$. Their maximum real
+Hilbert--Schmidt inner product is the trace norm of
+$S_H^{1/2}S_G^{1/2}$, attained by aligning left and right singular
+vectors. This proves the formula also for singular residuals.
+The remaining optimization in \eqref{eq:inf} still involves the
+product constraint.
+
+\begin{remark}\label{rem:hollow}
+For a vector $v$ put $z_i=A_i^*v$. The rank-one hollowization
+equations (4)--(5) of \cite{yip} say $z_i z_j^*=z_j z_i^*$ for
+all $i,j$, including zero, after an invertible congruence by
+$\sqrt\sigma$. Choosing any nonzero $z_j$ shows that every $z_i$ is
+a real multiple of it. This argument never divides by an individual
+coordinate. Thus a complete hollow rank-one POVM corresponds exactly
+to $G\in\G_\infty$, by the same pullback and rank-one splitting.
+Here an inactive complement can be filled with its own basis.
+At a null vector the common direction may be nonzero even though
+$z_0=0$. Such a term is permitted for closure. Exact ordinary
+attainment requires all the $z_i$ to vanish at that outcome.
+\end{remark}
+
+For comparison with ordinary complex separability, when PCC holds,
+$G$ is invariant under transpose on its first factor. In any complex
+separable representation average each summand with its first
+transpose. The first factor $xx^*$ is replaced by
+$(\Re x)(\Re x)^\T+(\Im x)(\Im x)^\T$. Thus complex separability
+then suffices for membership in $\G_\infty$. This averaging need
+preserve neither a specified length nor regularity.
+
+\section{One outcome per edge}\label{sec:graph}
+We now construct the model of Theorem~\ref{thm:main}. Let
+$Y=\mathbf1^\perp\subset\C^N$. Write $e_i$ for vertex coordinates,
+$f_e$ for edge coordinates, and index edges by $e=\{i,j\}$ with
+$i<j$. Define
+\begin{equation}\label{eq:edge}
+ b_e=(e_i-e_j)/\sqrt N,\quad t_i=i/N,\quad
+ u_e=(-t_i-t_j,t_it_j),\quad
+ \bar u=m_\star^{-1}\sum_e u_e,\quad c_e=u_e-\bar u .
+\end{equation}
+The two entries of $u_e$ are the coefficients below the leading term
+of the monic quadratic with roots $t_i,t_j$.
+Let $T_0:Y\to\C^{m_\star}$ have rows $b_e^*$ and let $\Lambda_i$ be diagonal
+with entries $c_{ei}$, $i=1,2$. Put $T_i=\Lambda_i T_0$ and
+$T=[T_0\ T_1\ T_2]$. Since
+$\sum b_e b_e^*=I-\mathbf1\mathbf1^*/N=P_Y$, $T_0$ is isometric.
+We take the physical space to be $\K=\ran T$, with projection $P_\K$.
+
+\begin{lemma}[Incidence constraints]\label{lem:inc}
+The range of $T^*$ has dimension $2N-3$. Its only nonzero product
+vectors, up to scalar multiples, are
+\[
+ w_e=(1,c_e)\otimes b_e .
+\]
+In particular each such vector has nonzero zeroth block.
+\end{lemma}
+\begin{proof}
+The range is spanned by $T^* f_e=w_e$. For a block vector
+$(z_0,z_1,z_2)$ with $z_i\in Y$, each of the $N$ equations
+\begin{equation}\label{eq:inc}
+ (t_j^2+t_j\bar u_1+\bar u_2)z_{0,j}+t_j z_{1,j}+z_{2,j}=0
+ \qquad(1\le j\le N)
+\end{equation}
+holds on every $w_e$. They are independent on $Y^3$. In a dependence,
+the coefficients must all coincide by the last block, and multiplication
+by $t_j$ must also give a constant by the second block. Thus they
+vanish. This gives the upper bound $3(N-1)-N=2N-3$.
+
+The edges incident with vertex 1 or 2 form a set of $2N-3$ independent
+vectors. Indeed, evaluation at each vertex $j\ge3$ in a linear relation
+leaves just the two distinct, nonproportional coefficient triples
+for $\{1,j\},\{2,j\}$. Both coefficients vanish. This leaves only $\{1,2\}$.
+Finally, for a nonzero product $x\otimes b$ in the range the polynomial
+\[
+ x_0 t^2+(x_1+\bar u_1 x_0)t+x_2+\bar u_2 x_0
+\]
+must vanish at every vertex where $b_j\ne0$. The zero-sum condition
+on $b$ requires at least two such vertices. The polynomial is
+nonzero and hence has exactly those two roots, $x_0\ne0$, and $b$
+is proportional to their difference vector.
+\end{proof}
+
+\subsection{The state and its measurement}
+On $\K$ let $\rho=T_0 T_0^*/r$ and take $L_i=P_\K \Lambda_i|_\K$,
+so $L_iT_0=T_i$. All edges have equal probability $1/m_\star$ under the
+coordinate measurement. In particular $\tr\rho L_i=0$. Throughout
+the paper any centered Hermitian SLDs at a chosen state can be realized
+by the smooth constant-rank family
+\begin{equation}\label{eq:family}
+ \rho_\theta=\frac{F_\theta\rho F_\theta}{\tr(F_\theta\rho F_\theta)},
+ \qquad F_\theta=I+\tfrac12\sum_i\theta_i L_i ,
+\end{equation}
+since $F_\theta$ is invertible near zero and the normalizing trace has
+zero first derivative. The kernel blocks of the SLDs may be set to zero.
+Here $A=T/\sqrt r$ in \eqref{eq:gram}. The compressed coordinates
+$E_e=P_\K f_e f_e^*|_\K$ form a rank-one POVM with scores $c_e$,
+since $T_i^* f_e=c_{ei}T_0^* f_e$. They attain
+\[
+ Q=m_\star^{-1}\sum_e c_e c_e^\T>0 .
+\]
+Indeed the three edges of a triangle give three noncollinear coefficient
+pairs. The two pairs sharing a vertex lie on the line defined by
+that root, and the third lies off it. Also $T_i^*T_j=T_j^*T_i$,
+so PCC holds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, exact count]
+For any optimal effect $E$ on $\K$, all columns of $T^* E^{1/2}$
+are zero or products with the same first factor $(1,c)$ by
+\eqref{eq:residual}. A nonzero effect gives a nonzero column, since
+$T^*$ is injective there. Lemma~\ref{lem:inc} identifies a single
+edge. Thus $T^*ET$ is a nonnegative multiple of $w_e w_e^*$,
+and $E$ is the same multiple of $E_e$. In the zeroth diagonal block
+of $\sum_e w_e w_e^*$ the off-diagonal entry $(i,j)$ comes only
+from edge $\{i,j\}$ and equals $-1/N$. Completeness therefore fixes
+the total multiple of each edge to one. The original coordinate
+measurement implements the optimum projectively in dimension $m_\star$,
+and any projective implementation has at least $m_\star$ nonzero outcomes.
+\end{proof}
+
+\subsection{The cost of a missing edge}
+\begin{proof}[Proof of \eqref{eq:cost}]
+Factor the effects as $E_a=V_a V_a^*$ with columns in $\K$. Set
+\[
+ \Xi_a=T_0^* V_a,\qquad R_{ai}=T_i^* V_a-s_{ai}\Xi_a,\qquad
+ \Xi=[\Xi_1\ \cdots\ \Xi_m].
+\]
+Use arbitrary scores at null outcomes. Then $\Xi\Xi^*=P_Y$ as an
+$N$-by-$N$ matrix, and $\sum_{a,i}\|R_{ai}\|_{\HS}^2=rD(\M)$.
+At each outcome form the monic polynomial
+$g_a(t)=t^2+(s_{a1}+\bar u_1)t+s_{a2}+\bar u_2$. Equation
+\eqref{eq:inc} gives the row identity
+\[
+ g_a(t_j)\Xi_a(j,:)=-t_jR_{a1}(j,:)-R_{a2}(j,:).
+\]
+There are at most two vertices with $|g_a(t_j)|<\delta=1/(2N^2)$.
+Indeed the leading coefficient in three-point Lagrange interpolation
+is a sum of the three values times coefficients with absolute values
+at most $N^2/2,N^2,N^2/2$ in increasing node order.
+
+For each outcome retain a pair of rows covering these exceptional
+vertices, setting all other rows to zero. Denote the resulting matrix
+by $\Xi-Z$. Since $t_j^2+1\le2$, we have
+$\|Z\|_{\HS}^2\le 2rD(\M)/\delta^2$.
+At least $m_\star-m$ unordered off-diagonal pairs are zero in
+$(\Xi-Z)(\Xi-Z)^*$. With $z=\|Z\|_{\HS}$ and $\|\Xi\|_{\rm op}=1$ this yields
+\[
+ h:=\frac{\sqrt{2(m_\star-m)}}{N}\le
+ \|\Xi\Xi^*-(\Xi-Z)(\Xi-Z)^*\|_{\HS}\le 2z+z^2 .
+\]
+Now $h\le1$, so $z\ge h/(1+\sqrt2)$ and $z^2\ge h^2/6$.
+Substitution proves the bound. In fact null outcomes have $\Xi_a=0$
+and require no retained rows, so the estimate only uses loss on the
+regular outcomes.
+\end{proof}
+
+\subsection{Varying the number of indispensable outcomes}
+We record a realization principle that also lets us compare different
+models with the same spectrum and the same $Q$.
+
+\begin{lemma}[Realization]\label{lem:realize}
+Let $H\succeq0$ have $(s+1)$-by-$(s+1)$ blocks of size $r$, with
+$H_{ij}=H_{ji}$, $H_{00}>0$ and $(\tr H_{ij})_{ij}>0$.
+By invertible congruences on the two factors one can realize $H$ as
+an augmented Gram matrix in dimension $\rank H$ with PCC, any prescribed
+positive support state $\sigma$ of trace one and $Q=I_s$.
+These changes preserve the numbers of terms, their ranks and the
+vanishing or nonvanishing of their first coordinates in \eqref{eq:blocks}.
+\end{lemma}
+\begin{proof}
+Apply the same invertible congruence on the support to change
+$H_{00}$ to $\sigma$. The block trace matrix remains positive
+definite since its quadratic form is a squared norm of a linear
+combination of block columns of a Gram factor, now multiplied on the
+right by an invertible matrix. Subtract multiples of block column
+zero from the others to center the traces $\tr H_{0i}$, with the
+corresponding row operations. Whiten the remaining positive Schur
+complement of the block trace matrix by a real invertible transformation
+on the parameter indices. These operations fix the first coordinate
+of every first factor. Factor the result as $A^*A$ in its rank
+dimension. With $J=A_0\sigma^{-1/2}$, $X_i=A_i\sigma^{-1/2}$,
+the compression $J^*X_i$ is Hermitian, so
+\[
+ L_i=X_iJ^*+JX_i^*-J(J^*X_i)J^*
+\]
+is Hermitian with $L_i J=X_i$. Take $\rho=J\sigma J^*$ and use
+\eqref{eq:family}. All congruences have inverses of the same type.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Keep the edges incident with 1 or 2 and any subset of the others.
+Use $H=\sum_{e\ {\rm kept}} w_e w_e^*$. Its range is unchanged by
+Lemma~\ref{lem:inc}. Connectivity gives $H_{00}>0$ on $Y$, and
+a triangle gives a positive block trace matrix. Every term in a
+positive decomposition has range in $\ran H$. The product-vector
+argument applies to the entire range, and the off-diagonal entries
+of $H_{00}$ force coefficient one for the kept edges and zero for
+the rest. Apply Lemma~\ref{lem:realize}.
+\end{proof}
+
+\begin{corollary}[Worst-case order]\label{cor:order}
+Among attainable two-parameter models with $Q>0$ in dimension $d$, the largest
+minimum number of outcomes is of order $d^2$. This remains true for
+the number needed to approach the optimal locally unbiased risk
+arbitrarily closely at each fixed $d$, for any fixed positive
+weight within this class.
+\end{corollary}
+\begin{proof}
+For an attaining measurement refine each effect spectrally. Equality
+survives by \eqref{eq:residual}. Express $I$ as a nonnegative
+combination of at most $d^2$ of the resulting rank-one effects by
+conic Carathéodory. Rescaling preserves zero residuals.
+Theorem~\ref{thm:main} and \eqref{eq:risk} give the lower bounds.
+For even $d$ embed the preceding odd dimension and use compression.
+\end{proof}
+
+\section{What the dimension count misses}\label{sec:dimension}
+The dimension bounds in \cite{yip} use a real subspace $\mathcal V$ of
+Hermitian matrices. In the present notation this is the span of
+\[
+ \mathrm i(A_i B A_j^*-A_j B A_i^*)\qquad
+ (0\le i<j\le s,\ B=B^*\in\C^{r\times r}).
+\]
+Indeed $\sqrt\sigma B\sqrt\sigma$ ranges over all Hermitian matrices,
+and reversing the order of a commutator does not change a span.
+Set $n=d^2-1-\dim_\R\mathcal V$. The proposed threshold in
+\cite[Eq.~(15)]{yip}, for $d\ge4$, is
+\begin{equation}\label{eq:threshold}
+ n\ \ge\ \max_{\mu=1,\ldots,d-2}
+ \{2\mu(d+\tfrac12-\mu)+d-2\}
+ =d(d+1)/2+d-2 .
+\end{equation}
+The maximum follows by testing the nearest integer to $(2d+1)/4$.
+A failure of the count could be attributed to directions never used
+by the statistical model. The following comparison removes this
+possibility.
+
+\begin{theorem}[Three models with identical dimension data]\label{thm:three}
+For each $r\ge6$, put $d=3r$, $s=2$, $m_\star=r(r+1)/2$.
+There are three models with any common prescribed positive support
+spectrum of rank $r$, $Q=I_2$, PCC, $k=d$ and $n=6r^2-1$.
+All satisfy \eqref{eq:threshold}.
+\begin{enumerate}
+\item One has an attaining rank-one projective measurement.
+\item One requires precisely $m_\star>d$ outcomes, achieved with rank-one
+effects, and incurs positive infimal loss with any smaller budget.
+\item One has positive infimal loss even with unrestricted finite
+outcome count.
+\end{enumerate}
+In all three, the vectors satisfying the rank-one hollowization
+equations span the physical space.
+\end{theorem}
+
+\begin{proof}
+We construct positive definite block matrices before applying
+Lemma~\ref{lem:realize}. For such matrices $A$ is square invertible.
+The map $C\mapsto ACA^*$ preserves linear independence. Before
+congruence the three upper off-diagonal blocks in the definition
+of $\mathcal V$ are independent copies of a real $r^2$-dimensional
+space. Hence $\dim\mathcal V=3r^2$. The margin in
+\eqref{eq:threshold} is $1+3r(r-3)/2$. Product vectors with real
+first factor and nonzero first coordinate span the tensor space,
+so their inverse images under $A^*$ span $\HH$.
+
+For the first model use $I_3\otimes I_r$. Take a real orthonormal basis
+of $\R^3$ in which every vector has nonzero first coordinate and
+tensor it with a support basis. This gives $d$ regular rank-one terms.
+
+For the second, start with the full edge sum $H=\sum_e w_e w_e^*$
+on $\C^3\otimes Y$ from Section~\ref{sec:graph}, with $N=r+1$.
+We proved $H\notin\G_{m_\star-1}$, even allowing zero first coordinates.
+We perturb its $m_\star$ product vectors to span the entire tensor space.
+Index the vertices $2,\ldots,N$ cyclically, taking additions to $h$
+within this cycle. For each such $h$, group the three edges
+\[
+ \{1,h\},\qquad\{h+1,h+2\},\qquad\{h+1,h+3\}.
+\]
+All $3r$ edges are distinct, since cyclic distances one and two
+are distinct and neither is half the cycle length. The three
+coefficient triples $(1,c_e)$ in a group are independent. The last
+two share a root $t_{h+1}$ absent from the first. In this group
+replace $b_e$ by $b_e+\ep(e_h-e_1)$, keeping each $c_e$ fixed.
+The determinant of the selected $3r$ columns has nonzero leading
+coefficient since the $e_h-e_1$ form a basis of $Y$. Thus for
+all sufficiently small positive $\ep$ the sum of outer products
+is positive definite. Closedness of $\G_{m_\star-1}$ keeps it outside
+that set. The $m_\star$ displayed regular terms still suffice.
+
+For the third, use just the edges incident with 1 or 2 to form
+$H_0$, and choose an omitted edge $e$. The matrix
+\[
+ H_- = H_0-\eta w_e w_e^*
+\]
+is positive on $\ran H_0$ and zero on its orthogonal complement for
+small $\eta>0$, because $w_e\in\ran H_0$. Its range is the same
+as in Lemma~\ref{lem:inc}. Any positive product decomposition could
+therefore use only the edge rays. Yet the $(i,j)$ entry of the
+zeroth block for $e=\{i,j\}$ is now positive, impossible for a
+nonnegative combination of those rays. Here operators on $Y$ are
+extended by zero on the constants. Thus $H_-\notin\G_\infty$.
+Adding a sufficiently small positive multiple of the full identity
+gives a positive definite matrix still outside that closed cone.
+
+Lemma~\ref{lem:realize} preserves the three distinctions. Theorem
+\ref{thm:gram} and \eqref{eq:trace} give the asserted losses, using
+closedness of $\G_\infty$ for the last one.
+\end{proof}
+
+For instance, take $r=8$ and the same eight distinct positive
+probabilities in all three models. Each has $d=k=24$, $n=383$ and
+$Q=I_2$. In the first model a basis with 24 vectors suffices. In
+the second model even 35 outcomes leave a gap, while 36 suffice.
+In the third model no sequence of finite measurements closes the gap.
+
+These models separate three questions. A collection of locally
+admissible rays can span. Positive multiples of their projectors
+may or may not sum to the identity. When they do, the shortest
+positive decomposition can still require more than a basis.
+
+\subsection{A sufficient condition in low rank}
+\begin{proposition}\label{prop:low}
+For two parameters and rank two, PCC is equivalent to vanishing
+infimal loss over rank-one projective measurements. If the augmented
+Gram matrix is positive definite, PCC also implies exact attainment
+by a finite POVM.
+\end{proposition}
+\begin{proof}
+Necessity follows from the block symmetry of \eqref{eq:blocks}.
+Under PCC the $3$-by-$2$ bipartite Gram matrix equals its first
+partial transpose. The low-dimensional separability theorem
+\cite{hhh} and the averaging argument in Section~\ref{sec:gram}
+give a real-first product decomposition. Take one nonzero product
+$z$ in this decomposition. With $G^+$ the Moore--Penrose inverse,
+\[
+ G-\frac{zz^*}{z^*G^+z}
+\]
+is positive semidefinite of rank one less by congruence on the
+range, and still invariant under first transpose. Repeat until
+zero. This gives $k$ rank-one terms, enough for projective closure.
+
+In the real space of block-symmetric Hermitian matrices the positive
+definite matrices are interior points of the positive cone. Here
+that cone equals $\G_\infty$ by the same separability argument.
+Regular products generate a dense convex subcone by perturbing
+zero first coordinates. Every interior point lies inside a small
+simplex in the cone and remains inside after sufficiently small
+perturbations of its vertices into the subcone. This proves exact
+finite attainment in the stated case.
+\end{proof}
+
+\section{The price of a bounded score}\label{sec:score}
+The distinction between a minimum and an infimum already appears
+in a three-level system. We use the local model of
+Yamagata \cite[Appendix C]{yamagata}, who proves nonattainment and
+constructs an approximating sequence. In the basis
+$a=\ket{+}, b=\ket{-}, c=\ket{2}$ its data are
+\[
+ \rho=\tfrac12(aa^*+bb^*),\quad L_1=ab^*+ba^*,\quad
+ L_2=\sqrt2(ac^*+ca^*).
+\]
+Then $Q=I_2$ and PCC holds. The eigenvectors of $L_1$ on the
+support, together with $c$, give a hollow basis. The outcome $c$
+is null and carries a nonzero second response.
+We ask how much information is retained when the absolute second
+score at every positive-probability outcome is bounded by $M$.
+
+\begin{theorem}[Diagonal Fisher region]\label{thm:score}
+Impose $|s_{a2}|\le M$ whenever $p_a>0$, with $M\ge0$. Let $\beta=M^2$ and $z=(\F)_{22}$. For finite POVMs the possible pairs
+of diagonal entries are precisely
+\begin{align}
+ 0&\le z\le\min(1,\beta,\sqrt{\beta/2}),\nonumber\\
+ 0&\le(\F)_{11}\le 1-g_\beta(z),&
+ g_\beta(z)&=
+ \begin{cases}
+ 0,&z\le1/2,\\
+ z(2z-1)^2/(\beta-z),&z>1/2 .
+ \end{cases} \label{eq:frontier}
+\end{align}
+Every pair occurs with $(\F)_{12}=0$.
+For $\beta\ge(7+\sqrt{29})/2$ the minimum of $\tr(I_2-\F)$ is
+$1/(\beta-1)$ and four outcomes suffice.
+\end{theorem}
+\begin{proof}
+At an effect $E$ with $p=(E_{aa}+E_{bb})/2>0$ put
+$h=(E_{aa}-E_{bb})/(2p)$. Its scores are
+$u=\Re E_{ab}/p$ and $v=\Re E_{ac}/(\sqrt2 p)$.
+Positive two-by-two minors imply
+\begin{equation}\label{eq:minor}
+ u^2\le1-h^2,\qquad
+ p v^2\le(1+h)E_{cc}/2.
+\end{equation}
+Taking expectations over outcomes gives $\mathbb E h=0$,
+$\mathbb E v^2=z$ and $1-(\F)_{11}\ge\mathbb E h^2$.
+Also $z\le\min(1,\beta)$.
+
+Suppose $z>1/2$. Split each probability $p$ into fractions
+$v^2/\beta$ and $1-v^2/\beta$. The first group has total mass $t=z/\beta$.
+If $h_1$ is its conditional mean of $h$, Jensen's inequality and
+\eqref{eq:minor} give
+\[
+ 1\ge\sum_{p>0}\frac{2pv^2}{1+h}\ge\frac{2z}{1+h_1},
+\]
+with zero numerator terms omitted. Hence $h_1\ge2z-1>0$,
+$t<1$, and the other conditional mean $-th_1/(1-t)$ is at least
+$-1$. Thus $2z^2\le \beta$ and
+$\mathbb E h^2\ge t h_1^2/(1-t)\ge g_\beta(z)$.
+For $z\le1/2$, $2z^2\le z\le \beta$ already.
+
+For attainment, take outer products of the following vectors, with
+each sign independently ranging over $\{-1,1\}$. Write
+\[
+ d_\sigma(h)=\sqrt{(1+h)/2}\,a+\sigma\sqrt{(1-h)/2}\,b .
+\]
+For $z\le1/2$ use $d_\sigma(0)/\sqrt2+\tau e^{i\phi}c/2$
+with $\cos\phi=\sqrt{2z}$. For $z>1/2$ put
+$h_1=2z-1$, $h_0=-t h_1/(1-t)$ and use
+\[
+ \sqrt{t/2}\,d_\sigma(h_1)+\tau c/2,\qquad
+ \sqrt{1-t}\,d_\sigma(h_0).
+\]
+Summing over signs cancels cross terms, and the mean-zero condition
+on the two $h$ values gives the identity. In the latter construction
+the second scores are $\tau\sqrt \beta$ and zero respectively. In the
+former they are $\tau\sqrt z$. Indeed $p=t/4$ for each member of the four-vector group in the latter case and $v^2=(1+h_1)/(2t)=\beta$. The first inequality in
+\eqref{eq:minor} is tight, and opposite $\sigma$ give opposite first
+scores at fixed second score. Hence the constructions give the upper
+boundary and zero cross information. Pooling each such pair erases
+the first score, and labelled randomization supplies the interval
+between the two endpoints.
+
+For the trace objective minimize $1-z+g_\beta(z)$. For $\beta$ in the
+stated range, $z=1$ is feasible. Above $1/2$ the product of
+$z/(\beta-z)$ and $(2z-1)^2$ is convex because both factors are nonnegative,
+increasing and convex. The left derivative of the objective at one is
+$-1+\beta/(\beta-1)^2+4/(\beta-1)\le0$, so one is optimal.
+There $h_1=1$ and the repeated identical effects can be merged,
+giving four outcomes.
+\end{proof}
+
+Every finite measurement has some finite score cap. Thus exact
+attainment is impossible here, even though the infimal loss is zero.
+For sufficiently small allowed trace loss $\ep$, the least possible
+cap is precisely $\sqrt{1+1/\ep}$, by monotonicity and
+Theorem~\ref{thm:score}. This quantifies what is required of the
+rare outcomes in an approximating sequence.
+
+\section{A gap at every finite copy number}\label{sec:copies}
+Imai, Yang and Pezzè \cite[discussion after Eq.~(21)]{iyp} ask
+whether partial commutativity can still be insufficient when a
+measurement acts jointly on finitely many copies. There are two
+distinct quantifiers. Conlon, Suzuki, Lam and Assad
+\cite[Theorem~20 and Appendix~E.5]{gap} exhibit a rank-deficient
+model with a single-copy gap that closes at two copies. Here we give
+a single model for which the gap remains strictly positive at every
+finite copy number. We use an orthogonally flagged direct sum, so
+the example does not require any assertion about irreducible models.
+
+For a local model $\rho$ let
+\[
+ \Delta_\nu(\rho)=\inf_{\M}\tr\bigl(\nu Q-\F(\rho_\theta^{\otimes\nu},\M)\bigr)
+\]
+over finite joint POVMs, with $\Delta_0=0$. The tensor-product SLD
+is the sum of the single-site SLDs, so $Q$ is additive by centering
+and PCC persists under tensor powers.
+
+\begin{proposition}[Flag identity]\label{prop:flag}
+Let $\tau_\theta=(1-p)\pr{\star}\oplus p\rho_\theta$ with a fixed
+orthogonal flag and $0<p<1$. Then
+\begin{equation}\label{eq:flag}
+ \Delta_\nu(\tau)=\sum_{j=0}^\nu
+ \binom{\nu}{j}p^j(1-p)^{\nu-j}\Delta_j(\rho).
+\end{equation}
+In particular any single-copy positive gap gives a gap for every
+finite $\nu$ in the flagged model. The flag preserves PCC and a
+unitary encoding if present.
+\end{proposition}
+\begin{proof}
+The tensor power splits into orthogonal sectors labelled by the
+positions of the informative copies. The weights are parameter
+independent. Compress any joint POVM to each sector and retain the
+sector label. Forgetting a label replaces the score by its conditional
+mean and cannot increase information. Conversely, arbitrary sector
+measurements can be combined by direct sum. Both the refined Fisher
+matrix and the quantum information are weighted sums of their sector
+values. Taking independent infima over finitely many sectors proves
+\eqref{eq:flag}. The last assertion follows by adjoining a zero
+SLD block or the identity unitary on the flag.
+\end{proof}
+
+For the informative component we adapt the cyclic Gram model of
+Conlon et al.\ \cite[Appendix~E.5, Eqs.~(E50)--(E68)]{gap}.
+Their example already has a one-copy gap and attains the bound at
+two copies. We replace the diagonal triple $(1,1/2,8/3)$ by
+$(1,3/4,16)$ to obtain a short certificate using six signed product
+terms and a positive block-diagonal remainder. This lets us verify
+the two-copy step directly. The classical flag then isolates the
+single-informative-copy sectors that determine the loss for every $\nu$.
+
+\begin{theorem}[Exact dependence on the copy number]\label{thm:copies}
+There is a smooth three-parameter unitary model $\rho$ of rank three
+on $\C^{10}$ with PCC and $Q=(71/12)I_3$ such that
+\[
+ \Delta_1(\rho)>0,\qquad \Delta_j(\rho)=0\quad(j\ge2),
+\]
+where the zeros are attained. Consequently the rank-four model
+$\tau$ on $\C^{11}$ in Proposition~\ref{prop:flag} satisfies
+\begin{equation}\label{eq:persistent}
+ \frac{\Delta_\nu(\tau)}{\nu}
+    = p(1-p)^{\nu-1}\Delta_1(\rho)>0 .
+\end{equation}
+For each positive definite risk weight the infimal locally unbiased
+risk is strictly above the SLD bound at every finite $\nu$.
+\end{theorem}
+
+\begin{proof}
+\emph{The model.}
+Use indices $0,1,2$ cyclically for the three parameters in this proof,
+separately from the state block. Let $P(v)=vv^*$ without normalization
+and write $ij$ inside a ket for the corresponding tensor basis vector.
+Specify the nine-by-nine matrix $H$ in support blocks by
+\[
+ H_{ii}=P(e_i)+\tfrac34 P(e_j)+16P(e_k),\qquad
+ H_{ij}=H_{ji}=e_i e_j^*+e_j e_i^*
+ \quad ((i,j,k)\text{ cyclic}).
+\]
+With $\Omega=\sum_i\ket{ii}$, $b=3/4$, it is the sum of $P(\Omega)$
+and, over the three cyclic triples,
+\[
+ P(\sqrt b\ket{ij}+b^{-1/2}\ket{ji})+(16-b^{-1})P(\ket{ji}).
+\]
+Thus $H$ is positive of rank seven. Factor $H_{ij}=R_i R_j^*$
+by stacking the three $3$-by-$7$ row blocks of this factorization.
+On $\C^3\oplus\C^7$ set
+\[
+ \rho=\tfrac13 I_3\oplus0,\qquad
+ L_i=\begin{pmatrix}0&R_i\\R_i^*&0\end{pmatrix},\qquad
+ K_i=\tfrac12\begin{pmatrix}0&-R_i\\R_i^*&0\end{pmatrix}.
+\]
+Conjugate $\rho$ by $\exp(\sum_i\theta_iK_i)$. The commutator
+$[K_i,\rho]$ equals $(L_i\rho+\rho L_i)/2$. Symmetry of the blocks
+gives PCC and $Q_{ij}=\tr H_{ij}/3=(71/12)\delta_{ij}$.
+
+\smallskip
+\noindent\emph{The one-copy obstruction.}
+The response principal submatrix of the augmented Gram is $H/3$.
+Every matrix of the form \eqref{eq:blocks} has a response submatrix
+of the same product form. Consider the following product-positive witness
+\[
+ W=\sum_{(i,j,k)\ {\rm cyclic}}
+    \bigl(2P(\ket{ii})+P(\ket{ij})\bigr)-P(\Omega).
+\]
+It has operator norm two and $\tr(WH)=-3/4$.
+Its expectation on every product is nonnegative. In fact, for first
+factor $u$, put $x_i=|u_i|^2$. Weighted Cauchy--Schwarz on the
+second factor reduces the claim for positive $x_i$ to
+\[
+ \sum_i\frac{x_i}{2x_i+x_{i-1}}\le1 .
+\]
+Clearing denominators leaves
+$\sum_i x_i^2 x_{i+1}-3x_0x_1x_2\ge0$ by the arithmetic-geometric
+mean inequality. Continuity covers zeros.
+Extend $W$ by zero on the state block. Inequality~\eqref{eq:trace}
+gives $1/4\le4\sqrt{(1+\tr Q)D(\M)}$ for every measurement,
+hence $\Delta_1(\rho)\ge1/[256(1+\tr Q)]$.
+
+\smallskip
+\noindent\emph{Two copies.}
+For a maximally mixed support of rank $R$ with zero support SLD
+blocks, the augmented Gram is $(I_R\oplus H')/R$ for the unweighted
+response Gram $H'$. A product representation
+$H'=\sum_a x_a x_a^\T\otimes C_a$, $x_a$ real, gives exact
+attainment by the paired construction in \cite[Eqs.~(E45)--(E49)]{gap}.
+Indeed take first factors $(1,\pm t x_a)$ with support weights
+$C_a/(2t^2)$, complete the zeroth block with $I_R-\sum_a C_a/t^2$
+at zero score for sufficiently large $t$, and divide by $R$.
+Theorem~\ref{thm:gram} applies.
+
+In the two-copy model the two first-order responses into the kernel
+at different sites are orthogonal. Thus the required unweighted
+response Gram has blocks
+\[
+ K^{(2)}_{ij}=H_{ij}\otimes I_3+I_3\otimes H_{ij}.
+\]
+For each cyclic $(i,j,k)$ and $\eta=\pm1$ form
+\begin{align*}
+ f&=e_i+2\eta e_j,&
+ u&=(\ket{ii}+\ket{jj})/\sqrt3+
+       \eta(\sqrt3/2)(\ket{ij}+\ket{ji}),\\
+ v&=2\ket{ik}+(\eta/4)\ket{jk},&
+ w&=2\ket{ki}+(\eta/4)\ket{kj}.
+\end{align*}
+Subtract from $K^{(2)}$ the sum over these six choices of
+\[
+ \tfrac12 P(f)\otimes\bigl(P(u)+P(v)+P(w)\bigr).
+\]
+The residual is diagonal in the parameter index. Indeed for block
+$(i,j)$ the sign sum retains just the cross terms in the support
+vectors, giving $H_{ij}\otimes I_3+I_3\otimes H_{ij}$.
+For block $(i,i)$ the order
+$(ii,jj,kk\,|\,ij,ji\,|\,ik,ki\,|\,jk,kj)$ gives by expansion
+\[
+ \frac16\begin{pmatrix}2&-2&-8\\-2&7&0\\-8&0&184\end{pmatrix}
+ \oplus\frac34\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+ \oplus\begin{pmatrix}10&-3\\-3&10\end{pmatrix}
+ \oplus\frac{11}{16}I_2 .
+\]
+All four blocks are positive semidefinite, as seen from the positive
+leading minors of the first and the eigenvalues of the others.
+This proves the requisite product representation.
+
+\smallskip
+\noindent\emph{All larger copy numbers.}
+On $\ell\ge2$ copies the response Gram is the sum of the $\ell$
+placements of $H$ on one support factor, keeping the parameter
+index common. Equivalently it is $1/(\ell-1)$ times the sum over
+unordered pairs of placements of $K^{(2)}$, tensoring identities
+on the remaining support factors. Each placement preserves the
+product form across the parameter--support cut. The paired construction
+applies with $R=3^\ell$. Proposition~\ref{prop:flag} now gives
+\eqref{eq:persistent}, and \eqref{eq:risk} applied to $\nu p Q$
+proves the risk statement.
+\end{proof}
+
+The exponential formula concerns trace Fisher loss per copy.
+It does not assert that an inverse-information objective has the same
+coefficient. The positive gap comes entirely from the sectors with
+exactly one informative copy.
+
+\section{Discussion}
+The obstruction to a small readout is already visible in the state
+block of the Gram matrix. In the edge model a single score determines
+the only support direction that can carry it. Every one of those
+directions is needed to resolve the identity. This is why allowing
+higher-rank effects does not save outcomes there. It also explains why
+counting independent linear constraints on individual effects can miss
+the obstruction.
+
+Two quantitative questions remain. What is the optimal leading constant
+in the worst-case quadratic count for two parameters? And at a fixed
+\emph{relative} loss, can the worst-case order be reduced? The lower
+bound in \eqref{eq:cost} is strictly positive at each fixed dimension
+but decreases with dimension. A separate question is whether a
+finite-copy law like \eqref{eq:persistent} can be realized without a
+parameter-independent flag.
+
+\appendix
+\section{Comparison with the geometric criterion}\label{app:audit}
+We use the equation numbers printed in the v1 PDF of \cite{yip}.
+The Formal Papers README cites the underlying TeX source. Its
+Eqs.~(7) and (13) correspond respectively to the PDF's Eq.~(9)
+for the commutator convention and Eq.~(15) for the dimension bound.
+The Google DeepMind entry \cite{deepmind} is an AI-generated
+formalization of that version. We credit its Formalization Notes 1--6
+for the padded counterexample, the constraint-count issue and the
+formula and locality checks below. We use direct matrix arguments here.
+The entry's definition of optimality at null outcomes uses real
+collinearity, as in Remark~\ref{rem:hollow}.
+
+\subsection{The dimension claim}
+In the proof in Supplement S5 of \cite{yip}, after $\mu$ orthogonal
+outcomes the remaining block has dimension $h=d-\mu$. The required
+traceless Hermitian matrix with $h-1$ eigenvalues equal to one must
+have the form $I_h-hvv^*$ for a unit vector $v$. This locus has
+real dimension $2h-2$ (a complex line up to phase), hence codimension
+$(h-1)^2$ in the traceless space. Counting $h-1$ scalar eigenvalue
+equations misses this degeneracy. Moreover, requiring zero diagonal
+entries on previous rays does not make those rays kernel vectors.
+A count of free parameters alone cannot ensure the required
+intersection.
+
+For reference, the four-dimensional example of \cite{deepmind} uses
+$\rho=\diag(3,2,1,0)/6$ and
+\[
+ L_1=\begin{pmatrix}1&0&0&1\\0&0&0&1\\0&0&-3&1\\1&1&1&0\end{pmatrix},
+ \qquad
+ L_2=\begin{pmatrix}0&1&1&0\\1&0&1&-1\\1&1&0&-4\\0&-1&-4&0\end{pmatrix}.
+\]
+The upper three-by-three commutator block vanishes and
+$Q=\left(\begin{smallmatrix}3&-1\\-1&5\end{smallmatrix}\right)$.
+The 27 generators of $\mathcal V$ span the 15-dimensional traceless
+space. For a reproducible minor use $T=[e_1,e_2,e_3]$ and the three
+pairs in order from $(T,L_1T,L_2T)$. For each pair $X,Y$ use
+$\mathrm i(X B Y^*-Y B X^*)$, running through the upper triangle
+in row order, using $E_{ii}$ on the diagonal and
+$E_{ij}+E_{ji},\mathrm i(E_{ij}-E_{ji})$ off it.
+In coordinates given by the first three diagonal entries and the real
+and imaginary parts of the strict upper triangle in row order, columns
+$1$ through $9$, $12,14,17,21,23,26$ have determinant $165888$.
+No nonzero rank-one projector can be scalar in dimension four.
+Padding preserves the span dimension and impossibility by compression,
+while $n=d^2-16$ satisfies \eqref{eq:threshold} for all $d\ge7$.
+This contradicts both Theorem~3 and Observation~3 of \cite{yip}.
+Theorem~\ref{thm:three} supplies a separate obstruction without padding.
+
+\subsection{Formula conventions and commuting generators}
+In Eq.~(2) the regular relation should read
+$\bra{\pi} L_i\ket{\psi_a}=s_i\langle\pi|\psi_a\rangle$.
+The reciprocal misses a zero score. For nulls use the common real
+line test of Remark~\ref{rem:hollow} in place of ratios with possible
+zero denominators. In Eq.~(9) the opposite commutator orders
+$[L_i,P_{ab}]$ and $[\sigma_{ab}^{(\alpha)},L_i]$ require a minus
+sign in the reconstruction of $M$ from its $x,y$ parts. In Eq.~(25)
+the two pure-state SLD factors give a prefactor four. Neither scalar
+change alters the homogeneous equations.
+
+A further point concerns the comment on p.~3 of \cite{yip} that
+commuting SLDs give $W_{ij,ab}=0$. Commutation guarantees vanishing
+trace of this operator, but need not make the operator zero. For
+$\rho=\diag(3,2,1)/6$ take $L_1=\diag(2,-3,0)$ and
+$L_2=\diag(1,0,-3)$. They are centered and commute, yet
+$L_1E_{12}L_2-L_2E_{12}L_1=3E_{12}$. The common eigenbasis still
+attains the information. Equation~\eqref{eq:family} realizes these
+local data.
+
+\subsection{Two primary qubits and a qubit ancilla}
+In Eqs.~(31)--(44) of \cite{yip}, the two primary qubits evolve by
+$U_\lambda=\exp[-\mathrm i(\lambda_1 Z\otimes Z+\lambda_2 X\otimes X)]$,
+with $X,Z$ the Pauli matrices. A third qubit records the branch
+in an orthogonal basis and is left untouched. With
+$\psi_0=\ket{0,+}$, $\psi_1=\ket{1,\phi}$ and
+$\phi=(\cos(\theta/2),\sin(\theta/2))^\T$, the full state is
+\[
+ \rho_\lambda=q\,P_0(\lambda)\otimes\pr{0}
+       +(1-q)P_1(\lambda)\otimes\pr{1},\qquad
+ P_a(\lambda)=U_\lambda\psi_a\psi_a^*U_\lambda^* .
+\]
+The fixed ancilla labels make the Fisher matrix the weighted sum
+of the two branch matrices, regardless of the overlap of the
+primary states. In the first branch both generator variances are
+one. In the second the generator means are $-\cos\theta,0$.
+The cross covariance vanishes on each branch. Thus Eq.~(33)
+should read
+\[
+ Q=\diag(4q+4(1-q)\sin^2\theta,4).
+\]
+The displayed basis is local. At the origin in each branch the first
+three vectors have real overlaps with the state and real overlaps
+with the horizontal derivatives, and the last vector is orthogonal
+to all three directions. At $\theta=\pi/3$ and
+$(\lambda_1,\lambda_2)=(\pi/4,0)$ the vector of Eq.~(38) instead
+gives $\langle [L_1,P]\rangle=\mathrm i/4$ in the second branch,
+where $P$ is its evolved pure state projector. A pointwise repair
+is to transport the basis by the known unitary at the design point.
+
+One can also determine when a fixed measurement works on an open
+set. This calculation uses the real-amplitude principle underlying
+\cite{toscano,miyazaki}. Assume $0<q<1$.
+\begin{proposition}\label{prop:open}
+In this example a fixed finite POVM attains the ordinary information
+on some nonempty open set if and only if $\cos\theta\in\{0,1,-1\}$.
+None attains it everywhere on the parameter plane.
+\end{proposition}
+\begin{proof}
+Measuring the ancilla in its label basis leaves $\rho_\lambda$
+unchanged when the label is discarded. Retain the label and refine
+the conditional effects to rank one. These refinements can only
+increase information, so equality forces equality in each branch. For a branch with initial vector $\psi$ and
+commuting generators $H_j$, set
+$\chi(\lambda)=\exp[-\mathrm i\sum_j\lambda_j(H_j-\langle H_j\rangle)]\psi$.
+Its derivatives are horizontal. At a nonzero amplitude
+$f=\langle v|\chi\rangle$, equality requires
+$\partial_j f/f$ real for every $j$, by the regular relation and
+$L_j\chi=2\partial_j\chi$. Thus $f$ has constant phase on a small
+ball where it is nonzero. After a constant rephasing it is real on
+the whole plane by real analyticity. Identically zero amplitudes
+can be ignored. Completeness makes
+$\langle\chi(0)|\chi(\lambda)\rangle$ real. By independence of
+the finitely many exponentials, the joint spectral distribution
+centered at its mean must be centrally symmetric. In the second
+branch its first marginal has values $\pm1$ before centering, with
+mean $-\cos\theta$. Symmetry requires equal masses or a point mass.
+
+Conversely, the joint distribution in each branch is the product
+of that first marginal and a fair sign, since the second mean and
+the mixed moment vanish. For the indicated angles the centered
+joint distribution is symmetric. Pair the normalized components at
+opposite frequencies. The sum and $\mathrm i$ times the difference,
+each divided by $\sqrt2$, give real amplitudes. Use the zero-frequency
+component separately when present. A real orthogonal change on this
+span makes all those amplitudes nonzero at the origin, hence on a
+neighbourhood. The complementary vectors are inactive. This gives
+a fixed attaining measurement there.
+
+Finally restrict the first branch to $\lambda_1=0$. Any nontrivial
+amplitude along this line, if everywhere optimal, is real up to
+constant phase and has the form $A\cos\lambda_2+B\sin\lambda_2$
+with real coefficients after rephasing. It has a zero with nonzero
+derivative, violating exact ordinary attainment at that point.
+Completeness ensures at least one nontrivial amplitude.
+\end{proof}
+
+\section*{Reproducibility and contributions}
+The supplement contains exact matrix checks for the graph models,
+the source comparison and the two-copy decomposition, and numerical
+checks of the distance formula, outcome bounds and bounded-score region. The proofs above do not depend
+on sampled computations. No independent Lean build is claimed.
+AI systems assisted with mathematical development, literature searches,
+proof checking, verification code and manuscript preparation.
+
+\begin{thebibliography}{99}
+\bibitem{ypzj}
+J. Yang, S. Pang, Y. Zhou and A. N. Jordan,
+Optimal measurements for quantum multiparameter estimation with general states,
+\emph{Phys. Rev. A} \textbf{100} (2019), 032104.
+\href{https://doi.org/10.1103/PhysRevA.100.032104}{doi:10.1103/PhysRevA.100.032104}.
+\bibitem{yip}
+J. Yang, S. Imai and L. Pezzè,
+A geometric criterion for optimal measurements in multiparameter quantum metrology,
+\arx{2601.21801v1} (2026).
+\bibitem{deepmind}
+Google DeepMind,
+\href{https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2601.21801}{\emph{Formal Papers}, Lean 4 entry for arXiv:2601.21801v1},
+Formalization Notes 1--6 and accompanying source files, commit
+\texttt{704d409a167f} (2026).
+\bibitem{syh}
+J. Suzuki, Y. Yang and M. Hayashi,
+Quantum state estimation with nuisance parameters,
+\emph{J. Phys. A} \textbf{53} (2020), 453001.
+\href{https://doi.org/10.1088/1751-8121/ab8b78}{doi:10.1088/1751-8121/ab8b78}.
+\arx{1911.02790}. Corrigendum, \emph{J. Phys. A} \textbf{57} (2024), 129501.
+\href{https://doi.org/10.1088/1751-8121/ad2f10}{doi:10.1088/1751-8121/ad2f10}.
+\bibitem{extended}
+L. O. Conlon, J. Suzuki, P. K. Lam and S. M. Assad,
+Role of the extended Hilbert space in the attainability of the quantum
+Cramér--Rao bound for multiparameter estimation, \arx{2404.01520}.
+\bibitem{ho}
+M. Hayashi and Y. Ouyang,
+Tight Cramér--Rao type bounds for multiparameter quantum metrology
+through conic programming, \emph{Quantum} \textbf{7} (2023), 1094.
+\arx{2209.05218}.
+\bibitem{hard}
+L. O. Conlon, L. Shou, V. Vijendran, K. Bharti, A. Das, S. K. Yung,
+J. M. Taylor, A. V. Gorshkov, J. Suzuki and S. M. Assad,
+Deciding the attainability of the multiparameter quantum Fisher
+information is NP-hard, \arx{2609.35975} (2026).
+\bibitem{gap}
+L. O. Conlon, J. Suzuki, P. K. Lam and S. M. Assad,
+The gap persistence theorem for quantum multiparameter estimation,
+\arx{2208.07386v4} (2026).
+\bibitem{length}
+L. Chen and D. Ž. Đoković, Length filtration of the separable states,
+\emph{Proc. R. Soc. A} \textbf{472} (2016), 20160350.
+\href{https://doi.org/10.1098/rspa.2016.0350}{doi:10.1098/rspa.2016.0350}.
+\arx{1602.05278}.
+\bibitem{hk}
+K.-C. Ha and S.-H. Kye, Separable states with unique decompositions,
+\emph{Commun. Math. Phys.} \textbf{328} (2014), 131--153.
+\href{https://doi.org/10.1007/s00220-014-1980-6}{doi:10.1007/s00220-014-1980-6}.
+\arx{1210.1088}.
+\bibitem{yamagata}
+K. Yamagata, Sufficient support size of measurements for quantum estimation,
+\emph{J. Math. Phys.} \textbf{67} (2026), 112201.
+\href{https://doi.org/10.1063/5.0331552}{doi:10.1063/5.0331552}.
+\arx{2604.21323v3}.
+\bibitem{iyp}
+S. Imai, J. Yang and L. Pezzè,
+Hierarchy of saturation conditions for multiparameter quantum metrology bounds,
+\arx{2602.12097v2} (2026).
+\bibitem{hhh}
+M. Horodecki, P. Horodecki and R. Horodecki,
+Separability of mixed states: necessary and sufficient conditions,
+\emph{Phys. Lett. A} \textbf{223} (1996), 1--8.
+\arx{quant-ph/9605038}.
+\bibitem{toscano}
+F. Toscano, W. P. Bastos and R. L. de Matos Filho,
+Attainability of the quantum information bound in pure state models,
+\emph{Phys. Rev. A} \textbf{95} (2017), 042125. \arx{1701.09144}.
+\bibitem{miyazaki}
+J. Miyazaki and K. Matsumoto, Imaginarity-free quantum multiparameter estimation,
+\emph{Quantum} \textbf{6} (2022), 665. \arx{2010.15465}.
+\end{thebibliography}
+\end{document}

@@ -1,3 +1,5 @@
+import ResearchShelf from '@/components/research-shelf';
+import ArithmeticFeature from '@/components/arithmetic-feature';
 import SourceLiftFeature from '@/components/source-lift-feature';
 import SpectralProgrammeFeature from '@/components/spectral-programme-feature';
 import type {Metadata} from 'next';
@@ -11,6 +13,9 @@ const routes=[{title:'Understand the distinction',text:'Start with source–read
 function PaperCard({paper:p}:{paper:SourcePaper}){return <article className="sr-paper-card"><p className="sr-eyebrow">{p.series==='foundations'?`Foundation ${p.number}`:`Constructive study ${p.number}`}</p><h3><Link href={paperUrl(p)}>{p.title}</Link></h3><p>{p.description}</p><div className="sr-card-bottom"><Link href={paperUrl(p)}>Read the complete article ↗</Link><span>{p.chapters.length} sections</span></div></article>;}
 export default function SourceReadout(){const papers=sourcePapers();const foundations=papers.filter(p=>p.series==='foundations');const constructive=papers.filter(p=>p.series!=='foundations'&&!p.parentId&&!p.parentSlug&&p.kind!=='companion');return <article>
 <header className="sr-hero"><p className="sr-eyebrow">Shadow Theory / Source and readout</p><h1>What a world reveals.<br/><span>What its description retains.</span></h1><p className="sr-lead">A physical description can be exact for the records it represents while leaving other source distinctions unresolved. Shadow Theory asks which distinctions matter, what a sufficient description must retain, and how a reader can make them accessible.</p><div className="sr-actions"><a className="sr-button" href="#foundations">The mathematical foundations ↓</a><a href="#constructive">Sources, readers and resources ↓</a></div><div className="sr-stats"><span><strong>7</strong> foundational papers</span><span><strong>5</strong> constructive studies</span><span><strong>3</strong> technical companions</span><span><strong>Complete</strong> on-site mathematics</span></div></header>
+<ArithmeticFeature />
+        <ResearchShelf domain="Source and Readout" />
+
 <SourceLiftFeature/>
 <SpectralProgrammeFeature/>
 <nav className="sr-route-grid" aria-label="Choose a reading path">{routes.map(r=><a key={r.anchor} href={r.anchor==='origins'?'/source-readout/origins':`#${r.anchor}`}><h2>{r.title}</h2><p>{r.text}</p><span>Follow this route →</span></a>)}</nav>

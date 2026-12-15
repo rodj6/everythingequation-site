@@ -1,0 +1,1210 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array}
+\usepackage{mathtools,amssymb}
+\usepackage[hmargin=1.12in,vmargin=1.04in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\R}{\mathbb R}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Certifying local unitarity by envariance: sharp bounds for finite and thermal probes},
+ pdfauthor={Jeremy Rodgers}, pdfsubject={Stability of product channels under pure-state return tests},
+ pdfkeywords={envariance, quantum channels, Schmidt support, thermofield double, energy-constrained diamond norm}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\id}{id}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{d_{\diamond}}
+\newcommand{\de}{d_{\diamond,E}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pair}{\mathrm{pair}}
+\title[Certifying local unitarity by envariance]{Certifying local unitarity by envariance:\\
+sharp bounds for finite and thermal probes}
+\author{Jeremy Rodgers}
+\dedicatory{\normalfont\small Independent Researcher\\
+\footnotesize\href{https://everythingequation.com}{everythingequation.com}\enspace$\cdot$\enspace
+\href{https://doi.org/10.5281/zenodo.25140516}{DOI 10.5281/zenodo.25140516}}
+\date{}
+\keywords{Envariance, quantum channels, Schmidt support, decoherence-free subspaces, thermofield double, energy-constrained diamond norm}
+\begin{document}
+\begin{abstract}
+A pure entangled state returns with probability at least $1-\ep$ after
+independent local quantum channels act. How close must the channels be to
+unitaries? For a finite Schmidt support we determine the sharp small-error
+bound in half diamond distance, including its dependence on the least
+Schmidt probability. Leakage changes the optimal order from $\ep$ to
+$\sqrt\ep$. For a finite family of probes we characterize exactly when the
+tests certify unitarity on the whole local space and when the error is
+linear. This gives the minimum number of probes at a prescribed rank.
+For a thermofield double on the number ladder, at fixed inverse temperature
+$\beta$ and mean input energy bound $E$, the worst distance to local
+unitaries is asymptotic to $\sqrt{\beta E/\log(1/\ep)}$. Requiring the
+approximating pair to preserve the probe exactly doubles the leading
+constant. We give spectral conditions for these laws and examples
+separating the roles of level density and level spacing.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A local operation on one part of an entangled state can sometimes be
+undone by acting on the other part alone. Zurek called this symmetry
+environment-assisted invariance, or envariance \cite{zurek}.
+Suppose two devices act independently and the joint state returns.
+Can either device have erased information? A device can erase the
+distinction between two inputs that the experiment never compares.
+Even a probe with full Schmidt support may give so little weight to a
+distinction that a substantial error goes nearly undetected.
+
+We study this question through the probability of passing a projection
+back onto the input. For a pure unit vector $\psi$ shared by finitely
+many parties and a product of local channels, put
+\begin{equation}\label{eq:return}
+ F_\psi=\langle\psi|(\Phi_1\otimes\cdots\otimes\Phi_m)
+                  (\pr{\psi})|\psi\rangle .
+\end{equation}
+All the local maps may be unknown. We estimate their distance from
+unitary channels using arbitrary reference systems. Thus a successful test can give a guarantee even for inputs
+entangled with an external system, although every arm in
+\eqref{eq:return} may be noisy.
+
+\subsection*{Three certification questions}
+First consider a single test. The relevant local space is the support
+$S$ of the corresponding marginal. Exact return forces unitary action
+on $S$ but allows population to enter $S$ from its orthogonal complement.
+For near return, let $p$ be the smallest positive eigenvalue of the
+marginal. For $\ep\le p/2$ put
+\[
+ h_p(\ep)=1-\left(1-\frac{1-\sqrt{1-\ep}}{p}\right)^2 .
+\]
+Theorem~\ref{thm:sharp} gives optimal errors $\sqrt{h_p(\ep)}$ when
+leakage out of $S$ is possible and $h_p(\ep)$ when $S$ is invariant
+and has dimension at least two.
+
+Next suppose the same local device is tested on several pure states.
+The other devices may change from test to test. The local supports must
+span the space and be connected by nonorthogonality to certify unitarity
+exactly. For a linear error estimate, every nontrivial partition of the
+family must have spans with a nonzero common vector.
+If exact certification holds but this last condition fails, the optimal rate is $\sqrt\ep$.
+Theorem~\ref{thm:family} proves these assertions. In dimension $n$ with
+support ranks at most $r<n$, the minimum probe counts for exact and
+linear certification are respectively
+$\lceil n/r\rceil$ and $\lfloor n/r\rfloor+1$.
+
+Finally consider a faithful thermal marginal. A thermofield double puts
+exponentially small probabilities on high energy levels. Under a mean
+energy bound one can still test a high level coherently against the
+ground state. Theorems~\ref{thm:localthermal} and~\ref{thm:pairthermal}
+quantify the resulting loss of precision. On the number ladder, allowing
+two arbitrary local unitaries gives half the asymptotic worst-case error
+of requiring a compatible pair. The lower bounds use dephasing in the
+first problem and a cycle of energy levels in the second. The latter
+obstruction occurs even for perfectly unitary devices.
+
+\subsection*{Relation to earlier work}
+Sone et al.~\cite{sone} formulated the product-channel test and studied
+its consequences for coherent control and thermofield doubles.
+The Google DeepMind Formal Papers entry \cite{formal} supplies explicit
+counterexamples and a support-level repair of their direct-sum assertion.
+The distinction between triangular and direct-sum Kraus operators already
+appears in the treatment of perfect and imperfect initialization by
+Shabani and Lidar \cite[Theorem 1 and Corollary 1]{sl}. Simultaneous
+bipartite pure-state transformations by local operations admit the matrix
+dilation criterion of Chau et al.~\cite[Theorem II.1]{chau}.
+Section~\ref{sec:exact} gives a short proof for arbitrary pure states of
+finitely many parties, including infinite Schmidt rank. Appendix~\ref{sec:source}
+details the comparison with the source.
+
+Mayer and Knill \cite{mk} characterized spanning and connectivity for
+pure inputs testing a specified unitary. The online problem record
+\cite{omega} states a scalar-operator criterion for a linear
+versus square-root transition in process infidelity for rays. Our test
+uses local subspaces of entangled inputs and allows unknown compensating
+channels. The loss is distance to the \emph{class} of unitary channels.
+For a single known target, a maximally entangled input gives a
+dimension-dependent conversion from entanglement fidelity to diamond
+error, as in \cite[arXiv version, Lemma 2.2]{chen}.
+
+Energy-constrained diamond norms are studied in \cite{shirokov}.
+Thermally weighted channel-state comparisons with an unchanged reference
+and an exponential energy constraint occur in \cite[Appendix B]{knott}
+and, for general weights, in \cite[Lemma A11]{cola}. For limitations
+of finite-energy channel learning see also \cite[Appendix C]{learn}.
+Here we impose an ordinary mean energy bound on the inputs used to
+compare channels, and infer the existence of approximating unitaries
+from a single two-sided survival probability.
+
+\section{Exact return and its domain}\label{sec:exact}
+Let $m\ge2$. Each party has a separable Hilbert space. Channels act on trace-class
+operators, preserve trace and are completely positive, with normal
+adjoints. We use their isometric dilations \cite{stin}, writing
+$\Phi_j(X)=\tr_{\KK_j} V_j X V_j^*$ with
+$V_j:\HH_j\longrightarrow\HH_j\otimes\KK_j$. Tensor products are
+spatial and the baths start independently. Write $\rho_j$ for the
+marginal of $\pr\psi$ and $S_j=\supp\rho_j$ for its closed support.
+The notation $\Ad_U$ denotes $X\mapsto UXU^*$.
+
+\begin{theorem}[Support criterion]\label{thm:exact}
+The equality $F_\psi=1$ holds if and only if there are unitaries $U_j$
+of $S_j$ such that each $\Phi_j$ equals $\Ad_{U_j}$ on inputs supported
+in $S_j$ and $(\bigotimes_j U_j)\psi=e^{i\theta}\psi$ for some $\theta$.
+In this case, for any choice of local dilations there are such $U_j$ and
+unit bath vectors $e_j$ satisfying
+\[
+ V_jx=U_jx\otimes e_j,\qquad x\in S_j .
+\]
+\end{theorem}
+\begin{proof}
+Perfect return gives a pure output. Regrouping factors, the dilated
+vector is therefore $\psi\otimes\eta$ for a unit bath vector $\eta$.
+At each party its marginal on the system and its own bath satisfies
+\[
+ V_j\rho_j V_j^*=\rho_j\otimes\tau_j ,
+\]
+where $\tau_j$ is the corresponding marginal of $\pr\eta$.
+Taking operator norms and cancelling $\|\rho_j\|>0$ gives
+$\|\tau_j\|=1$. A density operator with norm one is pure. Thus
+$\eta$ factors into unit vectors $e_j$, up to phase. Equality of closed
+supports gives $V_j S_j=S_j\otimes\CC e_j$ since the range of an
+isometry on a closed subspace is closed. This proves surjectivity on
+each support and the stated relation on $\psi$. The converse follows
+by applying the channels on those supports.
+\end{proof}
+
+For two parties choose paired Schmidt bases with positive amplitudes
+$a_i$, and write $D=\operatorname{diag}(a_i)$. The relation is
+$U D W^{\mathsf T}=e^{i\theta}D$. Marginal invariance makes $U$ commute
+with $D^2$ and hence with $D$. On the support this gives
+$W=e^{i\theta}\overline U$ by injectivity of $D$. No bounded inverse or
+finite entropy is needed. For a weighted GHZ vector
+$\sum_i c_i\ket{i}^{\otimes m}$ with all $c_i\ne0$ and $m\ge3$, every
+two-party marginal has support spanned by $\ket{i,i}$. The only product
+rays in this subspace are those basis rays, as seen from the rank of
+a diagonal coefficient matrix. Thus all support unitaries have a common
+permutation $\pi$ and $U_j\ket i=z_{ji}\ket{\pi(i)}$ with
+$c_i\prod_j z_{ji}=e^{i\theta}c_{\pi(i)}$. See also the finite GHZ
+symmetry calculation in \cite{neven}.
+
+\subsection{What can enter the support?}
+In finite dimensions write $P$ for the projection onto $S$, $Q=I-P$.
+Expanding a dilation in a bath basis gives, in every Kraus family,
+\begin{equation}\label{eq:block}
+ \begin{gathered}
+ K_\ell=\begin{pmatrix}c_\ell U&B_\ell\\0&D_\ell\end{pmatrix},
+ \qquad \sum_\ell|c_\ell|^2=1,\qquad
+ \sum_\ell\bar c_\ell B_\ell=0,\\
+ \sum_\ell(B_\ell^*B_\ell+D_\ell^*D_\ell)=I_{S^\perp}.
+ \end{gathered}
+\end{equation}
+Conversely these identities ensure trace preservation and unitary
+action on $S$. The full direct sum holds precisely when $S^\perp$
+is also invariant, since the probability of entering $S$ from a unit
+$x\in S^\perp$ is $\sum_\ell\|B_\ell x\|^2$. This is independent of
+the Kraus representation. In the direct-sum case a unitary mixing of
+a finite Kraus family can make the vector of coefficients $c_\ell$ uniformly
+positive, as in the convention of \cite{sone}.
+
+For example, let $S=\operatorname{span}\{\ket0,\ket1\}$ in a qutrit.
+Take $K_0=P$, $K_1=\ket0\bra2$. This is a Kraus rotation of the example
+in \cite{formal}. With identity channels at the other parties it preserves
+$(\ket0^{\otimes m}+\ket1^{\otimes m})/\sqrt2$, yet sends $\pr2$ to
+$\pr0$. The test never uses the third input level.
+
+\subsection{Distance convention}
+For channels with common input and output spaces we use
+\[
+ \dd(\Phi,\Psi)=\tfrac12\sup_{\omega}
+ \|((\Phi-\Psi)\otimes\id)(\omega)\|_1 .
+\]
+The supremum ranges over states with an arbitrary reference. By
+purification and partial trace one can use unit input vectors.
+When the input space is restricted to $S$, the output still lies in
+the ambient space. A comparison with $\Ad_U$ for $U\in\UU(S)$ uses
+the natural inclusion of $S$ in that space. We write $\|\cdot\|$ for
+the operator norm and $\|\cdot\|_{\HS}$ for the Hilbert--Schmidt norm.
+
+\section{Sharp bounds from a single finite support}\label{sec:one}
+Fix one party, with marginal $\rho$, support $S$ of finite dimension $r$,
+and local channel $\Phi$. Define the error of the best unitary description by
+\[
+ \Delta_S(\Phi)=\min_{U\in\UU(S)}\dd(\Phi|_S,\Ad_U).
+\]
+Here $\Phi|_S$ means restriction of the input. We call $S$ invariant
+if all states on $S$ have outputs supported in $S$.
+
+\begin{theorem}[Sharp small-error bounds]\label{thm:sharp}
+Let $p$ be the smallest eigenvalue of $\rho$ on $S$, and suppose that
+$F_\psi\ge1-\ep$ with $0\le\ep\le p/2$. Then
+\begin{equation}\label{eq:sharp}
+ \Delta_S(\Phi)\le
+ \begin{cases}
+ h_p(\ep), & S\text{ invariant},\\
+ \sqrt{h_p(\ep)}, & \text{in general},
+ \end{cases}
+ \qquad
+ h_p(\ep)=1-\left(1-\frac{1-\sqrt{1-\ep}}p\right)^2 .
+\end{equation}
+The invariant bound is attained for every probe with $r\ge2$.
+The general bound is attained whenever $S^\perp\ne0$. In both examples
+the other channels may be identities. For $r=1$ the invariant error is zero.
+\end{theorem}
+
+We prove a bound on the angle between the local dilation of the tested
+space and a copy of this space with a fixed bath state. This also gives
+a more detailed tradeoff when the error is larger.
+
+Kretschmann, Schlingemann and Werner \cite[Theorem 1]{ksw}
+relate channel distance to the operator norm distance between dilations.
+Here we keep one bath vector fixed and use the polar factor of the
+corresponding Kraus operator. When the output stays in $S$, the positive
+remainder gives the stronger, quadratic estimate below.
+
+\begin{lemma}[From an angle to a channel]\label{lem:angle}
+Let $V:S\to\HH\otimes\KK$ be an isometry and $Bx=x\otimes e$ for a
+unit $e\in\KK$. Put $P=VV^*$ and
+\[
+ d=\|I_S-B^*PB\|,\qquad c=\sqrt{1-d}.
+\]
+There is a unitary $U$ on $S$ with
+$\|V-BU\|\le\sqrt{2(1-c)}$ and $\dd(\Phi|_S,\Ad_U)\le\sqrt d$,
+where $\Phi|_S$ is obtained by tracing out the bath. If $S$ is
+invariant, the latter bound improves to $d$.
+\end{lemma}
+\begin{proof}
+Take $B^*V=UR$ by polar decomposition, extending the polar isometry
+to a unitary. Then $cI\le R\le I$, since $B^*V$ is square. Expanding
+the squared difference gives the norm bound. On every purified input
+$x$ the overlap of the dilated outputs is $z=\langle x,Rx\rangle\ge c$,
+with reference identities suppressed. Contractivity under partial trace
+gives the $\sqrt d$ bound.
+
+If $S$ is invariant, $VS\subset S\otimes\KK$ since the probability of
+output outside $S$ vanishes. After undoing $U$, one Kraus operator
+is $R$. Put $q=\|Rx\|^2$. The remaining positive output has trace
+$1-q$. The trace norm of $\pr{x}-\pr{Rx}$ follows from its two
+possibly nonzero eigenvalues. Thus the half trace distance is at most
+\[
+ \tfrac12\left(\sqrt{(1+q)^2-4z^2}+1-q\right).
+\]
+On $[c,1]$, $t\ge(t^2+c)/(1+c)$, so
+$z^2\ge(q+c)^2/(1+c)^2\ge c^2(1+q-c^2)$.
+For the last inequality, the two sides coincide at $q=c^2$, where
+the derivative of the convex left side is $2c/(1+c)\ge c^2$. The square root is at most $1+q-2c^2$, as required.
+\end{proof}
+
+\begin{lemma}[Return and the largest angle]\label{lem:envelope}
+Assume $r\ge2$, $F=F_\psi>1-p$, and put $\lambda=\|\rho\|$.
+For any given dilation of $\Phi$, restricted to $S$, one can choose
+$e$ in Lemma~\ref{lem:angle} so that
+\begin{equation}\label{eq:envelope}
+ d\le(1-F)/p,\qquad
+ \sqrt F\le\max_{0\le u\le1}
+ \left\{(1-p)u+\sqrt{p}\sqrt{pc^2u^2+\lambda d(1-u^2)}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Omega=(\bigotimes_j V_j)\psi$ and choose the unit bath vector
+$\eta=(\bra\psi\otimes I)\Omega/\sqrt F$, grouping systems together.
+Then $\langle\psi\otimes\eta,\Omega\rangle=\sqrt F$. Let $\tau$ be the
+marginal of $\pr\eta$ on the selected bath, take its largest eigenvalue
+$\mu$ and a corresponding unit eigenvector $e$. Across the cut consisting
+of this party and its bath against all others, the two vectors have
+marginals $V\rho V^*$ and $\rho\otimes\tau$. Projection onto $\ran P$
+therefore gives
+\[
+ F\le\tr P(\rho\otimes\tau)\le\text{sum of the largest $r$ eigenvalues of }\rho\otimes\tau .
+\]
+The last inequality follows by summing diagonal weights of the rank-$r$
+projection in an eigenbasis. In the array of products of eigenvalues,
+one row for each positive eigenvalue of $\rho$, missing any row loses
+at least $p$. Since $F>1-p$, the $r$ entries must take one from each row,
+and their sum is at most $\mu$. In particular $\mu\ge F$.
+
+Set $D_0=I-B^*PB$ and $K=P(\rho\otimes\tau)P|_{\ran P}$.
+The part of $\rho\otimes\tau$ orthogonal in the bath to $e$ has norm
+at most $(1-\mu)\lambda$ and is supported orthogonally to $\ran B$.
+Since $\tr P(I-BB^*)=\tr D_0$,
+\[
+ \tr K\le\mu-\mu\tr(\rho D_0)+(1-\mu)\lambda\tr D_0 .
+\]
+We have $\mu p>(1-\mu)\lambda$ since $p+\lambda\le1$ and $1-\mu<p$.
+Thus
+\[
+ 1-F\ge pd+(1-\mu)\big[1-(p+\lambda)d\big]\ge pd.
+\]
+In particular $c>0$. Let $v$ be a unit top eigenvector of $D_0$ and
+$a=\langle v,\rho v\rangle\ge p$. Keeping the $v$ term and dropping the
+nonpositive contribution of $D_0-d\pr v$ gives
+\begin{equation}\label{eq:trace}
+ \tr K\le\mu(1-da)+(1-\mu)\lambda d .
+\end{equation}
+The unit vector $w=PBv/c$ satisfies $B^*w=cv$. Hence the smallest
+eigenvalue $t_r$ of $K$ obeys
+\begin{equation}\label{eq:ray}
+ t_r\le\langle w,Kw\rangle\le\mu c^2a+(1-\mu)\lambda d .
+\end{equation}
+
+Order the eigenvalues $\lambda_i$ of $\rho|_S$ and $t_i$ of $K$
+decreasingly. Project $\psi\otimes\eta$ onto $\ran P$ on this side of
+the cut, leaving its overlap with $\Omega$ unchanged. The coefficient
+matrices of the two vectors now have singular values $\sqrt{t_i}$ and
+$\sqrt{\lambda_i}$. The singular-value trace inequality \cite{bhatia}
+on their finite joint Schmidt spaces gives $\sqrt F\le\sum_i\sqrt{\lambda_i t_i}$.
+Put
+\[
+ u=\sqrt\mu,\qquad s=\sqrt{\mu c^2+(1-\mu)\lambda d/p}.
+\]
+Then $0<uc\le s\le u$ by $\mu p\ge(1-\mu)\lambda$. Applying $2\sqrt{xy}\le bx+y/b$ with
+$b=u$ for $i<r$ and $b=s$ for $i=r$ gives
+\[
+ 2\sqrt F\le(1-p)u+ps+\frac{\tr K}u+
+                   \left(\frac1s-\frac1u\right)t_r .
+\]
+By \eqref{eq:trace} and \eqref{eq:ray} the last two terms together are at most
+\[
+ (1-a)u+\frac{u^2c^2a+(1-\mu)\lambda d}{s}\le (1-p)u+ps ,
+\]
+since the coefficient of $a$ is nonpositive. This proves \eqref{eq:envelope}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For $r\ge2$ we have $d\le1/2$. Put $J=\lambda d-pc^2$.
+If $J\le0$ the expression in braces in \eqref{eq:envelope} increases
+with $u$. For $J>0$ it is concave with derivative at $1$ equal to
+$1-p-J/c\ge0$, since $J\le(1-p)d$ and $d\le c$.
+Thus $\sqrt F\le1-p+pc$. Solving for $d$ and using
+Lemma~\ref{lem:angle} proves both bounds. For $r=1$ the state is a
+product across this cut. The local output has probability at least
+$F$ on the input ray, so its distance from that pure state is at most
+$\sqrt{1-F}$ by purification. This is \eqref{eq:sharp} for $p=1$.
+In this case a dilation of the input ray also has squared projection
+at least $F$ onto $S\otimes\CC e$ for a suitable $e$, by normalizing
+its component in $S\otimes\KK$.
+
+For attainment put $c=1-(1-\sqrt{1-\ep})/p$, $d=1-c^2$.
+Choose an eigenvector $v$ of weight $p$. Rotate it to
+$c v+\sqrt d\,y$ for a unit $y\perp S$ and fix $S\cap v^\perp$.
+The return is $(1-p+pc)^2$ and every unitary on $S$ gives distance
+at least $\sqrt d$ on $v$.
+For the invariant example choose an orthogonal eigenvector $w$ in $S$
+and Kraus operators
+\[
+ I-(1-c)\pr v,\qquad \sqrt d\,\ket w\bra v .
+\]
+The jump has zero expectation in $\rho$, so the return is the same.
+For any comparison unitary $U$, input $U^*v$ would give outcome $v$
+with certainty under $U$, and with probability at most $1-d$ under
+the channel. Thus the distance is at least $d$.
+\end{proof}
+
+\begin{corollary}[Larger errors on invariant supports]\label{cor:trade}
+For a bipartite probe of rank $r\ge2$, suppose the first support is
+invariant and let $x=\Delta_S(\Phi)$. Write $J_x=(\lambda+p)x-p$.
+For $F>1-p$ one has $F\le G(x)$, where
+\[
+ G(x)=
+ \begin{cases}
+ (1-p+p\sqrt{1-x})^2,&J_x\le (1-p)\sqrt{1-x},\\
+ \lambda x\left(p+(1-p)^2/J_x\right),&J_x>(1-p)\sqrt{1-x}.
+ \end{cases}
+\]
+For every $x\in[0,1]$ for which $G(x)>1-p$, equality is attainable.
+\end{corollary}
+\begin{proof}
+Squaring the maximum in \eqref{eq:envelope} gives $G(d)$. Indeed, the
+endpoint criterion is the derivative test just used. For an interior
+maximum write the second radicand as $\lambda d-J_d u^2$ and apply
+Cauchy--Schwarz to the vector $(\sqrt{J_d}u,\sqrt{\lambda d-J_d u^2})$,
+whose optimal direction lies in the allowed arc by the derivative test.
+The pieces agree at the switch, and $G$ is nonincreasing since on the second branch
+$G'(x)=\lambda p[1-(1-p)^2/J_x^2]\le0$, using $J_x\le\lambda\le1-p$.
+Now $x\le d$ by Lemma~\ref{lem:angle}.
+
+Use the invariant example with $d=x$ and $w$ of weight $\lambda$,
+choosing distinct vectors also for a flat spectrum. Its distance is
+exactly $x$ by the same measurement and Lemma~\ref{lem:angle} with the
+no-jump bath vector. On the second party damp the paired $v$ towards
+the paired $w$ with probability $1-b^2$. Only the two no-jump or the
+two jump outcomes contribute, giving
+\[
+ F=(1-p+p\sqrt{1-x}\,b)^2+\lambda p x(1-b^2).
+\]
+The maximizing $b$ is $1$ on the first branch and
+$(1-p)\sqrt{1-x}/J_x$ on the second. This gives the asserted envelope.
+\end{proof}
+
+\section{Which families certify a whole channel?}\label{sec:family}
+Let $\HH$ have dimension $n\ge2$. Consider a nonempty finite family
+of pure probes $\psi_i$, with supports $S_i\subset\HH$ at a designated
+party. The channel $\Phi$ there is the same for all tests. At the other
+parties we allow arbitrary product channels, even ones depending on $i$.
+Let
+\[
+ R_{\mathcal S}(\ep)=
+ \sup\{\Delta_\HH(\Phi): F_{\psi_i}\ge1-\ep\ \text{for every }i\},
+\]
+where the supremum includes the other channels and $\mathcal S$ denotes
+the fixed probes. Constants in asymptotic estimates can depend on the
+probes. We call the supports \emph{spanning} if $\sum_i S_i=\HH$ and
+\emph{connected} if the graph joining $i,j$ when $S_i\not\perp S_j$ is
+connected. A spanning family is \emph{indecomposable} if
+\begin{equation}\label{eq:indecomp}
+ \left(\sum_{i\in I}S_i\right)\cap\left(\sum_{i\notin I}S_i\right)
+ \ne\{0\}
+\end{equation}
+for every nonempty proper set of indices $I$. Thus even an oblique
+direct sum is excluded. A single spanning support satisfies this
+condition.
+
+For rank-one supports the scalar criterion for process infidelity
+in \cite{omega} already distinguishes the two vanishing rates.
+Here the constraints come from entire Schmidt supports, the other
+channels may compensate for the one under test, and we bound half
+diamond distance to the nearest unitary without specifying it in
+advance. This distinction also leads to the two probe counts in
+Corollary~\ref{cor:budget}.
+
+\begin{theorem}[Three stability regimes]\label{thm:family}
+Exact certification, $R_{\mathcal S}(0)=0$, holds precisely for spanning,
+connected families. As $\ep\downarrow0$,
+\[
+ R_{\mathcal S}(\ep)=
+ \begin{cases}
+ \Theta(1),&\text{if spanning or connectivity fails},\\
+ \Theta(\sqrt\ep),&\text{if spanning and connected but decomposable},\\
+ \Theta(\ep),&\text{if spanning and indecomposable}.
+ \end{cases}
+\]
+On common spaces the same conclusions hold if the supremum chooses
+one channel per other party and reuses it for all probes.
+\end{theorem}
+
+\begin{proof}
+Use a single isometry $V$ for $\Phi$. For all sufficiently small
+$\ep$, the angle estimates in Section~\ref{sec:one}, including the
+one-dimensional case, give bath unit vectors $e_i$ and unitaries
+$U_i$ of $S_i$ such that for the inclusion $J_i:S_i\to\HH$,
+\begin{equation}\label{eq:localV}
+ \|VJ_i-(J_iU_i)\otimes e_i\|\le C\sqrt\ep .
+\end{equation}
+Here $C$ can be taken as $\max_i\sqrt{2/p_i}$ with $p_i$ the least
+positive marginal eigenvalue. Compare the cross products
+$(VJ_i)^*VJ_j=J_i^*J_j$ with those of the approximants. The latter have
+norm $|\langle e_i,e_j\rangle|\,\|J_i^*J_j\|$, whence
+\[
+ (1-|\langle e_i,e_j\rangle|)\,\|J_i^*J_j\|\le 2C\sqrt\ep.
+\]
+On an edge the second factor is positive. Align phases along a spanning
+tree rooted at $o$, absorbing inverse phases in the $U_i$. It follows
+that $\|e_i-e_o\|=O(\ep^{1/4})$ for a connected family.
+
+Write $Vx=Ax\otimes e_o+Dx$, with $Dx\in\HH\otimes e_o^\perp$.
+Then $\|DJ_i\|=O(\ep^{1/4})$. When the supports span,
+$\sum_i J_iJ_i^*\ge fI$ for some $f>0$, so
+$f\|D\|^2\le\sum_i\|DJ_i\|^2$. Applying Lemma~\ref{lem:angle}
+to the entire local space gives
+\begin{equation}\label{eq:ambient}
+ \Delta_\HH(\Phi)\le\|I-A^*A\|=\|D\|^2=O(\sqrt\ep).
+\end{equation}
+We used equality of the spectra of $AA^*$ and $A^*A$. In particular
+at zero error the bath ray is common and the channel is unitary.
+If the supports fail to span, dephase between their span and its
+orthogonal complement. If the graph is disconnected and the supports
+span, dephase between a component span and its orthogonal complement.
+With identities elsewhere all tests pass exactly, but an equal
+superposition across the split gives an equal mixture, at half trace
+distance at least $1/2$ from every pure state.
+
+\smallskip
+\noindent\emph{Improvement under \eqref{eq:indecomp}.}
+Indecomposability implies connectivity. The finite-dimensional linear map
+\begin{equation}\label{eq:linear}
+ (L,(z_i)_{i\ne o})\longmapsto (LJ_i-z_iJ_i)_i,\qquad z_o=0,
+ \qquad L\in\operatorname{End}(\HH),\quad z_i\in\CC
+\end{equation}
+is injective. Indeed each $S_i$ in a kernel element lies in a single
+eigenspace of $L$. Distinct eigenvalues give a direct sum and hence a
+forbidden partition. With a common eigenvalue the anchor forces it to
+be zero, and spanning gives $L=0$. Conversely a splitting gives a
+nonzero kernel element by projection along the summand containing $S_o$.
+For lines this is the scalar-operator condition recorded in \cite{omega}.
+
+For small enough $\ep$, $\|A^{-1}\|\le2$ by \eqref{eq:ambient} and
+the tree estimate gives $|\langle e_o,e_i\rangle|\ge1/2$.
+Write $e_i=\langle e_o,e_i\rangle(e_o+w_i)$ with $w_i\perp e_o$,
+so $w_o=0$. With $B=(A^{-1}\otimes I)D$ we have
+\[
+ \|BJ_i-J_i\otimes w_i\|\le4C\sqrt\ep .
+\]
+In fact, apply $A^{-1}\otimes(\Pi_{e_o^\perp}-w_i\bra{e_o})$ to
+\eqref{eq:localV}. The bath factor kills $e_i$ and has norm at most
+$\sqrt{1+\|w_i\|^2}\le2$. Equip \eqref{eq:linear} with the direct-sum
+Hilbert--Schmidt and Euclidean norms, and denote its
+least singular value by $\sigma>0$. Apply it separately to the components
+of $B$ and $w_i$ in an orthonormal bath basis and sum the squared
+inequalities. This yields
+\[
+ \|D\|^2\le\|B\|_{\HS}^2
+ \le 16 C^2\ep\,\sigma^{-2}\sum_i\dim S_i .
+\]
+This proves the linear upper bound. For a matching lower bound mix the
+identity channel with weight $1-\ep$ and a unitary channel of weight
+$\ep$ taking some unit vector to an orthogonal vector. Every test passes
+with probability at least $1-\ep$. On this input the largest output
+eigenvalue is $1-\ep$ for $\ep\le1/2$, so comparison with any pure output
+costs at least $\ep$.
+
+\smallskip
+\noindent\emph{Oblique splitting.}
+Suppose the supports span and split across an algebraic direct sum
+$\HH=M_0\dotplus M_1$ with each $S_i$ contained in one summand.
+Let $P$ project onto $M_1$ along $M_0$, and take a two-dimensional bath.
+For small $\delta>0$ define
+\[
+ W_\delta x=(I-P)x\otimes\ket0+
+ Px\otimes(\cos\delta\,\ket0+\sin\delta\,\ket1),\qquad
+ V_\delta=W_\delta(W_\delta^*W_\delta)^{-1/2}.
+\]
+The cross terms of $W_\delta^*W_\delta$ change from their values at
+zero by the factor $\cos\delta-1$, so
+$W_\delta^*W_\delta=I+O(\delta^2)$ and
+$\|V_\delta-W_\delta\|=O(\delta^2)$. On each probe $W_\delta$ reproduces
+the input tensored with a unit bath vector. After the normalization the
+component orthogonal to the probe therefore has squared norm at most
+$C_0\delta^4$ with some fixed $C_0>0$. Use identities on all other parties.
+
+Choose a unit $x$ with $x,Px$ independent, and use the normalized input
+$(W_\delta^*W_\delta)^{1/2}x/\|W_\delta x\|$. The output has two positive
+eigenvalues whose product is the determinant of the normalized bath
+Gram matrix,
+\[
+ \frac{\sin^2\delta\,\|(I-\pr x)Px\|^2}{\|W_\delta x\|^4}.
+\]
+Indeed the two system columns before normalization are
+$x+(\cos\delta-1)Px$ and $\sin\delta\,Px$. The smaller eigenvalue is
+at least the product and lower bounds the distance to every pure state
+by measuring its comparison ray. Taking $\delta=(\ep/C_0)^{1/4}$
+proves the required square-root lower bound.
+\end{proof}
+
+\begin{corollary}[Minimum number of probes]\label{cor:budget}
+In dimension $n\ge2$ with allowed marginal ranks at most $r<n$, the
+minimum numbers of pure probes for exact certification and for
+$R_{\mathcal S}(\ep)=O(\ep)$ are respectively
+\[
+ \left\lceil\frac{n}{r}\right\rceil,\qquad
+ \left\lfloor\frac{n}{r}\right\rfloor+1 .
+\]
+This assumes access to a partner of dimension at least $r$. If $r=n$,
+one full-rank probe suffices for both.
+\end{corollary}
+\begin{proof}
+Spanning needs $kr\ge n$ for $k$ tests. At equality every spanning
+family is an algebraic direct sum if $k>1$. For sufficiency take $kr$
+distinct positive numbers $t$ and group their columns
+$(1,t,\ldots,t^{n-1})^\mathsf T$ in sets of size $r$. Each group spans
+one support, realized by choosing a Schmidt basis there. The Vandermonde
+determinant gives dimension $\min(n,jr)$ for every $j$ groups, and the original columns from
+different groups have positive inner products. When $kr>n$ the dimensions on the
+two sides of every proper partition sum to more than $n$, proving
+\eqref{eq:indecomp}.
+\end{proof}
+
+For an explicit four-dimensional example take $\HH=\CC^2\otimes\CC^2$
+and let the second qubit share a Bell state with the partner. Prepare
+the first qubit in one of the three states
+\[
+ \ket0,\qquad (3\ket0+4\ket1)/5,\qquad \ket1 .
+\]
+The first two supports are nonorthogonal complementary planes. They
+certify unitarity at zero error, with square-root stability. Any two
+of the three planes span $\HH$, so the three together satisfy
+\eqref{eq:indecomp} and give linear stability even though every pair
+has zero intersection. Using just the first and last would allow
+complete dephasing of the first qubit.
+
+\section{Thermal probes and the cost of unresolved levels}\label{sec:thermal}
+Let $H\ge0$ have a discrete unbounded spectrum with finite multiplicities,
+ground energy zero, and $Z(\beta)=\tr e^{-\beta H}<\infty$ for a fixed
+$\beta>0$. In an orthonormal energy basis, with repetitions for
+multiplicity, write
+\[
+ H\ket j=E_j\ket j,\qquad p_j=e^{-\beta E_j}/Z(\beta),\qquad
+ \gamma=\sum_j p_j\pr j,\qquad \psi_\beta=\sum_j\sqrt{p_j}\ket{j,j}.
+\]
+We use two identical copies with the displayed pairing of bases.
+Equality of the pure return in \eqref{eq:return} to one forces the
+channels to be $\Ad_U,\Ad_{\overline U}$ with $U$ preserving every
+energy eigenspace, by Theorem~\ref{thm:exact}. Commutation with $\gamma$
+is equivalent to this condition since the Gibbs weight is strictly
+decreasing. Write $\UU_H$ for this group.
+
+For $E>0$ let $\de$ have the definition of $\dd$ with the additional
+constraint $\tr H\omega_{\mathrm{in}}\le E$ on the input marginal.
+There is no energy restriction on the reference or the output.
+Define two worst-case errors at $F_{\psi_\beta}\ge1-\ep$ by
+\begin{align}
+ R_{\loc}(\ep,E)&=\sup_{\Phi,\Psi}
+ \inf_{U,W\in\UU(\HH)}
+ \max\{\de(\Phi,\Ad_U),\de(\Psi,\Ad_W)\},\label{eq:loc}\\
+ R_{\pair}(\ep,E)&=\sup_{\Phi,\Psi}
+ \inf_{U\in\UU_H}
+ \max\{\de(\Phi,\Ad_U),\de(\Psi,\Ad_{\overline U})\}.\label{eq:pair}
+\end{align}
+Both suprema are over the same admissible product channels. The first
+question asks how close each device is to a reversible operation. The second asks how well both devices can be approximated by
+one exact symmetry. The approximants may depend on the channels.
+These are certification bounds, with no claim of reconstructing a
+particular unitary from the one number $F_{\psi_\beta}$.
+
+On the number ladder $E_j=j$ for $j=0,1,\ldots$, our two main
+asymptotics, with $L=\log(1/\ep)$, are
+\begin{equation}\label{eq:mainthermal}
+ \lim_{\ep\downarrow0}\sqrt L\,R_{\loc}(\ep,E)=\sqrt{\beta E},
+ \qquad
+ \lim_{\ep\downarrow0}\sqrt L\,R_{\pair}(\ep,E)=2\sqrt{\beta E}.
+\end{equation}
+We prove them under more general spectral hypotheses. In particular
+the factor two is a limit for each fixed $E>0$. It does not come from
+using different normalizations of distance.
+
+\subsection{A bound without individual level gaps}
+Write $\beta_c=\inf\{b>0:Z(b)<\infty\}$ so $\beta_c\le\beta$. Let $0=h_0<h_1<\cdots$ be the distinct energies.
+We say the relative gaps vanish when $h_{j+1}/h_j\to1$.
+
+\begin{theorem}[Distance to arbitrary local unitaries]\label{thm:localthermal}
+For fixed $E>0$ and $Z(\beta)<\infty$,
+\begin{equation}\label{eq:heat}
+ \limsup_{\ep\downarrow0}\sqrt L\,R_{\loc}(\ep,E)
+ \le\sqrt{(\beta+\beta_c)E}.
+\end{equation}
+If $\beta_c=0$ and the relative gaps vanish, the
+limit is $\sqrt{\beta E}$. For every $b\in(0,\beta)$ there is also a
+spectrum with $\beta_c=b$ attaining the upper constant as a limit.
+\end{theorem}
+
+\begin{proof}
+We first estimate how much the two baths can be entangled after a
+successful test. Write $\Omega=(V\otimes W)\psi_\beta$ for the dilated
+output of the two channels and $\eta$ for its normalized projection
+as in Lemma~\ref{lem:envelope}. Set
+\[
+ \delta=\|\Omega-\psi_\beta\otimes\eta\|
+       =\sqrt{2-2\sqrt{F_{\psi_\beta}}}\le\sqrt{2\ep}.
+\]
+Let $1-q$ be the largest Schmidt probability of $\eta$ and let $e$
+be a corresponding first bath vector. Across the first device and its
+bath versus the rest, $\Omega$ has Schmidt probabilities $p_j$.
+The largest Schmidt amplitudes of the two compared vectors differ by
+at most $\delta$, since they are the operator norms of their coefficient
+matrices and the Hilbert--Schmidt distance is $\delta$. Hence
+$\sqrt{p_{\max}}(1-\sqrt{1-q})\le\delta$ and $q\to0$ uniformly.
+
+For $q>0$ small let $N$ count the $p_j>2q$ and let
+$T=\sum_{p_j\le2q}p_j$. The largest $N$ probabilities of
+$\psi_\beta\otimes\eta$ are precisely the $(1-q)p_j$ from those
+$N$ indices. Each is greater than $q$ and every other bath branch
+has individual weights at most $q$. Ties at the cutoff are included
+in $T$. The distance to the set of possibly unnormalized vectors of Schmidt rank at most
+$N$ is the square root of the discarded weight, by Schmidt truncation
+(or projection on the best $N$-dimensional first space). This distance
+is 1-Lipschitz. Thus
+\begin{equation}\label{eq:tail}
+ \sqrt{T+q(1-T)}\le\sqrt T+\delta,\qquad
+ q(1-T)\le 2\delta\sqrt T+\delta^2.
+\end{equation}
+First suppose $\beta_c<\beta$. For $\beta_c/\beta<\alpha<1$,
+$T\le(2q)^{1-\alpha}\tr\gamma^\alpha$.
+As $T\to0$, either $q=O(\delta^2)$ or absorbing the last term in
+\eqref{eq:tail} gives $q^{(1+\alpha)/2}=O_\alpha(\delta)$.
+In both cases, including $q=0$ by continuity of the bound,
+\[
+ q=O_\alpha(\ep^{1/(1+\alpha)}).
+\]
+For the contraction $K=(I\otimes\bra e)V$ let $D=I-K^*K$. Projecting
+the compared vectors onto the complement of the first bath ray gives
+\begin{equation}\label{eq:leak}
+ \tr\gamma D\le(\sqrt q+\delta)^2=O_\alpha(\ep^{1/(1+\alpha)}).
+\end{equation}
+The same estimate holds for the other device. If $\beta_c=\beta$,
+the initial norm estimate already gives $q=O(\sqrt\ep)$, so the same
+leakage bound holds with exponent $1/2$, i.e., with $\alpha=1$.
+
+\smallskip
+\noindent\emph{From thermal average to worst input.}
+Let $P_R=\mathbf1_{[0,R]}(H)$. For a purified input $x$ of mean energy
+at most $E$, set $s_x=\langle x,Dx\rangle$ with the reference suppressed.
+Since $\gamma\ge e^{-\beta R}P_R/Z(\beta)$, splitting the input gives
+\[
+ \sqrt{s_x}\le\|\sqrt D P_R\|+\sqrt{E/R}
+ \le\sqrt{Z(\beta)e^{\beta R}\tr\gamma D}+\sqrt{E/R}.
+\]
+Write $K=J|K|$. For any $M>0$, extend $J$ on the finite-dimensional
+space $|K|P_M\HH$ to a unitary $U_M$ of $\HH$. This circumvents any
+defect of the partial isometry on the whole space. We have
+\[
+ \|(K-U_M)x\|\le 2\sqrt{E/M}+\sqrt{s_x},
+\]
+using $(J-U_M)|K|P_M=0$ and $(I-|K|)^2\le D$.
+The remaining Kraus terms have total trace $s_x$. The half trace
+distance between the two rank-one contributions is bounded by
+$\|(K-U_M)x\|$, by factoring their difference. Consequently
+\begin{equation}\label{eq:polarenergy}
+ \inf_U\de(\Phi,\Ad_U)\le\sup_x(\sqrt{s_x}+s_x/2)
+\end{equation}
+by taking $M\to\infty$ after the uniform estimate.
+Choose $R=(1-\kappa)L/[\beta(1+\alpha)]$, $0<\kappa<1$ fixed.
+The thermal term in the bound on $\sqrt{s_x}$ is exponentially small
+in $L$. Apply \eqref{eq:polarenergy} on both sides, then send
+$\kappa\downarrow0$ and, if $\beta_c<\beta$, $\alpha\downarrow\beta_c/\beta$. This proves
+\eqref{eq:heat}.
+
+\smallskip
+\noindent\emph{A hidden dephasing.}
+For vanishing relative gaps choose the first energy $h$ at least
+$(L+\log2)/\beta$, so $h\sim L/\beta$. On one side dephase a single
+unit energy eigenvector $v$ there against its orthogonal complement,
+and on the other side use the identity. The return loss is
+$2p_v(1-p_v)\le\ep$, where $p_v=e^{-\beta h}/Z(\beta)$.
+The two inputs $\sqrt{1-t}\ket0\pm\sqrt t\,v$, with $\ket0$ a ground
+vector and $t=E/h$ for large $L$, have identical outputs. Their images
+under any unitary have half trace distance $2\sqrt{t(1-t)}$. The triangle
+inequality forces error at least $\sqrt{t(1-t)}$, proving the matching
+lower bound for $\beta_c=0$.
+
+\smallskip
+\noindent\emph{Sharpness at positive critical inverse temperature.}
+Take levels $E_k=b^{-1}\log k$ for $k\ge1$, so $s=\beta/b>1$ and
+$a_k=\sqrt{p_k}=k^{-s/2}/\sqrt{\zeta(s)}$. Merge the two lists
+$1,2,3,\ldots$ and $m,2m,3m,\ldots$ for an integer $m\ge2$, putting
+the first list first at ties. Denote the $k$th value by
+$h(k)=i m^\ell$, labelled by its list $\ell=0,1$ and position $i$.
+Apply the same isometry $\ket k\mapsto\ket i\otimes\ket\ell$ on both
+sides and discard the list labels. Compare the dilation to
+\[
+ \psi_\beta\otimes
+ \frac{\ket{0,0}+m^{-s/2}\ket{1,1}}{\sqrt{1+m^{-s}}}.
+\]
+Their coefficients in the common paired basis are $a_k$ and
+$a_{h(k)}/\sqrt{1+m^{-s}}$. For $k\le m$ the squared difference summed
+over these indices is $O(m^{-2s})$. For $k>m$ one has
+$k/(1+1/m)\le h(k)\le k$ by counting the two lists. The relative
+coefficient error is $O_s(m^{-1})$, so the remaining squared distance
+is $O_s(m^{-2}\sum_{k>m}k^{-s})=O_s(m^{-s-1})$.
+Hence the return loss, a squared projection error, is at most
+$C_s m^{-s-1}$ for some constant $C_s$.
+
+Levels $1$ and $m+1$ in the input enumeration map to the same first
+output vector with orthogonal labels. The preceding two-input argument
+therefore applies at $t=Eb/\log(m+1)$. Taking
+$m=\lceil(C_s/\ep)^{1/(s+1)}\rceil$ gives the lower constant
+$\sqrt{(s+1)bE}=\sqrt{(\beta+b)E}$.
+\end{proof}
+
+\section{Distance to an exact pair}\label{sec:pair}
+For distinct levels $h_j$ set $a_j=Z(\beta)^{-1/2}e^{-\beta h_j/2}$,
+now indexed by energy blocks. Introduce the relative separation
+\[
+ g_R=\min_{h_j\le R}\min\left(1,\ \inf_{k\ne j}
+                      \frac{|a_k-a_j|}{a_j}\right).
+\]
+We allow degeneracies within the blocks. Separating different blocks
+will matter because an exact stabilizer must preserve each of them.
+
+\begin{theorem}[Paired thermal law]\label{thm:pairthermal}
+Assume $Z(\beta)<\infty$, $h_{j+1}/h_j\to1$ and
+$\log(1/g_R)=o(R)$. For each fixed $E>0$,
+\[
+ \lim_{\ep\downarrow0}\sqrt L\,R_{\pair}(\ep,E)=2\sqrt{\beta E}.
+\]
+In particular both laws in \eqref{eq:mainthermal} hold for the number
+ladder and for any fixed finite number of equal-frequency oscillator
+modes in units of one energy quantum.
+\end{theorem}
+
+\begin{lemma}[Alignment on resolved energy blocks]\label{lem:alignment}
+Suppose $\sqrt\ep/a_0\le g_R/2$ and $F_{\psi_\beta}\ge1-\ep$.
+For dilations $V,W$ of the two channels there are unit bath vectors
+$e,f$ and $U\in\UU_H$ such that
+\begin{equation}\label{eq:align}
+ \max\{\|(V-U\otimes e)P_R\|,\|(W-\overline U\otimes f)P_R\|\}
+ \ \le\ 4\sqrt{Z(\beta)}\, e^{\beta R/2}\sqrt\ep/g_R .
+\end{equation}
+Here $U\otimes e$ denotes $x\mapsto Ux\otimes e$.
+\end{lemma}
+
+\begin{proof}
+Identify a vector in a bipartite tensor product with its coefficient
+matrix from the conjugate of the second space to the first. This
+identification preserves the Hilbert--Schmidt norm. Write $D=\sqrt\gamma$
+in the paired bases. Across the two devices including their baths the
+coefficient matrix of the output is $X=VDW^{\mathsf T}$. Project the
+vector onto $\psi_\beta$ on the systems, without normalizing. Its
+matrix is $Y=D\otimes B$, where $B$ is the bath coefficient matrix.
+Thus $\|X-Y\|_{\HS}\le\sqrt\ep$. Since $\|X\|=a_0$ and $\|B\|_{\HS}\le1$,
+the top singular value $t$ of $B$ satisfies
+$1-\sqrt\ep/a_0\le t\le1$. Choose corresponding left and right vectors
+$e,\bar f$ with $B\bar f=te$.
+
+Use the self-adjoint matrix $\mathcal A(X)=
+\left(\begin{smallmatrix}0&X\\X^*&0\end{smallmatrix}\right)$
+on the direct sum of the two coefficient spaces. On the energy block
+of $h_j$ let $I_j$ denote inclusion in the specified basis. Define
+two isometries, written as block columns,
+\[
+ Z_j=\tfrac1{\sqrt2}\binom{V I_j}{\overline W I_j},\qquad
+ T_j=\tfrac1{\sqrt2}\binom{I_j\otimes e}{I_j\otimes\bar f}.
+\]
+The range of $Z_j$ is the entire $a_j$-eigenspace of $\mathcal A(X)$
+since $V,W$ are isometries. Also $\mathcal A(Y)T_j=ta_j T_j$.
+The part of the spectrum of $\mathcal A(X)$ away from $a_j$ consists
+only of other positive amplitudes, negative amplitudes and possibly
+zero. For $h_j\le R$ all these points are at distance at least
+$g_R a_j/2$ from $ta_j$. We use the gap of $X$, whose singular values
+are known, so no separation from other bath singular values of $Y$
+is required. Consequently
+\[
+ \|(I-Z_jZ_j^*)T_j\|_{\HS}^2
+ \le\frac{4}{g_R^2 a_j^2}\|(\mathcal A(X)-\mathcal A(Y))T_j\|_{\HS}^2 .
+\]
+The sum over $j$ of the squared residuals on the right before the
+factor is at most $\ep$. Indeed the two families of block inclusions
+in $T_j$ have orthogonal ranges on their respective sides and contribute
+at most $\|X-Y\|_{\HS}^2/2$ each.
+
+Choose a unitary $U_j$ on the block to minimize
+$\|Z_j-T_jU_j\|_{\HS}^2$. If $\sigma_i$ are the singular values of
+$T_j^* Z_j$, polar decomposition gives minimum
+$2\sum_i(1-\sigma_i)\le2\sum_i(1-\sigma_i^2)
+=2\|(I-Z_jZ_j^*)T_j\|_{\HS}^2$.
+Take the direct sum of the $U_j$ through $R$ and extend by identity.
+The two rows of $Z_j-T_jU_j$ give the two desired local differences,
+the second after conjugation. Summing, undoing the factor $1/\sqrt2$,
+and using $a_j^2\ge e^{-\beta R}/Z(\beta)$ proves \eqref{eq:align}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairthermal}]
+Take $R=(1-\kappa)L/\beta$ with $0<\kappa<1$. The gap assumption
+ensures the lemma applies for large $L$ and its bound $\eta_R$ is
+$o(L^{-1/2})$. For each input of mean energy at most $E$, the
+norm of its component above $R$ is at most $\sqrt{E/R}$. Two
+isometries differ there by at most twice this norm. Half trace
+distance is bounded by the norm difference of purifying vectors, so
+\begin{equation}\label{eq:paircut}
+ R_{\pair}(\ep,E)\le \eta_R+2\sqrt{E/R}.
+\end{equation}
+Sending $\kappa\downarrow0$ proves the upper bound.
+
+For the lower bound put $R_+=(L+2\log L)/\beta$. Choose $M\le L$
+distinct levels starting with the first at or above $R_+$, where
+$M\to\infty$ slowly enough that the last energy $R_*$ is asymptotic
+to $R_+$. Such a choice exists because each fixed number of consecutive
+levels above $R_+$ has this property. More explicitly, if $h_j$ is the
+first, take the integer part of the smaller of $L$ and
+$(\sup_{k\ge j}\log(h_{k+1}/h_k))^{-1/2}$.
+Cycle one unit vector $v_i$ from each of the chosen eigenspaces in
+order by a unitary $C$, fixing their orthogonal complement. Apply
+$\Ad_C$ and the identity. If $w$ is the sum of the $M$ chosen Gibbs
+weights, the failure probability is
+$1-(1-w)^2\le2M e^{-\beta R_+}/Z(\beta)\le\ep$ for large $L$.
+
+Fix any $U\in\UU_H$ and set $T=U^*C$. On a ground eigenvector $v_0$
+of $U^*$ write $Tv_0=\omega v_0$. The vectors $T^k v_1$ for
+$0\le k<M$ are orthonormal. Indeed the first step leaves the first
+block, and each subsequent step can only stay in its block or advance
+by one. Thus $\langle v_1,T^k v_1\rangle=0$ for $1\le k<M$ and
+unitarity gives all cross inner products. This works even when $U$
+mixes the other vectors in each block. For
+\[
+ y=M^{-1/2}\sum_{k=0}^{M-1}(-\bar\omega)^kT^kv_1
+\]
+we have $\langle y,Ty\rangle=-\omega+O(1/M)$ uniformly in $U$.
+The first $M-1$ shifted terms contribute $-(M-1)\omega/M$, and
+$T^M v_1$ can overlap only the initial vector among these $M$ vectors.
+The input $x=\sqrt{1-t}\,v_0+\sqrt t\,y$ with $t=E/R_*$ is admissible
+for large $L$. Its outputs under $C$ and $U$ have distance
+\[
+ \sqrt{1-|\langle x,Tx\rangle|^2}
+ =\sqrt{4t(1-t)+O(t/M)}.
+\]
+The input may depend on the comparison unitary because the diamond
+distance takes a supremum for each fixed comparison. This proves the
+lower constant. Equal-frequency oscillators have constant relative
+separation and finite partition function at every positive inverse
+temperature, so Theorem~\ref{thm:localthermal} also applies.
+\end{proof}
+
+\begin{corollary}[Increasing the energy budget]\label{cor:budgetgrowth}
+Under the hypotheses of Theorem~\ref{thm:pairthermal}, if
+$\beta E(\ep)/L\to x\in[0,\infty)$ then
+\[
+ R_{\pair}(\ep,E(\ep))\longrightarrow
+ \begin{cases}2\sqrt{x(1-x)},&0\le x\le1/2,\\1,&x\ge1/2.\end{cases}
+\]
+\end{corollary}
+\begin{proof}
+For $x<1/2$ choose $\kappa$ small enough that $x/(1-\kappa)<1/2$.
+The two purifying vectors in the upper argument are at norm distance
+at most $\eta_R+2\sqrt{E/R}$. Their overlap has real part at least
+$1-(\eta_R+2\sqrt{E/R})^2/2$, eventually positive. Use the pure-state
+distance formula and send $\kappa\downarrow0$. Above this regime the
+bound one suffices. The cycle proof with $t=\min\{E/R_*,1/2\}$ gives
+the lower bound throughout.
+\end{proof}
+
+\subsection{Why near degeneracy matters}
+Take a nondegenerate spectrum consisting of zero and doublets
+$j,j+e^{-j^2}$, $j\ge1$. Both devices swap the members of doublet $j$.
+They are unitaries. If $a,a'$ are the two Gibbs amplitudes, their
+return loss is
+\[
+ \ep_j=1-[1-(a-a')^2]^2=\Theta(e^{-\beta j-2j^2}).
+\]
+Every exact comparison unitary is diagonal. On a superposition with
+probability $t=E/j$ on the lower member and the rest on the ground,
+the half trace distance is $\sqrt{2t-t^2}$. Hence
+$\sqrt{\log(1/\ep_j)}R_{\pair}(\ep_j,E)$ is unbounded, even though
+the unpaired law holds for this spectrum. For fixed $E$ the paired
+error still tends to zero for any discrete spectrum as above. Apply
+Lemma~\ref{lem:alignment} at a fixed cutoff first, then let that cutoff
+increase in \eqref{eq:paircut}.
+
+\section{What is being preserved?}\label{sec:scope}
+The return test is coherent. Its conclusions depend on which state or
+measurement statistics have been specified. Two examples in \cite{sone}
+illustrate the distinction.
+
+\subsection{Conditional preparation}
+Let $\psi=d^{-1/2}\sum_k\ket{s_k,e_k}$ on two $d$-dimensional systems
+and let $T$ be the target system unitary at the time of interest.
+A product channel giving exactly $(T\otimes I)\psi$ as a ray can be
+followed by $\Ad_{T^*}$ on the first system. Theorem~\ref{thm:exact}
+then forces two unitary channels with unitaries $U$ and
+$\overline{T^*U}$ in the paired bases, up to phase. This proves the
+coherent restriction. If the task specifies only the probabilities
+and conditional states for the measurement in the $e_k$ basis,
+one can instead apply $\Ad_T$ and dephase the second system in that
+basis. The resulting mixture
+\[
+ d^{-1}\sum_k \pr{T s_k}\otimes\pr{e_k}
+\]
+has exactly the required measurement data. Its return probability
+after undoing $T$ is $1/d$. Thus a restriction on exact coherent
+shortcuts cannot by itself rule out dissipative conditional preparation.
+
+\subsection{Thermal stationarity}
+Independent energy-basis dephasings leave both Gibbs marginals fixed
+but give joint return $\sum_j p_j^2$. All observables on either side
+alone are then unchanged. Conversely, if the two devices share a
+classical random variable, a mixture of the channels
+$\Ad_{U\otimes\bar U}$ with $U\in\UU_H$ preserves the entire pure
+thermofield double. For instance equal random choices of identity
+and a sign change on a chosen level dephase each local channel across
+the split. This shared-randomness channel falls outside the product
+hypothesis. For finite dimension at $\beta=0$ every paired unitary
+preserves the maximally entangled state regardless of energy, as also
+noted in \cite{formal}.
+
+Consequently a channel statement about the pure thermofield double
+requires both the joint test and the independence assumption.
+Inferring stationarity of a bulk geometry from a specified set of
+boundary observables would require a separate identification theorem.
+The results here concern type-I tensor factors with genuine density
+operators. Equation~\eqref{eq:return} takes the quantum probability
+rule as given.
+
+\subsection{Precision of repeated return tests}
+On the number ladder the two constants have a direct experimental
+interpretation. Consider independent repetitions with the same product
+channels and just the binary measurement in \eqref{eq:return}. Let
+$D_a(\Phi,\Psi)$ denote the inner infimum in \eqref{eq:loc} or
+\eqref{eq:pair} for $a=\loc,\pair$, at fixed $E>0$.
+
+\begin{corollary}[All-pass rule]\label{cor:trials}
+Fix $0<\eta<1$. Let $N_a(r,\eta)$ be the smallest number of repetitions
+such that every pair with $D_a(\Phi,\Psi)\ge r$ passes all repetitions
+with probability at most $\eta$. Then
+\[
+ \lim_{r\downarrow0} r^2\log N_{\loc}(r,\eta)=\beta E,\qquad
+ \lim_{r\downarrow0} r^2\log N_{\pair}(r,\eta)=4\beta E .
+\]
+\end{corollary}
+\begin{proof}
+Write $C$ for the corresponding constant in \eqref{eq:mainthermal}
+and $\ell(r)$ for the infimum of $1-F_{\psi_\beta}$ over pairs at
+distance at least $r$. For $0<\delta<C$ take
+$\ep_\pm=\exp(-(C\pm\delta)^2/r^2)$. For sufficiently small $r$,
+$R_a(\ep_+,E)<r<R_a(\ep_-,E)$. Thus $\ep_+\le\ell(r)\le\ep_-$
+even if the extrema are not attained. Hence
+$r^2\log(1/\ell(r))\to C^2$. The supremal probability of passing $N$
+times is $(1-\ell(r))^N$, so $N_a(r,\eta)\sim\log(1/\eta)/\ell(r)$.
+\end{proof}
+
+\subsection*{Scope of the certificate}
+Every exact stabilizing pair passes with certainty. A failure alone
+cannot certify local noise, since two incompatible unitaries may fail.
+The repetition cost concerns this fixed probe and decision rule.
+Changing the probes or making other measurements is a different
+experimental design problem.
+
+
+
+\appendix
+\section{Comparison with the envariance statements in arXiv:2503.10400v3}
+\label{sec:source}
+We refer to the v3 PDF of Sone et al.~\cite{sone}. We credit
+the Google DeepMind entry \cite{formal} for identifying all five
+discrepancies below and for the finite support repair. The entry
+describes an automated formalization whose correspondence with the
+source requires mathematical checking. Our proofs are independent.
+The comparison is with v3, without assuming that every detail of the
+journal text is identical.
+
+\subsection*{Theorem 1 and Corollary 1}
+The direct sums in (20) and (C15) impose invariance of the complement.
+Our block form \eqref{eq:block} gives the criterion without that extra
+assumption. The qutrit example in Section~\ref{sec:exact} works for
+$m=2$ and $m=4$, the two witnesses in \cite{formal}. A complement
+at just one party suffices. The unitary conclusion on the occupied
+subspace survives. In particular Lemma 1 follows from
+Theorem~\ref{thm:exact} by applying one of the support unitaries.
+
+\subsection*{Appendix C}
+The step from (C9)--(C10) to (C11) equates coefficients of operators
+that need not be independent after restriction. In fact
+\[
+ \tr(\rho K_\mu^*K_\nu)=\bar c_\mu c_\nu
+\]
+by \eqref{eq:block}. This is a rank-one Gram matrix. The example of
+Section V of \cite{sone} at parameter $1/2$ has both support coefficients $1/\sqrt2$
+and hence all four entries $1/2$. Its two operators are independent
+on the full space, as the damping blocks show, so its ambient Kraus
+rank is two. Equations (C11)--(C14) do not give ambient rank one.
+The subsequent statement concerning the effective rank on the support
+is correct.
+
+\subsection*{Equations (35) and (A7)}
+In the notation of (35) the entry of the compensating unitary is
+$e^{-i\theta_m(t)}\langle s_n(0)|U_S(t)^*|s_m(t)\rangle$, with no
+sum over the free indices. With the sum, the two-dimensional identity
+example gives the constant matrix of twos. In (A7), for $p_a>0$ the
+state on the second system is
+\[
+ \rho_{\mathcal E|A_a}=
+ \frac{\tr_{\mathcal S}[(A_a\otimes I)\rho(A_a^*\otimes I)]}{p_a}.
+\]
+The partial trace matters even for the single measurement operator
+$I$ on a Bell pair, where the joint state is pure and the conditional
+marginal has entropy $\log2$.
+
+\section*{Reproducibility and contributions}
+The supplement includes finite checks of the inequalities, probe
+designs and thermal estimates, together with numerical searches for
+counterexamples to the finite-dimensional bounds. These calculations illustrate the proofs and test selected
+intermediate identities. The asymptotic conclusions and optimization
+over arbitrary channels are analytical. The extensions have not been
+verified in Lean.
+
+Jeremy Rodgers selected the research problem and directed the investigation.
+AI systems assisted with literature searches, mathematical derivations,
+proof development, verification code and manuscript preparation.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{zurek}
+W. H. Zurek, Environment-assisted invariance, entanglement, and probabilities
+in quantum physics, \emph{Phys. Rev. Lett.} \textbf{90} (2003), 120404.
+\href{https://doi.org/10.1103/PhysRevLett.90.120404}{doi:10.1103/PhysRevLett.90.120404}.
+\bibitem{sone}
+A. Sone, A. Touil, K. Maeda, P. Cappellaro and S. Deffner,
+No-go theorem for environment-assisted invariance in non-unitary dynamics,
+\emph{New J. Phys.} \textbf{27} (2025), 064509.
+\href{https://doi.org/10.1088/1367-2630/ade46f}{doi:10.1088/1367-2630/ade46f}.
+Version used for numbering and comparison:
+\href{https://arxiv.org/abs/2503.10400v3}{arXiv:2503.10400v3}.
+\bibitem{formal}
+Google DeepMind, \emph{Formal Papers}, Lean 4 formalization of
+\href{https://github.com/google-deepmind/formal-papers-2025/tree/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2503.10400}{arXiv:2503.10400v3},
+repository \texttt{formal-papers-2025}, commit \texttt{c35046c6f54f}
+(2026), Formalization Notes 1--5 and accompanying sources.
+\bibitem{sl}
+A. Shabani and D. A. Lidar, Theory of initialization-free decoherence-free
+subspaces and subsystems, \emph{Phys. Rev. A} \textbf{72} (2005), 042303.
+\href{https://doi.org/10.1103/PhysRevA.72.042303}{doi:10.1103/PhysRevA.72.042303}.
+\bibitem{chau}
+H. F. Chau, C.-H. F. Fung, C.-K. Li, E. Poon and N.-S. Sze,
+Entanglement transformation between sets of bipartite pure quantum states
+using local operations, \emph{J. Math. Phys.} \textbf{53} (2012), 122201.
+\href{https://doi.org/10.1063/1.4765298}{doi:10.1063/1.4765298}.
+\bibitem{mk}
+K. Mayer and E. Knill, Quantum process fidelity bounds from sets of input states,
+\emph{Phys. Rev. A} \textbf{98} (2018), 052326.
+\href{https://doi.org/10.1103/PhysRevA.98.052326}{doi:10.1103/PhysRevA.98.052326}.
+\bibitem{omega}
+The Omega Institute, \emph{trureturing},
+\href{https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/Problems/mayer-knill-infidelity-scaling.md}{Mayer--Knill process-infidelity transition},
+\href{https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/Blueprint/D5/S3/Quantum/QuantumChannels/MayerKnillInfidelityScalingTransition.md}{classification for pure input rays},
+commit \texttt{d89d310fc52b}.
+\bibitem{chen}
+K. Chen, Q. Wang and Z. Zhang, Strict hierarchy for quantum channel certification
+to unitary, in \emph{ICALP 2026}, LIPIcs \textbf{374} (2026), 59:1--59:12.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2026.59}{doi:10.4230/LIPIcs.ICALP.2026.59}.
+\href{https://arxiv.org/abs/2604.26900}{arXiv:2604.26900}.
+\bibitem{shirokov}
+M. E. Shirokov, Energy-constrained diamond norms and their use in quantum
+information theory, \href{https://arxiv.org/abs/1706.00361}{arXiv:1706.00361}.
+\href{https://doi.org/10.1134/S0032946018010027}{doi:10.1134/S0032946018010027}.
+\bibitem{knott}
+P. A. Knott, T. Tufarelli, M. Piani and G. Adesso,
+Generic emergence of objectivity of observables in infinite dimensions,
+\emph{Phys. Rev. Lett.} \textbf{121} (2018), 160401.
+\href{https://arxiv.org/abs/1802.05719}{arXiv:1802.05719}.
+\bibitem{cola}
+E. Colafranceschi, L. Lami, G. Adesso and T. Tufarelli,
+Refined diamond norm bounds on the emergence of objectivity of observables,
+\href{https://arxiv.org/abs/2003.08153}{arXiv:2003.08153}.
+\href{https://doi.org/10.1088/1751-8121/aba469}{doi:10.1088/1751-8121/aba469}.
+\bibitem{learn}
+M. Subramanian, H. Kwon and L. Jiang, Quantum channel learning with
+limited parallel access, \href{https://arxiv.org/abs/2608.05307}{arXiv:2608.05307} (2026).
+\bibitem{stin}
+W. F. Stinespring, Positive functions on $C^*$-algebras,
+\emph{Proc. Amer. Math. Soc.} \textbf{6} (1955), 211--216.
+\bibitem{neven}
+A. Neven, D. Gunn, M. Hebenstreit and B. Kraus, Local transformations of
+multiple multipartite states, \emph{SciPost Phys.} \textbf{11} (2021), 042.
+\href{https://doi.org/10.21468/SciPostPhys.11.2.042}{doi:10.21468/SciPostPhys.11.2.042}.
+\bibitem{bhatia}
+R. Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics 169,
+Springer, New York, 1997.
+\bibitem{ksw}
+D. Kretschmann, D. Schlingemann and R. F. Werner, The information-disturbance
+tradeoff and the continuity of Stinespring's representation,
+\emph{IEEE Trans. Inform. Theory} \textbf{54} (2008), 1708--1717.
+\href{https://doi.org/10.1109/TIT.2008.917696}{doi:10.1109/TIT.2008.917696}.
+\end{thebibliography}
+\end{document}

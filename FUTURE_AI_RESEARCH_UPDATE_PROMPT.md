@@ -1,0 +1,3 @@
+# Updating EverythingEquation
+
+Read START_HERE_AI.md in the website root and follow its linked manuals. Use the papers I identify in this request. Preserve the original manuscripts and unrelated changes. Integrate each paper as a complete human-readable research edition with the full mathematics, proofs, figures, references and publication links. Update the registries, navigation, mathematical graph, open problems, public datasets and discovery comparisons. Reassess older work, review candidates and run the complete verification checklist. Save the coverage evidence, report what changed and identify any remaining limitations. Leave GitHub transfer, commit and deployment to me.
