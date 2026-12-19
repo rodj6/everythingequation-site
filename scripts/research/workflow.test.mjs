@@ -40,10 +40,13 @@ test('isolated workflow preserves old identities and re-evaluates both direction
   save(initial+'annotation-sources.json',pins)
  }
  try{
-  for(const name of ['build','source-text','discovery','decisions','records']){
+  for(const name of ['build','source-text','discovery','decisions','records','trails']){
    const file='scripts/research/'+name+'.mjs'
    save(file,fs.readFileSync(file,'utf8'))
   }
+  save('scripts/research/comparisons.mjs','export const comparisons=[]')
+  save('src/app/arithmetic/observatory/guide.ts','export const guides=[]')
+  save('src/app/arithmetic/observatory/views.json',{})
   save('scripts/research/editions.mjs','export function editions(){return []}')
   save('scripts/research/sources.mjs',"import fs from 'node:fs';export function sources(){return JSON.parse(fs.readFileSync('fixture.json'))}")
   save(initial+'decisions.json',[])
@@ -62,7 +65,10 @@ test('isolated workflow preserves old identities and re-evaluates both direction
   assert.match(run('update'),/reused 1 extractions/)
   run('verify')
   const after=read('work/geometry.json')
-  assert.deepEqual(before.records,after.records)
+  const identities=work=>work.records.map(({relations,...record})=>record)
+  assert.deepEqual(identities(before),identities(after))
+  assert.deepEqual(before.records[0].relations,[])
+  assert.deepEqual(after.records[0].relations,[0])
   assert.equal(after.candidates,1)
   const [lead]=read('discoveries.json')
   assert.equal(lead.target,before.records[0].id)

@@ -10,6 +10,41 @@ test('the arithmetic facets separate qualitative retention, valuation layers, de
   }
   assert.ok(!classify('Prime example of an ordered list of measurement outcomes').includes('tensor-comparison'))
 })
+test('the integral-images facet matches three-subspace reconstruction terms and rejects unrelated prose',()=>{
+  const positive=classify('Pairwise saturated lattices, literal integral image versus rational saturation, grouped determinantal divisors, two Smith profiles, totally unimodular preparation and simultaneous principalization.')
+  assert.ok(positive.includes('integral-images'))
+  assert.ok(taxonomy['integral-images'])
+  const negative=classify('A two-dimensional photographic image of an ordinary rational surface with no lattice structure.')
+  assert.ok(!negative.includes('integral-images'))
+})
+test('the prime-returns and period-comparisons facets match Paper VI terminology cleanly',()=>{
+  const returnsTags=classify('A fixed prime isometry U_p in SO_5(Z[1/p]) reads prime return lengths across five-coordinate congruence circuits with shortfall convergence, a denominator diamond, stabilizer ambiguity, one-line inverse and a 4D mod-8 obstruction.')
+  assert.ok(returnsTags.includes('prime-returns'))
+  assert.ok(taxonomy['prime-returns'])
+  assert.ok(!classify('Returning a prime book to the library shelf after five days.').includes('prime-returns'))
+  const periodTags=classify('Functorial marked-period comparison on split thickness-one genus-two models via prismatic root-descent, integral nodal comparison with the rigidified frame lattice, division-kernel formula and first-order Tate interpolation.')
+  assert.ok(periodTags.includes('period-comparisons'))
+  assert.ok(taxonomy['period-comparisons'])
+  assert.ok(!classify('Comparing two time periods in a classical mechanics pendulum experiment.').includes('period-comparisons'))
+})
+test('Paper VI open frontiers register as source questions and editorial ingredients',()=>{
+  const book={
+    id:'common-integral-images',version:'1',status:'current',domain:'Arithmetic geometry',
+    sections:[
+      {id:'appendix-f',url:'/research/common-integral-images/appendix-f',page:110,anchors:[{id:'sub-2',offset:0,page:110}],
+       text:'Because an infinite schedule is an existential quantifier rather than a terminating decision procedure, whether the stabilized core forces the pre-limit matched ternary experiment remains open.'},
+      {id:'section-21',url:'/research/common-integral-images/section-21',page:89,anchors:[{id:'sub-9',offset:0,page:89}],
+       text:'The scalar end of the marked extension supplies the division fibres whose tame quotient gives the Euler direction. Its uniform noncontraction (21) is an arithmetic theorem, supplied here by the measured and vanishing argument; the period comparison alone has not proved it.'},
+    ],
+  }
+  const rows=problemRecords([],book)
+  assert.equal(rows.filter(r=>r.kind==='problem').length,2)
+  assert.equal(rows.filter(r=>r.kind==='ingredient').length,2)
+  assert.ok(rows.some(r=>r.id==='common-integral-images:problem:stabilized-core-ternary'))
+  assert.ok(rows.some(r=>r.id==='common-integral-images:problem:period-comparison-motion'))
+  assert.ok(rows.some(r=>r.id==='common-integral-images:ingredient:stabilized-core-ternary'))
+  assert.ok(rows.some(r=>r.id==='common-integral-images:ingredient:period-comparison-motion'))
+})
 test('exact edition comparisons require each distinct active record and never imply a joint Gaussian law',()=>{
   const evidence=[
     ['fixed-prime:example:11.6','Two angular factors'],

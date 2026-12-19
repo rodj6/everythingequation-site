@@ -24,7 +24,13 @@ for(const p of JSON.parse(fs.readFileSync('content/research-editions/catalog.jso
  await inspect('/papers/'+p.id)
  await inspect('/research/'+p.id)
  await inspect(p.pdf,200,p.sha256)
- if(p.tex)await inspect(p.tex,200,JSON.parse(fs.readFileSync('research-audit/sources/'+p.id+'/crossrefs.json')).texSha256)
+ if(p.tex){
+  const crossrefPath='research-audit/sources/'+p.id+'/crossrefs.json'
+  const auxPath='research-audit/'+p.id+'/aux-map.json'
+  const meta=fs.existsSync(crossrefPath)?JSON.parse(fs.readFileSync(crossrefPath)):JSON.parse(fs.readFileSync(auxPath))
+  await inspect(p.tex,200,meta.texSha256||meta.sourceSha256)
+ }
+ if(p.reproducibilityZip)await inspect(p.reproducibilityZip,200)
  const index=JSON.parse(await load('work/'+p.id+'.json'))
  if(!index.parts.length||!index.textParts.length||!index.relations.length)errors.push([p.id,'Missing links'])
  for(const part of [index.parts[0],index.relations[0],index.textParts[0].path])JSON.parse(await load(part.slice(prefix.length)))

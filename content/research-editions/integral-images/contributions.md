@@ -1,0 +1,5 @@
+Jeremy Rodgers conceived Shadow Theory and Reflective Mathematics and directed the arithmetic programme, with extensive assistance from AI systems including OpenAI's Codex across derivation, computation and adversarial review.
+
+Jeremy Rodgers conceived and developed Shadow Theory and Reflective Mathematics and directed the arithmetic research programme from its inception. He formulated the search for shared mathematical structure, selected the comparisons and lines of investigation, and redirected the work when proposed criteria went beyond the scientific question. He brought the reconstruction questions into the study of measured arithmetic systems, integrated the separate lines of research, assessed the significance of the results and directed the adversarial mathematical reviews.
+
+AI systems, including OpenAI's Codex, assisted extensively in the mathematical investigation, derivation of results and proofs, computation, criticism, verification and preparation of the manuscript. The author acknowledges the underlying work of Alpöge, Anonymous and Claude on measured systems and of OpenAI on arithmetic tensor comparison, as distinguished in the introduction.

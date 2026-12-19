@@ -1,4 +1,8 @@
-# Maintaining the three arithmetic readers
+# Maintaining the arithmetic readers
+
+Papers IV–VI use the [author-TeX pipeline](../RESEARCH_INTEGRATION_MANUAL.md#paper-iv-v-and-vi-conversion). Compare their physical PDF destinations and structured HTML with the [independent coverage checks](iv-vi/pdf.md). The original three publications below have a different format.
+
+## Papers I–III
 
 The [deposit checks](arithmetic-publications.md) identify the exact PDFs. All three deposits have a PDF only. The formulas in the reading editions use the original vector outlines, with each full printed page also available. The separately written chapter introductions are editorial material. A positional transcription helps search and selection but can misorder limits, exponents, fraction bars and adjacent columns. For a quotation or computation, inspect the printed formula. Only a display labelled “Checked LaTeX” has a manually transcribed, reviewed TeX alternative. None of this certifies a mathematical result.
 

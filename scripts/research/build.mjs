@@ -1,10 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import zlib from 'node:zlib'
+import {createHash} from 'node:crypto'
 import {pathToFileURL} from 'node:url'
 import {extract,digest,links} from './records.mjs'
+const digestBytes=buf=>createHash('sha256').update(buf).digest('hex')
 import {editions} from './editions.mjs'
 import {sources} from './sources.mjs'
 import {discover,taxonomy} from './discovery.mjs'
+import {publishTrails,relationParts} from './trails.mjs'
+import {guides} from '../../src/app/arithmetic/observatory/guide.ts'
 import {applyDecisions} from './decisions.mjs'
 const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r\n','\n')
 const json=f=>JSON.parse(read(f))
@@ -84,7 +89,7 @@ function generate(mode){
   if(pdfOrigins.has(paper.extraction))paper.transcriptionWarning=warning
   for(const s of paper.sections)if(pdfOrigins.has(s.extraction||paper.extraction))s.transcriptionWarning=warning
  }
- const signature=digest(['records','discovery','sources','editions','source-text','decisions','build'].map(name=>read('scripts/research/'+name+'.mjs')))
+ const signature=digest(['records','discovery','sources','editions','source-text','decisions','build','comparisons','trails'].map(name=>read('scripts/research/'+name+'.mjs')))
  let hits=0
  const records=[],coverage=[],fingerprints={},seen=new Set()
  for(const p of papers){
@@ -106,13 +111,21 @@ function generate(mode){
  }
  for(const id of Object.keys(definitions))ensure(seen.has(id),'Annotation target missing '+id)
  console.log('Indexed',papers.length,'sources,',records.length,'records, reused',hits,'extractions.')
+ const worksById=new Map(papers.map(p=>[p.id,p]))
  const decisions=json('content/research-editions/decisions.json')
- const {active:candidates,retired}=applyDecisions(discover(records),decisions)
+ const {active:candidates,retired}=applyDecisions(discover(records,{strict:true}),decisions)
  const edges=[...links(records),...nativeLinks(papers,records),...candidates,...retired]
  const approvedFile='content/research-editions/relationships.json'
  if(fs.existsSync(approvedFile))edges.push(...json(approvedFile))
  validate(papers,records,edges)
  const recordMap=new Map(records.map(r=>[r.id,r]))
+ for(const e of [...candidates,...retired]){
+   for(const pin of e.evidence)if(pin.pdfSha256){
+     const paper=worksById.get(pin.paper)
+     ensure(pin.pdf===paper.pdfUrl&&pin.pdfSha256===(paper.pdfSha256||paper.sha256)
+       &&digestBytes(fs.readFileSync('public'+pin.pdf))===pin.pdfSha256,'Review comparison PDF '+pin.id)
+   }
+ }
  const pinsFile='content/research-editions/annotation-sources.json'
  const pins=json(pinsFile)
  for(const id of Object.keys(definitions)){
@@ -143,12 +156,12 @@ function generate(mode){
    const stream=rows.map(js).join('')
    output(name+'.jsonl',stream)
  }
- const works=[],chapters=[],facets={},byPaper=Object.groupBy(records,r=>r.paper)
+ const locations=new Map(),works=[],chapters=[],facets={},byPaper=Object.groupBy(records,r=>r.paper)
  for(const p of papers){
   const {sections,dependencies,...meta}=p
   const all=byPaper[p.id]||[],local=relevant.get(p.id)||[]
   const parts=[],textParts=[]
-  const sectionRows=sections.map(({blocks,anchors,...s})=>({...s,paper:p.id,version:p.version,doi:p.doi}))
+  const sectionRows=sections.map(({blocks,anchors,labelLocations,...s})=>({...s,paper:p.id,version:p.version,doi:p.doi}))
   for(const [i,chunk] of partitions(sectionRows).entries()){
    const path=output('text/'+p.id+'/'+i+'.json',chunk)
    textParts.push({path,sections:chunk.map(c=>c.id)})
@@ -168,7 +181,11 @@ function generate(mode){
     }
    }
   }
-  const relations=partitions(local).map((chunk,i)=>output('links/'+p.id+'/'+i+'.json',chunk))
+  const groups=partitions(local)
+  relationParts(summaries,groups)
+  const relations=groups.map((chunk,i)=>output('links/'+p.id+'/'+i+'.json',chunk))
+  const textIndex=new Map(textParts.flatMap(t=>t.sections.map(s=>[s,t.path])))
+  for(const r of summaries)locations.set(r.id,{record:parts[r.part],text:textIndex.get(r.section),relations:r.relations.map(i=>relations[i])})
   const info={...meta,recordCount:all.length,checksum:fingerprints[p.id],chapterCount:sections.length,linkCount:local.length,candidates:local.filter(r=>r.id.startsWith('discovery-')&&r.status==='proposed').length,structures:[...new Set(all.flatMap(r=>r.structures))],kinds:[...new Set(all.map(r=>r.kind))],index:prefix+'work/'+p.id+'.json'}
   works.push(info)
   output('work/'+p.id+'.json',{...info,parts,textParts,relations,records:summaries,chapters:sectionRows.map(({title,url,id,page})=>({title,url,id,page}))})
@@ -177,14 +194,31 @@ function generate(mode){
   if(fs.existsSync(evidenceFile)){
     const auditData=json(evidenceFile)
     ensure((auditData.pdfSHA256||auditData.sha256)===p.sha256&&!auditData.issues?.length&&auditData.chapters.length===sections.length,'Stale or incomplete reading audit '+p.id)
+    const isGzAudit=auditData.storageMode==='gz'
     for(const [i,chapter] of sections.entries()){
       const evidence=auditData.chapters[i],stem='content/research-editions/'+p.id+'/'+chapter.id
-      ensure(evidence.url===chapter.url&&digest(read(stem+'.html'))===(evidence.htmlSHA256||evidence.sha256),'Review changed chapter HTML '+chapter.url)
-      if(evidence.markdownSHA256)ensure(digest(read(stem+'.md'))===evidence.markdownSHA256,'Review changed chapter text '+chapter.url)
+      ensure(evidence.url===chapter.url,'Review changed chapter URL '+chapter.url)
+      if(isGzAudit){
+        const gzBytes=fs.readFileSync(stem+'.html.gz')
+        if(evidence.htmlGzSHA256)ensure(digestBytes(gzBytes)===evidence.htmlGzSHA256,'Review changed chapter gz HTML '+chapter.url)
+        if(evidence.htmlSHA256)ensure(digest(zlib.gunzipSync(gzBytes).toString('utf8'))===evidence.htmlSHA256,'Review changed chapter HTML '+chapter.url)
+        if(evidence.txtGzSHA256){
+          const txtGzBytes=fs.readFileSync('content/research-editions/'+p.id+'/text/'+chapter.id+'.txt.gz')
+          ensure(digestBytes(txtGzBytes)===evidence.txtGzSHA256,'Review changed chapter gz text '+chapter.url)
+        }
+      }else{
+        ensure(digest(read(stem+'.html'))===(evidence.htmlSHA256||evidence.sha256),'Review changed chapter HTML '+chapter.url)
+        if(evidence.markdownSHA256)ensure(digest(read(stem+'.md'))===evidence.markdownSHA256,'Review changed chapter text '+chapter.url)
+      }
     }
     cov.independentReview=(p.extraction==='pdf-transcript'?'PDF page, glyph, transcript and anchor comparison. Positional notation remains provisional. ':'Author TeX and rendered source comparison. ')+'See '+evidenceFile+'. Mathematical validity outside this check.'
   }
-  cov.sourceAvailability='Indexed public text'
+  cov.sourceAvailability=p.coverageNote?'Partial indexed public text':'Indexed public text'
+  if(p.coverageNote){
+    cov.coverageNote=p.coverageNote
+    cov.compiledChapters=p.compiledChapterCount
+    cov.totalChapters=p.totalChapterCount
+  }
   cov.publicationDate=p.publicationDate||p.date||null
   cov.provenanceWarning=p.pdfComparison?.startsWith('Site edition')?p.pdfComparison:undefined
   Object.assign(cov,{recordIndex:info.index,relations:local.length,candidates:info.candidates,comparison:p.status==='current'?'Considered for matching':'Archive, excluded from active matching'})
@@ -200,11 +234,13 @@ function generate(mode){
  dataset('source-readout',records.filter(r=>r.annotation?.shadow).concat(candidates.filter(c=>c.shadow)))
  output('discoveries.json',candidates)
  output('catalog.json',{works,taxonomy,counts})
+ const trails=publishTrails({works:worksById,records:recordMap,edges,candidates,locations,guides,
+   views:json('src/app/arithmetic/observatory/views.json'),output})
  const lock={schema:1,signature,fingerprints,annotations:digest(definitions),decisions:digest(decisions),graph:digest(edges),files:digest(files)}
  const gate=audit+'research-lock.json'
  const old=fs.existsSync(gate)?json(gate):null
  if(mode!=='update')ensure(same(old,lock),'Research inputs changed. Review sources, then run npm run research:update and npm run research:verify.')
- const manifest={format:'EverythingEquation research graph',schema:1,revision:digest(lock),latestPublication:works.map(p=>p.date).filter(Boolean).sort().at(-1),guide:'/llms-full.txt',scope:'Machine extraction, not formal verification. Consult the cited edition. Exclude proposed links from established premises.',counts,files}
+ const manifest={format:'EverythingEquation research graph',schema:1,revision:digest(lock),latestPublication:works.map(p=>p.date).filter(Boolean).sort().at(-1),guide:'/llms-full.txt',trails,illustrations:prefix+'illustrations.json',scope:'Machine extraction, not formal verification. Consult the cited edition. Exclude proposed links from established premises.',counts,files}
  const final=js(manifest)
  // Only retire previously generated resources with the original checksum.
  // An unexpected file under the export directory always requires inspection.

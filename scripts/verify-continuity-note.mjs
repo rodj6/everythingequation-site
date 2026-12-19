@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {parse,parseFragment} from 'parse5';
+import {checkConsciousnessProgramme} from './check-consciousness-programme.mjs';
 
 const route='/consciousness/ai-alignment/continuity';
 const paper='/papers/conscious-scaffolding-and-preference-for-continuity';
@@ -64,7 +65,8 @@ const schema=[];walk(parse(page.text),n=>{if(n.tagName==='script'&&n.attrs?.some
 const article=schema.find(s=>s['@id']?.endsWith('#note'));check(article?.identifier==='10.5281/zenodo.23424138'&&article?.genre==='Philosophical research note','Research-note publication identity incorrect');
 const json=url=>JSON.parse(load(url).text);
 const manifest=json(route+'/manifest.json');check(manifest.sections.length===12&&manifest.relationship.type==='supplements','Research-note manifest incomplete');check(manifest.relationship.doi==='10.5281/zenodo.23294465','Parent publication relationship incorrect');
-const programme=json('/consciousness/manifest.json');check(programme.publicationCount===9&&programme.investigationCount===7&&programme.researchNoteCount===1,'Incorrect programme publication/note/investigation count');
+const programme=json('/consciousness/manifest.json');
+checkConsciousnessProgramme(programme,load('/consciousness').text,check);
 check(json('/consciousness/ai-alignment/manifest.json').companionResearchNotes?.some(n=>n.publication.doi==='10.5281/zenodo.23424138'),'Parent reading manifest omits note');
 const search=json('/consciousness/search.json').filter(s=>s.url.startsWith(route));report.searchRecords=search.length;check(search.length===13,'Expected overview plus12 indexed article sections');
 for(const section of sections)check(search.some(r=>r.url===route+'#'+section.id),`Search lacks ${section.id}`);
@@ -75,7 +77,6 @@ for(const edge of graph.edges.filter(e=>e.from?.includes('continuity-note')||e.t
 check(graph.edges.some(e=>e.from==='consciousness:continuity-note'&&e.to==='consciousness:alignment'&&e.relation==='supplements'),'Graph lacks companion relationship');
 const sitemap=load('/sitemap.xml').text;check(sitemap.includes(route+'</loc>')&&sitemap.includes(paper+'</loc>'),'Sitemap omits publication routes');
 const feed=load('/feed.xml').text;check((feed.match(/\/consciousness\/ai-alignment\/continuity<\/id>/g)||[]).length===1,'Atom feed should contain one note entry');check(load('/llms.txt').text.includes('Conscious scaffolding and the preference for continuity'),'Machine text omits note');
-check(load('/consciousness').text.includes('NINE PUBLICATIONS'),'Hub publication total stale');
 for(const url of ['/','/consciousness','/consciousness/research','/research-map','/consciousness/ai-alignment'])check(load(url).ids.has('continuity-feature-title'),`${url}: prominent note feature absent`);
 const image=fs.readFileSync('public/publications/consciousness/continuity-note/social.png');check(image.readUInt32BE(16)===1200&&image.readUInt32BE(20)===630,'Social card dimensions incorrect');
 const css=fs.readFileSync('src/app/consciousness/ai-alignment/continuity/continuity.css','utf8');check(css.includes('@media(max-width:720px)')&&css.includes('@media(max-width:430px)')&&css.includes('grid-template-columns:1fr'),'Responsive article layout rules absent');check(css.includes('focus-visible')&&css.includes('prefers-reduced-motion'),'Accessibility styles absent');

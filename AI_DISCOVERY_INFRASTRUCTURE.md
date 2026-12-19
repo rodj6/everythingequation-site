@@ -126,3 +126,10 @@ A local semantic retriever can consume JSONL, select source IDs and emit fully a
 
 The build caches extraction at work level. The matching pass rebuilds in-memory indexes on each update so that earlier targets see later results. Predicate keys and bounded template buckets avoid a general all-pairs scan. Repeated use of a single broad predicate can still produce quadratic comparisons. Large role vocabularies or branching searches can hit memory or breadth limits. For a large deployment partition by predicate, signature and source digest, persist reverse dependency lists and invalidate every dependent target before merging deterministically. Million-edge throughput has not been measured.
 
+## Current cross-domain review pass
+
+The [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md) accompanies the original workflow. npm run research:update runs the private [structural screen](scripts/research/screen.mjs). Both validate and verify recompute its contents. Six families compare different formulations, including finite spans versus positive cones, conditional ranks versus centred density changes and pair-sum probes versus moments. No score or logical offer comes from this queue.
+
+[AI comparisons](scripts/research/comparisons.mjs) use the editorial score and status with explicit origin, exact endpoint and PDF pins. The full builder fails on a missing or changed pin. A repeated formula with the same caption is excluded from syntax proposals. Logical offers require a result kind. Open problems may still receive offers. Optional logic.witnesses holds shared, fully qualified names and fixed values. Conflicting assignments eliminate a joint branch. This is an equality check on names, with no inference about unrecorded quantifiers.
+
+Use the trails and illustrations URLs from the manifest. Verify physical pages and source wording, inspect limitations, then read the linked results and their proof locators. The [audit](research-audit/cross-domain-discovery/README.md) includes a frozen benchmark and retrieval examples.

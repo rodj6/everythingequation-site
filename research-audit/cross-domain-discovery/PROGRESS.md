@@ -1,0 +1,15 @@
+# Cross-domain investigation
+
+The objective is the supplied Prompt 3. Use Node 24 from the existing temporary toolchain. Work on loopback only. No owner approvals, hand edits to locks, private source exports, deployment or Git writes.
+
+* Inspected the Git index, history, ignored research output, local snapshots, readers and guides. Copied and verified 39,677 working files at EE-Cross-1219/before in the user profile. The independent build copy lives under EE-Cross-1219/site. The old production process on port 3218 stays running. Use port 3227 for the new build.
+* Baseline tests 93/93. [Frozen probes](benchmark-before.json) preceded code changes. Initial shortcomings include three redundant formula comparisons, permissive logical roles, no V or VI proposals and imprecise physical display pages.
+* Reran source, PDF, rendering and instrument checks on the isolated copy. Full command logs remain under EE-Cross-1219. Reviewed physical PDF p. 87 for the Marks display. Preserve the distinction between the global shtuka proposal and finite reductions.
+* Implemented edition, graph, evidence trail, UI and proposal changes. See the [verification report](VERIFICATION.md) for release status and limitations.
+
+* The graph now pins all six new comparisons, all 21 instrument citations, and the original editions. Citation and annotation review, clean and cached production generation, 101 tests and the structural queue replay passed. The [coverage matrix](COVERAGE_BEFORE_AFTER.json) includes both live captures. Its joined version is required for release.
+* The [public-only evaluator](BLIND.md) supplied the original HTTP log, proof-locator checks and finite counterexamples. Separately verified all 1,262 listed resources, 189 served fragments, 37 physical-passage references and all five instrument browser modes. The [file comparison](build-inputs.json) records what changed in the additional build.
+* A two-test disagreement identified the stale nine-publication prose in the consciousness manifest. Five companion papers explain the difference. The rebuilt route and shared test now agree on fourteen distinct publications. Initial heavy-load Atlas and long-expression timeouts and the subsequent runs are documented in [verification](VERIFICATION.md).
+* The reader sweep passed all 521 chapters. Comparison of 521 served bodies and six stylesheets found no differences between the first two builds. The 279 streamed responses also matched. See [release evidence](evidence/reconciled.json). Detailed logs, baseline and the isolated production copies remain outside the export directory in the private EE-Cross-1219 folder.
+* Release checks completed with [the corrected production build](http://127.0.0.1:3227/). Reran all HTTP checks, discovery and cold navigation, blind retrieval, the complete manifest sweep, coverage capture, all-reader parity, streamed citation checks and the three release reconciliation commands. The [command ledger](evidence/commands.txt) includes the failed first attempts. The public tree remains local and no publication action was taken.
+

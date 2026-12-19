@@ -2,6 +2,27 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {validate} from './build.mjs'
 import {versionFields} from './editions.mjs'
+test('arithmetic equations keep aligned rows and local tags without absorbing prose list numbers',()=>{
+ const rows=extract({id:'integral-images',domain:'Arithmetic',status:'current',sections:[{
+  id:'section-5',url:'/research/integral-images/section-5',
+  text:'$$\na=b\n$$\n(5.6)\n\n(5.7)\n\n$$\nx\n$$\n\n(3) A new item.\n\n$$\nz\\tag{1b}\n$$\n\n$$\nw\n$$\n(Q1)\n',
+ }]}).filter(x=>x.kind==='equation')
+ assert.deepEqual(rows.map(r=>r.number),['5.6',undefined,'1b','Q1'])
+ assert.deepEqual(rows[0].numbers,['5.6','5.7'])
+})
+test('a proof following a new estimate does not inherit a claim from another subsection',()=>{
+ const text='Claim. Earlier result.\n\n### A73.11 Price\n\nStatement of the estimate.\n\n#### Proof\n\nCalculation.'
+ const rows=extract({id:'common-arithmetic-integers',domain:'Arithmetic',status:'current',sections:[{
+  id:'appendix-a73',url:'/research/common-arithmetic-integers/appendix-a73',text,
+  anchors:[{id:'sub-54',offset:text.indexOf('### A')}],
+  blocks:[
+   {kind:'claim',id:'claim-A73-p1',offset:0,text:'Claim. Earlier result.'},
+   {kind:'proof',id:'proof-2',offset:text.indexOf('#### Proof'),text:'#### Proof\n\nCalculation.'}
+  ]
+ }]})
+ assert.equal(rows.find(r=>r.kind==='proof').proofTarget,'passage:appendix-a73-sub-54')
+ assert.match(rows.find(r=>r.kind==='passage').text,/Statement of the estimate/)
+})
 test('a normalised matrix trace does not imply the use of a field trace',()=>{
  const rows=extract({id:'sample',domain:'measurement',status:'current',sections:[
    {id:'section-1',url:'/sample/section-1',text:'Lemma 1.1. Weights.\nProof. Take the normalized trace of the matrix.'}
@@ -80,4 +101,50 @@ test('a new open question cannot promote a suggested result or consume supersede
   assert.ok(found.every(r=>r.status==='proposed'))
   assert.equal(need.status,'open')
  }
+})
+test('lettered Main Theorems A-H and prose-style appendix theorems extract with stable unique IDs',()=>{
+ const paperV={
+  id:'common-arithmetic-integers',title:'Paper V test',version:'1',url:'/research/common-arithmetic-integers',domain:'Arithmetic geometry',status:'current',
+  sections:[
+   {
+    id:'section-3',title:'Common realization',url:'/research/common-arithmetic-integers/section-3',page:24,
+    text:'Main Theorem A (Construction of a common arithmetic realization)\nAssume simultaneous adelic comparison holds, then a common system exists.\n\nProof of Main Theorem A.\nBy compactness argument we construct the system.\n\nMain Theorem H (Diophantine consequences)\nSuppose the exterior estimate holds, then effective bounds follow.',
+    anchors:[{id:'theorem-A',offset:0,page:24},{id:'proof-1',offset:138,page:25},{id:'theorem-H',offset:210,page:190}],
+    blocks:[
+     {id:'theorem-A',kind:'theorem',number:'A',offset:0,page:24,anchor:'theorem-A',text:'Main Theorem A (Construction of a common arithmetic realization)\nAssume simultaneous adelic comparison holds, then a common system exists.'},
+     {id:'proof-1',kind:'proof',offset:138,page:25,anchor:'proof-1',text:'Proof of Main Theorem A.\nBy compactness argument we construct the system.'},
+     {id:'theorem-H',kind:'theorem',number:'H',offset:210,page:190,anchor:'theorem-H',text:'Main Theorem H (Diophantine consequences)\nSuppose the exterior estimate holds, then effective bounds follow.'},
+    ],
+   },
+   {
+    id:'appendix-a109',title:'Prose appendix',url:'/research/common-arithmetic-integers/appendix-a109',page:1500,
+    text:'Theorem.\nLet F be monic and separable of odd degree m >= 5, then the cover splits.\n\nProof.\nForm the triple product.\n\nTheorem.\nLet G be a second distinct binary form, then its height is bounded.\n\nClaim.\nFor every fixed r >= 1, absence of a nonzero integral contraction holds.',
+   },
+  ],
+ }
+ const rows=extract(paperV)
+ const thmA=rows.find(r=>r.id==='common-arithmetic-integers:theorem:A')
+ const thmH=rows.find(r=>r.id==='common-arithmetic-integers:theorem:H')
+ assert.ok(thmA,'Main Theorem A extracted')
+ assert.ok(thmH,'Main Theorem H extracted')
+ assert.equal(thmA.url,'/research/common-arithmetic-integers/section-3#theorem-A')
+ const proofA=rows.find(r=>r.kind==='proof'&&r.section==='section-3')
+ assert.equal(proofA?.proofTarget,'theorem:A')
+ const proseTheorems=rows.filter(r=>r.section==='appendix-a109'&&r.kind==='theorem')
+ assert.equal(proseTheorems.length,2)
+ assert.notEqual(proseTheorems[0].id,proseTheorems[1].id)
+ assert.ok(proseTheorems[0].title.includes('Let F be monic'))
+ assert.ok(proseTheorems[1].title.includes('Let G be a second'))
+ const proseProof=rows.find(r=>r.section==='appendix-a109'&&r.kind==='proof')
+ assert.equal(proseProof?.proofTarget,proseTheorems[0].id.slice('common-arithmetic-integers:'.length))
+ const proseClaim=rows.find(r=>r.section==='appendix-a109'&&r.kind==='claim')
+ assert.ok(proseClaim)
+ // Shifting prose offset must keep the same content-stable IDs
+ const shifted={...paperV,sections:[paperV.sections[0],{...paperV.sections[1],text:'Introductory paragraph.\n\n'+paperV.sections[1].text}]}
+ const shiftedTheorems=extract(shifted).filter(r=>r.section==='appendix-a109'&&r.kind==='theorem')
+ assert.deepEqual(shiftedTheorems.map(r=>r.id),proseTheorems.map(r=>r.id))
+ // Fallback unblocked Main Theorem extraction
+ const rawMain=extract({id:'common-arithmetic-integers',domain:'Arithmetic geometry',status:'current',sections:[{id:'s3',url:'/s3',text:'Main Theorem B (Image defect)\nSuppose V is integral, then the defect is finite.\n\nProof of Main Theorem B.\nCompare the lattices.'}]})
+ assert.ok(rawMain.some(r=>r.id==='common-arithmetic-integers:theorem:B'))
+ assert.equal(rawMain.find(r=>r.kind==='proof')?.proofTarget,'theorem:B')
 })

@@ -320,6 +320,10 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
         "href": "/research/sequence-fields/appendix-h"
       },
       {
+        "label": "Arithmetic Observatory · Scale",
+        "href": "/arithmetic/observatory/scale"
+      },
+      {
         "label": "The Arithmetic Behind the Shadows",
         "href": "/arithmetic"
       },
@@ -340,6 +344,12 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
         "label": "supplies the two rings",
         "type": "mathematical",
         "note": "Paper III, Section 9, uses the denominator and norm rings of Paper I to define measured lattice pairs."
+      },
+      {
+        "to": "common-integral-images",
+        "label": "sequence-field inputs and curvature",
+        "type": "mathematical",
+        "note": "Paper VI compares two-ring sequence-field derivations, formal rigidity and residue traces with prime-return realizations and cotangent motion bounds."
       }
     ],
     "equations": [
@@ -379,6 +389,10 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
         "href": "/research/measured-subspaces/section-1"
       },
       {
+        "label": "Arithmetic Observatory · Flags",
+        "href": "/arithmetic/observatory/flags"
+      },
+      {
         "label": "The Arithmetic Behind the Shadows",
         "href": "/arithmetic"
       },
@@ -399,6 +413,12 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
         "label": "a joint target",
         "type": "conceptual",
         "note": "Two marginal dimensions leave room for different intersections. Paper III, Section 13, identifies an additional measurement that recovers the joint dimension."
+      },
+      {
+        "to": "common-integral-images",
+        "label": "measured axioms and master estimates",
+        "type": "mathematical",
+        "note": "Paper VI builds on the minimal four-cycle flat and restates the nine master estimates of Paper II in marked integral-image notation."
       }
     ],
     "equations": [
@@ -443,6 +463,10 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
         "href": "/research/fixed-prime/section-6"
       },
       {
+        "label": "Arithmetic Observatory · Residues",
+        "href": "/arithmetic/observatory/residues"
+      },
+      {
         "label": "The Arithmetic Behind the Shadows",
         "href": "/arithmetic"
       },
@@ -457,6 +481,12 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
         "label": "what the measurements lose",
         "type": "conceptual",
         "note": "Section 13 gives examples of different joint dimensions at the same marginal masses and different degrees at the same slope distribution."
+      },
+      {
+        "to": "common-integral-images",
+        "label": "prescribed geometry and sharp entropy",
+        "type": "mathematical",
+        "note": "Paper VI lifts the fixed-prime criterion and sharp half-entropy construction into a common integral realization and proves exact two-leg sharpness at q = 2."
       }
     ],
     "equations": [
@@ -481,6 +511,289 @@ export const atlasResearchEntries: AtlasResearchEntry[] = [
       "url": "/papers/fixed-prime"
     },
     "added": "2026-12-15"
+  },
+  {
+    "id": "integral-images",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "What saturation erases",
+    "eyebrow": "Arithmetic geometry · Paper IV · 16 December 2026",
+    "status": "theorem",
+    "statusNote": "Sections 1 through 9 prove unconditional local reconstruction, slot optimality, positional losses and arithmetic-surface counts for pairwise saturated triples in free lattices. Appendix A conditionally imports measured-subspace axioms for real depths.",
+    "summary": "Three pairwise saturated lattices can share every pairwise sum and every mod-p rank while hiding an integer index. One fixed two-row table at size 2d recovers the entire local classification, with six slots optimal under total unimodularity and five in general.",
+    "description": "Theorem 2.5 recovers grouped determinantal divisors from rounded size-2d tables, Theorem 3.2 classifies pairwise saturated triples locally via two Smith profiles, and Theorems 4.1 and 4.3 establish two-row reconstruction with six slots optimal under total unimodularity and five in general. Later sections compute positional prime losses, construct a totally unimodular cycle for every cyclic period, and track coefficient ideals onto arithmetic surfaces.",
+    "note": "Local integral equivalence at every prime does not force global integral isomorphism over Z; Proposition 3.3 constructs unboundedly many classes with identical local data.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/integral-images"
+      },
+      {
+        "label": "Two rows and the minimum number of slots",
+        "href": "/research/integral-images/section-4"
+      },
+      {
+        "label": "Reflective Mathematics and sufficient records",
+        "href": "/research/integral-images/section-10"
+      },
+      {
+        "label": "Arithmetic Observatory · Image",
+        "href": "/arithmetic/observatory/image"
+      },
+      {
+        "label": "The Arithmetic Behind the Shadows",
+        "href": "/arithmetic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/integral-images"
+      }
+    ],
+    "relations": [
+      {
+        "to": "measured-subspaces",
+        "label": "conditional axiom import in Appendix A",
+        "type": "mathematical",
+        "note": "Appendix A (Theorem A.1 and Corollary A.2) imports the measured-subspace laws conditionally to extend the cycle loss formulas to real depths. Sections 1 through 9 are independent of the global simultaneous inequality."
+      },
+      {
+        "to": "fixed-prime",
+        "label": "finite grouped minors vs scalar capacity",
+        "type": "conceptual",
+        "note": "Section 8 compares finite grouped-minor contributions with the scalar determinant and half-entropy capacity budget."
+      },
+      {
+        "to": "foundation-minimal-completion",
+        "label": "least sufficient arithmetic record",
+        "type": "conceptual",
+        "note": "Proposition 10.1 characterizes the least sufficient record for all homogeneous linear observations and for completed totals without transferring theorems across programmes."
+      },
+      {
+        "to": "common-integral-images",
+        "label": "finite integral-image designs",
+        "type": "mathematical",
+        "note": "Paper VI integrates finite three-subspace integral-image classification and unimodular cycles into the generated marked-system framework."
+      }
+    ],
+    "equations": [
+      {
+        "tag": "IV · 4.1",
+        "title": "Optimal two-row preparations",
+        "tex": "\\mathcal D_6=\\big((e,U),(f,V),(e+f,W),(f,U),(e,H),(f,H)\\big),\\quad \\mathcal D_5=\\big((e,U),(f,V),(e+f,W),(e+2f,H),(f,H)\\big)",
+        "interpretation": "One row is blind for rank at least three. Six slots are minimal under total unimodularity, and five slots are minimal when an integral minor of size two is permitted."
+      },
+      {
+        "tag": "IV · 2.4",
+        "title": "Least supporting shift",
+        "tex": "\\omega_p(td,s,ty)=\\bigl(tA(y)-s(1+K_p(y)/2)\\bigr)_+",
+        "interpretation": "At size 2d and allowance 1, rounded prime exponents still determine the exact gcd of basis determinants at every feasible count."
+      }
+    ],
+    "paper": {
+      "slug": "integral-images",
+      "title": "Integral Images of Three Subspaces: Local Reconstruction, Prime Losses and Arithmetic Surfaces",
+      "doi": "10.5281/zenodo.25280512",
+      "date": "2026-12-16",
+      "url": "/papers/integral-images"
+    },
+    "added": "2026-12-16"
+  },
+  {
+    "id": "common-integral-images",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "Prime returns and arithmetic motion",
+    "eyebrow": "Arithmetic geometry · Paper VI (Flagship) · 18 December 2026",
+    "status": "theorem",
+    "statusNote": "Flagship Hexagon v1 preprint (117 pages). Combines unconditional integral-image, prime-return and obstruction theorems with imported Lean/analytic inputs and functorial genus-two period comparisons; seven new arguments are highlighted in Section 21 for independent specialist review.",
+    "summary": "Flagship 117-page synthesis: a common marked integral-image system with a five-coordinate prime return isometry, exact q = 2 sharpness, trace-duality equivalence with effective motion, functorial marked-period comparisons on split genus-two models and sharp structural obstructions.",
+    "description": "Constructs a common measured arithmetic system over the integers where each integral matrix carries a local quotient length at every prime, recovered at depth p^k by the k-th iterate of a single rotation U_p in SO_5(Z[1/p]). Identifies the half-entropy gap as an unsigned-versus-signed readout loss sharp at q = 2, proves trace-duality equivalence with effective motion, conductor-order quadratic abc refinements and curve-stratum motion from rational abc, establishes functorial marked-period comparisons on split genus-two models, and records sharp obstructions and open frontiers.",
+    "note": "Separates generated-diagram reconstruction, pre-limit matched ternary witness reconstruction and all-depth extendible-arc integral-lift reconstruction, while recording the open frontiers between period geometry and uniform motion.",
+    "read": [
+      {
+        "label": "Complete web edition",
+        "href": "/research/common-integral-images"
+      },
+      {
+        "label": "Five-coordinate prime returns (§11)",
+        "href": "/research/common-integral-images/section-11"
+      },
+      {
+        "label": "Reflective Mathematics and period boundary (§20–21)",
+        "href": "/research/common-integral-images/section-20"
+      },
+      {
+        "label": "Arithmetic Observatory · Rotation",
+        "href": "/arithmetic/observatory/rotation"
+      },
+      {
+        "label": "Arithmetic Observatory · Motion",
+        "href": "/arithmetic/observatory/motion"
+      },
+      {
+        "label": "Arithmetic Observatory · Tensors",
+        "href": "/arithmetic/observatory/tensors"
+      },
+      {
+        "label": "The Arithmetic Behind the Shadows",
+        "href": "/arithmetic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/common-integral-images"
+      }
+    ],
+    "relations": [
+      {
+        "to": "sequence-fields",
+        "label": "sequence-field derivations and rigidity",
+        "type": "mathematical",
+        "note": "Sections 12, 16 and 19 use and compare the two-ring sequence-field geometry, formal rigidity and fixed-field reductions of Paper I."
+      },
+      {
+        "to": "measured-subspaces",
+        "label": "measured axioms and nine master estimates",
+        "type": "mathematical",
+        "note": "Sections 4, 6, 9, 14 and Appendix B import the four-cycle flat, measured-subspace axioms and master estimates reconstructed in Paper II."
+      },
+      {
+        "to": "fixed-prime",
+        "label": "fixed-prime criterion and sharp half-entropy",
+        "type": "mathematical",
+        "note": "Sections 4, 5, 7, 13 and Appendix E extend the fixed-prime tensor criterion, prescribed-geometry adelic comparison and half-entropy construction of Paper III."
+      },
+      {
+        "to": "integral-images",
+        "label": "finite integral-image reconstruction",
+        "type": "mathematical",
+        "note": "Section 13 and Section 1 build on the local three-subspace reconstruction, optimal two-row preparations and unimodular cycles of Paper IV."
+      },
+      {
+        "to": "foundation-minimal-completion",
+        "label": "fibre constancy across arithmetic records",
+        "type": "conceptual",
+        "note": "Section 20 applies the Reflective Mathematics fibre-constancy criterion to graph, ternary witness, return-chain and integral-lift records without claiming a reverse functor from period geometry."
+      }
+    ],
+    "equations": [
+      {
+        "tag": "VI · 11.1",
+        "title": "Five-coordinate prime return isometry",
+        "tex": "h(U_p^k G_e)-h(G_e)=(\\log p)\\,N_{p,k}(t,S),\\qquad k\\mu(tS)-N_{p,k}=d_p(t,S;k)\\uparrow\\Lambda_p(t,S)",
+        "interpretation": "One rational rotation U_p in SO_5(Z[1/p]) reads all prime-power depths p^k without changing the real Gram matrix; its shortfall from the asymptotic line recovers the full local loss."
+      },
+      {
+        "tag": "VI · 5.2",
+        "title": "Exact two-leg sharpness at q = 2",
+        "tex": "\\sum_{p\\in P}(\\log p)\\,d_p(T;s)\\le\\frac{1}{r}\\log d_r(T)\\le\\frac{1}{2r}\\log\\det(T_R T_R^t)\\le\\log\\max_a\\|T_a\\|_2",
+        "interpretation": "On Sylvester Hadamard matrices, the signed Euclidean l^2 bound attains the exact supremum while unsigned l^1 doubles it and every l^q bound for q > 2 fails."
+      }
+    ],
+    "paper": {
+      "slug": "common-integral-images",
+      "title": "A Common Arithmetic Geometry of Integral Images: Prime Returns, Adelic Comparison and Arithmetic Motion",
+      "date": "2026-12-18",
+      "url": "/papers/common-integral-images"
+    },
+    "added": "2026-12-18"
+  },
+  {
+    "id": "common-arithmetic-integers",
+    "tier": "frame",
+    "group": "arithmetic",
+    "label": "A common arithmetic geometry over the integers",
+    "eyebrow": "Arithmetic geometry · Paper V (3,480-pp Monograph) · 16 December 2026",
+    "status": "conditional",
+    "statusNote": "Zenodo v1 monograph (3,480 pages). All 279 reader units (abstract, §§1–40, appendices A1–A236, contributions and references) are compiled and indexed on site alongside the full PDF, LaTeX source and reproducibility archives. Diophantine deductions import stated external arithmetic inputs.",
+    "summary": "3,480-page monograph companion: complete 279-unit web edition (abstract, §§1–40, appendices A1–A236, contributions and references) compiled and indexed alongside the full verified PDF, LaTeX source and reproducibility archives.",
+    "description": "Extensive 3,480-page monograph developing compatible integral-image realizations over the integers, recognition and gluing theorems, adelic comparison, arithmetic surface constructions, Frobenius lifts and Diophantine consequences. All 279 reader units (abstract, §§1–40, appendices A1–A236, contributions and references) are compiled and indexed on site alongside the full PDF, LaTeX source and reproducibility archives.",
+    "note": "Organizes the full monograph around Main Theorems A through H. Unconditional realization, finite-laboratory and surface results are separated from the conditional Diophantine deductions that import tangent-vector or logarithmic-tensor inputs.",
+    "read": [
+      {
+        "label": "Complete web edition (279 reader units)",
+        "href": "/research/common-arithmetic-integers"
+      },
+      {
+        "label": "Main Theorem A (§3)",
+        "href": "/research/common-arithmetic-integers/section-3#theorem-A"
+      },
+      {
+        "label": "Main Theorem H (§38)",
+        "href": "/research/common-arithmetic-integers/section-38#theorem-H"
+      },
+      {
+        "label": "Cross-paper proof index (Appendix A235)",
+        "href": "/research/common-arithmetic-integers/appendix-a235"
+      },
+      {
+        "label": "Arithmetic Observatory · Divisors",
+        "href": "/arithmetic/observatory/divisors"
+      },
+      {
+        "label": "Arithmetic Observatory · Marks",
+        "href": "/arithmetic/observatory/marks"
+      },
+      {
+        "label": "Arithmetic Observatory · Signs",
+        "href": "/arithmetic/observatory/signs"
+      },
+      {
+        "label": "The Arithmetic Behind the Shadows",
+        "href": "/arithmetic"
+      },
+      {
+        "label": "Paper record and DOI",
+        "href": "/papers/common-arithmetic-integers"
+      }
+    ],
+    "relations": [
+      {
+        "to": "common-integral-images",
+        "label": "distilled flagship synthesis",
+        "type": "mathematical",
+        "note": "Paper VI distills the integral-image realization, prime returns and marked-period comparisons into a 117-page Hexagon synthesis."
+      },
+      {
+        "to": "sequence-fields",
+        "label": "sequence-field height scale (§§12–16)",
+        "type": "mathematical",
+        "note": "Sections 12 through 16 integrate the two-ring rational sequence-field diagram and arithmetic motion analysis of Paper I."
+      },
+      {
+        "to": "measured-subspaces",
+        "label": "measured-subspace axioms",
+        "type": "mathematical",
+        "note": "Main Theorem A and Section 3 build on the measured-subspace axioms and four-cycle construction reconstructed in Paper II."
+      },
+      {
+        "to": "fixed-prime",
+        "label": "fixed-prime and sharp entropy inputs",
+        "type": "mathematical",
+        "note": "Sections 3 through 6 incorporate the fixed-prime tensor comparison and sharp half-entropy bounds of Paper III."
+      },
+      {
+        "to": "integral-images",
+        "label": "finite integral-image laboratory (§§17–24)",
+        "type": "mathematical",
+        "note": "Sections 17 through 24 develop and extend the finite three-subspace inverse, classification and unimodular-cycle results of Paper IV."
+      }
+    ],
+    "equations": [
+      {
+        "tag": "V · Main A",
+        "title": "Common local-global budget",
+        "tex": "0\\le(\\log p)\\bigl(J(s)-\\Delta_p(s)\\bigr)\\le b_p^{\\mathrm{der}},\\qquad \\sum_p b_p^{\\mathrm{der}}\\le C_2(V,w)",
+        "interpretation": "One marked realization on common arrays bounds every prime discrepancy between the rational filtration integral J(s) and the local join Delta_p(s) by a single real supporting budget C_2(V, w)."
+      }
+    ],
+    "paper": {
+      "slug": "common-arithmetic-integers",
+      "title": "A Common Arithmetic Geometry over the Integers: Integral Images, Adelic Comparison and Diophantine Consequences",
+      "doi": "10.5281/zenodo.25282862",
+      "date": "2026-12-16",
+      "url": "/papers/common-arithmetic-integers"
+    },
+    "added": "2026-12-16"
   },
   {
     "id": "quintic",

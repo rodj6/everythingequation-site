@@ -2,24 +2,52 @@ import type {Metadata} from "next"
 import {site} from "@/config/site"
 import type {ReactNode} from "react"
 import katex from "katex"
-import {arithmeticPublication, arithmeticProgramme} from "@/lib/arithmetic-publications"
+import {
+ arithmeticPublication,
+ arithmeticPublicationDetails,
+ arithmeticProgramme,
+ paperVArchiveBanner,
+ paperVCoverage,
+ paperVIReviewHighlights,
+} from "@/lib/arithmetic-publications"
 import catalog from "@content/research-editions/catalog.json"
 import abstracts from "./abstracts.json"
 import {Dial} from "./dial"
-import {Prime,Entropy,Gaussian,Shift,CopyCitation} from "./experiments"
+import {
+ Prime,
+ Entropy,
+ Gaussian,
+ Shift,
+ LiteralImageLab,
+ LocalReconstructionLab,
+ PrimeReturnLab,
+ ReadoutLossLab,
+ CopyCitation,
+} from "./experiments"
 import "./arithmetic.css"
 
 export const dynamic = "force-static"
 const title="The Arithmetic Behind the Shadows"
-const description="Can one prime detect a global arithmetic law? Explore Jeremy Rodgers’s three preprints on rational sequence fields, measured subspaces and sharp entropy bounds."
+const isPaperVComplete = paperVCoverage.uncompiledCount === 0
+const description = isPaperVComplete
+ ? `Six-paper arithmetic geometry programme by Jeremy Rodgers: start with Flagship Paper VI (Hexagon v1, 117 pp) on integral images, prime returns and arithmetic motion, backed by complete on-site editions of Papers I–IV, eight interactive labs, and the complete ${paperVCoverage.totalCount}-unit web edition of Paper V's 3,480-page monograph alongside full PDF and source archives.`
+ : `Six-paper arithmetic geometry programme by Jeremy Rodgers: start with Flagship Paper VI (Hexagon v1, 117 pp) on integral images, prime returns and arithmetic motion, backed by Papers I–IV on site, eight interactive labs, and Paper V's 3,480-page monograph (${paperVCoverage.compiledCount} of ${paperVCoverage.totalCount} reader units compiled and indexed alongside full PDF and source archives).`
 const image={url:"/arithmetic-preview.png",width:1200,height:630,alt:"The Arithmetic Behind the Shadows. An integer branches into its residues at successive powers of two."}
-const keywords=["Arithmetic geometry","Shadow Theory","adelic tensor comparison","rational sequence fields","Gaussian filtrations","Arakelov degree","entropy bounds","measured lattices"]
+const keywords=["Arithmetic geometry","Shadow Theory","adelic tensor comparison","rational sequence fields","Gaussian filtrations","Arakelov degree","entropy bounds","measured lattices","integral images","Smith normal form","arithmetic surfaces","prime returns","marked period comparison","Reflective Mathematics"]
 export const metadata:Metadata={
  title,description,keywords,authors:[{name:"Jeremy Rodgers"}],alternates:{canonical:"/arithmetic"},
  openGraph:{type:"website",title,description,url:"/arithmetic",siteName:site.name,images:[image]},
  twitter:{card:"summary_large_image",title,description,images:[image.url]}
 }
-const ids=["sequence-fields","measured-subspaces","fixed-prime"] as const
+const ids=["common-integral-images","sequence-fields","measured-subspaces","fixed-prime","integral-images","common-arithmetic-integers"] as const
+const paperLabels:Record<typeof ids[number],string>={
+ "common-integral-images":"VI (Flagship)",
+ "sequence-fields":"I",
+ "measured-subspaces":"II",
+ "fixed-prime":"III",
+ "integral-images":"IV",
+ "common-arithmetic-integers":"V (Monograph)",
+}
 const papers=ids.map(id=>{
  const record=catalog.find(p=>p.id===id)
  if(!record) throw Error("Missing arithmetic publication "+id)
@@ -29,6 +57,11 @@ const schema={
  "@context":"https://schema.org", ...arithmeticProgramme, description, keywords,
  hasPart:papers.map(p=>arithmeticPublication(p.id))
 }
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"]
+function formatDate(iso:string){
+ const [y,m,d]=iso.split("-").map(Number)
+ return `${d} ${months[(m||1)-1]} ${y}`
+}
 
 function Eq({children,inline=false}:{children:string,inline?:boolean}){
  const html=katex.renderToString(children,{displayMode:!inline,throwOnError:true,strict:"error",trust:false})
@@ -37,41 +70,102 @@ function Eq({children,inline=false}:{children:string,inline?:boolean}){
 function Detail({summary,children}:{summary:string,children:ReactNode}){
  return <details className="ar-detail"><summary>{summary}</summary><div>{children}</div></details>
 }
-const roman=["I","II","III"]
-function Citation({p,i}:{p:typeof papers[number],i:number}){
- const bib=["@misc{rodgers2026"+p.id.replaceAll("-","")+",","  author = {Rodgers, Jeremy},","  title = {{"+p.title+"}},","  year = {2026},","  publisher = {Zenodo},","  note = {Research preprint},","  doi = {"+p.doi+"},","  url = {https://doi.org/"+p.doi+"}","}"].join("\n")
+
+function Citation({p}:{p:typeof papers[number]}){
+ const details=arithmeticPublicationDetails(p.id)!
+ const pubName=details.publisher.name
+ const label=paperLabels[p.id as keyof typeof paperLabels]
+ const bibLines=[
+  "@misc{rodgers2026"+p.id.replaceAll("-","")+",",
+  "  author = {Rodgers, Jeremy},",
+  "  title = {{"+p.title+"}},",
+  "  year = {2026},",
+  "  publisher = {"+pubName+"},",
+  "  note = {Research preprint"+(p.id==="common-integral-images"?", hexagon:2612.03641v1":"")+"},",
+  ...(details.doi?["  doi = {"+details.doi+"},","  url = {https://doi.org/"+details.doi+"}"]:["  url = {"+details.recordUrl+"}"]),
+  "}"
+ ]
+ const bib=bibLines.join("\n")
  return <article id={"publication-"+p.id} className="ar-cite">
-  <p className="ar-tag">Paper {roman[i]} · {p.pages} pages</p>
+  <p className="ar-tag">Paper {label} · {p.pages} pages · {pubName}</p>
   <h3><a href={"/research/"+p.id}>{p.title}</a></h3>
-  <p>{p.author} · <time dateTime={p.date}>15 December 2026</time> · Zenodo · Preprint</p>
-  <a href={"https://doi.org/"+p.doi}>DOI {p.doi}</a>
+  <p>{p.author} · <time dateTime={p.date}>{formatDate(p.date)}</time> · {pubName} · Preprint{p.id==="common-integral-images"?" · math.NT, math.AG, MSC 11G50":""}</p>
+  {details.doi
+   ?<a href={"https://doi.org/"+details.doi}>DOI {details.doi}</a>
+   :<a href={details.recordUrl}>Record {details.identifier}</a>}
+  {p.id==="common-arithmetic-integers"&&<p>{paperVArchiveBanner}</p>}
+  {p.conceptDoi&&<p><a href={"https://doi.org/"+p.conceptDoi}>Concept DOI {p.conceptDoi}</a></p>}
   <div className="ar-actions">
-   <a className="ar-cta" href={"/research/"+p.id}>Read paper {roman[i]} →</a>
+   <a className="ar-cta" href={"/research/"+p.id}>Read Paper {label} →</a>
+   <a href={"/papers/"+p.id}>Citation &amp; record</a>
    <a href={p.pdf}>View PDF</a><a href={p.pdf} download>Download PDF ↓</a>
-   <a href={p.recordUrl}>Zenodo ↗</a><a href={"/research-data/work/"+p.id+".json"}>Research index</a>
+   {details.sourceZipUrl&&<a href={details.sourceZipUrl} download>LaTeX source (ZIP) ↓</a>}
+   {details.reproducibilityZipUrl&&<a href={details.reproducibilityZipUrl} download>Reproducibility archive (ZIP) ↓</a>}
+   <a href={details.recordUrl}>{pubName} ↗</a><a href={"/research-data/work/"+p.id+".json"}>Research index</a>
   </div>
   <Detail summary="Published abstract">{p.abstract.split("\n\n").map((para,j)=><p key={j}>{para.split("$").map((s,k)=>k%2?<Eq inline key={k}>{s}</Eq>:s)}</p>)}</Detail>
   <Detail summary="BibTeX citation"><pre>{bib}</pre><CopyCitation bib={bib}/></Detail>
  </article>
 }
+
 const measures=[
  ["source-readout-non-equivalence","Source–Readout Non-Equivalence","Which distinctions survive the map to observations?"],
  ["target-relative-necessity-of-completion","Target-Relative Necessity of Completion","Do the lost distinctions change the answer we need?"],
  ["canonical-minimal-source-completion","Canonical Minimal Source Completion","How much extra information makes each chosen relation well defined?"],
  ["non-source-projection-and-internal-identifiability","Non-Source Projection and Internal Identifiability","Which distinctions can an observer recover with the access allowed?"]
 ]
-function Progression(){
- return <nav aria-label="How the three papers connect" className="ar-map">
-  <div>
-   <a href="#geometry"><span className="ar-tag">I · Independent geometry</span><strong>Two rings, one field</strong><span>Degree and curvature</span></a>
-   <a href="#reconstruction"><span className="ar-tag">II · Reconstruction</span><strong>Measured subspaces</strong><span>Gaussian steps and local losses</span></a>
-  </div>
-  <svg viewBox="0 0 800 64" aria-hidden="true" preserveAspectRatio="none"><path d="M200 0V12Q200 30 218 30H382Q400 30 400 48V64M600 0V12Q600 30 582 30H418Q400 30 400 48" /><circle cx="400" cy="39" r="4"/></svg>
-  <a href="#synthesis"><span className="ar-tag">III · Extension</span><strong>One prime and a sharper bound</strong><span>One rational input for two comparisons</span></a>
-  <svg viewBox="0 0 800 48" aria-hidden="true" preserveAspectRatio="none"><path d="M400 0V48"/><circle cx="400" cy="24" r="4"/></svg>
-  <a href="#lattices"><span className="ar-tag">III · Synthesis</span><strong>Measured lattices</strong><span>Flags, ordered slopes and recovery</span></a>
- </nav>
-}
+
+const dependencyRows=[
+ {
+  from:"Paper I (Sequence fields)",
+  to:"Paper III (§9–12) & Paper VI (§§12, 16, 19)",
+  kind:"proved" as const,
+  kindLabel:"Proved dependency",
+  note:"Supplies the denominator and norm rings (A, O), formal rigidity (Thm 6.2), curvature kernel (Thm 10.1), trace recovery (Thm 11.1) and fixed-field reductions.",
+ },
+ {
+  from:"Paper II (Measured subspaces)",
+  to:"Paper III (§6) & Paper VI (§§4, 6, 9, 14, App B)",
+  kind:"proved" as const,
+  kindLabel:"Proved dependency",
+  note:"Reconstructs the Alpöge–Anonymous–Claude minimal four-cycle flat, measured-subspace axioms (Def 2.16–2.17) and nine master estimates (Thm 8.16).",
+ },
+ {
+  from:"Paper III (Fixed-prime criterion)",
+  to:"Paper VI (§§4, 5, 7, 13, App E)",
+  kind:"proved" as const,
+  kindLabel:"Proved dependency",
+  note:"Supplies the fixed-prime tensor criterion (Thm 2.2), prescribed-geometry adelic comparison (Thm 3.3), half-entropy construction (Thm 6.1) and common input (Thm 7.1).",
+ },
+ {
+  from:"Paper IV (Integral images)",
+  to:"Paper VI (§1, §13)",
+  kind:"proved" as const,
+  kindLabel:"Proved dependency",
+  note:"Provides local Smith-profile classification (Thm 3.2), optimal two-row preparations D_6 and D_5 (Thms 4.1, 4.3) and unimodular cycles (Thm 6.1).",
+ },
+ {
+  from:"Measured-subspace axioms and external arithmetic inputs",
+  to:"Paper IV (App A) & Paper VI (§§14–19)",
+  kind:"conditional" as const,
+  kindLabel:"Conditional import",
+  note:"Paper IV Appendix A assumes the measured-subspace laws. Paper VI’s uniform motion deductions import the polynomial-rank and Witt vanishing results of Alpöge, Anonymous and Claude, and OpenAI’s switching and tensor estimates. Sections 1–13 and Appendix E are independent of those vanishing inputs.",
+ },
+ {
+  from:"Simultaneous adelic tensor comparison and arithmetic estimates",
+  to:"Paper V (§§3, 30–38)",
+  kind:"conditional" as const,
+  kindLabel:"External inputs",
+  note:"Main Theorem A starts with simultaneous adelic comparison and realizes rational and local tests on common arrays. Main Theorem H requires additional arithmetic input, either effective finite motion or the canonical estimate with tensor and logarithmic differential theorems. Appendix A235 traces the proof dependencies.",
+ },
+ {
+  from:"Papers I (App H), III (§13), IV (§10), VI (§§20–21)",
+  to:"Shadow Theory & Reflective Mathematics (Papers 1–3, 6)",
+  kind:"conceptual" as const,
+  kindLabel:"Conceptual link",
+  note:"Applies fibre constancy and minimal sufficient records to arithmetic observations. Section 21 of Paper VI treats the marked-period comparison as a forgetful comparison and never claims a reverse functor from period geometry to uniform motion.",
+ },
+]
 
 export default function Arithmetic(){
  return <article className="page-bleed ar">
@@ -79,37 +173,191 @@ export default function Arithmetic(){
   <header className="ar-hero">
    <div className="ar-inner">
     <div className="ar-hcopy">
-     <p className="ar-tag">Shadow Theory <span> / </span> Arithmetic geometry</p>
+     <p className="ar-tag">Shadow Theory <span> / </span> Six-paper arithmetic geometry programme</p>
      <h1>The Arithmetic<br/>Behind the<br/><em>Shadows</em></h1>
-     <p className="ar-deck">A search for the underlying structure of number theory</p>
-     <p className="ar-by">Jeremy Rodgers <span>·</span> Three research preprints</p>
-     <div className="ar-actions"><a className="ar-cta" href="#synthesis">Explore the results ↓</a><a href="#publications">Read the papers</a></div>
+     <p className="ar-deck">Start with Flagship Paper VI for the unified picture of integral images, prime returns and arithmetic motion</p>
+     <p className="ar-by">Jeremy Rodgers <span>·</span> {isPaperVComplete ? `All six papers live on site (Flagship VI & Papers I–V, including Paper V ${paperVCoverage.totalCount}/${paperVCoverage.totalCount} units & full PDF)` : `Flagship VI & Papers I–IV live on site · Paper V main body (${paperVCoverage.compiledCount}/${paperVCoverage.totalCount}) & full PDF live`}</p>
+     <div className="ar-actions">
+      <a className="ar-cta" href="/research/common-integral-images">Start with Paper VI →</a>
+      <a href="#flagship-labs">Explore Lab 7 (Prime returns) ↓</a>
+      <a href="#publications">All six papers</a>
+      <a href="/arithmetic/observatory">Enter the Arithmetic Observatory →</a>
+     </div>
     </div>
     <Dial/>
    </div>
   </header>
   <noscript><style>{".ar .ar-control,.ar .ar-slider,.ar button{display:none}"}</style><p className="ar-prose">The figures show the initial worked examples. Enable JavaScript to change their inputs. All papers, theorem links and citations remain available below.</p></noscript>
   <nav id="arithmetic-contents" aria-label="Arithmetic sections" className="ar-index"><div className="ar-inner">
-   <a href="#question">The question</a><a href="#programme">Three papers</a><a href="#one-prime">One prime</a><a href="#entropy">Entropy</a><a href="#lattices">Lattices</a><a href="#shadows">Shadow Theory</a><a href="#open">Open questions</a><a href="#publications">Publications</a>
+   <a href="#flagship">Flagship VI</a>
+   <a href="#monograph-v">Monograph V</a>
+   <a href="#programme">Six-paper map</a>
+   <a href="#flagship-labs">Prime returns (Lab 7)</a>
+   <a href="#one-prime">One prime</a>
+   <a href="#entropy">Entropy</a>
+   <a href="#lattices">Lattices</a>
+   <a href="#shadows">Shadow Theory</a>
+   <a href="#integral-images">Integral images</a>
+   <a href="#open">Open questions</a>
+   <a href="#publications">Publications</a>
   </div></nav>
+
+  <section id="flagship" className="ar-flagship" aria-labelledby="flagship-heading">
+   <div className="ar-inner">
+    <div className="ar-flagship-card">
+     <div>
+      <p className="ar-tag">Flagship synthesis · Start here for the unified picture</p>
+      <h2 id="flagship-heading">Paper VI: A Common Arithmetic Geometry of Integral Images</h2>
+      <p className="ar-lead">Prime Returns, Adelic Comparison and Arithmetic Motion. One 117-page synthesis bringing together marked integral images, five-coordinate prime return rotations, exact q = 2 readout sharpness, trace-duality equivalence with effective motion, functorial genus-two marked-period comparisons and sharp obstructions.</p>
+      <p>Compiled directly from the 26 LaTeX source files identical to Hexagon v1 (all 30 reader chapters, 6 dark-theme TikZ figures, 32 theorems, 18 propositions, 3 lemmas, 3 corollaries, 2 definitions, 50 proofs and 55 references).</p>
+      <div className="ar-actions">
+       <a className="ar-cta" href="/research/common-integral-images">Read Paper VI on site →</a>
+       <a href="/papers/common-integral-images">Citation &amp; review notes</a>
+       <a href="https://hexagonmath.org/2612.03641v1">Hexagon v1 ↗</a>
+       <a href="/publications/research-editions/common-integral-images.pdf" download>PDF ↓</a>
+       <a href="/publications/research-editions/common-integral-images-source.zip" download>Source ZIP ↓</a>
+       <a href="/publications/research-editions/common-integral-images-reproducibility.zip" download>Reproducibility ZIP ↓</a>
+      </div>
+     </div>
+     <div className="ar-flagship-meta">
+      <p><strong>Publisher:</strong> Hexagon (v1, 18 December 2026)</p>
+      <p><strong>Identifier:</strong> hexagon:2612.03641v1. Use the Hexagon record for citations. The source archive describes the DOI on the PDF cover as reserved.</p>
+      <p><strong>Scope:</strong> 117 pages · math.NT, math.AG, MSC 11G50 · CC BY 4.0</p>
+      <p><strong>Key anchors:</strong> <a href="/research/common-integral-images/section-1#thm-main">Thm 1.1</a> · <a href="/research/common-integral-images/section-5#thm-twoleg">Thm 5.2</a> · <a href="/research/common-integral-images/section-11#thm-return">Thm 11.1</a> · <a href="/research/common-integral-images/section-17#thm-a5equiv">Thm 17.4</a> · <a href="/research/common-integral-images/section-21#thm-periodfunctor">Thm 21.2</a> · <a href="/research/common-integral-images/appendix-e#thm-prodshadow">Thm E.7</a></p>
+      <p><strong>Review posture:</strong> Section 21 invites independent specialist scrutiny of seven arguments.</p>
+     </div>
+    </div>
+
+    <div id="monograph-v" className="ar-monograph-band" aria-labelledby="monograph-v-heading">
+     <span className="ar-monograph-status">{isPaperVComplete ? `Paper V · 3,480 pages · All ${paperVCoverage.totalCount} reader units compiled & indexed` : `Paper V · 3,480 pages · ${paperVCoverage.compiledCount} of ${paperVCoverage.totalCount} reader units compiled & indexed`}</span>
+     <h3 id="monograph-v-heading">Reference monograph · A Common Arithmetic Geometry over the Integers</h3>
+     <p>Published 16 December 2026 on Zenodo (DOI <a href="https://doi.org/10.5281/zenodo.25282862">10.5281/zenodo.25282862</a>, Concept DOI <a href="https://doi.org/10.5281/zenodo.25282861">10.5281/zenodo.25282861</a>). {paperVArchiveBanner}</p>
+     <div className="ar-actions">
+      <a className="ar-cta" href="/research/common-arithmetic-integers">Open Paper V reader →</a>
+      <a href="/research/common-arithmetic-integers/section-3#theorem-A">Main Theorem A (§3)</a>
+      <a href="/research/common-arithmetic-integers/section-38#theorem-H">Main Theorem H (§38)</a>
+      <a href="/discovery?paper=common-arithmetic-integers#index">Discovery index</a>
+      <a href="/papers/common-arithmetic-integers">Citation &amp; record</a>
+      <a href="/publications/research-editions/common-arithmetic-integers.pdf" download>3,480-pp PDF ↓</a>
+      <a href="/publications/research-editions/common-arithmetic-integers-source.zip" download>LaTeX source ZIP ↓</a>
+      <a href="/publications/research-editions/common-arithmetic-integers-reproducibility.zip" download>Reproducibility ZIP ↓</a>
+      <a href="https://zenodo.org/records/25282862">Zenodo ↗</a>
+     </div>
+    </div>
+   </div>
+  </section>
+
   <section id="question" className="ar-inner ar-opening">
    <div className="ar-prose">
     <p className="ar-tag">The question that started the investigation</p>
     <h2>How much arithmetic can one prime see?</h2>
     <p className="ar-lead">13 and 29 leave the same remainder when divided by 16. Double the modulus and they separate. The difference was there all along. The first measurement could never reveal it.</p>
-    <p>Now turn that question around. If we keep using the same prime, but allow every depth and every finite tensor format, can the resulting tests decide an inequality that involves <em>all</em> primes and the ordinary absolute value?</p>
-    <p>The third paper gives a precise yes for one rational product inequality. Along the way, the investigation found a sharper bound for a second arithmetic construction.</p>
-    <p>Jeremy Rodgers began with a wider question. Could apparently separate problems in number theory reflect a common structure? The announcement by Levent Alpöge, Anonymous and Claude concerning a proposed absolute shtuka over <Eq inline>{"\\operatorname{Spec}\\mathbb Z"}</Eq> gave the search a direction. What could be built independently, and what could be compared once the Lean 4 source was public?</p>
+    <p>Now turn that question around. If we keep using the same prime, but allow every depth and every finite tensor format, can the resulting tests decide an inequality that involves <em>all</em> primes and the ordinary absolute value? And can a single rational isometry read every prime-power depth without changing the real Gram matrix?</p>
+    <p>Paper VI synthesizes the full six-paper investigation. Papers I through IV remain live as specialized building blocks, while Paper V provides the {isPaperVComplete ? `complete 3,480-page reference monograph (all ${paperVCoverage.totalCount} reader units compiled and indexed across §§1–40 and appendices ${paperVCoverage.compiledAppendixSummary} alongside the full PDF and source archives)` : `3,480-page reference monograph (${paperVCoverage.compiledCount} of ${paperVCoverage.totalCount} reader units compiled and indexed, covering the complete main body §§1–40 and appendices ${paperVCoverage.compiledAppendixSummary} alongside the full PDF and source archives)`}.</p>
+    <p>Jeremy Rodgers began with a wider question: could apparently separate problems in number theory reflect a common structure? The announcement by Levent Alpöge, Anonymous and Claude concerning a proposed absolute shtuka over <Eq inline>{"\\operatorname{Spec}\\mathbb Z"}</Eq> gave the search a direction. What could be built independently, and what could be compared once the Lean 4 source was public?</p>
    </div>
-   <div id="programme"><h2>Three papers, one investigation</h2><Progression/>
-    <p className="ar-note">Follow a branch to its argument. These arrows trace the investigation. Paper I supplies the two rings for the lattice theory. The fixed-prime criterion itself starts from laws on tensors.</p>
+   <div id="building-blocks">
+    <p className="ar-tag">Specialized building blocks · Full on-site editions live</p>
+    <h2>Papers I through IV</h2>
+    <div className="ar-blocks-grid">
+     <div className="ar-block-card">
+      <span className="ar-tag">Paper I · 102 pp · Zenodo</span>
+      <h3><a href="/research/sequence-fields">Rational Sequence Fields</a></h3>
+      <p>Two rings (A, O) in one field; curvature kernel, normalized residue trace and formal rigidity.</p>
+      <a href="#geometry">Summary ↓</a>
+     </div>
+     <div className="ar-block-card">
+      <span className="ar-tag">Paper II · 163 pp · Zenodo</span>
+      <h3><a href="/research/measured-subspaces">Measured Subspaces</a></h3>
+      <p>Conventional mathematical reconstruction of the Alpöge–Anonymous–Claude Lean 4 system and nine master estimates.</p>
+      <a href="#reconstruction">Summary ↓</a>
+     </div>
+     <div className="ar-block-card">
+      <span className="ar-tag">Paper III · 58 pp · Zenodo</span>
+      <h3><a href="/research/fixed-prime">Fixed-Prime Criterion</a></h3>
+      <p>Single-prime congruence criterion for global product inequalities, sharp half-entropy bound and measured lattices.</p>
+      <a href="#synthesis">Summary ↓</a>
+     </div>
+     <div className="ar-block-card">
+      <span className="ar-tag">Paper IV · 52 pp · Zenodo</span>
+      <h3><a href="/research/integral-images">Integral Images of Three Subspaces</a></h3>
+      <p>Two-row local reconstruction (6 TU / 5 general slots), positional prime losses, unimodular cycles and arithmetic surfaces.</p>
+      <a href="#integral-images">Summary ↓</a>
+     </div>
+    </div>
    </div>
   </section>
+
+  <section id="programme" className="ar-inner ar-chapter" aria-labelledby="dependency-heading">
+   <div className="ar-prose">
+    <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
+    <p className="ar-tag">Six-paper dependency map</p>
+    <h2 id="dependency-heading">Proved dependencies, conditional imports and conceptual links</h2>
+    <p>The map separates results used in proofs, assumptions imported from other work and conceptual comparisons. See <a href="/research/common-arithmetic-integers/appendix-a235">the proof index in Paper V</a> for the detailed dependencies.</p>
+    <div className="ar-dep-legend">
+     <span><span className="ar-dep-badge is-proved">Proved dependency</span> Result used in a proof</span>
+     <span><span className="ar-dep-badge is-conditional">Conditional import</span> Explicit hypothesis or external input</span>
+     <span><span className="ar-dep-badge is-conceptual">Conceptual link</span> Fibre-constancy comparison, no reverse functor</span>
+    </div>
+   </div>
+   <div className="ar-table-scroll" role="region" tabIndex={0} aria-labelledby="dependency-heading">
+    <table className="ar-mini-table" aria-label="Six-paper arithmetic dependency map">
+     <thead>
+      <tr>
+       <th>Source</th>
+       <th>Target</th>
+       <th>Relationship</th>
+       <th>Mathematical scope</th>
+      </tr>
+     </thead>
+     <tbody>
+      {dependencyRows.map(row=><tr key={row.from+row.to}>
+       <td>{row.from}</td>
+       <td>{row.to}</td>
+       <td><span className={"ar-dep-badge is-"+row.kind}>{row.kindLabel}</span></td>
+       <td style={{whiteSpace:"normal",minWidth:"18rem"}}>{row.note}</td>
+      </tr>)}
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <div className="ar-inner">
+   <section id="flagship-labs" className="ar-chapter">
+    <div className="ar-prose">
+     <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
+     <p className="ar-tag">Flagship Paper VI / Labs 7–8</p>
+     <h2>Five-coordinate prime returns and the exact q = 2 boundary</h2>
+     <p className="ar-lead">Two graphs can share the exact same real Gram matrix while hiding different primitive domains. One rational rotation <Eq inline>{"U_p\\in SO_5(\\mathbb Z[1/p])"}</Eq> exposes every depth <Eq inline>{"p^k"}</Eq> by iteration, without distorting real volumes.</p>
+     <p>Set <Eq inline>{"U_p=(I-ww^t/p)P"}</Eq> with <Eq inline>{"\\|w\\|^2=2p"}</Eq> and first coordinate 1. At odd primes <Eq inline>{"P"}</Eq> negates the first coordinate. At 2 use <Eq inline>{"w=(1,1,1,1,0)^t"}</Eq> and let <Eq inline>{"P"}</Eq> swap the last two coordinates. Because <Eq inline>{"U_p^t U_p=I_5"}</Eq>, every iterate keeps the same real Gram matrix, while the exact primitive integer vector <Eq inline>{"a_k=(pU_p)^k e"}</Eq> has squared norm <Eq inline>{"p^{2k}"}</Eq>. The matrix <Eq inline>{"U_p^k"}</Eq> has local Smith orders <Eq inline>{"(-k,0,0,0,k)"}</Eq>.</p>
+     <Eq>{"h(U_p^k G_e)-h(G_e)=(\\log p)\\,N_{p,k}(t,S),\\qquad k\\mu(tS)-N_{p,k}=d_p(t,S;k)\\uparrow\\Lambda_p(t,S)"}</Eq>
+     <p>Switch primes, step or play k from 0 to 8, compare multiplication by p² with the opening q = 4 plane example (squared covolumes 5 vs 20, gain log 2), and test all three obstructions (dropping P, applying the odd-prime flip at p = 2, and the 4D mod-8 barrier).</p>
+    </div>
+    <PrimeReturnLab/>
+    <div className="ar-prose">
+     <p className="ar-note">In the Observatory, <a href="/arithmetic/observatory/rotation">trace the orbit of a single prime</a>, then combine rotations. Can two integers give the same angle?</p>
+     <h3>Why the entropy factor of two is a readout loss sharp at q = 2</h3>
+     <p>Proposition 5.1 and Theorem 5.2 in Paper VI show that the full-entropy (ℓ¹) and half-entropy (ℓ²) inequalities live on the <em>same</em> entrywise minimal arithmetic flat. The Gibbs dual exponent α = 1/q separates unsigned contraction (q = 1, doubling the true loss on Sylvester Hadamard matrices) from signed Euclidean contraction (q = 2, exact sharpness), while <Eq inline>{"H_4"}</Eq> rules out <Eq inline>{"q=4"}</Eq> at scale 1 and every <Eq inline>{"q>2"}</Eq> in the large-scale limit.</p>
+     <Eq>{"\\sum_{p\\in P}(\\log p)\\,d_p(T;s)\\le\\frac{1}{r}\\log d_r(T)\\le\\frac{1}{2r}\\log\\det(T_R T_R^t)\\le\\log\\max_a\\|T_a\\|_2"}</Eq>
+    </div>
+    <ReadoutLossLab/>
+    <div className="ar-prose">
+     <p className="ar-note">Where else can separate measurements lose information? In <a href="/arithmetic/observatory/tensors">Tensors</a>, compare three matrix cuts of two arrays, then look for a cycle that distinguishes the full arrays.</p>
+     <Detail summary="Trace duality, all-depth arcs, marked-period comparisons and obstructions in Paper VI">
+      <p><a href="/research/common-integral-images/section-17#thm-a5equiv">Theorem 17.4</a> uses trace-codifferent duality and uniform wild clearing (<a href="/research/common-integral-images/section-17#thm-duality">Theorem 17.3</a>) to establish an all-dimensional intrinsic equivalence with effective motion, accompanied by the marked Belyi curve-stratum proof from effective rational abc alone (<a href="/research/common-integral-images/section-17#thm-belyi">Theorem 17.6</a>) and conductor-order quadratic abc refinements (<a href="/research/common-integral-images/section-17#thm-conductorabc">Theorem 17.9</a>).</p>
+      <p>In Reflective Mathematics, <a href="/research/common-integral-images/section-13#thm-matched">Theorem 13.1</a> reconstructs coupled rational tensor laws before balancing from matched unweighted ternary comparisons, while <a href="/research/common-integral-images/section-20#thm-arcs">Theorem 20.2</a> proves all-depth extendible-arc reconstruction for integral coefficient lifts and shows that no prescribed finite infinitesimal depth suffices.</p>
+      <p>On split thickness-one genus-two models, <a href="/research/common-integral-images/section-21#thm-periodfunctor">Theorem 21.2</a> and <a href="/research/common-integral-images/section-21#lem-rootdescent">Lemma 21.3</a> derive all four marked-period comparisons functorially, with <a href="/research/common-integral-images/section-21#prop-oneline">Proposition 21.5</a> resolving embedded return stabilizer ambiguity via one marked line. <a href="/research/common-integral-images/appendix-e#thm-prodshadow">Appendix E (Theorem E.7)</a> proves the sharp <Eq inline>{"\\tfrac1{12}n^{2/3}\\log n+O(n^{2/3})"}</Eq> product-metric tensor-power barrier alongside phase-transition and flattening-blindness obstructions.</p>
+     </Detail>
+    </div>
+   </section>
+  </div>
+
   <div className="ar-inner ar-pair">
    <section id="geometry">
     <p className="ar-tag">I / Independent construction</p>
     <h2>Two ways to be small</h2>
     <p>A rational number can be small in ordinary size and still have an enormous denominator. Paper I lets those two tests define different rings inside a single field of rational sequences.</p>
+    <p className="ar-note">Start with a single fraction. <a href="/arithmetic/observatory/scale?a=12&b=30&scale=0&step=4">Watch powers of 2/5 shrink at the real place and grow at 5 →</a></p>
     <Eq>{"A\\longrightarrow K\\longleftarrow O,\\qquad k=A\\cap O"}</Eq>
     <p>Fix a divergent height scale and an ultrafilter. The ring A admits negligible logarithmic denominator cost. The valuation ring O controls normalised real size. Arithmetic derivations preserve both rings. A full family of logarithmic readings, subject to a compatibility test at x and 1 − x, reconstructs a derivation.</p>
     <p>Passing from the two-ring diagram to field cohomology loses exactly the signed degree classes. The kernel has square zero. A logarithmic primitive recovers the difference of two lifts through a normalised trace of its residue.</p>
@@ -136,18 +384,23 @@ export default function Arithmetic(){
      <p>Every object satisfying <a href="/research/measured-subspaces/section-2#theorem-2-16">Definition 2.16</a> admits an invariant Arakelov degree on generated spaces. For every such degree the nine estimates M1–M9 hold with common constant 2000. They compare heights, control filtration operations and bound evaluation and reduction losses. Neither universal statement needs the extra join identity.</p>
      <p><a href="/research/measured-subspaces/references">The source records</a> identify the released projects and Andrew V. Sutherland’s verification report. The reconstruction covers the specified arithmetic system. Its identification with the entire announced absolute shtuka remains outside these results.</p>
     </Detail>
+    <p><a href="/arithmetic/observatory/flags">Move the cuts in the Observatory →</a> The shaded overlap illustrates the Gaussian dimension law. This is one calculation within the reconstruction. The broader identification with the proposed absolute shtuka remains open.</p>
     <a className="ar-read" href="/research/measured-subspaces">Read Paper II →</a>
    </section>
   </div>
   <section className="ar-focus" id="synthesis">
    <div className="ar-inner">
-    <p className="ar-tag">III / The principal paper</p>
+    <p className="ar-tag">III / Fixed-prime extension &amp; building block</p>
     <h2>Beyond reconstruction</h2>
     <p className="ar-lead">Once the two constructions could be read side by side, a sharper question emerged. How much of the arithmetic input is really needed, and how much does the comparison have to cost?</p>
     <a className="ar-read" href="/research/fixed-prime">Read the complete fixed-prime paper →</a>
    </div>
   </section>
   <div className="ar-inner">
+   <header className="ar-band-head" id="foundational-experiments">
+    <p className="ar-tag">Labs 1–4</p>
+    <h2>Foundational experiments (Papers I–III)</h2>
+   </header>
    <section id="one-prime" className="ar-chapter">
     <div className="ar-prose">
      <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
@@ -159,6 +412,7 @@ export default function Arithmetic(){
     </div>
     <Prime/>
     <div className="ar-prose">
+     <p className="ar-note"><a href="/arithmetic/observatory/residues">Try the Observatory’s matrix test →</a> Compare two ranks while the entries agree modulo a prime power.</p>
      <h3>The leap from matrices to tensors</h3>
      <p>There is no single determinant to do the same job for tensors with many sites. Paper III fixes a geometric value H on rational tensors and asks how much of its exponential size survives a congruence. Choose a prime in advance. It can be 2.</p>
      <p>For each fixed arrangement of sites and each fixed positive gap below the modulus, demand a positive retained fraction <em>uniformly over all finite dimensions and all depths</em>. Theorem 2.2 makes this equivalent to a global rational product inequality.</p>
@@ -201,6 +455,7 @@ export default function Arithmetic(){
     </div>
     <Entropy/>
     <div className="ar-prose">
+     <p className="ar-note">For the sharpness example, <a href="#readout-loss">compare the signed and unsigned readouts in Lab 8</a>.</p>
      <h3>Where the factor of two comes from</h3>
      <p>In the zero-step square case the original bound uses sums of absolute entries along each row. The sharp one uses Euclidean lengths. For the sign matrix, the rows each have absolute sum 2 and length √2. The old product is 4. The new product is 2, exactly the absolute determinant.</p>
      <p>Across all positive column rescalings the sharp estimate in this case is equivalent to Hadamard’s determinant inequality. The full theorem allows a different initial filtration step in every row. Its proof uses signed recovery on whole words, square sums and a careful passage through stabilisation to the local systems.</p>
@@ -267,7 +522,7 @@ export default function Arithmetic(){
    <div className="ar-inner">
     <div className="ar-prose">
      <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
-     <p className="ar-tag">Shadow Theory / Appendix H and §13</p>
+     <p className="ar-tag">Shadow Theory / Appendix H, §13 &amp; Paper VI §20</p>
      <h2>What the shadows retain</h2>
      <p className="ar-lead">Two sources produce the same reading. Before asking for more information, decide what you are trying to recover.</p>
      <p>Write f for the observation and g for the target. Recovery is possible precisely when g is constant on each fibre of f. If the test fails, the joint image of (f, g) gives the coarsest refinement retaining the old observation and determining that target.</p>
@@ -277,6 +532,7 @@ export default function Arithmetic(){
     <Gaussian/>
     <div className="ar-prose">
      <p>Identical and independent Gaussian steps have exactly the same marginal dimensions. Their intersections have mass ½ and ¼ respectively. Repetition and disjoint support already realise this distinction.</p>
+     <p className="ar-note">In <a href="/arithmetic/observatory/flags">Flags</a>, move the two thresholds independently and examine the intersection from above.</p>
      <Detail summary="Two different ways to measure the same pair">
       <p>In <a href="/research/fixed-prime/section-11#theorem-11-6">Example 11.6</a> take nonzero variances, zero thresholds, correlation ρ and angle α = arccos ρ. The disagreement sectors together subtend 2α. With intersection mass w,</p>
       <Eq>{"u+v-2w=\\alpha/\\pi,\\qquad v-w=\\alpha/(2\\pi)."}</Eq>
@@ -297,6 +553,7 @@ export default function Arithmetic(){
     </div>
     <Shift/>
     <div className="ar-prose">
+     <p className="ar-note">A suitable shift resolves a sign ambiguity on one circle. In <a href="/arithmetic/observatory/signs">Signs</a>, compare local sign choices after identifying simultaneous reversal.</p>
      <Detail summary="Exact recovery and the sharp noise threshold">
       <p>Let dₙ(x) be distance to the nearest multiple of n. On the unit circle the least eigenvalue is 4π²dₙ(x)²/n². Two readings at shifts differing by s determine x modulo n exactly when 2s is nonzero modulo n. They need not remain sufficient if the squared distances themselves are reduced modulo n.</p>
       <p>For <Eq inline>{"n=7^j"}</Eq> the optimal shift up to reflection is (n − 1)/3. Proposition H.3 gives squared-distance separation (n + 2)/3 there. Uniform recovery from two least eigenvalues with individual absolute errors at most ε requires and suffices that</p>
@@ -314,24 +571,65 @@ export default function Arithmetic(){
    </div>
   </section>
   <div className="ar-inner">
+   <section className="ar-chapter" id="integral-images">
+    <div className="ar-prose">
+     <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
+     <p className="ar-tag">Paper IV / Labs 5–6</p>
+     <h2>Finite integral images and two-row reconstruction</h2>
+     <p className="ar-lead">Three planes in three-space can share every pairwise sum and every mod-p rank while hiding an integer index m. Rational saturation erases that congruence completely.</p>
+     <p>Paper IV studies ordered pairwise saturated triples of lattices in a free lattice of rank d. Putting the first two labels in separate rows and the third into both rows forces a single lift across both coordinates, retaining the index-m congruence in the literal integral image.</p>
+     <Eq>{"U:x_1=0,\\quad V:x_2=0,\\quad W:x_1+x_2+m x_3=0\\quad\\Longrightarrow\\quad\\operatorname{im}(u,v,w)/(U\\times V)=\\{(x,y)\\in\\mathbb Z^2:x+y\\equiv 0\\bmod m\\}"}</Eq>
+     <p>Explore the quotient diagram below. Slide m from 1 to 12, switch between the literal integral image, rational saturation over Q and the coset split, and click or arrow-navigate any lattice point to inspect its exact lift (u, v, w).</p>
+    </div>
+    <LiteralImageLab/>
+    <div className="ar-prose">
+     <p className="ar-note"><a href="/arithmetic/observatory/image">Compare the literal image with its saturation →</a> Then try the motion filter to see which prime factors survive.</p>
+     <a className="ar-read" href="/research/integral-images/section-1#fig-lattice">Read Section 1.1 and Figure 1 →</a>
+     <h3>Two rows, minimal slots and local classification</h3>
+     <p>For pairwise saturated triples of rank <Eq inline>{"d\\ge 1"}</Eq>, Theorem 4.1 recovers both Smith profiles and the local classification at every prime from one indexed size-<Eq inline>{"2d"}</Eq> table with allowance one. For <Eq inline>{"d\\ge 3"}</Eq>, <a href="/research/integral-images/section-4#thm-optimal">Theorem 4.3</a> shows why one row cannot suffice. A fixed two-row experiment needs at least six slots under total unimodularity and five with arbitrary integral directions. The two designs below attain these bounds.</p>
+     <Eq>{"\\mathcal D_6=\\big((e,U),(f,V),(e+f,W),(f,U),(e,H),(f,H)\\big),\\qquad \\mathcal D_5=\\big((e,U),(f,V),(e+f,W),(e+2f,H),(f,H)\\big)"}</Eq>
+     <p>Compare the one-row blind test, the 6-slot totally unimodular design and the 5-slot minimal design below, contract the dashed H-slot to reveal the quotient multipliers, and inspect the neighbour-decoding and global m = 5 twin examples.</p>
+    </div>
+    <LocalReconstructionLab/>
+    <div className="ar-prose">
+     <p className="ar-note">For a simpler counting problem, use <a href="/arithmetic/observatory/residues">Image size in Residues</a> to see how much of a diagonal map can be recovered at one prime.</p>
+     <a className="ar-read" href="/research/integral-images/section-4#thm-design">Read Theorem 4.1 and the optimal designs →</a>
+     <Detail summary="Divisor decoding, arithmetic surfaces and conditional scope">
+      <p><a href="/research/integral-images/section-2#thm-decode">Theorem 2.5</a> inverts the rounded size-2d coefficient table by tracking the cheapest neighbouring count m_p(y) at each trial level. <a href="/research/integral-images/section-3#thm-local">Theorem 3.2</a> classifies pairwise saturated triples locally by two Smith profiles α_p(k) and ζ_p(k), while <a href="/research/integral-images/section-3#prop-global">Proposition 3.3</a> exhibits unboundedly many global classes over Z sharing identical local data.</p>
+      <p><a href="/research/integral-images/section-6#thm-cycle">Theorem 6.1</a> constructs a totally unimodular alternating 2N-edge cycle realizing every cyclic cokernel purely from the subspace labels. <a href="/research/integral-images/section-7#thm-resolution">Theorem 7.5</a> translates coefficient tables into ideals on arithmetic surfaces whose minimal simultaneous principalization counts distinct descending slopes of lower convex polygons. <a href="/research/integral-images/section-10#prop-record">Proposition 10.1</a> identifies the least sufficient record in Reflective Mathematics.</p>
+      <p>Sections 1 through 9 are unconditional and independent of the global simultaneous inequality. <a href="/research/integral-images/appendix-a#thm-measured">Appendix A (Theorem A.1)</a> imports the measured-subspace laws of Paper II explicitly as hypotheses to extend the cycle calculation to arbitrary real depths.</p>
+     </Detail>
+     <p className="ar-note">Paper IV is live with its complete author-TeX web edition, dark-mode TikZ figures, source archive and reproducibility scripts. Paper VI integrates these finite integral-image mechanisms with five-coordinate prime returns and arithmetic motion.</p>
+    </div>
+   </section>
    <section className="ar-chapter" id="open">
     <div className="ar-prose">
      <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
-     <p className="ar-tag">Open questions</p>
+     <p className="ar-tag">Open questions and frontiers</p>
      <h2>What forces the bound?</h2>
-     <p className="ar-lead">For matrices, a determinant explains why some rank must survive. What takes its place for a tensor with many sites?</p>
-     <p><a href="/research/fixed-prime/section-14">Paper III, §14</a> asks for an intrinsic geometric law that forces uniform retention at 2 without assuming an equivalent arithmetic estimate. The paper gives examples of geometries satisfying the criterion. It leaves the deeper mechanism open.</p>
-     <p>Two other questions remain. Does every earlier measured system already admit the half-entropy estimate? Can the geometry of the two rings alone force the simultaneous sign of the tangent caps needed for separation, as asked in <a href="/research/sequence-fields/section-15">Paper I, §15</a>?</p>
+     <p className="ar-lead">For matrices, a determinant explains why some rank must survive. What takes its place for a tensor with many sites, and what remains open after Paper VI?</p>
+     <p><a href="/research/fixed-prime/section-14">Paper III, §14</a> asks for an intrinsic geometric law that forces uniform retention at 2 without assuming an equivalent arithmetic estimate. Two earlier questions also remain open: does every earlier measured system already admit the half-entropy estimate, and can the geometry of the two rings alone force the simultaneous sign of the tangent caps needed for separation (<a href="/research/sequence-fields/section-15">Paper I, §15</a>)?</p>
+     <p>Paper VI records two additional explicit frontiers: whether the stabilized core record forces the pre-limit matched unweighted ternary experiment of Theorem 13.1 (<a href="/research/common-integral-images/appendix-f#thm-fibre">Appendix F, Theorems F.1–F.2</a>), and whether the functorial marked-period comparison on split genus-two models (<a href="/research/common-integral-images/section-21#thm-periodfunctor">Section 21</a>) can establish uniform noncontraction and arithmetic motion without the separate measured and vanishing inputs.</p>
+     <p><a href="/research/common-arithmetic-integers/section-40">Paper V, §40</a> asks which geometric conditions force existence, whether base differentials produce short arithmetic motions and how to recognize simultaneous local laws beyond triples.</p>
      <h3>Trace the argument across papers</h3>
-     <p>The discovery index connects each result to its assumptions, proof and sources. Proposed links are flagged for review.</p>
+     <p>Try a finite example of <a href="/arithmetic/observatory/motion">arithmetic motion</a> or <a href="/arithmetic/observatory/marks">recovery from marks</a>. These computations leave the general questions above open.</p>
+     <p>Follow these selected results to their assumptions, proofs and sources. The discovery index labels proposed connections separately. A proposed link still needs mathematical review.</p>
      <ul className="ar-traces">
       {[
+       ["common-integral-images:theorem:11.1","VI · Five-coordinate prime return isometry"],
+       ["common-integral-images:theorem:5.2","VI · Exact two-leg Smith sharpness at q = 2"],
+       ["common-integral-images:theorem:21.2","VI · Functorial marked-period comparison"],
+       ["common-integral-images:theorem:E.7","VI · Product-metric tensor-power barrier"],
+       ["common-arithmetic-integers:theorem:A","V · A common arithmetic realization"],
+       ["common-arithmetic-integers:theorem:H","V · Diophantine consequences and their assumptions"],
        ["sequence-fields:theorem:10.1","I · The kernel of the comparison map"],
        ["measured-subspaces:theorem:4.12","II · One flat for simultaneous prime powers"],
        ["fixed-prime:theorem:2.2","III · The fixed-prime criterion"],
        ["fixed-prime:theorem:6.1","III · Sharp measured existence"],
        ["fixed-prime:theorem:7.1","III · The common arithmetic input"],
-       ["fixed-prime:example:11.6","III · Two angular factors"]
+       ["fixed-prime:example:11.6","III · Two angular factors"],
+       ["integral-images:theorem:4.1","IV · Two-row local reconstruction"],
+       ["integral-images:proposition:10.1","IV · Least sufficient arithmetic record"]
       ].map(([id,label])=><li key={id}><a href={"/discovery?paper="+id.split(":")[0]+"&record="+encodeURIComponent(id)+"#index"}>{label} ↗</a></li>)}
      </ul>
      <a className="ar-read" href="/discovery">Explore the mathematical discovery index →</a>
@@ -339,14 +637,22 @@ export default function Arithmetic(){
    </section>
    <section id="publications" className="ar-pubs">
     <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
-    <p className="ar-tag">The research library</p>
+    <p className="ar-tag">The six-paper research library</p>
     <h2>Research publications</h2>
-    <p>Complete reading editions with proofs, examples, appendices where present and references. The downloadable PDFs preserve the published notation. Use the original typesetting to check ambiguous symbols in the selectable transcripts.</p>
-    {papers.map((p,i)=><Citation key={p.id} p={p} i={i}/>)}
-    <h3>Research and attribution</h3>
-    <p>Jeremy Rodgers conceived and directed this programme, set its mathematical objectives and strategy, coordinated the investigations, assessed competing approaches and selected the comparisons. He integrated the earlier research, developed the Shadow Theory interpretation and takes responsibility for the manuscripts. AI systems contributed extensively to exploration, derivations, computation, criticism, verification and manuscript preparation.</p>
+    <p>Each paper has a web edition, an original PDF and a citation you can copy. Papers IV, V and VI also include the LaTeX sources and reproducibility files.</p>
+    {papers.map(p=><Citation key={p.id} p={p}/>)}
+    <h3>Research, attribution and specialist-review highlights</h3>
+    <p>Jeremy Rodgers conceived and directed this programme, set its mathematical objectives and strategy, coordinated the investigations, assessed competing approaches and selected the comparisons. He integrated the earlier research, developed Reflective Mathematics within Shadow Theory and takes responsibility for the manuscripts. AI systems contributed extensively to exploration, proof construction, critical review, computation, verification and manuscript preparation.</p>
     <p>Paper II reconstructs mathematics by Levent Alpöge, Anonymous and Claude. Rodgers used OpenAI’s Codex to trace the Lean source, develop intermediate arguments and compare the exposition with the formal statements. <a href="/research/measured-subspaces/contributions">The verification note</a> distinguishes Lean kernel checks from the separate question of correspondence with prose.</p>
-    <p><a href="/research/fixed-prime/references">Paper III</a> identifies their arithmetic inputs, OpenAI’s tensor geometry and adelic comparison, and the earlier measured-degree note where each enters. The three works are research preprints. The Lean development concerns the original construction. No claim of complete formal verification or independent peer review of these manuscripts is made.</p>
+    <p><a href="/research/fixed-prime/references">Paper III</a> identifies their arithmetic inputs, OpenAI’s tensor geometry and adelic comparison, and the earlier measured-degree note where each enters. <a href="/research/integral-images/contributions">Paper IV</a> adds author-TeX web compilation, dark-mode TikZ figures and deterministic Python reproducibility checks. <a href="/research/common-integral-images/section-21">Paper VI</a> synthesizes the six-paper programme on Hexagon v1 (hexagon:2612.03641v1), while Paper V&apos;s 3,480-page monograph has {isPaperVComplete ? `all ${paperVCoverage.totalCount} reader units (abstract, §§1–40, appendices ${paperVCoverage.compiledAppendixSummary}, contributions and references) compiled and indexed` : `its complete main body (§§1–40), abstract, contributions, references and appendices ${paperVCoverage.compiledAppendixSummary} compiled and indexed (${paperVCoverage.compiledCount} of ${paperVCoverage.totalCount} reader units)`} alongside full PDF, source and reproducibility archives. These works are research preprints. No claim of complete formal verification or independent peer review of these manuscripts is made.</p>
+    <aside className="ar-review-box" aria-labelledby="ar-review-heading">
+     <p className="ar-tag">Paper VI · Questions for specialist review</p>
+     <h4 id="ar-review-heading">Seven arguments highlighted for scrutiny in Section 21</h4>
+     <p>Sutherland&apos;s checks of the original and readable Lean developments and the finite computations in Appendix D have different scopes; neither verifies Paper VI&apos;s new arguments formally:</p>
+     <ul>
+      {paperVIReviewHighlights.map(item=><li key={item.href}><a href={item.href}>{item.label}</a>: {item.detail}</li>)}
+     </ul>
+    </aside>
     <p className="ar-note">The manuscripts are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. These web editions add navigation, introductions, transcriptions and interactive illustrations.</p>
     <div className="ar-actions"><a href="/papers">All papers →</a><a href="/research-map">Research map →</a><a href="/source-readout">Source and readout →</a></div>
    </section>

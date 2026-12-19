@@ -22,6 +22,8 @@ function segment(n:number,r:number,k:number){
 export function Dial(){
  const [x,setX]=useState(13)
  const path=residues(x)
+ // The Observatory takes positive integers. At zero, use the same class modulo 32.
+ const a=x||32
  return <figure className="ar-instrument">
   <svg viewBox="-330 -330 660 660" role="img" aria-label={"Residue tree. From the centre out, "+x+" gives "+path.join(", ")+" modulo 2, 4, 8 and 16."}>
    <defs>
@@ -63,5 +65,8 @@ export function Dial(){
    <div aria-live="polite"><strong>{x} → {path.join(" · ")}</strong><span>Remainders mod 2, 4, 8, 16</span></div>
    <button type="button" aria-label="Next integer" onClick={()=>setX(mod(x+1,32))}>+</button>
   </figcaption>
+  <a className="ar-next-layer" href={`/arithmetic/observatory/residues?a=${a}&b=${a+16}&p=2&k=4`}>
+   Compare {a} and {a+16} in Residues →
+  </a>
  </figure>
 }

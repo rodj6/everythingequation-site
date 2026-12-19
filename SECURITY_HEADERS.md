@@ -216,3 +216,17 @@ Primary references inspected on 22 October 2026:
   plus the installed official packages' `dist/index.js` and
   `dist/adapter/index.js`: the builder awaits the complete npm command, reads
   `.next/output/config.json`, and returns `.next/output` as the build-output path.
+
+## Streamed Paper V chapters
+
+The chapter handler emits its own policy for each HTML response, including
+the chapter's JSON-LD hash. The local manifest keeps the common browser
+headers on every path and excludes only the single chapter segment from
+the fallback script policy. The error pages already receive their exact
+combined policy from that fallback. Ordinary pages retain individual
+policies. The two immutable asset directories share one cache rule.
+
+The Vercel adapter keeps its per-response prerender headers, static rules,
+resource hit phase and error handling. No global script policy competes
+with the streamed chapter response. Check the built header count on every
+addition. The current local output uses the full 1,900-rule allowance.

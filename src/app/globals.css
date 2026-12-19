@@ -831,10 +831,17 @@ a[id]:empty {
   .site-menu-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 88em) {
+  .site-header-bar { max-width: 104rem; gap: 1rem; padding: 0 1rem; }
   .site-nav { display: block; }
+  .site-nav a { padding: 0 0.32rem; }
+  .site-nav li.site-nav-rule { margin: 0 0.3rem; }
   .site-menu-toggle, .site-menu, .site-menu-fallback { display: none; }
 }
-@media (min-width: 96em) {
+@media (min-width: 88em) and (max-width: 91em) {
+  .site-nav a { font-size: 0.75rem; }
+}
+@media (min-width: 102em) {
+  .site-header-bar { gap: 1.5rem; padding: 0 2rem; }
   .site-nav a { padding: 0 0.42rem; font-size: 0.81rem; }
   .site-nav a[aria-current="page"]::after { left: 0.55rem; right: 0.55rem; }
   .site-nav li.site-nav-rule { margin: 0 0.6rem; }

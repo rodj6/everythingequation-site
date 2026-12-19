@@ -93,7 +93,7 @@ export default function RootLayout({
         </main>
         <KeepExploring />
         <Footer />
-        <Analytics />
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

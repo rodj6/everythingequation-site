@@ -6,7 +6,34 @@ const clean=s=>s.replace(/^[\s#>*_]+/,'').trim()
 const first=s=>clean(s).split('\n')[0].slice(0,160)
 
 const results=new Set(['theorem','lemma','proposition','corollary','claim'])
-const header=/^[ \t]*(?:[#>*_]+[ \t]*)*\[?(Theorem|Lemma|Proposition|Corollary|Definition|Assumption|Claim|Conjecture|Example|Counterexample|Obstruction|Open problem|Question|Construction|Remark|Proof)(?:[ \t*]+((?:[A-Z]{0,3}[.-]?)?\d+(?:[.-]\d+)*[a-z]?|[A-Z](?:\.\d+)*))?(?=[\] \t.:()*\n]|$)/gm
+const arithmeticTex = new Set(['integral-images','common-arithmetic-integers','common-integral-images'])
+
+// The TeX editions put a single newline before .eq-nos and a blank line
+// between its rows. A new paragraph starting "(3) ..." is a list, not a
+// label. Some appendix displays instead retain a chapter-local KaTeX tag.
+function arithmeticNumbers(formula, tail) {
+ const rows=tail.match(/^\n(\(\{?[A-Za-z0-9.]+\}?\)(?:\n\n\(\{?[A-Za-z0-9.]+\}?\))*)(?=\n|$)/)?.[1]
+ if(rows)return Array.from(rows.matchAll(/\(\{?([^(){}]+)\}?\)/g),m=>m[1])
+ return Array.from(formula.matchAll(/\\tag\{([^{}]+)\}/g),m=>m[1])
+}
+
+// A proof can follow an unnumbered estimate instead of a theorem. These
+// reviewed passage anchors keep those arguments separate from the previous
+// numbered statement. Two cases in A161.7 prove parts of the same estimate.
+const unnumberedPassages = {
+ 23:{3:4},24:{2:2},43:{1:31},72:{1:10},73:{1:32,2:54},74:{1:28},
+ 79:{1:44},82:{1:52},103:{2:6},154:{1:69},158:{1:17},
+ 159:{1:34},160:{1:5,2:11},161:{1:5,2:11,3:11,4:12},162:{1:18},
+}
+const stagedArguments = {
+ 'section-35':['theorem:35.1',1,'Families, fields of definition'],
+ 'appendix-a5':['theorem:A5.1',1,'Least terms and coordinates'],
+ 'appendix-a134':['proposition:A134.1',1,'The ordinary comparison'],
+ 'appendix-a149':['theorem:A149.1',1,'The embedded algebra and the quantifiers'],
+ 'appendix-a158':['theorem:A158.1',6,'Square factors at every place'],
+ 'appendix-a162':['theorem:A162.1',5,'The global comparison'],
+}
+const header=/^[ \t]*(?:[#>*_]+[ \t]*)*\[?(Main[ \t]+Theorem|Theorem|Lemma|Proposition|Corollary|Definition|Assumption|Claim|Conjecture|Example|Counterexample|Obstruction|Open problem|Question|Construction|Remark|Proof)(?:[ \t*]+((?:[A-Z]{0,3}[.-]?)?\d+(?:[.-]\d+)*[a-z]?|[A-Z](?:\.\d+)*))?(?=[\] \t.:()*\n]|$)/gm
 const methods=[
  ['Hadamard determinant inequality',/Hadamard.{1,3} (?:determinant )?inequality/i],
  ['Bounded affine compactness',/bounded affine compactness/i],
@@ -20,14 +47,19 @@ const methods=[
 ]
 function blocks(s,paper){
  const arithmetic=['sequence-fields','measured-subspaces','fixed-prime'].includes(paper)
- if(s.blocks)return s.blocks.map(b=>({...b,kind:b.kind||b.id.split('-')[0],number:b.number||b.id.split('-').slice(1).join('-')}))
+ if(s.blocks)return s.blocks.map(b=>{
+  const kind=b.kind||b.id.split('-')[0]
+  const isProseId=/-p\d+$/.test(b.id)
+  const number=b.number!==undefined?(b.number||undefined):(isProseId?undefined:b.id.split('-').slice(1).join('-'))
+  return {...b,kind,number,stableLocal:isProseId?b.id.slice(kind.length+1):undefined}
+ })
  const list=[...s.text.matchAll(header)].filter(m=>{
    if(s.statementOffsets&&m[1]!=='Proof')return s.statementOffsets.some(o=>Math.abs(m.index-o)<=3)
    const tail=s.text.slice(m.index+m[0].length,m.index+m[0].length+48)
    if(m[2]&&/^(?:\((?:\d+|[ivx]+|[a-z])\)|\.\d|[),;]|[ \t]+[a-z])/.test(tail))return false
    if(/^\s*(?:through|via|here|follows|appears|asserts|allows|establishes|uses|below|above)\b/.test(tail))return false
-   if(m[1]==='Proof')return /^(?:\s*of |[.:\n*]|$)/.test(tail)||arithmetic&&/^ (?:by composition|up to the return)/.test(tail)
-   return m[2]?!/^ (?:governs |establishes |describes |states |yields |is |and |in |shows |gives |applies |of |implies |proves |requires |yields |says |also |for |can |provides )/.test(tail):/^[*.:(\n]/.test(tail)||/^[#>_*]/.test(m[0])
+   if(m[1]==='Proof')return /^(?:\s*(?:of|and|with) |[.:\n*]|$)/.test(tail)||arithmetic&&/^ (?:by composition|up to the return)/.test(tail)
+   return m[2]?!/^ (?:governs |establishes |describes |states |yields |is |and |in |shows |gives |applies |of |implies |proves |requires |yields |says |also |for |can |provides )/.test(tail):/^[*.:(\n]/.test(tail)||/^[#>_*]/.test(m[0])||/^[ \t]+(?:with|under|for|in) [^.]{1,40}\./.test(tail)
  })
  // Some arguments return after intervening lemmas, or in another chapter.
  if(arithmetic) {
@@ -38,14 +70,14 @@ function blocks(s,paper){
    list.sort((a,b)=>a.index-b.index)
  }
  return list.map((m,i)=>{
-  const offset=m.index,kind=m[1].toLowerCase().replace('open problem','problem')
+  const offset=m.index,kind=m[1].toLowerCase().replace(/^main\s+theorem$/,'theorem').replace('open problem','problem')
   const body=s.text.slice(offset,list[i+1]?.index).split(/\n(?=#{1,5} )|(?<=∎|□)\s*\n/)[0].trim()
   const text=kind==='proof'?body:body.split(/\n\n(?=(?:We |The next |This |To see |In particular, we ))/)[0]
   return {offset,kind,number:m[2],text}
- }).filter(b=>b.text.length>8&&!/^(?:Theorem|Proposition|Corollary|Lemma|Claim)\s+[A-Z\d.]+\.?$/i.test(b.text))
+ }).filter(b=>b.text.length>8&&!/^(?:(?:Main\s+)?Theorem|Proposition|Corollary|Lemma|Claim)\s+[A-Z\d.]+\.?$/i.test(b.text))
 }
 function condition(text){
- const body=clean(text).replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1').replace(/^(?:Theorem|Proposition|Corollary|Lemma|Claim)\s+[\w.-]+(?: \([^\n]*?\))?[*.: ]*\s*/,'')
+ const body=clean(text).replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1').replace(/^(?:(?:Main\s+)?Theorem|Proposition|Corollary|Lemma|Claim)(?:\s+[\w.-]+)?(?: \([^\n]*?\))?[*.: ]*\s*/,'')
  const split=/^(?:Assume|Suppose|If |Let |Fix |Given |Under |For any )[\s\S]{3,1600}?(?=(?:,\s+|\.\s+)then\b)/i.exec(body)
  return split?[split[0],body.slice(split[0].length).replace(/^.\s+/,'')]:[]
 }
@@ -71,13 +103,29 @@ export function extract(p,annotations={}){
    add('problem','target',p.title,s.text,0,{status:p.maturity||'research-target'})
   }
   let previous
+  const monograph=p.id==='common-arithmetic-integers'
   for(const b of p.dependencies?.length&&!s.blocks?[]:blocks(s,p.id)){
     const {kind,number,text,offset}=b
     const exact=!!s.blocks
-    const name=first(text).replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1').replaceAll('**','')
-    const local=kind==='proof'?s.id+'-'+(number||key(name+text.slice(0,90))):number||key(name)
+    const rawName=first(text).replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1').replaceAll('**','')
+    const secondLine=clean(text).split('\n').slice(1).find(l=>l.trim()&&l.trim()!=='$$')?.trim()||''
+    const isBareProseHead=!number&&/^(?:Theorem|Proposition|Lemma|Corollary|Claim|Definition|Remark)(?: [^.\n]{0,40})?\.?$/i.test(rawName)
+    const name=isBareProseHead&&secondLine?(rawName.replace(/\.$/,'')+' · '+secondLine).slice(0,160):rawName
+    const local=kind==='proof'
+      ?s.id+'-'+(number||key(rawName+text.slice(0,90)))
+      :(number||b.stableLocal||(isBareProseHead?s.id+'-'+key(rawName+'\n'+text.slice(0,180)):key(name)))
     const r=add(kind,local,name,text,offset,{number,scope:b.scope||(exact?'manuscript-block':'passage-check-boundaries'),...(b.page?{page:b.page}:{})})
     if(b.anchor||loc.some(a=>a.id===b.id))r.url=s.url.split('#')[0]+'#'+(b.anchor||b.id)
+    // A wrapped bibliography reference can start a line with a theorem
+    // number. Preserve its public locator while excluding it from results.
+    if(!exact&&results.has(kind)&&/^(?:Theorem|Proposition|Lemma|Claim|Corollary) [\w.]+\]/.test(text)
+        &&/\[\d+,[^\]]{0,120}$/.test(s.text.slice(Math.max(0,offset-130),offset))){
+      if(annotations[r.id])throw Error('Review citation previously treated as a result '+r.id)
+      Object.assign(r,{kind:'passage',status:'context',scope:'external-citation',
+        title:'Citation of '+name.split(']')[0]+' in '+s.title})
+      previous=undefined
+      continue
+    }
     const annotation=annotations[r.id]
     if(annotation){
       r.annotation=annotation
@@ -95,9 +143,24 @@ export function extract(p,annotations={}){
       previous=r
     }
     if(kind==='proof'){
-      const refers=name.match(/^(?:Proof|Completion)\s+(?:of\s+)?(?:the (?:existence assertion|coefficient assertions|proof) of )?(Theorem|Proposition|Lemma|Corollary) ([A-Z0-9]+(?:\.\d+)*)/)
-      if(b.proofTarget)r.proofTarget=b.proofTarget
-      else if(refers)r.proofTarget=refers[1].toLowerCase()+':'+refers[2]
+      const refers=name.match(/^(?:Proof|Completion)\s+(?:of\s+)?(?:the (?:existence assertion|coefficient assertions|proof) of )?(Main\s+Theorem|Theorem|Proposition|Lemma|Corollary) ([A-Z0-9]+(?:\.\d+)*)/)
+      const passage=monograph&&unnumberedPassages[s.id.replace(/^appendix-a/,'')]?.[b.id?.replace(/^proof-/,'')]
+      if(passage){
+       const anchor=loc.find(a=>a.id==='sub-'+passage)
+       if(!anchor||anchor.offset>=offset||loc.findLast(a=>/^sub-\d+$/.test(a.id)&&a.offset<offset)!==anchor)throw Error('Recheck proof context '+r.id)
+       const local=s.id+'-sub-'+passage
+       if(!ids.has(p.id+':passage:'+local)){
+        const body=s.text.slice(anchor.offset,offset).trim()
+        add('passage',local,first(body.replace(/^#+\s+/,'')),body,anchor.offset,{
+         url:s.url+'#'+anchor.id,scope:'Unnumbered source passage introducing this argument. Page indicates the subsection or chapter opening.',
+        })
+       }
+       r.proofTarget='passage:'+local
+      }else if(b.proofTarget)r.proofTarget=b.proofTarget
+      else if(monograph&&previous&&[
+       'example:A2.1','theorem:A106.1','lemma:A177.3',
+      ].includes(previous.id.slice(p.id.length+1)))r.proofTarget=previous.id.slice(p.id.length+1)
+      else if(refers)r.proofTarget=refers[1].toLowerCase().replace(/^main\s+theorem$/,'theorem')+':'+refers[2]
       else if(previous&&/^Proof(?:[.*:\s]|$)/.test(name)&&!/^Proof of\b/.test(name))r.proofTarget=previous.id.slice(p.id.length+1)
       previous=undefined
       for(const [label,re] of methods){
@@ -105,17 +168,48 @@ export function extract(p,annotations={}){
        if(m)add('technique',local+'-'+key(label),label,text.slice(Math.max(0,m.index-150),m.index+220),offset,{parent:r.id,url:r.url,status:'proposed',origin:'method-mention'})
       }
     }
+    if(monograph&&kind==='example'&&number==='A2.1')previous=r
+  }
+  // These six arguments run across subsections. Index the opening as a
+  // proposed locator, never as an additional manuscript proof environment.
+  if(monograph&&stagedArguments[s.id]){
+    const [target,n,expected]=stagedArguments[s.id]
+    const anchor=loc.find(a=>a.id==='sub-'+n)
+    const heading=anchor&&s.text.slice(anchor.offset).replace(/^#+\s+/,'').split('\n')[0]
+    if(!heading?.includes(expected))throw Error('Recheck staged argument '+s.id)
+    add('proof','locator-'+s.id,'Argument for '+target.replace(':',' ')+' · '+heading,
+      heading,anchor.offset,{url:s.url+'#'+anchor.id,proofTarget:target,
+      origin:'editorial-argument-locator',status:'proposed',
+      scope:'Opening locator only. Follow the source chapter for the full argument. Page indicates the section or chapter opening.'})
   }
   for(const d of s.displays||[])add('equation',d.id,d.numbers?.length>1?'Equations '+d.numbers.join(', '):d.number?'Equation '+d.number:'Display in '+s.title,d.text,d.offset,{page:d.page,url:s.url+'#'+d.id,number:d.number,numbers:d.numbers,scope:'positional transcript, check typeset original'})
+  let printedIndex=0
   if(!s.displays)for(const m of s.text.matchAll(/\$\$([\s\S]*?)\$\$/g)){
     const a=loc.findLast(a=>a.offset<=m.index&&m.index-a.offset<8&&/^(eq[:.-]|equation)/.test(a.id))
     const id=a?.id||s.id+'-'+key(m[1].trim())
-    const label=s.text.slice(m.index+m[0].length).match(/^\s*\(([A-Z]?\d*(?:\.\d+)+|\d+)\)/)?.[1]
-    add('equation',id,label?'Equation '+label:'Display in '+s.title,m[1],m.index,{...(a?{url:s.url+'#'+a.id}:{}),number:label})
+    const tail=s.text.slice(m.index+m[0].length)
+    const numbers=arithmeticTex.has(p.id)?arithmeticNumbers(m[1],tail):null
+    const label=numbers?numbers[0]:tail.match(/^\s*\(([A-Z]?\d*(?:\.\d+)+|\d+)\)/)?.[1]
+    const multiple=numbers?.length>1
+    const equation=add('equation',id,multiple?'Equations '+numbers.join(', '):label?'Equation '+label:'Display in '+s.title,m[1],m.index,{...(a?{url:s.url+'#'+a.id}:{}),number:label,...(multiple?{numbers}:{})})
+    if(s.labelLocations&&numbers?.length){
+      // Local tags repeat. Join in chapter order and check the corresponding
+      // display even when the public URL uses a named alias.
+      const labels=s.labelLocations.slice(printedIndex,printedIndex+numbers.length)
+      const display=loc.findLast(x=>x.offset<=m.index&&/^display-\d+$/.test(x.id))
+      const page=labels[0]?.page
+      if(!Number.isInteger(page)||page<1||numbers.some((n,i)=>
+        labels[i]?.label!==n||labels[i].anchor!==display?.id||labels[i].page!==page))
+        throw Error('Recheck printed label '+equation.id+' '+JSON.stringify({numbers,labels,display}))
+      equation.page=page
+      equation.pageSource='printed-label'
+      printedIndex+=numbers.length
+    }
   }
+  if(s.labelLocations&&printedIndex!==s.labelLocations.length)throw Error('Unmatched printed labels '+s.url)
   // Anchor the unnumbered parts of the arithmetic comparison as well.
   // Read directly from the same transcript as the article and its offsets.
-  for(const [paper,chapter,key,title,start] of [
+  for(const [paper,chapter,key,title,start,anchorId,opts] of [
     ['sequence-fields','appendix-h','descent','H.1 · Sufficiency and the coarsest refinement',/^The universal property of a quotient set/m],
     ['sequence-fields','appendix-h','operations','H.1 · Joint observations and changes of preparation',/^Joint observations and changes of preparation/m],
     ['sequence-fields','appendix-h','spectrum','H.4 · Inversion on the circle',/^The single spectrum in Proposition/m],
@@ -125,11 +219,23 @@ export function extract(p,annotations={}){
     ['fixed-prime','section-13','joint','13 · Joint measurement',/^A joint measurement\./m],
     ['fixed-prime','section-13','scale','13 · A change of scale',/^A change of scale\./m],
     ['fixed-prime','section-13','endpoints','13 · Endpoint information',/^Endpoint information\./m],
+    ['common-integral-images','section-3','least-completed-selection','3 · Least completed selection and window approximation',/^Set \$E=\\prod_po_p/m,'sec-cat',{page:8,paragraphs:1}],
+    ['common-integral-images','section-11','boolean-inverse','11.2 · An order-only inverse and admission test',/^For arbitrary proposed records there is an admission test/m,'sec-boolean',{page:27}],
+    ['common-integral-images','section-11','algebra-reconstruction','11.2 · Finite commutative algebra reconstruction',/^As a separate application, let a named finite free commutative/m,'sec-boolean',{page:27,paragraphs:1}],
+    ['common-integral-images','section-16','qualitative-rigidity','16 · Qualitative rigidity on two-ring diagrams',/^On the two-ring diagrams of Section 12\.1,/m,'sub-1',{page:48,paragraphs:1}],
+    ['common-integral-images','section-19','relative-bmy','19 · Varying-base relative BMY extension',/For varying \$K\\subset F,/,'sub-5',{page:69,paragraphs:1}],
+    ['common-integral-images','section-21','marked-period-example','21 · Concrete genus-two marked-period example at 43 and 223',/^The genus-two example \$y\^2\+y=x\^5-3x\^3\+2x\$/m,'sec-scope',{page:74,paragraphs:3}],
+    ['common-integral-images','section-21','closed-leg-obstruction','21 · Remaining boundary and Eisenstein closed-leg obstruction',/^At good primes, the integral one-leg comparison of Theorem 21\.2/m,'sub-4',{page:88,paragraphs:1}],
+    ['common-integral-images','appendix-a','choice-relative-law','A · Choice-relative invariant algebraic law',/^The soft sum maximizes \$d\\Ent/m,'app-arrays',{page:91,paragraphs:1}],
   ]){
     if(p.id!==paper||s.id!==chapter)continue
     const m=start.exec(s.text)
     if(!m)continue
-    add('passage',key,title,s.text.slice(m.index).split('\n')[0],m.index,{scope:'Source paragraph'})
+    const explicitAnchor=anchorId?loc.find(a=>a.id===anchorId):null
+    const body=opts?.paragraphs
+      ? s.text.slice(m.index).split('\n\n').slice(0,opts.paragraphs).join('\n\n')
+      : s.text.slice(m.index).split('\n')[0]
+    add('passage',key,title,body,m.index,{scope:'Source paragraph',...(explicitAnchor?{url:s.url.split('#')[0]+'#'+explicitAnchor.id,...((explicitAnchor.page||opts?.page)?{page:opts?.page||explicitAnchor.page}:{})}:{})})
   }
   // Four sequence-field arguments open without a "Proof" label. Provide a
   // pointer to the complete argument in the edition, not a guessed block.
@@ -171,8 +277,25 @@ export function extract(p,annotations={}){
   for(const s of p.sections)records.push({id:p.id+':passage:'+s.id,kind:'passage',paper:p.id,version,domain:p.domain,title:s.title,section:s.id,url:s.url,offset:0,publicationStatus:p.status,origin:p.extraction||'web-edition',review:'unreviewed',status:'context',text:s.text,structures:classify(s.text)})
  }
  records.push(...problemRecords(records,p))
+ // Independently located, unnumbered passages (Hexagon v1 includes the cover).
+ if(p.id==='common-integral-images'&&p.sha256){
+  if(p.sha256!=='f91d0d8ad95ff5de533460c29f2e69f7fc492fce4402bcc58557836be1e3263f')
+    throw Error('Review the Marks display and stabilized core question in the new PDF')
+  for(const r of records){
+   if(r.id==='common-integral-images:equation:section-21-c74dfb7ee343fa7b'){
+    r.page=87
+    r.pageSource='physical PDF comparison'
+   }
+   if(['problem','ingredient'].includes(r.kind)&&r.id.endsWith(':stabilized-core-ternary')){
+    if(!r.url.endsWith('/appendix-f#sub-3'))throw Error('Recheck the stabilized core question')
+    r.page=111
+    r.pageSource='physical PDF comparison'
+   }
+  }
+ }
  // Standalone excerpts must also distinguish the original construction
  // from the author's reconstruction, even without the catalogue entry.
+ for(const row of records)if(row.logic&&p.workId)row.workId=p.workId
  if(p.credit)for(const row of records)row.credit=p.credit
  return records
 }
@@ -186,13 +309,15 @@ export function links(records){
    }
    if(r.parent)edge('extracted-from',r.parent,'The source passage and derived annotation share a locator. Check the complete statement before using the annotation.','provenance')
    if(r.proofTarget)edge('proof-of',r.paper+':'+r.proofTarget,'Proof heading or local statement order. Check the scope against the linked statement.')
-   if(!['proof','theorem','lemma','proposition','corollary'].includes(r.kind))continue
+   if(r.scope!=='external-citation'&&!['proof','theorem','lemma','proposition','corollary'].includes(r.kind))continue
    const seen=new Set()
-   for(const m of r.text.matchAll(/\b(Theorem|Lemma|Proposition|Definition|Corollary)\s+((?:[A-Z]\.?)?\d+(?:\.\d+)*)\b/g)){
+   for(const m of r.text.matchAll(/\b(?:(Main\s+Theorem)\s+([A-H])|(Theorem|Lemma|Proposition|Definition|Corollary)\s+((?:[A-Z]\.?)?\d+(?:\.\d+)*))\b/g)){
     // A bracketed citation to another paper can use a number that also
     // exists here. Never turn [13, Theorem 4.12] into a local proof edge.
     if(/\[\d+,[^\]\n]*$/.test(r.text.slice(0,m.index)))continue
-    const target=r.paper+':'+m[1].toLowerCase()+':'+m[2]
+    const refKind=m[1]?'theorem':m[3].toLowerCase()
+    const refNum=m[2]||m[4]
+    const target=r.paper+':'+refKind+':'+refNum
     if(seen.has(target)||m.index<10||target===r.paper+':'+r.proofTarget)continue
     seen.add(target)
     edge('references',target,'Possible internal citation. Check whether the numbering belongs to another publication. '+r.text.slice(Math.max(0,m.index-50),m.index+80))

@@ -72,7 +72,11 @@ export interface LoadedPaper {
   conceptDoi?: string;
   editionDomain?: string;
   texUrl?: string;
+  reproducibilityZipUrl?: string;
   markdownUrl?: string;
+  publisher?: { name: string; url?: string };
+  recordLabel?: string;
+  identifier?: string;
   researchProgramme?: 'quantum-measurement' | 'consciousness' | 'source-readout';
   /** Problem slugs this paper supports. */
   supports: string[];
@@ -182,15 +186,36 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
   const cache = await loadZenodoCache();
   let cacheChanged = false;
 
+  const catalogEditions = editions as Array<{
+    id: string;
+    title: string;
+    author: string;
+    domain: string;
+    doi?: string | null;
+    conceptDoi?: string | null;
+    identifier?: string | null;
+    publisher?: { name: string; url?: string };
+    recordUrl: string;
+    date: string;
+    version?: string | null;
+    pages: number;
+    pdf: string;
+    tex?: string | null;
+    reproducibilityZip?: string | null;
+    supplement?: string | null;
+  }>;
+
   const loaded: LoadedPaper[] = [];
   for (const raw of items) {
     const rawId: string = raw.id || '';
     let slug: string = raw.slug || rawId.replace(/^paper:/, '').replace(/:/g, '-');
-    const edition = rawId.startsWith('paper:edition:') ? editions.find(p => p.id === slug) : undefined;
+    const edition = rawId.startsWith('paper:edition:') ? catalogEditions.find(p => p.id === slug) : undefined;
+    const expectedRecordUrl = raw.recordUrl ?? (raw.zenodo != null ? 'https://zenodo.org/records/' + raw.zenodo : undefined);
     if (rawId.startsWith('paper:edition:') && (!edition || rawId !== 'paper:edition:' + slug ||
-      edition.doi !== raw.doi || edition.title !== raw.title || edition.date !== raw.date ||
-      edition.pdf !== raw.pdfUrl || edition.tex !== (raw.texUrl ?? null) ||
-      raw.webUrl !== '/research/' + slug || edition.recordUrl !== 'https://zenodo.org/records/' + raw.zenodo ||
+      (edition.doi ?? null) !== (raw.doi ?? null) || edition.title !== raw.title || edition.date !== raw.date ||
+      edition.pdf !== raw.pdfUrl || (edition.tex ?? null) !== (raw.texUrl ?? null) ||
+      (edition.reproducibilityZip ?? null) !== (raw.reproducibilityZipUrl ?? null) ||
+      raw.webUrl !== '/research/' + slug || edition.recordUrl !== expectedRecordUrl ||
       (edition.version ? 'Version ' + edition.version : undefined) !== raw.version)) {
       throw new Error('Reconcile papers.yaml with research-editions/catalog.json for ' + rawId);
     }
@@ -210,14 +235,23 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
     const knownDoi = rh?.doi ?? (readingEdition?.zenodoUrl ? readingEdition.doi : undefined);
     const zenodoId: string | undefined = knownDoi?.split('.').at(-1) ?? quantumResearch?.doi.split('.').at(-1) ?? research?.doi.split('.').at(-1) ?? quantum?.doi.split('.').at(-1) ?? (raw.zenodo != null ? String(raw.zenodo) : undefined);
 
-    // Zenodo metadata: cache first, network as fallback (never fatal).
+    // Publication metadata: editions first (including non-Zenodo/Hexagon), cache/network fallback for legacy Zenodo records.
     let metadata: ZenodoMetadata | null = null;
-    if (edition && zenodoId) {
+    if (edition) {
+      const texFilename = edition.tex
+        ? (edition.tex.endsWith('.zip') ? path.basename(edition.tex) : slug + '.tex')
+        : null;
       metadata = {
-        id: zenodoId, title: edition.title, doi: edition.doi, url: edition.recordUrl,
-        creators: [edition.author], published: edition.date, files: [
+        id: zenodoId ?? edition.identifier ?? edition.id,
+        title: edition.title,
+        ...(edition.doi ? { doi: edition.doi } : {}),
+        url: edition.recordUrl,
+        creators: [edition.author],
+        published: edition.date,
+        files: [
           { filename: slug + '.pdf', url: edition.pdf },
-          ...(edition.tex ? [{ filename: slug + '.tex', url: edition.tex }] : []),
+          ...(edition.tex && texFilename ? [{ filename: texFilename, url: edition.tex }] : []),
+          ...(edition.reproducibilityZip ? [{ filename: path.basename(edition.reproducibilityZip), url: edition.reproducibilityZip }] : []),
           ...(edition.supplement ? [{ filename: 'Public supplement', url: edition.supplement }] : []),
         ],
       };
@@ -288,13 +322,18 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
       }
     }
 
-    const doi: string | undefined = rh?.doi ?? readingEdition?.doi ?? integrated?.doi ?? research?.doi ?? publication?.doi ?? raw.doi ?? metadata?.doi ?? undefined;
+    const doi: string | undefined = (rh?.doi ?? readingEdition?.doi ?? integrated?.doi ?? research?.doi ?? publication?.doi ?? raw.doi ?? metadata?.doi) || undefined;
     const title: string | undefined = (readingEdition ? readingEdition.citationTitle ?? readingEdition.title : undefined) ?? integrated?.title ?? research?.title ?? publication?.title ?? raw.title ?? metadata?.title ?? undefined;
     const category: PaperCategory =
       raw.category === 'canonical' || raw.category === 'branch' || raw.category === 'independent' || raw.category === 'superseded'
         ? raw.category
         : 'historical';
 
+    const editionPublisher = edition
+      ? (edition.publisher ?? (edition.recordUrl?.includes('hexagon') ? { name: 'Hexagon', url: 'https://hexagonmath.org' } : { name: 'Zenodo', url: 'https://zenodo.org' }))
+      : undefined;
+    const recordLabel = editionPublisher?.name ?? (zenodoId ? 'Zenodo' : undefined);
+    const identifier = edition?.identifier ?? doi ?? undefined;
     const sourceReadout = sourcePapers().find(p=>p.slug===slug);
     loaded.push({
       slug,
@@ -314,9 +353,13 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
       supplementPdfUrl: raw.supplementPdfUrl,
       supplementUrl: edition?.supplement ?? undefined,
       editionDomain: edition?.domain,
-      conceptDoi: edition?.conceptDoi,
+      conceptDoi: edition?.conceptDoi ?? raw.conceptDoi ?? undefined,
       texUrl: sourceReadout?.texUrl ?? research?.texUrl ?? publication?.texUrl ?? raw.texUrl,
+      reproducibilityZipUrl: edition?.reproducibilityZip ?? raw.reproducibilityZipUrl ?? undefined,
       markdownUrl: rh?.markdownUrl ?? readingEdition?.markdownUrl ?? sourceReadout?.markdownUrl ?? integrated?.markdownUrl ?? research?.markdownUrl ?? publication?.markdownUrl ?? raw.markdownUrl,
+      publisher: editionPublisher,
+      recordLabel,
+      identifier,
       researchProgramme: slug===ads4Edition.id || slug==='yang-mills'||sourceReadout || integrated?.programme === 'source-readout' ? 'source-readout' : quantum || quantumResearch ? 'quantum-measurement' : consciousness || research || developmental || agential || reflective || relational || continuity || integrated ? 'consciousness' : undefined,
       zenodoId,
       doi,
@@ -330,7 +373,7 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
       hasNotes: hasManual('papers', slug),
       displayTitle: title ?? raw.role ?? slug,
       doiUrl: doi ? `https://doi.org/${doi}` : null,
-      zenodoUrl: metadata?.url ?? (zenodoId ? `https://zenodo.org/records/${zenodoId}` : null),
+      zenodoUrl: metadata?.url ?? raw.recordUrl ?? (zenodoId ? `https://zenodo.org/records/${zenodoId}` : null),
     });
   }
 

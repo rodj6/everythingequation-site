@@ -529,3 +529,71 @@ test('many different immutable pages need only the shared headers, static error 
     assert.equal(await verifyBuiltSecurityHeaders(root), 35);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
+
+test('reviewed dynamic HTML Route Handler excludes only its exact path from global fallback CSP while preserving non-CSP headers', async () => {
+  const root = await adapterFixture();
+  try {
+    await writeJsonAt(root, '.next/server/app-paths-manifest.json', {
+      '/research/common-arithmetic-integers/[chapter]/route': 'app/research/common-arithmetic-integers/[chapter]/route.js',
+    });
+    const report = await installSecurityHeaders(root);
+    assert.equal(report.documentCount, 3);
+    const manifest = await jsonAt(root, '.next/routes-manifest.json');
+    const nonCspBaseline = manifest.headers.find(rule => rule.source === '/:path*' && rule.headers.some(h => h.key === 'X-Frame-Options'));
+    const cspBaseline = manifest.headers.find(rule => !rule.headers.some(h => h.key === HEADER_MARKER) && rule.headers.some(h => h.key === 'Content-Security-Policy'));
+    assert.ok(nonCspBaseline && !nonCspBaseline.headers.some(h => h.key.toLowerCase() === 'content-security-policy'));
+    assert.ok(cspBaseline && cspBaseline.source.includes('research/common-arithmetic-integers'));
+    const cspRe = new RegExp(cspBaseline.regex);
+    assert.equal(cspRe.test('/'), true);
+    assert.equal(cspRe.test('/research/common-arithmetic-integers'), true);
+    assert.equal(cspRe.test('/research/common-arithmetic-integers/section-3'), false);
+    assert.equal(cspRe.test('/research/common-arithmetic-integers/section-3/extra'), true);
+
+    const config = await jsonAt(root, '.next/output/config.json');
+    assert.equal(config.routes[0].src, '^/.*$');
+    assert.equal(config.routes[0].headers['X-Frame-Options'], 'DENY');
+    assert.equal(config.routes[0].headers['Content-Security-Policy'], undefined);
+    // The adapter uses per-response hashes for prerenders and the handler.
+    // Its 404 policy applies only in the error phase.
+    assert.equal(adapterPolicy(config, '/research/common-arithmetic-integers/section-3'), undefined);
+    assert.equal(adapterPolicy(config, '/observatory/Observatory_Tour.mp4'), contentSecurityPolicy());
+    assert.equal(adapterPolicy(config, '/unknown-route', true), contentSecurityPolicy(inlineScriptHashes(adapterHtml.missing)));
+
+    // Idempotent on second install and passes verification.
+    const beforeManifest = await fs.readFile(path.join(root, '.next/routes-manifest.json'), 'utf8');
+    const beforeConfig = await fs.readFile(path.join(root, '.next/output/config.json'), 'utf8');
+    await installSecurityHeaders(root);
+    assert.equal(await fs.readFile(path.join(root, '.next/routes-manifest.json'), 'utf8'), beforeManifest);
+    assert.equal(await fs.readFile(path.join(root, '.next/output/config.json'), 'utf8'), beforeConfig);
+    assert.equal(await verifyBuiltSecurityHeaders(root), 3);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('Paper V retains per-page hashes and uses the error fallback at the local rule limit', async () => {
+  const root = await fixture();
+  try {
+    const key = '/research/common-arithmetic-integers/[chapter]/route';
+    await writeJsonAt(root, '.next/server/app-paths-manifest.json', { [key]: 'app' + key + '.js' });
+    const manifest = await jsonAt(root, '.next/routes-manifest.json');
+    // Two baseline rules and two non-error pages leave this many other rules.
+    for (let i = 0; i < CSP_ROUTE_RULE_BUDGET - 4; i++) {
+      manifest.headers.push({ source: '/assets/' + i, headers: [{ key: 'Cache-Control', value: 'no-cache' }] });
+    }
+    await writeJsonAt(root, '.next/routes-manifest.json', manifest);
+    const report = await installSecurityHeaders(root);
+    assert.equal(report.headerRuleCount, CSP_ROUTE_RULE_BUDGET);
+    assert.equal(await verifyBuiltSecurityHeaders(root), 3);
+    const built = await jsonAt(root, '.next/routes-manifest.json');
+    const policyAt = url => built.headers.filter(rule => rule.regex && new RegExp(rule.regex).test(url))
+      .flatMap(rule => rule.headers.filter(h => h.key === 'Content-Security-Policy')).at(-1)?.value;
+    for (const [url, file] of [['/', 'index'], ['/notes/a.b', 'notes/a.b'], ['/_not-found', '_not-found']]) {
+      const html = await fs.readFile(path.join(root, '.next/server/app', file + '.html'), 'utf8');
+      assert.equal(policyAt(url), contentSecurityPolicy(inlineScriptHashes(html)));
+    }
+    assert.equal(policyAt('/unknown'), policyAt('/_not-found'));
+    assert.equal(policyAt('/research/common-arithmetic-integers/section-3'), undefined);
+    await fs.writeFile(path.join(root, '.next/server/app/notes/extra.html'), '<script>another()</script>');
+    await assert.rejects(installSecurityHeaders(root), /header-route budget/);
+    assert.deepEqual(await jsonAt(root, '.next/routes-manifest.json'), built);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});

@@ -1,0 +1,455 @@
+{
+  "origin": "http://127.0.0.1:3218",
+  "version": "159.0.8154.110",
+  "tests": [
+    {
+      "slug": "divisors",
+      "initial": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 4,
+        "labels": "210 = 2 × 3 × 5 × 7 · 16 of 16 divisors lit",
+        "description": "01   /   DIVISIBILITY\nThe shape of 210\n\nStart at 1. Each coloured thread multiplies by one prime. Follow every possible route to the same number.",
+        "stats": "2 × 3 × 5 × 7\nDivisors\n16\nCommon factor of A and B\n6\n\nThe layer Ω counts prime factors with repetition.",
+        "modes": {
+          "a": 210,
+          "op": 0,
+          "metric": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"metric\"][data-val=\"1\"]",
+        "[data-key=\"metric\"][data-val=\"0\"]",
+        "[data-key=\"op\"][data-val=\"5\"]",
+        "[data-key=\"op\"][data-val=\"4\"]",
+        "[data-key=\"op\"][data-val=\"3\"]",
+        "[data-key=\"op\"][data-val=\"2\"]",
+        "[data-key=\"op\"][data-val=\"1\"]",
+        "[data-key=\"op\"][data-val=\"0\"]",
+        "[data-key=\"a\"][data-val=\"210\"]",
+        "[data-key=\"a\"][data-val=\"30\"]",
+        "[data-key=\"a\"][data-val=\"12\"]",
+        "[data-key=\"a\"][data-val=\"7\"]",
+        "[data-key=\"a\"][data-val=\"5\"]",
+        "[data-key=\"a\"][data-val=\"3\"]",
+        "[data-key=\"a\"][data-val=\"2\"]",
+        "[data-key=\"a\"][data-val=\"1\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 0,
+      "transitions": 84,
+      "errors": [],
+      "preset": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 4,
+        "labels": "60 = 2² × 3 × 5 · 12 of 12 divisors lit",
+        "description": "01   /   DIVISIBILITY\nThe shape of 60\n\nStart at 1. Each coloured thread multiplies by one prime. Follow every possible route to the same number.",
+        "stats": "2² × 3 × 5\nDivisors\n12\nCommon factor of A and B\n6\n\nA and B both divide this least common multiple. The layer Ω counts prime factors with repetition.",
+        "modes": {
+          "a": 12,
+          "op": 5,
+          "metric": 0
+        }
+      },
+      "inspector": "1 / 16 21 = 3 × 7\nInspect 21 as A"
+    },
+    {
+      "slug": "residues",
+      "initial": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "step": 5,
+        "labels": "At depth 5 the residues are 13 and 29",
+        "description": "02   /   PRIME RESOLUTION\nWhen numbers separate\n\nTwo numbers travel together until a finer measurement distinguishes them. Each step adds one more base-p digit.",
+        "stats": "A ≢ B (mod 2⁵)\nA, B residues\n13 , 29\nFirst separation\ndepth 5\nClipped lengths\n0 , 0\n\nEach length counts missing residue layers for multiplication by that number.",
+        "modes": {
+          "res": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"res\"][data-val=\"3\"]",
+        "[data-key=\"res\"][data-val=\"2\"]",
+        "[data-key=\"block\"][data-val=\"2\"]",
+        "[data-key=\"block\"][data-val=\"1\"]",
+        "[data-key=\"block\"][data-val=\"0\"]",
+        "[data-key=\"res\"][data-val=\"1\"]",
+        "[data-key=\"alt\"][data-val=\"1\"]",
+        "[data-key=\"alt\"][data-val=\"0\"]",
+        "[data-key=\"h\"][data-val=\"2\"]",
+        "[data-key=\"h\"][data-val=\"1\"]",
+        "[data-key=\"res\"][data-val=\"0\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 53,
+      "transitions": 151,
+      "errors": [],
+      "preset": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "step": 4,
+        "labels": "At depth 4 the residues are 13 and 13",
+        "description": "02   /   PRIME RESOLUTION\nWhen numbers separate\n\nTwo numbers travel together until a finer measurement distinguishes them. Each step adds one more base-p digit.",
+        "stats": "A ≡ B (mod 2⁴)\nA, B residues\n13 , 13\nFirst separation\ndepth 5\nClipped lengths\n0 , 0\n\nEach length counts missing residue layers for multiplication by that number.",
+        "modes": {
+          "res": 0
+        }
+      },
+      "inspector": "1 / 7 Depth 0 · residue 0"
+    },
+    {
+      "slug": "image",
+      "initial": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 0,
+        "labels": "Index 12 · overlap 1 / 3",
+        "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+        "stats": "Two grids mod 12\nIndex per grid\n12\nOriginal index A\n12\nOverlap per full period\n1 / 3\n\nAt the original modulus A = 12, the ordered line triples agree locally. No single global sign works.",
+        "modes": {
+          "visible": 2,
+          "stripe": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"stripe\"][data-val=\"3\"]",
+        "[data-key=\"stripe\"][data-val=\"2\"]",
+        "[data-key=\"stripe\"][data-val=\"1\"]",
+        "[data-key=\"stripe\"][data-val=\"0\"]",
+        "[data-key=\"visible\"][data-val=\"2\"]",
+        "[data-key=\"visible\"][data-val=\"1\"]",
+        "[data-key=\"visible\"][data-val=\"0\"]"
+      ],
+      "ranges": {
+        "k": [
+          "1",
+          "10",
+          "1"
+        ]
+      },
+      "speed": true,
+      "primes": 11,
+      "transitions": 60,
+      "errors": [],
+      "preset": {
+        "a": 12,
+        "b": 5,
+        "p": 2,
+        "step": 1,
+        "labels": "Index 4 · overlap 1 / 1",
+        "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+        "stats": "Two grids mod 4\nIndex per grid\n4\nOriginal index A\n12\nOverlap per full period\n1 / 1\n\nAt the original modulus A = 12, the ordered line triples agree locally. No single global sign works.",
+        "modes": {
+          "visible": 2,
+          "stripe": 1
+        }
+      },
+      "inspector": "1 / 709 (0, -15) mod 12\nx + y ≡ 9\nx + By ≡ 9"
+    },
+    {
+      "slug": "scale",
+      "initial": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 4,
+        "labels": "j = 4 · log real size -3.6652 · finite sum 3.6652",
+        "description": "04   /   THE REAL PLACE\nTwo ways to be small\n\nWatch one rational number at every place where its size differs from 1. A denominator and a real magnitude tell different stories.",
+        "stats": "xⱼ = (2 / 5)⁴\nlog denominator / j\n1.6094\nlog real size / j\n-0.9163\nRing A · limit cost = 0\nno\nRing O · limit rate ≤ 0\nyes\n\nEvery other finite place contributes exactly zero. Here both limits follow from the sequence formula.",
+        "modes": {
+          "scale": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"scale\"][data-val=\"1\"]",
+        "[data-key=\"scale\"][data-val=\"0\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 0,
+      "transitions": 38,
+      "errors": [],
+      "preset": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 4,
+        "labels": "j = 4 · log real size -0.9163 · finite sum 0.9163",
+        "description": "04   /   THE REAL PLACE\nTwo ways to be small\n\nWatch one rational number at every place where its size differs from 1. A denominator and a real magnitude tell different stories.",
+        "stats": "xⱼ = (2 / 5)\nlog denominator / j\n0.4024\nlog real size / j\n-0.2291\nRing A · limit cost = 0\nyes\nRing O · limit rate ≤ 0\nyes\n\nEvery other finite place contributes exactly zero. Here both limits follow from the sequence formula.",
+        "modes": {
+          "scale": 1
+        }
+      },
+      "inspector": "1 / 3 Place 2\nlog |xⱼ| = -2.772589"
+    },
+    {
+      "slug": "flags",
+      "initial": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "step": 8,
+        "labels": "s = 0 · t = 0 · intersection mass 0.25000",
+        "description": "05   /   MEASURED SUBSPACES\nDimension as probability\n\nSlide two thresholds across independent binary flags. The probability above both cuts measures the dimension of their intersection.",
+        "stats": "μ(U ∩ V) ≈ 0.2500\nFirst cut μ(U)\n0.5000\nSecond cut μ(V)\n0.5000\nJoin μ(U + V)\n0.7500\nDefect on U ∩ V\n0.2500\n\nThe last row tests multiplication by A = 210 at p = 2, depth 4. Each missing layer weighs μ(U ∩ V).",
+        "modes": {
+          "flag": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"flag\"][data-val=\"1\"]",
+        "[data-key=\"flag\"][data-val=\"0\"]"
+      ],
+      "ranges": {
+        "u": [
+          "-2",
+          "2",
+          "0.25"
+        ],
+        "v": [
+          "-2",
+          "2",
+          "0.25"
+        ],
+        "k": [
+          "0",
+          "12",
+          "1"
+        ]
+      },
+      "speed": true,
+      "primes": 22,
+      "transitions": 155,
+      "errors": [],
+      "preset": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 0,
+        "labels": "Three branches · each has length D / 2",
+        "description": "05   /   MEASURED SUBSPACES\nA triangle that branches\n\nObserve two bits separately, then their parity. Three equally distant flags have one shared midpoint in the flag metric.",
+        "stats": "D = √(2 log 2)\nDistance to M\n0.5887\nEuclidean prediction\n1.0197\n\nRead the branch lengths as path distances. No Euclidean triangle preserves these four points.",
+        "modes": {
+          "flag": 1
+        }
+      }
+    },
+    {
+      "slug": "rotation",
+      "initial": {
+        "a": 12,
+        "b": 12,
+        "p": 3,
+        "step": 9,
+        "labels": "Depth 9 · image length 8 · denominator 3⁹",
+        "description": "06   /   PRIME RETURNS\nA turn measures depth\n\nA rational rotation in five dimensions keeps the real length fixed. Its denominators grow at every turn. The graph of multiplication by A reads this growth.",
+        "stats": "N = 9 − 1 = 8\nFull denominator\n3⁹\nGraph gain N log p\n8.7889\nDefect · missing layers\n1\n\nThe orbit depends on p. The gap between the dotted line and the image length depends on A. Open the guide for the exact vector.",
+        "modes": {
+          "rot": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"rot\"][data-val=\"1\"]",
+        "[data-key=\"rot\"][data-val=\"0\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 22,
+      "transitions": 52,
+      "errors": [],
+      "preset": {
+        "a": 2,
+        "b": 168,
+        "p": null,
+        "step": 1,
+        "labels": "Denominators 2 and 168",
+        "description": "06   /   PRIME RETURNS\nOne angle, two heights\n\nCompare two simultaneous returns. Can the visible angle to the starting point tell you the denominator of the full vector?",
+        "stats": "m = 2 and 168\nAngle A\n1.04720 rad\nAngle B\n1.04720 rad\n\nHere A and B label the return moduli. The scalar map is the identity.",
+        "modes": {
+          "rot": 1
+        }
+      },
+      "inspector": "1 / 23 step 0 · denominator 3⁰"
+    },
+    {
+      "slug": "motion",
+      "initial": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 3,
+        "labels": "Index 30 · active primes 2, 3, 5",
+        "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+        "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n30\nFull index\n30\nActive primes\n3 / 3\n\nLog velocities are tangent vectors. Play adds primes to the lattice, one direction at a time.",
+        "modes": {
+          "vel": 0,
+          "dual": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"dual\"][data-val=\"1\"]",
+        "[data-key=\"dual\"][data-val=\"0\"]",
+        "[data-key=\"vel\"][data-val=\"2\"]",
+        "[data-key=\"vel\"][data-val=\"1\"]",
+        "[data-key=\"vel\"][data-val=\"0\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 0,
+      "transitions": 28,
+      "errors": [],
+      "preset": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 2,
+        "labels": "Index 3 · active primes 3",
+        "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+        "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n3\nFull index\n3\nActive primes\n1 / 2\n\nCompare the dual with Image → Slope B → Motion. Both impose the same test when all places are included.",
+        "modes": {
+          "vel": 1,
+          "dual": 1
+        }
+      },
+      "inspector": "1 / 30 (0 / 30, 0 / 30)"
+    },
+    {
+      "slug": "marks",
+      "initial": {
+        "a": 31,
+        "b": 12,
+        "p": null,
+        "step": 51,
+        "labels": "Orders 29 and 51 · addition 51",
+        "description": "08   /   GENUS-TWO JACOBIANS\nThe hidden mark\n\nEach bead is an actual reduced divisor class. Repeatedly add the difference between two marks. Count the steps until it returns to zero.",
+        "stats": "Δ = log(N / gcd(N, A−B))\nDifference A − B\n19\nGain at 3\n3.3673\nGain at 5\n3.9318\n\nZero gain means the reduced marks agree. Equal nonzero gains need not identify the same class.",
+        "modes": {
+          "curve": 0,
+          "read": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"read\"][data-val=\"1\"]",
+        "[data-key=\"read\"][data-val=\"0\"]",
+        "[data-key=\"curve\"][data-val=\"1\"]",
+        "[data-key=\"curve\"][data-val=\"0\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 0,
+      "transitions": 227,
+      "errors": [],
+      "preset": {
+        "a": 1478,
+        "b": 1,
+        "p": null,
+        "step": 1,
+        "labels": "896 candidates after 1 probes",
+        "description": "08   /   GENUS-TWO JACOBIANS\nHow many probes?\n\nFix a hidden mark A. Each reference excludes classes with a different pair of orders. Count what remains after every query.",
+        "stats": "896 of 1479 left\nDistinct signatures\n8\nUniversal threshold\n28\nTarget A mod 1479\n1478\n\nFixed references 0 through 0. B is unused. Recovery concerns the residue class only.",
+        "modes": {
+          "curve": 0,
+          "read": 1
+        }
+      },
+      "inspector": "1 / 80 [0]P on C0 mod 3\nu = [1]\nv = [0] · low first"
+    },
+    {
+      "slug": "signs",
+      "initial": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 3,
+        "labels": "3 of 3 edge pairs · Euclidean · test 0.010673",
+        "description": "09   /   GLOBAL SIGNS\nA nearly flat tetrahedron\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+        "stats": "log² 3 + log² 5 − log² 7\nValue\n0.0106730\nEuclidean realization\nyes\n\nDrag to see how little thickness remains. Replacing 7 by 11 changes the sign of the displayed expression.",
+        "modes": {
+          "modulus": 210
+        }
+      },
+      "buttons": [
+        "[data-key=\"modulus\"][data-val=\"330\"]",
+        "[data-key=\"modulus\"][data-val=\"210\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 0,
+      "transitions": 14,
+      "errors": [],
+      "preset": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 3,
+        "labels": "3 of 3 edge pairs · no Euclidean realisation · test -1.952662",
+        "description": "09   /   GLOBAL SIGNS\nWhere space fails\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+        "stats": "log² 3 + log² 5 − log² 11\nValue\n-1.9526624\nEuclidean realization\nimpossible\n\nAny realization would give a negative squared length. Read the labels on this diagram. The drawing cannot preserve all six distances.",
+        "modes": {
+          "modulus": 330
+        }
+      },
+      "inspector": "1 / 28 1 ↔ 41 · ln 5 = 1.609438"
+    },
+    {
+      "slug": "tensors",
+      "initial": {
+        "a": 1,
+        "b": 1,
+        "p": null,
+        "step": 2,
+        "labels": "60° · gap 0.170238 · eight triples per side",
+        "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+        "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+        "modes": {
+          "cut": 0
+        }
+      },
+      "buttons": [
+        "[data-key=\"cut\"][data-val=\"3\"]",
+        "[data-key=\"cut\"][data-val=\"2\"]",
+        "[data-key=\"cut\"][data-val=\"1\"]",
+        "[data-key=\"cut\"][data-val=\"0\"]"
+      ],
+      "ranges": {},
+      "speed": true,
+      "primes": 0,
+      "transitions": 49,
+      "errors": [],
+      "preset": {
+        "a": 1,
+        "b": 1,
+        "p": null,
+        "step": 2,
+        "labels": "60° · gap 0.170238 · matched cut 1",
+        "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+        "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+        "modes": {
+          "cut": 1
+        }
+      },
+      "inspector": "1 / 16 Left · nonzero entry (1, 1, 1)",
+      "tensorReadings": [
+        "1 / 8 Left · nonzero entry (1, 1, 1)",
+        "1 / 8 Right · nonzero entry (1, 1, 1)",
+        "1 / 8 Left · sorted cut 1 · row 1, column 1 = 1",
+        "1 / 8 Right · sorted cut 1 · row 1, column 1 = 1",
+        "1 / 8 Left · sorted cut 2 · row 1, column 1 = 1",
+        "1 / 8 Right · sorted cut 2 · row 1, column 1 = 1",
+        "1 / 8 Left · sorted cut 3 · row 1, column 1 = 1",
+        "1 / 8 Right · sorted cut 3 · row 1, column 1 = 1"
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "passed": true
+}

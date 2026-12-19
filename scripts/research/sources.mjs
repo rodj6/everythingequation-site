@@ -318,7 +318,7 @@ function attachDeposit(asset,registered,deposits){
 }
 
 export function sources(){
-  const papers=yaml.load(read('content/papers.yaml')).papers.filter(p=>!p.id.startsWith('paper:edition:'));
+  const papers=yaml.load(read('content/papers.yaml')).papers.filter(p=>!p.id.startsWith('paper:edition:')&&!p.stagedArchiveOnly);
   const eligible=papers.filter(p=>p.visibility==='public');
   const registered=new Map(eligible.map(p=>[registrySlug(p),p]));
   const problems=yaml.load(read('content/problems.yaml')).problems.filter(p=>p.status==='public');

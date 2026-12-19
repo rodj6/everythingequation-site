@@ -13,6 +13,8 @@ import { rhMuseum } from '@/config/rh-museum';
 import { exhibits as museumExhibits } from '@/lib/rh-museum/exhibits';
 import museumChapters from '@/generated/rh-museum/manuscript.json';
 import {researchEditions} from '@/lib/research-editions';
+import {paperVArchiveBanner, paperVCoverage} from '@/lib/arithmetic-publications';
+import { instruments, observatoryPath } from '@/lib/observatory';
 import { ads4Edition, newReadingEditions, readingChapterUrl } from '@/config/new-reading-editions';
 /**
  * MACHINE-READABLE ENDPOINT GENERATORS
@@ -86,7 +88,8 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
   const articles = listArticles();
 
   const urls: Array<{ loc: string; lastmod?: string; priority: string }> = [
-    ...researchEditions.flatMap(p=>[p.route,...p.chapters.map(c=>p.route+'/'+c.slug)].map(loc=>({loc,lastmod:p.date,priority:'0.8'}))),
+    ...instruments.map(item => ({ loc: item.href, priority: '0.8' })),
+    ...researchEditions.flatMap(p=>[p.route,...p.chapters.filter(c=>c.compiled!==false).map(c=>p.route+'/'+c.slug)].map(loc=>({loc,lastmod:p.date,priority:'0.8'}))),
     ...newReadingEditions.flatMap(edition => {
       const lastmod = edition.publicationDate ?? edition.date;
       return [
@@ -315,7 +318,13 @@ export async function generateLlmsTxt(): Promise<string> {
     site.description,
     '',
     '## Mathematical discovery',
-    '- [The Arithmetic Behind the Shadows]('+baseUrl+'/arithmetic) · Three preprints. Distinguish the independent two-ring geometry, reconstruction of the Alpöge–Anonymous–Claude system and fixed-prime extensions. See /arithmetic#publications for attribution.',
+    '- [Research questions and evidence]('+baseUrl+'/research-data/trails.json) · Choose a question and follow its path for sources, conditions, limitations and next tests. These are proposed readings. Confirm the mathematics in the original edition.',
+    '- [Illustrated passages]('+baseUrl+'/research-data/illustrations.json) · Reproduce a saved example and inspect the cited passage or its proof locator.',
+    `- [Arithmetic Observatory](${baseUrl}${observatoryPath}) · Ten interactive instruments. The [instrument index](${baseUrl}${observatoryPath}/manifest.json) pairs each example with its limits, source pages, record identifiers and Discovery links. Cite the original paper for a theorem.`,
+    ...instruments.map(item => `  - [${item.name}](${baseUrl}${item.href}) · ${item.question}`),
+    paperVCoverage.uncompiledCount === 0
+      ? '- [The Arithmetic Behind the Shadows]('+baseUrl+'/arithmetic) · Six-paper programme: Flagship Paper VI (Hexagon v1, 117 pp, hexagon:2612.03641v1) and Papers I–V (Zenodo, including all '+paperVCoverage.totalCount+' reader units of Paper V\'s 3,480-page monograph at /research/common-arithmetic-integers and /discovery?paper=common-arithmetic-integers) have on-site reading editions, research indexes and original PDFs. Papers IV, V and VI also include LaTeX source and reproducibility archives. See /arithmetic#publications for attribution and specialist-review highlights.'
+      : '- [The Arithmetic Behind the Shadows]('+baseUrl+'/arithmetic) · Six-paper programme: Flagship Paper VI (Hexagon v1, 117 pp, hexagon:2612.03641v1) and Papers I–IV (Zenodo) have complete on-site reading editions and theorem-graph indexing; Paper V (Zenodo 10.5281/zenodo.25282862, 3,480 pp) at /research/common-arithmetic-integers and /discovery?paper=common-arithmetic-integers: '+paperVArchiveBanner+' Full PDF, LaTeX source and reproducibility archives are available now. See /arithmetic#publications for attribution and specialist-review highlights.',
     '- [Retrieval and citation guide]('+baseUrl+'/llms-full.txt)',
     '- [Dataset manifest]('+baseUrl+'/research-data/manifest.json) · [Human explorer]('+baseUrl+'/discovery)',
     'Read the source passage and proof before citing any indexed statement. Proposed links are research questions.',
@@ -571,7 +580,15 @@ export async function generateGraph() {
 
   const nodes = [
     {id:'arithmetic',type:'research-programme',title:'The Arithmetic Behind the Shadows',url:baseUrl+'/arithmetic'},
-    ...researchEditions.flatMap(p=>p.chapters.map(c=>({id:'edition:'+p.id+':'+c.slug,type:'reading-chapter',title:c.title,url:baseUrl+p.route+'/'+c.slug,paper:'paper:'+p.id}))),
+    {
+      id: 'arithmetic-observatory', type: 'interactive-exhibit', title: 'Arithmetic Observatory',
+      url: baseUrl + observatoryPath, manifest: baseUrl + observatoryPath + '/manifest.json',
+    },
+    ...instruments.map(item => ({
+      id: item.id, type: 'mathematical-instrument', title: item.name + ' · ' + item.title,
+      url: baseUrl + item.href, question: item.question, scope: item.scope,
+    })),
+    ...researchEditions.flatMap(p=>p.chapters.filter(c=>c.compiled!==false).map(c=>({id:'edition:'+p.id+':'+c.slug,type:'reading-chapter',title:c.title,url:baseUrl+p.route+'/'+c.slug,paper:'paper:'+p.id}))),
     ...newReadingEditions.flatMap(edition => edition.chapters.map(chapter => ({
       id: `article:${edition.id}:${chapter.slug}`,
       type: 'manuscript-reading-chapter',
@@ -821,11 +838,24 @@ export async function generateGraph() {
     relation: string;
     [key: string]: unknown;
   }> = [];
+  edges.push({ from: 'arithmetic', to: 'arithmetic-observatory', relation: 'has-interactive-companion' });
+  for (const item of instruments) {
+    edges.push({ from: 'arithmetic-observatory', to: item.id, relation: 'contains-instrument' });
+    // Editorial reading links only. Never infer a mathematical dependency from a demonstration.
+    const chapters = new Set(item.sources.filter(s => s.paper).map(s => `edition:${s.paper}:${s.chapter}`));
+    for (const to of chapters) {
+      edges.push({
+        from: item.id, to, relation: 'references-source-passage',
+        passages: item.sources.filter(s => to === `edition:${s.paper}:${s.chapter}`)
+          .map(s => ({ record: s.record, url: baseUrl + s.href, page: s.page, label: s.label })),
+      });
+    }
+  }
   for (const p of researchEditions) {
-    if (['sequence-fields','measured-subspaces','fixed-prime'].includes(p.id)) {
+    if (['sequence-fields','measured-subspaces','fixed-prime','integral-images','common-integral-images','common-arithmetic-integers'].includes(p.id)) {
       edges.push({from:'arithmetic',to:'paper:'+p.id,relation:'contains-publication'})
     }
-    for (const c of p.chapters) edges.push({from:'paper:'+p.id,to:'edition:'+p.id+':'+c.slug,relation:'contains-reading-chapter'})
+    for (const c of p.chapters.filter(ch=>ch.compiled!==false)) edges.push({from:'paper:'+p.id,to:'edition:'+p.id+':'+c.slug,relation:'contains-reading-chapter'})
   }
   for (const edition of newReadingEditions) {
     const articleId = `article:${edition.id}`;
@@ -1102,7 +1132,7 @@ export async function generateGraph() {
     description: site.description,
     url: baseUrl,
     generated: 'build-time',
-    mathematics:{manifest:baseUrl+'/research-data/manifest.json',guide:baseUrl+'/llms-full.txt',explore:baseUrl+'/discovery',status:'Proposed connections are separate from publication authority.'},
+    mathematics:{works:baseUrl+'/research-data/papers.jsonl',trails:baseUrl+'/research-data/trails.json',illustrations:baseUrl+'/research-data/illustrations.json',manifest:baseUrl+'/research-data/manifest.json',guide:baseUrl+'/llms-full.txt',explore:baseUrl+'/discovery',status:'Proposed connections are separate from publication authority.'},
     author: { ...site.author, url: `${baseUrl}/about` },
     authority: {
       canonicalStack: site.canonicalStack,

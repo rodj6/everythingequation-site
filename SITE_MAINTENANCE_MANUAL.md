@@ -94,7 +94,13 @@ scripts/
 Unchanged from before: **push to GitHub → Vercel builds and deploys.**
 
 - Vercel runs `npm run build`, which runs the prebuild content-map generator
-  and then `next build`. Everything is statically generated.
+  and then `next build`. Most readers are static. The 279 chapters of Paper V
+  stream from the Node Route Handler at `/research/common-arithmetic-integers/[chapter]`.
+  Keep its compressed HTML and manifest in the function trace. Exclude its text
+  index from that bundle. The reader uses generated KaTeX and site stylesheets.
+  Regenerate them via the content-map generator after CSS changes.
+  See [the arithmetic conversion guide](RESEARCH_INTEGRATION_MANUAL.md#paper-iv-v-and-vi-conversion)
+  and [release checks](RESEARCH_VERIFICATION_CHECKLIST.md#arithmetic-programme).
 - No environment variables are required. Optional:
   - `NEXT_PUBLIC_SITE_URL`: overrides the canonical base URL
     (defaults to `https://everythingequation.com` in `src/config/site.ts`).
@@ -152,6 +158,12 @@ the foundation grid and Paper 7 as the distinguished physical-witness card),
 canonical stack, preserved as publication history with a supersession banner;
 use `supersededBy: <slug>` to link the replacing paper), `historical`
 (archive list). Entries without a `category` field default to `historical`.
+
+### Arithmetic Observatory
+
+The [Observatory](src/app/arithmetic/observatory/page.tsx) is an interactive companion to the six arithmetic papers. Use its [maintenance guide](research-audit/arithmetic-observatory/ARITHMETIC_OBSERVATORY_MAINTENANCE.md) when changing the experiments, reference links, saved examples or controls. The guide array drives the stable routes, Discovery links and the public manifest. Preserve the numbered scenes and original plate identifiers. The content-map generator assembles the scoped browser engine during development and production builds.
+
+When the source papers change, verify chapter fragments, physical PDF pages, record IDs and the reverse links in the programme, library, Atlas and Discovery. Keep editorial links separate from the evidence-backed mathematical relationships. Follow the [release checks](RESEARCH_VERIFICATION_CHECKLIST.md#arithmetic-observatory).
 
 ## 5b. The monograph web edition (/monograph)
 
@@ -458,8 +470,15 @@ Theory public framing itself, review the hand-written rule text in
 
 Crawler/AI accessibility implementation notes:
 
-- All pages are statically rendered; article/paper/problem bodies are real
+- Static pages and the streamed monograph chapters deliver real
   HTML in the initial response (no client-only content).
+- Paper V uses a Node route with its own JSON-LD hash and browser headers.
+  Postbuild checks every compressed chapter against the approved editorial
+  inventory before installing the static policies. Keep the manifest and
+  all 279 HTML assets in the function trace. The text indexes are for the
+  offline graph build. Missing or shortened files must produce an uncached
+  error with a direct PDF alternative. See the
+  [release checks](RESEARCH_VERIFICATION_CHECKLIST.md#arithmetic-programme).
 - Every page sets a canonical URL and Open Graph/Twitter metadata; paper pages
   emit `ScholarlyArticle` JSON-LD, article pages emit `Article` JSON-LD, the
   layout emits `WebSite` JSON-LD.
@@ -634,3 +653,7 @@ The complete whole-field, temporal-passage, constituted-agency, block-universe a
 `npm run build` now supplies a default 4096 MiB Node heap when the caller has not supplied a heap limit, retains Webpack, and runs the original prebuild/postbuild lifecycle. Next compilation uses its documented memory optimization and two build workers. These settings accommodate the expanded corpus; they do not skip TypeScript, content generation or CSP installation. Allow sufficient host memory beyond the JavaScript heap.
 
 Use `PAPER_INTEGRATION_VERIFICATION.md` for this integration's actual results. Earlier security and conversion reports describe earlier runs and remain historical evidence. Vercel adapter verification still requires the compatible external adapter installation described in the earlier CSP fix records; the application lockfile has not gained a platform adapter dependency.
+
+## Discovery release and illustrated sources
+
+For a new publication, correction, withdrawal or illustration, use the [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md). Preserve historical IDs and previous decisions. A website navigation edge, a proposed transfer, a cited dependency and a proof locator have different meanings. Confirm each applicable surface separately. Check /research-data/trails.json and /research-data/illustrations.json on production along with Discovery, the Atlas and the website graph.

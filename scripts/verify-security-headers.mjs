@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { contentSecurityPolicy } from './security-policy.mjs';
+import { contentSecurityPolicy, HEADER_MARKER } from './security-policy.mjs';
 import { inlineScriptHashes } from './security-headers.mjs';
 
 const base = process.argv[2] ?? 'http://localhost:3000';
@@ -14,7 +14,7 @@ const routes = [...new Set([...report.routes.map(row => row.route).filter(route 
 // When serving these exact artifacts, compare the complete error policy too.
 const sameBuild = process.argv.includes('--same-build');
 const manifest = sameBuild && JSON.parse(await fs.readFile('.next/routes-manifest.json', 'utf8'));
-const errorPolicy = sameBuild && manifest.headers.find(r => r.source === '/:path*')
+const errorPolicy = sameBuild && manifest.headers.find(r => r.headers.some(h => h.key.toLowerCase() === 'content-security-policy') && !r.headers.some(h => h.key.toLowerCase() === HEADER_MARKER))
   ?.headers.find(h => h.key.toLowerCase() === 'content-security-policy')?.value;
 const results = [];
 const queue = [...routes];

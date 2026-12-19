@@ -1,9 +1,10 @@
+import { instrumentsForPaper } from "@/lib/observatory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPapers, loadProblems, getPaper } from "@/lib/registry";
 import { site } from "@/config/site";
-import { arithmeticPreview, arithmeticProgramme, arithmeticPublication } from "@/lib/arithmetic-publications";
+import { arithmeticPreview, arithmeticProgramme, arithmeticPublication, paperVArchiveBanner, paperVCoverage, paperVIReviewHighlights } from "@/lib/arithmetic-publications";
 import {liftEditions} from "@/lib/source-lift";
 import { gravityEditions } from "@/config/paper-integrations";
 import { Badge } from "@/components/cards";
@@ -74,6 +75,10 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
   const loader = (manualPapers as Record<string, (() => Promise<any>) | undefined>)[paper.slug];
 
   const arithmetic = arithmeticPublication(slug);
+  const isPaperVArchive = paper.slug === "common-arithmetic-integers";
+  const isPaperVI = paper.slug === "common-integral-images";
+  const publisherName = arithmetic?.publisher?.name ?? paper.publisher?.name ?? paper.recordLabel ?? "Zenodo";
+  const recordUrl = paper.zenodoUrl ?? paper.metadata?.url ?? null;
   const jsonLd = arithmetic ? { "@context": "https://schema.org", ...arithmetic } : {
     "@context": "https://schema.org",
     "@type": paper.slug === "yang-mills" ? "Collection" : paper.slug === "quantum-measurement-monograph" || paper.slug === consciousnessPublication.paperSlug ? "Book" : "ScholarlyArticle",
@@ -101,15 +106,16 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
     version: paper.version ?? undefined,
     ...(paper.slug === consciousnessPublication.paperSlug ? { bookEdition: "Revised edition, 28 October 2026" } : {}),
     ...(paper.researchProgramme === "consciousness" ? { inLanguage: "en" } : {}),
-    sameAs: [paper.doiUrl, paper.zenodoUrl].filter(Boolean),
-    identifier: paper.doi ?? undefined,
+    sameAs: [paper.doiUrl, recordUrl].filter(Boolean),
+    identifier: paper.identifier ?? paper.doi ?? undefined,
     url: `${site.url}/papers/${paper.slug}`,
     encoding: paper.pdfUrl ? [
       { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: `${site.url}${paper.pdfUrl}` },
       ...(paper.supplementPdfUrl ? [{"@type":"MediaObject",encodingFormat:"application/pdf",contentUrl:`${site.url}${paper.supplementPdfUrl}`,name:"Technical supplement"}] : []),
       ...(paper.webUrl ? [{ "@type": "MediaObject", encodingFormat: "text/html", contentUrl: site.url + paper.webUrl }] : []),
       ...(paper.markdownUrl ? [{ "@type": "MediaObject", encodingFormat: "text/markdown", contentUrl: site.url + paper.markdownUrl }] : []),
-      ...(paper.texUrl ? [{ "@type": "MediaObject", encodingFormat: "application/x-tex", contentUrl: site.url + paper.texUrl }] : []),
+      ...(paper.texUrl ? [{ "@type": "MediaObject", encodingFormat: paper.texUrl.endsWith(".zip") ? "application/zip" : "application/x-tex", contentUrl: site.url + paper.texUrl }] : []),
+      ...(paper.reproducibilityZipUrl ? [{ "@type": "MediaObject", encodingFormat: "application/zip", name: "Reproducibility archive", contentUrl: site.url + paper.reproducibilityZipUrl }] : []),
     ] : undefined,
     isPartOf:
       paper.category === "canonical"
@@ -122,10 +128,11 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
     description: paper.summary?.trim() || paper.role || undefined,
   };
 
+  const citationUrl = paper.doi ? `https://doi.org/${paper.doi}` : (recordUrl ?? "");
   const citation = `${paper.metadata?.creators?.join(", ") || site.author.name}. ${
     paper.date ? `(${paper.date.slice(0, 4)}). ` : ""
   }${paper.displayTitle}${paper.version ? ` (${paper.version})` : ""}.${
-    paper.doi ? ` https://doi.org/${paper.doi}` : ""
+    citationUrl ? ` ${citationUrl}` : ""
   }`;
 
   return (
@@ -161,11 +168,39 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
         ) : null}
         {arithmetic && (
           <div className="mt-5 space-y-3 leading-relaxed text-mute">
-            <p>{arithmetic.author.name} · Zenodo preprint · {arithmetic.pageEnd} pages</p>
+            <p>
+              {arithmetic.author.name} · {publisherName} preprint · {arithmetic.pageEnd} pages
+              {isPaperVI ? " · hexagon:2612.03641v1 · math.NT, math.AG, MSC 11G50 · ORCID 0009-0004-4292-7944" : ""}
+            </p>
             <p>{arithmetic.creditText}</p>
+            {isPaperVI && (
+              <p className="text-sm">
+                The web edition uses the 26 LaTeX files for Hexagon v1. The local PDF is the author&apos;s MiKTeX 25.12 build. Its cover shows a DOI that the source archive lists as reserved. Cite the Hexagon record for this version.
+              </p>
+            )}
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-glow">
               <Link href="/arithmetic">{arithmeticProgramme.name} →</Link>
               <Link href={`/discovery?paper=${slug}#index`}>Mathematical index →</Link>
+            </div>
+            <nav aria-label="Related instruments" className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
+              <Link href="/arithmetic/observatory" className="font-medium text-glow hover:underline">Arithmetic Observatory →</Link>
+              {instrumentsForPaper(slug).map(item => (
+                <Link href={item.href} prefetch={false} key={item.id} className="text-glow underline underline-offset-4">{item.name}</Link>
+              ))}
+            </nav>
+          </div>
+        )}
+        {isPaperVArchive && (
+          <div className="mt-5 space-y-3 leading-relaxed text-mute">
+            <aside className="rounded-xl border border-[hsl(var(--amber)/0.35)] bg-[hsl(var(--amber)/0.06)] px-5 py-4 text-sm leading-relaxed text-fg/90">
+              <p className="m-0 mb-1 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-amberc">
+                {paperVCoverage.uncompiledCount === 0 ? `Complete ${paperVCoverage.totalCount}-unit monograph reader and archives live` : "Main body reader and full archives live"}
+              </p>
+              <p className="m-0">{paperVArchiveBanner}</p>
+            </aside>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-glow">
+              <Link href="/research/common-arithmetic-integers">Open Paper V reader →</Link>
+              <Link href="/research/common-integral-images">Start with Paper VI (Flagship web edition) →</Link>
             </div>
           </div>
         )}
@@ -248,16 +283,16 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
               {isRiemannHypothesis ? 'Version 2 DOI' : 'DOI'}: {paper.doi}
             </a>
           ) : null}
-          {paper.zenodoUrl ? (
+          {recordUrl ? (
             <a
-              href={paper.zenodoUrl}
+              href={recordUrl}
               rel="noopener"
               className="rounded-lg border border-edge-strong px-4 py-2 text-sm font-semibold text-fg transition hover:border-[hsl(var(--accent)/0.5)] hover:text-glow-strong"
             >
-              View on Zenodo
+              View on {publisherName}
             </a>
           ) : null}
-          {!paper.doiUrl && !paper.zenodoUrl && paper.category === "canonical" ? (
+          {!paper.doiUrl && !recordUrl && paper.category === "canonical" ? (
             <p className="rounded-lg border border-edge px-4 py-2 text-sm text-mute">
               Publication metadata will appear here when its record ID is added to{" "}
               <code className="font-mono">content/papers.yaml</code>.
@@ -269,7 +304,8 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
             <a href={paper.pdfUrl} download className="hover:text-glow-strong">{isRiemannHypothesis ? 'Version 2 PDF ↓' : 'Download PDF ↓'}</a>
             {correctedEdition?.supplementUrl && <a href={correctedEdition.supplementUrl} download className="hover:text-glow-strong">{correctedEdition.supplementDescription} ↓</a>}
             {paper.supplementPdfUrl ? <a href={paper.supplementPdfUrl} download className="hover:text-glow-strong">Technical supplement PDF ↓</a> : null}
-            {paper.texUrl ? <a href={paper.texUrl} download className="hover:text-glow-strong">LaTeX source ↓</a> : null}
+            {paper.texUrl ? <a href={paper.texUrl} download className="hover:text-glow-strong">{paper.texUrl.endsWith(".zip") ? "LaTeX source (ZIP) ↓" : "LaTeX source ↓"}</a> : null}
+            {paper.reproducibilityZipUrl ? <a href={paper.reproducibilityZipUrl} download className="hover:text-glow-strong">Reproducibility archive (ZIP) ↓</a> : null}
             {paper.supplementUrl && <a href={paper.supplementUrl} className="hover:text-glow-strong">Zenodo supplement (ZIP) ↓</a>}
             {paper.conceptDoi && <a href={'https://doi.org/' + paper.conceptDoi} className="hover:text-glow-strong">All versions DOI</a>}
             {paper.markdownUrl ? <a href={paper.markdownUrl} download className="hover:text-glow-strong">{isRiemannHypothesis || readingEdition ? 'Markdown transcription ↓' : 'Complete Markdown ↓'}</a> : null}
@@ -327,6 +363,31 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
         <section className="mt-8">
           <h2 className="text-xl font-semibold">Summary</h2>
           <p className="mt-3 leading-relaxed text-fg/90">{paper.summary.trim()}</p>
+        </section>
+      ) : null}
+
+      {isPaperVI ? (
+        <section className="mt-8 rounded-xl border border-[hsl(var(--amber)/0.35)] bg-[hsl(var(--amber)/0.05)] p-5 text-sm leading-relaxed text-fg/90" aria-labelledby="specialist-review-heading">
+          <p className="m-0 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-amberc">
+            Arguments highlighted for independent specialist review
+          </p>
+          <h2 id="specialist-review-heading" className="mt-2 text-lg font-semibold text-fg">
+            Seven steps flagged in Section 21
+          </h2>
+          <p className="mt-2 text-mute">
+            Sutherland&apos;s checks of the original and readable Lean developments and the finite computations in Appendix D have different scopes; neither verifies the new arguments formally. Section 21 highlights seven steps for independent specialist scrutiny:
+          </p>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5">
+            {paperVIReviewHighlights.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="font-medium text-glow hover:text-glow-strong">
+                  {item.label}
+                </Link>
+                {": "}
+                <span className="text-mute">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

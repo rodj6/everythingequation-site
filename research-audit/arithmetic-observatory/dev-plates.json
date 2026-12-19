@@ -1,0 +1,356 @@
+{
+  "origin": "http://127.0.0.1:3220",
+  "version": "159.0.8154.110",
+  "tests": [
+    {
+      "file": "01_Divisors_210",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 4,
+        "labels": "210 = 2 × 3 × 5 × 7 · 16 of 16 divisors lit",
+        "description": "01   /   DIVISIBILITY\nThe shape of 210\n\nStart at 1. Each coloured thread multiplies by one prime. Follow every possible route to the same number.",
+        "stats": "2 × 3 × 5 × 7\nDivisors\n16\nCommon factor of A and B\n6\n\nThe layer Ω counts prime factors with repetition.",
+        "modes": {
+          "a": 210,
+          "op": 0,
+          "metric": 0
+        }
+      },
+      "pixels": 11674
+    },
+    {
+      "file": "02_Fifth_digit",
+      "current": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "step": 5,
+        "labels": "At depth 5 the residues are 13 and 29",
+        "description": "02   /   PRIME RESOLUTION\nWhen numbers separate\n\nTwo numbers travel together until a finer measurement distinguishes them. Each step adds one more base-p digit.",
+        "stats": "A ≢ B (mod 2⁵)\nA, B residues\n13 , 29\nFirst separation\ndepth 5\nClipped lengths\n0 , 0\n\nEach length counts missing residue layers for multiplication by that number.",
+        "modes": {
+          "res": 0
+        }
+      },
+      "pixels": 4171
+    },
+    {
+      "file": "03_Carries",
+      "current": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "step": 6,
+        "labels": "42 ≡ 42 mod 2⁶",
+        "description": "02   /   LOCAL ADDITION\nA chain of carries\n\nRead from the right. Each carry changes the next digit. Equal prime exponents can hide very different sums.",
+        "stats": "13 + 29 = 42\nInput valuations\n0 , 0\nValuation of sum\n1\nVisible remainder\n42\n\nAt 2, compare 1 + 1 with 1 + 3. All four inputs are odd. The second sum gains another factor of two.",
+        "modes": {
+          "res": 3
+        }
+      },
+      "pixels": 8709
+    },
+    {
+      "file": "04_Matrix",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "step": 0,
+        "labels": "Ranks 2 and 1 · same residues modulo 16",
+        "description": "02   /   PRIME RESOLUTION\nA vanishing rank\n\nChange a single entry by the modulus. Two matrices keep exactly the same remainders while their rational ranks can differ.",
+        "stats": "rank ratio ≥ 0.3695\nRatio observed\n1/2\n‖X‖₂ · Frobenius\n5.7446\n\nA fixed matrix family from III, §1.1. The two-site bound here uses determinants.",
+        "modes": {
+          "res": 1,
+          "h": 2,
+          "alt": 0
+        }
+      },
+      "pixels": 5965
+    },
+    {
+      "file": "05_Two_axes",
+      "current": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 1,
+        "labels": "Index seen 180 · remaining factor 2",
+        "description": "02   /   THE SOURCE AND ITS QUOTIENT\nInside the image\n\nOne box is one missing power of a prime. Increase the depth. The visible boxes recover the index of the image inside its saturation.",
+        "stats": "Index seen = 180\nTrue index\n360\nRank\n2\nRemaining factor\n2\nLog index seen\n5.1930\n\nEach column counts one axis at one prime. All primes dividing the original diagonal entries are shown. The possible support is supplied here.",
+        "modes": {
+          "res": 2,
+          "block": 1
+        }
+      },
+      "pixels": 11581
+    },
+    {
+      "file": "06_Shared_point",
+      "current": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 0,
+        "labels": "Index 12 · overlap 1 / 3",
+        "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+        "stats": "Two grids mod 12\nIndex per grid\n12\nOriginal index A\n12\nOverlap per full period\n1 / 3\n\nAt the original modulus A = 12, the ordered line triples agree locally. No single global sign works.",
+        "modes": {
+          "visible": 2,
+          "stripe": 0
+        }
+      },
+      "pixels": 5505
+    },
+    {
+      "file": "07_Motion_filter",
+      "current": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 2,
+        "labels": "Index 3 · overlap 1 / 3",
+        "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+        "stats": "Two grids mod 3\nIndex per grid\n3\nOriginal index A\n12\nOverlap per full period\n1 / 3\n\nFor (A, Aᴮ), only primes with vₚ(A) nonzero mod p remain in the motion dual.",
+        "modes": {
+          "visible": 2,
+          "stripe": 2
+        }
+      },
+      "pixels": 18484
+    },
+    {
+      "file": "08_Balance",
+      "current": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 4,
+        "labels": "j = 4 · log real size -3.6652 · finite sum 3.6652",
+        "description": "04   /   THE REAL PLACE\nTwo ways to be small\n\nWatch one rational number at every place where its size differs from 1. A denominator and a real magnitude tell different stories.",
+        "stats": "xⱼ = (2 / 5)⁴\nlog denominator / j\n1.6094\nlog real size / j\n-0.9163\nRing A · limit cost = 0\nno\nRing O · limit rate ≤ 0\nyes\n\nEvery other finite place contributes exactly zero. Here both limits follow from the sequence formula.",
+        "modes": {
+          "scale": 0
+        }
+      },
+      "pixels": 8515
+    },
+    {
+      "file": "09_Measured_cuts",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "step": 8,
+        "labels": "s = 0 · t = 0 · intersection mass 0.25000",
+        "description": "05   /   MEASURED SUBSPACES\nDimension as probability\n\nSlide two thresholds across independent binary flags. The probability above both cuts measures the dimension of their intersection.",
+        "stats": "μ(U ∩ V) ≈ 0.2500\nFirst cut μ(U)\n0.5000\nSecond cut μ(V)\n0.5000\nJoin μ(U + V)\n0.7500\nDefect on U ∩ V\n0.2500\n\nThe last row tests multiplication by A = 210 at p = 2, depth 4. Each missing layer weighs μ(U ∩ V).",
+        "modes": {
+          "flag": 0
+        }
+      },
+      "pixels": 17105
+    },
+    {
+      "file": "10_Tripod",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 0,
+        "labels": "Three branches · each has length D / 2",
+        "description": "05   /   MEASURED SUBSPACES\nA triangle that branches\n\nObserve two bits separately, then their parity. Three equally distant flags have one shared midpoint in the flag metric.",
+        "stats": "D = √(2 log 2)\nDistance to M\n0.5887\nEuclidean prediction\n1.0197\n\nRead the branch lengths as path distances. No Euclidean triangle preserves these four points.",
+        "modes": {
+          "flag": 1
+        }
+      },
+      "pixels": 5756
+    },
+    {
+      "file": "11_Return",
+      "current": {
+        "a": 12,
+        "b": 12,
+        "p": 3,
+        "step": 9,
+        "labels": "Depth 9 · image length 8 · denominator 3⁹",
+        "description": "06   /   PRIME RETURNS\nA turn measures depth\n\nA rational rotation in five dimensions keeps the real length fixed. Its denominators grow at every turn. The graph of multiplication by A reads this growth.",
+        "stats": "N = 9 − 1 = 8\nFull denominator\n3⁹\nGraph gain N log p\n8.7889\nDefect · missing layers\n1\n\nThe orbit depends on p. The gap between the dotted line and the image length depends on A. Open the guide for the exact vector.",
+        "modes": {
+          "rot": 0
+        }
+      },
+      "pixels": 6440
+    },
+    {
+      "file": "12_Collision",
+      "current": {
+        "a": 2,
+        "b": 168,
+        "p": null,
+        "step": 1,
+        "labels": "Denominators 2 and 168",
+        "description": "06   /   PRIME RETURNS\nOne angle, two heights\n\nCompare two simultaneous returns. Can the visible angle to the starting point tell you the denominator of the full vector?",
+        "stats": "m = 2 and 168\nAngle A\n1.04720 rad\nAngle B\n1.04720 rad\n\nHere A and B label the return moduli. The scalar map is the identity.",
+        "modes": {
+          "rot": 1
+        }
+      },
+      "pixels": 4674
+    },
+    {
+      "file": "13_Velocities",
+      "current": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 3,
+        "labels": "Index 30 · active primes 2, 3, 5",
+        "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+        "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n30\nFull index\n30\nActive primes\n3 / 3\n\nLog velocities are tangent vectors. Play adds primes to the lattice, one direction at a time.",
+        "modes": {
+          "vel": 0,
+          "dual": 0
+        }
+      },
+      "pixels": 3831
+    },
+    {
+      "file": "14_Dual",
+      "current": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 2,
+        "labels": "Index 3 · active primes 3",
+        "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+        "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n3\nFull index\n3\nActive primes\n1 / 2\n\nCompare the dual with Image → Slope B → Motion. Both impose the same test when all places are included.",
+        "modes": {
+          "vel": 1,
+          "dual": 1
+        }
+      },
+      "pixels": 11188
+    },
+    {
+      "file": "15_Marks",
+      "current": {
+        "a": 31,
+        "b": 12,
+        "p": null,
+        "step": 51,
+        "labels": "Orders 29 and 51 · addition 51",
+        "description": "08   /   GENUS-TWO JACOBIANS\nThe hidden mark\n\nEach bead is an actual reduced divisor class. Repeatedly add the difference between two marks. Count the steps until it returns to zero.",
+        "stats": "Δ = log(N / gcd(N, A−B))\nDifference A − B\n19\nGain at 3\n3.3673\nGain at 5\n3.9318\n\nZero gain means the reduced marks agree. Equal nonzero gains need not identify the same class.",
+        "modes": {
+          "curve": 0,
+          "read": 0
+        }
+      },
+      "pixels": 30204
+    },
+    {
+      "file": "16_Candidates",
+      "current": {
+        "a": 1478,
+        "b": 12,
+        "p": null,
+        "step": 2,
+        "labels": "405 candidates after 2 probes",
+        "description": "08   /   GENUS-TWO JACOBIANS\nHow many probes?\n\nFix a hidden mark A. Each reference excludes classes with a different pair of orders. Count what remains after every query.",
+        "stats": "405 of 1479 left\nDistinct signatures\n27\nUniversal threshold\n28\nTarget A mod 1479\n1478\n\nFixed references 0 through 1. B is unused. Recovery concerns the residue class only.",
+        "modes": {
+          "curve": 0,
+          "read": 1
+        }
+      },
+      "pixels": 12542
+    },
+    {
+      "file": "17_Thin_solid",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 3,
+        "labels": "3 of 3 edge pairs · Euclidean · test 0.010673",
+        "description": "09   /   GLOBAL SIGNS\nA nearly flat tetrahedron\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+        "stats": "log² 3 + log² 5 − log² 7\nValue\n0.0106730\nEuclidean realization\nyes\n\nDrag to see how little thickness remains. Replacing 7 by 11 changes the sign of the displayed expression.",
+        "modes": {
+          "modulus": 210
+        }
+      },
+      "pixels": 10140
+    },
+    {
+      "file": "18_Obstruction",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 3,
+        "labels": "3 of 3 edge pairs · no Euclidean realisation · test -1.952662",
+        "description": "09   /   GLOBAL SIGNS\nWhere space fails\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+        "stats": "log² 3 + log² 5 − log² 11\nValue\n-1.9526624\nEuclidean realization\nimpossible\n\nAny realization would give a negative squared length. Read the labels on this diagram. The drawing cannot preserve all six distances.",
+        "modes": {
+          "modulus": 330
+        }
+      },
+      "pixels": 11515
+    },
+    {
+      "file": "19_ABC",
+      "current": {
+        "a": 1,
+        "b": 3,
+        "p": null,
+        "step": 2,
+        "labels": "Radical so far 6 · active 3",
+        "description": "07   /   THREE PUNCTURES\nThe shortest motion\n\nReduce A + B to a primitive triple. A prime contributes once to the radical. The Euler test drops it when its exponent is divisible by that prime.",
+        "stats": "1 + 3 = 4\nFull radical\n6\nActive radical\n3\nMinimum · full\n4 / 6\nMinimum · Euler\n4 / 3\n\nFinal values above. Play feeds the primes into both bars. These are exact identities for a single triple. A uniform bound is a separate question.",
+        "modes": {
+          "vel": 2
+        }
+      },
+      "pixels": 5260
+    },
+    {
+      "file": "20_Tensors",
+      "current": {
+        "a": 1,
+        "b": 1,
+        "p": null,
+        "step": 2,
+        "labels": "60° · gap 0.170238 · eight triples per side",
+        "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+        "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+        "modes": {
+          "cut": 0
+        }
+      },
+      "pixels": 11035
+    },
+    {
+      "file": "21_Cut",
+      "current": {
+        "a": 1,
+        "b": 1,
+        "p": null,
+        "step": 2,
+        "labels": "60° · gap 0.170238 · matched cut 1",
+        "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+        "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+        "modes": {
+          "cut": 1
+        }
+      },
+      "pixels": 6582
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "passed": true
+}

@@ -21,9 +21,28 @@ Before indexing, rerun the source comparison whenever an audited edition changes
 
 ## Arithmetic programme
 
-The three-paper feature is at /arithmetic. Its page and experiments live in src/app/arithmetic and share publication data with the readers and the citation pages through src/lib/arithmetic-publications.ts. Preserve the independent geometry, credited reconstruction and subsequent extensions as distinct contributions. Check the scope of the universal quantifiers in Theorem 2.2 and the existence quantifier in Theorem 6.1. When changing the manuscript version, recheck the interactive calculations, published abstract, BibTeX metadata, source links, navigation diagram and the route's social image. The full text, readers and machine indexes remain independently accessible without running any interactive demonstrations.
+The six-paper feature is at /arithmetic. Paper VI is the flagship synthesis, Paper V is the supporting monograph and Papers I–IV give the specialized constructions. A shared list supplies all six citations, BibTeX records and abstracts. Check the Paper VI Hexagon version against the pinned record. A DOI marked reserved in the source archive is insufficient evidence for publishing a DOI citation. Its page and experiments live in src/app/arithmetic and share publication data with the readers and the citation pages through src/lib/arithmetic-publications.ts. Preserve the independent geometry, credited reconstruction and subsequent extensions as distinct contributions. Check the scope of the universal quantifiers in Theorem 2.2 and the existence quantifier in Theorem 6.1. When changing the manuscript version, recheck the interactive calculations, published abstract, BibTeX metadata, source links, navigation diagram and the route's social image. The full text, readers and machine indexes remain independently accessible without running any interactive demonstrations.
 
-These three deposits use scripts/convert-arithmetic-pdfs.py, with pinned PDF checksums and scripts/arithmetic-introductions.json. This adapter has its own font handling, layout rules, table and heading checks. Do not pass these publications through the ordinary shared PDF converter. Retain every public PDF and SVG file, the source maps, coverage ledgers, statement files, equation-label map and the approved chapter HTML and Markdown. Run the [additional arithmetic checks](RESEARCH_VERIFICATION_CHECKLIST.md#arithmetic-programme) when revising them.
+Papers I–III are PDF-only deposits and use scripts/convert-arithmetic-pdfs.py, with pinned PDF checksums and scripts/arithmetic-introductions.json. This adapter has its own font handling, layout rules, table and heading checks. Do not pass these publications through the ordinary shared PDF converter. Retain every public PDF and SVG file, the source maps, coverage ledgers, statement files, equation-label map and the approved chapter HTML and Markdown. Run the [additional arithmetic checks](RESEARCH_VERIFICATION_CHECKLIST.md#arithmetic-programme) when revising them.
+
+### Paper IV, V and VI conversion
+
+Use Node 24. The three ZIP-based editions use `scripts/research/arithmetic-tex-editions.mjs`. Keep the original PDF, LaTeX and reproducibility ZIPs immutable. Check their hashes and archive contents before running build tools. For unchanged deposits and drawings, reuse reviewed AUX and SVG assets. A missing figure will invoke the local TeX toolchain. Inspect for missing assets before regenerating. The converter chooses compressed storage for V and plain HTML and Markdown for IV and VI.
+
+```powershell
+python -B research-audit/iv-vi/pdf_ledger.py
+node scripts/research/arithmetic-tex-editions.mjs --all --skip-pdf --skip-figures
+python -B research-audit/iv-vi/compare.py
+python -B research-audit/iv-vi/pdf_check.py
+node scripts/generate-content-maps.mjs
+node research-audit/iv-vi/render-check.mjs
+```
+
+The replay compares each ordered TeX annotation with the rendered elements using independently transcribed mathematical commands. Check the three author preambles before changing that list. For V the generated standalone stylesheet follows the manuscript's calligraphic fallback for its script alphabet. Keep `scripts/generate-content-maps.mjs` as the source of the standalone rules. See the [coverage notes](research-audit/iv-vi/ARITHMETIC_MATHEMATICAL_COVERAGE.md).
+
+Use the sibling `New Papers` folder and Python with PyMuPDF and lxml. Read [the comparison notes](research-audit/iv-vi/pdf.md) before refreshing any map. Physical page numbers include cover leaves. Preserve printed references in the author's text. The reader and discovery index both use physical destinations. Refresh the map only after inspecting positions against the new publication. Keep automatic line numbers distinct from chapter-local tags. Review the statement and proof targets, especially arguments beginning below unnumbered passages.
+
+For an isolated Paper V rebuild, add `--chapters section-12` to the single-slug command in place of `--all`. Existing unit inventories preserve totals. Rebuild the complete volume for a source revision, macro or numbering change. Run the source checks and evidence review before regeneration of the research graph. The optional `node scripts/research/review-citations.mjs --session` shows locator differences. For each independently verified change enter its edge ID, exact token and specific review reason on one line. Type `end` to stop. Confirm the read-only review reports no stale evidence. Do not use an earlier token after changes to the source.
 
 ## Index and compare
 
@@ -43,3 +62,7 @@ Run `npm run research:inventory -- envariance` to find a work. Review the princi
 ## Recovery
 
 Read research-audit/LEDGER.md and inspect working changes. Check which processes are actually running before retrying. Run `node scripts/generate-content-maps.mjs` and `npm run research:update` after reviewing intended edits. Missing catalogue sources, stale evidence or broken references must be repaired at their source. The digest-keyed extraction cache lives under tmp/research-cache. It is optional. Regenerate derived datasets with `npm run research:export` on a clean checkout. Finish with the complete release checklist. Never hand-edit the research lock or generated exports to silence an error.
+
+## Reconsidering earlier results
+
+Use the [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md) for additions, versions, withdrawals and instruments. Check earlier targets again when introducing a new method. Include omitted hypotheses, conflicting witnesses, duplicate representations and failed analogies in the review. Preserve all review history. In IV–VI the printed label join requires the validated PDF comparison ledger even when the chapter uses a named anchor. Recheck the physical positions in records.mjs as well as the guide and proposal pins.

@@ -14,11 +14,11 @@ import pymupdf
 
 ROOT = Path('research-audit')
 DATA = Path('public/research-data')
-BOOKS = ('sequence-fields', 'measured-subspaces', 'fixed-prime')
+BOOKS = ('sequence-fields', 'measured-subspaces', 'fixed-prime', 'integral-images')
 KIND = r'(Theorem|Lemma|Proposition|Corollary|Definition|Example|Construction|Claim|Conjecture)'
 LABEL = re.compile('^' + KIND + r'\s+([A-Z\d]+\.\d+)\b')
 PROOF = re.compile(r'^(?:Proof\b|Completion of the proof)')
-EXPECTED = (99, 190, 53)
+EXPECTED = (99, 190, 53, 42)
 
 
 def load(name):
@@ -37,11 +37,11 @@ def headings(file):
                     font = spans[0]['font'].split('+')[-1]
                     text = ''.join(s['text'] for s in spans).strip()
                     match = LABEL.match(text)
-                    if font == 'LMRoman10-Bold' and match:
+                    if font.startswith('LMRoman') and font.endswith('-Bold') and match:
                         label = match[1].lower() + ':' + match[2]
                         assert label not in labels, (file, label)
                         labels[label] = page.number + 1
-                    if font == 'LMRoman10-Italic' and PROOF.match(text):
+                    if font.startswith('LMRoman') and font.endswith('-Italic') and PROOF.match(text):
                         proofs.append(page.number + 1)
     return labels, proofs
 

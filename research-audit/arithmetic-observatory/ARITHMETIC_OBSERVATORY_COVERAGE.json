@@ -1,0 +1,3641 @@
+{
+  "scope": "Interactive companion. Finite calculations and selected passage verification.",
+  "entry": "/arithmetic/observatory",
+  "inputs": {
+    "a": [
+      1,
+      9999
+    ],
+    "b": [
+      1,
+      9999
+    ],
+    "p": "Prime up to 9999. Selector supplies primes through 31, factors and a carried prime. Matrix uses 2,3,5,7.",
+    "k": "0–10 in Residues, 1–10 for local Image, 0–12 in Flags and Rotation",
+    "validation": "src/app/arithmetic/observatory/engine/controls.js"
+  },
+  "supplied": [
+    {
+      "name": "Arithmetic_Observatory.zip",
+      "bytes": 41468148,
+      "sha256": "b8cfc65edc705a9011597bc7b8b905dc164c5f81823cde76109690f0d10196cb",
+      "use": "Immutable source package"
+    },
+    {
+      "name": "Field_Guide.pdf",
+      "bytes": 17761353,
+      "sha256": "022bf18c5d83e486578577a375972568cfe65cd11b5c748547affa4e31fd345f",
+      "use": "public/observatory/Field_Guide.pdf"
+    },
+    {
+      "name": "Mathematical_Companion.pdf",
+      "bytes": 191273,
+      "sha256": "aa6c56ed1b208fbcb34a2e8a763dace2246d9c09d85c7c31ea072e3ec2f0c4d2",
+      "use": "public/observatory/Mathematical_Companion.pdf"
+    },
+    {
+      "name": "Observatory_Tour.mp4",
+      "bytes": 9645936,
+      "sha256": "e7e9626de4a5748e8988099d582da48ded68003806b2afbc48fd7f512a343041",
+      "use": "public/observatory/Observatory_Tour.mp4"
+    },
+    {
+      "name": "Research_Findings.pdf",
+      "bytes": 360436,
+      "sha256": "9efc3a7823c65c791da6d32e03ca002be1fe13679499a53adc8f2251d4a68bf5",
+      "use": "public/observatory/Research_Findings.pdf"
+    }
+  ],
+  "archiveMembers": [
+    {
+      "name": "Arithmetic_Observatory.html",
+      "bytes": 100466,
+      "sha256": "7e580337843e22eb6e83d08d9d3704512595f38cdb6ca01a2f2a7910bb765942",
+      "use": "Offline reference. Native replacement in src/app/arithmetic/observatory/ and scripts/generate-observatory.mjs"
+    },
+    {
+      "name": "Field_Guide.pdf",
+      "bytes": 17761353,
+      "sha256": "022bf18c5d83e486578577a375972568cfe65cd11b5c748547affa4e31fd345f",
+      "use": "Duplicate compared. Reader copy from outer folder in public/observatory/Field_Guide.pdf",
+      "sameBytesAsOuter": true
+    },
+    {
+      "name": "Mathematical_Companion.pdf",
+      "bytes": 147480,
+      "sha256": "b20087c31dd737f8d028fe8e14108b355cc285851ae9d414efdaa59bdb0b271a",
+      "use": "Duplicate compared. Reader copy from outer folder in public/observatory/Mathematical_Companion.pdf",
+      "sameBytesAsOuter": false
+    },
+    {
+      "name": "Observatory_Tour.mp4",
+      "bytes": 9645936,
+      "sha256": "e7e9626de4a5748e8988099d582da48ded68003806b2afbc48fd7f512a343041",
+      "use": "Duplicate compared. Reader copy from outer folder in public/observatory/Observatory_Tour.mp4",
+      "sameBytesAsOuter": true
+    },
+    {
+      "name": "One_Integer_Three_Images.png",
+      "bytes": 1144602,
+      "sha256": "5290d4c8fe8ee3c869db16c33f3256cb8ee0b3151fc9af2372f830f6e07e5379",
+      "use": "public/observatory/One_Integer_Three_Images.png"
+    },
+    {
+      "name": "README.md",
+      "bytes": 6419,
+      "sha256": "7ec724612e7adab94846ba572274973ef7d8f7af31304016feeb65a10c993997",
+      "use": "Supplied instructions or digest list used during review."
+    },
+    {
+      "name": "Research_Findings.pdf",
+      "bytes": 335468,
+      "sha256": "4f9e9b9b2f71065faee949d592ac9843ba2fb5a410883642efb92250b13268cb",
+      "use": "Duplicate compared. Reader copy from outer folder in public/observatory/Research_Findings.pdf",
+      "sameBytesAsOuter": false
+    },
+    {
+      "name": "plates/01_Divisors_210.png",
+      "bytes": 1093086,
+      "sha256": "02fe4b0cc8a36ea76dc2c998db8cd3aa758ca91d53a7f5fc7fd18163b3484ee0",
+      "use": "public/observatory/plates/01_Divisors_210.png"
+    },
+    {
+      "name": "plates/02_Fifth_digit.png",
+      "bytes": 552146,
+      "sha256": "9f75b350ff28f3feea0ca9a3e7b8e4d65138e053a913ab55d13e43bceb9a7804",
+      "use": "public/observatory/plates/02_Fifth_digit.png"
+    },
+    {
+      "name": "plates/03_Carries.png",
+      "bytes": 605769,
+      "sha256": "ac14389f265203475eb0eccdd4e58b55fce01fe995afcd08c77d5efbd9aacfad",
+      "use": "public/observatory/plates/03_Carries.png"
+    },
+    {
+      "name": "plates/04_Matrix.png",
+      "bytes": 313886,
+      "sha256": "67cc4904e79c331eec10775d6bfc2c76fbc3d932c4761d4499a07a3500fabd33",
+      "use": "public/observatory/plates/04_Matrix.png"
+    },
+    {
+      "name": "plates/05_Two_axes.png",
+      "bytes": 286759,
+      "sha256": "0efb40fe3cf923a359c1ff4f957acc16813a856c71039fad284aea060e37ab66",
+      "use": "public/observatory/plates/05_Two_axes.png"
+    },
+    {
+      "name": "plates/06_Shared_point.png",
+      "bytes": 1085253,
+      "sha256": "9c97992d55c074c4f04216e48ace34e1ed1a51a0d6d3561a7d3fa81fb978f241",
+      "use": "public/observatory/plates/06_Shared_point.png"
+    },
+    {
+      "name": "plates/07_Motion_filter.png",
+      "bytes": 1679681,
+      "sha256": "6bddea0e65be5a8e4767fdadd5e27b9d6e00e12af2215d2a0df9583f3d3373a3",
+      "use": "public/observatory/plates/07_Motion_filter.png"
+    },
+    {
+      "name": "plates/08_Balance.png",
+      "bytes": 365077,
+      "sha256": "89d32618e897e756fed385d60d5795d814f2b103110c749d93bd27da044d3a24",
+      "use": "public/observatory/plates/08_Balance.png"
+    },
+    {
+      "name": "plates/09_Measured_cuts.png",
+      "bytes": 974323,
+      "sha256": "5b614bf480af4f611c825c6472c8616d20f492e4c54ced5cf9545a007f2af948",
+      "use": "public/observatory/plates/09_Measured_cuts.png"
+    },
+    {
+      "name": "plates/10_Tripod.png",
+      "bytes": 439236,
+      "sha256": "9dfe1800427bfdcb57ab3d80ee7cc30e6e0824fa7b1d1183e7880f5643b9157d",
+      "use": "public/observatory/plates/10_Tripod.png"
+    },
+    {
+      "name": "plates/11_Return.png",
+      "bytes": 710553,
+      "sha256": "054fc676b158f6c787549e28a63ee77ba5c85cdbeca4085a782b88fe8698fdd3",
+      "use": "public/observatory/plates/11_Return.png"
+    },
+    {
+      "name": "plates/12_Collision.png",
+      "bytes": 719952,
+      "sha256": "b1b3e920e605a53d01afbf9b92c97131710cbbffc4c60ab540ed1aac8c00824f",
+      "use": "public/observatory/plates/12_Collision.png"
+    },
+    {
+      "name": "plates/13_Velocities.png",
+      "bytes": 480475,
+      "sha256": "d52bc83de78bf49d5622b4a02aa69d295817039c8b78ef63621fb7c949d536e7",
+      "use": "public/observatory/plates/13_Velocities.png"
+    },
+    {
+      "name": "plates/14_Dual.png",
+      "bytes": 1254284,
+      "sha256": "879b98f6f75febaf9eb2c1ffa2cd7203514a673f52d53e400d05f0eb5b2c053c",
+      "use": "public/observatory/plates/14_Dual.png"
+    },
+    {
+      "name": "plates/15_Marks.png",
+      "bytes": 1339819,
+      "sha256": "9419e0d095a60a84a1de8f80f65db2b01998408191d1156d94c384159392a9d9",
+      "use": "public/observatory/plates/15_Marks.png"
+    },
+    {
+      "name": "plates/16_Candidates.png",
+      "bytes": 589036,
+      "sha256": "6f3798760a0022eca0f1347f7853b09ade27fc99c1b94b4f371eff32374420bf",
+      "use": "public/observatory/plates/16_Candidates.png"
+    },
+    {
+      "name": "plates/17_Thin_solid.png",
+      "bytes": 768983,
+      "sha256": "edd19e3c6f0b5376d123e614cee497520694d908e11c28930bc4b40c4489f91e",
+      "use": "public/observatory/plates/17_Thin_solid.png"
+    },
+    {
+      "name": "plates/18_Obstruction.png",
+      "bytes": 712028,
+      "sha256": "e59d03523b8f604603a9239975b5bb108ff2aeddcfab24e5bbbd41e0dbd6f079",
+      "use": "public/observatory/plates/18_Obstruction.png"
+    },
+    {
+      "name": "plates/19_ABC.png",
+      "bytes": 381065,
+      "sha256": "11f842c9da871cb09af71d4c922862d8593ebdd556eef068ea9cdf29c8825b0c",
+      "use": "public/observatory/plates/19_ABC.png"
+    },
+    {
+      "name": "plates/20_Tensors.png",
+      "bytes": 591646,
+      "sha256": "deeaa4935b8203d966651bd5ff29a604ea3b1fb4aa0dbec6d84d322e368afcf2",
+      "use": "public/observatory/plates/20_Tensors.png"
+    },
+    {
+      "name": "plates/21_Cut.png",
+      "bytes": 480219,
+      "sha256": "3bf13df5dd94fd96d9618aa1b40dff04c24d613b49a20a0a9cd0ca3237527ce4",
+      "use": "public/observatory/plates/21_Cut.png"
+    },
+    {
+      "name": "plates/views.json",
+      "bytes": 11431,
+      "sha256": "5d05cbbbbb8a4f02206c319d57d4b2d1e32ce482be83056be968c43e0e790ee8",
+      "use": "src/app/arithmetic/observatory/views.json"
+    },
+    {
+      "name": "source/build.py",
+      "bytes": 393,
+      "sha256": "047838c6228ae1f8fd89e8f9a630fc8c3a70816b02995593bcd6c6965790b0d2",
+      "use": "Offline assembler. Site uses scripts/generate-observatory.mjs."
+    },
+    {
+      "name": "source/checks.log",
+      "bytes": 3042,
+      "sha256": "63e04610cf55fb65792c10f2c79c8b55963c36dd664fd40cc1ebbc7ec2a9c575",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/fonts/artifacts/inter/Inter_400Regular.ttf",
+      "bytes": 342408,
+      "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/artifacts/inter/Inter_400Regular_Italic.ttf",
+      "bytes": 345956,
+      "sha256": "c8c09e4bd08de7b901b4561f16ce9bb1ab3ffa420cfaef9f2a40286e14300e75",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/artifacts/inter/OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/artifacts/lora/Lora_400Regular.ttf",
+      "bytes": 133888,
+      "sha256": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/artifacts/lora/Lora_400Regular_Italic.ttf",
+      "bytes": 139328,
+      "sha256": "be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/artifacts/lora/OFL.txt",
+      "bytes": 4423,
+      "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/dejavu/DejaVuSansMono.ttf",
+      "bytes": 343140,
+      "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/fonts/dejavu/copyright",
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "use": "Offline book typography and licence kept with source. Site uses its own licensed fonts."
+    },
+    {
+      "name": "source/notes/Findings.tex",
+      "bytes": 17188,
+      "sha256": "3273227aed90990dba00ce5ec6d3fe9fde40e721405a5c06eaead854b5fcaee6",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/Geometry.tex",
+      "bytes": 33325,
+      "sha256": "28ff377741423bb6f921c629e7bb9f302da33f060cb8cc12e96c244681f8da84",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/Marks.md",
+      "bytes": 4351,
+      "sha256": "8907d819feccddc833a0f9c02d36f239b97f22017bcbd19b5d235b419c083711",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/Orbits.tex",
+      "bytes": 9768,
+      "sha256": "5cd8760b8a92f2d8537f293e1788114477da39de42b5a544d0d5835dca2e60fd",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/ProbeCheck.py",
+      "bytes": 3115,
+      "sha256": "d8bf7e5cb14edace01536da6a157008b13ad4f0c59d2422fce555da547da70b8",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/ProbeCheck.txt",
+      "bytes": 892,
+      "sha256": "39b1cb55156661e3ec5734019e31f8c6f42bb971baf5764e01bb89222f62729b",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/Probes.tex",
+      "bytes": 12844,
+      "sha256": "3eb9352e62ea6f3b63858a0759d88e4fb14d777ccf04ebdbb68ab47345d4e025",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/notes/Rotation.md",
+      "bytes": 9854,
+      "sha256": "97c1a0e746ebd6e7853860c3a8d5cc7035b5a945787985cfe47b9d0a39991fc6",
+      "use": "Supplementary derivations and reproducibility material. See sources.md and mathematics report."
+    },
+    {
+      "name": "source/render/books.py",
+      "bytes": 20649,
+      "sha256": "78647492b0e72e005e1148fecc7b30dea1c11ab5b5ae2b86a41f87c98f0d5e00",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/render/engine.cjs",
+      "bytes": 1570,
+      "sha256": "978fc74372296c71397c912ca01878c035e29a8e683fcd3dd2ef256ba31be235",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/render/film.cjs",
+      "bytes": 6137,
+      "sha256": "255a56969b31bfed0d100c3efe23c661e154671eda348820b2fb22ff14aa1a34",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/render/plates.cjs",
+      "bytes": 1553,
+      "sha256": "36c68b8ee8feee0037be4f06b3206208203e4dc4f72a4a1ab666aa9ac1f9c041",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/render/proof.cjs",
+      "bytes": 661,
+      "sha256": "86229cda9517206380f10c7fe0a064a27ed889da2ab846f99d325bc9dc42dfa6",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/render/tour.sh",
+      "bytes": 263,
+      "sha256": "daf6924ab8d11dfa0916da57be5b8835d0b843f663617b98e1f7b36cdb736094",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/render/triptych.cjs",
+      "bytes": 1529,
+      "sha256": "aea438f3d4624b04e5a0e10900c133aa707a70abf4e937ac51970232b1310541",
+      "use": "Offline production tool. Preserved output in public/observatory. No runtime renderer dependency."
+    },
+    {
+      "name": "source/src/app.js",
+      "bytes": 37721,
+      "sha256": "1068af980a27eddb8a78d45b05723769a37d2b42c1010203425778159e9f6e27",
+      "use": "src/app/arithmetic/observatory/engine/app.js and controls.js"
+    },
+    {
+      "name": "source/src/draw.js",
+      "bytes": 4260,
+      "sha256": "7430ac6bb8ddb0709616264e8f25793d9e5674cf8554f2f044c03fc87707e364",
+      "use": "src/app/arithmetic/observatory/engine/draw.js"
+    },
+    {
+      "name": "source/src/experiments.js",
+      "bytes": 8226,
+      "sha256": "e4f80847ba0df9e8ac4f931577fbc816c0fb65417dcc8b327c0da01ba2d59864",
+      "use": "src/app/arithmetic/observatory/engine/experiments.js"
+    },
+    {
+      "name": "source/src/layers.js",
+      "bytes": 14181,
+      "sha256": "5ebd9e16fd36f9b1387d0725e78a95654d86ff7d1bcc1414f1ed12b02ecca123",
+      "use": "src/app/arithmetic/observatory/engine/layers.js"
+    },
+    {
+      "name": "source/src/marks.js",
+      "bytes": 5378,
+      "sha256": "76fc727fb65c8d213f47110e563369266bb4cb543ad571b02e825fd27690d588",
+      "use": "src/app/arithmetic/observatory/engine/marks.js"
+    },
+    {
+      "name": "source/src/math.js",
+      "bytes": 4042,
+      "sha256": "dfd9c3267ae25173a84e41631be3149104de34ca405cf644e19632353dfad787",
+      "use": "src/app/arithmetic/observatory/engine/math.js"
+    },
+    {
+      "name": "source/src/return.js",
+      "bytes": 5277,
+      "sha256": "1b3281e2ed8bea7febcdff0c19745ba4ee16365c422e659d53f6a967b7e0b598",
+      "use": "src/app/arithmetic/observatory/engine/return.js"
+    },
+    {
+      "name": "source/src/shell.html",
+      "bytes": 3200,
+      "sha256": "756c937e3c5de9052831f32b78495b19880cc06c42dff97fc1a850829ad9431d",
+      "use": "src/app/arithmetic/observatory/instrument.tsx"
+    },
+    {
+      "name": "source/src/signs.js",
+      "bytes": 5309,
+      "sha256": "cde5b5bbee4017cfa1a278227d99306700825c66a160da328c0f7d3429882fb6",
+      "use": "src/app/arithmetic/observatory/engine/signs.js"
+    },
+    {
+      "name": "source/src/style.css",
+      "bytes": 10334,
+      "sha256": "099a5febc20244b6e43165fb82491cdf7eddae8b44a85391861ca8bb681940a9",
+      "use": "src/app/arithmetic/observatory/observatory.css"
+    },
+    {
+      "name": "source/src/tensors.js",
+      "bytes": 2543,
+      "sha256": "f0d370696416c20038780d156636c57f583493b47e32cb6f76cf231ef671b9bd",
+      "use": "src/app/arithmetic/observatory/engine/tensors.js"
+    },
+    {
+      "name": "source/tests/browser.py",
+      "bytes": 1657,
+      "sha256": "441781bce0e6f91db6e0c68445f2e2db05ebb1842a284b935b59a97a078b8c46",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/tests/check.sh",
+      "bytes": 207,
+      "sha256": "df003169e1fa9689882f10502f1e3fd50d849cacfbe107f162b80d2c2335c88f",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/tests/exhibit.cjs",
+      "bytes": 5276,
+      "sha256": "dd8142194f43e73f92a0b4c34f44b0978fb0160bc7bb0717162138978847d265",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/tests/findings.py",
+      "bytes": 6073,
+      "sha256": "3e9d7a14678952f195cd29934e885c2c5d69db87fddea5652427df19397f8b66",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/tests/mark-check.cjs",
+      "bytes": 5545,
+      "sha256": "317a223d414e3920962edf98d839e307e847065e626856f7ef5c477c16211840",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/tests/return-check.cjs",
+      "bytes": 5448,
+      "sha256": "dbeb985b8277f04e283cdd535374348f1350fe28ba87ad5c61b5355cbc2b2582",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "source/tests/signs.cjs",
+      "bytes": 1054,
+      "sha256": "1a1e6d62fefae1008bd519e329247ce929f7b902f3225d038cc3197953a74ae0",
+      "use": "Original verification retained for comparison. Independent verify-mathematics.mjs and browser.mjs."
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 6574,
+      "sha256": "f20b4a90a59cb09f956c3984fe111132d45a3f8214367f394fdaebcdfaa2ac7a",
+      "use": "Supplied instructions or digest list used during review."
+    }
+  ],
+  "assets": [
+    {
+      "name": "/observatory/01.webp",
+      "bytes": 31694,
+      "sha256": "a372d6f45b25cc37fcde21726c5beb3a04d441b2322773224149944aee5a94e4",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/02.webp",
+      "bytes": 19126,
+      "sha256": "635f41a59771ee6d7a1957e6b26be181dc55eec05ee61b7e0cf53b6577307af2",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/03.webp",
+      "bytes": 24798,
+      "sha256": "a28257881ed8f98a064e980a806c3a23632ed679edd3edc5ea0ee6140dc89700",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/04.webp",
+      "bytes": 15602,
+      "sha256": "d56b2f5ca1254a99b9c20c1c23aa1bcde696f158218270e24735e197f052537a",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/05.webp",
+      "bytes": 14372,
+      "sha256": "37d696d5026170b31dd251af889d03032c6f910332783ad4cdba4859c7ca2dfa",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/06.webp",
+      "bytes": 30906,
+      "sha256": "7282e4ea21c6bc4d80e6750904cf4492e43cb918df53c27831d437e6a95937ce",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/07.webp",
+      "bytes": 40930,
+      "sha256": "b23e0453b5d8de2249f0429f72b3993a5c2be1ec98336ba289833b4fb0e778dc",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/08.webp",
+      "bytes": 15246,
+      "sha256": "2f32c19b19ea9a42ddeb9755879db6a0791f0352ea9e695ef2c91c4a1f4827f4",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/09.webp",
+      "bytes": 33678,
+      "sha256": "470bada9f48bc37edc80d70df7e7abe40f3dea54daa2375db973d96071c403e5",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/10.webp",
+      "bytes": 17080,
+      "sha256": "7cef058e842e32c176bd7e4a90f94379fea1bb257ddbe71bda5c07930e118a7c",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/11.webp",
+      "bytes": 28264,
+      "sha256": "c1b56dd91f629b374ebea63aac573038b356d7121a521e83f8e86cd54030178e",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/12.webp",
+      "bytes": 23974,
+      "sha256": "a7a3de62918473bfe90e8394a55f4cca3fb37e39890010716471e203b8a4da10",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/13.webp",
+      "bytes": 15770,
+      "sha256": "1786e704c4fed16f51bd58a5d153eeb884fa4be7d1eed006063e7d064a959250",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/14.webp",
+      "bytes": 37064,
+      "sha256": "9cc3fa8a0ff52f25223caf0c880498c00ef5a7da3cfc92f30099f87c2f76a286",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/15.webp",
+      "bytes": 52664,
+      "sha256": "22cef9c0b970f3922dce97a05fc4f3558dd60ae6e3da774e735282a44a1ca66b",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/16.webp",
+      "bytes": 41022,
+      "sha256": "91446884a5888c74112f0c719a12e023a968c5ffdd5a8cd64b0a760448209a40",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/17.webp",
+      "bytes": 28332,
+      "sha256": "defd81ea56f8d75bbe7b246662a3c023e0f7825e0bf98203e55ae27ca0872b42",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/18.webp",
+      "bytes": 28138,
+      "sha256": "51046bc16ced724901c856ad0e63f7491a625eacf8732f44398850f16d0d428c",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/19.webp",
+      "bytes": 16784,
+      "sha256": "460ca0c6fad7df6b4c44780166ad969a1f445327056467d85ff2f6bc4679f51e",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/20.webp",
+      "bytes": 28354,
+      "sha256": "a34976fae106acd2e43cccba3fac968e25f259f383da44d7a5e4c19c27dc4418",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/21.webp",
+      "bytes": 21510,
+      "sha256": "c3430a1263f575923d167e100ed7a2e5ef1f027ff0f59e083696e38cea200787",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/Field_Guide.pdf",
+      "bytes": 17761353,
+      "sha256": "022bf18c5d83e486578577a375972568cfe65cd11b5c748547affa4e31fd345f",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/lattice.webp",
+      "bytes": 192696,
+      "sha256": "4e2bcd1262f39ceb58203159c7b4b63e734ebd61e9fe19b5e335a8b781327b30",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/Mathematical_Companion.pdf",
+      "bytes": 191273,
+      "sha256": "aa6c56ed1b208fbcb34a2e8a763dace2246d9c09d85c7c31ea072e3ec2f0c4d2",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/Observatory_Tour.mp4",
+      "bytes": 9645936,
+      "sha256": "e7e9626de4a5748e8988099d582da48ded68003806b2afbc48fd7f512a343041",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/One_Integer_Three_Images.png",
+      "bytes": 1144602,
+      "sha256": "5290d4c8fe8ee3c869db16c33f3256cb8ee0b3151fc9af2372f830f6e07e5379",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/01_Divisors_210.png",
+      "bytes": 1093086,
+      "sha256": "02fe4b0cc8a36ea76dc2c998db8cd3aa758ca91d53a7f5fc7fd18163b3484ee0",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/02_Fifth_digit.png",
+      "bytes": 552146,
+      "sha256": "9f75b350ff28f3feea0ca9a3e7b8e4d65138e053a913ab55d13e43bceb9a7804",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/03_Carries.png",
+      "bytes": 605769,
+      "sha256": "ac14389f265203475eb0eccdd4e58b55fce01fe995afcd08c77d5efbd9aacfad",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/04_Matrix.png",
+      "bytes": 313886,
+      "sha256": "67cc4904e79c331eec10775d6bfc2c76fbc3d932c4761d4499a07a3500fabd33",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/05_Two_axes.png",
+      "bytes": 286759,
+      "sha256": "0efb40fe3cf923a359c1ff4f957acc16813a856c71039fad284aea060e37ab66",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/06_Shared_point.png",
+      "bytes": 1085253,
+      "sha256": "9c97992d55c074c4f04216e48ace34e1ed1a51a0d6d3561a7d3fa81fb978f241",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/07_Motion_filter.png",
+      "bytes": 1679681,
+      "sha256": "6bddea0e65be5a8e4767fdadd5e27b9d6e00e12af2215d2a0df9583f3d3373a3",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/08_Balance.png",
+      "bytes": 365077,
+      "sha256": "89d32618e897e756fed385d60d5795d814f2b103110c749d93bd27da044d3a24",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/09_Measured_cuts.png",
+      "bytes": 974323,
+      "sha256": "5b614bf480af4f611c825c6472c8616d20f492e4c54ced5cf9545a007f2af948",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/10_Tripod.png",
+      "bytes": 439236,
+      "sha256": "9dfe1800427bfdcb57ab3d80ee7cc30e6e0824fa7b1d1183e7880f5643b9157d",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/11_Return.png",
+      "bytes": 710553,
+      "sha256": "054fc676b158f6c787549e28a63ee77ba5c85cdbeca4085a782b88fe8698fdd3",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/12_Collision.png",
+      "bytes": 719952,
+      "sha256": "b1b3e920e605a53d01afbf9b92c97131710cbbffc4c60ab540ed1aac8c00824f",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/13_Velocities.png",
+      "bytes": 480475,
+      "sha256": "d52bc83de78bf49d5622b4a02aa69d295817039c8b78ef63621fb7c949d536e7",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/14_Dual.png",
+      "bytes": 1254284,
+      "sha256": "879b98f6f75febaf9eb2c1ffa2cd7203514a673f52d53e400d05f0eb5b2c053c",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/15_Marks.png",
+      "bytes": 1339819,
+      "sha256": "9419e0d095a60a84a1de8f80f65db2b01998408191d1156d94c384159392a9d9",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/16_Candidates.png",
+      "bytes": 589036,
+      "sha256": "6f3798760a0022eca0f1347f7853b09ade27fc99c1b94b4f371eff32374420bf",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/17_Thin_solid.png",
+      "bytes": 768983,
+      "sha256": "edd19e3c6f0b5376d123e614cee497520694d908e11c28930bc4b40c4489f91e",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/18_Obstruction.png",
+      "bytes": 712028,
+      "sha256": "e59d03523b8f604603a9239975b5bb108ff2aeddcfab24e5bbbd41e0dbd6f079",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/19_ABC.png",
+      "bytes": 381065,
+      "sha256": "11f842c9da871cb09af71d4c922862d8593ebdd556eef068ea9cdf29c8825b0c",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/20_Tensors.png",
+      "bytes": 591646,
+      "sha256": "deeaa4935b8203d966651bd5ff29a604ea3b1fb4aa0dbec6d84d322e368afcf2",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/plates/21_Cut.png",
+      "bytes": 480219,
+      "sha256": "3bf13df5dd94fd96d9618aa1b40dff04c24d613b49a20a0a9cd0ca3237527ce4",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/Research_Findings.pdf",
+      "bytes": 360436,
+      "sha256": "9efc3a7823c65c791da6d32e03ca002be1fe13679499a53adc8f2251d4a68bf5",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/tour.webp",
+      "bytes": 86006,
+      "sha256": "981d43a18f5601ecd1f1a7455297c278b0a99288d03701fb1b73fb60a9d98725",
+      "use": "Delivered intact"
+    },
+    {
+      "name": "/observatory/triptych.webp",
+      "bytes": 205468,
+      "sha256": "1ec6be1d0e7e94cec3533413735ca3b66b498b28562f1246a3df8b1778e57379",
+      "use": "Delivered intact"
+    }
+  ],
+  "shared": {
+    "controls": "src/app/arithmetic/observatory/instrument.tsx",
+    "templates": "src/app/arithmetic/observatory/engine/app.js",
+    "inputAndCleanup": "src/app/arithmetic/observatory/engine/controls.js",
+    "canvas": "src/app/arithmetic/observatory/engine/draw.js",
+    "guide": "src/app/arithmetic/observatory/guide.ts",
+    "site": "src/lib/observatory.ts",
+    "features": [
+      "Shared A and B, swap, prime, depth",
+      "Follow A and connected experiments",
+      "Field notes and sources",
+      "Presets, reset, stepping, speed, play and pause",
+      "Camera, touch, zoom and full screen",
+      "Point search and activation",
+      "2400 by 1800 PNG export",
+      "Validated shared link",
+      "Static plate and reading fallback"
+    ],
+    "browserEvidence": "production-journey.json",
+    "discovery": "discovery-browser.json"
+  },
+  "instruments": [
+    {
+      "id": "observatory:divisors",
+      "slug": "divisors",
+      "name": "Divisors",
+      "title": "Paths through 210",
+      "url": "https://everythingequation.com/arithmetic/observatory/divisors",
+      "question": "How many ways can you climb from 1 to 210?",
+      "formulaTeX": "\\tau(n)=\\prod_{p\\mid n}\\bigl(v_p(n)+1\\bigr)",
+      "notation": "For positive n, τ counts divisors. The exponent of p in a divisor runs from zero to vₚ(n). Taking the smaller exponent at each prime gives the gcd, and taking the larger gives the lcm.",
+      "scope": "Only the connections and labels encode divisibility. A crossing without a point adds no route. Paper VI uses the same prime exponents to measure the image of multiplication by 12.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=3",
+      "sources": [
+        {
+          "label": "VI · §1 · Multiplication by 12",
+          "url": "https://everythingequation.com/research/common-integral-images/section-1#display-1",
+          "page": 4,
+          "paper": "common-integral-images",
+          "chapter": "section-1",
+          "record": "common-integral-images:equation:section-1-7f10f2b5f55a77da",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=4",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Aequation%3Asection-1-7f10f2b5f55a77da#index"
+        },
+        {
+          "label": "V · Main Theorem B · Image defect",
+          "url": "https://everythingequation.com/research/common-arithmetic-integers/section-4#theorem-B",
+          "page": 28,
+          "paper": "common-arithmetic-integers",
+          "chapter": "section-4",
+          "record": "common-arithmetic-integers:theorem:B",
+          "publication": "https://everythingequation.com/papers/common-arithmetic-integers",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-arithmetic-integers.pdf#page=28",
+          "workIndex": "https://everythingequation.com/research-data/work/common-arithmetic-integers.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-arithmetic-integers&record=common-arithmetic-integers%3Atheorem%3AB#index"
+        },
+        {
+          "label": "Mathematical Companion · p. 2",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=2",
+          "page": 2
+        }
+      ],
+      "scene": 0,
+      "features": "A, B, sum, product, gcd, lcm. Prime layers or log height. Node selection.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/layers.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "sieve comparisons": 19998,
+          "operations": 132,
+          "complete intervals": 534,
+          "cover relations": 8868,
+          "log-height points": 308
+        },
+        "examples": {
+          "a": 12,
+          "b": 30,
+          "lcm": 60,
+          "omega": 4,
+          "divisors": 12,
+          "covers": 20
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 1",
+      "browser": {
+        "slug": "divisors",
+        "initial": {
+          "a": 210,
+          "b": 12,
+          "p": null,
+          "step": 4,
+          "labels": "210 = 2 × 3 × 5 × 7 · 16 of 16 divisors lit",
+          "description": "01   /   DIVISIBILITY\nThe shape of 210\n\nStart at 1. Each coloured thread multiplies by one prime. Follow every possible route to the same number.",
+          "stats": "2 × 3 × 5 × 7\nDivisors\n16\nCommon factor of A and B\n6\n\nThe layer Ω counts prime factors with repetition.",
+          "modes": {
+            "a": 210,
+            "op": 0,
+            "metric": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"metric\"][data-val=\"1\"]",
+          "[data-key=\"metric\"][data-val=\"0\"]",
+          "[data-key=\"op\"][data-val=\"5\"]",
+          "[data-key=\"op\"][data-val=\"4\"]",
+          "[data-key=\"op\"][data-val=\"3\"]",
+          "[data-key=\"op\"][data-val=\"2\"]",
+          "[data-key=\"op\"][data-val=\"1\"]",
+          "[data-key=\"op\"][data-val=\"0\"]",
+          "[data-key=\"a\"][data-val=\"210\"]",
+          "[data-key=\"a\"][data-val=\"30\"]",
+          "[data-key=\"a\"][data-val=\"12\"]",
+          "[data-key=\"a\"][data-val=\"7\"]",
+          "[data-key=\"a\"][data-val=\"5\"]",
+          "[data-key=\"a\"][data-val=\"3\"]",
+          "[data-key=\"a\"][data-val=\"2\"]",
+          "[data-key=\"a\"][data-val=\"1\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 0,
+        "transitions": 84,
+        "errors": [],
+        "preset": {
+          "a": 12,
+          "b": 30,
+          "p": null,
+          "step": 4,
+          "labels": "60 = 2² × 3 × 5 · 12 of 12 divisors lit",
+          "description": "01   /   DIVISIBILITY\nThe shape of 60\n\nStart at 1. Each coloured thread multiplies by one prime. Follow every possible route to the same number.",
+          "stats": "2² × 3 × 5\nDivisors\n12\nCommon factor of A and B\n6\n\nA and B both divide this least common multiple. The layer Ω counts prime factors with repetition.",
+          "modes": {
+            "a": 12,
+            "op": 5,
+            "metric": 0
+          }
+        },
+        "inspector": "1 / 16 21 = 3 × 7\nInspect 21 as A"
+      },
+      "accessibility": {
+        "slug": "divisors",
+        "accessibleControls": 39,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 3,
+        "comparisons": 40,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "01"
+      ]
+    },
+    {
+      "id": "observatory:residues",
+      "slug": "residues",
+      "name": "Residues",
+      "title": "The first split",
+      "url": "https://everythingequation.com/arithmetic/observatory/residues",
+      "question": "How long can 13 and 29 look identical?",
+      "formulaTeX": "A\\equiv B\\pmod{p^k}\\iff v_p(A-B)\\ge k",
+      "notation": "Depth k keeps the first k base-p digits. The exponent vₚ(A − B) counts how many agree, with infinite agreement when A = B.",
+      "scope": "Image size measures a different loss. At depth k, multiplication by A hides the smaller of k and vₚ(A) layers. The instrument knows the prime factors of its inputs. A finite list of tests alone can miss another prime.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=4",
+      "relatedLab": {
+        "title": "Congruent matrices",
+        "url": "https://everythingequation.com/arithmetic#congruence"
+      },
+      "sources": [
+        {
+          "label": "III · §1.1 · The two matrices",
+          "url": "https://everythingequation.com/research/fixed-prime/section-1#p-0001-b-10",
+          "page": 1,
+          "paper": "fixed-prime",
+          "chapter": "section-1",
+          "record": "fixed-prime:equation:p-0001-b-10",
+          "publication": "https://everythingequation.com/papers/fixed-prime",
+          "pdf": "https://everythingequation.com/publications/research-editions/fixed-prime.pdf#page=1",
+          "workIndex": "https://everythingequation.com/research-data/work/fixed-prime.json",
+          "discovery": "https://everythingequation.com/discovery?paper=fixed-prime&record=fixed-prime%3Aequation%3Ap-0001-b-10#index"
+        },
+        {
+          "label": "III · Proposition 2.6 · The rank bound",
+          "url": "https://everythingequation.com/research/fixed-prime/section-2#p-0008-b-05",
+          "page": 8,
+          "paper": "fixed-prime",
+          "chapter": "section-2",
+          "record": "fixed-prime:proposition:2.6",
+          "publication": "https://everythingequation.com/papers/fixed-prime",
+          "pdf": "https://everythingequation.com/publications/research-editions/fixed-prime.pdf#page=8",
+          "workIndex": "https://everythingequation.com/research-data/work/fixed-prime.json",
+          "discovery": "https://everythingequation.com/discovery?paper=fixed-prime&record=fixed-prime%3Aproposition%3A2.6#index"
+        },
+        {
+          "label": "VI · §1 · Successive depths",
+          "url": "https://everythingequation.com/research/common-integral-images/section-1#display-2",
+          "page": 4,
+          "paper": "common-integral-images",
+          "chapter": "section-1",
+          "record": "common-integral-images:equation:section-1-97e853b59fae95f9",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=4",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Aequation%3Asection-1-97e853b59fae95f9#index"
+        },
+        {
+          "label": "Mathematical Companion · p. 3",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=3",
+          "page": 3
+        }
+      ],
+      "scene": 1,
+      "features": "Digit paths, matrix lifts, diagonal or saturated index, modular addition.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/layers.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "depth and carry tests": 1694,
+          "index reconstructions": 726,
+          "matrix pairs": 16,
+          "path labels": 274
+        },
+        "examples": {
+          "separation13and29at2": 5,
+          "tower12atDepth1": 6,
+          "rankTest": {
+            "Q": 16,
+            "t": 4,
+            "X": [
+              0,
+              0,
+              0,
+              -4,
+              0,
+              0,
+              -1,
+              -4,
+              0
+            ],
+            "Y": [
+              -16,
+              -64,
+              -256,
+              -4,
+              -16,
+              -64,
+              -1,
+              -4,
+              -16
+            ],
+            "rank": 1,
+            "norm": 5.744562646538029,
+            "bound": 0.3694507350801933
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 2",
+      "browser": {
+        "slug": "residues",
+        "initial": {
+          "a": 13,
+          "b": 29,
+          "p": 2,
+          "step": 5,
+          "labels": "At depth 5 the residues are 13 and 29",
+          "description": "02   /   PRIME RESOLUTION\nWhen numbers separate\n\nTwo numbers travel together until a finer measurement distinguishes them. Each step adds one more base-p digit.",
+          "stats": "A ≢ B (mod 2⁵)\nA, B residues\n13 , 29\nFirst separation\ndepth 5\nClipped lengths\n0 , 0\n\nEach length counts missing residue layers for multiplication by that number.",
+          "modes": {
+            "res": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"res\"][data-val=\"3\"]",
+          "[data-key=\"res\"][data-val=\"2\"]",
+          "[data-key=\"block\"][data-val=\"2\"]",
+          "[data-key=\"block\"][data-val=\"1\"]",
+          "[data-key=\"block\"][data-val=\"0\"]",
+          "[data-key=\"res\"][data-val=\"1\"]",
+          "[data-key=\"alt\"][data-val=\"1\"]",
+          "[data-key=\"alt\"][data-val=\"0\"]",
+          "[data-key=\"h\"][data-val=\"2\"]",
+          "[data-key=\"h\"][data-val=\"1\"]",
+          "[data-key=\"res\"][data-val=\"0\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 53,
+        "transitions": 151,
+        "errors": [],
+        "preset": {
+          "a": 13,
+          "b": 29,
+          "p": 2,
+          "step": 4,
+          "labels": "At depth 4 the residues are 13 and 13",
+          "description": "02   /   PRIME RESOLUTION\nWhen numbers separate\n\nTwo numbers travel together until a finer measurement distinguishes them. Each step adds one more base-p digit.",
+          "stats": "A ≡ B (mod 2⁴)\nA, B residues\n13 , 13\nFirst separation\ndepth 5\nClipped lengths\n0 , 0\n\nEach length counts missing residue layers for multiplication by that number.",
+          "modes": {
+            "res": 0
+          }
+        },
+        "inspector": "1 / 7 Depth 0 · residue 0"
+      },
+      "accessibility": {
+        "slug": "residues",
+        "accessibleControls": 27,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 28,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "id": "observatory:image",
+      "slug": "image",
+      "name": "Image",
+      "title": "Two grids, one index",
+      "url": "https://everythingequation.com/arithmetic/observatory/image",
+      "question": "Can two maps miss the same number of points in different places?",
+      "formulaTeX": "S_b(n)=\\{(x,y)\\in\\mathbb Z^2:n\\mid x+by\\}",
+      "notation": "The full modulus n is A. Compare slope b = 1 with b = B. Their overlap as a fraction of either grid is gcd(n, B − 1) divided by n, counted over a complete period.",
+      "scope": "Paper IV gives the slope-one example. The grid works for every B. Paper V compares ordered lines under the extra conditions A > 2 and gcd(A, B) = 1. For 12 and 5, Motion keeps only 3, since the exponent of 2 vanishes modulo 2. Saturation fills the grid.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=8",
+      "relatedLab": {
+        "title": "Literal integral image",
+        "url": "https://everythingequation.com/arithmetic#literal-image"
+      },
+      "sources": [
+        {
+          "label": "IV · §1.1 · A shared input",
+          "url": "https://everythingequation.com/research/integral-images/section-1#display-2",
+          "page": 2,
+          "paper": "integral-images",
+          "chapter": "section-1",
+          "record": "integral-images:equation:section-1-f3816e6a0bad5d66",
+          "publication": "https://everythingequation.com/papers/integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/integral-images.pdf#page=2",
+          "workIndex": "https://everythingequation.com/research-data/work/integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=integral-images&record=integral-images%3Aequation%3Asection-1-f3816e6a0bad5d66#index"
+        },
+        {
+          "label": "V · Proposition 19.3 · Local types",
+          "url": "https://everythingequation.com/research/common-arithmetic-integers/section-19#proposition-19.3",
+          "page": 129,
+          "paper": "common-arithmetic-integers",
+          "chapter": "section-19",
+          "record": "common-arithmetic-integers:proposition:19.3",
+          "publication": "https://everythingequation.com/papers/common-arithmetic-integers",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-arithmetic-integers.pdf#page=129",
+          "workIndex": "https://everythingequation.com/research-data/work/common-arithmetic-integers.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-arithmetic-integers&record=common-arithmetic-integers%3Aproposition%3A19.3#index"
+        },
+        {
+          "label": "Research Findings · PDF p. 1",
+          "url": "https://everythingequation.com/observatory/Research_Findings.pdf#page=1",
+          "page": 1
+        },
+        {
+          "label": "Mathematical Companion · p. 5",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=5",
+          "page": 5
+        }
+      ],
+      "scene": 2,
+      "features": "Two individual grids or overlay. Full, local, motion dual or saturation.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/layers.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "grid comparisons": 6488,
+          "local sign costs": 1622,
+          "coloured grid points": 25956
+        },
+        "examples": {
+          "slopesAt12": [
+            12,
+            4,
+            3,
+            1
+          ],
+          "signCostAt12": {
+            "plus": 3,
+            "minus": 2,
+            "local": [
+              {
+                "p": 2,
+                "q": 4,
+                "A": 1,
+                "B": 2
+              },
+              {
+                "p": 3,
+                "q": 3,
+                "A": 3,
+                "B": 1
+              }
+            ],
+            "best": 1
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 3",
+      "browser": {
+        "slug": "image",
+        "initial": {
+          "a": 12,
+          "b": 5,
+          "p": null,
+          "step": 0,
+          "labels": "Index 12 · overlap 1 / 3",
+          "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+          "stats": "Two grids mod 12\nIndex per grid\n12\nOriginal index A\n12\nOverlap per full period\n1 / 3\n\nAt the original modulus A = 12, the ordered line triples agree locally. No single global sign works.",
+          "modes": {
+            "visible": 2,
+            "stripe": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"stripe\"][data-val=\"3\"]",
+          "[data-key=\"stripe\"][data-val=\"2\"]",
+          "[data-key=\"stripe\"][data-val=\"1\"]",
+          "[data-key=\"stripe\"][data-val=\"0\"]",
+          "[data-key=\"visible\"][data-val=\"2\"]",
+          "[data-key=\"visible\"][data-val=\"1\"]",
+          "[data-key=\"visible\"][data-val=\"0\"]"
+        ],
+        "ranges": {
+          "k": [
+            "1",
+            "10",
+            "1"
+          ]
+        },
+        "speed": true,
+        "primes": 11,
+        "transitions": 60,
+        "errors": [],
+        "preset": {
+          "a": 12,
+          "b": 5,
+          "p": 2,
+          "step": 1,
+          "labels": "Index 4 · overlap 1 / 1",
+          "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+          "stats": "Two grids mod 4\nIndex per grid\n4\nOriginal index A\n12\nOverlap per full period\n1 / 1\n\nAt the original modulus A = 12, the ordered line triples agree locally. No single global sign works.",
+          "modes": {
+            "visible": 2,
+            "stripe": 1
+          }
+        },
+        "inspector": "1 / 709 (0, -15) mod 12\nx + y ≡ 9\nx + By ≡ 9"
+      },
+      "accessibility": {
+        "slug": "image",
+        "accessibleControls": 30,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 31,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "06",
+        "07"
+      ]
+    },
+    {
+      "id": "observatory:scale",
+      "slug": "scale",
+      "name": "Scale",
+      "title": "One fraction, many sizes",
+      "url": "https://everythingequation.com/arithmetic/observatory/scale",
+      "question": "How can a shrinking fraction grow at a prime?",
+      "formulaTeX": "\\log |x|_\\infty+\\sum_p\\log |x|_p=0",
+      "notation": "For nonzero rational x, infinity means ordinary size. The contribution at p is −vₚ(x) log p. A prime in the denominator has negative exponent. Only finitely many primes contribute.",
+      "scope": "The product formula is exact. The bars rescale and logarithms are rounded. In Paper I, ring A requires zero denominator growth rate and ring O requires nonpositive real growth rate. For a constant sequence, both logarithms divided by the step tend to zero.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=10",
+      "sources": [
+        {
+          "label": "I · §2.1 · The two rings",
+          "url": "https://everythingequation.com/research/sequence-fields/section-2#p-0006-b-04",
+          "page": 6,
+          "paper": "sequence-fields",
+          "chapter": "section-2",
+          "record": "sequence-fields:equation:p-0006-b-04",
+          "publication": "https://everythingequation.com/papers/sequence-fields",
+          "pdf": "https://everythingequation.com/publications/research-editions/sequence-fields.pdf#page=6",
+          "workIndex": "https://everythingequation.com/research-data/work/sequence-fields.json",
+          "discovery": "https://everythingequation.com/discovery?paper=sequence-fields&record=sequence-fields%3Aequation%3Ap-0006-b-04#index"
+        },
+        {
+          "label": "I · Proposition 2.1 · The sequence field",
+          "url": "https://everythingequation.com/research/sequence-fields/section-2#p-0006-b-07",
+          "page": 6,
+          "paper": "sequence-fields",
+          "chapter": "section-2",
+          "record": "sequence-fields:proposition:2.1",
+          "publication": "https://everythingequation.com/papers/sequence-fields",
+          "pdf": "https://everythingequation.com/publications/research-editions/sequence-fields.pdf#page=6",
+          "workIndex": "https://everythingequation.com/research-data/work/sequence-fields.json",
+          "discovery": "https://everythingequation.com/discovery?paper=sequence-fields&record=sequence-fields%3Aproposition%3A2.1#index"
+        },
+        {
+          "label": "Mathematical Companion · p. 2",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=2",
+          "page": 2
+        }
+      ],
+      "scene": 3,
+      "features": "Powers and constant sequences. Real and finite contributions.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/layers.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "product balances": 30066,
+          "reduced ratios": 10022,
+          "signed place bars": 480
+        },
+        "examples": {
+          "ratio12to30": {
+            "x": 2,
+            "y": 5,
+            "terms": [
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                -1
+              ]
+            ],
+            "cost": 1.6094379124341003,
+            "rate": -0.916290731874155,
+            "h": 1.6094379124341003
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 4",
+      "browser": {
+        "slug": "scale",
+        "initial": {
+          "a": 12,
+          "b": 30,
+          "p": null,
+          "step": 4,
+          "labels": "j = 4 · log real size -3.6652 · finite sum 3.6652",
+          "description": "04   /   THE REAL PLACE\nTwo ways to be small\n\nWatch one rational number at every place where its size differs from 1. A denominator and a real magnitude tell different stories.",
+          "stats": "xⱼ = (2 / 5)⁴\nlog denominator / j\n1.6094\nlog real size / j\n-0.9163\nRing A · limit cost = 0\nno\nRing O · limit rate ≤ 0\nyes\n\nEvery other finite place contributes exactly zero. Here both limits follow from the sequence formula.",
+          "modes": {
+            "scale": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"scale\"][data-val=\"1\"]",
+          "[data-key=\"scale\"][data-val=\"0\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 0,
+        "transitions": 38,
+        "errors": [],
+        "preset": {
+          "a": 12,
+          "b": 30,
+          "p": null,
+          "step": 4,
+          "labels": "j = 4 · log real size -0.9163 · finite sum 0.9163",
+          "description": "04   /   THE REAL PLACE\nTwo ways to be small\n\nWatch one rational number at every place where its size differs from 1. A denominator and a real magnitude tell different stories.",
+          "stats": "xⱼ = (2 / 5)\nlog denominator / j\n0.4024\nlog real size / j\n-0.2291\nRing A · limit cost = 0\nyes\nRing O · limit rate ≤ 0\nyes\n\nEvery other finite place contributes exactly zero. Here both limits follow from the sequence formula.",
+          "modes": {
+            "scale": 1
+          }
+        },
+        "inspector": "1 / 3 Place 2\nlog |xⱼ| = -2.772589"
+      },
+      "accessibility": {
+        "slug": "scale",
+        "accessibleControls": 24,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 25,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "08"
+      ]
+    },
+    {
+      "id": "observatory:flags",
+      "slug": "flags",
+      "name": "Flags",
+      "title": "A shared midpoint",
+      "url": "https://everythingequation.com/arithmetic/observatory/flags",
+      "question": "Where can three equally distant points share a midpoint?",
+      "formulaTeX": "\\mu(U_s\\cap V_t)=\\Pr(X\\ge s)\\Pr(Y\\ge t)",
+      "notation": "The two independent Gaussian scores X and Y have mean zero and variance log 2. Their cuts at s and t have joint mass ¼ at zero. The calculation includes tails beyond the visible surface.",
+      "scope": "Independence permits the product here. The tripod uses the distance between whole flags, with D = √(2 log 2). Its branch lengths describe these four points only.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=11",
+      "relatedLab": {
+        "title": "Gaussian signs",
+        "url": "https://everythingequation.com/arithmetic#gaussian"
+      },
+      "sources": [
+        {
+          "label": "II · Definition 2.5 · Real filtrations",
+          "url": "https://everythingequation.com/research/measured-subspaces/section-2#p-0010-b-10",
+          "page": 10,
+          "paper": "measured-subspaces",
+          "chapter": "section-2",
+          "record": "measured-subspaces:definition:2.5",
+          "publication": "https://everythingequation.com/papers/measured-subspaces",
+          "pdf": "https://everythingequation.com/publications/research-editions/measured-subspaces.pdf#page=10",
+          "workIndex": "https://everythingequation.com/research-data/work/measured-subspaces.json",
+          "discovery": "https://everythingequation.com/discovery?paper=measured-subspaces&record=measured-subspaces%3Adefinition%3A2.5#index"
+        },
+        {
+          "label": "VI · Theorem E.2(ii) · Three flags",
+          "url": "https://everythingequation.com/research/common-integral-images/appendix-e#theorem-E.2",
+          "page": 99,
+          "paper": "common-integral-images",
+          "chapter": "appendix-e",
+          "record": "common-integral-images:theorem:E.2",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=99",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Atheorem%3AE.2#index"
+        },
+        {
+          "label": "Mathematical Companion · p. 4",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=4",
+          "page": 4
+        }
+      ],
+      "scene": 4,
+      "features": "Independent Gaussian thresholds, defect at chosen prime and depth, XOR tripod.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/layers.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "cut pairs": 289,
+          "independent bit pairs": 3,
+          "equal tripod arms": 3,
+          "rounded mass labels": 3
+        },
+        "examples": {
+          "center": {
+            "x": 0.5,
+            "y": 0.5,
+            "mu": 0.25
+          },
+          "corner": {
+            "x": 0.008147399509415953,
+            "y": 0.008147399509415953,
+            "mu": 6.638011876603132e-05
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 5",
+      "browser": {
+        "slug": "flags",
+        "initial": {
+          "a": 210,
+          "b": 12,
+          "p": 2,
+          "step": 8,
+          "labels": "s = 0 · t = 0 · intersection mass 0.25000",
+          "description": "05   /   MEASURED SUBSPACES\nDimension as probability\n\nSlide two thresholds across independent binary flags. The probability above both cuts measures the dimension of their intersection.",
+          "stats": "μ(U ∩ V) ≈ 0.2500\nFirst cut μ(U)\n0.5000\nSecond cut μ(V)\n0.5000\nJoin μ(U + V)\n0.7500\nDefect on U ∩ V\n0.2500\n\nThe last row tests multiplication by A = 210 at p = 2, depth 4. Each missing layer weighs μ(U ∩ V).",
+          "modes": {
+            "flag": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"flag\"][data-val=\"1\"]",
+          "[data-key=\"flag\"][data-val=\"0\"]"
+        ],
+        "ranges": {
+          "u": [
+            "-2",
+            "2",
+            "0.25"
+          ],
+          "v": [
+            "-2",
+            "2",
+            "0.25"
+          ],
+          "k": [
+            "0",
+            "12",
+            "1"
+          ]
+        },
+        "speed": true,
+        "primes": 22,
+        "transitions": 155,
+        "errors": [],
+        "preset": {
+          "a": 210,
+          "b": 12,
+          "p": null,
+          "step": 0,
+          "labels": "Three branches · each has length D / 2",
+          "description": "05   /   MEASURED SUBSPACES\nA triangle that branches\n\nObserve two bits separately, then their parity. Three equally distant flags have one shared midpoint in the flag metric.",
+          "stats": "D = √(2 log 2)\nDistance to M\n0.5887\nEuclidean prediction\n1.0197\n\nRead the branch lengths as path distances. No Euclidean triangle preserves these four points.",
+          "modes": {
+            "flag": 1
+          }
+        }
+      },
+      "accessibility": {
+        "slug": "flags",
+        "accessibleControls": 29,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 3,
+        "comparisons": 27,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "09",
+        "10"
+      ]
+    },
+    {
+      "id": "observatory:rotation",
+      "slug": "rotation",
+      "name": "Rotation",
+      "title": "A turn measures depth",
+      "url": "https://everythingequation.com/arithmetic/observatory/rotation",
+      "question": "What can grow when the vector stays the same length?",
+      "formulaTeX": "\\begin{gathered}\\Delta h=h(U_p^k G_e)-h(G_e)\\\\\\Delta h=(\\log p)\\max(0,k-v_p(A))\\end{gathered}",
+      "notation": "Gₑ is the graph of multiplication by A with its output placed on the first of five axes. Turn the output k times by Uₚ. The graph height h rises by the natural log of the number of residues reached at depth k.",
+      "scope": "In Joint angles, A and B label return moduli for the identity map. Both 2 and 168 give projection ½ onto the start, even though the full denominators differ by a factor of 84. Each circle shows one angle.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=13",
+      "relatedLab": {
+        "title": "Prime returns",
+        "url": "https://everythingequation.com/arithmetic#prime-returns"
+      },
+      "sources": [
+        {
+          "label": "VI · Theorem 11.1 · Prime returns",
+          "url": "https://everythingequation.com/research/common-integral-images/section-11#theorem-11.1",
+          "page": 25,
+          "paper": "common-integral-images",
+          "chapter": "section-11",
+          "record": "common-integral-images:theorem:11.1",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=25",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Atheorem%3A11.1#index"
+        },
+        {
+          "label": "VI · Equation (7) · Graph height",
+          "url": "https://everythingequation.com/research/common-integral-images/section-11#eq-graph",
+          "page": 25,
+          "paper": "common-integral-images",
+          "chapter": "section-11",
+          "record": "common-integral-images:equation:eq-graph",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=25",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Aequation%3Aeq-graph#index"
+        },
+        {
+          "label": "Research Findings · PDF p. 8",
+          "url": "https://everythingequation.com/observatory/Research_Findings.pdf#page=8",
+          "page": 8
+        },
+        {
+          "label": "Mathematical Companion · p. 6",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=6",
+          "page": 6
+        }
+      ],
+      "scene": 5,
+      "features": "Single prime with exact vector or joint returns including 2 and 168.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/return.js",
+        "src/app/arithmetic/observatory/engine/experiments.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "graph gains": 47931,
+          "orthogonal frames": 15977,
+          "joint moduli": 9999,
+          "additional deep frames": 1,
+          "coordinate bars": 195,
+          "image length points": 507
+        },
+        "examples": {
+          "paired": [
+            {
+              "m": 2,
+              "factors": [
+                {
+                  "p": 2,
+                  "k": 1,
+                  "dotNum": "1",
+                  "den": "2"
+                }
+              ],
+              "dotNum": "1",
+              "den": "2",
+              "vectorDen": "2",
+              "chord": 1,
+              "unitGain": 0.6931471805599453
+            },
+            {
+              "m": 168,
+              "factors": [
+                {
+                  "p": 2,
+                  "k": 3,
+                  "dotNum": "7",
+                  "den": "8"
+                },
+                {
+                  "p": 3,
+                  "k": 1,
+                  "dotNum": "-2",
+                  "den": "3"
+                },
+                {
+                  "p": 7,
+                  "k": 1,
+                  "dotNum": "-6",
+                  "den": "7"
+                }
+              ],
+              "dotNum": "1",
+              "den": "2",
+              "vectorDen": "168",
+              "chord": 1,
+              "unitGain": 5.123963979403259
+            }
+          ],
+          "atTwoDepth4": {
+            "N": 2,
+            "loss": 2,
+            "index": "4",
+            "gain": 1.3862943611198906
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 6",
+      "browser": {
+        "slug": "rotation",
+        "initial": {
+          "a": 12,
+          "b": 12,
+          "p": 3,
+          "step": 9,
+          "labels": "Depth 9 · image length 8 · denominator 3⁹",
+          "description": "06   /   PRIME RETURNS\nA turn measures depth\n\nA rational rotation in five dimensions keeps the real length fixed. Its denominators grow at every turn. The graph of multiplication by A reads this growth.",
+          "stats": "N = 9 − 1 = 8\nFull denominator\n3⁹\nGraph gain N log p\n8.7889\nDefect · missing layers\n1\n\nThe orbit depends on p. The gap between the dotted line and the image length depends on A. Open the guide for the exact vector.",
+          "modes": {
+            "rot": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"rot\"][data-val=\"1\"]",
+          "[data-key=\"rot\"][data-val=\"0\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 22,
+        "transitions": 52,
+        "errors": [],
+        "preset": {
+          "a": 2,
+          "b": 168,
+          "p": null,
+          "step": 1,
+          "labels": "Denominators 2 and 168",
+          "description": "06   /   PRIME RETURNS\nOne angle, two heights\n\nCompare two simultaneous returns. Can the visible angle to the starting point tell you the denominator of the full vector?",
+          "stats": "m = 2 and 168\nAngle A\n1.04720 rad\nAngle B\n1.04720 rad\n\nHere A and B label the return moduli. The scalar map is the identity.",
+          "modes": {
+            "rot": 1
+          }
+        },
+        "inspector": "1 / 23 step 0 · denominator 3⁰"
+      },
+      "accessibility": {
+        "slug": "rotation",
+        "accessibleControls": 26,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 27,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "observatory:motion",
+      "slug": "motion",
+      "name": "Motion",
+      "title": "One direction per prime",
+      "url": "https://everythingequation.com/arithmetic/observatory/motion",
+      "question": "Why does a prime shared by two coordinates count only once?",
+      "formulaTeX": "\\begin{gathered}\\theta_p=(v_p(x),v_p(y))\\bmod p\\\\{}[\\Gamma:\\mathbb Z^2]=\\prod_{\\theta_p\\ne 0}p\\end{gathered}",
+      "notation": "At the torus point (x, y), add the step θₚ divided by p to the integer lattice for every nonzero pair. The resulting lattice Γ has a dual consisting of integer pairs that give whole numbers when paired with every step.",
+      "scope": "These are tangent directions. In the separate abc example, 1 + 3 = 4 gives minimum 4/6 with all prime factors and 4/3 under the stricter Euler condition. A calculation for one triple leaves the uniform bound open.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=15",
+      "sources": [
+        {
+          "label": "VI · Theorem 17.4 · Duality",
+          "url": "https://everythingequation.com/research/common-integral-images/section-17#theorem-17.4",
+          "page": 52,
+          "paper": "common-integral-images",
+          "chapter": "section-17",
+          "record": "common-integral-images:theorem:17.4",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=52",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Atheorem%3A17.4#index"
+        },
+        {
+          "label": "VI · Corollary 17.7 · Rational abc",
+          "url": "https://everythingequation.com/research/common-integral-images/section-17#corollary-17.7",
+          "page": 56,
+          "paper": "common-integral-images",
+          "chapter": "section-17",
+          "record": "common-integral-images:corollary:17.7",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=56",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Acorollary%3A17.7#index"
+        },
+        {
+          "label": "VI · Equation (23) · Active primes",
+          "url": "https://everythingequation.com/research/common-integral-images/section-17#eq-activerad",
+          "page": 56,
+          "paper": "common-integral-images",
+          "chapter": "section-17",
+          "record": "common-integral-images:equation:eq-activerad",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=56",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Aequation%3Aeq-activerad#index"
+        },
+        {
+          "label": "Research Findings · PDF p. 3",
+          "url": "https://everythingequation.com/observatory/Research_Findings.pdf#page=3",
+          "page": 3
+        },
+        {
+          "label": "Mathematical Companion · p. 7",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=7",
+          "page": 7
+        }
+      ],
+      "scene": 6,
+      "features": "Two inputs or a power pair, velocity tile, dual grid and primitive abc comparison.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/experiments.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "contact tables": 9844,
+          "dual points": 49005,
+          "velocity classes shown": 5164,
+          "primitive triples": 19622,
+          "bar positions": 38
+        },
+        "examples": {
+          "torus12power5": {
+            "digits": [
+              {
+                "p": 2,
+                "i": 0,
+                "j": 0
+              },
+              {
+                "p": 3,
+                "i": 1,
+                "j": 2
+              }
+            ],
+            "active": [
+              {
+                "p": 3,
+                "i": 1,
+                "j": 2
+              }
+            ],
+            "index": 3
+          },
+          "primitive1plus3": {
+            "g": 1,
+            "x": 1,
+            "y": 3,
+            "c": 4,
+            "digits": [
+              {
+                "i": 2,
+                "p": 2,
+                "e": 2,
+                "live": false
+              },
+              {
+                "i": 1,
+                "p": 3,
+                "e": 1,
+                "live": true
+              }
+            ],
+            "radical": 6,
+            "active": 3
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 7",
+      "browser": {
+        "slug": "motion",
+        "initial": {
+          "a": 12,
+          "b": 30,
+          "p": null,
+          "step": 3,
+          "labels": "Index 30 · active primes 2, 3, 5",
+          "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+          "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n30\nFull index\n30\nActive primes\n3 / 3\n\nLog velocities are tangent vectors. Play adds primes to the lattice, one direction at a time.",
+          "modes": {
+            "vel": 0,
+            "dual": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"dual\"][data-val=\"1\"]",
+          "[data-key=\"dual\"][data-val=\"0\"]",
+          "[data-key=\"vel\"][data-val=\"2\"]",
+          "[data-key=\"vel\"][data-val=\"1\"]",
+          "[data-key=\"vel\"][data-val=\"0\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 0,
+        "transitions": 28,
+        "errors": [],
+        "preset": {
+          "a": 12,
+          "b": 5,
+          "p": null,
+          "step": 2,
+          "labels": "Index 3 · active primes 3",
+          "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+          "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n3\nFull index\n3\nActive primes\n1 / 2\n\nCompare the dual with Image → Slope B → Motion. Both impose the same test when all places are included.",
+          "modes": {
+            "vel": 1,
+            "dual": 1
+          }
+        },
+        "inspector": "1 / 30 (0 / 30, 0 / 30)"
+      },
+      "accessibility": {
+        "slug": "motion",
+        "accessibleControls": 27,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 28,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "13",
+        "14",
+        "19"
+      ]
+    },
+    {
+      "id": "observatory:marks",
+      "slug": "marks",
+      "name": "Marks",
+      "title": "A walk that closes",
+      "url": "https://everythingequation.com/arithmetic/observatory/marks",
+      "question": "How many additions bring you back to the start?",
+      "formulaTeX": "\\operatorname{ord}((A-B)P)=\\frac{N}{\\gcd(N,A-B)}",
+      "notation": "P generates a cyclic group of N divisor classes. After k additions the coefficient of P is k(A − B). The first positive k for which N divides this coefficient gives the return time.",
+      "scope": "The circles show group addition. In Recover, the fixed comparisons distinguish residues modulo 1,479 on the first curve or 740 on the second. Adding that modulus to A leaves every reading unchanged.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=18",
+      "sources": [
+        {
+          "label": "VI · §21.2 · Order of a difference",
+          "url": "https://everythingequation.com/research/common-integral-images/section-21#display-28",
+          "page": 87,
+          "paper": "common-integral-images",
+          "chapter": "section-21",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=87",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json"
+        },
+        {
+          "label": "VI · Theorem 21.2 · Marked periods",
+          "url": "https://everythingequation.com/research/common-integral-images/section-21#theorem-21.2",
+          "page": 76,
+          "paper": "common-integral-images",
+          "chapter": "section-21",
+          "record": "common-integral-images:theorem:21.2",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=76",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Atheorem%3A21.2#index"
+        },
+        {
+          "label": "V · Theorem A130.2 · Marked diagram",
+          "url": "https://everythingequation.com/research/common-arithmetic-integers/appendix-a130#theorem-A130.2",
+          "page": 2455,
+          "paper": "common-arithmetic-integers",
+          "chapter": "appendix-a130",
+          "record": "common-arithmetic-integers:theorem:A130.2",
+          "publication": "https://everythingequation.com/papers/common-arithmetic-integers",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-arithmetic-integers.pdf#page=2455",
+          "workIndex": "https://everythingequation.com/research-data/work/common-arithmetic-integers.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-arithmetic-integers&record=common-arithmetic-integers%3Atheorem%3AA130.2#index"
+        },
+        {
+          "label": "Research Findings · PDF p. 9",
+          "url": "https://everythingequation.com/observatory/Research_Findings.pdf#page=9",
+          "page": 9
+        },
+        {
+          "label": "Mathematical Companion · p. 8",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=8",
+          "page": 8
+        }
+      ],
+      "scene": 7,
+      "features": "Two curves. Walk, orders and recovery by paired probes.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/marks.js",
+        "src/app/arithmetic/observatory/engine/experiments.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "reduced classes and transitions": 137,
+          "ordered class pairs": 5211,
+          "rotated zero labels": 4,
+          "target and probe-count pairs": 82103
+        },
+        "examples": [
+          {
+            "t": 0,
+            "orders": [
+              29,
+              51
+            ],
+            "modulus": 1479,
+            "minimum": 28,
+            "tiedBefore": [
+              1071,
+              1275
+            ]
+          },
+          {
+            "t": 1,
+            "orders": [
+              20,
+              37
+            ],
+            "modulus": 740,
+            "minimum": 36,
+            "tiedBefore": [
+              220,
+              480
+            ]
+          }
+        ]
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 8",
+      "browser": {
+        "slug": "marks",
+        "initial": {
+          "a": 31,
+          "b": 12,
+          "p": null,
+          "step": 51,
+          "labels": "Orders 29 and 51 · addition 51",
+          "description": "08   /   GENUS-TWO JACOBIANS\nThe hidden mark\n\nEach bead is an actual reduced divisor class. Repeatedly add the difference between two marks. Count the steps until it returns to zero.",
+          "stats": "Δ = log(N / gcd(N, A−B))\nDifference A − B\n19\nGain at 3\n3.3673\nGain at 5\n3.9318\n\nZero gain means the reduced marks agree. Equal nonzero gains need not identify the same class.",
+          "modes": {
+            "curve": 0,
+            "read": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"read\"][data-val=\"1\"]",
+          "[data-key=\"read\"][data-val=\"0\"]",
+          "[data-key=\"curve\"][data-val=\"1\"]",
+          "[data-key=\"curve\"][data-val=\"0\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 0,
+        "transitions": 227,
+        "errors": [],
+        "preset": {
+          "a": 1478,
+          "b": 1,
+          "p": null,
+          "step": 1,
+          "labels": "896 candidates after 1 probes",
+          "description": "08   /   GENUS-TWO JACOBIANS\nHow many probes?\n\nFix a hidden mark A. Each reference excludes classes with a different pair of orders. Count what remains after every query.",
+          "stats": "896 of 1479 left\nDistinct signatures\n8\nUniversal threshold\n28\nTarget A mod 1479\n1478\n\nFixed references 0 through 0. B is unused. Recovery concerns the residue class only.",
+          "modes": {
+            "curve": 0,
+            "read": 1
+          }
+        },
+        "inspector": "1 / 80 [0]P on C0 mod 3\nu = [1]\nv = [0] · low first"
+      },
+      "accessibility": {
+        "slug": "marks",
+        "accessibleControls": 27,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 28,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "15",
+        "16"
+      ]
+    },
+    {
+      "id": "observatory:signs",
+      "slug": "signs",
+      "name": "Signs",
+      "title": "When four points cannot fit",
+      "url": "https://everythingequation.com/arithmetic/observatory/signs",
+      "question": "Can six exact distances rule out every Euclidean drawing?",
+      "formulaTeX": "\\Delta=(\\log 3)^2+(\\log 5)^2-(\\log p)^2",
+      "notation": "Here p is 7 or 11. For each pair, take the larger fraction of overlapping grid points under the two global sign choices. Its negative logarithm is the distance. The three lengths are log 3, log 5 and log p.",
+      "scope": "Read lengths from the bars. The screen projection can shorten the edges at 210. At 330 the links only show which points form a pair. The obstruction concerns this particular distance, derived in Research Findings.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=20",
+      "sources": [
+        {
+          "label": "Research Findings · PDF p. 5",
+          "url": "https://everythingequation.com/observatory/Research_Findings.pdf#page=5",
+          "page": 5
+        },
+        {
+          "label": "Research Findings · PDF p. 4",
+          "url": "https://everythingequation.com/observatory/Research_Findings.pdf#page=4",
+          "page": 4
+        },
+        {
+          "label": "V · Proposition 19.3 · Local types",
+          "url": "https://everythingequation.com/research/common-arithmetic-integers/section-19#proposition-19.3",
+          "page": 129,
+          "paper": "common-arithmetic-integers",
+          "chapter": "section-19",
+          "record": "common-arithmetic-integers:proposition:19.3",
+          "publication": "https://everythingequation.com/papers/common-arithmetic-integers",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-arithmetic-integers.pdf#page=129",
+          "workIndex": "https://everythingequation.com/research-data/work/common-arithmetic-integers.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-arithmetic-integers&record=common-arithmetic-integers%3Aproposition%3A19.3#index"
+        }
+      ],
+      "scene": 8,
+      "features": "210 and 330. Opposite edge pairs, tetrahedron and impossible case.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/signs.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "opposite-sign distances": 12,
+          "feasibility decisions": 2,
+          "plotted sign classes": 8
+        },
+        "examples": [
+          {
+            "modulus": 210,
+            "classes": [
+              1,
+              71,
+              41,
+              29
+            ],
+            "delta": 0.010673046596344715,
+            "ok": true
+          },
+          {
+            "modulus": 330,
+            "classes": [
+              1,
+              109,
+              131,
+              89
+            ],
+            "delta": -1.9526623845159565,
+            "ok": false
+          }
+        ]
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 9",
+      "browser": {
+        "slug": "signs",
+        "initial": {
+          "a": 210,
+          "b": 12,
+          "p": null,
+          "step": 3,
+          "labels": "3 of 3 edge pairs · Euclidean · test 0.010673",
+          "description": "09   /   GLOBAL SIGNS\nA nearly flat tetrahedron\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+          "stats": "log² 3 + log² 5 − log² 7\nValue\n0.0106730\nEuclidean realization\nyes\n\nDrag to see how little thickness remains. Replacing 7 by 11 changes the sign of the displayed expression.",
+          "modes": {
+            "modulus": 210
+          }
+        },
+        "buttons": [
+          "[data-key=\"modulus\"][data-val=\"330\"]",
+          "[data-key=\"modulus\"][data-val=\"210\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 0,
+        "transitions": 14,
+        "errors": [],
+        "preset": {
+          "a": 210,
+          "b": 12,
+          "p": null,
+          "step": 3,
+          "labels": "3 of 3 edge pairs · no Euclidean realisation · test -1.952662",
+          "description": "09   /   GLOBAL SIGNS\nWhere space fails\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+          "stats": "log² 3 + log² 5 − log² 11\nValue\n-1.9526624\nEuclidean realization\nimpossible\n\nAny realization would give a negative squared length. Read the labels on this diagram. The drawing cannot preserve all six distances.",
+          "modes": {
+            "modulus": 330
+          }
+        },
+        "inspector": "1 / 28 1 ↔ 41 · ln 5 = 1.609438"
+      },
+      "accessibility": {
+        "slug": "signs",
+        "accessibleControls": 25,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 26,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "id": "observatory:tensors",
+      "slug": "tensors",
+      "name": "Tensors",
+      "title": "The missing cycle",
+      "url": "https://everythingequation.com/arithmetic/observatory/tensors",
+      "question": "Can every separate cut agree while the full arrays differ?",
+      "formulaTeX": "L_*-R_*=(2-2^{A/g})(2-2^{B/g})>0",
+      "notation": "The triangle has sides A and B enclosing the chosen angle, and g is half its perimeter. Both sides are shorter than g. The gap between the exponential geometric values is about 0.170238 in the equilateral case.",
+      "scope": "The two bare price differences D in Paper VI are both zero. The geometric gap above measures something else. The full reconstruction theorem uses a family of comparisons with additional tests.",
+      "guide": "https://everythingequation.com/observatory/Field_Guide.pdf#page=22",
+      "relatedLab": {
+        "title": "Local reconstruction",
+        "url": "https://everythingequation.com/arithmetic#local-reconstruction"
+      },
+      "sources": [
+        {
+          "label": "VI · Theorem 13.1 · Step 1",
+          "url": "https://everythingequation.com/research/common-integral-images/section-13#theorem-13.1",
+          "page": 33,
+          "paper": "common-integral-images",
+          "chapter": "section-13",
+          "record": "common-integral-images:theorem:13.1",
+          "publication": "https://everythingequation.com/papers/common-integral-images",
+          "pdf": "https://everythingequation.com/publications/research-editions/common-integral-images.pdf#page=33",
+          "workIndex": "https://everythingequation.com/research-data/work/common-integral-images.json",
+          "discovery": "https://everythingequation.com/discovery?paper=common-integral-images&record=common-integral-images%3Atheorem%3A13.1#index"
+        },
+        {
+          "label": "Mathematical Companion · p. 11",
+          "url": "https://everythingequation.com/observatory/Mathematical_Companion.pdf#page=11",
+          "page": 11
+        }
+      ],
+      "scene": 9,
+      "features": "Triple support, three cuts and nine triangle angles.",
+      "modules": [
+        "src/app/arithmetic/observatory/engine/math.js",
+        "src/app/arithmetic/observatory/engine/tensors.js"
+      ],
+      "numericalEvidence": {
+        "counts": {
+          "plotted triples": 16,
+          "plotted cut entries": 48,
+          "literal flattenings": 6,
+          "nondegenerate triangles": 22698
+        },
+        "examples": {
+          "equilateral": {
+            "left": 6.519842099789746,
+            "right": 6.3496042078727974,
+            "delta": 0.17023789191694852
+          }
+        }
+      },
+      "referenceImplementation": "verify-mathematics.mjs",
+      "limitsAndReference": "ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section 10",
+      "browser": {
+        "slug": "tensors",
+        "initial": {
+          "a": 1,
+          "b": 1,
+          "p": null,
+          "step": 2,
+          "labels": "60° · gap 0.170238 · eight triples per side",
+          "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+          "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+          "modes": {
+            "cut": 0
+          }
+        },
+        "buttons": [
+          "[data-key=\"cut\"][data-val=\"3\"]",
+          "[data-key=\"cut\"][data-val=\"2\"]",
+          "[data-key=\"cut\"][data-val=\"1\"]",
+          "[data-key=\"cut\"][data-val=\"0\"]"
+        ],
+        "ranges": {},
+        "speed": true,
+        "primes": 0,
+        "transitions": 49,
+        "errors": [],
+        "preset": {
+          "a": 1,
+          "b": 1,
+          "p": null,
+          "step": 2,
+          "labels": "60° · gap 0.170238 · matched cut 1",
+          "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+          "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+          "modes": {
+            "cut": 1
+          }
+        },
+        "inspector": "1 / 16 Left · nonzero entry (1, 1, 1)",
+        "tensorReadings": [
+          "1 / 8 Left · nonzero entry (1, 1, 1)",
+          "1 / 8 Right · nonzero entry (1, 1, 1)",
+          "1 / 8 Left · sorted cut 1 · row 1, column 1 = 1",
+          "1 / 8 Right · sorted cut 1 · row 1, column 1 = 1",
+          "1 / 8 Left · sorted cut 2 · row 1, column 1 = 1",
+          "1 / 8 Right · sorted cut 2 · row 1, column 1 = 1",
+          "1 / 8 Left · sorted cut 3 · row 1, column 1 = 1",
+          "1 / 8 Right · sorted cut 3 · row 1, column 1 = 1"
+        ]
+      },
+      "accessibility": {
+        "slug": "tensors",
+        "accessibleControls": 26,
+        "pinch": [
+          2,
+          360,
+          2
+        ],
+        "overflow": 0,
+        "focus": "solid",
+        "outline": 2,
+        "comparisons": 27,
+        "lowestTextContrast": 7.71
+      },
+      "layoutWidths": [
+        1920,
+        1440,
+        1280,
+        981,
+        844,
+        667,
+        768,
+        740,
+        390,
+        320
+      ],
+      "plates": [
+        "20",
+        "21"
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "01",
+      "label": "The 16 divisors of 210",
+      "instrument": "observatory:divisors",
+      "url": "https://everythingequation.com/arithmetic/observatory/divisors?plate=01",
+      "image": "https://everythingequation.com/observatory/plates/01_Divisors_210.png",
+      "state": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 0,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 4,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "02",
+      "label": "13 and 29 split at depth five",
+      "instrument": "observatory:residues",
+      "url": "https://everythingequation.com/arithmetic/observatory/residues?plate=02",
+      "image": "https://everythingequation.com/observatory/plates/02_Fifth_digit.png",
+      "state": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "k": 5,
+        "scene": 1,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 5,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "03",
+      "label": "Six binary digits of 13 + 29",
+      "instrument": "observatory:residues",
+      "url": "https://everythingequation.com/arithmetic/observatory/residues?plate=03",
+      "image": "https://everythingequation.com/observatory/plates/03_Carries.png",
+      "state": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "k": 6,
+        "scene": 1,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 3,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 6,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "04",
+      "label": "Two lifts of one matrix",
+      "instrument": "observatory:residues",
+      "url": "https://everythingequation.com/arithmetic/observatory/residues?plate=04",
+      "image": "https://everythingequation.com/observatory/plates/04_Matrix.png",
+      "state": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 1,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 1,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 0,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "05",
+      "label": "The first 180 of 360",
+      "instrument": "observatory:residues",
+      "url": "https://everythingequation.com/arithmetic/observatory/residues?plate=05",
+      "image": "https://everythingequation.com/observatory/plates/05_Two_axes.png",
+      "state": {
+        "a": 12,
+        "b": 30,
+        "p": 2,
+        "k": 1,
+        "scene": 1,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 2,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 1,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 1,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "06",
+      "label": "Two slopes on the same disk",
+      "instrument": "observatory:image",
+      "url": "https://everythingequation.com/arithmetic/observatory/image?plate=06",
+      "image": "https://everythingequation.com/observatory/plates/06_Shared_point.png",
+      "state": {
+        "a": 12,
+        "b": 5,
+        "p": 2,
+        "k": 4,
+        "scene": 2,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 2,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 0,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "07",
+      "label": "What motion keeps",
+      "instrument": "observatory:image",
+      "url": "https://everythingequation.com/arithmetic/observatory/image?plate=07",
+      "image": "https://everythingequation.com/observatory/plates/07_Motion_filter.png",
+      "state": {
+        "a": 12,
+        "b": 5,
+        "p": 2,
+        "k": 4,
+        "scene": 2,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 2,
+        "visible": 2,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 2,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "08",
+      "label": "The places of 2/5",
+      "instrument": "observatory:scale",
+      "url": "https://everythingequation.com/arithmetic/observatory/scale?plate=08",
+      "image": "https://everythingequation.com/observatory/plates/08_Balance.png",
+      "state": {
+        "a": 12,
+        "b": 30,
+        "p": 2,
+        "k": 4,
+        "scene": 3,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 4,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "09",
+      "label": "Two cuts at zero",
+      "instrument": "observatory:flags",
+      "url": "https://everythingequation.com/arithmetic/observatory/flags?plate=09",
+      "image": "https://everythingequation.com/observatory/plates/09_Measured_cuts.png",
+      "state": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 4,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 8,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "10",
+      "label": "The XOR tripod",
+      "instrument": "observatory:flags",
+      "url": "https://everythingequation.com/arithmetic/observatory/flags?plate=10",
+      "image": "https://everythingequation.com/observatory/plates/10_Tripod.png",
+      "state": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 4,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 1,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 0,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "11",
+      "label": "Nine turns at 3",
+      "instrument": "observatory:rotation",
+      "url": "https://everythingequation.com/arithmetic/observatory/rotation?plate=11",
+      "image": "https://everythingequation.com/observatory/plates/11_Return.png",
+      "state": {
+        "a": 12,
+        "b": 12,
+        "p": 3,
+        "k": 9,
+        "scene": 5,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 9,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "12",
+      "label": "One angle, two denominators",
+      "instrument": "observatory:rotation",
+      "url": "https://everythingequation.com/arithmetic/observatory/rotation?plate=12",
+      "image": "https://everythingequation.com/observatory/plates/12_Collision.png",
+      "state": {
+        "a": 2,
+        "b": 168,
+        "p": 2,
+        "k": 4,
+        "scene": 5,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 1,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 1,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "13",
+      "label": "Two velocities, three primes",
+      "instrument": "observatory:motion",
+      "url": "https://everythingequation.com/arithmetic/observatory/motion?plate=13",
+      "image": "https://everythingequation.com/observatory/plates/13_Velocities.png",
+      "state": {
+        "a": 12,
+        "b": 30,
+        "p": 2,
+        "k": 4,
+        "scene": 6,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 3,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "14",
+      "label": "The dual of the power pair",
+      "instrument": "observatory:motion",
+      "url": "https://everythingequation.com/arithmetic/observatory/motion?plate=14",
+      "image": "https://everythingequation.com/observatory/plates/14_Dual.png",
+      "state": {
+        "a": 12,
+        "b": 5,
+        "p": 2,
+        "k": 4,
+        "scene": 6,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 1,
+        "dual": 1,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 2,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "15",
+      "label": "The walk from 12 to 31",
+      "instrument": "observatory:marks",
+      "url": "https://everythingequation.com/arithmetic/observatory/marks?plate=15",
+      "image": "https://everythingequation.com/observatory/plates/15_Marks.png",
+      "state": {
+        "a": 31,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 7,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 51,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "16",
+      "label": "Two probes for 1478",
+      "instrument": "observatory:marks",
+      "url": "https://everythingequation.com/arithmetic/observatory/marks?plate=16",
+      "image": "https://everythingequation.com/observatory/plates/16_Candidates.png",
+      "state": {
+        "a": 1478,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 7,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 1,
+        "count": 2,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 2,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "17",
+      "label": "Four classes at 210",
+      "instrument": "observatory:signs",
+      "url": "https://everythingequation.com/arithmetic/observatory/signs?plate=17",
+      "image": "https://everythingequation.com/observatory/plates/17_Thin_solid.png",
+      "state": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 8,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 3,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "18",
+      "label": "The obstruction at 330",
+      "instrument": "observatory:signs",
+      "url": "https://everythingequation.com/arithmetic/observatory/signs?plate=18",
+      "image": "https://everythingequation.com/observatory/plates/18_Obstruction.png",
+      "state": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "k": 4,
+        "scene": 8,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 330,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 3,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "19",
+      "label": "One prime falls out of 1 + 3",
+      "instrument": "observatory:motion",
+      "url": "https://everythingequation.com/arithmetic/observatory/motion?plate=19",
+      "image": "https://everythingequation.com/observatory/plates/19_ABC.png",
+      "state": {
+        "a": 1,
+        "b": 3,
+        "p": 2,
+        "k": 4,
+        "scene": 6,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 2,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 2,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "20",
+      "label": "Two sets of eight triples",
+      "instrument": "observatory:tensors",
+      "url": "https://everythingequation.com/arithmetic/observatory/tensors?plate=20",
+      "image": "https://everythingequation.com/observatory/plates/20_Tensors.png",
+      "state": {
+        "a": 1,
+        "b": 1,
+        "p": 2,
+        "k": 4,
+        "scene": 9,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 0
+      },
+      "step": 2,
+      "view": {},
+      "clock": 1200
+    },
+    {
+      "id": "21",
+      "label": "The first matched cut",
+      "instrument": "observatory:tensors",
+      "url": "https://everythingequation.com/arithmetic/observatory/tensors?plate=21",
+      "image": "https://everythingequation.com/observatory/plates/21_Cut.png",
+      "state": {
+        "a": 1,
+        "b": 1,
+        "p": 2,
+        "k": 4,
+        "scene": 9,
+        "op": 0,
+        "lift": 0,
+        "metric": 0,
+        "res": 0,
+        "alt": 0,
+        "h": 2,
+        "stripe": 0,
+        "visible": 0,
+        "scale": 0,
+        "flag": 0,
+        "u": 0,
+        "v": 0,
+        "rot": 0,
+        "vel": 0,
+        "dual": 0,
+        "curve": 0,
+        "read": 0,
+        "count": 1,
+        "modulus": 210,
+        "block": 0,
+        "turn": 2,
+        "cut": 1
+      },
+      "step": 2,
+      "view": {},
+      "clock": 1200
+    }
+  ],
+  "plateEvidence": [
+    {
+      "file": "01_Divisors_210",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 4,
+        "labels": "210 = 2 × 3 × 5 × 7 · 16 of 16 divisors lit",
+        "description": "01   /   DIVISIBILITY\nThe shape of 210\n\nStart at 1. Each coloured thread multiplies by one prime. Follow every possible route to the same number.",
+        "stats": "2 × 3 × 5 × 7\nDivisors\n16\nCommon factor of A and B\n6\n\nThe layer Ω counts prime factors with repetition.",
+        "modes": {
+          "a": 210,
+          "op": 0,
+          "metric": 0
+        }
+      },
+      "pixels": 11674
+    },
+    {
+      "file": "02_Fifth_digit",
+      "current": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "step": 5,
+        "labels": "At depth 5 the residues are 13 and 29",
+        "description": "02   /   PRIME RESOLUTION\nWhen numbers separate\n\nTwo numbers travel together until a finer measurement distinguishes them. Each step adds one more base-p digit.",
+        "stats": "A ≢ B (mod 2⁵)\nA, B residues\n13 , 29\nFirst separation\ndepth 5\nClipped lengths\n0 , 0\n\nEach length counts missing residue layers for multiplication by that number.",
+        "modes": {
+          "res": 0
+        }
+      },
+      "pixels": 4171
+    },
+    {
+      "file": "03_Carries",
+      "current": {
+        "a": 13,
+        "b": 29,
+        "p": 2,
+        "step": 6,
+        "labels": "42 ≡ 42 mod 2⁶",
+        "description": "02   /   LOCAL ADDITION\nA chain of carries\n\nRead from the right. Each carry changes the next digit. Equal prime exponents can hide very different sums.",
+        "stats": "13 + 29 = 42\nInput valuations\n0 , 0\nValuation of sum\n1\nVisible remainder\n42\n\nAt 2, compare 1 + 1 with 1 + 3. All four inputs are odd. The second sum gains another factor of two.",
+        "modes": {
+          "res": 3
+        }
+      },
+      "pixels": 8709
+    },
+    {
+      "file": "04_Matrix",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "step": 0,
+        "labels": "Ranks 2 and 1 · same residues modulo 16",
+        "description": "02   /   PRIME RESOLUTION\nA vanishing rank\n\nChange a single entry by the modulus. Two matrices keep exactly the same remainders while their rational ranks can differ.",
+        "stats": "rank ratio ≥ 0.3695\nRatio observed\n1/2\n‖X‖₂ · Frobenius\n5.7446\n\nA fixed matrix family from III, §1.1. The two-site bound here uses determinants.",
+        "modes": {
+          "res": 1,
+          "h": 2,
+          "alt": 0
+        }
+      },
+      "pixels": 5965
+    },
+    {
+      "file": "05_Two_axes",
+      "current": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 1,
+        "labels": "Index seen 180 · remaining factor 2",
+        "description": "02   /   THE SOURCE AND ITS QUOTIENT\nInside the image\n\nOne box is one missing power of a prime. Increase the depth. The visible boxes recover the index of the image inside its saturation.",
+        "stats": "Index seen = 180\nTrue index\n360\nRank\n2\nRemaining factor\n2\nLog index seen\n5.1930\n\nEach column counts one axis at one prime. All primes dividing the original diagonal entries are shown. The possible support is supplied here.",
+        "modes": {
+          "res": 2,
+          "block": 1
+        }
+      },
+      "pixels": 11581
+    },
+    {
+      "file": "06_Shared_point",
+      "current": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 0,
+        "labels": "Index 12 · overlap 1 / 3",
+        "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+        "stats": "Two grids mod 12\nIndex per grid\n12\nOriginal index A\n12\nOverlap per full period\n1 / 3\n\nAt the original modulus A = 12, the ordered line triples agree locally. No single global sign works.",
+        "modes": {
+          "visible": 2,
+          "stripe": 0
+        }
+      },
+      "pixels": 5505
+    },
+    {
+      "file": "07_Motion_filter",
+      "current": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 2,
+        "labels": "Index 3 · overlap 1 / 3",
+        "description": "03   /   LITERAL IMAGE\nThe missing stripes\n\nThe same hidden point supplies two coordinates. Only certain pairs can occur. Saturate the image and that information disappears.",
+        "stats": "Two grids mod 3\nIndex per grid\n3\nOriginal index A\n12\nOverlap per full period\n1 / 3\n\nFor (A, Aᴮ), only primes with vₚ(A) nonzero mod p remain in the motion dual.",
+        "modes": {
+          "visible": 2,
+          "stripe": 2
+        }
+      },
+      "pixels": 18484
+    },
+    {
+      "file": "08_Balance",
+      "current": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 4,
+        "labels": "j = 4 · log real size -3.6652 · finite sum 3.6652",
+        "description": "04   /   THE REAL PLACE\nTwo ways to be small\n\nWatch one rational number at every place where its size differs from 1. A denominator and a real magnitude tell different stories.",
+        "stats": "xⱼ = (2 / 5)⁴\nlog denominator / j\n1.6094\nlog real size / j\n-0.9163\nRing A · limit cost = 0\nno\nRing O · limit rate ≤ 0\nyes\n\nEvery other finite place contributes exactly zero. Here both limits follow from the sequence formula.",
+        "modes": {
+          "scale": 0
+        }
+      },
+      "pixels": 8515
+    },
+    {
+      "file": "09_Measured_cuts",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": 2,
+        "step": 8,
+        "labels": "s = 0 · t = 0 · intersection mass 0.25000",
+        "description": "05   /   MEASURED SUBSPACES\nDimension as probability\n\nSlide two thresholds across independent binary flags. The probability above both cuts measures the dimension of their intersection.",
+        "stats": "μ(U ∩ V) ≈ 0.2500\nFirst cut μ(U)\n0.5000\nSecond cut μ(V)\n0.5000\nJoin μ(U + V)\n0.7500\nDefect on U ∩ V\n0.2500\n\nThe last row tests multiplication by A = 210 at p = 2, depth 4. Each missing layer weighs μ(U ∩ V).",
+        "modes": {
+          "flag": 0
+        }
+      },
+      "pixels": 17105
+    },
+    {
+      "file": "10_Tripod",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 0,
+        "labels": "Three branches · each has length D / 2",
+        "description": "05   /   MEASURED SUBSPACES\nA triangle that branches\n\nObserve two bits separately, then their parity. Three equally distant flags have one shared midpoint in the flag metric.",
+        "stats": "D = √(2 log 2)\nDistance to M\n0.5887\nEuclidean prediction\n1.0197\n\nRead the branch lengths as path distances. No Euclidean triangle preserves these four points.",
+        "modes": {
+          "flag": 1
+        }
+      },
+      "pixels": 5756
+    },
+    {
+      "file": "11_Return",
+      "current": {
+        "a": 12,
+        "b": 12,
+        "p": 3,
+        "step": 9,
+        "labels": "Depth 9 · image length 8 · denominator 3⁹",
+        "description": "06   /   PRIME RETURNS\nA turn measures depth\n\nA rational rotation in five dimensions keeps the real length fixed. Its denominators grow at every turn. The graph of multiplication by A reads this growth.",
+        "stats": "N = 9 − 1 = 8\nFull denominator\n3⁹\nGraph gain N log p\n8.7889\nDefect · missing layers\n1\n\nThe orbit depends on p. The gap between the dotted line and the image length depends on A. Open the guide for the exact vector.",
+        "modes": {
+          "rot": 0
+        }
+      },
+      "pixels": 6440
+    },
+    {
+      "file": "12_Collision",
+      "current": {
+        "a": 2,
+        "b": 168,
+        "p": null,
+        "step": 1,
+        "labels": "Denominators 2 and 168",
+        "description": "06   /   PRIME RETURNS\nOne angle, two heights\n\nCompare two simultaneous returns. Can the visible angle to the starting point tell you the denominator of the full vector?",
+        "stats": "m = 2 and 168\nAngle A\n1.04720 rad\nAngle B\n1.04720 rad\n\nHere A and B label the return moduli. The scalar map is the identity.",
+        "modes": {
+          "rot": 1
+        }
+      },
+      "pixels": 4674
+    },
+    {
+      "file": "13_Velocities",
+      "current": {
+        "a": 12,
+        "b": 30,
+        "p": null,
+        "step": 3,
+        "labels": "Index 30 · active primes 2, 3, 5",
+        "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+        "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n30\nFull index\n30\nActive primes\n3 / 3\n\nLog velocities are tangent vectors. Play adds primes to the lattice, one direction at a time.",
+        "modes": {
+          "vel": 0,
+          "dual": 0
+        }
+      },
+      "pixels": 3831
+    },
+    {
+      "file": "14_Dual",
+      "current": {
+        "a": 12,
+        "b": 5,
+        "p": null,
+        "step": 2,
+        "labels": "Index 3 · active primes 3",
+        "description": "07   /   LOGARITHMIC TANGENTS\nAllowed motion\n\nEach active prime permits one line of fractional velocities. Two coordinates can share that allowance. Switch to the dual to see what still pairs integrally.",
+        "stats": "θₚ = (vₚ(x), vₚ(y)) mod p\nSelected index\n3\nFull index\n3\nActive primes\n1 / 2\n\nCompare the dual with Image → Slope B → Motion. Both impose the same test when all places are included.",
+        "modes": {
+          "vel": 1,
+          "dual": 1
+        }
+      },
+      "pixels": 11188
+    },
+    {
+      "file": "15_Marks",
+      "current": {
+        "a": 31,
+        "b": 12,
+        "p": null,
+        "step": 51,
+        "labels": "Orders 29 and 51 · addition 51",
+        "description": "08   /   GENUS-TWO JACOBIANS\nThe hidden mark\n\nEach bead is an actual reduced divisor class. Repeatedly add the difference between two marks. Count the steps until it returns to zero.",
+        "stats": "Δ = log(N / gcd(N, A−B))\nDifference A − B\n19\nGain at 3\n3.3673\nGain at 5\n3.9318\n\nZero gain means the reduced marks agree. Equal nonzero gains need not identify the same class.",
+        "modes": {
+          "curve": 0,
+          "read": 0
+        }
+      },
+      "pixels": 30204
+    },
+    {
+      "file": "16_Candidates",
+      "current": {
+        "a": 1478,
+        "b": 12,
+        "p": null,
+        "step": 2,
+        "labels": "405 candidates after 2 probes",
+        "description": "08   /   GENUS-TWO JACOBIANS\nHow many probes?\n\nFix a hidden mark A. Each reference excludes classes with a different pair of orders. Count what remains after every query.",
+        "stats": "405 of 1479 left\nDistinct signatures\n27\nUniversal threshold\n28\nTarget A mod 1479\n1478\n\nFixed references 0 through 1. B is unused. Recovery concerns the residue class only.",
+        "modes": {
+          "curve": 0,
+          "read": 1
+        }
+      },
+      "pixels": 12542
+    },
+    {
+      "file": "17_Thin_solid",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 3,
+        "labels": "3 of 3 edge pairs · Euclidean · test 0.010673",
+        "description": "09   /   GLOBAL SIGNS\nA nearly flat tetrahedron\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+        "stats": "log² 3 + log² 5 − log² 7\nValue\n0.0106730\nEuclidean realization\nyes\n\nDrag to see how little thickness remains. Replacing 7 by 11 changes the sign of the displayed expression.",
+        "modes": {
+          "modulus": 210
+        }
+      },
+      "pixels": 10140
+    },
+    {
+      "file": "18_Obstruction",
+      "current": {
+        "a": 210,
+        "b": 12,
+        "p": null,
+        "step": 3,
+        "labels": "3 of 3 edge pairs · no Euclidean realisation · test -1.952662",
+        "description": "09   /   GLOBAL SIGNS\nWhere space fails\n\nChoose a sign at each prime. A simultaneous reversal gives the same class. Can six straight edges between four classes show their true arithmetic distances?",
+        "stats": "log² 3 + log² 5 − log² 11\nValue\n-1.9526624\nEuclidean realization\nimpossible\n\nAny realization would give a negative squared length. Read the labels on this diagram. The drawing cannot preserve all six distances.",
+        "modes": {
+          "modulus": 330
+        }
+      },
+      "pixels": 11515
+    },
+    {
+      "file": "19_ABC",
+      "current": {
+        "a": 1,
+        "b": 3,
+        "p": null,
+        "step": 2,
+        "labels": "Radical so far 6 · active 3",
+        "description": "07   /   THREE PUNCTURES\nThe shortest motion\n\nReduce A + B to a primitive triple. A prime contributes once to the radical. The Euler test drops it when its exponent is divisible by that prime.",
+        "stats": "1 + 3 = 4\nFull radical\n6\nActive radical\n3\nMinimum · full\n4 / 6\nMinimum · Euler\n4 / 3\n\nFinal values above. Play feeds the primes into both bars. These are exact identities for a single triple. A uniform bound is a separate question.",
+        "modes": {
+          "vel": 2
+        }
+      },
+      "pixels": 5260
+    },
+    {
+      "file": "20_Tensors",
+      "current": {
+        "a": 1,
+        "b": 1,
+        "p": null,
+        "step": 2,
+        "labels": "60° · gap 0.170238 · eight triples per side",
+        "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+        "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+        "modes": {
+          "cut": 0
+        }
+      },
+      "pixels": 11035
+    },
+    {
+      "file": "21_Cut",
+      "current": {
+        "a": 1,
+        "b": 1,
+        "p": null,
+        "step": 2,
+        "labels": "60° · gap 0.170238 · matched cut 1",
+        "description": "10   /   THREE-SITE TENSORS\nWhat the cuts miss\n\nTwo arrays each have eight entries equal to one. Flatten either array into a matrix on any of the three cuts. After independent permutations, the matrices agree.",
+        "stats": "Gap = (2 − x)(2 − y)\nIncluded angle\n60°\nx = 2A/g\n1.587401\ny = 2B/g\n1.587401\n\nA and B give two side lengths. The half-perimeter is g. Both exponential geometric values are forced by the same rules, yet their difference is positive. Play changes the triangle.",
+        "modes": {
+          "cut": 1
+        }
+      },
+      "pixels": 6582
+    }
+  ]
+}

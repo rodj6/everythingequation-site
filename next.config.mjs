@@ -24,6 +24,18 @@ const withMDX = createMDX({
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   outputFileTracingRoot: projectRoot,
+  outputFileTracingExcludes: {
+    "*": ["content/research-editions/common-arithmetic-integers/text/**/*"],
+    "/research/common-arithmetic-integers/\\[chapter\\]": [
+      "content/research-editions/common-arithmetic-integers/text/**/*",
+    ],
+  },
+  outputFileTracingIncludes: {
+    "/research/common-arithmetic-integers/\\[chapter\\]": [
+      "./content/research-editions/common-arithmetic-integers/*.html.gz",
+      "./content/research-editions/common-arithmetic-integers/chapters.json",
+    ],
+  },
   poweredByHeader: false,
   // Reduce peak compilation memory for the complete mathematical editions.
   experimental: { webpackMemoryOptimizations: true, cpus: 2 },
@@ -38,8 +50,7 @@ const nextConfig = {
         source: "/:path*",
         headers: browserHeaders({ development: process.env.NODE_ENV === "development" }),
       },
-      { source: "/fonts/:version/:file*", headers: immutable },
-      { source: "/atlas-stills/:version/:file*", headers: immutable },
+      { source: "/:asset(fonts|atlas-stills)/:version/:file*", headers: immutable },
     ];
   },
 

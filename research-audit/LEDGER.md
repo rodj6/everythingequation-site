@@ -1,6 +1,6 @@
 # EverythingEquation research integration
 
-Offline work only. Preserve local changes and all historical versions. No commit, deployment or external manuscript processing. The ten authorised editions are listed in the publication catalogue. Only registered public material may enter research exports.
+Offline work only. Preserve local changes and all historical versions. No commit, deployment or external manuscript processing. The publication catalogue lists the authorised editions. Only registered public material may enter research exports.
 
 ## Baseline
 
@@ -28,4 +28,12 @@ The initial inspection found pre-existing changes in README.md, next-env.d.ts, p
 
 - Added the flagship section and complete editions of the rational sequence fields, measured subspaces and fixed-prime papers. The [review guide](ARITHMETIC.md) records the sources, design, attribution, constraints, calculations, checks and [paths](arithmetic-files.json). The [publication evidence](arithmetic-publications.md) identifies the three version DOIs and records the source checks.
 - The [programme reconciliation](arithmetic-release.json) covered 323 pages, 65 chapters, 342 statement headings, 157 printed equation labels and 2,113 records. The [discovery findings](arithmetic-findings.md) include a pair-law comparison and its obstruction. All 15 new leads remain proposed. A review of the 22 additional method mentions elsewhere led to a neutral trace label and a regression test.
-- The current [combined report](reconciled.json) covers revision 18b3fdf6a035. All 197 chapters passed with scripting disabled. Thirty research tests, 90 browser views, 170 HTTP checks and the three earlier research programme checks passed. One Atlas wait timed out during concurrent tests. The rerun passed all 13 searches and 21 layouts. The production build generated 1,882 pages and the independent security check covered 1,839 HTML routes. Local preview on loopback port 3218. No staging, commit, push or deployment.
+- The combined report at that time covered revision 18b3fdf6a035. All 197 chapters passed with scripting disabled. Thirty research tests, 90 browser views, 170 HTTP checks and the three earlier research programme checks passed. One Atlas wait timed out during concurrent tests. The rerun passed all 13 searches and 21 layouts. The production build generated 1,882 pages and the independent security check covered 1,839 HTML routes. Local preview on loopback port 3218. No staging, commit, push or deployment.
+
+## Arithmetic editions IV–VI, 19 December 2026
+
+The [independent review](iv-vi/ARITHMETIC_INTEGRATION_AUDIT.md) covered the 52-page paper, the 3,480-page monograph and the 117-page synthesis. The [unit ledger](iv-vi/ARITHMETIC_MATHEMATICAL_COVERAGE.json) joins 324 web units to the original manuscripts, ordered TeX and production checks. It accounts for 182,322 math expressions and 3,117 printed equation labels. See the [scope and limitations](iv-vi/ARITHMETIC_MATHEMATICAL_COVERAGE.md) for what these counts establish.
+
+Corrected physical page locators, nested numbering, duplicate display tags, incremental inventories, proof and equation indexing, citation paths, editorial descriptions, experiment calculations, keyboard behaviour and responsive layouts. The monograph delivers one streamed chapter per request. The [visual evidence](iv-vi/ARITHMETIC_VISUAL_REVIEW.md) includes the before and after captures.
+
+Revision `441da483cb01` contains 205 works and 41,792 records. The [combined reconciliation](reconciled.json) covers 521 chapters in 16 editions. The [programme report](arithmetic-release.json) covers all six papers. The [test results](iv-vi/ARITHMETIC_VERIFICATION.md) and [change inventory](iv-vi/ARITHMETIC_FILE_CHANGES.json) record the reviewed local state. The original publications and the separate Observatory remain unchanged. No staging, commit, push or deployment.

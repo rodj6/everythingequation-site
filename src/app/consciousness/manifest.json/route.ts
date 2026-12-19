@@ -30,7 +30,7 @@ export function GET() {
       papers: researchPapers,
       documents: listResearchDocuments(),
       readingOrder: researchPapers.map(paper => paper.id),
-      editionNote: "Papers 2–4 extend and examine the consciousness programme, joined by relational development, bounded agency, reflective alignment and relational awareness. The revised monograph of 28 October 2026 integrates these developments while the companion publications retain their own identities. Conscious Scaffolding and the Preference for Continuity is a distinct philosophical research note attached to reflective alignment, with its own DOI. One foundation, seven investigations and one companion research note make nine publication records. Each publication retains its own assumptions, result scope, date and DOI.",
+      editionNote: "Papers 2–4 extend and examine the consciousness programme, joined by relational development, bounded agency, reflective alignment and relational awareness. The revised monograph of 28 October 2026 integrates these developments while the companion publications retain their own identities. Conscious Scaffolding and the Preference for Continuity is a distinct philosophical research note attached to reflective alignment, with its own DOI. One foundation, seven investigations, one research note and five companion papers make fourteen publication records. Each publication retains its own assumptions, result scope, date and DOI.",
     },
   });
 }

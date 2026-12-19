@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import zlib from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {chapterHtml} from './source-text.mjs'
 import yaml from 'js-yaml'
@@ -11,26 +12,49 @@ export function versionFields(entry,edition){
 export function editions(selected){
  const root='content/research-editions', list=JSON.parse(read(root+'/catalog.json'))
  const numbering=JSON.parse(read('research-audit/pdf-numbers.json'))
+ const printedPages=JSON.parse(read('research-audit/iv-vi/pdf-comparison.json'))
+ const arithmeticIds=new Set(Object.keys(JSON.parse(read('src/app/arithmetic/abstracts.json'))))
  const papers=yaml.load(read('content/papers.yaml')).papers
  const approved=papers.filter(p=>p.id.startsWith('paper:edition:')&&p.visibility==='public')
  if(approved.length!==list.length)throw Error('Publication catalogue and approved registry differ')
  return list.filter(p=>!selected||selected.has(p.id)).map(p=>{
-  const entry=approved.find(a=>a.slug===p.id&&a.doi===p.doi)
+  const entry=approved.find(a=>a.slug===p.id&&(a.doi??null)===(p.doi??null))
   if(!entry||!/^[a-z0-9-]+$/.test(p.id))throw Error('Missing public publication '+p.id)
   const dir=root+'/'+p.id
   const compiled=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex')
   if(compiled('public'+p.pdf)!==p.sha256)throw Error('PDF changed '+p.id)
-  const ref=p.tex?JSON.parse(read('research-audit/sources/'+p.id+'/crossrefs.json')):null
-  if(ref&&compiled('public'+p.tex)!==ref.texSha256)throw Error('TeX changed '+p.id)
+  const crossrefPath='research-audit/sources/'+p.id+'/crossrefs.json'
+  const auxMapPath='research-audit/'+p.id+'/aux-map.json'
+  const ref=p.tex
+    ?(fs.existsSync(crossrefPath)?JSON.parse(read(crossrefPath)):fs.existsSync(auxMapPath)?JSON.parse(read(auxMapPath)):null)
+    :null
+  if(p.tex&&!ref)throw Error('Missing source map for TeX edition '+p.id)
+  if(ref){
+   const expectedTexHash=ref.texSha256||ref.sourceSha256
+   if(expectedTexHash&&compiled('public'+p.tex)!==expectedTexHash)throw Error('TeX changed '+p.id)
+  }
   const url='/research/'+p.id
   const chapters=JSON.parse(read(dir+'/chapters.json'))
+  const isGzEdition=chapters.some(c=>typeof c.compiled==='boolean')
+  const activeChapters=isGzEdition?chapters.filter(c=>c.compiled===true):chapters
   const printed=numbering[p.id],matched=new Set()
-  const sections=chapters.map(({slug,title,firstPage,lastPage})=>{
+  const sections=activeChapters.map(({slug,title,firstPage,lastPage,pageStart,pageEnd})=>{
+   const startPage=pageStart??firstPage
+   const endPage=pageEnd??lastPage
+   if(isGzEdition){
+    const htmlGzPath=dir+'/'+slug+'.html.gz'
+    const txtGzPath=dir+'/text/'+slug+'.txt.gz'
+    if(!fs.existsSync(htmlGzPath))throw Error('Missing compiled gz HTML '+p.id+'/'+slug)
+    if(!fs.existsSync(txtGzPath))throw Error('Missing compiled gz text '+p.id+'/'+slug)
+    const parsed=JSON.parse(zlib.gunzipSync(fs.readFileSync(txtGzPath)).toString('utf8'))
+    if(!parsed.text?.trim())throw Error('Empty section '+p.id+'/'+slug)
+    return {id:slug,title,url:url+'/'+slug,page:startPage,lastPage:endPage,text:parsed.text,anchors:parsed.anchors||[],blocks:parsed.blocks||[]}
+   }
    const html=read(dir+'/'+slug+'.html')
    if(/<(?:script|iframe|object)\b|on(?:load|error)=|javascript:/i.test(html))throw Error('Unsafe manuscript HTML '+p.id)
    const s=chapterHtml(html)
    if(!s.text.trim())throw Error('Empty section '+p.id+'/'+slug)
-   for(const a of s.anchors)if(ref?.labels[a.id])a.page=ref.labels[a.id][1]
+   for(const a of s.anchors)if(ref?.labels?.[a.id])a.page=ref.labels[a.id][1]+(p.id==='common-integral-images'?1:0)
    if(!ref){
     // Retain the printed expression and the transcription as separate evidence.
     const anchors=new Map(s.anchors.map(a=>[a.id,a]))
@@ -62,18 +86,81 @@ export function editions(selected){
    }
    if(ref){
     s.blocks=[]
-    for(const m of html.matchAll(/<section class="edition-(result|proof)" id="([^"]+)">([\s\S]*?)<\/section>/g)){
+    for(const m of html.matchAll(/<section class="edition-(result|proof)" id="([^"]+)"(?: data-source-page="(\d+)")?>([\s\S]*?)<\/section>/g)){
      const {text,anchors}=chapterHtml(m[0])
-     const page=(p.id==='covariance-bounds'&&m[2]==='corollary-6.4'?10:null)??anchors.map(a=>ref.labels[a.id]?.[1]).find(Boolean)
+     const attrPage=m[3]?Number(m[3]):null
+     const page=(p.id==='covariance-bounds'&&m[2]==='corollary-6.4'?10:null)??attrPage??anchors.map(a=>ref.labels?.[a.id]?.[1]).find(Boolean)
      s.blocks.push({id:m[2],text,page,offset:s.anchors.find(a=>a.id===m[2]).offset})
     }
    }
-   return {id:slug,title,url:url+'/'+slug,page:firstPage,lastPage,...s}
+   return {id:slug,title,url:url+'/'+slug,page:startPage,lastPage:endPage,...s}
   })
+  if(['integral-images','common-arithmetic-integers','common-integral-images'].includes(p.id)){
+   const ledger=printedPages[p.id]
+   if(ledger?.pdfSha256!==p.sha256||ledger.physicalPages!==p.pages)throw Error('Review PDF page ledger '+p.id)
+   for(const s of sections){
+    const unit=ledger.units[s.id]
+    if(!Array.isArray(unit?.labelLocations)||unit.equationLabels!==unit.labelLocations.length)
+      throw Error('Incomplete printed labels '+s.url)
+    if(unit.labelLocations.some(x=>!Number.isInteger(x.page)||x.page<1||x.page>p.pages))
+      throw Error('Invalid physical page '+s.url)
+    s.labelLocations=unit.labelLocations
+   }
+  }
   for(const key of Object.keys(printed||{}))if(!matched.has(key))throw Error('Stale numbered display '+p.id+' '+key)
-  const programme=['sequence-fields','measured-subspaces','fixed-prime'].includes(p.id)?'/arithmetic':undefined
-  return {id:p.id,domain:p.domain,title:p.title,author:p.author,license:p.license,date:p.date,doi:p.doi,conceptDoi:p.conceptDoi,pdfUrl:p.pdf,texUrl:p.tex,sha256:p.sha256,version:p.version||p.doi,kind:'paper',...versionFields(entry,p),url,sections,extraction:ref?'author-tex':'pdf-transcript',
-    ...(programme?{programme,credit:p.credit,recordUrl:p.recordUrl,keywords:p.keywords}:{}),
+  const programme=arithmeticIds.has(p.id)?'/arithmetic':undefined
+  const formatAppendixRanges=items=>{
+   const nums=items.map(s=>Number(/^A(\d+)$/i.exec(String(s).trim())?.[1])).filter(Number.isFinite).sort((a,b)=>a-b)
+   if(!nums.length)return ''
+   const ranges=[]
+   let start=nums[0],end=nums[0]
+   for(let i=1;i<nums.length;i++){
+    if(nums[i]===end+1)end=nums[i]
+    else{ranges.push(start===end?`A${start}`:`A${start}–A${end}`);start=end=nums[i]}
+   }
+   ranges.push(start===end?`A${start}`:`A${start}–A${end}`)
+   return ranges.length>1?`${ranges.slice(0,-1).join(', ')} and ${ranges.at(-1)}`:ranges[0]
+  }
+  const formatCoverageNote=()=>{
+   const compiledCount=activeChapters.length,totalCount=chapters.length
+   const compiledApps=activeChapters.filter(c=>/^appendix-a\d+$/.test(c.slug)).map(c=>c.number||c.slug.replace(/^appendix-/,'').toUpperCase())
+   const uncompiledAppsList=chapters.filter(c=>c.compiled!==true&&/^appendix-a\d+$/.test(c.slug)).map(c=>c.number||c.slug.replace(/^appendix-/,'').toUpperCase())
+   const uncompiledApps=uncompiledAppsList.length
+   const hasFullMainBody=
+    activeChapters.some(c=>c.slug==='abstract')&&
+    activeChapters.some(c=>c.slug==='contributions')&&
+    activeChapters.some(c=>c.slug==='references')&&
+    Array.from({length:40},(_,i)=>'section-'+(i+1)).every(slug=>activeChapters.some(c=>c.slug===slug))
+   if(p.id==='common-arithmetic-integers'&&hasFullMainBody&&uncompiledApps>0){
+    const appNoun=compiledApps.length<=4?'pilot appendices':'appendices'
+    const appList=formatAppendixRanges(compiledApps)
+    const remList=formatAppendixRanges(uncompiledAppsList)
+    return `${compiledCount} of ${totalCount} reader units compiled and indexed: complete main body (§§1–40), abstract, contributions, references, and ${appNoun} ${appList}. The full PDF is available; the other ${uncompiledApps} appendices (${remList}) are not yet indexed.`
+   }
+   return `${compiledCount} of ${totalCount} reader units compiled and indexed; full ${p.pages.toLocaleString('en-US')}-page PDF available.`
+  }
+  const partialCoverage=activeChapters.length<chapters.length
+    ? {
+        totalChapterCount:chapters.length,
+        compiledChapterCount:activeChapters.length,
+        coverageNote:formatCoverageNote(),
+      }
+    : {}
+  return {
+   id:p.id,domain:p.domain,title:p.title,author:p.author,license:p.license,date:p.date,
+   doi:p.doi??null,conceptDoi:p.conceptDoi??null,
+   ...(p.identifier?{identifier:p.identifier}:{}),
+   ...(p.recordUrl?{recordUrl:p.recordUrl}:{}),
+   ...(p.publisher?{publisher:p.publisher}:{}),
+   ...(p.reproducibilityZip?{reproducibilityZipUrl:p.reproducibilityZip}:{}),
+   ...(p.pdfComparison?{pdfComparison:p.pdfComparison}:{}),
+   ...(p.depositPdfUrl?{depositPdfUrl:p.depositPdfUrl}:{}),
+   pdfUrl:p.pdf,texUrl:p.tex,sha256:p.sha256,
+   version:p.version||p.doi||p.identifier||p.date,
+   kind:'paper',...versionFields(entry,p),url,sections,
+   extraction:p.extraction||(ref?'author-tex':'pdf-transcript'),
+   ...partialCoverage,
+   ...(programme?{programme,credit:p.credit,keywords:p.keywords}:{}),
   }
  })
 }

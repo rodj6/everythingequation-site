@@ -1,6 +1,7 @@
 /** Verify generated web editions from a local production build, without JS. */
 import fs from 'node:fs'
 import path from 'node:path'
+import zlib from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {parse} from 'parse5'
 const root='.next/server/app'
@@ -39,15 +40,26 @@ const sitemap=read(root+'/sitemap.xml.body')
 const llms=read(root+'/llms.txt.body')
 const graph=JSON.parse(read(root+'/graph.json.body'))
 const feed=read(root+'/feed.xml.body')
+const dynamicChapterTargets=new Map()
 for(const p of pubs){
  const route='/research/'+p.id
  if(!llms.includes(route)||!feed.includes(route)||!graph.nodes.some(n=>n.webEdition?.endsWith(route)))issues.push('Publication indexing '+p.id)
  if(createHash('sha256').update(fs.readFileSync('public'+p.pdf)).digest('hex')!==p.sha256)issues.push('PDF mismatch '+p.id)
  inspect('/papers/'+p.id)
  const chapters=JSON.parse(read('content/research-editions/'+p.id+'/chapters.json'))
- for(const url of [route,...chapters.map(c=>route+'/'+c.slug)]){
-  inspect(url)
-  if(!sitemap.includes(url+'</loc>'))issues.push('Not in sitemap '+url)
+ const isGzEdition=chapters.some(c=>typeof c.compiled==='boolean')
+ inspect(route)
+ if(!sitemap.includes(route+'</loc>'))issues.push('Not in sitemap '+route)
+ for(const c of chapters){
+  const url=route+'/'+c.slug
+  if(isGzEdition){
+   const gzPath='content/research-editions/'+p.id+'/'+c.slug+'.html.gz'
+   dynamicChapterTargets.set(url,{compiled:c.compiled===true,gzPath})
+   if(c.compiled===true&&!sitemap.includes(url+'</loc>'))issues.push('Not in sitemap '+url)
+  }else{
+   inspect(url)
+   if(!sitemap.includes(url+'</loc>'))issues.push('Not in sitemap '+url)
+  }
  }
 }
 for(const url of ['/','/articles','/papers','/source-readout','/source-readout/gravity-and-holography','/quantum-measurement','/research-map','/atlas','/discovery','/arithmetic'])inspect(url)
@@ -65,6 +77,17 @@ for(const [from,href] of targets){
  counts.links++
  if(fs.existsSync('public'+url)&&fs.statSync('public'+url).isFile())continue
  if(fs.existsSync(root+url+'.body'))continue
+ if(dynamicChapterTargets.has(url)){
+  const dyn=dynamicChapterTargets.get(url)
+  if(hash&&dyn.compiled){
+   if(!files.has(dyn.gzPath)){
+    const frag=zlib.gunzipSync(fs.readFileSync(dyn.gzPath)).toString('utf8')
+    files.set(dyn.gzPath,new Set(Array.from(frag.matchAll(/\sid="([^"]+)"/g),m=>m[1])))
+   }
+   if(!files.get(dyn.gzPath).has(hash))issues.push('Missing '+u.href+' from '+from)
+  }
+  continue
+ }
  const f=htmlPath(url)
  if(!fs.existsSync(f))issues.push('Missing '+u.href+' from '+from)
  else if(hash){

@@ -32,7 +32,8 @@ export const navigationGroups: Array<{ id: NavGroupId; label: string }> = [
 ];
 
 export const navigation: NavItem[] = [
-  { href: "/arithmetic", label: "Arithmetic", group: "programmes", description: "One prime, a sharp entropy bound and the geometry of measured lattices." },
+  { href: "/arithmetic", label: "Arithmetic", group: "programmes", description: "Six papers on integral images, prime returns and arithmetic motion, with eight interactive experiments." },
+  { href: "/arithmetic/observatory", label: "Observatory", group: "programmes", description: "Ten arithmetic instruments. Change an integer and see what each measurement preserves." },
   { href: "/discovery", label: "Discovery", group: "library", description: "Find results, proofs and open questions across disciplines." },
   { href: "/", label: "Home" },
   { href: "/framework", label: "Framework", group: "theory", description: "The full model in plain language." },

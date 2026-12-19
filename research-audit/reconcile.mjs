@@ -1,8 +1,10 @@
 /** Check that independent release ledgers and reader files describe the same export. */
 import fs from 'node:fs'
+import zlib from 'node:zlib'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r\n','\n')
+const readChapterHtml=stem=>fs.existsSync(stem+'.html')?read(stem+'.html'):zlib.gunzipSync(fs.readFileSync(stem+'.html.gz')).toString('utf8').replaceAll('\r\n','\n')
 const json=f=>JSON.parse(read(f))
 const audit=f=>json('research-audit/'+f+'.json')
 const digest=s=>createHash('sha256').update(s).digest('hex')
@@ -23,7 +25,7 @@ assert.deepEqual(new Set(layout.search.map(o=>o.id)),new Set(catalog.map(p=>p.id
 const expected=catalog.flatMap(p=>json('content/research-editions/'+p.id+'/chapters.json').map(c=>'/research/'+p.id+'/'+c.slug))
 assert.deepEqual(chapters.checks.map(c=>c.route),expected)
 for(const c of chapters.checks){
- assert.equal(c.sha256,digest(read('content/research-editions/'+c.route.slice('/research/'.length)+'.html')),c.route)
+ assert.equal(c.sha256,digest(readChapterHtml('content/research-editions/'+c.route.slice('/research/'.length))),c.route)
  assert.ok(c.viewports.some(v=>v.width<450)&&c.viewports.some(v=>v.width>1000))
  assert.ok(c.viewports.every(v=>!v.clipped&&v.overflow<=1))
 }

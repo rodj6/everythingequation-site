@@ -11,6 +11,9 @@ import { groupedNavigation } from "@/config/navigation";
 import { site } from "@/config/site";
 
 const groups = groupedNavigation();
+// On nested routes only the most specific tab should carry the current-page mark.
+const tabPaths = groups.flatMap(group => group.items.map(item => item.href))
+  .sort((a, b) => b.length - a.length);
 
 /** The site mark: a source, and the two readouts it casts. */
 function Glyph() {
@@ -66,8 +69,8 @@ export default function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const activePath = tabPaths.find(href => pathname === href || pathname.startsWith(`${href}/`));
+  const isActive = (href: string) => href === activePath;
 
   return (
     <header className="site-header">

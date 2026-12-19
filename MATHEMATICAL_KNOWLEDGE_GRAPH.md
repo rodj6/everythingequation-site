@@ -43,3 +43,7 @@ The live automatic queue is recreated from the active corpus, including earlier 
 - Missing structure: add a defined facet and tests before assigning it. Avoid bare word overlap as evidence of a transfer.
 - Export mismatch: compare the source fingerprints and generation scripts with the lock. Restore damaged sources or run the intentional update after review. Validate before handoff.
 - Record count changes: inspect the coverage report by work and kind. Counts alone cannot prove mathematical fidelity.
+
+## Evidence paths and qualifications
+
+Use the [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md). Each work summary record lists zero-based relations indexes. The discovery trail files are views of existing IDs with exact fragment paths. The illustrations view links finite examples with actual passages, including same-wording locators in parallel editions. Check the local definitions before identifying two claims. Use kind and scope over historical ID spelling. Two line-wrapped citations retain theorem-shaped IDs as context passages. For a numbered display, pageSource printed-label identifies a checked physical page. Prefer a qualified physical page in proposal evidence over a chapter opening.

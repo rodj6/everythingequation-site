@@ -85,7 +85,8 @@ export default async function HomePage() {
           <nav className="home-start" aria-label="Where to start">
             <p className="section-label">Where to start</p>
             <ul>
-              <li><Link href="/arithmetic"><strong>The Arithmetic Behind the Shadows</strong><span>What one prime can tell us about all places.</span></Link></li>
+              <li><Link href="/arithmetic"><strong>The Arithmetic Behind the Shadows</strong><span>Explore all six papers, from the 117-page synthesis in Paper VI to the full 3,480-page monograph in Paper V.</span></Link></li>
+              <li><Link href="/arithmetic/observatory"><strong>Arithmetic Observatory</strong><span>Follow one integer through ten instruments. Which measurements reveal how it was built?</span></Link></li>
               <li><Link href={rhPublication.route}><strong>Riemann Hypothesis in Lean</strong><span>The referee reconstruction in a chaptered reader.</span></Link></li>
               <li><Link href="/quantum-measurement"><strong>Quantum Measurement &amp; Born Rule</strong><span>Events, statistics and physical records.</span></Link></li>
               <li><Link href="/consciousness/ai-alignment"><strong>AI Alignment &amp; Consciousness</strong><span>Cooperation grounded in understanding.</span></Link></li>

@@ -98,6 +98,7 @@ export default function AtlasPage() {
               <a href="#history">History</a> shows an observer inside a physical history.
             </p>
             <p className="atlas-note-links">
+              <Link href="/arithmetic/observatory">Arithmetic Observatory · Ten interactive instruments →</Link>
               <Link href="/atlas/quantum-measurement">Field guide: Quantum Measurement in the Atlas →</Link>
               <Link href="/articles/full-shadow-model">The full model, beginning to end →</Link>
             </p>

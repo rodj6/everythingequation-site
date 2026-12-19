@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Arithmetic Observatory · A walk through the instruments</title>
+<style>
+@font-face{font-family:Serif;src:url('../../public/fonts/v1/source-serif-4-latin-wght-normal.woff2')}
+@font-face{font-family:Serif;src:url('../../public/fonts/v1/source-serif-4-latin-wght-italic.woff2');font-style:italic}
+*{box-sizing:border-box}body{margin:0;background:#08090b;color:#eae9e4;font:1.12rem/1.58 Serif,Georgia,serif}
+main{max-width:73rem;margin:auto;padding:2rem clamp(1rem,4vw,3.5rem) 4rem}
+a{color:#99e4f1;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #99e4f1;outline-offset:5px}
+h1,h2{font-weight:450;line-height:1.03;letter-spacing:-.045em;margin:.45em 0}h1{font-size:clamp(2.6rem,7vw,5.8rem)}
+h2{font-size:clamp(1.9rem,4vw,3rem)}i{color:#f5d8a7}
+p{color:#c6cbd1;max-width:54ch}small,nav,footer,.action{font: .95rem/1.6 system-ui,sans-serif}
+small{font: .81rem/1.6 monospace;color:#e3b56d;letter-spacing:.1em;text-transform:uppercase}
+nav,footer{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;justify-content:space-between;padding:1rem 0;border-block:1px solid #34383c}
+header{display:grid;align-items:center;grid-template-columns:4fr 5fr;gap:2rem;padding:2.5rem 0}
+img{max-width:100%;height:auto;display:block}
+section{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(1rem,5vw,4rem);align-items:center;padding:3rem 0;border-bottom:1px solid #34383c}
+section div{min-width:0}section:nth-of-type(even){grid-template-columns:1.6fr 1fr}
+section:nth-of-type(even) div:first-child{order:2}
+.action{display:inline-block;border-bottom:1px solid #57939c;padding:.4rem 0}
+.sequence{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+footer{border-top:0}
+@media(max-width:760px){header,section,section:nth-of-type(even){grid-template-columns:1fr;gap:1.5rem;padding:1.8rem 0}section:nth-of-type(even) div:first-child{order:0}}
+</style>
+<main>
+<small>The Everything Equation &nbsp; / &nbsp; Jeremy Rodgers</small>
+<header id="top"><div>
+<h1>Arithmetic<br><i>Observatory</i></h1>
+<p>How much of an object can you recover from the traces it leaves? Begin with one integer and a single multiplication. End with two objects that agree on every separate cut.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory">Open the local exhibition →</a>
+</div><img src="../../public/observatory/lattice.webp" alt="A chain passes through 1, 2, 6 and 30 to reach 210"></header>
+<nav aria-label="Tour stops">
+<a href="#start">01 Divisors</a><a href="#split">02 Residues</a><a href="#stripe">03 Image</a><a href="#size">04 Scale</a>
+<a href="#cut">05 Flags</a><a href="#angle">06 Rotation</a><a href="#dual">07 Motion</a><a href="#walk">08 Marks</a><a href="#sign">09 Signs</a><a href="#tensor">10 Tensors</a>
+</nav>
+<section id="start"><div><small>01 &nbsp; Divisors</small><h2>Climb to 12</h2>
+<p>Read these four frames from left to right. The first step gives 2 and 3. Another multiplication brings 4 and 6 into view. Three prime factors, counted with repetition, take you all the way to 12.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/divisors?a=12&step=0">Play the three steps →</a></div>
+<div class="sequence"><img src="screens/production-sequence-0.png" alt="Only the unit"><img src="screens/production-sequence-1.png" alt="Two primes"><img src="screens/production-sequence-2.png" alt="Four and six"><img src="screens/production-sequence-3.png" alt="Twelve"></div></section>
+<section id="split"><div><small>02 &nbsp; Residues</small><h2>The missing factor</h2>
+<p>The diagonal map scaling two axes by 12 and 30 has index 360. At depth one, each prime can show up only once per axis. The boxes multiply to 180. Advance once to find the other factor of two.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/residues?plate=05">Raise the depth →</a></div>
+<img loading="lazy" src="screens/production-05_Two_axes.png" alt="The box above the first 2 sits beyond the depth cut"></section>
+<section id="stripe"><div><small>03 &nbsp; Image</small><h2>One disk, two grids</h2>
+<p>Choose slopes 1 and 5. Both grids have index 12, yet they agree on just one third of either grid over a full period. Set the modulus to 4. The two slopes now agree.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/image?plate=06">Compare the slopes →</a></div>
+<img loading="lazy" src="screens/production-06_Shared_point.png" alt="Two sets of diagonal stripes with shared white points"></section>
+<section id="size"><div><small>04 &nbsp; Scale</small><h2>One fraction grows and shrinks</h2>
+<p>Take powers of 12/30, or 2/5. Its ordinary size shrinks. At the prime 5 the denominator makes the local size grow. The signed log contributions sum to zero at each step.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/scale?plate=08">Switch to a constant sequence →</a></div>
+<img loading="lazy" src="screens/production-scale-1440.png" alt="Opposing contributions at 2, 5 and infinity"></section>
+<section id="cut"><div><small>05 &nbsp; Flags</small><h2>A shared midpoint</h2>
+<p>Observe a pair of bits one by one, then observe their parity. All three branches have length D/2. Travel along the branches to measure the distance between each pair of tips.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/flags?plate=10">Turn the tripod →</a></div>
+<img loading="lazy" src="screens/production-10_Tripod.png" alt="Three equally long branches meet at M"></section>
+<section id="angle"><div><small>06 &nbsp; Rotation</small><h2>One angle, two heights</h2>
+<p>Both returns make a 60° angle with their starting vector. Their full denominators are 2 and 168. Losing sight of the other coordinates has hidden a factor of 84.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/rotation?rot=1&a=2&b=168&step=0">Reveal the denominators →</a></div>
+<img loading="lazy" src="screens/production-12_Collision.png" alt="Equal cosine projections beside unequal denominators"></section>
+<section id="dual"><div><small>07 &nbsp; Motion</small><h2>Why 2 drops out</h2>
+<p>The exponent of 2 in 12 is 2, which vanishes modulo 2. The exponent of 3 is 1. The motion dual of the pair (12, 12⁵) consequently has index 3. Revisit Image and choose its Motion filter.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/motion?plate=14">Inspect a covector →</a></div>
+<img loading="lazy" src="screens/production-14_Dual.png" alt="Allowed covectors on a lattice of index three"></section>
+<section id="walk"><div><small>08 &nbsp; Marks</small><h2>One probe left</h2>
+<p>The picture shows the field after two questions about the hidden residue 1478. After 27 probes, two candidates still agree. The 28th recovers the residue modulo 1479.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/marks?curve=0&read=1&a=1478&count=27">Ask the last question →</a></div>
+<img loading="lazy" src="screens/production-16_Candidates.png" alt="After two probes 405 of 1479 classes remain"></section>
+<section id="sign"><div><small>09 &nbsp; Signs</small><h2>When the drawing fails</h2>
+<p>At 210, the six distances fit a thin tetrahedron. At 330, one required squared length would be negative. The dashed lines are a guide to the labels. No Euclidean drawing can realise all six distances at once.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/signs?plate=17">Turn the feasible tetrahedron →</a></div>
+<img loading="lazy" src="screens/production-18_Obstruction.png" alt="Dashed schematic with negative feasibility test at 330"></section>
+<section id="tensor"><div><small>10 &nbsp; Tensors</small><h2>A cycle disappears</h2>
+<p>All three individual cuts can be matched by separate permutations. Return to the two arrays of triples. A four-cycle in the left diagram has no counterpart on the right.</p>
+<a class="action" href="http://127.0.0.1:3218/arithmetic/observatory/tensors?plate=21">Look for the cycle →</a></div>
+<img loading="lazy" src="screens/production-21_Cut.png" alt="Two matching matrices for the first cut"></section>
+<footer><a href="#top">Back to the lattice ↑</a><a href="../../public/observatory/Observatory_Tour.mp4">Original film · 75 seconds</a><a href="http://127.0.0.1:3218/arithmetic">Follow the six papers →</a></footer>
+</main></html>

@@ -5,6 +5,8 @@
  */
 import { createHash } from 'node:crypto'
 
+import {comparisons as investigations} from './comparisons.mjs'
+
 const facets = {
   'sequence-fields': ['Rational sequences, diverging height scales and paired integral structures.', /rational sequence field|negligible denominator|normalized log(?:arithmic)? height|bounded integral derivation|integral nonexpanding|arithmetic separation/],
   'valuation-depth': ['Tracking multiplicity beyond reduction at a prime.', /valuation depth|local (?:index|rescaling|truncation)|residue (?:defect|loss|image)|integer depths?|elementary divisors|prime[- ]power|reduced support|powers of a prime/],
@@ -12,6 +14,9 @@ const facets = {
   'measured-filtrations': ['Real masses, joint step laws and dimensions in measured subspace systems.', /measured (?:rank|subspace|lattice|pair)|gaussian (?:filtration|steps?|law)|binary preliminary model|arithmetic object|generating (?:filtration )?steps?|joint step mass/],
   'degree-polygons': ['Ordered slopes, optimising flags and endpoint terms in degree comparisons.', /arakelov degree|degree polygon|ordinary polygon|ordered (?:slopes?|caps?)|endpoint (?:degre|increment)|limiting polygon|cap measure|harder.narasimhan/],
   'entropy-bounds': ['Optimising weighted entry costs and controlling losses by entropy.', /entropy (?:estimate|term|coefficient|bound|contribution)|row entropy|weighted logarithms? of the entries|sharp (?:simultaneous estimate|measured existence)|simultaneous finite-prime estimate/],
+  'integral-images': ['Literal integral images of subspaces, grouped determinantal divisors, Smith profiles and coefficient ideals.', /integral image|pairwise saturated|grouped (?:determinantal )?divisors?|smith profiles?|two[- ]row (?:reconstruction|preparation|experiment)|totally unimodular|coefficient ideals?|simultaneous principalization|rational saturation/],
+  'prime-returns': ['Five-coordinate rational isometries reading prime-power image lengths, shortfall limits and denominator diamonds.', /prime return|fixed prime isometry|five[- ]coordinate|so_5|congruence circuit|embedded return|stabilizer ambiguity|one[- ]line inverse|clipped defect|shortfall|denominator diamond|mod[- ]?8 obstruction/],
+  'period-comparisons': ['Marked period comparisons, prismatic root descent, integral nodal frames and Tate interpolation on genus-two models.', /marked[- ]period|period comparison|prismatic root[- ]descent|root[- ]descent|nodal (?:comparison|frame|prime)|rigidified (?:extension|frame)|tate interpolation|division[- ]kernel|universal[- ]extension|betti[- ]de rham|polarized jacobian/],
   'active-probes': ['Calibrated operations, translated observations and adaptive interrogation.', /adaptive (?:references|queries)|translated spectra|shifted sign|oriented character|joint probe|additional observation|second reading|two reports|prime supports|operation on the source/],
   identifiability: ['Distinguishing admissible sources from available observations.', /identifiab|indistinguish|observational equival|unique(?:ly)? determin|determin\w* .{0,20}up to|informationally complete/],
   reconstruction: ['Reconstructing a target from specified data.', /reconstruct|inverse problem|retriev|recover(?:s|ed|y|able|ability|ing)?\b|tomograph/],
@@ -75,8 +80,11 @@ const union = values => [...new Set(values)]
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0
 const byID = (a,b) => compare(a.id,b.id)
 const resultKinds = new Set(['lemma','theorem','proposition','corollary','result','construction'])
-const eligible = r => ![r.status,r.publicationStatus,r.reviewStatus,r.maturity].some(x =>
-  /^(draft|private|rejected|disproved|stale|superseded|withdrawn|historical|legacy|proposed|conjectural|resolved|closed|retracted)$/i.test(x))
+// An open problem can receive help. Only a result can supply a premise.
+const eligible = r => ![r.status,r.publicationStatus,r.reviewStatus,r.maturity,r.mathematicalStatus,r.review,r.annotation?.status]
+  .filter(x=>!(['problem','question','ingredient','hypothesis'].includes(r.kind)&&/^(open|unresolved)$/i.test(x)))
+  .some(x =>
+  /^(draft|private|provisional|unresolved|unproved|open|conjecture|retired|rejected|disproved|stale|superseded|withdrawn|historical|legacy|proposed|conjectural|resolved|closed|retracted)$/i.test(x))
 
 // Ground clauses use fully qualified objects, never free variable names.
 // The key includes argument order, units and the kind of predicate.
@@ -145,14 +153,31 @@ const add=(index,key,item)=>{
   index.get(key).push(item)
 }
 function explicitIndex(records) {
-  const outputs=new Map(), rules=[]
+  const outputs=new Map(), rules=[], canonical=new Map()
   for (const r of records) {
     if (!r.logic) continue
     if (!Array.isArray(r.logic.requires??[]) || !Array.isArray(r.logic.provides??[]))
       throw Error('Research logic needs arrays of conjunctive predicates on '+r.id)
     const rule={r,needs:(r.logic.requires??[]).map(atom),offers:(r.logic.provides??[]).map(atom)}
-    if (['ingredient','problem','hypothesis'].includes(r.kind) && rule.offers.length)
+    if (!resultKinds.has(r.kind) && rule.offers.length)
       throw Error('A requirement is not a result: '+r.id)
+    // Explicit simultaneous choices are ground labels, scoped like predicate names.
+    const choices=r.logic.witnesses??{}
+    if(typeof choices!=='object'||Array.isArray(choices)||Object.entries(choices).some(([name,value])=>
+       !name.trim()||typeof value!=='string'||!value.trim()))throw Error('Expected named witnesses on '+r.id)
+    rule.witnesses=Object.entries(choices)
+    // A DOI can include several companions. Suppress a duplicate only for
+    // the same registered work AND identical normalized statement text.
+    if(r.workId&&r.text?.trim()&&rule.offers.length){
+      const key=JSON.stringify([r.workId,r.text.trim().replace(/\s+/g,' ')])
+      if(canonical.has(key)){
+        const previous=canonical.get(key)
+        if(JSON.stringify(previous.logic)!==JSON.stringify(r.logic))
+          throw Error('Review conflicting annotations on parallel records '+previous.id+' and '+r.id)
+        continue
+      }
+      canonical.set(key,r)
+    }
     for (const fact of rule.offers) add(outputs,fact.key,{rule,fact})
     rules.push(rule)
   }
@@ -182,8 +207,8 @@ function plans(index, target, {depth=6,breadth=24,budget=1024}={}) {
   }
   const order=(a,b)=>a.missing.length-b.missing.length || a.steps.length-b.steps.length
   const active = new Set([target.r.id])
-  const solve=(reqs,id,level)=>{
-    let results=[{missing:[],steps:[],facts:[]}]
+  const solve=(reqs,id,level,witnesses)=>{
+    let results=[{missing:[],steps:[],facts:[],witnesses}]
     for (const req of reqs) {
       const variants=[]
       if (level<depth && budget>0) {
@@ -194,19 +219,25 @@ function plans(index, target, {depth=6,breadth=24,budget=1024}={}) {
             continue
           }
           active.add(rule.r.id)
-          for (const plan of solve(rule.needs,rule.r.id,level+1)) {
+          for (const plan of solve(rule.needs,rule.r.id,level+1,rule.witnesses)) {
             const step={source:rule.r.id,target:id,requires:req.label,provides:fact.label,relation:rel}
             variants.push({
               steps:[...plan.steps,step],missing:plan.missing,
-              facts:[...plan.facts,...rule.offers],
+              facts:[...plan.facts,...rule.offers],witnesses:plan.witnesses,
             })
           }
           active.delete(rule.r.id)
         }
       } else diagnostics.truncated=true
-      if (!variants.length) variants.push({missing:[req.label],steps:[],facts:[req]})
+      if (!variants.length) variants.push({missing:[req.label],steps:[],facts:[req],witnesses:[]})
       const merged=[]
       for (const a of results) for (const b of variants) {
+        const bindings=new Map(a.witnesses)
+        const conflict=b.witnesses.find(([name,v])=>bindings.has(name)&&bindings.get(name)!==v)
+        if(conflict){
+          diagnostics.incompatible.push({id,witness:conflict[0],choices:[bindings.get(conflict[0]),conflict[1]]})
+          continue
+        }
         const facts=[...a.facts,...b.facts]
         // Reject incompatible branches even when different prerequisites
         // individually match. The inconsistency may concern a side-effect.
@@ -224,14 +255,14 @@ function plans(index, target, {depth=6,breadth=24,budget=1024}={}) {
           return false
         }
         if (cyclic(id)) continue
-        merged.push({steps,missing:union([...a.missing,...b.missing]),facts})
+        merged.push({steps,missing:union([...a.missing,...b.missing]),facts,witnesses:[...new Map([...a.witnesses,...b.witnesses])]})
       }
       if (merged.length>breadth) diagnostics.truncated=true
       results=merged.sort(order).slice(0,breadth)
     }
     return results
   }
-  const chains=solve(target.needs,target.r.id,0).map(({steps,missing})=>({steps,missing}))
+  const chains=solve(target.needs,target.r.id,0,target.witnesses).map(({steps,missing,witnesses})=>({steps,missing,...(witnesses.length&&{witnesses})}))
   return {chains,...diagnostics}
 }
 /** Local query API. Callers can inspect alternatives, cutoffs and cycles. */
@@ -246,9 +277,9 @@ function logicCandidates(records,lookup) {
   const result=[]
   const phrase=s=>s.replace(/^[a-z-]+:/,'').replace(/(?<=[a-z])-(?=[a-z])/gi,' ')
   const label=id=>lookup.get(id)?.title?.match(/^(?:Theorem|Proposition|Lemma|Corollary) [A-Z0-9.]+/i)?.[0]?.replace(/\.$/,'')??id
-  for (const {r,needs,offers} of index.rules) {
+  for (const {r,needs,offers,witnesses} of index.rules) {
     if (needs.length) {
-      const {chains}=plans(index,{r,needs,offers})
+      const {chains}=plans(index,{r,needs,offers,witnesses})
       for (const chain of chains.filter(x=>x.steps.length).slice(0,3)) {
         const rows=union(chain.steps.map(s=>s.source)).map(id=>lookup.get(id))
         const type=rows.length>1?'joint-premises':'candidate-supplier'
@@ -256,7 +287,7 @@ function logicCandidates(records,lookup) {
           key:chain.steps.map(s=>[s.source,s.target,s.requires]),
           title:(rows.length>1?'Which premises combine for ':'What supplies the premise of ')+label(r.id)+'?',
           reason:chain.steps.map(s=>label(s.source)+' offers '+phrase(s.provides)+(s.relation==='stronger'?' which is stricter than '+phrase(s.requires):'')+' for '+label(s.target)+'.').join(' '),
-          conditions:needs.map(a=>a.label),missing:chain.missing,steps:chain.steps,
+          conditions:[...needs.map(a=>a.label),...(chain.witnesses??[]).map(([k,v])=>k+' = '+v)],missing:chain.missing,steps:chain.steps,
           next:'Verify all object identifications, quantifiers and side conditions in the source statements. Check that the premises hold simultaneously.',
           method:'ground predicates',score:chain.missing.length?70:95,
         }))
@@ -431,6 +462,27 @@ const comparisons = [
     differences:['The witness from the stronger existence theorem need not coincide with the object under test. Reoptimising weights must preserve all prescribed margins.'],
     missing:['An argument using only the original axioms, or an object satisfying all of them for which the sharp bound fails.'],
     next:'Start with unequal steps of different masses in two rows. Compare the actual local loss sum with the maximum of A + Ent/2 over supported weights.',
+  },
+  {
+    a:['canonical-minimal-source-completion:theorem:5.1','integral-images:theorem:4.3'],b:'integral-images:proposition:10.1',type:'compare-observations',
+    title:'When does a least sufficient arithmetic record also minimize preparation slots?',
+    reason:'Proposition 10.1 identifies the least sufficient record for all homogeneous linear observations by fibre refinement, whereas Theorem 4.3 minimizes slot count among fixed two-row preparations and trades total unimodularity for a factor of two at five slots.',
+    structures:['integral-images','minimal-observation','resource-bounds','quotients'],
+    conditions:['Fix ambient rank d >= 3 and pairwise saturated triples up to local integral isomorphism.'],
+    differences:['Refinement minimality depends only on the partition into fibres, while slot minimality depends on the permitted integral directions and prime-2 calibration.'],
+    missing:['A unified cost functional balancing slot count, direction matrix minors and prime calibration overhead across arbitrary ranks.'],
+    translation:{sourceObject:'Coarsest sufficient readout extension',targetObject:'Two-row size-2d determinantal table (D_6 or D_5)',preserved:'The local isomorphism partition at every prime.',lost:'Global integral isomorphism over Z and calibration-free unimodularity when dropping from six slots to five.'},
+    next:'Compare the prime-2 calibration cost of D_5 against the extra slot of D_6 on triples with nontrivial 2-torsion in both profiles.',
+  },
+  {
+    a:['measured-subspaces:definition:2.16','integral-images:theorem:6.1'],b:'integral-images:theorem:A.1',type:'compare-hypotheses',
+    title:'Which finite-rank positional prime losses extend to measured subspace systems?',
+    reason:'Theorem 6.1 computes the three-position losses of the alternating cycle unconditionally over free lattices, while Theorem A.1 extends the same formulas to real depths by importing measured-subspace truncation and mark laws explicitly as hypotheses.',
+    structures:['integral-images','measured-filtrations','valuation-depth','local-to-global'],
+    conditions:['Pairwise saturated labels in a measured carrier satisfying the four relative-length and mark laws of Appendix A.'],
+    differences:['Sections 1 through 9 require no existence theorem for a measured system and no global simultaneous inequality, whereas Appendix A takes those laws as axioms.'],
+    missing:['A representation theorem verifying that arbitrary real-depth orders in a measured system decompose along finite-rank local blocks without the extra representation hypothesis of A.2.'],
+    next:'Test whether the centred arithmetic plane of Proposition A.3 realizes non-integral depths outside the finite-rank cyclic cokernels of Section 6.',
   },
 
   {
@@ -744,6 +796,12 @@ export function formulaShape(latex) {
   if (stack.length || comparison!==1 || operators<3 || vars.size<2 || repeats<2) return null
   return {signature:seq.join(' '),operands:[...vars.keys()]}
 }
+// A copied formula with the same result caption is useful concordance,
+// but the coincidence does not suggest a change of variables.
+function repeatedReading(a,b,left,right) {
+  const caption=r=>r.title?.match(/\(([^()]{12,})\)/)?.[1]
+  return left.tex===right.tex && !!caption(a) && caption(a)===caption(b)
+}
 function formulaMatches(records) {
   const buckets=new Map(), found=new Map()
   for (const r of records) {
@@ -761,7 +819,7 @@ function formulaMatches(records) {
     if (entries.length<2 || entries.length>20) continue
     for (const left of entries) for (const right of entries) {
       const a=left.r,b=right.r
-      if (a.paper===b.paper || !resultKinds.has(a.kind) && a.kind!=='conclusion') continue
+      if (a.paper===b.paper || repeatedReading(a,b,left,right) || !resultKinds.has(a.kind) && a.kind!=='conclusion') continue
       const needs=['problem','ingredient','hypothesis'].includes(b.kind)
       if (!needs && a.id>b.id) continue
       const shared=(a.structures??[]).filter(x=>b.structures?.includes(x))
@@ -844,7 +902,36 @@ function hints(records) {
   return out
 }
 
-export function discover(records) {
+// A named investigation is an interpretation tied to an exact edition.
+// Full builds must detect lost endpoints. Subset queries skip absent rules.
+export function investigate(records, rules=investigations, strict=false) {
+  const index=new Map(records.map(r=>[r.id,r]))
+  const out=[]
+  for(const rule of rules){
+    const ids=[...rule.a,rule.b]
+    if(!ids.every(id=>index.has(id))){
+      if(strict)throw Error('Review missing or inactive comparison endpoint '+ids.filter(id=>!index.has(id)))
+      continue
+    }
+    if(new Set(ids).size!==ids.length||rule.pins.length!==ids.length||
+      !rule.conditions?.length||!rule.differences?.length||!rule.missing?.length||!rule.next)
+      throw Error('Incomplete comparison '+rule.title)
+    const rows=rule.a.map(id=>index.get(id)), target=index.get(rule.b)
+    const item=proposal(rule.type,rows,target,{...rule,key:[rule.a,rule.b],method:'editorial comparison',score:90})
+    item.origin='AI-generated'
+    item.evidence=item.evidence.map((pin,i)=>{
+      const source=rule.pins[i]
+      if(['id','url','version','digest'].some(k=>source[k]!==pin[k])||
+        !Number.isInteger(source.page)||source.page<1||!source.pdf?.startsWith('/publications/')||
+        !/^[a-f0-9]{64}$/.test(source.pdfSha256))throw Error('Stale comparison evidence '+pin.id)
+      return {...pin,...source}
+    })
+    out.push(item)
+  }
+  return out
+}
+
+export function discover(records,{strict=false}={}) {
   const active=records.filter(eligible).sort(byID)
   // Proposed readings of a source passage may suggest questions. They
   // cannot supply a premise, even when an annotation supplies logic.
@@ -855,8 +942,9 @@ export function discover(records) {
   )).sort(byID)
   const lookup=new Map(active.map(r=>[r.id,r]))
   if (lookup.size!==active.length) throw Error('Duplicate active research record ID')
-  const candidates=[...logicCandidates(active,lookup),...curated(search),...formulaMatches(search),...hints(search)]
+  const candidates=[...logicCandidates(active,lookup),...curated(search),...investigate(search,investigations,strict),...formulaMatches(search),...hints(search)]
   const unique=new Map(candidates.map(c=>[c.id,c]))
+  if(unique.size!==candidates.length&&strict)throw Error('Duplicate discovery ID. Review the matching rules.')
   return [...unique.values()].sort((a,b)=>b.score-a.score||byID(a,b))
 }
 
@@ -922,6 +1010,46 @@ const problems = [
     'The determinant comparison uses a nonzero minor at ordinary rank, with no direct analogue supplied for general formats.',
     'Improve the universal linear inequality or exhibit a family approaching a sharp lower value of u/δ.',
     ['tensor-comparison','optimisation','approximation']],
+  ['common-integral-images',/stabilized core forces the pre-limit matched ternary/i,
+    'stabilized-core-ternary','Does the stabilized core force the matched ternary experiment?',
+    'Decide whether the stabilized generated core record determines the pre-limit matched unweighted ternary comparisons of Theorem 13.1.',
+    'Theorem 13.1 recovers the coupled rational tensor laws before balancing from matched unweighted ternary relations, while Theorem F.2 shows that enriching the stabilized core by geometric or motion functors leaves its witness fibres unchanged.',
+    'Restrict to records observable on the stabilized generated core without importing the uncoupled pre-limit ternary witness directly.',
+    'An infinite schedule is an existential quantifier rather than a terminating decision procedure, and witness fibres are invariant under geometric and motion enrichments.',
+    'Derive the matched-flattening ternary comparisons from the stabilized core alone, or construct two distinct pre-limit coupled tensor laws sharing an isometric stabilized core.',
+    ['tensor-comparison','integral-images','identifiability','obstructions']],
+  ['common-integral-images',/period comparison alone has not proved it/i,
+    'period-comparison-motion','Can marked-period geometry prove uniform noncontraction directly?',
+    'Determine whether the functorial marked-period comparisons on split genus-two models establish uniform arithmetic motion without importing the separate measured and vanishing inputs.',
+    'Theorem 21.2, Lemma 21.3 and Proposition 21.4 construct all four marked-period comparisons and scalar division fibres functorially, while Theorem 17.4 supplies uniform noncontraction via measured vanishing and Theorem 17.6 via rational abc on rational curve strata.',
+    'Work inside the marked-period comparison geometry without circularly importing the measured simultaneous vanishing theorem or external Vojta/abc hypotheses.',
+    'The comparison in Section 21 is forgetful from arithmetic motion inputs to period geometry and faces the closed-leg global uniqueness obstruction; no reverse functor is proved.',
+    'Derive the uniform noncontraction estimate for the integral log cotangent annihilator directly from marked-period data, or exhibit a period-level obstruction showing why additional arithmetic input is necessary.',
+    ['period-comparisons','prime-returns','arithmetic-invariants','obstructions']],
+  ['common-arithmetic-integers',/Existence from geometry\./i,
+    'existence-from-geometry','Can a geometric construction force the global amplified bound?',
+    'Retain the structural laws preceding Main Theorem D while omitting the analytic global bound, and construct a geometric source yielding the amplified liminf inequality at depth ceil(n log(n + 1)) bounded by (1/2) log det(V V^T).',
+    'Main Theorems D and E establish a global equivalence between the universal filtered comparison (6.1), exact amplification (7.1), and positivity of all one-cut arithmetic surface stages, while Section 7 reduces the bound to simultaneous finite approximations.',
+    'Fix an identity-containing test, finite prime set P and the explicit cuts of Section 1 without assuming an equivalent global analytic bound.',
+    'Separate local choices of small minors do not produce the simultaneous finite approximations of Section 7, and counterexamples for weaker finite hypotheses leave the full class open.',
+    'Construct the simultaneous finite approximations of Section 7 geometrically with the required size control, or exhibit an obstruction ruling out a purely geometric derivation.',
+    ['tensor-comparison','integral-images','degree-polygons','local-to-global']],
+  ['common-arithmetic-integers',/Motion from a base\./i,
+    'motion-from-base','Can base differentials produce short arithmetic motions directly?',
+    'Determine whether a single construction of differentials on the underlying arithmetic geometry produces the short tangent rows with a common direction above each prime, including complexity dependence and effective exceptional loci of Section 30.',
+    'Sections 12 through 16 calibrate sequence-field derivations against coefficient ideals and degrees, and Section 30 deduces the switched and exterior estimates from the imported effective finite motion theorem.',
+    'Transport denominators and real norms simultaneously with effective complexity bounds and exceptional loci, without importing the external finite motion or canonical-estimate theorems.',
+    'A tangent vector modulo a height scale carries much less information than the short-row norm and denominator bounds required in Section 30.',
+    'Construct the base differentials transporting finite denominators and Archimedean norms jointly, or identify the missing global arithmetic invariant separating height-scale tangents from effective finite motion.',
+    ['sequence-fields','arithmetic-invariants','degree-polygons','obstructions']],
+  ['common-arithmetic-integers',/Recognition\./i,
+    'recognition','Which abstract local laws are attained simultaneously, and what forces incidence?',
+    'Determine which abstract local laws are attained simultaneously, whether calibrated tests recover cross-prime dependence and which morphisms descend, and find the smallest enrichment of arithmetic observations forcing incidence and modification data.',
+    'Main Theorem F identifies attained local observable laws affinely and measurably at each prime, Sections 18 through 23 solve the local inverse problem for three labels, and Main Theorem G realizes arbitrary allowed incidence patterns inside one common field.',
+    'Extend beyond triples to larger arities and track cross-prime dependence as well as morphisms of arithmetic systems and divisor-incidence data.',
+    'A single inverse theorem on triples does not settle larger arities, and Main Theorem G shows that all finite integer evaluations and primary completions leave incidence patterns underdetermined.',
+    'Characterize simultaneous attainability across primes in arbitrary arity and determine the minimal enrichment of arithmetic observations that forces the incidence and modification data.',
+    ['integral-images','identifiability','reconstruction','local-to-global']],
   ['bistochastic-dilations',/Two size questions remain/i,
     'finite-cost','Optimal cost for conditional histories',
     'Find the minimum hidden size at a fixed horizon when only the conditional averages must agree.',
@@ -1107,6 +1235,11 @@ const questionPassages = [
   ['fixed-prime','section-6','every-object','An arbitrary choice of arithmetic object',/Whether every object satisfying[\s\S]*?remains open\./],
   ['fixed-prime','section-10','masks','Elementary masks on unbounded presentations',/For unbounded presentations[\s\S]*?individual elementary mask\./],
   ['fixed-prime','section-2','constant','Best general small-gap constant',/The example determines[\s\S]*?best general constant undetermined\./],
+  ['common-integral-images','appendix-f','stabilized-core-ternary','Stabilized core versus matched ternary witness',/Because an infinite schedule[\s\S]*?matched ternary experiment remains open\./],
+  ['common-integral-images','section-21','period-comparison-motion','Marked-period comparison versus uniform motion',/The scalar end of the marked extension[\s\S]*?period comparison alone has not proved it\./],
+  ['common-arithmetic-integers','section-40','existence-from-geometry','Existence from geometry',/Existence from geometry\.[\s\S]*?leave the question for the full class open\./],
+  ['common-arithmetic-integers','section-40','motion-from-base','Motion from a base',/Motion from a base\.[\s\S]*?uses an imported theorem\./],
+  ['common-arithmetic-integers','section-40','recognition','Recognition of simultaneous local laws and enrichments',/Recognition\.[\s\S]*?incidence and modification data\./],
 ]
 function listedProblems(p) {
   const out=[]

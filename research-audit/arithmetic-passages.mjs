@@ -6,7 +6,7 @@ const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_ROOT||'pl
 const base=process.env.TEST_ORIGIN||'http://127.0.0.1:3218'
 if(!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(base))throw Error('Local only')
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})})
-const dev=base.endsWith(':3219')
+const dev=!base.endsWith(':3218')
 const dir='tmp/arith/passages'
 fs.mkdirSync(dir,{recursive:true})
 const report=[]
@@ -18,17 +18,21 @@ try{
   await page.evaluate(()=>document.fonts.ready)
  }
  await goto('/arithmetic')
- const links=await page.locator('.ar a[href*="#theorem-"]').evaluateAll(list=>[...new Set(list.map(el=>el.getAttribute('href')))])
- assert.ok(links.length>=12)
+ const links=await page.locator('.ar a[href*="#theorem-"], .ar a[href^="/research/integral-images/"][href*="#"], .ar a[href^="/research/common-integral-images/"][href*="#"]').evaluateAll(list=>[...new Set(list.map(el=>el.getAttribute('href')))])
+ assert.ok(links.length>=20)
  for(const href of links){
-  if(dev&&!['#theorem-10-1','#theorem-2-16','#theorem-2-2','#theorem-6-1'].some(id=>href.endsWith(id)))continue
+  if(dev&&!['#theorem-10-1','#theorem-2-16','#theorem-2-2','#theorem-6-1','#fig-lattice','#thm-design','#thm-return','#thm-twoleg'].some(id=>href.endsWith(id)))continue
   await goto(href)
   const anchor=page.locator(href.slice(href.indexOf('#')))
   const key=href.slice(10).replaceAll('/','-').replace('#','-')
+  const isAuthorTex=href.startsWith('/research/integral-images/')||href.startsWith('/research/common-integral-images/')||href.startsWith('/research/common-arithmetic-integers/')
   const reading=await anchor.evaluate(el=>{
    let heading=el
-   while(heading&&!heading.matches('h2,h3,p,figure'))heading=heading.nextElementSibling
-   return {heading:heading?.textContent.trim().slice(0,100),distance:Math.round(el.getBoundingClientRect().top),page:heading?.getAttribute('data-source-page'),open:!el.closest('details:not([open])')}
+   if(el.matches('section,figure'))heading=el.querySelector('h4,figcaption')||el
+   else if(el.parentElement?.matches('section.edition-result,section.edition-proof'))heading=el.parentElement.querySelector('h4')||el.parentElement
+   else while(heading&&!heading.matches('h2,h3,h4,p,figure'))heading=heading.nextElementSibling
+   const pageAttr=el.getAttribute('data-source-page')||el.closest('[data-source-page]')?.getAttribute('data-source-page')||heading?.getAttribute('data-source-page')
+   return {heading:heading?.textContent.trim().slice(0,100),distance:Math.round(el.getBoundingClientRect().top),page:pageAttr,open:!el.closest('details:not([open])')}
   })
   assert.ok(reading.heading&&reading.open,href+JSON.stringify(reading))
   const row={href,...reading,views:[]}
@@ -36,13 +40,22 @@ try{
   for(const width of [1280,390]){
    await page.setViewportSize({width,height:900})
    await anchor.evaluate(el=>{el.scrollIntoView({block:'start',behavior:'instant'})})
-   const observed=await figures.evaluateAll(nodes=>{
-    const visible=nodes.filter(el=>el.getBoundingClientRect().top>60&&el.getBoundingClientRect().bottom<innerHeight)
-    return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,ink:visible.length,empty:visible.filter(el=>el.getBBox().width<=0).length}
-   })
-   if(observed.empty||observed.overflow>1)throw Error(href+JSON.stringify(observed))
+   const observed=isAuthorTex
+    ? await page.evaluate(()=>({
+      width:innerWidth,
+      overflow:document.documentElement.scrollWidth-innerWidth,
+      katex:document.querySelectorAll('.ed-text .katex').length,
+      katexErrors:document.querySelectorAll('.katex-error').length,
+      brokenImages:[...document.querySelectorAll('.ed-text img')].filter(i=>i.complete&&!i.naturalWidth).length,
+      empty:[...document.querySelectorAll('.ed-text .katex')].filter(el=>!el.querySelector('math annotation')?.textContent.trim()||!el.querySelector('.katex-html')?.childElementCount).length
+     }))
+    : await figures.evaluateAll(nodes=>{
+      const visible=nodes.filter(el=>el.getBoundingClientRect().top>60&&el.getBoundingClientRect().bottom<innerHeight)
+      return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,ink:visible.length,empty:visible.filter(el=>el.getBBox().width<=0).length}
+     })
+   if(observed.empty||observed.overflow>1||observed.katexErrors||observed.brokenImages)throw Error(href+JSON.stringify(observed))
    row.views.push(observed)
-   if(dev||/#theorem-(10-1|2-16|2-2|6-1|11-6|12-4)$/.test(href))await page.screenshot({path:dir+'/'+key+'-'+width+'.png'})
+   if(dev||/#(theorem-(10-1|2-16|2-2|6-1|11-6|12-4)|fig-lattice|thm-design)$/.test(href))await page.screenshot({path:dir+'/'+key+'-'+width+'.png'})
   }
   await page.setViewportSize({width:1280,height:900})
   report.push(row)

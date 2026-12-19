@@ -17,7 +17,7 @@ try{
  await page.locator('.atlas-tool.is-search').first().click()
  const box=page.locator('.atlas-search input')
  for(const p of publications){
-   await box.fill(p.doi)
+   await box.fill(p.doi||p.headline)
    try{
     // The previous DOI can still be visible while React renders the next result.
     await page.locator('.atlas-search [role=option]').filter({hasText:p.headline}).first().waitFor({timeout:15000})

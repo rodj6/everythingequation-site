@@ -1,0 +1,179 @@
+Each line records exit code, run identifier, elapsed seconds and command. Runs in one group are ordered. Groups may overlap.
+review, sources, tests, recheck, graph, release and export cover generation and earlier checks.
+build and readers use the isolated initial production copy. domains uses its additional source and consistency checks.
+production and its local review use the new research revision on 3227. repeat compares 3226 with 3227.
+rebuilt, subtotals and final HTTP checks use the additional production copy after correcting consciousness metadata.
+Early failures are retained here. See VERIFICATION.md for diagnosis and reruns.
+
+0 review-0 8s node scripts/research/review-annotations.mjs
+0 review-1 23s node scripts/research/review-citations.mjs
+0 review-2 1s node research-audit/arithmetic-metadata.mjs --catalog-only
+0 review-3 49s node research-audit/arithmetic-metadata.mjs --source
+0 review-4 51s npm run research:update
+
+0 sources-0 47s python -B research-audit/iv-vi/compare.py
+0 sources-1 41s python -B research-audit/iv-vi/pdf_ledger.py
+0 sources-2 87s python -B research-audit/iv-vi/pdf_check.py
+0 sources-3 31s node research-audit/iv-vi/render-check.mjs
+0 sources-4 33s python -B scripts/audit-arithmetic-pdfs.py
+0 sources-5 14s python -B research-audit/pdf-numbers.py
+0 sources-6 36s python -B research-audit/vector-comparison.py
+0 sources-7 17s python -B scripts/audit-research-pdfs.py
+0 sources-8 10s node research-audit/arithmetic-observatory/verify-mathematics.mjs --check
+0 sources-9 2s python -B research-audit/arithmetic-observatory/coverage.py --sources
+
+1 tests-0 17s npm run research:verify
+0 tests-1 3s npm run verify:metadata
+0 tests-2 3s npm run test:rh-museum
+0 tests-3 5s npm run test:security-headers
+1 tests-4 14s npm test
+0 tests-5 10s node scripts/research/review-annotations.mjs
+0 tests-6 28s node scripts/research/review-citations.mjs
+0 tests-7 24s npm run research:inventory
+0 tests-8 2s npm run research:coverage
+
+0 recheck-0 53s npm run research:update
+0 recheck-1 1s npm run research:discover
+0 recheck-2 47s npm run research:validate
+0 recheck-3 104s npm run research:verify
+0 recheck-4 39s npm test
+0 recheck-5 1s node research-audit/cross-domain-discovery/benchmark.mjs after
+0 recheck-6 5s node research-audit/arithmetic-discovery.mjs
+0 recheck-7 9s python -B research-audit/arithmetic-headings.py
+0 recheck-8 30s python -B research-audit/validate-exchange.py
+
+0 graph-0 41s npm run research:update
+0 graph-1 1s npm run research:discover
+0 graph-2 54s npm run research:validate
+0 graph-3 1s node research-audit/cross-domain-discovery/benchmark.mjs after
+0 graph-4 13s node research-audit/graph-quality.mjs
+0 graph-5 1s node research-audit/arithmetic-discovery.mjs
+0 graph-6 8s python -B research-audit/arithmetic-headings.py
+0 graph-7 30s python -B research-audit/validate-exchange.py
+
+0 release-0 128s npm run research:update
+0 release-1 1s npm run research:discover
+0 release-2 50s npm run research:validate
+0 release-3 112s npm run research:verify
+0 release-4 33s npm test
+0 release-5 21s node scripts/research/review-annotations.mjs
+0 release-6 51s node scripts/research/review-citations.mjs
+0 release-7 76s npm run research:update
+0 release-8 69s npm run research:validate
+
+0 export-0 3s node research-audit/cross-domain-discovery/trail-check.mjs
+0 export-1 1s node research-audit/cross-domain-discovery/benchmark.mjs after
+0 export-2 65s node research-audit/discovery-audit.mjs --refresh
+0 export-3 73s node research-audit/discovery-audit.mjs
+0 export-4 26s node research-audit/graph-quality.mjs
+0 export-5 3s node research-audit/arithmetic-discovery.mjs
+0 export-6 12s python -B research-audit/arithmetic-headings.py
+0 export-7 48s python -B research-audit/validate-exchange.py
+0 export-8 1s node research-audit/cross-domain-discovery/math-checks.mjs
+0 export-9 3s npm run verify:metadata
+0 export-10 2s npm run test:rh-museum
+0 export-11 6s npm run test:security-headers
+
+0 build-0 1039s npm run build
+0 build-1 74s npm run typecheck
+0 build-2 482s npm run verify:security
+0 build-3 7s node scripts/research/monograph-trace.mjs --verify
+0 build-4 1s node research-audit/iv-vi/delivery-errors.mjs
+0 build-5 72s node scripts/research/check-site.mjs
+
+0 domains-0 10s npm run audit:quantum
+0 domains-1 20s npm run audit:quantum-research
+0 domains-2 5s npm run audit:consciousness
+1 domains-3 27s npm run verify:relational-awareness
+1 domains-4 19s npm run verify:continuity-note
+
+0 production-0 1463s npm run build
+0 production-1 135s npm run typecheck
+0 production-2 870s npm run verify:security
+0 production-3 12s node scripts/research/monograph-trace.mjs --verify
+0 production-4 4s node research-audit/iv-vi/delivery-errors.mjs
+0 production-5 107s node scripts/research/check-site.mjs
+
+0 readers-0 2023s node scripts/research/chapters-check.mjs --static
+0 readers-1 57s node research-audit/arithmetic-observatory/reader-parity.mjs --record
+
+0 http-0 86s node scripts/research/http-check.mjs
+0 http-1 544s node research-audit/iv-vi/transport.mjs
+0 http-2 293s node research-audit/arithmetic-metadata.mjs --http
+
+0 custom-0 173s node research-audit/cross-domain-discovery/math-trails.mjs --published --pdf 3227
+0 custom-1 113s node research-audit/cross-domain-discovery/coverage-http.mjs after http://127.0.0.1:3227 --join
+0 custom-2 313s node research-audit/cross-domain-discovery/served.mjs
+
+0 obs-0 52s node research-audit/arithmetic-observatory/connections.mjs http://127.0.0.1:3227
+0 obs-1 124s node research-audit/arithmetic-observatory/discovery-browser.mjs
+0 obs-2 149s node research-audit/arithmetic-observatory/browser.mjs instruments
+0 obs-3 217s node research-audit/arithmetic-observatory/browser.mjs plates
+0 obs-4 177s node research-audit/arithmetic-observatory/browser.mjs journey
+0 obs-5 227s node research-audit/arithmetic-observatory/browser.mjs layout
+0 obs-6 56s node research-audit/arithmetic-observatory/browser.mjs access
+0 obs-7 64s node research-audit/arithmetic-observatory/runtime.mjs
+0 obs-8 8s python -B research-audit/arithmetic-observatory/coverage.py
+0 obs-9 27s node research-audit/arithmetic-observatory/tour-check.mjs
+
+0 browser-0 804s node scripts/research/browser-check.mjs
+1 browser-1 119s node scripts/research/layout-check.mjs
+0 browser-2 70s node research-audit/source-window-browser.mjs
+0 browser-3 156s node research-audit/vector-browser.mjs
+0 browser-4 77s node research-audit/arithmetic-browser.mjs
+0 browser-5 513s node research-audit/arithmetic-passages.mjs
+0 browser-6 50s node research-audit/iv-vi/labs.mjs
+0 browser-7 224s node research-audit/iv-vi/reading.mjs
+0 browser-8 25s node research-audit/iv-vi/search.mjs
+
+1 screens-0 420s node research-audit/iv-vi/screens.mjs
+0 screens-1 91s node research-audit/iv-vi/figures.mjs
+
+0 repeat-0 266s node research-audit/iv-vi/transport.mjs
+
+0 layoutReplay-0 96s node scripts/research/layout-check.mjs
+0 layoutReplay-1 446s node research-audit/iv-vi/screens.mjs
+
+0 domainHttp-0 123s npm run verify:quantum-site -- http://127.0.0.1:3227
+0 domainHttp-1 380s npm run verify:consciousness-site -- http://127.0.0.1:3227
+0 domainHttp-2 235s npm run verify:rh-museum -- http://127.0.0.1:3227 --all
+
+0 parity-0 51s node research-audit/arithmetic-observatory/reader-parity.mjs --check
+
+1 earlyLinks-0 94s node research-audit/cross-domain-discovery/audit-links.mjs
+
+0 reconcile-0 15s node research-audit/reconcile.mjs
+0 reconcile-1 13s node research-audit/iv-vi/coverage.mjs
+
+0 arithmetic-0 2s node research-audit/arithmetic-release.mjs
+
+0 rebuilt-0 1931s npm run build
+0 rebuilt-1 57s npm run typecheck
+0 rebuilt-2 197s npm run verify:security
+0 rebuilt-3 4s node scripts/research/monograph-trace.mjs --verify
+0 rebuilt-4 1s node research-audit/iv-vi/delivery-errors.mjs
+0 rebuilt-5 40s node scripts/research/check-site.mjs
+
+0 subtotals-0 18s npm run verify:relational-awareness
+0 subtotals-1 11s npm run verify:continuity-note
+
+0 retest-0 20s npm test
+0 retest-1 2s npm run verify:metadata
+
+0 live-0 38s node research-audit/cross-domain-discovery/ui-check.mjs
+0 live-1 7s node research-audit/cross-domain-discovery/ui-cost.mjs after
+
+0 releaseWeb-0 14s node scripts/research/http-check.mjs
+0 releaseWeb-1 40s node research-audit/arithmetic-observatory/reader-parity.mjs --check
+0 releaseWeb-2 71s node research-audit/arithmetic-metadata.mjs --http
+
+0 releaseCheck-0 2s node research-audit/cross-domain-discovery/blind.mjs --replay
+0 releaseCheck-1 35s node research-audit/cross-domain-discovery/served.mjs
+0 releaseCheck-2 12s node research-audit/cross-domain-discovery/coverage-http.mjs after http://127.0.0.1:3227 --join
+
+0 finish-0 5s node research-audit/reconcile.mjs
+0 finish-1 5s node research-audit/iv-vi/coverage.mjs
+0 finish-2 1s node research-audit/arithmetic-release.mjs
+
+0 links-0 3s node research-audit/cross-domain-discovery/audit-links.mjs
+

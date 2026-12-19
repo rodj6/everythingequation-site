@@ -9,6 +9,7 @@ import { PaperCard } from "@/components/cards";
 import RiemannHypothesisFeature from "@/components/riemann-hypothesis-feature";
 import NewReadingEditionFeatures from "@/components/new-reading-edition-features";
 import { ads4Edition } from "@/config/new-reading-editions";
+import { paperVCoverage } from "@/lib/arithmetic-publications";
 
 export const dynamic = "force-static";
 
@@ -27,6 +28,7 @@ export default async function PapersPage() {
   const quantum = papers.filter((p) => p.researchProgramme === "quantum-measurement");
   const consciousness = papers.filter((p) => p.researchProgramme === "consciousness");
   const editions = papers.filter((p) => p.editionDomain);
+  const paperVArchive = papers.find((p) => p.slug === "common-arithmetic-integers");
   const editionDomains = [...new Set(editions.map((p) => p.editionDomain))];
   const branch = papers.filter((p) => p.category === "branch" && !p.researchProgramme && !p.editionDomain);
   const superseded = papers.filter((p) => p.category === "superseded");
@@ -44,20 +46,30 @@ export default async function PapersPage() {
         </p>
       </header>
       <section aria-labelledby="edition-heading">
-        <Link href="/arithmetic" className="mb-6 block text-glow hover:underline">Featured programme · The Arithmetic Behind the Shadows →</Link>
+        <Link href="/arithmetic" className="mb-6 block text-glow hover:underline">{paperVCoverage.uncompiledCount === 0 ? "Featured programme · The Arithmetic Behind the Shadows (Complete six-paper programme: Flagship VI & Papers I–V live) →" : "Featured programme · The Arithmetic Behind the Shadows (Flagship VI & Papers I–IV live; Paper V main body & archives live) →"}</Link>
         <h2 id="edition-heading" className="text-2xl font-bold tracking-tight">Research editions</h2>
         <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
           {editionDomains.map(domain => (
             <div key={domain}>
               <h3 className="section-label">{domain}</h3>
+              {domain === "Arithmetic geometry" && (
+                <Link href="/arithmetic/observatory" className="mt-3 inline-block text-sm text-glow hover:underline">Explore examples in the Arithmetic Observatory →</Link>
+              )}
               <ul className="mt-3 divide-y divide-edge border-y border-edge">
                 {editions.filter(p => p.editionDomain === domain).map(p => (
                   <li key={p.slug} className="py-4">
                     <Link className="font-semibold leading-snug text-glow hover:text-glow-strong" href={p.webUrl!}>{p.displayTitle}</Link>
                     <p className="mt-2 text-sm leading-relaxed text-mute">{p.role}</p>
-                    <Link className="mt-2 inline-block text-sm text-mute underline underline-offset-4 hover:text-fg" href={'/papers/' + p.slug}>Publication and DOI</Link>
+                    <Link className="mt-2 inline-block text-sm text-mute underline underline-offset-4 hover:text-fg" href={'/papers/' + p.slug}>{p.doi ? 'Publication and DOI' : 'Publication record and downloads'}</Link>
                   </li>
                 ))}
+                {domain === "Arithmetic geometry" && paperVArchive && !editions.some((e) => e.slug === paperVArchive.slug) && (
+                  <li key={paperVArchive.slug} className="py-4">
+                    <Link className="font-semibold leading-snug text-glow hover:text-glow-strong" href={'/research/' + paperVArchive.slug}>{paperVArchive.displayTitle}</Link>
+                    <p className="mt-2 text-sm leading-relaxed text-mute">{paperVArchive.role}</p>
+                    <Link className="mt-2 inline-block text-sm text-mute underline underline-offset-4 hover:text-fg" href={'/papers/' + paperVArchive.slug}>Zenodo DOI, PDF and ZIP archives</Link>
+                  </li>
+                )}
               </ul>
             </div>
           ))}

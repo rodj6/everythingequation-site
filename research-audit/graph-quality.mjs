@@ -1,7 +1,8 @@
 // Read-only check of the static export. No imports from the generator.
 // Run from the site root with node research-audit/graph-quality.mjs
 import {createHash} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 
@@ -80,7 +81,7 @@ for(const r of records){
   if(m){
     const path=join(root,'content','research-editions',m[1],m[2]+'.html')
     if(!chapters.has(path)){
-      const html=readFileSync(path,'utf8')
+      const html=existsSync(path)?readFileSync(path,'utf8'):gunzipSync(readFileSync(path+'.gz')).toString('utf8')
       chapters.set(path,new Set([...html.matchAll(/\bid\s*=\s*"([^"]+)"/g)].map(x=>x[1])))
     }
     if(m[3]){

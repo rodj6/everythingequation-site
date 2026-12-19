@@ -43,8 +43,9 @@ try{
   }
   await page.screenshot({path:dir+'/'+width+'-hero.png'})
   assert.equal(await page.locator('.ar .katex-error').count(),0)
-  assert.equal(await page.locator('.ar-cite').count(),3)
-  assert.equal(await page.locator('.ar-cite [download]').count(),3)
+  assert.equal(await page.locator('.ar-cite').count(),6)
+  assert.ok(await page.locator('#publication-common-arithmetic-integers').count()===1)
+  assert.ok(await page.locator('.ar-cite [download]').count()===12)
   const states=await page.evaluate(()=>{
    const q=s=>Array.from(document.querySelectorAll(s))
    const missing=q('.ar a[href^="#"]').filter(a=>!document.querySelector(a.hash))
@@ -54,18 +55,39 @@ try{
   })
   assert.ok(states.overflow<=1&&!states.missing&&!states.overlap&&states.math>=25,JSON.stringify(states))
   Object.assign(view,states)
-  for(const [i,id] of ['prime','entropy','gauss','shift'].entries()){
-   const lab=page.locator('.ar-lab').nth(i)
+  const labSpecs=[
+   ['prime-returns','#prime-returns'],
+   ['readout-loss','#readout-loss'],
+   ['prime','#congruence'],
+   ['entropy','section.ar-lab[aria-label="Cost and determinant calculation"]'],
+   ['gauss','section.ar-lab[aria-label="Two Gaussian measurements"]'],
+   ['shift','section.ar-lab[aria-label="Translated spectra modulo 49"]'],
+   ['literal-image','#literal-image'],
+   ['local-reconstruction','#local-reconstruction'],
+  ]
+  for(const [id,sel] of labSpecs){
+   const lab=page.locator(sel)
    const btn=name=>lab.getByRole('button',{name,exact:true})
    const values=()=>lab.locator('dd').allTextContents()
    const check=async wanted=>assert.deepEqual(await values(),wanted)
-   if(i===0){
+   if(id==='prime-returns'){
+    await check(['1 (primitive)','2⁴ = 16','(−2, 0, 0, 0, 2)','2 → 2'])
+   }
+   if(id==='readout-loss'){
+    await check(['0.5','0.6931','0.6931','0.5266'])
+   }
+   if(id==='prime'){
     assert.deepEqual((await values()).slice(0,3),['16','√33','0.5'])
     assert.deepEqual(await lab.locator('table').nth(1).locator('td').allTextContents(),['−16','−64','−256','−4','−16','−64','−1','−4','−16'])
    }
-   if(i===1)await check(['2','2','2','4'])
-   if(i===2)await check(['0','0.25','0.5','0.25'])
-   if(i===3)await check(['49, 196','49, 0','7'])
+   if(id==='entropy')await check(['2','2','2','4'])
+   if(id==='gauss')await check(['0','0.25','0.5','0.25'])
+   if(id==='shift')await check(['49, 196','49, 0','7'])
+   if(id==='literal-image'){
+    await check(['21','42','3','1'])
+    assert.ok((await lab.locator('svg.ar-lattice-svg').getAttribute('aria-label')).includes('21 literal points, 42 added by saturation, 63 total'))
+   }
+   if(id==='local-reconstruction')await check(['108','1','3 / 3 / 9','D = 4 ÷ 2 = 2'])
    if(width===1440||width===390){
     // A tall element capture can otherwise repeat the sticky site header halfway down the image.
     const height=Math.ceil((await lab.boundingBox()).height)+260
@@ -75,7 +97,34 @@ try{
     await page.setViewportSize({width,height:940})
    }
    if(!js)continue
-   if(i===0){
+   if(id==='prime-returns'){
+    // Reduced-motion playback button check (width !== 1440 runs with reducedMotion='reduce')
+    if(width!==1440){
+     assert.ok(await lab.getByRole('button',{name:'Auto-play off (reduced motion)'}).isDisabled())
+    }
+    await btn('Plane t = (2, 0)').click()
+    assert.ok((await lab.locator('.ar-inspect-box').textContent()).includes('squared covolume 20'))
+    await btn('Drop P').click()
+    assert.equal((await values())[0],'4 (fails)')
+    await btn('Odd-prime P at p = 2').click()
+    assert.ok((await lab.locator('.ar-inspect-box').textContent()).includes('wᵀPw = 2'))
+    await btn('4D mod-8 obstruction').click()
+    assert.equal((await values())[2],'0 (all entries forced even)')
+    await btn('Valid rotation').click()
+    await btn('7').click()
+    assert.equal((await values())[0],'1 (primitive)')
+   }
+   if(id==='readout-loss'){
+    await btn('Unsigned ℓ¹ (α = 1)').click()
+    await check(['1','1.3863','0.6931','0.5266'])
+    const slider=lab.locator('input[type="range"]')
+    await slider.focus()
+    await slider.press('End')
+    await check(['0.25','0.3466','0.6931','0.5266'])
+    await btn('Signed ℓ² (α = ½)').click()
+    await check(['0.5','0.6931','0.6931','0.5266'])
+   }
+   if(id==='prime'){
     await btn('7').click()
     assert.deepEqual((await values()).slice(0,3),['2401','√4803','0.5'])
     await btn('Change one entry').click()
@@ -85,7 +134,7 @@ try{
     await btn('Keep X').click()
     assert.equal(await lab.locator('table').nth(0).innerText(),await lab.locator('table').nth(1).innerText())
    }
-   if(i===1){
+   if(id==='entropy'){
     await btn('Diagonal').click()
     await check(['6','6','6','6'])
     await btn('Unequal entries').click()
@@ -95,7 +144,7 @@ try{
     await btn('2').click()
     assert.equal((await values())[1],'16')
    }
-   if(i===2){
+   if(id==='gauss'){
     await btn('Identical').click()
     await check(['1','0.5','0','0'])
     await btn('Opposite').click()
@@ -103,12 +152,39 @@ try{
     await lab.locator('input').press('Home')
     assert.equal((await values())[1],'0.5')
    }
-   if(i===3){
+   if(id==='shift'){
     const slider=lab.locator('input')
     await slider.press('Home')
     assert.equal((await values())[2],'0')
     for(let j=0;j<16;j++)await slider.press('ArrowRight')
     assert.equal((await values())[2],'17')
+   }
+   if(id==='literal-image'){
+    await btn('(2, 1)').click()
+    await check(['21','42','3','0'])
+    await btn('Rational saturation (Q)').click()
+    await btn('Coset split').click()
+    const slider=lab.locator('input[type="range"]')
+    await slider.focus()
+    await slider.press('ArrowRight')
+    assert.equal((await values())[2],'4')
+    const focusedPt=lab.locator('.ar-lattice-pt[tabindex="0"]')
+    await focusedPt.focus()
+    await page.keyboard.press('ArrowRight')
+    assert.ok((await lab.locator('h4').textContent()).includes('(3, 1)'))
+   }
+   if(id==='local-reconstruction'){
+    await btn('12').click()
+    assert.equal((await values())[2],'12 / 12 / 144')
+    await btn('One row').click()
+    assert.equal((await values())[2],'All G₂ = 1')
+    await btn('D₅ · 5 slots').click()
+    await btn('Contract dashed H-slot').click()
+    assert.ok((await lab.locator('.ar-slot-caption').textContent()).includes('(-2, 1, -1, -, 1)'))
+    await btn('Neighbour triple').click()
+    await check(['4, 5, 5','3 → 2','n = 2d, s = 1','2, 2, 3 (from 3, 3, 5)'])
+    await btn('Global m = 5 twins').click()
+    await check(['40','±1, ±2','Yes','No'])
    }
   }
   if(js){
@@ -121,7 +197,7 @@ try{
    view.controls='passed'
   }else{
    await page.evaluate(()=>document.querySelectorAll('.ar-detail').forEach(d=>d.open=true))
-   assert.equal(await page.locator('.ar-cite pre:visible').count(),3)
+   assert.equal(await page.locator('.ar-cite pre:visible').count(),6)
   }
   const wide=await page.evaluate(()=>[...document.querySelectorAll('.ar *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2&&!e.closest('math,.katex,.ar-eq,svg')&&!['auto','scroll'].includes(getComputedStyle(e).overflowX)).map(e=>e.tagName+' '+e.className))
   if(wide.length)result.errors.push([width,'wide',wide.slice(0,10)])
@@ -129,7 +205,8 @@ try{
   if(width===1440&&base.endsWith(':3218')){
    view.discovery=[]
    const traces=await page.locator('.ar-traces a').evaluateAll(list=>list.map(a=>a.href))
-   assert.equal(traces.length,6)
+   assert.equal(traces.length,14)
+   assert.equal(new Set(traces.map(url=>new URL(url).searchParams.get('paper'))).size,6)
    for(const url of traces){
     const wanted=new URL(url).searchParams.get('record')
     const expected=new URL(url).searchParams.get('paper')

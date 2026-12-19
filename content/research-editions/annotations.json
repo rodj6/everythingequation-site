@@ -1874,5 +1874,1256 @@
     "limitations": [
       "A single residue test can discard all higher layers. At rank zero use L_a(f,0) = p_a(f⁻¹)."
     ]
+  },
+  "integral-images:theorem:3.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 11
+    },
+    "hypotheses": [
+      "Work over a discrete valuation ring O with uniformizer pi, fraction field K and residue field kappa.",
+      "Take a free O-module H of rank d >= 1 and an ordered triple (U, V, W) of saturated subgroups whose pairwise sums U_i + U_j are saturated."
+    ],
+    "conclusion": "Every pairwise saturated triple decomposes with unique multiplicities into a direct sum of Boolean lines B_A, triangles, and rank-3 blocks L_j and P_j (j >= 1). Their multiplicities l_j and p_j determine and are determined by the two Smith profiles d zeta(k) = sum l_j min(j, k) and d alpha(k) = sum p_j min(j, k). Local isomorphism is completely determined by ambient rank, field dimensions over K and both profiles.",
+    "techniques": [
+      "Field-level D_4 quiver decomposition",
+      "Smith normal form over a DVR",
+      "Orthogonal two-map lift and pivot extraction"
+    ],
+    "proofOutline": "Lift the residue-field decomposition of Lemma 3.1 to O, express the transition between the lifted frame and the rational labels by two matrices whose product vanishes, and put both in Smith normal form to split off L_j and P_j summands.",
+    "limitations": [
+      "The classification is local at each prime. Proposition 3.3 shows that unboundedly many nonisomorphic integral triples over Z can share the same local type at every prime."
+    ]
+  },
+  "integral-images:theorem:4.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 14
+    },
+    "hypotheses": [
+      "Fix ambient rank d >= 1 and two ordered pairwise saturated triples of saturated subgroups in H = Z^d.",
+      "Use the fixed two-row preparations D_6 (6 slots, totally unimodular) or D_5 (5 slots, minor 2) evaluated at size 2d and allowance 1."
+    ],
+    "conclusion": "Local Z_p-isomorphism at every prime is equivalent to agreement of all homogeneous linear observations, agreement of rational dimensions and both Smith profiles alpha_p(k), zeta_p(k) at every prime and depth, and agreement of the single indexed size-2d, allowance-1 table of either D_6 or D_5.",
+    "techniques": [
+      "Divisor decoding from rounded size-2d tables (Theorem 2.5)",
+      "Contraction of the penultimate H-slot",
+      "Exact prime-2 divisor calibration by 2^{a_1} for D_5"
+    ],
+    "proofOutline": "Decode all grouped determinantal divisors via Theorem 2.5. The first three slots recover the triple-meet dimension and alpha(k) directly; contracting the penultimate H-slot projects onto a one-row table (exact for D_6, and after dividing decoded divisors by 2^{a_1} for D_5) that recovers all subset ranks and zeta(k).",
+    "limitations": [
+      "The table recovers local isomorphism classes at every prime but does not separate distinct global integral classes over Z with matching local types.",
+      "For D_5, division by 2^{a_1} must be applied to the decoded divisors, not to the rounded measurements."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "An ordered pairwise saturated triple (U, V, W) in H = Z^d up to integral isomorphism",
+      "readout": "The indexed size-2d, allowance-1 coefficient table of D_6 or D_5",
+      "target": "All homogeneous linear observations (and local isomorphism class at every prime)",
+      "fibres": "Triples sharing the same rational dimensions and Smith profiles alpha_p(k), zeta_p(k) at every prime",
+      "preserved": "Exact local integral isomorphism class at every prime and every positional or total homogeneous linear observation",
+      "lost": "Global integral isomorphism class over Z within a fixed local genus (Proposition 3.3)",
+      "obstruction": "Any one-row preparation collapses pairwise saturated sums to Z^d and is blind to torsion parameters for d >= 3",
+      "completion": "A fixed two-row preparation combining the three-slot kernel test with a contractible H-slot recovers both profiles simultaneously",
+      "cost": "Two rows and six slots under total unimodularity, or five slots when a minor of absolute value two is permitted",
+      "stability": "Rounding at allowance 1 is invertible at size 2d, whereas smaller sizes can erase the congruence (Example 4.4)."
+    }
+  },
+  "integral-images:theorem:4.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 15
+    },
+    "hypotheses": [
+      "Fix ambient rank d >= 3 and restrict to preparations of integral directions carrying labels in {U, V, W, H, 0} that span for every pairwise saturated triple including the all-zero triple."
+    ],
+    "conclusion": "Even the collection of all one-row preparations cannot determine the local type. Among fixed two-row preparations distinguishing all local types, six slots are sharp under total unimodularity and five slots are sharp for arbitrary integral directions, even if the observer receives all exact grouped divisors and their support.",
+    "techniques": [
+      "One-row pairwise-saturation collapse",
+      "Mod-2 / unimodular direction-vector counting",
+      "Explicit indistinguishability witnesses for fewer slots"
+    ],
+    "proofOutline": "Show that one-row tests see only pairwise sums and individual ranks, leaving L_j and P_j invisible. For two rows, spanning on the zero triple forces two H-slots; distinguishing both alpha and zeta forces three distinct pairwise-independent directions for U, V, W and either a fourth labelled slot under total unimodularity or a non-TU minor of size at least 2 at five slots.",
+    "limitations": [
+      "Lower bounds apply to fixed label-assigned linear preparations of the prescribed type for d >= 3 and do not address adaptive nonlinear probes."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Ordered pairwise saturated triples in rank d >= 3",
+      "readout": "Fixed-preparation grouped determinantal divisors in r rows and m slots",
+      "target": "Complete local isomorphism class at every prime",
+      "fibres": "Triples indistinguishable under all minors of the chosen direction list",
+      "preserved": "Rational ranks and any local invariants coupled across independent directions",
+      "lost": "With r = 1, all L_j and P_j torsion defects; with r = 2 and fewer than 6 TU (or 5 general) slots, at least one profile direction",
+      "obstruction": "Total unimodularity restricts primitive two-row directions so that 5 slots cannot simultaneously separate both kernel and sum profiles",
+      "completion": "D_6 restores sufficiency under total unimodularity; D_5 achieves five slots by admitting determinant 2",
+      "cost": "6 slots (TU) or 5 slots (general integral directions) in 2 rows",
+      "stability": "Lower bounds hold even without rounding, i.e., given all exact grouped divisors."
+    }
+  },
+  "integral-images:theorem:6.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 23
+    },
+    "hypotheses": [
+      "Take a pairwise saturated triple in a free lattice of rank d with triangle count t and Smith profiles alpha_p(k), zeta_p(k).",
+      "Fix N >= 2 and run the totally unimodular alternating 2N-edge potential cycle presentation [I_r | B_N | I_r] in r = 4N - 2 rows in the specified insertion and release order."
+    ],
+    "conclusion": "At every prime p with a' = v_p(N) and b = min(k, a'), the only possibly nonzero clipped positional losses occur at three positions: f_1 with alpha(k), g_0 with t b + zeta(b), and the release of W_{N-1} with zeta(a' + k) - zeta(a'). The total prime loss is l_p(N) = alpha_p + zeta_p + t v_p(N).",
+    "techniques": [
+      "Totally unimodular network incidence matrix B_N",
+      "Explicit potential-path constraints modulo p^k",
+      "Direct evaluation of clipped insertion costs"
+    ],
+    "proofOutline": "Track the linear constraints on pinned potentials f_0 = 0 along the alternating V_i and W_i edges as columns enter and rows are released. All intermediate steps have zero clipped kernel excess; closing the cycle at g_0 and releasing W_{N-1} isolate the exact triangle and zeta increments.",
+    "limitations": [
+      "The unconditional theorem concerns finite-rank free lattices; extension to real depths in a measured system is separated into Appendix A (Theorem A.1)."
+    ]
+  },
+  "integral-images:proposition:10.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "10",
+      "page": 44
+    },
+    "hypotheses": [
+      "Fix ambient rank d and take the rational dimensions of Lemma 3.1 as the base record R_0 on the class X_d of ordered pairwise saturated triples."
+    ],
+    "conclusion": "For the family of all homogeneous linear observations, the least sufficient extension of R_0 is represented up to bijection by either size-2d table of Theorem 4.1 or by R_0 together with all nonzero pivot multiplicities (p, j, l_j, p_j) of Theorem 3.2. When targets are restricted to completed totals over all orders, the least sufficient extension reduces to R_0 and the pairs (alpha_p, zeta_p) over all primes. The reduction is strict in general.",
+    "techniques": [
+      "Fibre-partition equivalence",
+      "Refinement ordering of readout records",
+      "Strict separation of positional losses from completed totals (Theorem 5.3)"
+    ],
+    "proofOutline": "Two records induce inverse bijections on attained values iff they induce the same partition into fibres. Theorems 3.2 and 4.1 identify the fibres of all homogeneous observations with those of D_6, D_5 and the finite pivot list, while Theorem 5.3 identifies and strictly separates the coarser completed-total partition.",
+    "limitations": [
+      "Refinement minimality in Proposition 10.1 is distinct from acquisition slot minimality in Theorem 4.3, and the comparison with Reflective Mathematics transfers no theorem across programmes."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Ordered pairwise saturated triples X_d up to integral isomorphism",
+      "readout": "Base rational dimensions R_0 extended by D_6, D_5 or local pivot profiles",
+      "target": "All homogeneous linear observations vs completed totals across all insertion orders",
+      "fibres": "Local isomorphism classes for all observations; equal (alpha_p, zeta_p) classes for completed totals",
+      "preserved": "The exact target-induced equivalence relation in each regime",
+      "lost": "Global Z-isomorphism distinctions; and under completed totals alone, individual prime-power pivot multiplicities l_j, p_j",
+      "obstruction": "Completed totals forget how losses split across depths j, making the reduction strict in general",
+      "completion": "Adjoining either two-row table of Theorem 4.1 realizes the coarsest sufficient extension for all homogeneous linear observations",
+      "cost": "Finite list of nonzero local pivot multiplicities (p, j, l_j, p_j), or pairs (alpha_p, zeta_p) for totals only",
+      "stability": "Changing the target family from all positional observations to completed totals strictly coarsens the least sufficient record."
+    }
+  },
+  "integral-images:theorem:A.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A",
+      "page": 46
+    },
+    "hypotheses": [
+      "Assume a rational carrier with normalized additive dimension mu and, at each prime p, a torsion-free group o with selected subgroups, relative length |B/C|_p, truncation semigroup tau_s (s >= 0), and mark map L satisfying the four conditions of Appendix A.1 (formulated in the language of measured subspaces of Paper II).",
+      "Assume pairwise saturation L(U_i + U_j) = L U_i + L U_j, finite generated losses, and log p weighted summability for the global sum."
+    ],
+    "conclusion": "For every N >= 2 and every real depth s >= 0, the three active positions of the alternating cycle (6.2) have clipped costs alpha(s), t min(s, a') + zeta(min(s, a')), and zeta(a' + s) - zeta(a') with a' = v_p(N), while all remaining positions cost zero and the weighted total formula (6.3) holds.",
+    "techniques": [
+      "Axiomatic relative-length exact sequences",
+      "Real-depth truncation via semigroup tau_s",
+      "Alternating-cycle potential constraints without finite rank"
+    ],
+    "proofOutline": "Translate the finite-rank potential elimination of Section 6 into exact sequences of selected subquotients and tau_s truncations using conditions (1) through (4) directly, bypassing the DVR block decomposition.",
+    "limitations": [
+      "Appendix A takes the measured-subspace laws as explicit hypotheses. Sections 1 through 9 of Paper IV do not require the existence of a measured system or the global simultaneous inequality."
+    ]
+  },
+  "common-integral-images:theorem:1.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "1",
+      "page": 5
+    },
+    "hypotheses": [
+      "Start from the entrywise minimal homogeneous arithmetic flat or any prescribed rational tensor geometry satisfying the fixed-prime criterion.",
+      "For Clause (3) on effective tuple motion, include the specified arithmetic vanishing and descent inputs; for Clause (4), restrict to the coupled field-tower construction of Section 5."
+    ],
+    "conclusion": "There exists a generated marked arithmetic system over Z carrying a single signed determinant bound across all primes, one additive nonnegative height, an effective equivalence between corank-one cotangent tests (and trace-annihilator first minima) and bounded-degree tuple motion, and pre-limit reconstruction of coupled rational tensor laws from matched unweighted ternary comparisons.",
+    "techniques": [
+      "Signed square contraction on the minimal arithmetic flat",
+      "Five-coordinate prime return rotations and binary-orbit completion",
+      "Simultaneous Witt vanishing, trace-codifferent duality and matched-flattening ternary witnesses"
+    ],
+    "proofOutline": "Assembled across Sections 4 through 17: Sections 4–9 construct the marked system, common signed determinant bound and additive height; Sections 11–13 establish prime returns and matched ternary reconstruction; Sections 14–17 connect image loss to simultaneous vanishing, corank-one cotangent quotients and trace-annihilator noncontraction.",
+    "limitations": [
+      "Clause (3) relies on imported simultaneous vanishing and descent theorems and does not assume any genus-two period bundle.",
+      "Clause (4) applies only to the coupled field-tower construction and is not required of the uncoupled direct selection of Theorem 7.1."
+    ]
+  },
+  "common-integral-images:proposition:5.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "5",
+      "page": 12
+    },
+    "hypotheses": [
+      "On the minimal homogeneous flat of Theorem 4.1 use the unsigned full-retention contraction and the indicated Gibbs estimate. For the Arakelov bound take an integral matrix of full row rank and supporting weights."
+    ],
+    "conclusion": "The unsigned contraction gives the ℓ¹ ceiling B₁. For r rows and m columns, B₂ ≤ B₁ ≤ B₂ + (r/2) log m. In rank one, the normalized cost of a tensor power stays equal to the log row norm, so amplification alone cannot remove the gap.",
+    "techniques": [
+      "Balanced-array Stirling asymptotics on row-column type classes",
+      "Gibbs inequality duality between entropy weight alpha and l^q norms",
+      "GL_r(R) whitening invariance for cross-polytope versus Euclidean ceilings"
+    ],
+    "proofOutline": "Stirling's formula turns type-class size N_pi^(1/q) M_pi into C_(1/q)(V, w), whose free-column Gibbs maximum is the sum of log l^q row norms. Passing from GL_r(R) approximations to integral matrices proves the cross-polytope Arakelov inequality B_1(A) and its invariance under disjoint tensor powers at r = 1.",
+    "limitations": [
+      "An l^1 upper bound exceeding the sharp l^2 bound diagnoses the unsigned contraction ceiling rather than proving a lower bound on all unsigned algorithms.",
+      "Does not by itself resolve whether every previously constructed Definition 2.16 object already obeys the half-entropy inequality."
+    ]
+  },
+  "common-integral-images:theorem:5.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "5",
+      "page": 13
+    },
+    "hypotheses": [
+      "Let T be a nonzero integral matrix of rank r > 0 placed at two sites at distance s > 0 with p-adic Smith exponents e_1, ..., e_r and r x r minor gcd d_r(T).",
+      "Evaluate any homogeneous flat in the minimal-flat family."
+    ],
+    "conclusion": "The direct evaluation q_p(T) equals s log sum_j exp(-e_j/s), so the weighted loss obeys the j_0-free Euclidean bound log max_a ||T_a||_2 with supremum (1/r) log d_r(T); Sylvester Hadamard matrices H_n attain exact sharpness at q = 2 while unsigned l^1 doubles the truth and every l^q bound for q > 2 fails (with q = 4 already refuted at finite scale s = 1 on H_4).",
+    "techniques": [
+      "Local Z_(p) Smith normal form and Tonelli integration over valuation cuts",
+      "Sylvester Hadamard matrix Smith exponent computation on H_4 and H_n",
+      "Balanced-array zero-step H_2 transfer ruling out any linear j_0 allowance for q > 2"
+    ],
+    "proofOutline": "Reduce T to diagonal Smith form over Z_(p), bound the rank of p-integral congruence approximations below each valuation threshold k, and integrate via Tonelli to get exact q_p(T). Evaluating on H_4 (Smith exponents 0, 1, 1, 2) attains (1/2) log 4 at q = 2 and refutes q = 4 at s = 1 and all q > 2 as s -> infinity.",
+    "limitations": [
+      "Establishes exact two-leg sharpness and refutes q > 2, while leaving the general multi-leg constant beyond matrices open."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "An integral matrix T placed on two sites with its p-adic Smith exponents",
+      "readout": "Unsigned l^1 versus signed l^2 boundary contraction on the same minimal flat",
+      "target": "Total weighted Smith prime loss across all finite primes",
+      "fibres": "Matrices sharing entry moduli with differing sign cancellations",
+      "preserved": "Exact two-leg Smith supremum under signed Euclidean readout at q = 2",
+      "lost": "Sign cancellation is erased by unsigned l^1 contraction, doubling the ceiling on Hadamard matrices",
+      "obstruction": "Any q > 2 drops below the true Hadamard loss even at finite scale s = 1 (for q = 4)",
+      "completion": "Signed contraction restores exact sharpness at q = 2 without strengthening the entrywise arithmetic input",
+      "cost": "Half the entropy weight (alpha = 1/2 instead of alpha = 1)",
+      "stability": "Holds with zero cut allowance j_0 = 0 on all two-leg integral matrices."
+    }
+  },
+  "common-integral-images:theorem:11.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "11",
+      "page": 25
+    },
+    "hypotheses": [
+      "Fix a prime p and the output graph of the integral map on the given marked space.",
+      "Use w with first coordinate 1 and squared norm 2p. At odd p negate the first coordinate. At 2 use w = (1,1,1,1,0) and swap the last two coordinates."
+    ],
+    "conclusion": "The k-th iterate U_p^k preserves the real Gram matrix identically while recovering the exact depth-k image length h(U_p^k G_e) - h(G_e) = (log p) N_{p,k}(t, S); the shortfall k mu(tS) - N_{p,k} = d_p(t, S; k) increases monotonically to the full local loss Lambda_p(t, S), and one fixed row on the preceding residue gives each successive difference.",
+    "techniques": [
+      "Explicit rational special orthogonal reflections composed with signed permutations in SO_5(Z[1/p])",
+      "Cauchy-Binet Smith order determination (-k, 0, 0, 0, k)",
+      "Mod-8 four-squares parity obstruction proving dimension 5 is minimal"
+    ],
+    "proofOutline": "The residue of the numerator vector stays nonzero modulo p because the scalar pairing is a unit. This gives primitivity. Orthogonality and Cauchy–Binet give the five Smith orders of the matrix U_p^k. The graph-domain index then yields the image length and its increments.",
+    "limitations": [
+      "The rotation depends on the prime. Recovering a matrix from embedded return lattices is a separate question with fixed-end hypotheses in Proposition 21.5."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "An integral matrix t on a marked space S with its prime-power image chain",
+      "readout": "Graph height difference h(U_p^k G_e) - h(G_e) under a fixed five-coordinate rotation",
+      "target": "All prime-power image lengths N_{p,k}(t, S) and total local loss Lambda_p(t, S)",
+      "fibres": "Maps sharing the same real Gram matrix and prime-p Smith profile up to depth k",
+      "preserved": "Exact local length at every depth p^k and monotonic shortfall convergence to Lambda_p",
+      "lost": "Real volume expansion is held completely constant; embedded basis orientation requires one marked line",
+      "obstruction": "Dropping P bounces at k = 2; using neg(1) at p = 2 gives w^t P w = 2; 4D fails mod 8 for 4 | q",
+      "completion": "Passing to five output coordinates with signed permutation P recovers all depths cleanly",
+      "cost": "Five output coordinates per prime factor",
+      "stability": "Exact integer primitivity gcd((p U_p)^k e) = 1 holds at every iterate k >= 0."
+    }
+  },
+  "common-integral-images:theorem:13.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "13",
+      "page": 33
+    },
+    "hypotheses": [
+      "Work in the coupled field-tower construction of Section 5 before balancing.",
+      "Compare finite unweighted ternary relations having permutation-equivalent matrix flattenings across every proper cut, placed on exhausting triangles."
+    ],
+    "conclusion": "Order comparisons of unit-price aggregate deficits D(T) on pairs of matched-flattening unweighted ternary relations form a complete invariant of the coupled rational tensor geometry H and its joint unit-price laws up to equality in distribution at each prime (and up to one common Galois substitution with the stabilizer-invariant algebraic lift).",
+    "techniques": [
+      "Unweighted ternary relation witnesses with matched proper-cut flattenings",
+      "Shared-sample comparison steps and exhausting triangle placements",
+      "Forced one-site and two-site price extraction"
+    ],
+    "proofOutline": "Fix proper-cut flattenings to eliminate all one-site and two-site ambiguity, then use order comparisons of aggregate deficits across exhausting triangles to reconstruct the coupled unit-price distributions and rational tensor functional before balancing.",
+    "limitations": [
+      "Applies to the coupled field-tower construction and is not required of uncoupled direct selections.",
+      "The shared-sample steps are explicitly highlighted in Section 21 for independent specialist review; whether the stabilized core forces this pre-limit experiment remains open (Appendix F)."
+    ]
+  },
+  "common-integral-images:theorem:17.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 51
+    },
+    "hypotheses": [
+      "Take the bounded-format space V_G(y) of positive F-dimension s, with [F:ℚ] ≤ G.",
+      "For (ii), take an adelic bundle between the two specified local lattices, with cyclic quotient by the smaller lattice and equality there almost everywhere. Use its codifferent-twisted dual."
+    ],
+    "conclusion": "At tame places the codifferent cancels the indicated ramification factor. The product of the last primal and first twisted-dual F-minima is at most s^(3/2)[F:ℚ]. The integer lcm(1,…,G) clears the excess wild denominators uniformly.",
+    "techniques": [
+      "Local lattice duality and trace transference",
+      "Different exponents at tame and wild primes"
+    ],
+    "proofOutline": "Compute the two local duals and apply trace transference. Bound the excess different exponent by the ramification index times its p-adic order.",
+    "limitations": [
+      "This is a transference estimate. Producing short basis vectors by (18) still requires a lower bound on the twisted-dual minimum. Even rank one does not force a choice of the larger lattice."
+    ]
+  },
+  "common-integral-images:theorem:17.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 52
+    },
+    "hypotheses": [
+      "For (19)–(20), use a nonzero rational subspace W of F^m, the lattice and active digits of (14), and a symmetric norm ball with its true polar. W need not be an F-subspace.",
+      "For (21), range over all smooth projective strict normal crossings pairs over ℚ. Fix a smooth proper spread with relative strict boundary away from finitely many primes, bounded metrics there and a positive ample height. Use rational points off the boundary and one computable dense open for each rational ε > 0."
+    ],
+    "conclusion": "The trace dual consists of restrictions of codifferent vectors annihilating all active digits. In rational dimension r the product of the last primal and first dual minimum lies between 1 and r^(3/2). The intrinsic lower bound exp(−εH(x)−Cε) on the first dual minimum, across all such pairs, is effectively equivalent to (Q1). In the resolved tangent image all nonzero retained digits are active.",
+    "techniques": [
+      "Simultaneous trace annihilation",
+      "Polar transference on a rational subspace",
+      "Logarithmic boundary digits and resolved strata"
+    ],
+    "proofOutline": "Restrict integral trace functionals to the rational subspace and impose each congruence simultaneously. Apply polar transference, then pass between intrinsic logarithmic tangent lattices and the quotient test using the resolved strata.",
+    "limitations": [
+      "An equivalence of effective schemes does not supply the lower bound. Full-lattice functoriality also requires preservation at exceptional primes. In the stratum argument the tolerance is fixed before stratification."
+    ]
+  },
+  "common-integral-images:corollary:17.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 54
+    },
+    "hypotheses": [
+      "Fix G ≥ 3, a number field of degree at most G and the triple (x,1−x,(x−1)/x). Exclude 0, 1 and extra bounded-complexity relations outside the curve ideal. Use the larger local lattice."
+    ],
+    "conclusion": "The rank-one first-minimum bounds in (i) are unconditional. Part (ii) adds the imported one-dimensional field abc theorem to obtain a nonzero motion above a computable height threshold.",
+    "techniques": [
+      "Rank-one trace-codifferent comparison",
+      "Fixed-field abc input in part (ii)"
+    ],
+    "proofOutline": "Estimate the rank-one twisted dual using the truncated counting function and height, transfer to the primal lattice and apply the fixed-field input.",
+    "limitations": [
+      "The field is fixed and the finite exceptional set is excluded. The bypass still uses simultaneous vanishing through the cited one-dimensional theorem."
+    ]
+  },
+  "common-integral-images:theorem:17.6": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 55
+    },
+    "hypotheses": [
+      "Take a smooth projective curve over ℚ with reduced rationally defined boundary and assume effective rational abc."
+    ],
+    "conclusion": "The paper deduces (21), the simultaneous primitive basis conclusion of Proposition 15.2 and one-rational-direction motion on tame labelled covers of the fixed curve.",
+    "techniques": [
+      "Marked Belyi maps pulling back ramification to three points",
+      "Trace-annihilator comparison (Theorem 17.4)",
+      "Effective rational abc substitution"
+    ],
+    "proofOutline": "Pull back the rational curve stratum along a marked Belyi morphism so log contact denominators reduce directly to radical bounds supplied by effective rational abc.",
+    "limitations": [
+      "This concerns curves over ℚ, without requiring genus zero. It does not establish the all-dimensional scheme."
+    ]
+  },
+  "common-integral-images:corollary:17.7": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 56
+    },
+    "hypotheses": [
+      "Take a reduced rational x = a/c outside 0 and 1, with c positive and b = c−a."
+    ],
+    "conclusion": "The shortest admissible logarithmic norm equals max(|a|,|b|,|c|)/rad(|abc|) exactly. Effective short motion on the displayed three-slot projective line is equivalent to effective rational abc.",
+    "techniques": [
+      "Explicit rank-one tangent lattice"
+    ],
+    "proofOutline": "Compute a generator of the admissible tangent lattice and evaluate its logarithmic norm.",
+    "limitations": [
+      "The constant one belongs to the norm identity. The equivalence does not prove effective rational abc."
+    ]
+  },
+  "common-integral-images:corollary:17.8": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 56
+    },
+    "hypotheses": [
+      "Take the imaginary quadratic field ℚ(√−D), D ≥ 3 squarefree and 3 modulo 4, and x outside 0 and 1. Write x and 1−x using the specified pairwise coprime ideals."
+    ],
+    "conclusion": "The balance remainder equals a least-norm ideal-class penalty. The logarithmic minimum lies within log 2 of the height expression including that penalty. Under Theorem 15.1 the enhanced inequality (24) has a computable constant independent of D.",
+    "techniques": [
+      "Quadratic trace-codifferent scaling and ideal-class factorization"
+    ],
+    "proofOutline": "Compute the admissible tangent ideal, minimize at the unique complex place and apply the imported tuple-motion estimate for (24).",
+    "limitations": [
+      "The local and minimum formulas precede the imported bound. The uniform height deduction uses tuple motion."
+    ]
+  },
+  "common-integral-images:theorem:17.9": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "17",
+      "page": 58
+    },
+    "hypotheses": [
+      "Keep Corollary 17.8’s imaginary quadratic hypotheses and three logarithmic slots. Form the simultaneous rational Euler lattice with fixed omissions and its conductor order as in Theorem 17.9."
+    ],
+    "conclusion": "The simultaneous-digit penalty dominates the ideal-class penalty. The theorem gives a conductor identity and a second rational minimum formula with remainder between zero and log(2/√3). The enhanced inequality (25) uses the motion conclusion of §15.2.",
+    "techniques": [
+      "Conductor-order local principality analysis including split prime 2",
+      "Minkowski second-minimum determinant identity"
+    ],
+    "proofOutline": "Analyze local principality, including at split 2, and express the penalty by least ideal index. Combine the first-minimum identity with the weighted covolume and the planar lattice estimate.",
+    "limitations": [
+      "Split-2 local principality in this proof is explicitly highlighted in Section 21 for independent specialist review."
+    ]
+  },
+  "common-integral-images:theorem:20.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "20",
+      "page": 72
+    },
+    "hypotheses": [
+      "In the field of Paper V, Main Theorem G, use normal power-stable intermediate sources retaining the specified congruences, evaluations and marked completions. For the all-depth inverse restrict to the prime-boundary class over the fixed free base."
+    ],
+    "conclusion": "No prescribed finite depth suffices in the stated family. In the prime-boundary class, inclusion of sources is equivalent to reverse inclusion of their all-depth extendible-arc records, recovering sources and evaluation-preserving arrows.",
+    "techniques": [
+      "Infinitesimal arc truncation and normal-lift deformation families",
+      "Reflective Mathematics fibre-constancy test separating finite-depth invisibility from all-depth recovery"
+    ],
+    "proofOutline": "Construct continuum families of integral lifts agreeing through any fixed finite jet order to prove finite-depth invisibility, then show that passing to all extendible truncated arcs separates every pair of distinct lifts in the prime-boundary class.",
+    "limitations": [
+      "Requires all depths of extendible arcs rather than a uniform finite stopping depth.",
+      "Reconstructs integral coefficient lifts as a distinct subject from generated diagrams and pre-limit ternary witnesses."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "An integral coefficient ring lifting the common arithmetic coefficients",
+      "readout": "Fixed-depth truncated jets versus all-depth extendible truncated arcs",
+      "target": "Isomorphism class of the integral coefficient lift",
+      "fibres": "Continuum normal lift families sharing all finite jets up to a prescribed order",
+      "preserved": "Exact lift identity once all extendible arc depths are retained",
+      "lost": "Any prescribed finite infinitesimal depth erases independent normal deformation parameters",
+      "obstruction": "Finite-depth jet invisibility across continuum normal lifts",
+      "completion": "Retaining the full inverse system of extendible truncated arcs across all depths",
+      "cost": "Unbounded arc depth (no uniform finite cutoff)",
+      "stability": "Distinct from the binary-orbit core and matched ternary witness fibres."
+    }
+  },
+  "common-integral-images:theorem:21.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "21",
+      "page": 76
+    },
+    "hypotheses": [
+      "Take a smooth pointed genus-two curve over ℚ on a proper regular semistable model. Every bad fibre is irreducible with a single split node of thickness one at an odd prime. Supply the polarization, integral mark, oriented multiplicative group, test fields, ground traits, bounded prisms and strict log charts of the theorem."
+    ],
+    "conclusion": "The marked extension carries compatible division, Betti and de Rham, good-prime filtered and Witt, and nodal log-crystalline comparisons. Its ranks are 4, 5 and 1. The sequence splits canonically for a = 0 and is rationally nonsplit even locally at each coefficient prime for a nontorsion mark.",
+    "techniques": [
+      "Prismatic root descent",
+      "Rigidified frames on a split nodal model",
+      "Compatibility on overlaps and pullbacks"
+    ],
+    "proofOutline": "Build the rigidified extension and finite division Hopf algebras from the pointed curve equations, invoke Lemma 21.3 for cocycle descent across overlaps, and match the integral Betti, de Rham and logarithmic crystalline realizations at nodal primes.",
+    "limitations": [
+      "Applies under split thickness-one genus-two model hypotheses and does not by itself prove uniform arithmetic motion (Section 21 is a forgetful comparison, never a reverse functor).",
+      "The integral nodal comparison step is explicitly highlighted in Section 21 for independent specialist review."
+    ]
+  },
+  "common-integral-images:lemma:21.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "21",
+      "page": 77
+    },
+    "hypotheses": [
+      "Take a bounded prism receiving the Breuil–Kisin chart and a unit z with δz = 0 and z congruent to 1 modulo the prism ideal."
+    ],
+    "conclusion": "The natural homomorphism from the Tate object to the unit object has Frobenius pullback zero modulo the prism ideal. Products of units map to sums. On a Witt chart it evaluates on compatible roots of unity.",
+    "techniques": [
+      "Prismatic root descent"
+    ],
+    "proofOutline": "Construct the root comparison on prism charts and descend it compatibly under changes of chart. The Witt-chart formula identifies the resulting map.",
+    "limitations": [
+      "Explicitly highlighted in Section 21 as the first of seven new arguments requiring independent specialist review."
+    ]
+  },
+  "common-integral-images:proposition:21.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "21",
+      "page": 85
+    },
+    "hypotheses": [
+      "Let A be an injective endomorphism of a finite free ℤ_p-lattice with pD_p contained in A D_p. For the one-line inverse fix the decomposition, pure restriction and quotient multiplication by p."
+    ],
+    "conclusion": "Computes the exact stabilizer ambiguity of the embedded return chain (L_k)_{k >= 0} and proves that retaining one marked incoming lift line over fixed ends recovers the ground Frobenius matrix A uniquely.",
+    "techniques": [
+      "Congruence domain recovery via lifts of p^k A^(-k) mod p^k",
+      "Stabilizer subgroup calculation on nested p-adic lattice chains",
+      "One-line marking breaking residual basis ambiguity"
+    ],
+    "proofOutline": "Factor another endomorphism as A times a common stabilizer of all images. With ends fixed, a shear can still change the extension vector. The marked image line selects the unique generator projecting to p.",
+    "limitations": [
+      "Requires fixed ends and the height-one condition p D_p subset A D_p; scalar height gains alone remain blind to embedded lattice position."
+    ]
+  },
+  "common-integral-images:theorem:E.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "E",
+      "page": 99
+    },
+    "hypotheses": [
+      "For (i), assume Definitions 2.1–2.2 and two-step purity on generating steps. Take two admissible paths, identity-containing integral data and the specified column labels. For (ii), use the first-bit, second-bit and XOR partitions under Definition 2.1."
+    ],
+    "conclusion": "The two-path local losses are fixed by the Gaussian pair law and satisfy height positivity. For the three binary partitions the squared distance to the midpoint is (log 2)/2 instead of the Euclidean 3(log 2)/2, excluding a classical Gaussian model.",
+    "techniques": [
+      "Flag-configuration curvature calculations and CAT(0) comparison triangles"
+    ],
+    "proofOutline": "Compare maximizing bases in the two-path case. Compute the three distances and midpoint in the binary example and test the parallelogram identity.",
+    "limitations": [
+      "Diagnostic obstruction explaining why two-flag intuition fails for triples; does not rule out non-flat measured realizations."
+    ]
+  },
+  "common-integral-images:theorem:E.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "E",
+      "page": 101
+    },
+    "hypotheses": [
+      "Use the balanced arrays of Section 6 for a positive binary test, applying independent permutations to the individual labels. Use the stated XOR family and cofinal scaling for the gap."
+    ],
+    "conclusion": "All proper bipartition flattenings remain permutation-equivalent. In the specified XOR example the limiting gap is at least √((log 2)/π). The fixed-price variant requires the stated decay condition.",
+    "techniques": [
+      "Balanced-array flattening invariance",
+      "Parity / XOR tensor construction with persistent limiting gap"
+    ],
+    "proofOutline": "Verify all proper-cut matrix flattenings agree up to permutation while computing the strictly separated tensor-level valuation limit on the XOR family.",
+    "limitations": [
+      "Shows why matrix flattenings alone cannot witness coupled tensor laws, motivating the matched unweighted ternary comparisons of Theorem 13.1."
+    ]
+  },
+  "common-integral-images:theorem:E.7": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "E",
+      "page": 103
+    },
+    "hypotheses": [
+      "Use primitive integral sublattices and tensor threshold spaces with product metrics. Part (ii) uses a pair-clean complementary triple. Part (iii) specializes to the three specified lines in ℤ² and the word-dependent thresholds."
+    ],
+    "conclusion": "Proves a sharp (1/12) n^(2/3) log n + O(n^(2/3)) product-metric obstruction barrier showing that naive product-metric shadows cannot capture the full tensor-power arithmetic geometry.",
+    "techniques": [
+      "Tensor-power packing and entropy counting on product metrics",
+      "Non-coordinate upper bound and matching lower construction"
+    ],
+    "proofOutline": "Construct explicit tensor-power witnesses separating product-metric shadows from true arithmetic costs and prove both the (1/12) n^(2/3) log n lower bound and the matching non-coordinate upper bound.",
+    "limitations": [
+      "The obstruction is scoped to product-metric powers and direct sums. Arbitrary non-product metrics remain outside it.",
+      "Section 21 singles out the non-coordinate upper bound in (iii) for independent scrutiny."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "3",
+      "page": 17
+    },
+    "hypotheses": [
+      "Start from any family supplied by simultaneous adelic tensor comparison [15, Theorem 1.3] satisfying the homogeneous flat and rational product framework of Section 3.",
+      "Construct the coupled realization using the common arrays and ultrafilter limit order of Section 3."
+    ],
+    "conclusion": "There exists a common arithmetic realization as in Definition 2.1 in which the rational filtration integral J(s) and local joins Delta_p(s) arise as common limits of the same arrays at local scale 1/log p, two generating steps have literal pure sum at every prime, normalized copies act simultaneously, an invariant degree exists on generated spaces, every scalar test admits a supporting w and majorants b_p^der with 0 <= (log p)(J(s) - Delta_p(s)) <= b_p^der and sum_p b_p^der <= C_2(V, w), and disjoint-support arrays satisfy M(AB) = s M(A) + r M(B) for M = J and every M = Delta_p (Theorem 3.7).",
+    "techniques": [
+      "Common-array simultaneous tensor comparison and balanced-array entropy bounds (Lemma 3.3)",
+      "Disjoint-block splitting and auxiliary row elimination (Lemmas 3.4 and 3.5)",
+      "Projection gates and literal shifted floor-product stabilization (Lemma 3.6 and Theorem 3.7)"
+    ],
+    "proofOutline": "Build preliminary scalar laws on balanced arrays with one common budget C_2(V, w), pass to stabilized local joins and residue comparisons on the same arrays without resampling primes, verify pure pairwise sums and bounded-window normalized copies, and deduce disjoint-support additivity for shifted images.",
+    "limitations": [
+      "Constructs a coupled realization carrying the common-array bounds; does not assert that every abstract Definition 2.16 object shares these extra coupled properties.",
+      "Uniqueness of the underlying tensor price or cross-prime coupling is not claimed here."
+    ]
+  },
+  "common-arithmetic-integers:theorem:B": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "4",
+      "page": 28
+    },
+    "hypotheses": [
+      "Work in either the finite or larger integral selection of Section 4 on a common arithmetic realization.",
+      "Take a marked space S with largest lift S-hat inside the ambient origin and an integral matrix t."
+    ],
+    "conclusion": "The support S = gamma B is unique, both selections form abelian categories, and support induces an exact localization equivalence A / T ~= Q where T consists of quotients B/D with mu(gamma B) = mu(gamma D), precisely the subcategory of finite total relative length. In the larger selection, the canonical image-defect object D(t, S) = (tS)-hat / t(S-hat) in T governs the finite-depth rank discrepancy, excess kernel and residue dimension loss, and under composition only a quotient of the first defect persists.",
+    "techniques": [
+      "Serre quotient localization of abelian categories of marked subobjects",
+      "Exact sequences of literal versus saturated integral images",
+      "Finite-depth truncation and residue quotient comparison"
+    ],
+    "proofOutline": "Verify uniqueness of rational support and exactness of the kernel-cokernel structure on marked selections, identify the kernel of gamma with finite-length torsion objects T, and trace the vertical inclusion diagram for compositions ut(S-hat) <= u((tS)-hat) <= (utS)-hat to separate the surviving quotient A from the killed kernel D(t, K).",
+    "limitations": [
+      "In the large selection, the localization A / T ~= Q is distinct from formally inverting integers across infinitely many primes simultaneously."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "An integral matrix t acting on a marked lattice lift S-hat inside the ambient origin",
+      "readout": "Passing from the literal integral image t(S-hat) to its rational saturation (tS)-hat",
+      "target": "The finite-depth rank discrepancy, excess kernel and residue dimension loss",
+      "fibres": "Literal integral lifts sharing the same rational support S = gamma B",
+      "preserved": "The generic rational quotient class in A / T ~= Q",
+      "lost": "The finite-length torsion quotient D(t, S) = (tS)-hat / t(S-hat) and its kernel under subsequent composition",
+      "obstruction": "Passing directly to maximal lifts erases both the surviving quotient A and the kernel D(t, K)",
+      "completion": "Retaining literal integral images alongside their maximal lifts exposes every finite-depth defect d_p(s) increasing to Lambda_p",
+      "cost": "Tracking the finite-length quotient D(t, S) in T at each prime"
+    }
+  },
+  "common-arithmetic-integers:theorem:C": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "6",
+      "page": 37
+    },
+    "hypotheses": [
+      "Work on the common realization of Main Theorem A with a full-row-rank integral matrix V, admissible labels and real offsets.",
+      "Take any supporting margin x in partial_beta J, or any margin of a full one-cut stage with its own local prices."
+    ],
+    "conclusion": "The weighted prime loss satisfies sum_p (log p) L_p(V) <= B(V) = (1/2) log det(V V^T). At every supporting margin x and every margin of a full one-cut stage with its own prices, H(x) = c_infinity(x) - sum_p (log p) b_p(x) >= 0 with separate prime suprema at the same margin, and there exists a row-stochastic array w on supp(V) with column sums x satisfying sum_p (log p) b_p(x) <= c_infinity(x) <= C_2(V, w) <= (r/2) log(||V||_F^2 / r). Even with deficient output, the simultaneous literal image of a product of generating steps costs at most B(V) for a spanning matrix inside the mark of its actual rational output.",
+    "techniques": [
+      "One integral contraction across all primes (Lemma 6.1) via translated cubes and signed selectors",
+      "Row-to-determinant passage (Theorem 6.2) and intercept comparison (Theorem 6.3)",
+      "Half-entropy C_2(V, w) and Frobenius-norm comparison"
+    ],
+    "proofOutline": "Combine the signed contraction of Lemma 6.1 with the supporting-polytope duality of Section 5 to compare local prime prices b_p(x) against the real intercept c_infinity(x) and C_2(V, w) at a common margin, then pass from rowwise bounds to the real Gram determinant B(V).",
+    "limitations": [
+      "The simultaneous prime quantifier relies on the coupled choices made in Main Theorem A and Section 6; whether every abstract Definition 2.16 object obeys the half-entropy inequality remains open.",
+      "The stronger derivative-intercept bound of Theorem 6.3 holds at some common supporting margin rather than arbitrarily mismatched margins."
+    ]
+  },
+  "common-arithmetic-integers:theorem:D": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "7",
+      "page": 43
+    },
+    "hypotheses": [
+      "Set a_n = floor(n m_0 - n^(2/3)) (or more generally a_n / n -> m_0 with delta_n -> 0) and take positive integer depths k_n with k_n / n -> infinity.",
+      "Apply the same single cuts at all primes in the n-fold tensor power setup of Section 7."
+    ],
+    "conclusion": "At every prime p, lim_{n->infinity} d_{p,n}(k_n) / Q_n = lim_{n->infinity} Lambda_{p,n} / Q_n = L_p(V), and the same equalities hold for the log p weighted sums (even in the extended sense). When L(V) < infinity, convergence holds in l^1((log p)_p) and is therefore uniform over arbitrary varying subsets of primes.",
+    "techniques": [
+      "Two-level tail replacement squeezing output mass between upper cut a_n and common bottom -Cn",
+      "Disjoint tensor-power amplification cancelling bounded per-row costs (Corollary 7.1)",
+      "Dominated / l^1 convergence over finite primes"
+    ],
+    "proofOutline": "Replace the smooth output tail by a two-level step profile charging missing output mass and input tails below the bottom cut, divide by Q_n = n r^(n-1) so bounded per-row errors vanish, and upgrade pointwise convergence to l^1((log p)_p) when the total weighted loss is finite.",
+    "limitations": [
+      "Requires depths k_n growing faster than n; fixed finite depths do not in general recover the full loss L_p(V).",
+      "Does not by itself supply a geometric derivation of the global bound when the analytic bound is omitted (open question existence-from-geometry in Section 40)."
+    ]
+  },
+  "common-arithmetic-integers:theorem:E": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "8",
+      "page": 46
+    },
+    "hypotheses": [
+      "Consider a one-cut stage with its graded coefficient table (Definition 8.1) over Z.",
+      "For the global equivalence across the full catalogue of one-cut stages, assume the structural and disjoint product hypotheses of Main Theorem D."
+    ],
+    "conclusion": "Each stage defines a normal graded domain over Z with coefficient lines on a compatible family of projective modifications of P^1_Z whose minimum normalized horizontal degrees at index j are j(C_theta - log g_theta). Nonnegativity at every grade is equivalent to the margin inequality (6.2) for the stage and to generation by small sections; the embedded lines or full shifted volume functions recover the local price functions; power maps lift Frobenius before evaluation and yield two distinct return indices after evaluation. Across the full catalogue of one-cut stages, positivity is equivalent to the universal filtered comparison (6.1) and holds on the common realization.",
+    "techniques": [
+      "Normal graded coefficient rings and projective blowups of P^1_Z (Proposition 8.2 and Theorem 8.7)",
+      "Metric positivity, small-section generation and volume-function inversion (Theorems 9.2 and 9.3)",
+      "Frobenius power lifts and return-index comparison (Theorem 10.2 and Proposition 10.4)"
+    ],
+    "proofOutline": "Establish normality of the graded coefficient algebra without finite generation (Section 8), express horizontal degrees and positivity via toric arithmetic surface metrics and shifted volumes (Section 9), analyze power maps and their return obstructions (Section 10), and combine with Main Theorem D to link stagewise positivity to the universal comparison (6.1).",
+    "limitations": [
+      "A fixed charged model faces a local obstruction to exact power-map return on a single arithmetic divisor (Section 10 and Theorem 11.2).",
+      "Positivity of the surface catalogue is equivalent to (6.1) rather than proving (6.1) from geometry alone."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Local prime price functions and coefficient chains of a one-cut arithmetic stage",
+      "readout": "Embedded coefficient lines or full shifted volume functions with grade indices on projective modifications of P^1_Z",
+      "target": "The local price functions and sign of the universal filtered comparison (6.1)",
+      "fibres": "Stages sharing the same normalized horizontal degrees and shifted volume functions",
+      "preserved": "Exact local price functions via volume inversion and global equivalence of positivity with (6.1)",
+      "lost": "Unindexed volume shifts or single-grade snapshots without the full catalogue",
+      "obstruction": "Evaluating before lifting Frobenius splits the two return indices and prevents exact return on a fixed charged divisor",
+      "completion": "Retaining the full shifted volume functions with grade indices across the one-cut catalogue recovers all local prices",
+      "cost": "Full grade-indexed shifted volumes across the catalogue of one-cut stages"
+    }
+  },
+  "common-arithmetic-integers:theorem:F": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "26",
+      "page": 160
+    },
+    "hypotheses": [
+      "Take a nonempty family of the coupled realizations of Section 3 with common preparations obeying the pure mark, marginal and disjoint splitting laws.",
+      "Assume a common bound C(B)/log p on the mean full image defect of each fixed raw orbit matrix B (no bound uniform in B is required)."
+    ],
+    "conclusion": "(1) Under Definition 26.1 alone, the extreme boundary of K_p is closed and every table in K_p is the barycentre of a unique probability on that boundary. (2) There is a joint law of (F, T) with T extreme almost surely and mean N; on the closed convex hull of attained joint laws, law(F), (E F(A))_A, (N_k(B))_{k,B} and law(T) are affinely homeomorphic and each determines the joint law, with two fixed law-independent Borel maps converting F and T into each other almost surely on common conull Borel sets. (3) The integer mean table determines real shifted lengths and generated rational and marked observations, the whole record (26.1) is equivalent to the collection of local records at all primes, and two prepared aggregate readings approximate the expectation of any continuous function of one scalar table to prescribed accuracy.",
+    "techniques": [
+      "Choquet simplex geometry and closed extreme boundary characterization (Theorem 26.3)",
+      "Perturbed disjoint-product four-term differences and binary orbit generation (Lemmas 26.4 and 26.6)",
+      "Fixed Borel measurable inverses and two-reading finite variation witnesses (Proposition 26.7)"
+    ],
+    "proofOutline": "Show that extreme tables of K_p are closed and satisfy unique barycentric representation, extract second-moment and higher-order variation from perturbed products on a shared local sample, construct law-independent Borel maps linking F and T, and lift integer mean tables to real shifted lengths and the complete local record.",
+    "limitations": [
+      "Applies to attained laws with the stated common preparations; does not select a joint distribution across distinct primes or a unique underlying tensor price.",
+      "Two distinct price distributions can still produce the same observable law if their difference lies in the kernel of Corollary 26.8."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "Attained coupled realizations and their underlying local price distributions at prime p",
+      "readout": "Any one of the four equivalent records law(F), (E F(A))_A, (N_k(B))_{k,B}, or law(T)",
+      "target": "The joint law of (F, T) and all generated rational, marked and real shifted observations at prime p",
+      "fibres": "Price distributions whose differences lie in the measure-change kernel of Corollary 26.8 or differ only in cross-prime coupling",
+      "preserved": "Affine homeomorphism class of the attained joint law and almost-sure mutual recoverability of F and T via fixed Borel maps",
+      "lost": "Cross-prime joint dependence and kernel-invisible changes of underlying tensor price distribution",
+      "obstruction": "Local mean records at individual primes neither fix cross-prime correlations nor uniquely identify the raw price sample",
+      "completion": "Perturbed products on a shared sample upgrade scalar means to full local laws; two prepared aggregate readings approximate any continuous scalar expectation",
+      "cost": "The integer mean table (N_k(B))_{k,B} across raw orbit matrices, or two prepared aggregate readings per continuous test"
+    }
+  },
+  "common-arithmetic-integers:theorem:G": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "28",
+      "page": 185
+    },
+    "hypotheses": [
+      "Fix any downward closed incidence pattern K of finite prime sets containing the empty set and all singletons."
+    ],
+    "conclusion": "There exists one countable field L with commuting injective power maps Phi_b (b >= 1) and simultaneously for all patterns K countable normal domains D_min <= D_K <= D_max with fraction field L, ordered strictly by D_K <= D_L iff L <= K, containing all T_m and stable under all Phi_b. (1) Integer evaluations e_n satisfy e_n T_m = m^n, e_n Phi_b = e_{bn}, Phi_b T_m = T_m^b, Phi_p x = x^p mod p D_K; all finite simultaneous evaluation images agree, every infinite sublist separates, and local completions at ker e_1 + p D_K coincide as marked rings. (2) Every nonzero element has eventually fixed sign and growth limit l(a) = lim n^(-1) log |e_n a| >= 0 embedding all domains into A and L into K of (12.1). (3) The T_p (p in U) vanish simultaneously on Spec D_K (equivalently on its rationalization) iff U is allowed in K. (4) Blowing up the product of ideals I_p = (T_p, u) on Spec D_K[u] yields over the rationalization exactly one irreducible component D_S per nonempty face S in K of P, while distinct prime centres stay disjoint at every integer specialization.",
+    "techniques": [
+      "Independent moderate-growth interpolation shifts (Lemma 28.1)",
+      "Simultaneous integral-closure and primary-completion preservation across incidence patterns",
+      "Product blowup component counting indexed by simplicial faces of K"
+    ],
+    "proofOutline": "Construct the universal base rings D_min and D_max inside one countable field L using Lemma 28.1 so auxiliary interpolation elements preserve all finite integer evaluations and marked primary completions, then impose exactly the non-face relations excluding forbidden subsets U not in K and compute the blowup divisors of I_p = (T_p, u).",
+    "limitations": [
+      "Demonstrates strict non-uniqueness of the integral source given the fraction field, power maps, all finite evaluation images and all marked primary completions.",
+      "Separating distinct D_K requires an additional ring-level operation such as testing whether specified ideals generate the unit ideal (Corollary 28.2)."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A countable normal power-stable integral domain D_K inside the common field L",
+      "readout": "The common fraction field L, commuting power maps Phi_b, all finite simultaneous integer evaluation images and all marked primary completions",
+      "target": "The simplicial incidence pattern K of simultaneous vanishing of primes T_p and blowup components D_S",
+      "fibres": "The entire lattice of normal domains D_min <= D_K <= D_max parameterized by all allowed incidence patterns K",
+      "preserved": "Common fraction field L, power action, all finite evaluation images, growth limits and marked local completions",
+      "lost": "Which multi-prime subsets U vanish simultaneously on Spec D_K and how many components appear on the rationalized product blowup",
+      "obstruction": "Distinct prime centres remain disjoint at every integer evaluation, making face incidence invisible to all finite evaluation images",
+      "completion": "Testing unit-ideal generation among lifted prime witnesses (T_p) in the source ring separates every pair of patterns K",
+      "cost": "Global integral ideal-incidence tests beyond all finite evaluation images and local completions"
+    }
+  },
+  "common-arithmetic-integers:theorem:H": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "38",
+      "page": 243
+    },
+    "hypotheses": [
+      "Import either (1) the effective finite motion theorem of [1, project 02] in the form of Section 30, or (2) the effective empty-boundary canonical estimate of [75] together with the tensor and log differential theorems of [76] in Section 31.",
+      "Combine with the algebraic, geometric and counting inputs specified in Sections 30 through 36."
+    ],
+    "conclusion": "Both arithmetic input routes yield: (1) the switched inequality (30.1) and exterior inequality (30.3) with computable exceptions, constants and fractional discount (30.2); (2) O_f(N / sqrt(log N)) distinct values in [-N, N] for bounded-below rational polynomials on Z^2, quadraticity of packing polynomials on positive-width sectors, and rationality of alpha for packing polynomials on first-quadrant sectors y <= alpha x with alpha > 0; (3) the four uniform arithmetic surface inequalities (36.1) with one recursive bound in g, d, n; and (4) the truncated inequality (32.1), simultaneous abc (Corollary 32.1) and joint Szpiro (Proposition 32.2), with one-coordinate abc and Szpiro free of exceptional sets.",
+    "techniques": [
+      "Single-basis exterior-power charge reduction (Section 30) and alternative canonical-bound tensor route (Section 31)",
+      "Polynomial-value strip switching, moving-curve subtraction and chart escape (Section 33)",
+      "Simultaneous geometric certificates on stable curve families and arithmetic BMY transfer (Sections 34 through 36)"
+    ],
+    "proofOutline": "Show that either imported arithmetic input produces the shared exterior height estimate (30.3) and switched inequality (30.1), then branch into point-height/abc/Szpiro bounds (Section 32), distinct polynomial values and packing sectors (Section 33), and uniform arithmetic BMY inequalities on stable models (Sections 34 through 36).",
+    "limitations": [
+      "Explicitly conditional on importing either the effective finite motion theorem of [1, project 02] or the canonical/tensor theorems of [75, 76]; does not prove either imported input unconditionally.",
+      "The realization starts with simultaneous adelic comparison. The additional Diophantine inputs are separate from that construction."
+    ]
+  },
+  "common-arithmetic-integers:theorem:23.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "23",
+      "page": 143
+    },
+    "hypotheses": [
+      "Consider three pairwise saturated labels in a measured system with Boolean and triangle weights (19.2) (counting triangles twice toward ambient mass) and Smith profiles zeta and alpha at prime p.",
+      "Reserve c_* = min c_i from each singleton cell and d_* = min d_i from each pair cell."
+    ],
+    "conclusion": "Replacing the reserves by line and plane blocks (19.3) with exponent-j weights 2 f(j) - f(j - 1) - f(j + 1) (f = zeta for lines, f = alpha for planes, remainder at exponent zero) expresses every homogeneous linear observation of the three labels (rational marks before reduction, literal integral formulas and all insertion losses) as the weighted sum of its ordinary unnormalized values on these finite blocks, with one common distribution of ordinary integral diagrams across all primes; for real floors the discrete second differences are replaced by measures with tails f'_+(x).",
+    "techniques": [
+      "Discrete second-difference / measure decomposition of concave Smith profiles alpha and zeta",
+      "Measured block-transfer representation reducing three-label measured formulas to ordinary integral diagrams",
+      "Simultaneous cross-prime block distribution without internal DVR splitting"
+    ],
+    "proofOutline": "Decompose the concave profiles zeta and alpha into nonnegative weights on elementary line and plane blocks, verify that the reserved Boolean and triangle weights preserve all rational dimensions and pairwise sums, and transfer every homogeneous linear observation linearly from ordinary integral blocks to measured systems and real floors.",
+    "limitations": [
+      "Applies to three-label homogeneous linear observations; whether an analogous finite-block transfer holds in larger arities remains open (Section 40.3, Recognition)."
+    ]
+  },
+  "common-arithmetic-integers:proposition:40.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "40",
+      "page": 247
+    },
+    "hypotheses": [
+      "Take the constructed common arithmetic realization of Main Theorem A.",
+      "Forget the witness, the choice of degree and the additional comparisons, and equip the scaled lattices with sigma_s = tau_{-s} on full lattices and pi_t = tau_t on comparison spaces over the common countable alphabet universe."
+    ],
+    "conclusion": "After forgetting the witness, degree choice and additional comparisons, the object of Main Theorem A satisfies the measured definition in [29, Definition 5.3].",
+    "techniques": [
+      "Direct verification of field-system, scaled-lattice and full-entropy axioms from Sections 2.2, 2.3 and 29",
+      "Chain additivity matching the rank-distance metric j_p",
+      "Frobenius rank symmetry over algebraically closed residue fields (Lemma 29.2)"
+    ],
+    "proofOutline": "Match each clause of [29, Definition 5.3] against Section 2.2 (rational/residue systems and disjoint product), Section 2.3 (full lattices, comparison spaces, floor commutation and metric j_p), Section 29 (initial axes giving full-entropy ordered insertion and residue drop (2.1)), and Lemma 29.2 (Frobenius rank symmetry).",
+    "limitations": [
+      "This comparison goes in one direction. It supplies no reverse construction and does not identify the object with the entire announced absolute shtuka."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "The constructed common arithmetic realization of Main Theorem A with witness, degree and extra comparisons",
+      "readout": "Forgetting the witness, choice of degree and additional comparisons to keep only the measured axioms of ULAM.AI Definition 5.3",
+      "target": "Verification of a specific public measured definition of a shtuka over Spec Z",
+      "fibres": "Distinct realizations and witnesses sharing the same forgotten measured axioms",
+      "preserved": "Labelled field system, scaled lattice comparison spaces, full-entropy insertion bound and Frobenius rank symmetry",
+      "lost": "The witness, chosen degree, sharper half-entropy comparisons, and any reverse functor or identification with unreleased definitions",
+      "obstruction": "A one-way forgetful check neither builds a reverse equivalence nor identifies Alpoge's unreleased definition",
+      "completion": "An equivalence would require specifying the base, morphisms, coefficient categories, modifications, compatible metrics and a reverse construction",
+      "cost": "Strict information loss upon forgetting witness and extra comparisons"
+    }
+  },
+  "common-arithmetic-integers:theorem:A9.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A9",
+      "page": 296
+    },
+    "hypotheses": [
+      "Assume the marked calculus, finite generated losses, path and approximation rules, invariance under a locally finite group of renamings, and comparison (6.1) from Section 6.",
+      "For rational matrices A, write Lambda(A, S) = Lambda(m A, S) - mu(A S) log m, P(A) = (1/2) log det(I + A A^T), B_u(A) = inf_{R > 0} (u log R + P(A / R)), B(D) = (1/2) log det(D D^T) on independent rows, and C(A) = sum_i log max(1, sigma_i(A))."
+    ],
+    "conclusion": "There exists one invariant nonnegative additive height h on all generated rational spaces, vanishing on every step, such that for Y = A S, K = S cap ker A and u = mu(Y), h(Y) + h(K) + Lambda(A, S) <= h(S) + B_u(A); for integral A also h(A S) <= h(S) + C(A), for any integral full-row-rank filler Z with as many rows as A one has Lambda(A, S) <= h(S) + B([A, Z]), and on ordinary rational subspaces h equals the logarithmic covolume of the primitive lattice.",
+    "techniques": [
+      "Ordered rational stack loss J_o(D, S) with block-diagonal filler completion limits",
+      "Contextual Schur-complement split inequality (A9.1) and superadditive homogenization H_infty(S) = lim_n H(n S) / n",
+      "Scale optimization A -> A / R and simultaneous commutative-monoid separation (Lemma A9.1)"
+    ],
+    "proofOutline": "Bound ordered rational stack losses J_o(D, X) <= B([D, Z]) on step products by reverse-order filler completion and (6.1), define H(S) = sup_{D, Z, X} (J_o(D, S + X) - B([D, Z])), prove the contextual Schur-complement split (A9.1), homogenize to H_infty(S), optimize over A / R to obtain B_u(A), and apply Lemma A9.1 to extract one invariant additive height h forced to match primitive logarithmic covolume on ordinary rational subspaces.",
+    "limitations": [
+      "Assigns zero height to every single step while placing the matrix allowance B_u(A) (equal to (1/2) log 2 for a unit rank-1/2 projection) on the matrix/cut side; Paper VI Section 9 and Appendix A.1 cite this normalization strictly for contrast with Paper VI Theorem 9.1's spectral degree and note that the two normalizations cannot be combined mid-proof.",
+      "Requires comparison (6.1); uniqueness of the extracted height beyond ordinary rational subspaces is not claimed."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A13.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A13",
+      "page": 309
+    },
+    "hypotheses": [
+      "Fix a set J_0 of names, the associative algebra P = Z<e_j : j in J_0> / (e_j^2 - e_j), and a prime p.",
+      "Supply finite nonnegative numbers N_k(A) for all finite rectangular matrices A over P and all integers k > 0 (N_0 = 0) obeying the Sylvester rank conditions (N_k(0) = 0, N_k(1) = k, block-sum additivity, product contraction, upper-triangular lower bound), the depth recursion N_k(p A) = N_{k-1}(A) (A13.1), zero rank on any specified operator identities, and invariance under any specified name permutations."
+    ],
+    "conclusion": "These conditions are necessary and sufficient for a place as in Section 2.3 with complementary selected axes on the origin for each name realizing e_j, obeying the stated symmetries and identities, with image lengths N_k(A) on its depth-k quotient, and a normalized rational system generated up to completion carrying pure marks, matrix laws, continuous filtration map and integral lifts of the axes. Rational ranks R(A) = lim_{k -> infty} N_k(A) / k are forced, local losses delta_A(k) = k R(A) - N_k(A) increase to delta_A(infty), finite image losses on all generated spaces are equivalent to finiteness of every delta_A(infty), and across several primes sharing R a single rational system serves throughout with finite summed losses equivalent to sum_p (log p) delta_{p, A}(infty) < infty (A13.3).",
+    "techniques": [
+      "Sylvester matrix-rank reconstruction on the idempotent algebra P and depth recursion N_k(p A) = N_{k-1}(A)",
+      "Compatible depth-k quotient realization and metric completion to a marked place",
+      "Monotone convergence of clipped defects delta_A(k) = k R(A) - N_k(A)"
+    ],
+    "proofOutline": "Establish necessity from selected graphs and rank-nullity; for sufficiency, build compatible depth-k modules realizing the Sylvester rank tables, symmetries, identities and recursion (A13.1), lift to the marked place and normalized rational completion, prove R(A) = lim_k N_k(A) / k and monotone defect limits (A13.2), and glue multiple primes sharing R under the summed-loss criterion (A13.3).",
+    "limitations": [
+      "Characterizes only the linear and matrix-rank structure; filtration labels, path coherence and arithmetic comparison inequalities require separate tests in the rest of Appendix A13.",
+      "Limiting local losses delta_A(infty) may equal +infty unless the finiteness condition (A13.3) is additionally satisfied."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A13.7": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A13",
+      "page": 320
+    },
+    "hypotheses": [
+      "In normalized windows, the individual generating marks satisfy the rational pair laws, and simultaneous normalized copies preserve column ranks there.",
+      "For mixed floor experiments, assume the same simultaneous normalized copy property with the floor inputs held fixed."
+    ],
+    "conclusion": "Unary meet and join lengths on the binary orbit G_2 B at all integer depths and primes determine every rational and integer-depth generated reading, and adjoining unary floors at rational depths in the same windows determines arbitrary real-floor readings. In contrast, in the original position the closed unary lattice on G B contains all steps whereas that on G_2 B need not: a full nonbinary coordinate cut at zero lies at exact distance 1/2 from every binary-only word.",
+    "techniques": [
+      "Two-flag midpoint calculus on complete valuated lattices and unary cut approximation (Theorem A13.6)",
+      "Simultaneous q-fold block copying, area-preserving grid matching onto a binary block of size M in [q^2 N, 2 q^2 N), and entropy binning into 2^m cells",
+      "Cauchy-Schwarz variance bound on n disjoint copies proving the exact 1/2 binary-only distance obstruction"
+    ],
+    "proofOutline": "Establish the 1/2 obstruction by taking n disjoint copies of the nonbinary cut preserved by binary-only words and bounding sector masses via Cauchy-Schwarz; for numerical recovery, form q simultaneous copies at time scale 1 / sqrt(q), couple the copied uniform variables to a binary block with O(log(q + 1)) conditional entropy overhead, bin each elementary profile into 2^m binary cells, read raw column ranks from unary words via Theorem A13.6 and Lemma A13.4, and recover rational ranks and full local lengths by depth and division limits.",
+    "limitations": [
+      "Recovers all numerical readings of named generated formulas and their metric completions, but does not generate a nonbinary step inside the binary-only unary lattice in its original position (distance 1/2) and makes no identification of extra unnamed carrier elements.",
+      "Depends on the rational pair laws and simultaneous normalized copy preservation in normalized windows (and with fixed floor inputs for mixed floor experiments)."
+    ]
+  },
+  "common-arithmetic-integers:proposition:A13.8": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A13",
+      "page": 322
+    },
+    "hypotheses": [
+      "Impose on the structural rank tables of Appendix A13 the finite scalar comparisons of Section 7, together with one feasible supporting array for each finite test (or its basis-distribution version)."
+    ],
+    "conclusion": "These finite conditions recover the corresponding full arithmetic comparison, including the ordered insertion inequality, and yield the explicit finite-prime circuit bound 0 <= sum_{p in P} (log p) delta_{p, A}(k_p) <= C([H; T]) (A13.5) for every finite prime set P, where H and T give the integer circuit presentation of A. The comparison is an additional condition beyond the structural tables.",
+    "techniques": [
+      "Simplex compactness across refining partitions, finite prime sets and clipping depths",
+      "Half-entropy determinant bound (Theorem 6.2) / Cauchy-Binet for basis laws and row-sum bound for full entropy",
+      "Zero-slice circuit cokernel embedding L_p S / A o^d -> L_p(Q X) / Q L_p X for Q = [H; T] and Section 7 graph estimate"
+    ],
+    "proofOutline": "Take limits of clipped rank tests by simplex compactness and intersect across growing prime sets, depths and partitions to obtain a common supporting witness, deduce the ordered insertion inequality via staggered neutral-flag entry times as epsilon -> 0, and embed the circuit cokernel in the stacked zero slice of Q = [H; T] to prove (A13.5) from Section 7.",
+    "limitations": [
+      "Imposing the finite comparisons and supporting arrays is an extra condition on the structural tables rather than an automatic consequence of Sylvester rank coherence.",
+      "Does not independently construct a realization without the accompanying structural rank and gluing conditions."
+    ]
+  },
+  "common-arithmetic-integers:proposition:A13.9": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A13",
+      "page": 322
+    },
+    "hypotheses": [
+      "Equip the structural numerical class of Appendix A13 with the finite scalar comparisons and their graph bounds C(T), under coordinatewise convergence.",
+      "For the dual price characterization, take any finite comparison with cost lower bound L, subset upper bounds h(B) and row entropy coefficient c > 0 (or the determinant version over bases D)."
+    ],
+    "conclusion": "The structural numerical class with finite scalar comparisons and graph bounds is compact for coordinatewise convergence, and finite-depth generated measurements are continuous. Each finite array condition with row entropy coefficient c > 0 is equivalent to the countably many rational-price inequalities (A13.6), L <= sum_B lambda_B h(B) + c sum_i log sum_{j : V_{ij} != 0} |V_{ij}|^{1/c} exp(-pi_j / c) with pi_j = sum_{B ni j} lambda_B for nonnegative rational lambda_B, and analogously with (1/2) log sum_{D basis} |det V_D|^2 exp(-2 sum_{j in D} pi_j) for the determinant version.",
+    "techniques": [
+      "Countable product compactness on arity- and depth-normalized rank coordinates and Gaussian witness boxes",
+      "Defect concavity and two-error uniform saturation bounds from (26.12)",
+      "Convex separation on compact achievable witness sets and rational density of dual prices lambda_B"
+    ],
+    "proofOutline": "Normalize rank coordinates by arity and depth into a countable compact product, verify closedness of rank identities, (A13.5), graph bounds, pair laws, copy, equivariance and disjoint multiplication, deduce continuity of finite-depth generated formulas by defect concavity and stacked error bounds, and separate failed (h, L) points from the closed convex achievable region to derive the countable rational-price test (A13.6) and its determinant analogue.",
+    "limitations": [
+      "Continuity holds for each fixed finite-depth generated measurement; error constants need not remain uniformly bounded as the formula word varies.",
+      "Replaces each finite witness check by a countable family of rational-price inequalities rather than a single finite inequality across all words."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A115.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A115",
+      "page": 2372
+    },
+    "hypotheses": [
+      "Allow any tower of number fields K subset F with bounded relative degree [F : K] <= b (or <= d), replacing the absolute degree bound d_F <= b in Theorem 30.3 and Section 36.",
+      "Set B_u(K) = d_K^u (1 + D_K), where d_K = [K : Q] and D_K = log |disc K| / d_K, and import the ultrafilter relative Jacobian bound (Lemma A115.2, relativeJacobianBound in [117]) together with the geometric and tensor hypotheses of Theorem 30.3 and Section 36."
+    ],
+    "conclusion": "For every epsilon > 0 there is a dense open independent of u > 0 on which Theorem 30.3 holds with T(K, F) in place of T(Q, F) and C_u B_u(K) in place of C. Furthermore, for g >= 2, d >= 1 and epsilon, u > 0 there exists a constant A such that for all K subset F with [F : K] <= d and all curves and stable extensions of Section 36, max(kappa / d_F, delta / (c d_F)) <= (a + epsilon)(D_F - D_K) + sum_{nu_v != 0} (tau_v + epsilon) w_v(F) + A B_u(K) (A115.3). Both relative assertions are explicitly qualitative.",
+    "techniques": [
+      "Ultrafilter compactness and relative Jacobian frame estimates (Lemma A115.2)",
+      "Diagonalized reciprocal-tolerance failure elimination across varying rates u_i > 0",
+      "Relative discriminant comparison T(K, Fk) <= D_F - D_K + O(1) and finite trial-tree absorption from Section 36"
+    ],
+    "proofOutline": "Replace absolute degree by relative degree [F : K] <= b in Proposition 31.2, apply Lemma A115.2 over K_i to all rational full frames along an ultrafilter of counterexamples with diagonalized tolerances to eliminate B_u(K_i) / H_i in the limit, recover the switched inequalities with relative charge T(K, F) instead of T(Q, F), and substitute this exterior estimate into the trial tree and descent of Section 36 with D_F - D_K and A B_u(K) to obtain (A115.3).",
+    "limitations": [
+      "Explicitly qualitative: unlike the effective absolute-field bounds in Theorem 36.1 and Paper VI Theorem 19.1, the ultrafilter proof gives no algorithm for the constants C_u or A.",
+      "Depends on the cited relative Jacobian bound (relativeJacobianBound in [117]) and the external arithmetic inputs of Section 30 and Section 36."
+    ]
+  },
+  "common-arithmetic-integers:definition:A130.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A130",
+      "page": 2454
+    },
+    "hypotheses": [
+      "Fix a finite set Sigma of logarithmic primes and the fixed base A_Sigma and common arithmetic correspondence W constructed in Sections A131 and A132."
+    ],
+    "conclusion": "An integral period system of effective height at most one on (A_Sigma, W) consists of: (1) a vector bundle on A_Sigma with continuous normalized time pullbacks Psi_c (c >= 1) obeying Psi_{cd} = Psi_c A_c^* Psi_d; (2) on the restriction M to W, commuting integral extensions B_p : s_p^* M -> M of the time-p deck comparisons invertible off J_p with cokernel killed by J_p, normalized as in Theorem A132.2 and crystalline on prime diagrams (logarithmic at Sigma); and (3) the integral Betti and continuous arithmetic restrictions and comparisons of Theorem A131.3, with algebraic filtration matching the outgoing kernel, mark specifying the extension, ends and torus orientation, and polarized real-period metric.",
+    "techniques": [
+      "Stack presentation A_Sigma with clocked charts and prime correspondences W (Sections A131 and A132)",
+      "Effective height-at-most-one prism modifications (Definition A131.2) and logarithmic crystals at Sigma",
+      "Effective descent equivalence with integral realization systems (Theorems A131.3, A132.2 and A132.3)"
+    ],
+    "proofOutline": "Specifies the categorical data on the fixed presentation A_Sigma and correspondence W, depending on the curve only through the finite set Sigma of logarithmic primes; Remark A130.3 records the exact equivalence with integral realization systems over Z.",
+    "limitations": [
+      "As recorded in Remark A130.3, the Galois action and Betti lattice are inputs of the definition rather than consequences of a single geometric space S x Spec Z.",
+      "By Lemma A131.5, the normalized time pullbacks Psi_c carry no extra data beyond the deck arrows, and by Corollary A132.4 the definition imposes no cross-prime Frobenius compatibility beyond the two common lattices."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A130.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A130",
+      "page": 2455
+    },
+    "hypotheses": [
+      "Let C be the smooth projective model of the genus-two curve y^2 + y = x^5 - 3 x^3 + 2 x with point at infinity W_infty, Jacobian J = Jac C, principal theta polarization lambda based at W_infty, marked point y_* = lambda([(1, 0) - W_infty]), logarithmic prime set Sigma = {43, 223} and base Z = Spec Z.",
+      "Fix any integer extension power a in Z."
+    ],
+    "conclusion": "(A) For every integer a there exists a filtered marked period system 0 -> P_J -> N_a -> T -> 0 of ranks (4, 5, 1) in the sense of Definition A130.1 whose generic arithmetic lattice is the integral dual of the full Tate module of the G_m-extension of J by a y_*, whose outgoing algebraic lattice is the dual Lie lattice of (A133.3), whose modification has two unit and three simple divisor blocks at every prime, with determinant T^3, index n^3 on the integer chart Z_n, and logarithmic integral structures at 43 and 223 admitting no ordinary crystalline replacement with these generic representations. (B) For a != 0 the extension is nonsplit on every rational local Tate representation, has integral comparison endomorphism ring Z, and its Betti lattice with arithmetic comparison and torus orientation recovers the polarized surface and mark among the inputs of Corollary A136.4 (while a = 0 splits). (C) N_a arises by integer specialization and arithmetic patching of the unique normalized additive surface family of Section A135 indexed by a in Z, and fixing y_* detects a, and the unit mark fixes the mixed line and CM-graph character with the additional inputs of Section A137.",
+    "techniques": [
+      "Split thickness-one nodal reduction at Sigma = {43, 223} and Neron mapping property into J^{t,0} (Section A134)",
+      "Exponential-kernel Betti comparison, division arithmetic comparison and logarithmic crystalline overlap patching (Theorems A131.3, A132.2, A132.3 and Proposition A134.1)",
+      "Local Tate nonsplitting, endomorphism rigidity and additive surface-family uniqueness (Theorems A135.2, A136.2 and Proposition A137.1)"
+    ],
+    "proofOutline": "Verify split thickness-one nodes with trivial component groups at 43 and 223 to extend y_* to Z -> J^{t,0}, pull back Proposition A135.1 and patch Betti, division and crystalline/log-crystalline comparisons via Theorem A132.3 to prove (A) (using Proposition A134.1, Corollary A134.2, (A133.4), (A133.9) and Theorem A132.2 with d = 3), deduce Galois nonsplitting and recovery in (B) from Theorem A136.2 and its corollaries, and derive the family classification and unit-mark detection in (C) from Proposition A135.1, Theorem A135.2 and Proposition A137.1.",
+    "limitations": [
+      "Constructs a concrete single-curve integral realization system on A_Sigma with Betti and Galois comparison inputs; Remark A130.3 notes it does not construct a global ambient scheme S x Spec Z.",
+      "No part uses quantitative automorphic inputs or Section A138, and Paper VI Section 21.1 (Theorem 21.2) separately upgrades the construction to a functorial derivation on split thickness-one genus-two families without taking Betti, Galois or semistable comparisons as inputs."
+    ]
+  },
+  "common-arithmetic-integers:proposition:A131.4": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A131",
+      "page": 2461
+    },
+    "hypotheses": [
+      "Work over Spec Z on the quotient period stack presentation of Section A131, with Breuil-Kisin ground chart S = Z_p[[u]], prism ideal I = (u - p) and Frobenius lift phi(u) = u^p."
+    ],
+    "conclusion": "Already over Spec Z, no global closed locus on the quotient period stack can pull back on all clock slices to the prism divisors; any global closed locus containing all those divisors contains the entire ground Breuil-Kisin chart on each slice. Consequently, the prism modification leg must live on the prime correspondence rather than as a global closed sublocus of the quotient stack.",
+    "techniques": [
+      "Eisenstein irreducibility of the prime ideals (u^{p^n} - p) in Z_p[[u]]",
+      "Iterated deck-arrow transport stepping (u^{p^n} - p) down to (u - p) after n steps",
+      "Krull intersection / (p, u)-adic vanishing of any element divisible by all distinct Eisenstein prime generators"
+    ],
+    "proofOutline": "Observe that each Eisenstein prime (u^{p^n} - p) in Z_p[[u]] lies off the prism divisor (u - p) yet maps to (u - p) after n deck isomorphisms (preserving membership in any global closed locus across arbitrary clock slices); since these prime ideals are distinct and dense on any fixed initial slice, any element in their intersection is divisible by every finite product of distinct prime generators, hence lies in every power of (p, u) and vanishes.",
+    "limitations": [
+      "Obstructs realizing the prism leg as a global closed locus on the Breuil-Kisin quotient presentation; it does not obstruct defining the modification as a map r^* M -> s^* M on the prime correspondence P_p(X) (Definition A131.2)."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A178.7": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A178",
+      "page": 3172
+    },
+    "hypotheses": [
+      "Work in the modular restriction preorder of Definition A178.1 on integral arrays, with K the compact class of homogeneous monotone Euclidean flats and A the arithmetic comparison class."
+    ],
+    "conclusion": "Modular comparisons with one crossing as target and auxiliary wires determine rho(T) = min_{H in K} H(T) and all tables dominating a member of K, while two-sided tests determine min_{H in K}(H(X) - H(Y)) and exact membership in K. Pointwise minimal elements satisfy Min K subset A subset K and Min A = Min K, and every geometric extension of a minimal member to a totally imaginary finite Galois field is minimal for the blocked modular comparison of [32, Section A2], including against nonhomogeneous modular planes below it.",
+    "techniques": [
+      "Four-site crossing target P_w with auxiliary wire bundle R_E(v) and spectral comparison (A178.4)",
+      "Dyadic dilation orbit averages and compactness isolation on monotone flats",
+      "Translated-cube signed amplification ([23, Lemmas 6.3-6.5]) and blocked Galois extension minimality ([32, Sections A2-A6])"
+    ],
+    "proofOutline": "Bound rho(T) from both sides via crossing-wire simulations P_w <= T^m R_E(v) and uniform bridge separation, extend to two-sided differences min_K(H(X) - H(Y)) by dilation-orbit telescoping on monotone flats, prove A subset K via dyadic differences and Min K subset A by finite isolation plus translated-cube amplification, and establish blocked minimality over totally imaginary finite Galois fields via spectral extension, shrinking and conjugate trace encoding.",
+    "limitations": [
+      "Establishes equality of pointwise minimal sets Min A = Min K without asserting uniqueness of a minimal flat or identifying distinct local laws samplewise.",
+      "Paper VI Appendix A (p. 90) uses this compact class for a choice-relative construction in which enumerations and filters remain explicit inputs."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A180.5": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A180",
+      "page": 3195
+    },
+    "hypotheses": [
+      "Fix a simultaneous rational family of local laws (one law at each prime) supplied by Theorem A180.4 with rational homogeneous geometry H.",
+      "Choose any geometric extension h of H to Q-bar as in [23, Proposition 4.3]."
+    ],
+    "conclusion": "Every simultaneous rational family in Theorem A180.4 lifts to a family satisfying the algebraic height inequality (3.5) with this h and the exact same rational laws. Moreover, the lift invariant under the absolute Galois stabilizer Stab(h) is unique.",
+    "techniques": [
+      "Integral-basis power stabilization r(X) = lim c(X^n)/n and additive minorant extension ([23, Lemma 4.1])",
+      "Galois trace encoding E_S(X^j) exposing orbit vectors and proving conjugacy of all extensions of a rational functional",
+      "Compactness, normalized Haar averaging over Stab(h), and unit-lattice log rounding with a separating tensor C for the height bound (3.5)"
+    ],
+    "proofOutline": "Extend each rational local functional P to an ultrametric algebraic functional Q over Q-bar, prove all extensions of P are Galois-conjugate via trace encodings E_S(X^j) and convex-hull exposure, average lifted finite measures over B = Stab(h) to obtain uniqueness by disintegration on good fibres, and derive the global height bound (3.5) via separating tags, unit rounding and Fatou's lemma.",
+    "limitations": [
+      "Concerns pre-limit rational law families (one law per prime) and guarantees uniqueness only after averaging over Stab(h); it does not fix cross-prime couplings or recover an entire tensor witness from post-limit scalar tables."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A187.3": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A187",
+      "page": 3238
+    },
+    "hypotheses": [
+      "Fix the homogeneous geometry of Section A187 and any exhaustive enumeration of the singleton prime and rational probe coordinates.",
+      "Consider the compact convex set C of simultaneous feasible tables of expected losses z_p(T) with the dilation and endpoint conventions of Theorem A187.2."
+    ],
+    "conclusion": "Successive minimization along the exhaustive coordinate enumeration selects a single simultaneous feasible table z_p(T) in C. For every prescribed countable family of nonzero integral tensors there exist common scales N_s -> infty and finite ideal expressions with positive generators g_s(T; lambda) such that sum_p sup_{0 <= lambda <= infty} |N_s^(-1) (log p) v_p(g_s(T; lambda)) - z_p(T; lambda)| -> 0 for each T, and at common prices lambda_{s,p} their finite lattices over A and real caps c(T) multiply exactly on products in the family.",
+    "techniques": [
+      "Dual separation formula (A187.3) for compact convex face minima r(U) = min_{z in C} z(U)",
+      "Nested face-minimization recursion r''(U) = lim_m (r'(V^m U) - m r'(V)) and dominated convergence over primes",
+      "Finite price-grid discretization and fractional p-ideal arithmetic (intersection for max, sum for min)"
+    ],
+    "proofOutline": "Express face minima by finite separation (A187.3), recurse across nested minimizing faces using continuity on compactified price curves and dominated convergence to isolate one table z (which also determines the local laws via padded exponential averages), and construct finite ideal generators g_s(T; lambda) on expanding prime/tensor/price grids via Theorem A187.2 so omitted prime tails vanish.",
+    "limitations": [
+      "Explicitly an existence argument with no effective onset assertion for the scales N_s.",
+      "Before localization in A, preferred integer generators for a product and its factors can still differ; choice of the selected table depends on the coordinate enumeration."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A194.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A194",
+      "page": 3274
+    },
+    "hypotheses": [
+      "Take a commutative finite free unital Z-algebra of rank d > 0 with r named algebra generators, and let M_f be the matrix of multiplication by f in one common basis used by the preparation."
+    ],
+    "conclusion": "Each of the following two families recovers the algebra as a marked algebra (including nilpotents, and for diagrams all named arrows and their composites when named images of source generators are included among target probes): (1) at one prime, every depth-k image length for M_f on full inputs across all integral combinations f of monomials of degree at most d; or (2) for each such monomial and each pairwise sum of distinct monomials, the one-site reading a_S(X_f) of Theorem A193.1 for X_f = (1, vec M_f).",
+    "techniques": [
+      "Smith normal form vanishing test sum_{s_i != 0} (k - v_p(s_i))_+ across all depths k at one prime",
+      "Frobenius norm recovery ||M_f||_F^2 = exp(2 a_S(X_f)) - 2 and Gram-matrix polarization with integer rounding tolerance < 1/2",
+      "Modulo-p degree-stabilization induction showing monomials of degree <= d - 1 span integrally"
+    ],
+    "proofOutline": "Detect exact vanishing of f either from zero depth-k image length for all k at one prime (Proposition A189.1) or from the integer kernel of the polarized Gram matrix built from a_S(X_f); prove degree <= d - 1 spans modulo every prime and hence over Z by finite generation of the cokernel, reduce degree d by detected relations, and induct to recover the full ideal, nilpotents and diagram arrows.",
+    "limitations": [
+      "The first procedure uses unbounded depths k at one prime and supplies no uniform stopping depth unless an explicit entry magnitude bound < p^k is known in advance."
+    ],
+    "shadow": {
+      "origin": "Editorial comparison",
+      "source": "A commutative finite free unital Z-algebra of rank d > 0 with r named generators and optional diagram arrows",
+      "readout": "All depth-k image lengths of M_f at one prime on degree <= d combinations, or one-site readings a_S(1, vec M_f) on monomials and pairwise sums",
+      "target": "The full marked algebra presentation (including nilpotents) and named diagram morphisms up to equivariant change of generators",
+      "fibres": "Choice of internal Z-basis used to form the multiplication matrices M_f",
+      "preserved": "The complete relation ideal, nilpotent structure, and all named arrows and composites",
+      "lost": "Internal basis coordinates and any uniform a priori stopping depth in the one-prime depth test",
+      "obstruction": "Stopping at a fixed finite depth k misses nonzero relations divisible by p^k",
+      "completion": "Testing all depths k at one prime (or rounding polarized Gram entries within < 1/2 via a_S) recovers the full integral relation module",
+      "cost": "Monomials up to degree d across unbounded depths at one prime, or s(s + 1)/2 one-site readings with s = binom(r + d, d)"
+    }
+  },
+  "common-arithmetic-integers:theorem:A205.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A205",
+      "page": 3328
+    },
+    "hypotheses": [
+      "Use the smaller integral selection A_min of Section 4 together with its labelled integer-window lengths and finite formula category.",
+      "For membership in L_min^r, assume B satisfies the finite weighted defect condition (4.1)."
+    ],
+    "conclusion": "The labelled integer-window lengths determine the finite formula category and A_min up to exact equivalence on named formulas and Cauchy presentations (including generic functors and all lengths), and conversely the marked category with prime lengths determines those readings. Among B satisfying (4.1), membership B in L_min^r holds if and only if (B_p + p^k o_p^r) / p^k o_p^r belongs to D_{p,k}^r for all p and k. The inclusion of the finite formula category into A_min is exact, but need not be full.",
+    "techniques": [
+      "Window-length recovery b_{p,k}(B) = r_p(B_p, p^k o_p^r) via Theorem A204.1 without saturation",
+      "Metric completeness within each rational support and local gluing of compatible cuts across primes",
+      "Disjoint Gaussian-sector involution on E / 3E separating Cauchy limit maps from finite formulas"
+    ],
+    "proofOutline": "Recover directed distances and support slopes from b_{p,k}(B), prove metric completeness of the large selection within each support so the closure equals A_min, establish the local window membership criterion by lifting projected formulas at finitely many primes and meeting with S-hat, verify closedness of lifted graph operations, and construct a convergent sequence of finite-formula involutions on E / 3E whose limit fails to be fixed by tail exchanges, proving nonfullness.",
+    "limitations": [
+      "Exactness of the finite formula category embedding does not imply fullness (refuted explicitly on E / 3E).",
+      "Projected local relations need not themselves be graphs (division pE -> E retains vertical ambiguity of length one at every equal positive depth)."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A206.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A206",
+      "page": 3332
+    },
+    "hypotheses": [
+      "Supply finite-window tagged-band length data satisfying conditions 1-4 of Section A206, including the translated adjacent-band identity (A206.3) for floor shifts.",
+      "For an operator record as in Theorem A206.1, extract M_k on fixed circuit choices and a common grid representing all tags of each test, and require recomputation by (A206.2) to match every supplied operator rank."
+    ],
+    "conclusion": "These finite-window tagged-band tests are necessary and sufficient for a local system as in Theorem A13.1 realizing the specified mixed ranks, with the real translations tau_s on generated comparison lattices forced by the data and inheriting all rational rank, residue and finiteness statements of Theorem A13.1 and Proposition A13.3. Adding the recomputation condition (A206.2) yields necessary and sufficient numerical conditions on a proposed operator record.",
+    "techniques": [
+      "Strict labelled-column realization ([22, Lemmas 5.3-5.4]) on depth-k measured groups W_k with complementary axes splitting every floor",
+      "Adjacent-band translation isometry (A206.3) inside the strictified relative ultraproduct of W_{2n}",
+      "Density and completeness extending rational floor shifts uniquely to R, plus cleared-basis cyclotomic recomputation (Theorem A206.1)"
+    ],
+    "proofOutline": "Prove necessity from complementary-axis floor splitting and translation invariance; for sufficiency, build depth-k tagged groups W_k, identify equal-width bands by (A206.3) without elementwise choices, define the translation order-isometry on full-lattice generators in the relative ultraproduct, extend uniquely from Gamma to R by completeness, descend to comparison spaces via decreasing sequences as in Theorem A13.1, and verify operator recomputation via Theorem A206.1.",
+    "limitations": [
+      "Real-floor recovery requires the adjacent-band translation condition (A206.3) and fixed circuit/grid choices for operator records; integer-depth samples of a single defect curve alone cannot locate real depths."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A209.1": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A209",
+      "page": 3342
+    },
+    "hypotheses": [
+      "Fix exponent q and consider the ordered entropy comparison of Section A209 on generated spaces with positive coordinate radii R."
+    ],
+    "conclusion": "The ordered comparison at q holds if and only if on generated spaces there exists a real-valued function D(S, R), additive on external sums, invariant under renamings and coordinate bijections carrying radii, nondecreasing in R and zero in zero arity, satisfying D(top, r) = 0, D(0, r) = log r, D(U, r) <= H_2(u) / q + (1 - u) log r on generating steps of mass u, the row-spending inequality (A209.1), coordinate-cut inequality (A209.2), diagonal scaling identity (A209.3), and simultaneously D(ker b, R) = log sum_j |b_j| R_j for every primitive integer row b. In the reverse direction, additivity, endpoint/step bounds and (A209.1) suffice.",
+    "techniques": [
+      "Row-budget completion functional F(S, R) and contextual superadditive homogenization G_0 -> G_infty",
+      "Coordinate-cut inequality and integral-shear transport of column losses",
+      "Two-sided finite bounds and additive separation (Lemma A9.1)"
+    ],
+    "proofOutline": "Derive the ordered comparison from D by spending along columns with R_j^q = epsilon + sum_i |v_{ji}|^q e^{q x_i} and applying hypograph separation (A207.2); conversely build the completion supremum F, form contextual excess G_0, verify cut gluing, diagonal scaling (A209.3), finiteness and primitive-row calibration, homogenize to G_infty, and apply Lemma A9.1 to extract an invariant additive D.",
+    "limitations": [
+      "Provides a box-calibrated row-estimate degree normalization (exact cut with optimized row cost) that Paper VI Section 9 and Appendix A.2 cite strictly for contrast with Paper VI Theorem 9.1's spectral degree and Paper V Theorem A9.4; these normalizations cannot be combined mid-proof."
+    ]
+  },
+  "common-arithmetic-integers:corollary:A209.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A209",
+      "page": 3344
+    },
+    "hypotheses": [
+      "Let D(S, R) be the row-spending function of Theorem A209.1 at exponent q, and consider any surjection Q : Z^n -> Z^k (k > 0) with Delta the largest absolute determinant of k vectors in Z = Q prod_j [-R_j, R_j]."
+    ],
+    "conclusion": "One may simultaneously impose log Delta - k log k <= D(ker Q, R) <= log Delta for every surjection Q. Setting d(S) = -D(S, 1) yields an admissible degree with exact coordinate cut (A209.2) satisfying, for every integral matrix A, d(A S) >= d(S) + Lambda(A, S) - inf_{t > 0} { mu(A S) log t + (1 / q) sum_j log(1 + sum_i |A_{ji} / t|^q) }.",
+    "techniques": [
+      "Zonotope maximal-determinant projection B Q and inverse-column scaling",
+      "Radius homogeneity D(S, t R) = D(S, R) + (n - mu S) log t from (A209.3)",
+      "Graph-insertion shear (x, u) -> (x + u, -A u) recovering Lambda(A, S) with row-optimized allowance"
+    ],
+    "proofOutline": "Project completions through Q and invertible row transforms B to impose the upper bound log Delta, construct rounded preimages of maximizing columns for the lower bound log Delta - k log k, deduce radius homogeneity of D from (A209.3), and apply row spending to the insertion (e_i, -A e_i) at scale 1 / t followed by cutting to the first block to obtain the matrix inequality for d(S) = -D(S, 1).",
+    "limitations": [
+      "Yields a row-optimized box-calibrated degree normalization rather than the spectral-norm allowance of Paper VI Theorem 9.1; Paper VI Section 9 cites it strictly as a contrasting normalization that cannot be mixed mid-proof."
+    ]
+  },
+  "common-arithmetic-integers:theorem:A211.2": {
+    "annotationOrigin": "editorial",
+    "source": {
+      "section": "A211",
+      "page": 3353
+    },
+    "hypotheses": [
+      "Consider relative separation (R) on all rational sequence fields over the positive integers, together with the affine charts, projected determinant measures B(C(x)), active-prime weights W_E(x), and rank s - 1 quotient tests of Section A211."
+    ],
+    "conclusion": "Relative separation (R) on all rational sequence fields over the positive integers is equivalent to the uniform finite quotient estimate: for every such chart and every epsilon > 0, after shrinking the open set, there exists a constant C_epsilon such that B(C(x)) <= W_E(x) + epsilon H(x) + C_epsilon for every rational point x there and all E. It suffices to test s >= 1, E = empty, and V(C(x)) - V(P C(x)) for rank s - 1 quotients only, with open set and constant uniform in the quotient.",
+    "techniques": [
+      "Evaluation embedding of function fields into rational sequence fields and integral nonexpanding derivations ([21, Propositions 2.5, 5.2 and Lemma 12.1])",
+      "Common-principal-part denominator clearing and Cauchy-Binet minor lower bound on maximizing pivots",
+      "Logarithmic differential failure reduction ([21, Theorem 3.4]), codimension-one test (Lemma A211.1), and bounded affine compactness ([21, Theorem 3.1])"
+    ],
+    "proofOutline": "From relative separation, embed a sequence of violating points into a sequence field, clear common principal parts of d_a f / f so every minor denominator divides exp(W_{E_i}), and apply Cauchy-Binet to contradict the excess; conversely, convert a failure of absolute separation into an eligible logarithmic differential with exponentially small m_1(C_i) contradicting Lemma A211.1, then lift to relative separation by adjoining a k-basis of small-constant differentials and applying bounded affine compactness.",
+    "limitations": [
+      "Qualitative equivalence only: the sequence-field compactness argument yields no effective algorithm for the shrunk open set or constant C_epsilon.",
+      "Paper VI Section 16 cites this theorem in its Qualitative rigidity subsection (p. 47), separately from the effective one-slot converse of Theorem 16.1."
+    ]
   }
 }
