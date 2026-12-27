@@ -21,6 +21,8 @@ export interface NavItem {
   label: string;
   group?: NavGroupId;
   description?: string;
+  /** A self-contained document outside the site shell: use an ordinary link and never fetch it ahead. */
+  document?: boolean;
 }
 
 /** Group headings, in display order. */
@@ -32,11 +34,14 @@ export const navigationGroups: Array<{ id: NavGroupId; label: string }> = [
 ];
 
 export const navigation: NavItem[] = [
-  { href: "/arithmetic", label: "Arithmetic", group: "programmes", description: "Six papers on integral images, prime returns and arithmetic motion, with eight interactive experiments." },
+  { href: "/arithmetic", label: "Arithmetic", group: "programmes", description: "Six core papers on integral images, prime returns and arithmetic motion, with eight interactive experiments." },
   { href: "/arithmetic/observatory", label: "Observatory", group: "programmes", description: "Ten arithmetic instruments. Change an integer and see what each measurement preserves." },
+  { href: "/arithmetic/absolute-shtuka", label: "The Absolute Shtuka", group: "programmes", document: true, description: "The Object Revealed. Explore the three parts of Jeremy Rodgers’s candidate for the absolute shtuka." },
+  { href: "/reflective", label: "Reflective", group: "programmes", description: "Reflective Mathematics: a 2,688-page monograph and two papers on what observations determine, with four interactive experiments." },
+  { href: "/arithmetic/two-geometries", label: "Two geometries", group: "programmes", description: "Research from Signs. Explore two distances on the same eight arithmetic classes." },
   { href: "/discovery", label: "Discovery", group: "library", description: "Find results, proofs and open questions across disciplines." },
   { href: "/", label: "Home" },
-  { href: "/framework", label: "Framework", group: "theory", description: "The full model in plain language." },
+  { href: "/framework", label: "Shadow Theory", group: "theory", description: "The framework, its research papers and two experiments on what a record reveals." },
   { href: "/source-readout", label: "Source & Readout", group: "theory", description: "The mathematical foundation and its papers." },
   { href: "/atlas", label: "Atlas", group: "theory", description: "The architecture as one instrument you can explore." },
   { href: "/quantum-measurement", label: "Quantum Measurement", group: "programmes", description: "Events, the Born rule and physical records." },

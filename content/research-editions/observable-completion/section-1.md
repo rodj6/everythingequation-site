@@ -76,9 +76,9 @@ Although this problem has deep classical roots in Kalman observability and geome
 
 integro-differential projections for orthogonal splittings ℋ = ℋ_{P} ⊕ℋ_{Q}, the dynamically invisible subspace N_{Q} = ∩_{t≥0}ker(PLQe^{tQLQ}), and the minimal Volterra completion
 
-```text
-ℋ̂_{P} = ℋ_{P}× (ℋ_{Q}/N_{Q})[62].
-```
+$$
+\widehat{\mathcal H}_P=\mathcal H_P\times(\mathcal H_Q/N_Q)\ [62].
+$$
 
 (2) Silo 2 (Two-Face Dissipative–Coherent Spectral Carriers): Simultaneous control of
 

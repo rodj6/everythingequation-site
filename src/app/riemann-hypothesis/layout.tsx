@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { rhMuseum } from "@/config/rh-museum";
+import StoneWall from "@/components/rh-museum/stone-wall";
 import "./museum.css";
+import "./rooms.css";
 
 export const metadata: Metadata = {
   title: { default: rhMuseum.name, template: `%s · ${rhMuseum.name}` },
@@ -12,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RhMuseumLayout({ children }: { children: ReactNode }) {
-  return <div className="rhm page-bleed">{children}</div>;
+  return <div className="rhm page-bleed"><StoneWall />{children}</div>;
 }

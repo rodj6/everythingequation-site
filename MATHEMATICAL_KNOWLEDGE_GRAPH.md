@@ -1,5 +1,11 @@
 # Mathematical knowledge graph
 
+## Observatory example
+
+The checked Signs transcription enters the established edition adapter as `pdf-math-transcription`. Its maintained text, comparison ledger and 23 source pages are documented in [the edition guide](research-audit/two-geometries/EDITION.md). Preserve the page on each anchor. In `scripts/research/records.mjs`, keep the direct argument of Theorem 1.1, both proof parts for Theorem 5.1, the two precise unresolved passages, and the references, tables and figures attached to their own source. A displayed expression can belong to a proof without being a premise for every claim in it. Check proposed proof locators against the actual text. In the Signs work, use the full record and its `proofTarget` for the local identifier, and use the link file for the resolved target and evidence.
+
+Review result boundaries and assumptions in `content/research-editions/annotations.json` against `annotation-sources.json`. Inspect `relationships.json` for the reason, status, evidence URLs, physical pages and digests of each curated connection. Review a changed source before accepting new pins. Run `node --test scripts/research/two-geometries.test.mjs` and the [complete checklist](RESEARCH_VERIFICATION_CHECKLIST.md). The plate, instrument, explanatory model and original Research Findings PDF provide context. Count the new paper once. Keep the [cross-domain comparisons](research-audit/two-geometries/discovery.md) in the proposal workflow.
+
 ## Authority and identity
 
 The chain runs from the immutable publication to its approved web edition, extracted passage, optional editorial description and finally proposed or cited links. Text resides in the public edition or approved archive, never in an unbounded directory scan. A DOI can cover multiple companions. Distinguish a work, a version of that work, one public representation and an individual section. Read provenance, conceptDoi, version DOI, status, licence and any supersession fields together. Citation history is independent of mathematical verification.
@@ -26,6 +32,8 @@ A record stores kind, title, text, source URL, work, version, section, extractio
 
 ## Equation labels
 
+An enumeration marker can precede a mathematical expression on the same line. It belongs to the list. In Theorem 25.33 of Reflective Mathematics the first item states that four divides the rank. Merging the item number into the expression changes the number. See [the item audit](research-audit/shadow-release/enumeration.py) for physical label locations and the four affected display migrations in the reading edition.
+
 Each display has its own local record, anchor and source text. Some PDF panels contain multiple successive equations. In those records `numbers` lists all right-margin labels in reading order and `number` denotes the first. The graph retains the group to preserve its alignment and shared assumptions. A number quoted in prose is not a new display. Inspect the complete block, including any annotations and the PDF, before extracting an individual term.
 
 ## Editing logical records
@@ -45,5 +53,9 @@ The live automatic queue is recreated from the active corpus, including earlier 
 - Record count changes: inspect the coverage report by work and kind. Counts alone cannot prove mathematical fidelity.
 
 ## Evidence paths and qualifications
+
+The optional `readingIndex` in a catalogue or work entry points to a small JSON file for the article's own navigation. In each chapter, `entries` contains the statement, definition or source passage, followed by its `choices`. Each choice carries the existing edge ID and a chapter URL. The `proof` role points to a printed proof. The `argument` role includes a step or an extended argument located by the editors. A `discussion` or `context` can supply an example, assumption or limitation. A `source` link leads to an earlier result or reference. Proof links and editorial roles identify locations and scope. They carry no guarantee of mathematical validity.
+
+When the proof is in another section, that section includes the corresponding `returns` entry. Optional `headings` in a discussion record are reading links in source order. Use the chapter text and the UTF-16 offset to verify the wording. The article and discovery interface both use the same heading URLs. The [route audit](research-audit/shadow-release/reader-routes.py) checks the graph, text and rendered anchors independently.
 
 Use the [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md). Each work summary record lists zero-based relations indexes. The discovery trail files are views of existing IDs with exact fragment paths. The illustrations view links finite examples with actual passages, including same-wording locators in parallel editions. Check the local definitions before identifying two claims. Use kind and scope over historical ID spelling. Two line-wrapped citations retain theorem-shaped IDs as context passages. For a numbered display, pageSource printed-label identifies a checked physical page. Prefer a qualified physical page in proposal evidence over a chapter opening.

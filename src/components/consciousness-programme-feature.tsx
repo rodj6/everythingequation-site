@@ -4,7 +4,7 @@ import { consciousnessPublication as publication } from "@/config/consciousness"
 /** Static homepage introduction; motion remains isolated to the programme entrance. */
 export default function ConsciousnessProgrammeFeature() {
   return (
-    <section aria-labelledby="consciousness-programme-heading" className="relative overflow-hidden rounded-2xl border border-[hsl(var(--accent)/0.32)] bg-[linear-gradient(125deg,hsl(var(--surface)),hsl(var(--violet)/0.10))] px-6 py-9 sm:px-10 sm:py-12">
+    <section data-plate="mind" aria-labelledby="consciousness-programme-heading" className="relative overflow-hidden rounded-2xl border border-[hsl(var(--accent)/0.32)] bg-[linear-gradient(125deg,hsl(var(--surface)),hsl(var(--violet)/0.10))] px-6 py-9 sm:px-10 sm:py-12">
       <div aria-hidden="true" className="glow-cyan pointer-events-none absolute -bottom-32 -left-16 h-72 w-80" />
       <div className="relative">
         <p className="section-label">Consciousness · SPC-2 · Revised edition</p>

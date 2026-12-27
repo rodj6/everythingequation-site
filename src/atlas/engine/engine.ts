@@ -9,10 +9,13 @@
  * pointer.
  */
 import * as THREE from "three";
-import { BACKDROP, LEVEL, LIGHT, OPTICS, QUALITY, STATION_X, type InstrumentPart, type QualitySettings, type QualityTier, type StageId } from "./config";
+import { BACKDROP, LEVEL, LIGHT, OPTICS, QUALITY, STATION_X, type InstrumentPart, type QualitySettings, type QualityTier } from "./config";
+import { IRIS_PATCH, IRIS_STATES, PHOTOS_PATH, REST_SCENE, irisIndex, photoFor, type PhotoChoice, type SceneState } from "../optics/photos";
+import { lengthAt, phaseAt, T_MAX } from "../exhibits/cell";
+import { VIEWS, type Cover, type GlassId, type Projection, type ViewId } from "../optics/views";
 import { createStudioEnvironment, type StudioEnvironment } from "./environment";
 import { createMaterials, type MaterialKit } from "./materials";
-import { createPostChain, type PostChain } from "./post";
+import { createPostChain, LAYER, type Photo, type PostChain } from "./post";
 import { Beam } from "./beam";
 import { createCosmos, type Cosmos } from "./cosmos";
 import { createCarrier, createRail, createTable, PLINTH, RAIL_TOP, type EngravingFonts } from "./parts/bench";
@@ -21,6 +24,8 @@ import { createIris, RING_TRAVEL, type IrisPart } from "./parts/iris";
 import { createLamp, type LampPart } from "./parts/lamp";
 import { createLawOptic, type LawOpticPart } from "./parts/lawOptic";
 import { createProbe, PROBE_X, type ProbePart } from "./parts/probe";
+import { createReadingGlass, type ReadingGlassPart } from "./parts/reading";
+import { createRouter, ROUTE_ORDER, ROUTER_X, type RouterPart } from "./parts/router";
 import { createScreen, type ScreenPart } from "./parts/screen";
 import { ReadoutImage, type ReadoutGroup } from "./readout";
 import { createTableGloss, type TableGloss } from "./reflection";
@@ -33,7 +38,7 @@ const POST_TOP = RAIL_TOP + 0.56;
 const SCREEN_POST_TOP = RAIL_TOP + 0.43;
 
 /** Opening of the iris when the Atlas first appears: partly stopped down, so points are distinct but soft. */
-export const DEFAULT_APERTURE = 0.38;
+const DEFAULT_APERTURE = 0.38;
 
 /** Readout groups shown until the interface supplies the real ones from the Atlas data. */
 const DEFAULT_GROUPS: ReadoutGroup[] = [
@@ -43,7 +48,8 @@ const DEFAULT_GROUPS: ReadoutGroup[] = [
   ),
 ];
 
-export type { InstrumentPart, QualityTier, StageId } from "./config";
+export type { InstrumentPart, QualityTier } from "./config";
+export type { SceneState } from "../optics/photos";
 export type { ReadoutGroup } from "./readout";
 
 export interface PickResult {
@@ -69,7 +75,15 @@ export interface AtlasEngineOptions {
   quality: QualityTier;
   fonts: EngravingFonts;
   reducedMotion?: boolean;
+  /** Use photographs at rest (true) or draw everything live. */
+  photographs?: boolean;
+  /** Smaller photographs, for small screens and slow connections. */
+  smallPhotographs?: boolean;
 }
+
+/** Everything that eases from one setting to another, with its pace (per second). */
+const PACE = { split: 4.5, blank: 3.2, leaves: 3.4, source: 3, law: 3, routes: 2.8, cell: 3, glass: 3.6, turret: 3.2, after: 5, light: 3, ring: 6 } as const;
+type Channel = keyof typeof PACE;
 
 /** World positions of the label anchors above each element. */
 const PART_ANCHORS: Record<InstrumentPart, THREE.Vector3> = {
@@ -83,7 +97,7 @@ const PART_ANCHORS: Record<InstrumentPart, THREE.Vector3> = {
 export class AtlasEngine {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
+  readonly camera = new THREE.PerspectiveCamera(30, 1, 0.2, 120);
   readonly quality: QualitySettings;
   readonly rig: CameraRig;
   /** Called after every drawn frame; the interface uses it to place labels. */
@@ -105,9 +119,24 @@ export class AtlasEngine {
   private gloss: TableGloss | null = null;
   private cosmos: Cosmos | null = null;
   private probePart: ProbePart | null = null;
-  /** The second probe: where the visitor wants it (0 out, 1 in) and where it is. */
-  private splitGoal = 0;
-  private split = 0;
+  private router: RouterPart | null = null;
+  private glasses: Partial<Record<GlassId, ReadingGlassPart>> = {};
+  private restMarks: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | null = null;
+  /** What the interface asked for. */
+  private wanted: SceneState = REST_SCENE;
+  private readonly value: Record<Channel, number> = { split: 0, blank: 0, leaves: 0, source: 0, law: 0, routes: 0, cell: 0, glass: 0, turret: 0, after: 1, light: 1, ring: 0 };
+  private readonly goal: Record<Channel, number> = { ...this.value };
+  /** The exhibit whose glass is up or on its way down. */
+  private glassFor: SceneState["open"] = null;
+  private readonly ringLight = [0.2, 0.2, 0.2];
+  private readonly filmLight = [0, 0, 0];
+  /** Photographs by name; null while loading or when one could not be had. */
+  private readonly photos = new Map<string, Photo | null>();
+  private photoNow: string | null = null;
+  private photoNext: string | null = null;
+  private photoMix = 0;
+  /** How much of the resting picture shows (0 live, 1 photograph). */
+  private rest = 0;
   private readonly pickTargets: Array<{ part: InstrumentPart; object: THREE.Object3D }> = [];
   private readonly raycaster = new THREE.Raycaster();
 
@@ -120,8 +149,6 @@ export class AtlasEngine {
   private probeGroup: string | null = null;
   private traceStrength = 0;
   private traceGoal = 0;
-  private plate = 0;
-  private plateGoal = 0;
   private pulseX: number = STATION_X.screen;
   private pulseGoalX: number = STATION_X.screen;
 
@@ -156,28 +183,39 @@ export class AtlasEngine {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    // Asking the driver for its log makes the page wait; only worth it while developing.
+    this.renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     this.renderer.setClearColor(BACKDROP, 1);
     this.scene.background = new THREE.Color(BACKDROP);
     this.rig = new CameraRig(this.camera, this.reducedMotion);
   }
 
-  /** Build the instrument. Fonts for the engraved marks should be loaded before this runs. */
-  init(): void {
+  /** Build the instrument. Fonts for the engraved marks should be loaded before this runs.
+   *  Works in short steps, giving the page a moment between parts so it stays responsive. */
+  async init(): Promise<void> {
     const { renderer, scene, quality } = this;
+    const pause = () => new Promise<void>((resolve) => setTimeout(resolve));
     // The sky first: the studio environment reflects it.
     this.cosmos = createCosmos({ stars: quality.stars, detail: quality.skyDetail });
     scene.add(this.cosmos.group);
-    this.environment = createStudioEnvironment(renderer, this.cosmos.environmentSky());
-    scene.environment = this.environment.texture;
-    scene.environmentIntensity = 1.3;
-
+    void this.loadPicture(`galaxy${this.options.smallPhotographs ? "-s" : ""}`).then((texture) => {
+      if (!texture) return;
+      this.cosmos?.setGalaxy(texture);
+      this.touch();
+    });
+    await pause();
+    if (this.disposed) return;
     const kit = createMaterials(quality);
     this.kit = kit;
     const fonts = this.options.fonts;
 
+    await pause();
+    if (this.disposed) return;
     scene.add(createTable(kit));
     scene.add(createRail(kit, fonts));
+    await pause();
+    if (this.disposed) return;
     const carriers: Array<[InstrumentPart, THREE.Object3D]> = [
       ["source", createCarrier(kit, fonts, { x: STATION_X.lamp, postTop: POST_TOP, label: "Ω", length: 0.7 })],
       ["law", createCarrier(kit, fonts, { x: STATION_X.law, postTop: POST_TOP, label: "T0" })],
@@ -191,21 +229,47 @@ export class AtlasEngine {
     this.probePart = createProbe(kit, RAIL_TOP + 0.2);
     scene.add(this.probePart.group);
 
-    this.lamp = createLamp(kit, fonts, POST_TOP);
-    this.law = createLawOptic(kit, fonts, POST_TOP);
-    this.iris = createIris(kit, fonts, POST_TOP);
-    this.cell = createCell(kit, fonts, POST_TOP);
+    for (const build of [
+      () => { this.lamp = createLamp(kit, fonts, POST_TOP); },
+      () => { this.law = createLawOptic(kit, fonts, POST_TOP); },
+      () => { this.iris = createIris(kit, fonts, POST_TOP); },
+      () => { this.cell = createCell(kit, fonts, POST_TOP); },
+    ]) {
+      await pause();
+      if (this.disposed) return;
+      build();
+    }
+    await pause();
+    if (this.disposed) return;
     this.readout = new ReadoutImage(quality.readoutSize);
     this.readout.setGroups(DEFAULT_GROUPS);
     this.screen = createScreen(kit, fonts, this.readout.plateMaterial, SCREEN_POST_TOP);
     const elements: Array<[InstrumentPart, THREE.Object3D]> = [
-      ["source", this.lamp.group],
-      ["law", this.law.group],
-      ["aperture", this.iris.group],
-      ["field", this.cell.group],
+      ["source", this.lamp!.group],
+      ["law", this.law!.group],
+      ["aperture", this.iris!.group],
+      ["field", this.cell!.group],
       ["readout", this.screen.group],
     ];
     for (const [, object] of elements) scene.add(object);
+    await pause();
+    if (this.disposed) return;
+    this.router = createRouter(kit, fonts);
+    scene.add(this.router.group);
+    for (const id of ["source", "law", "routes", "compass", "scale"] as const) {
+      const glass = createReadingGlass(kit, id);
+      this.glasses[id] = glass;
+      scene.add(glass.group);
+    }
+    // In the resting picture the plate itself is part of the photograph; its marks are laid on top.
+    this.restMarks = new THREE.Mesh(
+      this.screen.plate.geometry,
+      new THREE.MeshBasicMaterial({ map: this.readout.target.texture, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }),
+    );
+    this.restMarks.material.color.setScalar(1.35);
+    this.restMarks.position.set(STATION_X.screen - 0.004, LEVEL.axis, 0);
+    this.restMarks.layers.set(LAYER.rest);
+    scene.add(this.restMarks);
     this.addPickProxies();
 
     this.beam = new Beam(quality.dustCount);
@@ -219,9 +283,165 @@ export class AtlasEngine {
     }
 
     this.addLights();
+    this.assignLayers();
     this.post = createPostChain(renderer, scene, this.camera, quality);
-    this.rig.setStage("overview", true);
+    this.rig.setView("overview", true);
     this.applyAperture();
+    for (const channel of Object.keys(PACE) as Channel[]) this.applyChannel(channel);
+    // The many shaders of the live drawing are made off to one side; until they are ready a photograph stands in.
+    if (this.options.photographs === false) {
+      await this.reflectStudio();
+      this.liveReady = true;
+    } else void this.prepareLive();
+  }
+
+  private async reflectStudio(): Promise<void> {
+    const environment = await createStudioEnvironment(this.renderer, this.cosmos!.environmentSky());
+    if (this.disposed) return environment.dispose();
+    this.environment = environment;
+    this.scene.environment = environment.texture;
+    this.scene.environmentIntensity = 1.3;
+  }
+
+  private async prepareLive(): Promise<void> {
+    // The photograph first: it would otherwise wait in line behind the shaders.
+    for (let i = 0; i < 80 && this.frameCount === 0 && !this.disposed; i++) await new Promise((resolve) => setTimeout(resolve, 50));
+    try {
+      if (!this.disposed) await this.reflectStudio();
+      if (!this.disposed) await this.post!.prepare();
+    } catch { /* Whatever was not prepared is made when it is first drawn. */ }
+    if (this.disposed) return;
+    this.liveReady = true;
+    this.touch();
+  }
+
+  /** False while only photographs can be shown. */
+  private liveReady = false;
+
+  /** Sort the model into what is solid, clear, light and sky, for the resting picture. */
+  private assignLayers(): void {
+    const kit = this.kit!;
+    const clear = new Set<THREE.Material>([kit.glass, kit.glassBlock, kit.leaf, kit.frosted, this.readout!.plateMaterial]);
+    const mark = (root: THREE.Object3D, layer: number) => root.traverse((object) => object.layers.set(layer));
+    this.scene.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      if (mesh.userData.light) mesh.layers.set(LAYER.light);
+      else if (clear.has(mesh.material as THREE.Material) || (mesh.material as THREE.MeshStandardMaterial).alphaMap) mesh.layers.set(LAYER.clear);
+    });
+    mark(this.beam!.group, LAYER.light);
+    mark(this.trace!.lines, LAYER.light);
+    mark(this.cosmos!.group, LAYER.sky);
+    if (this.gloss) {
+      this.gloss.mesh.layers.set(LAYER.clear);
+      const mirror = (this.gloss.mesh as unknown as { camera?: THREE.Camera }).camera;
+      for (const layer of [LAYER.light, LAYER.clear, LAYER.sky]) mirror?.layers.enable(layer);
+    }
+    for (const layer of [LAYER.light, LAYER.clear, LAYER.sky]) this.camera.layers.enable(layer);
+  }
+
+  // ───────────────────────────── Photographs ─────────────────────────────
+
+  private async loadPicture(name: string): Promise<THREE.Texture | null> {
+    try {
+      const loader = new THREE.ImageBitmapLoader();
+      loader.setOptions({ premultiplyAlpha: "none", colorSpaceConversion: "none", imageOrientation: "flipY" });
+      const bitmap = await loader.loadAsync(`${PHOTOS_PATH}/${name}.webp`);
+      if (this.disposed) return null;
+      const texture = new THREE.Texture(bitmap as unknown as HTMLImageElement);
+      texture.flipY = false;
+      texture.needsUpdate = true;
+      return texture;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Fetch a photograph (once). Until it is here, the live drawing stays. */
+  private fetchPhoto(choice: PhotoChoice, view: ViewId): void {
+    const key = choice.name;
+    if (this.photos.has(key)) return;
+    this.photos.set(key, null);
+    const small = this.options.smallPhotographs ? "-s" : "";
+    // The strip of iris pictures is the tallest thing here; not every graphics chip takes the large one.
+    const strip = this.renderer.capabilities.maxTextureSize < 12000 ? "-s" : small;
+    const finish = (texture: THREE.Texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.generateMipmaps = true;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      // Send it to the graphics card now, not in the middle of the dissolve.
+      this.renderer.initTexture(texture);
+      return texture;
+    };
+    void Promise.all([this.loadPicture(key + small), choice.patch ? this.loadPicture(choice.patch + strip) : null]).then(([texture, patch]) => {
+      if (!texture || this.disposed) return;
+      const rect = IRIS_PATCH[view];
+      this.photos.set(key, {
+        texture: finish(texture),
+        ...(patch && rect ? { patch: { texture: finish(patch), rect: new THREE.Vector4(...rect), states: IRIS_STATES.length } } : {}),
+      });
+      this.touch();
+    });
+  }
+
+  /** Decide how much of the photograph shows this frame, and which one. */
+  private updateRest(delta: number): void {
+    const choice = this.options.photographs === false ? null : photoFor(this.wanted);
+    if (choice) this.fetchPhoto(choice, this.wanted.view);
+    const ready = choice ? this.photos.get(choice.name) ?? null : null;
+    // Without prepared iris states, a photograph fits only the usual opening.
+    const irisFits = !choice?.patch || Boolean(ready?.patch) || Math.abs(this.aperture - 0.38) < 0.012;
+    const still = !this.liveReady || this.rig.atRest && this.settledChannels() && irisFits;
+    const step = (seconds: number) => (this.reducedMotion ? 1 : delta / seconds);
+    const shown = this.rest;
+    if (ready && still) {
+      if (this.rest <= 0) {
+        this.photoNow = choice!.name;
+        this.photoNext = null;
+      } else if (this.photoNow !== choice!.name && this.photoNext !== choice!.name) {
+        // One resting picture turns straight into another.
+        if (this.photoNext && this.photoMix > 0.5) this.photoNow = this.photoNext;
+        this.photoNext = choice!.name;
+        this.photoMix = 0;
+      }
+      if (this.photoNext) {
+        this.photoMix = Math.min(1, this.photoMix + step(0.4));
+        if (this.photoMix >= 1) {
+          this.photoNow = this.photoNext;
+          this.photoNext = null;
+        }
+      }
+      this.rest = Math.min(1, this.rest + step(0.55));
+    } else if (this.rest > 0) {
+      this.rest = Math.max(0, this.rest - step(0.16));
+    }
+    if (this.rest <= 0 || !this.photoNow) return;
+    this.post!.setPhoto(this.photos.get(this.photoNow) ?? null, this.photoNext ? this.photos.get(this.photoNext) ?? null : null, this.photoMix);
+    // While the iris moves, neighbouring photographs of it blend; at rest it settles on one, or the lever would be seen twice.
+    const place = irisIndex(this.aperture);
+    const goal = this.irisMoving ? place : Math.round(place);
+    const gap = goal - this.irisShown;
+    this.irisShown = this.reducedMotion || shown <= 0 || Math.abs(gap) < 0.01 ? goal : this.irisShown + gap * (1 - Math.exp(-14 * delta));
+    this.post!.setPatchState(this.irisShown);
+    const { rect } = this.rig.projection(1, 1);
+    const [px, py] = VIEWS[this.rig.view].photo;
+    this.placement.scale.set((rect.r - rect.l) / (2 * px), (rect.t - rect.b) / (2 * py));
+    this.placement.offset.set((rect.l + px) / (2 * px), (rect.b + py) / (2 * py));
+    this.post!.setPlacement(this.placement);
+  }
+
+  /** Which photograph of the iris is showing, as a place among the prepared openings. */
+  private irisShown = irisIndex(REST_SCENE.aperture);
+
+  private get irisMoving(): boolean {
+    return Math.abs(this.apertureGoal - this.aperture) > 0.0005;
+  }
+
+  private readonly placement = { scale: new THREE.Vector2(1, 1), offset: new THREE.Vector2() };
+
+  /** True while the photograph fully covers the live drawing. */
+  get resting(): boolean {
+    return this.rest >= 1;
   }
 
   private addLights(): void {
@@ -284,19 +504,86 @@ export class AtlasEngine {
 
   // ───────────────────────────── State from the interface ─────────────────────────────
 
-  setStage(stage: StageId, immediate = false): void {
-    this.rig.setStage(stage, immediate);
+  /** Show a scene: where the visitor stands and how every part is set. */
+  setScene(next: SceneState, atOnce = false): void {
+    const before = this.wanted;
+    const immediate = atOnce || !this.liveReady;
+    this.wanted = next;
+    const goal = this.goal;
+    goal.split = next.probe ? 1 : 0;
+    goal.blank = next.blank ? 1 : 0;
+    goal.leaves = next.leaves ? 1 : 0;
+    goal.source = next.open === "source" && next.cartridge ? 1 : 0;
+    goal.law = next.open === "law" ? 1 : 0;
+    goal.routes = next.open === "routes" ? 1 : 0;
+    goal.cell = next.open === "cell" ? 1 : 0;
+    goal.glass = next.open ? 1 : 0;
+    goal.light = next.light;
+    goal.after = { full: 1, effective: 0.42, residue: 0, null: 0 }[next.route];
+    // The turret takes the short way round.
+    const quarter = ROUTE_ORDER.indexOf(next.route);
+    goal.turret += ((quarter - (((goal.turret % 4) + 4) % 4) + 6) % 4) - 2;
+    if (next.open && next.open !== this.glassFor) {
+      // Only one exhibit stands open: put the last one straight away.
+      this.value.glass = 0;
+      this.applyChannel("glass");
+      this.glassFor = next.open;
+    }
+    this.apertureGoal = THREE.MathUtils.clamp(next.aperture, 0, 1);
+    if (next.view !== before.view || immediate) this.rig.setView(next.view, immediate);
+    if (immediate || this.reducedMotion) {
+      this.aperture = this.apertureGoal;
+      this.applyAperture();
+      for (const channel of Object.keys(PACE) as Channel[]) {
+        this.value[channel] = goal[channel];
+        this.applyChannel(channel);
+      }
+    }
     this.touch();
   }
 
-  /** Open or close the iris. 0 = smallest stop, 1 = wide open. */
-  setAperture(fraction: number, immediate = false): void {
-    this.apertureGoal = THREE.MathUtils.clamp(fraction, 0, 1);
-    if (immediate) {
-      this.aperture = this.apertureGoal;
-      this.applyAperture();
-    }
+  /** Swing back to the view's own angle after the visitor has turned the instrument. */
+  recentre(): void {
+    this.rig.releaseOrbit();
     this.touch();
+  }
+
+  private settledChannels(): boolean {
+    return (Object.keys(PACE) as Channel[]).every((channel) => channel === "ring" || channel === "light" || channel === "after" || Math.abs(this.goal[channel] - this.value[channel]) < 0.004);
+  }
+
+  private applyChannel(channel: Channel): void {
+    const amount = this.value[channel];
+    const eased = THREE.MathUtils.smoothstep(amount, 0, 1);
+    switch (channel) {
+      case "split":
+      case "blank": {
+        // For a plate view the probe swings aside, whatever its switch says.
+        const shown = this.value.split * (1 - this.value.blank);
+        this.probePart?.setIn(shown);
+        this.readout?.setSplit(THREE.MathUtils.smoothstep(shown, 0.55, 1));
+        this.readout?.setBlank(this.value.blank);
+        break;
+      }
+      case "leaves": this.screen?.setApart(eased); break;
+      case "source": this.lamp?.setApart(eased); break;
+      case "law": this.law?.setApart(eased); break;
+      case "routes":
+        this.router?.setApart(eased);
+        this.beam?.setRouteX(STATION_X.iris + THREE.MathUtils.lerp(ROUTER_X.turret[0], ROUTER_X.turret[1], eased));
+        break;
+      case "cell":
+        this.cell?.setApart(eased);
+        break;
+      case "glass": {
+        const up: GlassId[] = this.glassFor === "cell" ? ["compass", "scale"] : this.glassFor ? [this.glassFor] : [];
+        for (const id of Object.keys(this.glasses) as GlassId[]) this.glasses[id]?.setUp(up.includes(id) ? eased : 0);
+        break;
+      }
+      case "turret": this.router?.setTurn(amount); break;
+      case "after": this.beam?.setAfter(amount); break;
+      default: break;
+    }
   }
 
   getAperture(): number {
@@ -341,32 +628,6 @@ export class AtlasEngine {
     this.touch();
   }
 
-  /** Swing the second probe into the light, or out of it. */
-  setSecondProbe(on: boolean, immediate = false): void {
-    this.splitGoal = on ? 1 : 0;
-    if (immediate) {
-      this.split = this.splitGoal;
-      this.applySplit();
-    }
-    this.touch();
-  }
-
-  /**
-   * The plate views: the camera faces the readout plate, its marks clear, and
-   * the page draws a diagram over it (see getPlateFrame). The second probe
-   * stands aside meanwhile.
-   */
-  setPlateView(on: boolean, immediate = false): void {
-    this.plateGoal = on ? 1 : 0;
-    this.rig.setPlateView(on, immediate);
-    if (immediate) {
-      this.plate = this.plateGoal;
-      this.readout?.setBlank(this.plate);
-      this.applySplit();
-    }
-    this.touch();
-  }
-
   /**
    * Where the glass of the plate lies in the picture, in CSS pixels: its centre
    * and the two half-axes (to the right and upward on the plate). The page uses
@@ -382,15 +643,8 @@ export class AtlasEngine {
       ax: right.x - centre.x, ay: right.y - centre.y,
       bx: up.x - centre.x, by: up.y - centre.y,
       visible: centre.visible,
-      amount: this.plate,
+      amount: this.value.blank,
     };
-  }
-
-  private applySplit(): void {
-    // In a plate view the probe swings aside, whatever its switch says.
-    const shown = this.split * (1 - this.plate);
-    this.probePart?.setIn(shown);
-    this.readout?.setSplit(THREE.MathUtils.smoothstep(shown, 0.55, 1));
   }
 
   setReducedMotion(value: boolean): void {
@@ -399,10 +653,25 @@ export class AtlasEngine {
     this.touch();
   }
 
-  /** Fraction of the view hidden by panels (right side, bottom), so the subject is re-centred. */
-  setInset(right: number, bottom: number): void {
-    this.rig.setInset(right, bottom);
+  /** Parts of the window hidden by controls, so the subject is centred in what is left. */
+  setCover(cover: Cover): void {
+    this.rig.setCover(cover);
     this.touch();
+  }
+
+  /** The eye and the rectangle in view, for drawings laid over the glass. */
+  getProjection(): Projection {
+    return this.rig.projection(this.width, this.height);
+  }
+
+  /** How far the leaves stand apart just now (0..1), for the drawings on them. */
+  getLeaves(): number {
+    return THREE.MathUtils.smoothstep(this.value.leaves, 0, 1);
+  }
+
+  /** How far the reading glass has risen (0..1). */
+  getGlass(): number {
+    return this.value.glass;
   }
 
   // ───────────────────────────── Pointer ─────────────────────────────
@@ -506,7 +775,8 @@ export class AtlasEngine {
   turnRing(deltaAngle: number): void {
     // Seen from the readout side the ring turns the other way.
     const facing = this.camera.position.x > STATION_X.iris ? -1 : 1;
-    this.setAperture(this.apertureGoal + (deltaAngle * facing) / RING_TRAVEL);
+    this.apertureGoal = THREE.MathUtils.clamp(this.apertureGoal + (deltaAngle * facing) / RING_TRAVEL, 0, 1);
+    this.touch();
   }
 
   orbitBy(deltaYaw: number, deltaPitch: number): void {
@@ -516,11 +786,6 @@ export class AtlasEngine {
 
   zoomBy(factor: number): void {
     this.rig.zoomBy(factor);
-    this.touch();
-  }
-
-  setPointer(x: number, y: number): void {
-    this.rig.setPointer(x, y);
     this.touch();
   }
 
@@ -602,11 +867,9 @@ export class AtlasEngine {
     this.post?.setSize(this.width, this.height, ratio);
     // The table reflection is soft, so half resolution is enough.
     this.gloss?.setSize(this.width * ratio * 0.5, this.height * ratio * 0.5);
-    this.camera.aspect = this.width / this.height;
-    this.camera.updateProjectionMatrix();
-    this.rig.setAspect(this.camera.aspect);
+    this.rig.setWindow(this.width, this.height);
     // Dust motes are sized in pixels; keep them the same physical size at any resolution.
-    this.beam?.setPointScale((this.height * ratio) / (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2)));
+    this.beam?.setPointScale((this.height * ratio) / 0.5);
     // Stars are sized in device pixels, scaled so they look the same on a phone and a large monitor.
     this.cosmos?.setPixelScale(Math.max(1, (this.height * ratio) / 900));
     this.touch();
@@ -621,6 +884,12 @@ export class AtlasEngine {
   /** Draw one frame at an explicit time (seconds). Used by the loop and by baking. */
   renderFrame(time: number): void {
     if (this.disposed || !this.post) return;
+    if (!this.liveReady) {
+      const choice = photoFor(this.wanted);
+      if (choice) this.fetchPhoto(choice, this.wanted.view);
+      if (!choice || !this.photos.get(choice.name)) return this.touch();
+      if (this.photoNow !== choice.name && this.photoNext !== choice.name) [this.photoNow, this.photoNext, this.rest] = [choice.name, null, 1];
+    }
     const delta = Math.min(Math.max(time - this.lastTime, 0), 0.1);
     this.lastTime = time;
     const ease = (rate: number) => (this.reducedMotion ? 1 : 1 - Math.exp(-rate * delta));
@@ -631,17 +900,13 @@ export class AtlasEngine {
       this.applyAperture();
     }
 
-    if (Math.abs(this.splitGoal - this.split) > 0.0005) {
-      this.split += (this.splitGoal - this.split) * ease(4.5);
-      if (Math.abs(this.splitGoal - this.split) <= 0.0005) this.split = this.splitGoal;
-      // The marks begin to separate once the prism reaches the light.
-      this.applySplit();
-    }
-    if (Math.abs(this.plateGoal - this.plate) > 0.0005) {
-      this.plate += (this.plateGoal - this.plate) * ease(3.2);
-      if (Math.abs(this.plateGoal - this.plate) <= 0.002) this.plate = this.plateGoal;
-      this.readout?.setBlank(this.plate);
-      this.applySplit();
+    for (const channel of Object.keys(PACE) as Channel[]) {
+      const from = this.value[channel];
+      const to = this.goal[channel];
+      if (from === to) continue;
+      const next = from + (to - from) * ease(PACE[channel]);
+      this.value[channel] = Math.abs(to - next) < 0.003 ? to : next;
+      this.applyChannel(channel);
     }
     // Trace: bundle fades in, pulse travels to its station.
     this.traceStrength += (this.traceGoal - this.traceStrength) * ease(5);
@@ -653,12 +918,38 @@ export class AtlasEngine {
     const glowGoal = this.highlightPart === "field" ? 1 : 0;
     this.fieldGlow += (glowGoal - this.fieldGlow) * ease(4);
     this.beam?.setFieldHighlight(this.fieldGlow);
+    // The mode rings: all three can be seen, the chosen one stands as bright as what is left of it.
+    const shownCell = this.wanted.cell;
+    const near = Math.max(this.value.cell, THREE.MathUtils.smoothstep(this.fieldGlow, 0.15, 1));
+    this.cell?.rings.forEach((ring, i) => {
+      const goal = shownCell ? (shownCell.mode === i ? 0.45 + 1.5 * shownCell.length : 0.16) : 0.3;
+      this.ringLight[i] += (goal - this.ringLight[i]) * ease(PACE.ring);
+      ring.material.color.setRGB(...LIGHT.coherent).multiplyScalar(this.ringLight[i] * near);
+      ring.visible = near > 0.01;
+    });
+    // While the field is only being looked at, its three modes run from time 0 to 3 and begin again.
+    const cycle = (time / 16) % 1;
+    const run = this.reducedMotion ? 1 / T_MAX : cycle ** 1.4;
+    const breath = shownCell || this.reducedMotion ? 1 : THREE.MathUtils.smoothstep(cycle, 0, 0.05) * (1 - THREE.MathUtils.smoothstep(cycle, 0.94, 1));
+    this.cell?.films.forEach((film, i) => {
+      const { uPhase, uLength, uDirected, uLight } = film.material.uniforms;
+      uPhase.value = shownCell ? shownCell.phases?.[i] ?? 0 : phaseAt(i, run * T_MAX, "standard");
+      uLength.value = shownCell ? shownCell.lengths[i] : lengthAt(i, run * T_MAX);
+      uDirected.value = shownCell && !shownCell.phases ? 0 : 1;
+      const goal = shownCell ? (shownCell.mode === i ? 1 : 0.32) : 0.85;
+      this.filmLight[i] += (goal - this.filmLight[i]) * ease(PACE.ring);
+      uLight.value = this.filmLight[i] * near * breath;
+      film.visible = uLight.value > 0.004;
+    });
+    this.cell?.setFacing(near);
+    this.beam?.setFieldLevel(1 - near);
 
-    this.rig.update(delta, time);
+    this.rig.update(delta);
     this.beam?.update(this.reducedMotion ? 0 : time);
     this.cosmos?.setTime(this.reducedMotion ? 0 : time);
     this.readout?.update(this.renderer);
-    this.post.render(time);
+    this.updateRest(delta);
+    this.post.render(time, THREE.MathUtils.smoothstep(this.rest, 0, 1), this.value.light);
     this.frameCount++;
     this.onFrame?.();
   }
@@ -667,9 +958,9 @@ export class AtlasEngine {
   private isAnimating(): boolean {
     return (
       !this.rig.isSettled ||
-      Math.abs(this.apertureGoal - this.aperture) > 0.0005 ||
-      Math.abs(this.splitGoal - this.split) > 0.0005 ||
-      Math.abs(this.plateGoal - this.plate) > 0.0005 ||
+      this.irisMoving || (this.rest > 0 && this.irisShown !== Math.round(irisIndex(this.aperture))) ||
+      (Object.keys(PACE) as Channel[]).some((channel) => this.goal[channel] !== this.value[channel]) ||
+      (this.rest > 0 && this.rest < 1) || this.photoNext !== null ||
       Math.abs(this.traceGoal - this.traceStrength) > 0.01 ||
       Math.abs(this.pulseGoalX - this.pulseX) > 0.01
     );
@@ -732,6 +1023,10 @@ export class AtlasEngine {
     this.stop();
     this.disposed = true;
     this.onFrame = null;
+    for (const photo of this.photos.values()) {
+      photo?.texture.dispose();
+      photo?.patch?.texture.dispose();
+    }
     this.post?.dispose();
     this.beam?.dispose();
     this.trace?.dispose();

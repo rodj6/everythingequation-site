@@ -99,9 +99,9 @@ $$
 
 Set∩ D_{Q} :=D(L) ∩ℋ_{Q}, L_{Q} :=QL|_{DQ} :D_{Q} →ℋ_{Q}, C_{Q} :=PL|_{DQ} :D_{Q} →ℋ_{P} , and N_{full} :=
 
-```text
-_{t≥0}ker(PT(t)).
-```
+$$
+\bigcap_{t\ge0}\ker(PT(t)).
+$$
 
 (U0) Unconditional abstract quotient: N_{full} is closed and T(t)-invariant, satisfies
 
@@ -117,11 +117,11 @@ and ℋ/N_{full} carries a terminal quotient C_{0}-semigroup T̂(t)[Ψ] = [T(t)�
 
 (U2) Full domain compatibility (ℋ_{P} ⊆D(L)∩D(L^{∗})): Both LP ∈ℬ(ℋ) and C_{Q}= (QL^{∗}P)^{∗}∈
 
-ℬ(ℋ_{Q}, ℋ_{P} ) are bounded, L_{Q} on D_{Q} generates a C_{0}-semigroup T_{Q}(t) on ℋ_{Q}, N_{full} = {0} ⊕∩_{t≥0}ker(C_{Q}T_{Q}(t)), and Theorem 3.1(c) extends verbatim with generator domain
+ℬ(ℋ_{Q}, ℋ_{P} ) are bounded, L_{Q} on D_{Q} generates a C_{0}-semigroup T_{Q}(t) on ℋ_{Q}, N_{full} = $\{0\}\oplus\bigcap_{t\ge0}\ker(\overline{C_Q}T_Q(t))$, and Theorem 3.1(c) extends verbatim with generator domain
 
-```text
-ℋ_{P}× q(D_{Q}).
-```
+$$
+\mathcal H_P\times q(\bar D_Q).
+$$
 
 (U3) Resolvent Schur-complement invariance (including all finite-rank readouts dim ℋ_{P} < ∞):
 
@@ -156,9 +156,9 @@ T_{0}(t)Ψ_{0}= T(t)Ψ_{0} −_{0} T(t −s) L PT_{0}(s)Ψ_{0} ds.
 
 If PT(s)Ψ_{0} ≡ 0, the first identity gives T(t)Ψ_{0} = T_{0}(t)Ψ_{0}, hence PT_{0}(t)Ψ_{0} ≡ 0; conversely, if PT_{0}(s)Ψ_{0} ≡ 0, the second identity gives T_{0}(t)Ψ_{0} = T(t)Ψ_{0}, hence PT(t)Ψ_{0} ≡ 0. Thus
 
-```text
-N_{full}(L) = N_{full}(L_{0}).
-```
+$$
+N_{\mathrm{full}}(L)=N_{\mathrm{full}}(L_0).
+$$
 
 (U2) Since L^{∗} is closed and ℋ_{P} ⊆D(L^{∗}), L^{∗}P ∈ℬ(ℋ), so C_{Q} =(QL^{∗}P)^{∗} ∈ℬ(ℋ_{Q}, ℋ_{P} ). Subtracting the bounded operator (^{ 0}_{0}^{C}_{0}^{Q}) from L_{0} leaves (^{ 0}_{0L}^{0}_{Q}) generating a C_{0}-semigroup preserving ℋ_{Q}, so L_{Q} generates a C_{0}-semigroup T_{Q}(t) on ℋ_{Q}. Direct verification on ℋ_{P} ⊕ D_{Q} shows T_{0}(t)(x_{0}, z_{0}) = (x_{0}+∫^{ t}_{0}C_{Q}T_{Q}(s)z_{0} ds, T_{Q}(t)z_{0}). Differentiating PT_{0}(t)(0, z_{0}) = ∫^{ t}_{0}C_{Q}T_{Q}(s)z_{0} ds ≡0 yields N_{full}(L) = N_{full}(L_{0}) = {0} ⊕∩_{t≥0}ker(C_{Q}T_{Q}(t)).
 
@@ -190,9 +190,9 @@ with Le_{k} = −k^{2}e_{k} (unitarily equivalent to ∂_{x}^{2}/π^{2} on L^{2}
 
 (14.38→159.58→1274.13 for N =10, 50, 200). Yet by Theorem 3.3(U3), L_{Q} remains self-adjoint on D_{Q}, and verify_01 confirms ‖R(λ, L_{Q})−S_{Q}(λ)‖_{2} ≤ 1.36×10^{−15} and ‖C_{Q}R(λ, L_{Q}) −R_{PP} (λ)^{−1}R_{PQ}(λ)‖_{2}≤1.13 × 10^{−14} across N ∈{10, 50, 200}, with N_{full}=
 
-```text
-{0} ⊕N_{Q}^{res}= {0}.
-```
+$$
+\{0\}\oplus N_Q^{\mathrm{res}}=\{0\}.
+$$
 
 In sharp contrast to finite-rank readouts, an infinite-rank readout can annihilate D(L)∩ℋ_{Q} completely:
 
@@ -224,9 +224,9 @@ In high- or infinite-dimensional systems, exact minimal completion E_{dyn} = ℋ
 
 Theorem 3.6 (Exact Galerkin Truncation Identity and Lyapunov Gap Bound). Let L ∈ℬ(ℋ) and Ψ_{0}∈ℋ, and let e_{r}(t) := P_{r}e^{tL}Ψ_{0} −e^{tL}̂^{r}P_{r}Ψ_{0} be the state error of the Galerkin completion
 
-```text
-L̂_{r}= P_{r}LP_{r}.
-```
+$$
+\hat L_r=P_rLP_r.
+$$
 
 (a) Exact variation-of-constants error identity: For all t ≥0,
 

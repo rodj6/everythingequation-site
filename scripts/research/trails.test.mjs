@@ -57,6 +57,23 @@ test('interactive example attaches in both directions outside publication counts
  guide.sources=[]
  assert.throws(build,/Missing research/)
 })
+test('research exhibits belong to an indexed paper and leave original saved views intact',()=>{
+ const record={id:'example:lemma:1',url:'/research/example/section-1#lemma-1',paper:'example',section:'section-1',page:2}
+ const works=new Map([['example',{id:'example',pdfUrl:'/example.pdf',sections:[{id:'section-1'}],status:'current'}]])
+ const research={paper:'example',title:'Paper title',href:'/arithmetic/paper',exhibits:[{label:'Exhibit',href:'/arithmetic/paper#one'}]}
+ const guide={slug:'demo',name:'Demo',question:'Question',scope:'Illustration',research,
+   sources:[{href:record.url,page:2,record:record.id}]}
+ const read=()=>illustrations([guide],{'03_test':{state:{scene:0}}},works,new Map([[record.id,record]]))
+ assert.deepEqual(read()[0].examples,['/arithmetic/observatory/demo?plate=03'])
+ assert.deepEqual(read()[0].research,research)
+ research.paper='other'
+ assert.throws(read,/Review instrument research/)
+ research.paper='example'
+ research.exhibits.push({...research.exhibits[0]})
+ assert.throws(read,/Review research exhibits/)
+ research.exhibits[1].href='https://example.com/paper#two'
+ assert.throws(read,/Review research exhibits/)
+})
 test('relation parts contain only relevant links including all joint inputs',()=>{
  const rows=['a','b','q','none'].map(id=>({id}))
  const joint={sources:['a','b'],target:'q'}
@@ -66,6 +83,18 @@ test('relation parts contain only relevant links including all joint inputs',()=
 
 import {extract} from './records.mjs'
 import {screen} from './screen.mjs'
+test('the structural screen checks old and new methods in both directions without promoting a lead',()=>{
+ const row=(id,text,kind='theorem')=>({id,paper:id,kind,publicationStatus:'current',status:'extracted',text})
+ const records=[row('A','Full-rank binary chart identification'),row('B','On a sign orbit the matrix is strictly positive definite if the largest weight exceeds the sum of the others.'),
+    row('C','Two laws for a schedule'),row('D','A story set in two charts with different signs.')]
+ const works=new Map(records.map(t=>[t.id,{workId:t.id}]))
+ const pairs=screen(records,works)
+ assert.deepEqual(pairs.map(t=>[t.method.id,t.context.id]),[['A','B'],['B','C']])
+ assert.ok(pairs.every(p=>!p.status&&!p.score))
+ assert.deepEqual(screen(records.toReversed(),works),pairs)
+ records[1].publicationStatus='historical'
+ assert.deepEqual(screen(records,works),[])
+})
 
 test('a wrapped external citation keeps its locator without masquerading as a local result',()=>{
  const p={id:'sample',status:'current',sections:[{id:'a',url:'/a',title:'References',text:'See [27, §3,\nTheorem 2.13] for this ingredient.'}]}

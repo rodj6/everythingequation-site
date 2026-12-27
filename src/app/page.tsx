@@ -23,7 +23,22 @@ import ConsciousnessProgrammeFeature from "@/components/consciousness-programme-
 import { atlasStats } from "@/data/reality-atlas";
 import { threads } from "@/data/threads";
 import { ThreadCard } from "@/components/threads";
+import Drift from "@/components/drift";
+import TurningPlate from "@/components/turning-plate";
 import "./home.css";
+
+/**
+ * THE PICTURE AT THE TOP OF THE HOMEPAGE. To change it, put the new picture in
+ * public/ and edit these lines. A picture with a transparent background sits
+ * in the live sky (galaxy and stars); set `sky` to false for one that already
+ * has its own background. (The picture used before was
+ * /atlas-stills/v3/hero-wide.webp, with overview-38-tall.webp on phones.)
+ */
+const heroPicture = {
+  wide: "/shadow/v1/instrument.webp",
+  phone: "/shadow/v1/instrument-phone.webp",
+  sky: true,
+};
 
 export const dynamic = "force-static";
 
@@ -47,10 +62,12 @@ export default async function HomePage() {
     <div className="page-bleed home">
       {/* ================= HERO ================= */}
       <section className="home-hero" aria-labelledby="home-title">
-        <picture className="home-hero-picture">
-          <source media="(max-width: 56.24em)" srcSet="/atlas-stills/v3/overview-38-tall.webp" />
+        <Drift />
+        {heroPicture.sky ? <div className="home-hero-sky" aria-hidden="true"><i /></div> : null}
+        <picture className="home-hero-picture" data-sky={heroPicture.sky || undefined}>
+          <source media="(max-width: 56.24em)" srcSet={heroPicture.phone} />
           <img
-            src="/atlas-stills/v3/hero-wide.webp"
+            src={heroPicture.wide}
             alt="A brass and black instrument on a dark plinth in space: a lamp, a lens, an iris, a glass cell holding rings of light, and a round glass plate marked with points of light. A spiral galaxy lies beyond the plate."
             fetchPriority="high"
             decoding="async"
@@ -80,19 +97,30 @@ export default async function HomePage() {
         <section className="home-statement" aria-label="What Shadow Theory is">
           <div className="home-statement-text">
             {statement.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <p className="home-question"><span>{site.centralQuestion}</span></p>
+            {/* One thread, three lamps: each lamp that comes on finds another shadow of the same thing. */}
+            <div className="home-lamps" aria-hidden="true">
+              <div className="home-lamps-view">
+                {["rest", "one", "two", "three"].map((lamp) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={lamp} className={`is-${lamp}`} src={`/shadow/v2/base-lamps-${lamp}.webp`} alt="" width={960} height={960} loading="lazy" decoding="async" />
+                ))}
+              </div>
+            </div>
+            <p className="home-question"><span data-shadow={site.centralQuestion}>{site.centralQuestion}</span></p>
           </div>
           <nav className="home-start" aria-label="Where to start">
+            <TurningPlate first="arithmetic" className="home-start-plate" />
             <p className="section-label">Where to start</p>
             <ul>
-              <li><Link href="/arithmetic"><strong>The Arithmetic Behind the Shadows</strong><span>Explore all six papers, from the 117-page synthesis in Paper VI to the full 3,480-page monograph in Paper V.</span></Link></li>
-              <li><Link href="/arithmetic/observatory"><strong>Arithmetic Observatory</strong><span>Follow one integer through ten instruments. Which measurements reveal how it was built?</span></Link></li>
-              <li><Link href={rhPublication.route}><strong>Riemann Hypothesis in Lean</strong><span>The referee reconstruction in a chaptered reader.</span></Link></li>
-              <li><Link href="/quantum-measurement"><strong>Quantum Measurement &amp; Born Rule</strong><span>Events, statistics and physical records.</span></Link></li>
-              <li><Link href="/consciousness/ai-alignment"><strong>AI Alignment &amp; Consciousness</strong><span>Cooperation grounded in understanding.</span></Link></li>
-              <li><Link href="/monograph"><strong>Read the TOE monograph</strong><span>The complete Version {site.monograph.version} web edition.</span></Link></li>
-              <li><Link href="/framework"><strong>Explore the framework</strong><span>The full model in plain language.</span></Link></li>
-              <li><Link href="/papers"><strong>Read the papers</strong><span>Every publication, with DOI and status.</span></Link></li>
+              <li><Link href="/arithmetic" data-world="arithmetic"><strong>The Arithmetic Behind the Shadows</strong><span>Explore all six papers, from the 117-page synthesis in Paper VI to the full 3,480-page monograph in Paper V.</span></Link></li>
+              <li><Link href="/arithmetic/observatory" data-world="observatory"><strong>Arithmetic Observatory</strong><span>Follow one integer through ten instruments. Which measurements reveal how it was built?</span></Link></li>
+              <li><Link href="/reflective" data-world="reflective"><strong>Reflective Mathematics</strong><span>What does an observation determine? A complete monograph, two papers and four experiments.</span></Link></li>
+              <li><Link href={rhPublication.route} data-world="museum"><strong>Riemann Hypothesis in Lean</strong><span>The referee reconstruction in a chaptered reader.</span></Link></li>
+              <li><Link href="/quantum-measurement" data-world="quantum"><strong>Quantum Measurement &amp; Born Rule</strong><span>Events, statistics and physical records.</span></Link></li>
+              <li><Link href="/consciousness/ai-alignment" data-world="consciousness"><strong>AI Alignment &amp; Consciousness</strong><span>Cooperation grounded in understanding.</span></Link></li>
+              <li><Link href="/monograph" data-world="monograph"><strong>Read the TOE monograph</strong><span>The complete Version {site.monograph.version} web edition.</span></Link></li>
+              <li><Link href="/framework" data-world="framework"><strong>Explore Shadow Theory</strong><span>The framework, its papers and two experiments on what observation reveals.</span></Link></li>
+              <li><Link href="/papers" data-world="papers"><strong>Read the papers</strong><span>Every publication, with DOI and status.</span></Link></li>
             </ul>
           </nav>
         </section>
@@ -101,10 +129,10 @@ export default async function HomePage() {
         <nav className="home-doors" aria-labelledby="home-doors-heading">
           <p className="section-label" id="home-doors-heading">Four ways in</p>
           <ul>
-            <li><Link href="/atlas"><em>See it</em><strong>The Reality Atlas</strong><span>The whole theory as one instrument you can operate, from source to readout.</span></Link></li>
-            <li><Link href="/framework"><em>Understand it</em><strong>The framework</strong><span>The model in plain language, from the ground to the physical world.</span></Link></li>
-            <li><Link href="/source-readout"><em>Check it</em><strong>Source–Readout Theory</strong><span>The mathematics: theorems, proofs and worked models.</span></Link></li>
-            <li><Link href="/papers"><em>Cite it</em><strong>The papers</strong><span>Every publication, with its DOI and its status.</span></Link></li>
+            <li><Link href="/atlas" className="door"><i className="door-view" aria-hidden="true" style={{ backgroundImage: "url(/shadow/v2/lib-520-iris.webp)" }} /><em>See it</em><strong>The Reality Atlas</strong><span>The whole theory as one instrument you can operate, from source to readout.</span></Link></li>
+            <li><Link href="/framework" className="door"><i className="door-view" aria-hidden="true" style={{ backgroundImage: "url(/shadow/v2/lib-520-whole.webp)" }} /><em>Understand it</em><strong>The framework</strong><span>The model in plain language, from the ground to the physical world.</span></Link></li>
+            <li><Link href="/source-readout" className="door"><i className="door-view" aria-hidden="true" style={{ backgroundImage: "url(/shadow/v2/lib-520-tesseract.webp)" }} /><em>Check it</em><strong>Source–Readout Theory</strong><span>The mathematics: theorems, proofs and worked models.</span></Link></li>
+            <li><Link href="/papers" className="door"><i className="door-view" aria-hidden="true" style={{ backgroundImage: "url(/shadow/v2/lib-520-sheaf.webp)" }} /><em>Cite it</em><strong>The papers</strong><span>Every publication, with its DOI and its status.</span></Link></li>
           </ul>
         </nav>
 
@@ -122,6 +150,8 @@ export default async function HomePage() {
 
         {/* ================= THE ATLAS ================= */}
         <section className="home-atlas" aria-labelledby="home-atlas-heading">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="home-atlas-picture" src="/shadow/v1/iris.webp" alt="" width={1600} height={1230} loading="lazy" decoding="async" />
           <div>
             <p className="section-label">Interactive model</p>
             <h2 id="home-atlas-heading">Explore the mathematical realization architecture</h2>
@@ -172,9 +202,10 @@ export default async function HomePage() {
         <ResearchShelf domain="" />
         <NewReadingEditionFeatures />
       <RiemannHypothesisFeature />
-      <section aria-labelledby="source-readout-heading" className="card-surface relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
+      <section data-plate="tesseract" aria-labelledby="source-readout-heading" className="card-surface relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
         <p className="section-label">Source–Readout Theory · Complete technical articles</p>
         <h2 id="source-readout-heading" className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-4xl">What a shadow preserves. What a reader can reveal.</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-mute"><Link href="/research/sounding-the-source" className="font-medium text-glow hover:underline">Sounding the Source</Link> asks how far an observer inside a system can see. Change one assumption and a certain forecast opens into a whole interval. <Link href="/framework#internal-observation" className="text-glow hover:underline">Try the fifth observation →</Link></p>
         <p className="mt-5 max-w-3xl leading-relaxed text-mute">An exact observable description can leave genuine source distinctions unresolved. The mathematical foundation establishes when those distinctions matter and what a sufficient completion must retain. The constructive programme builds quantum generators and physical readers, proves resource bounds, and certifies target access.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <Link href="/source-readout#foundations" className="rounded-xl border border-edge p-5 transition hover:border-[hsl(var(--accent)/0.5)]"><span className="section-label">Seven foundational papers</span><h3 className="mt-2 text-lg font-semibold text-fg">Obstruction, completion and projected dynamics</h3><p className="mt-2 text-sm leading-relaxed text-mute">Follow the complete arguments from source–readout non-equivalence to the RS2 physical witness.</p><span className="mt-3 inline-block text-sm font-medium text-glow">Read the foundation →</span></Link>
@@ -199,7 +230,7 @@ export default async function HomePage() {
         <p className="home-band" id="home-library"><span>Monograph and foundation</span></p>
       {/* ================= THE MONOGRAPH ================= */}
       <section aria-labelledby="monograph-heading">
-        <div className="card-surface relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
+        <div data-plate="book" className="card-surface relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
           <div
             aria-hidden="true"
             className="glow-violet pointer-events-none absolute -top-24 right-[-10%] h-56 w-1/2"
@@ -281,7 +312,7 @@ export default async function HomePage() {
             Original compact form
           </p>
           <div
-            className="relative mt-2 text-lg"
+            className="plaque relative mt-2 text-lg"
             dangerouslySetInnerHTML={tex(
               String.raw`L \;=\; \Omega\,\Delta\,\partial[\,L\,]`
             )}
@@ -296,7 +327,7 @@ export default async function HomePage() {
             Typed Shadow Theory form
           </p>
           <div
-            className="relative mt-2 text-lg"
+            className="plaque relative mt-2 text-lg"
             dangerouslySetInnerHTML={tex(
               String.raw`L \;=\; \Omega_{T1}\,\Delta\,\partial[\,L\,]`
             )}

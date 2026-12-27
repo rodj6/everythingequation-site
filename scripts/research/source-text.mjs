@@ -12,17 +12,18 @@ export function frontMatter(raw){
 function anchor(id,page){
   return id && /^[\w.:/-]+$/.test(id) ? '\x01'+id+'|'+(page || '')+'\x02' : '';
 }
-function finish(raw,fragments=[]){
+function finish(raw,fragments=[],citations=[]){
   const anchors=[];
   let cut=0;
   const clean=raw.replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   const text=clean.replace(/\x01([^|\x02]+)\|(\d*)\x02/g,(token,id,page,pos)=>{
-    if(id.startsWith('!'))fragments[+id.slice(2)][id[1]==='+'?'offset':'end']=pos-cut;
+    if(id.startsWith('?'))citations[+id.slice(1)].offset=pos-cut;
+    else if(id.startsWith('!'))fragments[+id.slice(2)][id[1]==='+'?'offset':'end']=pos-cut;
     else anchors.push({id,offset:pos-cut,...(page ? {page:+page} : {})});
     cut+=token.length;
     return '';
   });
-  if(!fragments.length)return {text,anchors};
+  if(!fragments.length)return {text,anchors,...(citations.length?{citations}:{})};
   const blocks=fragments.map(({kind,offset,end,proves})=>{
     const raw=text.slice(offset,end),body=raw.trim();
     const local=anchors.filter(a=>a.offset>=offset&&a.offset<end);
@@ -79,8 +80,22 @@ function collapseKatex(html){
   }
   return out+html.slice(start);
 }
-export function chapterHtml(raw,{formal=false}={}){
+// Read the grid from the same HTML that people use. Tabs in the searchable
+// text cannot express a merged cell, distinguish a row header from a value,
+// or recover a leading/trailing blank. Keep grouped bodies and loop depth.
+export function tableGrids(html){
+  return Array.from(html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi), ([markup])=>{
+    const groups=[]
+    const {text}=chapterHtml(markup,{groups})
+    if(!text||!groups.length)throw Error('Empty chapter table')
+    return {text:text.trim(),groups}
+  })
+}
+
+export function chapterHtml(raw,{formal=false,locateLinks=false,groups}={}){
   const fragments=[];
+  const citations=[];
+  let cells=[],rows=[];
   // Some older PDF transcripts contain control bytes in place of glyphs.
   // Make them visible, never reinterpret them as mathematical operators.
   raw=raw.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]|&#(?:x0?[12]|[12]);/gi,
@@ -94,7 +109,7 @@ export function chapterHtml(raw,{formal=false}={}){
     if(['script','style','template','svg','button','summary','noscript'].includes(tag)) return '';
     const attr=Object.fromEntries((node.attrs||[]).map(a=>[a.name,a.value]));
     const classes=(attr.class || '').split(' ');
-    if(classes.some(c=>['sr-formula-scroll','rh-printed-source','rh-formula-original','sr-only','rh-copy'].includes(c)))return '';
+    if(classes.some(c=>['sr-formula-scroll','sr-checked-body','sr-vector-archive','rh-printed-source','rh-formula-original','sr-only','rh-copy'].includes(c)))return '';
     const location=anchor(attr.id,attr['data-source-page']);
     if(tag==='img')return attr.alt ? ' '+attr.alt.trim()+' ' : '';
     if(tag==='rh-m')return '$'+text(node)+'$';
@@ -110,8 +125,36 @@ export function chapterHtml(raw,{formal=false}={}){
       return checked ? '\n$$\n'+text(pre)+'\n$$\n' : '\n'+text(pre)+'\n';
     }
     const body=(node.childNodes||[]).map(visit).join('');
+    if(groups){
+      if(tag==='th'||tag==='td'){
+        const cell={text:finish(body).text};
+        if(tag==='th'){
+          if(!['row','col','rowgroup','colgroup'].includes(attr.scope))throw Error('Missing table header scope');
+          cell.scope=attr.scope;
+        }
+        if(attr.colspan)cell.colSpan=+attr.colspan;
+        if(attr.rowspan)cell.rowSpan=+attr.rowspan;
+        cells.push(cell);
+      }else if(tag==='tr'){
+        const depth=attr['data-loop-depth'];
+        rows.push({cells,...(depth===undefined?{}:{depth:+depth})});
+        cells=[];
+      }else if(tag==='tbody'||tag==='thead'){
+        groups.push({tag,rows});
+        rows=[];
+      }
+    }
+    // Retain the actual target, even when the printed link is just a number
+    // or several works use the same theorem number. Count UTF-16 units in
+    // the same text as the public section, after whitespace normalization.
+    if(locateLinks&&tag==='a'&&/^\/research\/[\w-]+\/[\w-]+(?:#[\w.-]+)?$/.test(attr.href||'')){
+      const n=citations.push({url:attr.href})-1;
+      return location+'\x01?'+n+'|\x02'+body;
+    }
     if(/^h[1-6]$/.test(tag))return '\n\n'+location+'#'.repeat(+tag[1])+' '+body.trim()+'\n\n';
     if(tag==='td'||tag==='th')return location+body+'\t';
+    if(tag==='tr'&&/^[012]$/.test(attr['data-loop-depth']))
+      return '\n'+location+'  '.repeat(+attr['data-loop-depth'])+'- '+body.trim()+'\n';
     if(blocks.has(tag)){
       if(formal){
         let kind;
@@ -130,6 +173,6 @@ export function chapterHtml(raw,{formal=false}={}){
     }
     return location+body;
   }
-  return finish(visit(fragment),fragments);
+  return finish(visit(fragment),fragments,citations);
 }
 

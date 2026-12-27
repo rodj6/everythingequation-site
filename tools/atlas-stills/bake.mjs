@@ -18,6 +18,8 @@
  *   ATLAS_BAKE_SOFTWARE=1  draw with the processor (use on machines without a graphics chip; slow)
  *   ATLAS_TOOL_MODULES     folder holding puppeteer-core and esbuild, if not installed in this project
  *
+ * The Atlas itself now uses tools/atlas-photo; what this makes is the homepage picture.
+ *
  * If you change the look, bake into a new version folder and update
  * STILLS_PATH in src/atlas/model.ts, because the old pictures are cached by
  * browsers for a year.

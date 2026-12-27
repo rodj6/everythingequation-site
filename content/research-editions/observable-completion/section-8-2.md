@@ -16,9 +16,9 @@ M_{u,0}:=√p_{u}(1 −p) V_{u}, M_{u,ab}:=√(p_{u}p)/(d)|e_{a}⟩⟨e_{b}| V_{
 
 and exact Heisenberg adjoint Φ^{(}_{u}^{p)†}(E) = p_{u} 𝒟_{p}(V_{u}^{∗}EV_{u}), satisfying ∑_{u}Φ_{u}^{(p)†}(I_{d})+∑_{j}Φ_{m}^{(η}_{j}^{)†}(I_{d}) =
 
-```text
-I_{d}.
-```
+$$
+I_d.
+$$
 
 <!-- Source PDF page 56 -->
 
@@ -52,9 +52,9 @@ x_{u,j}(σ) := tr(σP_{u,j}) = ⟨e_{j}|V_{u}σV_{u}^{∗}|e_{j}⟩, µ_{n}(σ) 
 
 By Lemma 8.4(a), tr(σÊ_{u,j}) = s_{n}x_{u,j}(σ) +(1−sn)/(d), so detection tr(σÊ_{u,j}) < 0 is equivalent to
 
-```text
-(1 −η)(1 −p)^{n}(1 −d x_{u,j}(σ)) > 1. (8.12)
-```
+$$
+(1-\eta)(1-p)^n(1-d\,x_{u,j}(\sigma))>1.\tag{8.12}
+$$
 
 <!-- Source PDF page 57 -->
 
@@ -66,18 +66,17 @@ length-1 readout word m_{j} for every control noise strength p ∈[0, 1] (includ
 
 (b) Sub-threshold survival: If λ_{min}(σ)≥−(η)/(d(1−η)), then σ survives all words of ℐ_{p,η} for every
 
-```text
-p ∈[0, 1].
-```
+$$
+p\in[0,1].
+$$
 
 (c) Interior threshold, finite attainment, analytic cutoff, and equality behavior: Suppose µ_{0}(σ) ≥
 
 −(η)/(d(1−η)) and λ_{min}(σ) < −(η)/(d(1−η)). For each control length n ≥1, define
 
-```text
-_{p(σ; η):=} {1 −[(1 −η)(1 −d µ_{n}(σ))]^{−1/n}, if(1 −η)((1 −d µ_{n}(σ)))> 1,_{(8.13)}
-^{n} 0, if(1 −η) 1 −d µ_{n}(σ) ≤1,
-```
+$$
+p_n(\sigma;\eta):=\begin{cases}1-\big[(1-\eta)(1-d\,\mu_n(\sigma))\big]^{-1/n},&\text{if }(1-\eta)(1-d\,\mu_n(\sigma))>1,\\0,&\text{if }(1-\eta)(1-d\,\mu_n(\sigma))\le1,\end{cases}\tag{8.13}
+$$
 
 and set p_{∗}(σ; η) := sup_{n≥1} p_{n}(σ; η). Then:
 
@@ -87,19 +86,19 @@ and set p_{∗}(σ; η) := sup_{n≥1} p_{n}(σ; η). Then:
 N_{cut}(p_{0}) := (log (1 −η)(1 + d|λ_{min}(σ)|))/(log((1)/(1−p_{0})))( ). (8.14)
 ```
 
-(ii) Consequently, the supremum is always attained as a finite maximum p_{∗}(σ; η) = p_{n}∗(σ; η)>0 by some legal word (u^{∗}, j^{∗}) with 1≤|u^{∗}|≤⌊N_{cut}(p_{0})⌋ and (1 −η)(1 −
+(ii) Consequently, the supremum is always attained as a finite maximum p_{∗}(σ; η) = p_{n}∗(σ; η)>0 by some legal word (u^{∗}, j^{∗}) with 1≤|u^{∗}|≤⌊N_{cut}(p_{0})⌋ and
 
-```text
-d x_{u}∗_{,j}∗(σ)) > 1.
-```
+$$
+(1-\eta)(1-d\,x_{u^*,j^*}(\sigma))>1.
+$$
 
 (iii) σ is detected by ℐ_{p,η} if and only if 0 ≤p < p_{∗}(σ; η); at exact equality p = p_{∗}(σ; η) and for all p>p_{∗}(σ; η), σ survives all words of ℐ_{p,η} (with exact equality tr(σÊ_{u}∗_{,j}∗)=0 at p = p_{∗}(σ; η)).
 
 Proof. (a) At n = 0, s_{0} = 1−η is independent of p, so (8.12) holds for all p ∈ [0, 1] iff
 
-```text
-⟨e_{j}|σ|e_{j}⟩< −(η)/(d(1−η)).
-```
+$$
+\langle e_j|\sigma|e_j\rangle<-\frac{\eta}{d(1-\eta)}.
+$$
 
 (b) For every n ≥ 0 and p ∈ [0, 1], s_{n} ≤ 1−η and x_{u,j}(σ) ≥ λ_{min}(σ) ≥−(η)/(d(1−η)), so
 
@@ -129,9 +128,9 @@ Theorem 8.6 (Exact All-Word Control-Noise Thresholds for Half-SWAP). Let σ_{EW}
 
 or length-1 control prefix detects σ_{EW}), and the exact minimum over all length-2 control prefixes is
 
-```text
-µ_{2}(σ_{EW}) = −_{2 }^{1}sin^{2}(2θ), (8.15)
-```
+$$
+\mu_2(\sigma_{\mathrm{EW}})=-\frac12\sin^2(2\theta),\tag{8.15}
+$$
 
 attained by A_{Z} e m_{01} (for 𝒰_{1}, 𝒰_{2}, 𝒰_{4}, 5-control, and 10-control) and B_{Z} e m_{10} (for 𝒰_{2}, 𝒰_{3}, 𝒰_{4}, 5-control, and 10-control).
 
@@ -169,9 +168,9 @@ Proof. (a) At n = 0, ⟨ab|σ_{EW}|ab⟩ = (1)/(2)δ_{ab} ∈{0,(1)/(2)}, so µ_
 
 At n = 2, observe the exact commutation identity [𝔽, X⊗X] = 0, whence V_{e} σ_{EW} V_{e}^{∗} = σ_{EW}. Consequently, any length-2 prefix starting with u_{1} = e^{±1} reduces to a length-1 prefix: ⟨e_{j}|V_{u2}V_{u1}σ_{EW}V_{u}^{∗}_{1}V_{u}^{∗}_{2}|e_{j}⟩= ⟨e_{j}|V_{u2}σ_{EW}V_{u}^{∗}_{2}|e_{j}⟩≥0. Similarly, two local controls keep the state separable (x≥0), and u_{1}, u_{2}∈{e, e^{−1}} reduce to n≤1. Thus negative expectations at n= 2 can arise only when u_{1} is local and u_{2}∈{e, e^{−1}}. For u=A_{Z}e and j=01, restricting to the invariant odd-parity subspace span{|01⟩, |10⟩} (where X⊗X→→σ_{x}, Z⊗I→→σ_{z}, σ_{EW}→→ (1)/(2)σ_{x}) gives
 
-```text
-V_{A}^{∗}_{Z}V_{e}^{∗}|01⟩ = e^{+iθ} cos θ|01⟩−ie^{−iθ} sin θ|10⟩,
-```
+$$
+V_{A_Z}^*V_e^*|01\rangle=e^{+i\theta}\cos\theta|01\rangle-i e^{-i\theta}\sin\theta|10\rangle,
+$$
 
 whence x_{AZe,m01}(σ_{EW}) = ℜ(e^{−iθ}cos θ · (−ie^{−iθ}sin θ))= −cos θ sin θ sin(2θ) = −(1)/(2)sin^{2}(2θ) (and symmetrically for B_{Z}em_{10}). Exhaustive symbolic evaluation of all 64 triples (u_{1}, u_{2}, j) with u_{1} local and u_{2}∈{e, e^{−1}} confirms that every expectation lies in
 

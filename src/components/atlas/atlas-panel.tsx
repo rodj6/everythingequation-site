@@ -11,6 +11,8 @@ import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import AtlasPictureNote from "@/components/atlas/atlas-picture-note";
 import { StatusChip, StatusMark } from "@/components/atlas/atlas-status";
 import { stageLeadEntry, type PanelTab } from "@/atlas/model";
+import { LABS, labMeta, labsOfStage, type LabId, type LabMeta } from "@/atlas/labs";
+import { opening, stageCopy } from "@/data/atlas/stage-copy";
 import { atlasIdeas, type AtlasViewId } from "@/data/atlas/views";
 import {
   atlasNodeMap,
@@ -182,6 +184,7 @@ export function StageView({
   probe,
   onProbe,
   onView,
+  onLab,
   headingRef,
 }: {
   stage: AtlasStage;
@@ -195,6 +198,7 @@ export function StageView({
   probe: boolean;
   onProbe: (on: boolean) => void;
   onView: (view: AtlasViewId) => void;
+  onLab: (id: LabId) => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
   const meta = stageMeta[stage];
@@ -202,15 +206,18 @@ export function StageView({
   const leadId = stageLeadEntry[stage];
   const lead = leadId ? atlasNodeMap.get(leadId) : null;
   const position = stageOrder.indexOf(stage);
+  const copy = stage === "overview" ? null : stageCopy[stage];
 
   return (
     <div className="atlas-view">
       <p className="section-label">{stage === "overview" ? "The Reality Atlas" : `Stage ${position} of ${stageOrder.length - 1}`}</p>
       <h2 ref={headingRef} tabIndex={-1} className="atlas-view-title">{meta.title}</h2>
-      <p className="atlas-view-lead">{meta.blurb}</p>
+      <p className="atlas-view-lead">{copy ? copy.question : opening.lead}</p>
+      {copy ? <p className="atlas-view-text">{copy.text}</p> : null}
 
       {stage === "overview" ? (
         <>
+          <LabCard lab={labMeta("turn")} onLab={onLab} question={opening.question} lead />
           <p className="atlas-view-text">
             Read the bench from left to right as an order of dependence. Ω is the source structure. The law fixes what
             is lawful in it, the aperture routes it, and the canonical field carries it. The plate is Tier 1:
@@ -218,10 +225,15 @@ export function StageView({
             the next, and the galaxy lies beyond the plate because the world is on the readout side.
           </p>
           <div className="atlas-actions">
-            <button type="button" className="atlas-button is-primary" onClick={() => onStartTour("essentials")}>Take the ten-stop tour</button>
+            <button type="button" className="atlas-button" onClick={() => onStartTour("essentials")}>Take the ten-stop tour</button>
             <button type="button" className="atlas-button" onClick={onChooseTrace}>Trace an observable</button>
             <button type="button" className="atlas-button" onClick={onSearch}>Search the Atlas</button>
           </div>
+
+          <section className="atlas-labs" aria-labelledby="atlas-labs-heading">
+            <h3 id="atlas-labs-heading">Work something by hand</h3>
+            {LABS.filter((item) => item.id !== "turn").map((item) => <LabCard key={item.id} lab={item} onLab={onLab} />)}
+          </section>
 
           <section className="atlas-ideas" aria-labelledby="atlas-ideas-heading">
             <h3 id="atlas-ideas-heading">Start from an idea</h3>
@@ -265,6 +277,14 @@ export function StageView({
           </ol>
           <ReadoutExample probe={probe} onProbe={onProbe} onOpen={onOpen} />
         </>
+      ) : null}
+      {stage !== "overview" ? labsOfStage(stage).map((item) => <LabCard key={item.id} lab={item} onLab={onLab} />) : null}
+      {copy?.aside ? (
+        <aside className="atlas-context atlas-aside">
+          <p className="atlas-context-label">{copy.aside.title}</p>
+          <p>{copy.aside.text}</p>
+          <p><button type="button" className="atlas-link" onClick={() => onOpen(copy.aside!.entry)}>{copy.aside.action}</button></p>
+        </aside>
       ) : null}
       {stage === "readout" ? (
         <>
@@ -431,6 +451,7 @@ export function EntryView({
   shared,
   context,
   plate,
+  onLab,
   headingRef,
 }: {
   node: AtlasNode;
@@ -444,6 +465,7 @@ export function EntryView({
   context?: ReactNode;
   /** Set when this entry has something to show on the readout plate. */
   plate?: { label: string; shown: boolean; onShow: () => void };
+  onLab: (id: LabId) => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
   const tabsId = useId();
@@ -454,6 +476,7 @@ export function EntryView({
   const isResearch = researchEntryIds.has(node.id);
   const hasContract = Boolean(node.mathematicalType);
   const added = formatDate(node.added);
+  const lab = LABS.find((item) => item.entries.includes(node.id));
 
   const onTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = TABS.findIndex((item) => item.id === tab);
@@ -527,6 +550,13 @@ export function EntryView({
               <p className="atlas-aside-label">Gate</p>
               <p>{node.gate}</p>
             </aside>
+          ) : null}
+          {lab ? (
+            <section className="atlas-labs">
+              <h3>Try it on the instrument</h3>
+              {lab.id === "turn" ? <p className="atlas-view-text">That was the chain of ideas. Now try a small instrument where we can check every possibility.</p> : null}
+              <LabCard lab={lab} onLab={onLab} />
+            </section>
           ) : null}
           {node.recovery.length ? (
             <section className="atlas-facts">
@@ -618,10 +648,12 @@ export function EntryView({
 // ───────────────────────────── Trace chooser ─────────────────────────────
 
 export function TraceChooser({
+  onLab,
   onStart,
   onHover,
   headingRef,
 }: {
+  onLab: (id: LabId) => void;
   onStart: (id: string) => void;
   onHover: (route: ObservableRoute | null) => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
@@ -629,9 +661,13 @@ export function TraceChooser({
   return (
     <div className="atlas-view">
       <p className="section-label">Trace</p>
-      <h2 ref={headingRef} tabIndex={-1} className="atlas-view-title">Follow one observable back toward the source</h2>
-      <p className="atlas-view-lead">
-        Each trace lists the entries a readout depends on, in order. Step toward the source or back toward the screen.
+      <h2 ref={headingRef} tabIndex={-1} className="atlas-view-title">Two ways to look back from a reading</h2>
+      <h3 className="lab-subhead">Test a mark</h3>
+      <p className="atlas-view-text">Choose a reading. Light up every run that could have left it.</p>
+      <LabCard lab={labMeta("turn")} onLab={onLab} />
+      <h3 className="lab-subhead">Follow dependencies</h3>
+      <p className="atlas-view-text">
+        Choose an observable. Visit the ideas it depends on, then follow them back to the readout.
       </p>
       <p className="atlas-view-text">
         A trace follows dependence inside the Atlas. It does not reconstruct a unique source: in general a readout does not determine one.
@@ -655,6 +691,27 @@ export function TraceChooser({
         ))}
       </ul>
     </div>
+  );
+}
+
+/** An exhibit offered on a page: its question, what happens in it, and the way in. */
+export function LabCard({ lab, onLab, question, lead }: { lab: LabMeta; onLab: (id: LabId) => void; question?: string; lead?: boolean }) {
+  return (
+    <a
+      href={lab.id === "turn" ? "#worked-mark" : `/atlas?lab=${lab.id}&v=1`}
+      className={lead ? "lab-card is-lead" : "lab-card"}
+      data-open-lab={lab.id}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        onLab(lab.id);
+      }}
+    >
+      <span className="atlas-lead-eyebrow">{lab.place}</span>
+      <strong>{question ?? lab.title}</strong>
+      <span className="atlas-lead-summary">{lab.line}</span>
+      <span className="lab-card-action">{lab.action}<span aria-hidden="true"> →</span></span>
+    </a>
   );
 }
 

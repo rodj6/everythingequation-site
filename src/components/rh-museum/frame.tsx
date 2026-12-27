@@ -17,10 +17,18 @@ export function MuseumMark({ className = "rhm-way-mark" }: { className?: string 
   );
 }
 
+/** The carving on a room's wall. It is lit by src/components/rh-museum/wall.ts; here it only holds the place. Decoration. */
+export function Relief({ name, long = false }: { name: string; long?: boolean }) {
+  return <div className={long ? "rhm-relief is-long" : "rhm-relief"} data-relief={name} style={{ backgroundImage: `url("/shadow/v1/museum/${name}.webp")` }} aria-hidden="true" />;
+}
+
 /** The strip at the top of every museum page: where you are, and the way to every room. */
 export function Wayfinding({ current }: { current?: string }) {
+  const here = exhibits.findIndex((exhibit) => exhibit.slug === current);
   return (
     <nav className="rhm-way" aria-label="Museum">
+      {/* The building seen end on: one light for each room, lit as far as this one. */}
+      <div className="rhm-enfilade" aria-hidden="true">{exhibits.map((exhibit, index) => <i key={exhibit.slug} className={index < here ? "is-passed" : index === here ? "is-here" : undefined} />)}</div>
       <div className="rhm-wrap rhm-way-inner">
         <Link href={museumRoute} className="rhm-way-home" aria-current={current ? undefined : "page"}>
           <MuseumMark />
@@ -66,6 +74,7 @@ export function ExhibitHeader({ slug, children, numeric = false, status }: { slu
   const exhibit = exhibitBySlug(slug);
   return (
     <header className="rhm-wrap rhm-exhibit-head">
+      <Relief name={slug} />
       <p className="rhm-label">{exhibit.wing ? "Gallery" : "Room"} {exhibit.room} · {exhibit.question}</p>
       <h1>{exhibit.title}</h1>
       {children}

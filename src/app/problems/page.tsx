@@ -20,7 +20,7 @@ export default async function ProblemsPage() {
 
   return (
     <div className="space-y-16">
-      <header className="max-w-3xl">
+      <header className="landing-hero max-w-3xl">
         <p className="section-label">Research programme</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Research status &amp; open problems</h1>
         <p className="mt-4 text-lg leading-relaxed text-mute">

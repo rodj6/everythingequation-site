@@ -6,11 +6,9 @@ We return to the rational chart P/k of Section 14. The projection result below b
 
 For 1≤r≤s= trdeg_{k}P write
 
-```text
-_{∧}r
-W^{r}=K⊗_{P}Ω^{r}_{P/k}⊂Ω^{r}_{K/k}, 𝒟^{r}=im(Ω^{r}_{A/k}→Ω^{r}_{K/k}), θ_{u}= dlogu_{j}.
-j=1
-```
+$$
+W^r=K\otimes_P\Omega_{P/k}^r\subset\Omega_{K/k}^r,\qquad\mathcal D^r=\operatorname{im}(\Omega_{A/k}^r\to\Omega_{K/k}^r),\qquad\theta_u=\bigwedge_{j=1}^r d\log u_j.
+$$
 
 The inclusion uses separability. For u∈ (K^{×})^{r} set P_{u}=∏_{j}|a_{j}b_{j}| at the indices, using reduced representatives u_{j}=a_{j}/b_{j}. On field forms take the seminorm
 

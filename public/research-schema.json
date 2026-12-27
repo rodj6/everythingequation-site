@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "EverythingEquation research exchange v1",
-  "description": "Each line of a named JSONL file is one record. Full downloads and targeted parts share the same IDs. Edges use ordered source IDs and a single target. A group of sources is a joint premise. All offsets count UTF-16 code units within the extracted section.",
+  "description": "Each line of a named JSONL file is one object. Full downloads and targeted parts share IDs. Edges use ordered source IDs and a single target. Interpret a group of sources according to its type and status. Reading order, containment and citations alone make no logical claim. All offsets count UTF-16 code units within the extracted section.",
   "anyOf": [
     {
       "$ref": "#/$defs/work"
@@ -17,9 +17,38 @@
     },
     {
       "$ref": "#/$defs/structure"
+    },
+    {
+      "$ref": "#/$defs/migration"
     }
   ],
   "$defs": {
+    "migrationLocator": {
+      "description": "A path on this site or the exact numbered PDF page already attached to the retained archival record.",
+      "type": "string",
+      "pattern": "^(?:/(?!/)[^\\s\\\\]+|https://zenodo\\.org/records/[1-9][0-9]*/files/[A-Za-z0-9._%~-]+\\.[pP][dD][fF]#page=[1-9][0-9]*)$"
+    },
+    "migration": {
+      "description": "Legacy record locator. The id equals previous and resolves directly to current in the same work.",
+      "type": "object",
+      "required": ["id", "previous", "current", "url", "originalUrl", "reason"],
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "previous": {"type":"string","minLength":1},
+        "current": {"type":"string","minLength":1},
+        "url": {"$ref":"#/$defs/migrationLocator"},
+        "originalUrl": {"$ref":"#/$defs/migrationLocator"},
+        "reason": {"type":"string","minLength":1}
+      }
+    },
+    "citation": {
+      "type": "object",
+      "required": ["offset", "url"],
+      "properties": {
+        "offset": {"type":"integer","minimum":0},
+        "url": {"type":"string","minLength":1}
+      }
+    },
     "work": {
       "type": "object",
       "required": [
@@ -88,6 +117,7 @@
         "url"
       ],
       "properties": {
+        "citations": {"type":"array","items":{"$ref":"#/$defs/citation"}},
         "paper": {
           "type": "string",
           "minLength": 1
@@ -126,6 +156,19 @@
         "review"
       ],
       "properties": {
+        "sectionRecord": {"type":"string","minLength":1},
+        "pageSource": {"type":"string","minLength":1},
+        "readingLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["record","locators"],
+            "properties": {
+              "record": {"type":"string","minLength":1},
+              "locators": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/citation"}}
+            }
+          }
+        },
         "id": {
           "type": "string",
           "minLength": 1

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shadeStyle } from "@/components/face";
 import { newReadingEditions } from "@/config/new-reading-editions";
 
 export default function NewReadingEditionFeatures() {
@@ -9,7 +10,7 @@ export default function NewReadingEditionFeatures() {
       </div>
       <div className="pi-cards">
         {newReadingEditions.map(edition => (
-          <article key={edition.id} className="pi-card">
+          <article key={edition.id} data-shade="work" style={shadeStyle(edition.route)} className="pi-card">
             <p className="section-label">
               {edition.id === "haar-critical" ? "Random matrix theory" : "Gravity and holography"}
             </p>

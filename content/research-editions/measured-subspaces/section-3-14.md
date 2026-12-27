@@ -168,9 +168,9 @@ Lemma 3.50 (Two changes of test). (i) A pair test on at most 2^{p} records with 
 
 length u is a signed sum of consistency tests on as many records, with key length τ+1 and payload length
 
-```text
+$$
 u+2(p+1).
-```
+$$
 
 (ii) To put n≤2^{p} words of u bits into stable sorted order by a specified digit of the word, one may sum over
 
@@ -195,9 +195,9 @@ Apply Lemma 3.50(ii) to the group sorts and block sorts, padding their tests to 
 
 Lemma 3.52 (The consistency replacement). Take
 
-```text
-_{W3=2}M+4z−t−2k
-```
+$$
+W_3=2^{M+4z-t-2k}
+$$
 
 consistency lists at each site, each with 2^{2k} records of combined key and payload length at most k. Their product times a face identity has a replacement of length λ. The charge and the number of bits per face per site are O(vZ^{3}), and the size per site is O(vZ^{3}(b+1)^{2}), with no advice. Only the cycle tables of Lemma 3.48 are used.
 

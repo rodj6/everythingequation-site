@@ -19,6 +19,13 @@ export type Guide = {
   notation: string
   scope: string
   sources: GuideSource[]
+  /** Later publications and their own exhibits retain separate identities from saved plates. */
+  research?: {
+    paper: string
+    title: string
+    href: string
+    exhibits: {label: string; href: string}[]
+  }
   lab?: { label: string; href: string }
   guidePage: number
 }
@@ -303,10 +310,81 @@ export const guides: Guide[] = [
     formula: String.raw`\Delta=(\log 3)^2+(\log 5)^2-(\log p)^2`,
     notation: "Here p is 7 or 11. For each pair, take the larger fraction of overlapping grid points under the two global sign choices. Its negative logarithm is the distance. The three lengths are log 3, log 5 and log p.",
     scope: "Read lengths from the bars. The screen projection can shorten the edges at 210. At 330 the links only show which points form a pair. The obstruction concerns this particular distance, derived in Research Findings.",
+    research: {
+      paper: "two-geometries",
+      title: "Two Geometries of Arithmetic Sign Classes",
+      href: "/arithmetic/two-geometries",
+      exhibits: [
+        {label: "One reflection", href: "/arithmetic/two-geometries#one-reflection"},
+        {label: "Two geometries at 2310", href: "/arithmetic/two-geometries#two-geometries"},
+        {label: "When a Euclidean picture fails", href: "/arithmetic/two-geometries#euclidean-test"},
+        {label: "The hidden prime", href: "/arithmetic/two-geometries#hidden-prime"},
+      ],
+    },
     sources: [
       findings(5),
       findings(4),
+      findings(2),
       localType,
+      {
+        label: "Two Geometries · §1.3 · Origin in Signs",
+        href: "/research/two-geometries/section-1#sub-1.3",
+        page: 3,
+      },
+      {
+        label: "Two Geometries · Proposition 2.3 · Sign orbit",
+        href: "/research/two-geometries/section-2#proposition-2.3",
+        record: "two-geometries:proposition:2.3",
+        page: 4,
+      },
+      {
+        label: "Two Geometries · Proposition 3.1 · Four points",
+        href: "/research/two-geometries/section-3#proposition-3.1",
+        record: "two-geometries:proposition:3.1",
+        page: 5,
+      },
+      {
+        label: "Two Geometries · (4.1) · Midpoint test",
+        href: "/research/two-geometries/section-4#eq-4.1",
+        record: "two-geometries:equation:eq-4.1",
+        page: 6,
+      },
+      {
+        label: "Two Geometries · Theorem 5.1 · Inertia",
+        href: "/research/two-geometries/section-5#theorem-5.1",
+        record: "two-geometries:theorem:5.1",
+        page: 8,
+      },
+      {
+        label: "Two Geometries · Theorem 7.1 · Full quotient",
+        href: "/research/two-geometries/section-7#theorem-7.1",
+        record: "two-geometries:theorem:7.1",
+        page: 14,
+      },
+      {
+        label: "Two Geometries · (8.1) · Eight classes",
+        href: "/research/two-geometries/section-8#eq-8.1",
+        record: "two-geometries:equation:eq-8.1",
+        page: 18,
+      },
+      {
+        label: "Two Geometries · Proposition 8.1 · Positive powers",
+        href: "/research/two-geometries/section-8#proposition-8.1",
+        record: "two-geometries:proposition:8.1",
+        page: 19,
+      },
+      {
+        label: "Two Geometries · Proposition 9.1 · Visible prime powers",
+        href: "/research/two-geometries/section-9#proposition-9.1",
+        record: "two-geometries:proposition:9.1",
+        page: 20,
+      },
+      {
+        label: "Two Geometries · Proposition 9.2 · Hidden prime",
+        href: "/research/two-geometries/section-9#proposition-9.2",
+        record: "two-geometries:proposition:9.2",
+        page: 20,
+      },
     ],
     guidePage: 20,
   },

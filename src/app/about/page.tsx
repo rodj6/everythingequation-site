@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/config/site";
+import FilamentLamp from "@/components/filament-lamp";
 
 export const dynamic = "force-static";
 
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-14">
-      <header>
+    <div className="about-page mx-auto max-w-3xl space-y-14">
+      <header className="landing-hero">
         <p className="section-label">About</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
           About this project
@@ -173,6 +174,7 @@ export default function AboutPage() {
           Read how the framework works →
         </Link>
       </nav>
+      <FilamentLamp />
     </div>
   );
 }

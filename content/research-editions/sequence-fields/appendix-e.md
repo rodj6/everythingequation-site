@@ -176,9 +176,9 @@ Second, no such nonzero D can kill every selection from lists of positive rate. 
 
 We now make the counting uniform in the probes. By Theorem 13.3, it suffices for each rational 0<q<a to exclude finite lists of positive integer sequences of total cost below q determining dz. Elements of A can be replaced by their absolute numerators, since the remaining factor is a k-unit. For a fixed list Y , determination of each coordinate z_{j}=s/t means inconsistency of the differentiated system with DY =0 and
 
-```text
-tDs−sDt≠0.
-```
+$$
+tDs-sDt\ne0.
+$$
 
 Compactness gives a finite inconsistent test. The test has a finite description by addition and multiplication relations between slots of A, identifications of slots, marked small constants, the probe zeros, and the indicated numerator and denominator. Use all these relations for the arguments of the slots at an index. In the associated homogeneous equations for the velocities, the coefficients are just those given by differentiating the listed relations.
 

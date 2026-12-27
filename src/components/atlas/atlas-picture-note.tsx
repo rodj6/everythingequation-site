@@ -9,6 +9,30 @@ export default function AtlasPictureNote({ headingLevel = 3 }: { headingLevel?: 
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className="atlas-note">
+      <Heading>One instrument, two directions</Heading>
+      <p>
+        Read the bench from left to right to see what each part needs. Start at the glass to ask what a reading can tell
+        us about the source.
+      </p>
+      <p>
+        The lamp, lenses and plate make an idea visible. The distance between them shows an order of explanation. Time,
+        matter and the people asking the questions belong on the readout side. That is why the galaxy lies beyond the
+        glass.
+      </p>
+      <p>
+        The lights on the whole plate stand for parts of the theory. Open a worked example to see exactly what each mark
+        counts.
+      </p>
+      <Heading>The whole</Heading>
+      <p>
+        Jeremy Rodgers begins with unconditioned ground. Even giving it a shape would already draw a distinction. “The
+        unsplit” names the whole before we distinguish what supports a world from the forms in which it appears.
+      </p>
+      <p>
+        Source and readout are two aspects of that whole. Within the world, new distinctions can enter further
+        interactions. A mark becomes a record. A reader can remember it, compare it with another and choose what to look
+        for next.
+      </p>
       <Heading>What you are looking at</Heading>
       <p>
         A diagram of Shadow Theory, built as an instrument. The theory says the physical world is a realized readout of a
@@ -48,6 +72,14 @@ export default function AtlasPictureNote({ headingLevel = 3 }: { headingLevel?: 
           naming a single source (<Link href="/atlas?focus=foundation-non-equivalence">non-equivalence</Link>).
         </li>
       </ul>
+      <Heading>How to read the drawings on the glass</Heading>
+      <dl className="atlas-note-parts atlas-note-key">
+        <div><dt>Requires</dt><dd>A fine rail with an open chevron. What stands on the left is needed for what stands on the right.</dd></div>
+        <div><dt>Built by this rule</dt><dd>A double stroke with a hollow head. A stated operation makes one from the other.</dd></div>
+        <div><dt>Recorded here</dt><dd>A solid line that ends in a raised dot on the sensor that took the reading.</dd></div>
+        <div><dt>Fits the record</dt><dd>A dotted path without an arrowhead. Every possibility that fits is drawn with equal weight.</dd></div>
+        <div><dt>Same run</dt><dd>A rigid tie across two slots, with one serial. Two separate runs have two serials and no tie.</dd></div>
+      </dl>
       <Heading>Three views</Heading>
       <p>
         <strong>Instrument</strong> is the whole bench. The other two look at the readout plate and draw on its glass.{" "}

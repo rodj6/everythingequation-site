@@ -354,9 +354,9 @@ Theorem 13.12 (Descent criterion). Let 𝔥 satisfy (13.5) with fixed field C. F
 
 1. F=KE for some subfield E⊂F finite over C.
 
-```text
-2. P∈C.
-```
+$$
+\text{2. }\ P\in C.
+$$
 
 3. Every D∈𝔥 satisfies D(B) ⊂B under its unique extension to F .
 

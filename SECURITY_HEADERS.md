@@ -1,6 +1,6 @@
 # Browser policy and static-build integration
 
-Updated 15 December 2026. This describes the build in the repository.
+Updated 19 December 2026. This describes the build in the repository.
 Hosted responses need a separate preview check.
 
 ## Why this approach preserves the existing site
@@ -37,7 +37,8 @@ PDFs can still be opened directly; embedding them in a frame is not enabled.
   output layout, parses it with parse5 using source offsets, and hashes the exact
   script text. Without adapter output, it reads `.next/server/app` and
   `.next/server/pages` and appends exact-route policies to
-  `.next/routes-manifest.json` after the global policy.
+  `.next/routes-manifest.json` after the global policy. Immutable reader
+  chapters use their own prerender response metadata as described below.
 - Vercel's `onBuildComplete` adapter runs inside `next build`, before npm runs
   `postbuild`. With this adapter enabled, Next.js 16.4.2 uses a hashed
   `.next/server/route-cache` layout. The adapter has already copied the served
@@ -64,6 +65,12 @@ PDFs can still be opened directly; embedding them in a frame is not enabled.
   Only error documents share their hashes because requesting a generated
   error path such as `/500` can return the 404 template. No error policy
   is installed as an adapter-wide default.
+- `/arithmetic/absolute-shtuka` is a Route Handler that streams one verified,
+  self-contained HTML file. It sets its own policy: `default-src 'none'`, its
+  own scripts by exact hash, no network access, and embedded (`data:`) fonts and
+  pictures only. The path is listed exactly in `scripts/security-headers.mjs`;
+  no other route may use that exception. `scripts/absolute-shtuka.test.mjs`
+  checks that the policy and the served file agree.
 - `vercel.json` explicitly selects `npm run build`. Do not replace this with a
   direct `next build`, skip npm lifecycle scripts, or deploy a stale `.next` tree.
 - `npm run verify:security` checks the generated policies without changing files.
@@ -229,4 +236,38 @@ policies. The two immutable asset directories share one cache rule.
 The Vercel adapter keeps its per-response prerender headers, static rules,
 resource hit phase and error handling. No global script policy competes
 with the streamed chapter response. Check the built header count on every
-addition. The current local output uses the full 1,900-rule allowance.
+addition. The 19 December pre-integration build used the full 1,900-rule
+allowance on 1,901 local HTML documents.
+
+## Immutable research chapters
+
+The two-segment paths under `/research/` are a large collection of immutable
+HTML prerenders. For an ordinary Next 16.4.5 build the generator requires a
+static App Router entry, its matching RSC data route, a matching HTML file
+and a successful, complete `.meta` response with `x-nextjs-prerender: 1`.
+The generator writes the policy and ownership marker into that response's
+headers. Next serves the exact hashes computed from the corresponding HTML.
+Old policies are replaceable only when they have the generator's marker
+and strict shape. The read-only verifier reads the saved metadata again and
+checks the hashes against current HTML.
+
+The fallback expression excludes exactly the enumerated chapter paths grouped
+by edition, plus the existing Paper V handler. A nonexistent chapter of a
+static work still receives the error policy. New chapter names outside the
+accepted slug syntax retain an ordinary rule. No policy combines hashes from
+different regular pages. Static error documents still share their existing
+error policy. Preserve the asset cache rules and the separate 1,900-rule and
+12 KiB limits.
+
+For an adapter build the authoritative stored headers remain each immutable
+prerender's `initialHeaders`. The parallel Next manifest omits the same finite
+chapter list. Never infer a child's route from a dynamic parent. Never use the
+adapter tree as the ordinary `next start` build.
+
+The [Signs audit](research-audit/two-geometries/INTEGRATION.md) records both
+output layouts. Run `npm run test:security-headers`, `npm run build` and
+`npm run verify:security` in each layout. Use the same-build GET check on the
+running ordinary production server. Also check one valid chapter, a missing
+chapter of that work, a missing JSON path, both static error pages, a streamed
+chapter and the fixed redirect. Include the effects of changes to prerender
+storage and header application in the next Next.js upgrade review.

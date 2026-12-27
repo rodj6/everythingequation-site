@@ -67,6 +67,12 @@ export default async function ReaderChapter({ params }: Params) {
             )}
           </header>
           <div className="rhm-reader-body">
+            {slug.startsWith("b-6-unitary-weil-") && (
+              <aside className="rhm-legacy-target" id="eq-appB-laplace" tabIndex={-1}>
+                <strong>Earlier edition.</strong> This link referred to Laplace’s integral in Appendix B.5 of version 3.
+                The corresponding section is now B.6. Version {paper.version} has no equation with that label.
+              </aside>
+            )}
             <div className="rhm-math-text" dangerouslySetInnerHTML={{ __html: html }} />
             {subsections.length > 0 && (
               <nav aria-label={`Subsections of ${chapter!.title}`} style={{ marginTop: "1.5rem" }}>

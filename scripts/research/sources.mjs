@@ -195,8 +195,52 @@ function readingSources(add){
       extraction:'vector-transcript',sections:htmlSections(dir,chapters,url)});
   }
   const old=archive(24433884);
+  // The historical extraction used byte 36 literally in two different
+  // fonts. See research-audit/shadow-release/archival-symbols.py for the
+  // embedded encodings and a per-page inventory. Keep the raw deposit.
+  if(old.pdfSha256!=='bae1f777817c69c9a3ca7eac08543538547315c640a31ff24d13ac02666c3fb3'||
+     json('content/research-archive/24433884.json').textSha256!=='c05f8a433bca3a582aa4de401f64714e62c72fc6e4943ad65628857b22db8ae7')
+    throw Error('Recheck the two archival glyph encodings')
+  // CMEX puts all floor brackets *above* the operands in this extraction.
+  // Transcribe the five displays as printed, including the shared premises.
+  const floors=new Map([
+    [503,["On Ch let\n$","where tildes are",String.raw`On $C_h$ let
+
+$$u(a,b)=\left\lfloor\frac{\widetilde a+\widetilde b}{h}\right\rfloor\pmod q,$$
+
+`]],
+    [526,["t , and fix\nLemma 8.69","Proof. First let I",String.raw`Lemma 8.69 (The Jacobi-sum Kummer elements). Let $K=\mathbb Q(\mu_M)$, $M\ge 1$, write $\sigma_t\zeta_M=\zeta_M^t$, and fix $0\le b<M$. For a nonzero integral ideal $I$ of $K$ there is $X_I\in K^\times$ with
+
+$$X_I\overline{X_I}=1,\qquad (X_I)=\prod_{t\in(\mathbb Z/M)^\times}(\sigma_t^{-1}I)^{h_b(t)},\qquad h_b(t)=\left\lfloor\frac{\widetilde t b}{M}\right\rfloor-\left\lfloor\frac{\widetilde{-t} b}{M}\right\rfloor.$$
+
+Two elements satisfying these identities for the same $I,b$ differ by a root of unity of order dividing $2M$.
+`]],
+    [527,["If carry(u, v) is one","For b = 0, 1 the products",String.raw`If $\operatorname{carry}(u,v)$ is one when $\widetilde u+\widetilde v\ge M$, and zero otherwise, the exponent of $P_t$ in $(J)$ is
+
+$$r_t=\sum_{j=1}^{b-1}\{1-\operatorname{carry}(t,jt)\}=b-1-\left\lfloor\frac{\widetilde t b}{M}\right\rfloor.$$
+
+The last identity telescopes $\lfloor\widetilde t(j+1)/M\rfloor-\lfloor\widetilde t j/M\rfloor=\operatorname{carry}(t,jt)$. `]],
+    [528,["same identity for c = 0, gives\n","Delete the one nonunit term",String.raw`same identity for $c=0$, gives
+
+$$\sum_{i=0}^{q-1}\left\lfloor\frac{c+ib}{q}\right\rfloor=c+\sum_{i=0}^{q-1}\left\lfloor\frac{ib}{q}\right\rfloor.$$
+
+Applying division first by $M$, this yields
+
+$$\sum_{i=0}^{q-1}\left\lfloor\frac{(\widetilde t+iM)b}{qM}\right\rfloor=\left\lfloor\frac{\widetilde t b}{M}\right\rfloor+\sum_{i=0}^{q-1}\left\lfloor\frac{ib}{q}\right\rfloor.$$
+
+`]],
+  ])
+  for(const s of old.sections){
+    const row=floors.get(s.page)
+    if(row){
+      const [from,until,math]=row
+      const start=s.text.indexOf(from),end=s.text.indexOf(until)
+      if(start<0||end<=start)throw Error('Recheck archival display on p. '+s.page)
+      s.text=s.text.slice(0,start)+math+s.text.slice(end)
+    }else s.text=s.text.replaceAll('$','ϖ')
+  }
   add('riemann-hypothesis-v1',{...old,url:old.pdfUrl,workId:'riemann-hypothesis',
-    domain:'Number theory',status:'superseded',supersededBy:'riemann-hypothesis',provenance:'Earlier reconstruction from Lean'},null);
+    domain:'Number theory',status:'superseded',supersededBy:'riemann-hypothesis',provenance:'Earlier reconstruction from Lean. The index restores ϖ and floor delimiters from the embedded fonts.'},null);
 
   const paper=json('src/config/rh-museum.release.json').paper;
   const manuscript=json('src/generated/rh-museum/manuscript.json');
@@ -359,6 +403,18 @@ export function sources(){
       if(asset[key]?.startsWith('/') && !fs.existsSync('public'+asset[key]))throw Error('Missing '+key+' for '+id);
     }
     attachDeposit(asset,registered,deposits);
+    if(id==='rh-museum')asset.mathMacros=json('src/generated/rh-museum/katex-macros.json');
+    if(asset.extraction==='markdown'&&asset.markdownUrl?.startsWith('/publications/')){
+      const header=read('public'+asset.markdownUrl).match(/Mathematical macros used below:\n([\s\S]*?)\n-->/)
+      if(header){
+        const defs=header[1].split('\n').map(line=>{
+          const m=line.match(/^(\\[a-zA-Z]+) = (.*)$/)
+          if(!m)throw Error('Recheck mathematical notation in '+id)
+          return [m[1],m[2]]
+        })
+        asset.mathMacros=Object.fromEntries(defs)
+      }
+    }
     output.set(id,asset);
   }
   loadRegistered(add,registered,problems);

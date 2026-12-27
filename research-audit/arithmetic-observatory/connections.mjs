@@ -39,6 +39,7 @@ async function backlink(url, target) {
 }
 
 const manifest = await json(root + '/manifest.json')
+const illustrations = await json(manifest.illustrations)
 const graph = await json('/graph.json')
 const nodes = new Map(graph.nodes.map(n => [n.id, n]))
 const edge = (from, to, relation) => graph.edges.find(e =>
@@ -66,6 +67,33 @@ for (const item of manifest.instruments) {
   await backlink(root, route)
   const instrument = await page(route)
   assert(item.sources.some(s => s.record), route)
+  if (item.slug === 'signs') {
+    assert.equal(item.research.paper, 'two-geometries')
+    assert.equal(path(item.research.url), '/arithmetic/two-geometries')
+    assert.equal(path(item.research.reader), '/research/two-geometries')
+    const { exhibits } = item.research
+    const indexed = illustrations.instruments.find(x => x.id === item.id)
+    assert.equal(indexed.research.paper, item.research.paper)
+    assert.equal(indexed.research.href, relative(item.research.url))
+    assert.deepEqual(indexed.research.exhibits, exhibits.map(x => ({ label:x.label, href:relative(x.url) })))
+    assert.deepEqual(indexed.passages.map(p => [p.url,p.page,p.record]),
+      item.sources.map(s => [relative(s.url),s.page,s.record]))
+    assert.deepEqual(indexed.examples, ['/arithmetic/observatory/signs?plate=17','/arithmetic/observatory/signs?plate=18'])
+    let studyTrails = 0
+    for (const trail of indexed.questions) {
+      const report = await json(trail)
+      const matches = report.illustrations.filter(x => x.instrument === item.id && x.cited.startsWith(item.research.paper + ':'))
+      if (matches.length) studyTrails++
+      for (const x of matches) assert.deepEqual(x.research, indexed.research)
+    }
+    assert(studyTrails > 0, 'No source-linked Signs research trails')
+    assert.deepEqual(exhibits.map(x=>new URL(x.url).hash), ['#one-reflection','#two-geometries','#euclidean-test','#hidden-prime'])
+    for (const link of [item.research.url, item.research.reader, ...exhibits.map(x => x.url)]) {
+      await backlink(root, relative(link))
+      await backlink(route, relative(link))
+      if (new URL(link).hash) assert((await page(link)).ids.has(new URL(link).hash.slice(1)), link)
+    }
+  }
   for (const s of item.sources.filter(source => source.paper)) {
     ++passages
     assert(instrument.links.has(relative(s.url)), route + ' missing ' + s.url)
@@ -89,7 +117,8 @@ for (const item of manifest.instruments) {
     records.add(s.record)
   }
 }
-assert.equal(works.size, 6)
+assert.deepEqual(new Set(works.keys()), new Set(['sequence-fields', 'measured-subspaces', 'fixed-prime',
+  'integral-images', 'common-arithmetic-integers', 'common-integral-images', 'two-geometries']))
 assert.equal(atlas.size, manifest.instruments.length)
 console.log(JSON.stringify({
   instruments: manifest.instruments.length, atlasLinks: atlas.size, papers: works.size,

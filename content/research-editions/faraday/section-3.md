@@ -114,15 +114,15 @@ Proposition 3 (Exact transverse operator, induced KG pairing, and dressed slice 
 
 (q_{⊥}, p_{⊥}) yields the exact 4 × 4 operator (the u_{−1} longitudinal dressing in D_{+}(k) drops out identically because ⟨u_{−1}|u_{−1}⟩= η_{̂1̂1} + η_{̂2̂2}= 0 and h^{B}_{ab} acts only on fibre indices):
 
-```text
-K_{B}^{(1,1)}(q_{⊥}, p_{⊥}) =(α^{′})/(R_{0}^{2})[(−(1)/(3)−(2)/(3)L^{2}_{+×}−(2)/(3)α^{′}p^{2}_{⊥})I_{4} −4Ŝ_{R}Ŝ_{L} + 2L_{+×}(Ŝ_{R} +Ŝ_{L})
-```
+$$
+K_B^{(1,1)}(q_\perp,p_\perp)=\frac{\alpha'}{R_0^2}\left[\left(-\frac13-\frac23L_{+\times}^2-\frac23\alpha'p_\perp^2\right)I_4-4\widehat S_R\widehat S_L+2L_{+\times}(\widehat S_R+\widehat S_L)\right.
+$$
 
 <!-- Source PDF page 12 -->
 
-```text
-+(α^{′})/(3)(p^{2}_{+}−p^{2}_{×})(Q_{R}+ Q_{L}) +(2α^{′})/(3)p_{+}p_{×}(U_{R} + U_{L})], (3.9)
-```
+$$
+\left.{}+\frac{\alpha'}3(p_+^2-p_\times^2)(Q_R+Q_L)+\frac{2\alpha'}3p_+p_\times(U_R+U_L)\right],\tag{3.9}
+$$
 
 where L_{+×}:= q_{+}p_{×}−q_{×}p_{+}= −i(q_{+}∂_{q×}−q_{×}∂_{q+}) is the H^{2} orbital angular momentum and p^{2}_{⊥}:= p^{2}_{+}+p^{2}_{×}. On m_{orb}= ±1 vortex Gaussian packets, ⟨K_{B}^{(1,1)}⟩_{morb=±1} retains scale-invariant centrifugal (−(2)/(3)I_{4}) and spin–orbit (±2(Ŝ_{R} +Ŝ_{L})) shifts even as σ_{⊥}→0^{+}; recovering K_{pol}^{(1,1)} requires radial s-wave (m_{orb}= 0) packets.
 
@@ -148,9 +148,9 @@ U_{R}^{(0)} + (4iε^{2})/(α^{′}ω_{0}^{2})Q_{R} ̂S_{L} +O(ε^{4})). Second, 
 
 admissible order-ε^{2} BRST-exact shifts δΨ = (L^{(0)}_{−1} +ε^{2}L^{(2}_{−1}^{,B)})χ_{L}: even on a centered (a = 0, unit-width σ=1/√α^{′}) radial s-wave Gaussian packet Ψ_{0}=f_{0}|χ_{in}⟩ with normalizable parity-odd shifts (verify_01),
 
-```text
-⟨Ψ^{(Λ)}|U_{R}^{(0)}|δΨ⟩_{L}2|||_{χL=q+f0|+}̃_{1⟩}= +5_{6}ε^{2}≠ 0, ⟨Ψ^{(Λ)}|U_{R}^{(0)}|δΨ⟩_{L}2|||_{χL=q×f0|+}̃_{1⟩}= +(i)/(6)ε^{2}≠ 0 (3.12)
-```
+$$
+\left.\langle\Psi^{(\Lambda)}|U_R^{(0)}|\delta\Psi\rangle_{L^2}\right|_{\chi_L=q_+f_0|\widetilde{+}_1\rangle}=+\frac56\varepsilon^2\ne0,\qquad\left.\langle\Psi^{(\Lambda)}|U_R^{(0)}|\delta\Psi\rangle_{L^2}\right|_{\chi_L=q_\times f_0|\widetilde{+}_1\rangle}=+\frac i6\varepsilon^2\ne0\tag{3.12}
+$$
 
 (and on an off-center packet at q_{×} = a, ⟨+ × |Q^{(0)}_{R} |δΨ⟩_{L}2 = +i√2 aε^{2} ≠ 0). Let 𝒱_{+}^{null} denote the twelve-dimensional level-(1, 1) null subspace spanned by u_{−1}α̃_{−}^{a}_{1}|0⟩ and α_{−}^{a}_{1}ũ_{−1}|0⟩ (which is strictly orthogonal to every D_{+}(k) physical state), and let W_{Λ}(t_{1}) = I+ε^{2}W_{2}^{(Λ)}(t_{1})+O(ε^{4}) be the slice BRST dressing isomorphism mapping free D_{+} representatives on slice t_{1} to order-ε^{2} BRST-closed representatives (attaching Ψ^{(Λ)}_{2,nr}+Ψ_{2,null} into Ran(P_{Λ}−P_{(1,1)})⊕𝒱_{+}^{null}, together with slice-centered secular time derivatives as constructed explicitly in Section 5.2). Then for any free level-(1, 1) Stokes observable 𝒪^{(0)}, the BRST-dressed slice Stokes operator
 

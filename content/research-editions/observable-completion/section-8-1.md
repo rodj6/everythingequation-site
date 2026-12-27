@@ -6,10 +6,9 @@ Let ℋ=ℂ^{d} (d≥2) with orthonormal computational basis {|e_{j}⟩}^{d}_{j=
 
 projectors P_{j}:= |e_{j}⟩⟨e_{j}| (∑^{d}_{j=1}P_{j}= I_{d}). Fix a finite unitary control alphabet 𝒰 with operators {V_{u}}_{u∈𝒰} ⊂U(d), positive branch weights p_{u}>0, a readout alphabet ℳ={m_{1}, . . . , m_{d}} with positive weight q> 0 satisfying ∑
 
-```text
-p_{u} + q = 1, (8.1)
-u∈𝒰
-```
+$$
+\sum_{u\in\mathcal U}p_u+q=1,\tag{8.1}
+$$
 
 arbitrary post-measurement reset density matrices {ω_{j}}^{d}_{j=1} ⊂𝒟(ℂ^{d}) (for instance ω_{j} = P_{j}), and a readout depolarization parameter η ∈[0, 1]. Define the depolarizing channel 𝒟_{η}(X):= (1 −η)X+(η)/(d)(tr X)I_{d}, the noisy readout effects
 
@@ -97,10 +96,9 @@ Herm_{+}(ℂ^{d}). Applying Φ_{m}^{(η}_{j}^{)†} yields Φ_{m}^{(η}_{j}^{)�
 
 For (iii), let σ ∈ Herm(ℂ^{d}) have tr σ = 1. By continuity of Ê →→ tr(σÊ), σ ∈ K̃_{q}^{rec}(ℐ_{η}) iff tr(σÊ) ≥ 0 for all Ê ∈\overline{ℰ}_{η}. On Ê = (1)/(d)I_{d}, tr(σ ̂E) = (1)/(d) > 0 automatically. On Ê =
 
-```text
-(1 −η)|ψ⟩⟨ψ| +(η)/(d)I_{d},
-tr(σÊ) = (1 −η)⟨ψ|σ|ψ⟩+(η)/(d).
-```
+$$
+\begin{gathered}(1-\eta)|\psi\rangle\langle\psi|+\tfrac{\eta}d I_d,\\ \operatorname{tr}(\sigma\hat E)=(1-\eta)\langle\psi|\sigma|\psi\rangle+\frac\eta d.\end{gathered}
+$$
 
 Hence tr(σÊ)≥0 for all unit vectors |ψ⟩∈ℂ^{d} iff (1 −η)λ_{min}(σ) +(η)/(d) ≥0, which for 0≤η<1 is equivalent to (8.7). At equality λ_{min}(σ) = −(η)/(d(1−η)), every Ê ∈\overline{ℰ}_{η} satisfies tr(σ ̂E) ≥ 0, while choosing u_{k} ∈𝒰^{∗} with V_{u}^{∗}_{k}P_{1}V_{uk} →|ψ_{0}⟩⟨ψ_{0}| (for a ground eigenvector |ψ_{0}⟩ of σ) yields tr(σÊ_{ukm1}) →0, so inf_{w} tr(σÊ_{w}) = 0. Conversely, if λ_{min}(σ) < −(η)/(d(1−η)), then (1−η)⟨ψ_{0}|σ|ψ_{0}⟩+
 
@@ -163,11 +161,7 @@ adjoint maps preserve the commutative algebra span{P_{1}, . . . , P_{d}} and act
 
 Prepending u ∈𝒰^{∗} yields (8.8). Since 0 < β/α < 1 for every 0 < η < 1, (β/α)^{k} → 0
 
-```text
-∗ k ∗
-```
-
-exponentially as k →∞, so Ê_{um}k_{j} = (V_{u}P_{j}Vu+(β/α) (I_{d}−V_{u}P_{j}Vu))/(1+(d−1)(β/α)^{k}) →V_{u}^{∗}P_{j}V_{u}. Taking the closure
+exponentially as k →∞, so $\hat E_{u m_j^k}=\frac{V_u^*P_jV_u+(\beta/\alpha)^k(I_d-V_u^*P_jV_u)}{1+(d-1)(\beta/\alpha)^k}\to V_u^*P_jV_u$. Taking the closure
 
 over u∈𝒰^{∗} and using transitivity of G gives 𝒫_{1}(ℂ^{d})⊆\overline{ℰ}, and Theorem 6.7(a) forces \overline{C_{eff}} = Herm_{+}(ℂ^{d}) and K̃_{q}^{rec}= 𝒟(ℂ^{d}).
 

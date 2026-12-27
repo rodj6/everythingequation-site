@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AxiomCredit, AxiomProvenance, AxiomStatusRow, AxiomSubnav, PreprintPage, StepSources } from "@/components/rh-museum/axiom-frame";
 import TourStrip from "@/components/rh-museum/tour-strip";
-import { Ref, Section, Tex, Wayfinding } from "@/components/rh-museum/frame";
+import { Ref, Relief, Section, Tex, Wayfinding } from "@/components/rh-museum/frame";
 import { axiomGallery } from "@/config/rh-museum-axiom";
 import { exhibitUrl } from "@/lib/rh-museum/exhibits";
 
@@ -175,6 +175,7 @@ export default function AxiomProofRoute() {
     <div className="rhm-axiom">
       <Wayfinding current="axiom-math" />
       <header className="rhm-wrap rhm-exhibit-head">
+        <Relief name="axiom-math" long />
         <p className="rhm-label"><Link href={axiomGallery.routeUrl()}>Gallery 12 · Axiom Math</Link> · The proof route</p>
         <h1>From a totally real field to a zero-free half-plane, in {allSteps.length} steps</h1>
         <p className="rhm-lede">Each step names its place in the preprint, by section and page, and its declarations in the Lean release where the route passes through one. Beside it stands the corresponding step over the rational numbers, linked into the reader of the written account, so the two arguments can be read side by side.</p>

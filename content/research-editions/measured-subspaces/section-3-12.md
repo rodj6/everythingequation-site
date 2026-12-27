@@ -81,9 +81,9 @@ globalcounts≤σ2 ν=1
 
 Here η_{ν} comprises at most n_{R} bits. The counts are totals of marked ones over all groups for each of the 2e_{0}I^{′} marks in Theorem 3.39. There is one further table E_{j}^{′} on h^{′} bits with E_{j}^{′}(0)=1, width at most m and ‖E_{j}^{′}‖_{D1}≤2^{m′} entrywise. One can take
 
-```text
-_{h}′_{≤2}A+L2+O(log(z+1))_{,m}′_{≤2}A+L2+2I^{′}+O(log(z+1))_{.}
-```
+$$
+h'\le 2^{A+L_2+O(\log(z+1))},\qquad m'\le2^{A+L_2+2I'+O(\log(z+1))}.
+$$
 
 For δ=1 and any η, and for δ=0 whenever each mark in η occurs at most σ_{loc} times among the ones, there is a formula
 
@@ -111,9 +111,9 @@ log_{2}((α+3)^{2}Y_{2})=A_{1}+I^{′}+L−2z+ϵ_{z}, log_{2}n_{2}=D_{∗}+I^{�
 
 Also log_{2}|X| = T_{2}+L_{2}+log_{2}h_{E}, giving the other displayed estimate. Hence (α+3)^{2}Y_{2}2^{A} ≤ 2^{T2}, and n_{2}/(2^{A}σ_{loc}) =2^{I′−G0−2z+ϵz}≥1. The number bound Qn_{R} has logarithm M+T+A+I^{′}−L_{2}−z+ϵ_{z}, so fits row two of Lemma 3.26 with a fixed polynomial P_{2} large enough. In detail, the factor in addition to this power of two arises only from (1+z)^{60} and (K+3/N_{1})^{2}. Also P_{∗}w_{1}W=2(A_{1}+2)2^{M+z}, and
 
-```text
-_{c}′_{≤2}M+T+G0+14z
-```
+$$
+c'\le2^{M+T+G_0+14z}
+$$
 
 by the definition of c_{1} and B. We have i_{j} ≥1 and m+1≤j_{∗}. The cap preceding i_{j} is at most H^{(2)} and all caps from i_{j} through m equal H^{(2)}. Thus the count and context inequalities of Theorem 3.39 apply with H=H^{(2)}. This gives the claimed replacement and a fixed collection of word computations for the summand V . The aggregate cutoff is used here, before the separate descriptions of its factors.
 

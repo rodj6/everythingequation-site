@@ -23,7 +23,9 @@ for paper in papers:
     label=lambda name:aux['labels'][name][0].strip('{}')
     src=public/(paper+'-source.zip')
     pdf=public/(paper+'.pdf')
-    original=next(f for f in (root.parent/'New Papers').glob('*.pdf') if f.stat().st_size==pdf.stat().st_size)
+    incoming=root.parent/'New Papers'
+    original=next(f for folder in (incoming,incoming/'Done - already on site')
+                  for f in folder.glob('*.pdf') if f.stat().st_size==pdf.stat().st_size and digest(f.read_bytes())==digest(pdf.read_bytes()))
     assert pdf.read_bytes()==original.read_bytes()
     assert digest(src.read_bytes())==aux['sourceSha256']
     used=[]

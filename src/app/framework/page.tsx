@@ -1,4 +1,5 @@
 import PaperIntegrationFeature from '@/components/paper-integration-feature';
+import { ShadowContents, ShadowEcho, ShadowResearch } from "@/components/shadow-research";
 import PhilosophicalClarification from "@/components/philosophical-clarification";
 import ShadowModelOverview from '@/components/shadow-model-overview';
 import SealedLeakyFeature from '@/components/sealed-leaky-feature';
@@ -6,14 +7,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import katex from "katex";
 import { getCanonicalPapers } from "@/lib/registry";
+import { site } from "@/config/site";
+import { jsonLdText } from "@/lib/json-ld";
+import { shadowFoundation, shadowCompanions } from "@/lib/research-editions";
 import PaperChain from "@/components/paper-chain";
+import TurningPlate from "@/components/turning-plate";
+import Face from "@/components/face";
+import { faceName } from "@/shadow/worlds";
+import { sourcePapers, paperUrl } from "@/lib/source-readout";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Framework",
+  title: "Shadow Theory | Framework and research",
   description:
-    "Shadow Theory's source–readout framework: mathematical foundations, constructive quantum sources and readers, certified target access, and the development from the Everything Equation.",
+    "What can a record tell us about its source? Explore Shadow Theory, the seven source–readout papers and two experiments from Sounding the Source.",
   alternates: { canonical: "/framework" },
 };
 
@@ -107,14 +115,27 @@ const vocabulary: Array<{ term: string; def: string }> = [
 
 export default async function FrameworkPage() {
   const canonical = await getCanonicalPapers();
+  // The five constructive studies, in order: each step below shows the shadow of its paper.
+  const studies = sourcePapers().filter((p) => p.series !== "foundations" && !p.parentId && !p.parentSlug && p.kind !== "companion");
 
   return (
-    <div className="space-y-20">
+    <div className="space-y-20" id="programme">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdText({
+        "@context":"https://schema.org", "@type":"CollectionPage", "@id":site.url+"/framework#programme",
+        name:"Shadow Theory", url:site.url+"/framework", description:metadata.description, inLanguage:"en",
+        hasPart:[
+          ...canonical.map(p=>({"@type":"ScholarlyArticle",name:p.displayTitle,url:site.url+(p.webUrl||"/papers/"+p.slug),identifier:p.doi})),
+          {"@type":"ScholarlyArticle","@id":site.url+shadowFoundation.route+"#publication",
+            url:site.url+shadowFoundation.route,name:shadowFoundation.title,identifier:shadowFoundation.doi},
+        ],
+        mentions:shadowCompanions.map(p=>({"@type":"ScholarlyArticle",name:p.title,url:site.url+p.route,identifier:p.doi})),
+        dateModified:shadowFoundation.date,
+      })}}/>
       {/* Intro */}
-      <section className="mx-auto max-w-3xl">
-        <p className="section-label">Framework</p>
+      <section className="landing-hero mx-auto max-w-3xl">
+        <p className="section-label">Framework · From the whole to the observable</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
-          From the whole to the observable
+          Shadow Theory
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
           Shadow Theory treats experienced reality as a structured readout of deeper
@@ -123,6 +144,7 @@ export default async function FrameworkPage() {
           projection. The framework studies exactly what the readout preserves, which
           distinctions it identifies, and what additional structure reconstruction requires.
         </p>
+        <ShadowContents />
         <p className="mt-4 leading-relaxed text-mute">
           The seven-paper foundation builds the mathematics behind that claim step by
           step, and then realizes it in a concrete physical model. Papers 1–6 develop the
@@ -136,7 +158,8 @@ export default async function FrameworkPage() {
         <p className="mt-5"><Link className="text-glow hover:underline" href="/arithmetic#shadows">Explore the same reconstruction questions in arithmetic →</Link></p>
         <div className="mt-6 flex flex-wrap gap-3"><Link href="/source-readout" className="rounded-lg bg-[hsl(var(--accent))] px-5 py-2.5 text-sm font-semibold text-ink">Read Source–Readout Theory →</Link><Link href="/source-readout/origins" className="rounded-lg border border-edge px-5 py-2.5 text-sm font-medium text-glow">From the Everything Equation →</Link></div>
       </section>
-<PaperIntegrationFeature compact ids={["block-universe", "whole-field", "temporal-passage"]}/>
+      <ShadowResearch />
+      <PaperIntegrationFeature compact ids={["block-universe", "whole-field", "temporal-passage"]}/>
 
       <ShadowModelOverview />
       <PhilosophicalClarification statement="companion"/>
@@ -151,10 +174,11 @@ export default async function FrameworkPage() {
       </section>
 
       {/* Stage narrative */}
-      <section aria-labelledby="stages-heading" className="mx-auto max-w-3xl">
+      <section aria-labelledby="stages-heading" className="fw-stages mx-auto max-w-3xl">
         <h2 id="stages-heading" className="text-2xl font-bold tracking-tight">
           What each paper establishes
         </h2>
+        <TurningPlate first={faceName(`/papers/${canonical[0]?.slug ?? ""}`)} className="fw-stages-plate" whenSeen />
         <div className="mt-6 space-y-6">
           {[
             {
@@ -201,6 +225,7 @@ export default async function FrameworkPage() {
               <p className="mt-2 leading-relaxed text-mute">{s.b}</p>
               <Link
                 href={`/papers/${canonical[s.n - 1]?.slug ?? ""}`}
+                data-world={faceName(`/papers/${canonical[s.n - 1]?.slug ?? ""}`)}
                 className="mt-3 inline-block text-sm font-medium text-glow hover:text-glow-strong"
               >
                 Paper {s.n} details →
@@ -210,7 +235,7 @@ export default async function FrameworkPage() {
         </div>
       </section>
 
-      <section aria-labelledby="constructive-heading" className="mx-auto max-w-3xl">
+      <section aria-labelledby="constructive-heading" className="fw-bench mx-auto max-w-3xl">
         <p className="section-label">Constructive development</p>
         <h2 id="constructive-heading" className="mt-3 text-2xl font-bold tracking-tight">Making source–readout questions operational</h2>
         <p className="mt-4 leading-relaxed text-mute">A minimal information object does not yet specify a physical reader. The five constructive papers distinguish the resources and interventions needed to generate a process, expose a source distinction, decide a target, and certify the reader's performance.</p>
@@ -221,16 +246,18 @@ export default async function FrameworkPage() {
             ["Feedback and local readers", "Exact small-horizon results locate when feedback first improves the grouped sign decision, while larger-budget certificates preserve the remaining threshold gaps."],
             ["Certification and records", "Frozen-reader validation has information and source-stock costs. Under a shared physical-family promise, readable trajectories strictly improve the resources required by terminal-error-only validation."],
             ["Target-sufficient design", "Finite algorithms find target-disagreeing source pairs and synthesize minimum-cost sufficient sensor selections, with exact certificates and explicit feasibility constraints."],
-          ].map(([title,body],i)=><li key={title} className="card-surface p-5"><h3 className="font-semibold text-fg"><span className="mr-3 font-mono text-glow">{String(i+1).padStart(2,"0")}</span>{title}</h3><p className="mt-2 text-sm leading-relaxed text-mute">{body}</p></li>)}
+          ].map(([title,body],i)=><li key={title} className="card-surface p-5">{studies[i] ? <Face href={paperUrl(studies[i])} size={520} /> : null}<h3 className="font-semibold text-fg"><span className="mr-3 font-mono text-glow">{String(i+1).padStart(2,"0")}</span>{title}</h3><p className="mt-2 text-sm leading-relaxed text-mute">{body}</p></li>)}
         </ol>
         <Link href="/source-readout#constructive" className="mt-5 inline-block text-sm font-medium text-glow">Read the constructive papers and technical companions →</Link>
       </section>
 
       {/* Vocabulary */}
-      <section aria-labelledby="vocab-heading" className="mx-auto max-w-3xl">
+      <ShadowEcho />
+      <section aria-labelledby="vocab-heading" className="fw-words mx-auto max-w-3xl">
         <h2 id="vocab-heading" className="text-2xl font-bold tracking-tight">
           Core vocabulary
         </h2>
+        <span className="fw-beam" aria-hidden="true" />
         <p className="mt-2 text-mute">
           The framework's terms are exact and disciplined; these are their public readings.
         </p>
@@ -248,14 +275,14 @@ export default async function FrameworkPage() {
       <section
         id="everything-equation"
         aria-labelledby="ee-heading"
-        className="mx-auto max-w-3xl scroll-mt-24"
+        className="fw-equation mx-auto max-w-3xl scroll-mt-24"
       >
         <h2 id="ee-heading" className="text-2xl font-bold tracking-tight">
           The role of the Everything Equation
         </h2>
         <p className="mt-4 leading-relaxed text-mute">The original Everything Equation organized the programme around presentation independence, admissibility and completion. Shadow Theory turns those concerns into separate mathematical questions about what a readout determines and what a sufficient realization requires.</p>
         <div className="card-surface mt-6 p-6 sm:p-8">
-          <div className="text-center" dangerouslySetInnerHTML={tex(String.raw`L \;=\; \Omega_{T1}\,\Delta\,\partial\,[\,L\,]`)} />
+          <div className="plaque text-center" dangerouslySetInnerHTML={tex(String.raw`L \;=\; \Omega_{T1}\,\Delta\,\partial\,[\,L\,]`)} />
           <p className="mt-4 leading-relaxed text-mute">This is a compact closure schema. The subscript identifies the intended Tier-1 completion/readout role; it does not turn the expression into a universal solution formula. The precise results now live in descent criteria, canonical completion constructions, dynamical closure theorems and operational resource bounds.</p>
           <p className="mt-3 leading-relaxed text-mute">For a fixed source, readout and target family, canonical completion adds exactly the nominated distinctions. Applying that completion again adds none, up to canonical isomorphism. This gives the original fixed-point idea a concrete mathematical descendant. It does not identify every later construction with the historical operator triple.</p>
           <Link href="/source-readout/origins" className="mt-5 inline-block text-sm font-medium text-glow">Read the full development and its mathematical connections →</Link>
@@ -276,12 +303,13 @@ export default async function FrameworkPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="measurement-framework-heading" className="mx-auto max-w-3xl">
+      <section aria-labelledby="measurement-framework-heading" className="fw-slits mx-auto max-w-3xl">
         <p className="section-label">From foundation to physical constitution</p>
         <h2 id="measurement-framework-heading" className="mt-3 text-2xl font-bold tracking-tight">Quantum measurement: what the foundation supplies</h2>
         <p className="mt-4 leading-relaxed text-mute">An observable state, a rule for actual events and an apparatus record answer different questions. Source–readout mathematics makes that distinction precise. To close a measurement theory, the new programme supplies interaction and preparation laws in addition to that mathematics.</p>
         <p className="mt-4 leading-relaxed text-mute">The pilot-medium completion derives a controlled Bell-path limit from its bond, packet and prepared-gas mechanisms. The massive-configuration completion takes guidance and complete initial equilibrium as physical premises and builds a semibounded material apparatus with retained outputs and archives. These are separate constitutions with their own proofs and finite-domain conclusions.</p>
         <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium text-glow"><Link href="/quantum-measurement">Explore the measurement programme →</Link><Link href="/research-map#measurement-map-heading">See the dependency map →</Link></div>
+        <span className="fw-slits-light" aria-hidden="true" />
       </section>
 
       {/* Onward */}

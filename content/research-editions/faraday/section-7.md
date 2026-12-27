@@ -12,9 +12,9 @@ G^{raw}_{Q} = I_{4}+ (1)/(α^{′}ω_{0}^{2})K_{pol}^{(1,1)}+O(ε^{4}) of (3.11)
 
 {Q̂^{raw}_{R} ,Û^{ raw}_{R} ,Q̂^{raw}_{L} ,Û^{ raw}_{L} } of Proposition 3(3) (generating an irreducible representation of End(ℂ^{4})), and
 
-```text
-U_{Q}(∆τ) = I_{4} −i∆τK_{pol}^{(1,1)}+ O(ε^{4}).
-```
+$$
+U_Q(\Delta\tau)=I_4-i\Delta\tau K_{\mathrm{pol}}^{(1,1)}+O(\varepsilon^4).
+$$
 
 • Reduced Einstein data (in an independently chosen unitary basis B_{E} =R_{basis} ≠I_{4}, tested concretely
 
@@ -30,9 +30,9 @@ Theorem 9 (Schur-unique Bridge map, scalar-phase trace obstruction, and projecti
 
 Stokes intertwining Φ O^{Q}=O^{E}Φ (O∈{Q_{R}, U_{R}, Q_{L}, U_{L}}) fixes Φ_{E←Q} uniquely up to a single global U(1) phase e^{iγ}:
 
-```text
-Φ_{E←Q}= e^{iγ}R_{basis}(G^{raw}_{Q} )^{1/2}= e^{iγ} R_{basis}(I_{4} +(ε^{2})/(2α^{′}ω_{0}^{2})(−(1)/(3)I_{4} −4Ŝ_{R} ̂S_{L}))+ O(ε^{4}). (7.1)
-```
+$$
+\Phi_{E\leftarrow Q}=e^{i\gamma}R_{\mathrm{basis}}\left(G_Q^{\mathrm{raw}}\right)^{1/2}=e^{i\gamma}R_{\mathrm{basis}}\left(I_4+\frac{\varepsilon^2}{2\alpha'\omega_0^2}\left(-\frac13I_4-4\widehat S_R\widehat S_L\right)\right)+O(\varepsilon^4).\tag{7.1}
+$$
 
 Moreover, because [Q^{(0)}_{R} , P_{(1,1)}] = 0, ambient multi-level ordered products P_{(1,1)}Q_{R}U_{amb}P_{(1,1)} and P_{(1,1)}U_{amb}Q_{R}P_{(1,1)} agree identically with the reduced 4 × 4 products through O(ε^{2}) despite the 47 non-resonant N≠ 1 terms in K_{full}|++⟩ at M_{CUT}= 2.
 
@@ -40,16 +40,15 @@ Moreover, because [Q^{(0)}_{R} , P_{(1,1)}] = 0, ambient multi-level ordered pro
 
 orders,
 
-```text
-Φ_{E←Q}( ̂Q^{raw}_{R} U_{Q})Φ^{−}_{E}^{1}_{←Q}−Q^{E}_{R}U_{E}(c_{E}) = Φ_{E←Q}(U_{Q}Q̂^{raw}_{R} )Φ^{−}_{E}^{1}_{←Q}−U_{E}(c_{E})Q^{E}_{R}= +i∆τε^{2}(c_{E}+(1)/(3))Q^{E}_{R}.
-(7.2)
-```
+$$
+\Phi_{E\leftarrow Q}(\widehat Q_R^{\mathrm{raw}}U_Q)\Phi_{E\leftarrow Q}^{-1}-Q_R^E U_E(c_E)=\Phi_{E\leftarrow Q}(U_Q\widehat Q_R^{\mathrm{raw}})\Phi_{E\leftarrow Q}^{-1}-U_E(c_E)Q_R^E=+i\Delta\tau\varepsilon^2\left(c_E+\frac13\right)Q_R^E.\tag{7.2}
+$$
 
 Because (Q̂^{raw}_{R} )^{2}= (Q_{R}^{E})^{2}= I_{4} + O(ε^{4}), the similarity-invariant trace discrepancy
 
-```text
-Tr((Q̂^{raw}_{R} )^{2}U_{Q})−Tr((Q^{E}_{R})^{2}U_{E}(c_{E}))= Tr(U_{Q}) −Tr(U_{E}(c_{E}))= 4i∆τε^{2}(c_{E}+(1)/(3)) (7.3)
-```
+$$
+\operatorname{Tr}\big((\hat Q_R^{\mathrm{raw}})^2U_Q\big)-\operatorname{Tr}\big((Q_R^E)^2U_E(c_E)\big)=\operatorname{Tr}(U_Q)-\operatorname{Tr}\big(U_E(c_E)\big)=4i\Delta\tau\varepsilon^2\left(c_E+\frac13\right)\tag{7.3}
+$$
 
 <!-- Source PDF page 29 -->
 

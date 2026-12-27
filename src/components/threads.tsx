@@ -13,6 +13,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { threadsNear, type Thread } from "@/data/threads";
+import type { WorldId } from "@/shadow/worlds";
+
+/** The shadow shown on each question. Decoration only. */
+const shades: Record<string, WorldId> = { "source-lift": "tesseract", readout: "print", ground: "whole", boundary: "labyrinth", measurement: "slits", carrier: "rose", melody: "tangle", perspective: "mind" };
 
 interface TrailStop { path: string; title: string }
 const TRAIL_KEY = "shadow-theory:trail:v1";
@@ -29,7 +33,7 @@ function readTrail(): TrailStop[] {
 
 export function ThreadCard({ thread }: { thread: Thread }) {
   return (
-    <article className="thread-card">
+    <article className="thread-card" data-shade={shades[thread.id] ?? "sheaf"}>
       <h3>{thread.question}</h3>
       <p>{thread.teaser}</p>
       <ol>

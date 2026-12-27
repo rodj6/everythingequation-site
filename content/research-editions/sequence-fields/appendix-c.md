@@ -120,9 +120,9 @@ The relative algebra is an ideal of the absolute one. By (C.2), Du = e(−xv+c).
 
 [D,H]x,[D,H]z gives the pair
 
-```text
-^{(}e(c−tv/2)−Hv, e(tc/2−v)−Hc^{)}.
-```
+$$
+\big(e(c-tv/2)-Hv,\ e(tc/2-v)-Hc\big).
+$$
 
 Indeed the first entry is (f^{′}−g)v+Du−Hv. To obtain the second, add x times the first to [D,H]z. The terms in yu cancel and f−eF^{′}+x(f^{′}−g) −etx/2=−e. Thus if the image in k^{2} is proper, it is a line c=Cv since some base velocity is nonzero. Stability forces
 

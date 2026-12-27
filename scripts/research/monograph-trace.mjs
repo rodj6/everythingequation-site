@@ -8,18 +8,25 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 
-const id='common-arithmetic-integers'
+// Each streamed edition and its reviewed digests. The PDF transcription
+// keeps them in its comparison, the author's TeX in its editorial audit.
+const editions={
+ 'common-arithmetic-integers':'research-audit/editorial-audit-common-arithmetic-integers.json',
+ 'reflective-mathematics':'research-audit/reflective-mathematics/pdf-comparison.json',
+}
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
+const digest=data=>createHash('sha256').update(data).digest('hex')
+for(const [id,evidence] of Object.entries(editions)){
 const dir=path.resolve('content/research-editions',id)
 const file=path.resolve('.next/server/app/research',id,'[chapter]/route.js.nft.json')
 const manifest=path.join(dir,'chapters.json')
-const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const chapters=read(manifest)
-const approved=read('research-audit/editorial-audit-'+id+'.json').chapters
-assert.deepEqual(chapters.map(c=>c.slug),approved.map(c=>c.slug))
-const digest=data=>createHash('sha256').update(data).digest('hex')
+const approved=read(evidence).chapters
+assert.deepEqual(chapters.map(c=>'/research/'+id+'/'+c.slug),approved.map(c=>c.url))
 const trace=read(file)
 assert.equal(trace.version,1)
 const expected=new Set([manifest])
+if(id==='reflective-mathematics')expected.add(path.resolve('public/research-data/reading',id+'.json'))
 const text=new Set()
 for(const [i,ch] of chapters.entries()){
  assert.match(ch.slug,/^[a-z0-9-]+$/)
@@ -32,7 +39,7 @@ for(const [i,ch] of chapters.entries()){
  expected.add(fragment)
  text.add(path.join(dir,'text',ch.slug+'.txt.gz'))
 }
-assert.equal(expected.size,chapters.length+1)
+assert.equal(expected.size,chapters.length+(id==='reflective-mathematics'?2:1))
 const found=new Set()
 const files=trace.files.filter(entry=>{
  const absolute=path.resolve(path.dirname(file),entry)
@@ -48,5 +55,5 @@ if(removed){
  if(process.argv.includes('--verify'))throw Error('Unexpected duplicate paths or text index entries in the monograph trace')
  fs.writeFileSync(file,JSON.stringify({...trace,files}))
 }
-console.log('Monograph trace:',chapters.length,'HTML fragments and manifest.',removed,'duplicate or index entries omitted.')
-
+console.log('Monograph trace:',id+',',chapters.length,'HTML fragments and manifest.',removed,'duplicate or index entries omitted.')
+}

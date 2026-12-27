@@ -10,6 +10,7 @@ const papers = {
   'sequence-fields': ['scale'], 'measured-subspaces': ['flags'], 'fixed-prime': ['residues'],
   'integral-images': ['image'], 'common-arithmetic-integers': ['divisors','marks','signs'],
   'common-integral-images': ['motion','rotation','tensors'],
+  'two-geometries': ['signs'],
 }
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined })
 const report = {origin, browser: browser.version(), atlas: {}, widths: [], errors: []}
@@ -37,7 +38,7 @@ try {
   await open('/discovery#index')
   await page.waitForLoadState('networkidle')
   await at('#index input[type=search]').fill('Observatory')
-  report.search = await instruments('#index nav', Object.values(papers).flat())
+  report.search = await instruments('#index nav', new Set(Object.values(papers).flat()))
   const paper = 'common-arithmetic-integers'
   await open('/discovery?paper=' + paper + '#index')
   report.record = paper + ':proposition:19.3'
@@ -45,6 +46,11 @@ try {
   await at('.dc-row > button').click()
   report.recordLinks = await instruments('.dc-passage', ['image','signs'])
   await at('.dc-passage a[href="/research/common-arithmetic-integers/section-19#proposition-19.3"]').filter({hasText:'Read in context'}).waitFor()
+  await open('/discovery?paper=two-geometries#index')
+  await page.getByPlaceholder('Title or identifier').fill('two-geometries:proposition:9.2')
+  await at('.dc-row > button').click()
+  report.signsResearch = await instruments('.dc-passage', ['signs'])
+  await at('.dc-passage a[href="/research/two-geometries/section-9#proposition-9.2"]').filter({hasText:'Read in context'}).waitFor()
 
   await open('/atlas')
   await page.waitForLoadState('networkidle')
@@ -61,7 +67,7 @@ try {
   await open('/arithmetic')
   report.labs = await at('.ar-lab').count()
   assert.equal(report.labs, 8)
-  report.programme = await instruments('.ar', ['rotation','tensors','scale','flags','residues','flags','signs','image','residues','motion','marks','residues'])
+  report.programme = await instruments('.ar', ['rotation','tensors','scale','flags','residues','flags','signs','image','residues','motion','marks','residues','signs'])
   for (const width of [320,390,768,1280,1407,1408,1440,1920]) {
     await page.setViewportSize({width, height: 900})
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width)
@@ -71,7 +77,19 @@ try {
       await page.keyboard.press('Escape')
       await at('#mobile-menu').waitFor({state: 'hidden'})
     } else {
-      await at('.site-nav a[href="' + root + '"]').waitFor()
+      const entry = at('.site-nav a[href="' + root + '"]')
+      const group = at('.site-nav-group').filter({has: at('a[href="' + root + '"]')})
+      const button = group.locator('button[popovertarget]')
+      await button.press('Enter')
+      await entry.waitFor()
+      const links = await group.locator('a').count()
+      for (let i = 0; i < links && !await entry.evaluate(a => a === document.activeElement); i++) {
+        await page.keyboard.press('Tab')
+      }
+      assert(await entry.evaluate(a => a === document.activeElement), 'Keyboard access at ' + width)
+      await page.keyboard.press('Escape')
+      await entry.waitFor({state: 'hidden'})
+      assert(await button.evaluate(b => b === document.activeElement), 'Return focus at ' + width)
       assert(await page.evaluate(() => document.querySelector('.site-nav').getBoundingClientRect().right <= innerWidth))
     }
     report.widths.push(width)

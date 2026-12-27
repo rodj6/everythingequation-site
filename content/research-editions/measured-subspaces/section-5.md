@@ -264,8 +264,8 @@ h_{j}(Y)=log|{[u]_{Y} :u∈Ω_{I,j}}|, b_{j}= 2/2^{j}, c_{j}(x)=(1)/(2)b_{j0} h
 
 At positions 0,(0,L), (b_{j}e,0) for e∈E use the common alphabet (κ⊔ρ) ×𝒫({0,1}^{I})^{[2j]}. Sum the coordinate tensors at
 
-```text
-^{(}(i,[u]_{⊥}),(r,[u]_{⊥}),((i,[u]_{xi(e)}))_{e∈E}^{)}
-```
+$$
+\big((i,[u]_\perp),(r,[u]_\perp),((i,[u]_{x_i(e)}))_{e\in E}\big)
+$$
 
 with coefficients V_{ri} over i,r,u to obtain T_{j}(s). Give first-leg letters tagged i∈κ weight β_{i}−c_{j}(x_{i}) and all other letters weight zero. Unused letters may be suppressed.

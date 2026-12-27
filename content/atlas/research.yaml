@@ -33,7 +33,40 @@
 version: 1
 entries:
 
-  # Publication dates come from the issued version DOI.
+  - id: sounding-the-source
+    tier: observable
+    group: readers
+    paper: sounding-the-source
+    label: "Sounding the Source"
+    eyebrow: "Shadow Theory · Mathematical echolocation"
+    status: theorem
+    statusNote: "Theorem 9.3 assumes a common preparation, one binary effect and autonomous motion fixing the center of the tested algebra. The experiments in Section 10 are proposals."
+    summary: "Four probabilities fix a fifth at coherent width three and leave it entirely free at width four."
+    description: "Prepare a new copy at each trial. After zero, one, two and three steps, the probabilities of yes are 1, 1/9, 1/9 and 1/9. The least compatible width is three. At that width the state returns at step four. On four levels an unobserved phase can change the return probability without changing the four earlier answers."
+    note: "A fifth probability below one excludes width three under these assumptions. A return to one fits both widths. The data leave the Hamiltonian undetermined."
+    equations:
+      - tag: "9.3 · theorem"
+        title: "The fourth step"
+        tex: 'p_4=\left|\frac{1+e^{i\phi}}2\right|^2=\cos^2(\phi/2)'
+        interpretation: "In the four-level construction the phase belongs to a fixed step operator. Varying it compares different sources."
+      - tag: "4.3"
+        title: "A first reading changes the second"
+        tex: '(q_0,q_1,q_3)=\tfrac13(1,1,1)+\tfrac29(y-m,z-m,x-m)'
+        interpretation: "For the three eigenstate preparations take x, y and z as the cosines of the phase, twice the phase and three times the phase. Their average is m. At phase π/3 the final yes probabilities are 8/27, 5/27 and 14/27 after the first answer is discarded."
+    read:
+      - { label: "Complete article", href: "/research/sounding-the-source" }
+      - { label: "Try the fifth observation", href: "/framework#fifth-observation" }
+      - { label: "Try the binary echo", href: "/framework#binary-echo" }
+      - { label: "Theorem 9.3 and proof", href: "/research/sounding-the-source/section-9#theorem-9.3" }
+      - { label: "Hypotheses and limits of inference", href: "/research/sounding-the-source/section-11" }
+    relations:
+      - { to: foundation-identifiability, label: "agreement under all probes", type: conceptual, note: "Definition 2.1 compares response laws under the same allowed policies. A difference outside that menu cannot support an internal test." }
+      - { to: reader-source-completions, label: "passive and active access", type: conceptual, note: "Section 4 changes the available history by inserting a measurement. Matching one-time probabilities alone cannot justify matching responses after an intervention." }
+      - { to: reflective-mathematics, label: "descent and compatible answers", type: conceptual, note: "Compare Chapter 2 with Definition 2.1. Both test whether answers agree on unresolved alternatives. A bound on width changes which alternatives remain available." }
+      - { to: sealed-or-leaky, label: "opening or reversing a record", type: conceptual, note: "Proposition 11.1 specifies joint events, choices and conditional marginal assumptions. Changing which events are assigned values changes what the inequality can test." }
+    added: "2026-12-26"
+
+  # Publication dates below come from the issued version DOI.
   - id: covariance-bounds
     tier: tier1
     group: readers
@@ -201,6 +234,120 @@ entries:
       - { to: common-integral-images, label: "prescribed geometry and sharp entropy", type: mathematical, note: "Paper VI lifts the fixed-prime criterion and sharp half-entropy construction into a common integral realization and proves exact two-leg sharpness at q = 2." }
     added: "2026-12-15"
 
+  - id: two-geometries
+    tier: frame
+    group: arithmetic
+    paper: two-geometries
+    label: "Two geometries of arithmetic sign classes"
+    eyebrow: "Arithmetic Observatory Research · Signs · 19 December 2026"
+    status: theorem
+    statusNote: "Theorem 1.1 gives separate sharp inertia bounds on a sign orbit and strict positivity on the full quotient for entrywise powers of exponent at least one. The preprint reports no independent review of the calculations or proof checks."
+    note: "On eight classes at 2310, the centred logarithmic form has one negative direction. The chord distances give a seven-dimensional simplex. Each scale recovers the other, yet both can miss a dominant prime."
+    equations:
+      - tag: "1.1"
+        title: "One overlap, two lengths"
+        tex: 'D=-\log K_+,\qquad d=\sqrt{2-2K_+},\qquad K_+=e^{-D}=1-\tfrac12 d^2'
+        interpretation: "The two lengths contain the same pairwise information. Their centred squared-distance matrices can have different signatures."
+      - tag: "9.1"
+        title: "A matched second measurement"
+        tex: 'K_+K_-=\frac{2}{n},\qquad n=210p,\quad p>105'
+        interpretation: "For prime p and the orbit of 1, the normalised smaller overlap for the same pair distinguishes 22,470 from 22,890."
+    read:
+      - { label: "Explore two geometries", href: "/arithmetic/two-geometries" }
+      - { label: "Arithmetic Observatory · Signs", href: "/arithmetic/observatory/signs" }
+      - { label: "Complete web edition", href: "/research/two-geometries" }
+      - { label: "The sharp bounds", href: "/research/two-geometries/section-5#theorem-5.1" }
+      - { label: "The full quotient", href: "/research/two-geometries/section-7#theorem-7.1" }
+    relations:
+      - { to: integral-images, label: "which observations recover the input?", type: conceptual, note: "Compare determinant tables in Paper IV §2 with the same-pair fractions in §9. The quantities and the classes to identify differ." }
+      - { to: foundation-minimal-completion, label: "ambiguity after observation", type: conceptual, note: "Proposition 9.1 gives an explicit family with identical observations. Proposition 9.2 adds a matched measurement without claiming minimality." }
+    added: "2026-12-19"
+
+  - id: arithmetic-spectral-bridge
+    tier: frame
+    group: arithmetic
+    paper: arithmetic-spectral-bridge
+    label: "The arithmetic–spectral bridge"
+    eyebrow: "Reflective Mathematics · Paper I · 19 December 2026"
+    status: theorem
+    statusNote: "The paper proves its correspondence, reconstruction and price theorems for finite integral maps under the stated access models. Its contribution statement describes AI-assisted work and makes no claim of external review."
+    note: "Counting the outputs of an integer matrix modulo p, p², p³, … recovers its Smith depths. If only ratios of two heat responses survive, two known durations still recover the depths and their weights once there are three or more levels."
+    equations:
+      - tag: "2.2"
+        title: "Counts and depths"
+        tex: 'N_k=\sum_i (k-e_i)_+,\qquad kr-N_k=\sum_i\min(k,e_i)'
+        interpretation: "The second differences of the counts give the number of depths equal to each value."
+      - tag: "9.3"
+        title: "Recovering an image with feedback"
+        tex: '\Pi_n+(K-1)(B-1)'
+        interpretation: "The exact number of adaptive row questions needed to recover a submodule at precision K."
+    read:
+      - { label: "Complete web edition", href: "/research/arithmetic-spectral-bridge" }
+      - { label: "The finite correspondence", href: "/research/arithmetic-spectral-bridge/section-1#theorem-1.1" }
+      - { label: "Two averaged histograms", href: "/research/arithmetic-spectral-bridge/section-7#theorem-7.7" }
+      - { label: "Reflective Mathematics · returns instrument", href: "/reflective#returns" }
+    relations:
+      - { to: reflective-mathematics, label: "restated and extended in the monograph", type: mathematical, note: "Chapters 7, 8 and 11 restate Sections 2 to 8 and the appendices word for word apart from numbering, and Chapters 9 and 10 reprove the price theorems. Appendix A.4.1 gives the author's map." }
+      - { to: common-integral-images, label: "the prime isometry and the two-site price", type: mathematical, note: "Theorem 4.3 is the finite form of Paper VI Theorem 11.1, and Theorem 5.1 is the matrix case of Paper VI Theorem 5.2." }
+      - { to: heat-ratio-law, label: "the heat-ratio question for groups", type: conceptual, note: "Paper II takes the ratio law of Paper I to finite abelian groups. Its Proposition 11.2 compares the defect group with the Smith data of Paper I." }
+    added: "2026-12-22"
+
+  - id: heat-ratio-law
+    tier: frame
+    group: arithmetic
+    paper: heat-ratio-law
+    label: "Recovering finite abelian groups from a single heat-ratio law"
+    shortLabel: "A group from one heat-ratio law"
+    eyebrow: "Reflective Mathematics · Paper II · 20 December 2026"
+    status: theorem
+    statusNote: "Theorems 1.1 and 1.2 are proved for finite abelian groups with one positive increment per prime, constant across levels. The paper describes its checks as internal AI reviews with no human peer review implied."
+    note: "The complete law of signed heat ratios of two different characters determines the order, the abstract group and the increment of each prime, even when increments coincide. Level-dependent schedules remain open beyond Proposition 9.1."
+    equations:
+      - tag: "1"
+        title: "Character energies"
+        tex: 'E(\chi)=\sum_{p\mid n}c_p\,v_p(\operatorname{ord}\chi),\qquad V_\chi=e^{-E(\chi)}'
+        interpretation: "Each character contributes one heat level. The law of V_χ/V_ψ over ordered distinct pairs is the only input."
+    read:
+      - { label: "Complete web edition", href: "/research/heat-ratio-law" }
+      - { label: "Classification by one law", href: "/research/heat-ratio-law/section-1#theorem-1.1" }
+      - { label: "Reflective Mathematics · heat-ratio instrument", href: "/reflective#heat-ratios" }
+    relations:
+      - { to: reflective-mathematics, label: "restated in Chapters 12 and 13", type: mathematical, note: "Chapters 12 and 13 restate Sections 2 to 7, 8.1, 9.1, 11 and Appendices A and B. Chapter 14 improves the displacement bounds of Section 8." }
+      - { to: spectral-profiles, label: "homometric levels", type: conceptual, note: "Spectral Profiles Proposition 7.1 gives two six-point level sets with equal ratio laws. Paper II avoids this because group energies come in primary shells." }
+    added: "2026-12-22"
+
+  - id: reflective-mathematics
+    tier: frame
+    group: arithmetic
+    paper: reflective-mathematics
+    label: "Reflective mathematics"
+    eyebrow: "Reflective Mathematics · Edition 1.0 · 22 December 2026"
+    status: theorem
+    statusNote: "The monograph proves its numbered results under stated hypotheses. Some chapters import theorems from earlier papers and some results, such as Corollary 6.26, are conditional on a stated arithmetic input. It describes its review as internal, with no external peer review or personal verification of each proof implied."
+    note: "Four families of inverse problems, from prime-power counts of an integral map to histories in which a setting persists. Several questions from Papers I to VI and Two Geometries are answered, sharpened or left open with the reason stated."
+    equations:
+      - tag: "9.9"
+        title: "A lower bound for the sign kernel"
+        tex: '\lambda_{\min}\bigl(K_+^{\circ\alpha}\bigr)\ \ge\ \frac{2-\sqrt2}{2}\prod_{p\mid n}\bigl(1-p^{-\alpha}\bigr)>0\qquad(\alpha\ge1)'
+        interpretation: "Theorem 9.25 adds an explicit eigenvalue bound to Two Geometries Theorem 7.1. Exponents below one are not covered."
+      - tag: "6.4"
+        title: "The one-modulus estimate"
+        tex: 'u\ \ge\ \delta(1-\delta)^{(1-\delta)/\delta}\ \ge\ \delta/e'
+        interpretation: "Under hypothesis (6.10), Corollary 6.26 improves the general fixed-prime estimate for 0 < δ < 1. The best constant remains open."
+    read:
+      - { label: "Reflective Mathematics hub", href: "/reflective" }
+      - { label: "Complete web edition", href: "/research/reflective-mathematics" }
+      - { label: "Guide to principal results", href: "/research/reflective-mathematics/principal-results" }
+      - { label: "One orientation across the primes", href: "/research/reflective-mathematics/section-9-10" }
+    relations:
+      - { to: two-geometries, label: "sign kernels and inertia", type: mathematical, note: "Section 9.10 proves Theorem 9.25 with an explicit bound and applies Two Geometries Theorems 5.1, 6.1 and Propositions 5.5, 8.1, 9.1. Which powers below one work on the full quotient stays open." }
+      - { to: fixed-prime, label: "the fixed-prime constant", type: mathematical, note: "Corollary 6.26 gives u ≥ δ/e under (6.10). Proposition 6.19 gives the optimal coefficient one for matrices. The general constant stays open." }
+      - { to: sequence-fields, label: "imported degree and support results", type: mathematical, note: "Chapter 6 imports Theorem 10.1, Proposition H.2, Proposition H.3 and the support results of Appendix H." }
+      - { to: measured-subspaces, label: "construction and comparison", type: mathematical, note: "Theorem 6.14 imports Theorems 6.25, 7.19 and 8.16 with Definitions 2.16 and 2.25." }
+      - { to: common-arithmetic-integers, label: "settings for Chapter 7", type: mathematical, note: "Proposition 7.18 uses Theorem A194.1, Theorem 7.19 matches Proposition A234.2 and Theorem 7.20 uses Theorem A180.5." }
+      - { to: common-integral-images, label: "prime returns and the marked period", type: mathematical, note: "Chapter 7 gives the finite form of Theorem 11.1 and the setting of Theorem 21.2. Section 8.5 proves the matrix case of Theorem 5.2 directly." }
+    added: "2026-12-22"
+
   - id: integral-images
     tier: frame
     group: arithmetic
@@ -226,6 +373,7 @@ entries:
       - { label: "Arithmetic Observatory · Image", href: "/arithmetic/observatory/image" }
       - { label: "The Arithmetic Behind the Shadows", href: "/arithmetic" }
     relations:
+      - { to: two-geometries, label: "two measurements and a recovery target", type: conceptual, note: "Compare §2 with Signs Proposition 9.2. An extra observation changes recoverability in each problem, under different assumptions." }
       - { to: measured-subspaces, label: "conditional axiom import in Appendix A", type: mathematical, note: "Appendix A (Theorem A.1 and Corollary A.2) imports the measured-subspace laws conditionally to extend the cycle loss formulas to real depths. Sections 1 through 9 are independent of the global simultaneous inequality." }
       - { to: fixed-prime, label: "finite grouped minors vs scalar capacity", type: conceptual, note: "Section 8 compares finite grouped-minor contributions with the scalar determinant and half-entropy capacity budget." }
       - { to: foundation-minimal-completion, label: "least sufficient arithmetic record", type: conceptual, note: "Proposition 10.1 characterizes the least sufficient record for all homogeneous linear observations and for completed totals without transferring theorems across programmes." }

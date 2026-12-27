@@ -58,7 +58,10 @@ table { border-collapse: collapse; }
 .rv-menu-summary::-webkit-details-marker { display: none; }
 @media (min-width: 40em) { .rv-menu-summary { right: 1.5rem; } }
 @media (min-width: 64em) { .rv-menu-summary { right: 2rem; } }
-@media (max-width: 87.99em) { .site-header-bar { padding-right: 6.5rem; } }
+/* The script-free toggle sits beside the header bar. Reserve its full width
+   even after the shared desktop padding takes effect. */
+@media (max-width: 87.99em) { .site-header .site-header-bar { padding-right: 7.5rem; } }
+@media (min-width: 64em) and (max-width: 87.99em) { .site-header .site-header-bar { padding-right: 9.5rem; } }
 @media (min-width: 88em) { .rv-menu-details { display: none; } }
 .rv-menu-close { display: none; }
 .rv-menu-open { display: inline-flex; }
@@ -370,6 +373,17 @@ article table:not([class]) {
   white-space: nowrap;
 }
 
+/* Keep the label on the same scrollable line as its equation. Some
+   chapters load KaTeX after the site styles, so match the root as well. */
+:root .katex-display > .katex:has(> .katex-html > :is(.katex-tag, .tag)) {
+  min-width: max-content;
+}
+:root .katex-display > .katex > .katex-html > :is(.katex-tag, .tag) {
+  position: static;
+  display: inline-block;
+  margin-inline-start: 1.2em;
+}
+
 .katex {
   font-size: 1.08em;
 }
@@ -471,7 +485,10 @@ a[id]:empty {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* A positive duration enables transitions even on elements using
+       the initial transition-property: all. That retained desktop
+       widths for a frame when switching to the mobile layout. */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -806,37 +823,42 @@ a[id]:empty {
 /* The name stays on one line while there is room and folds to two when the reader's text is very large. */
 .site-brand span { min-width: 0; line-height: 1.08; overflow-wrap: normal; text-wrap: balance; }
 
+/* The four groups as words, each opening its drawer. Written so that it works with no script:
+   the drawer is a native popover (click, touch, keyboard) that a pointer also opens by resting on the word. */
 .site-nav { display: none; }
-.site-nav ul { display: flex; height: var(--header-height); align-items: center; }
-.site-nav li { display: flex; height: 100%; align-items: center; }
-.site-nav a {
+.site-nav-groups { display: flex; height: var(--header-height); }
+.site-nav-group { display: flex; }
+.site-nav-group > button {
   position: relative;
   display: flex;
-  height: 100%;
+  flex-direction: column;
   align-items: center;
-  padding: 0 0.36rem;
-  font-size: 0.77rem;
-  color: hsl(var(--muted-foreground));
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 clamp(0.8rem, 1.7vw, 1.9rem);
+  border: 0;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 460;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: hsl(var(--foreground) / 0.84);
   white-space: nowrap;
-  transition: color 0.15s ease;
+  cursor: pointer;
 }
-.site-nav a:hover { color: hsl(var(--foreground)); }
-.site-nav a[aria-current="page"] { color: hsl(var(--foreground)); }
-/* The current tab carries a brass index mark on the header's lower edge. */
-.site-nav a[aria-current="page"]::after {
-  content: "";
+.site-nav-group > button > span { position: absolute; bottom: 0.32rem; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: hsl(var(--lamp)); }
+.site-nav-panel {
   position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: -1px;
-  height: 2px;
-  background: hsl(var(--brass));
-}
-.site-nav li.site-nav-rule {
-  width: 1px;
-  height: 1.05rem;
-  margin: 0 0.45rem;
-  background: hsl(var(--border-strong));
+  z-index: 2;
+  inset: var(--header-height) 0 auto 0;
+  display: none;
+  width: auto;
+  height: auto;
+  max-height: calc(100dvh - var(--header-height));
+  margin: 0;
+  overflow: hidden auto;
 }
 
 .site-menu-toggle {
@@ -895,22 +917,13 @@ a[id]:empty {
   .site-header-bar { padding: 0 2rem; }
   .site-menu-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 88em) {
-  .site-header-bar { max-width: 104rem; gap: 1rem; padding: 0 1rem; }
+@media (min-width: 64em) {
+  .site-header-bar { max-width: 104rem; }
   .site-nav { display: block; }
-  .site-nav a { padding: 0 0.32rem; }
-  .site-nav li.site-nav-rule { margin: 0 0.3rem; }
-  .site-menu-toggle, .site-menu, .site-menu-fallback { display: none; }
+  .site-menu-fallback { display: none; }
 }
-@media (min-width: 88em) and (max-width: 91em) {
-  .site-nav a { font-size: 0.75rem; }
-}
-@media (min-width: 102em) {
-  .site-header-bar { gap: 1.5rem; padding: 0 2rem; }
-  .site-nav a { padding: 0 0.42rem; font-size: 0.81rem; }
-  .site-nav a[aria-current="page"]::after { left: 0.55rem; right: 0.55rem; }
-  .site-nav li.site-nav-rule { margin: 0 0.6rem; }
-}
+/* The two works served without scripts have a menu of their own below this width. */
+@media (min-width: 88em) { .rv-menu-details > .site-menu-toggle, .rv-menu-details > .site-menu { display: none; } }
 
 /* A page that needs the full window (the Atlas) opts out of the centred column. */
 #main:has(> .page-enter > .page-bleed) {
@@ -1126,10 +1139,536 @@ main p a:not([class*="rounded"]):not([class*="button"]):not([class*="btn"]):hove
 }
 .site-footer .section-label::before { display: none; }
 
+/* ============================================================
+   SITE CHROME IN SPACE
+   The header, menu and footer of every page, including the two
+   long works that are served as plain HTML with no script. So
+   everything here must look right with CSS alone; the pointer's
+   position (--mx, --my from src/components/shell.tsx) only adds to it.
+   ============================================================ */
+
+@property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.site-header {
+  border-bottom-color: hsl(var(--brass) / 0.22);
+  background: linear-gradient(180deg, rgb(5 6 9 / 0.94), rgb(6 7 10 / 0.72));
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+.site-header::after { opacity: 0.9; background:
+    repeating-linear-gradient(90deg, hsl(var(--lamp) / 0.55) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, hsl(var(--brass) / 0.4) 0 1px, transparent 1px 12px) 0 0 / 100% 3px no-repeat; }
+
+/* How far down the page you are: a lamp travelling along the engraved scale. */
+.site-header::before { content: ""; position: absolute; z-index: 1; right: 0; bottom: -1.5px; left: 0; height: 2px; pointer-events: none; transform: translateX(-101%);
+  background: linear-gradient(90deg, hsl(var(--brass) / 0.25), hsl(var(--brass) / 0.55) 55%, hsl(var(--lamp)) calc(100% - 7rem), #fff6e2 calc(100% - 1.2rem), #fff);
+  filter: drop-shadow(0 0 6px hsl(var(--glow-warm) / 0.95)) drop-shadow(0 3px 14px hsl(var(--glow-warm) / 0.75)); }
+@supports (animation-timeline: scroll()) {
+  .site-header::before { animation: travel linear both; animation-timeline: scroll(root block); }
+}
+@keyframes travel { from { transform: translateX(-101%); } to { transform: translateX(0); } }
+
+/* The mark: under the pointer the source lifts away from its two readouts. */
+.site-brand svg { overflow: visible; }
+.site-brand rect { transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s ease; }
+.site-brand:hover rect:nth-child(1) { transform: translate(4px, 3px); opacity: 0.8; }
+.site-brand:hover rect:nth-child(3) { transform: translate(-3px, -3px); }
+
+/* The four words: the one under the pointer casts two shadows, and its drawer comes down from the bar. */
+.site-nav-group > button { transition: color 0.25s ease, text-shadow 0.4s var(--ease-out); }
+.site-nav-group > button::after { content: ""; position: absolute; right: 0.9rem; bottom: -1px; left: 0.9rem; z-index: 3; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #fff3d9 50%, transparent); box-shadow: 0 0 12px 1px hsl(var(--glow-warm) / 0.9), 0 6px 22px 3px hsl(var(--glow-warm) / 0.4); opacity: 0; transform: scaleX(0.2); transition: opacity 0.3s ease, transform 0.45s var(--ease-out); }
+.site-nav-group[data-here] > button { color: #fff8ea; }
+.site-nav-group[data-here] > button::after { opacity: 0.75; transform: none; }
+.site-nav-group:hover > button, .site-nav-group > button:is(:focus-visible, [aria-expanded="true"]) { color: #fff; text-shadow: -0.4em 0.55em 0.18em hsl(var(--glow) / 0.42), 0.42em 0.62em 0.2em hsl(var(--glow-warm) / 0.5); }
+.site-nav-group:hover > button::after, .site-nav-group > button:is(:focus-visible, [aria-expanded="true"])::after { opacity: 1; transform: none; }
+.site-nav-group > button > span { text-shadow: none; }
+
+/* A drawer: the sections of a group as plates hung from one brass rail. All seventeen plates are one
+   picture (public/shadow/v2/base-seals.webp, five across); --seal says which one a section has. A new tab
+   shows the first until it is given a place here. */
+.site-nav-panel, .site-nav::after { background:
+    linear-gradient(180deg, transparent, hsl(44 60% 74%) 30%, hsl(var(--brass)) 55%, #1a130a) 0 1.72rem / 100% 5px no-repeat,
+    radial-gradient(52rem 15rem at 50% 0, hsl(28 60% 46% / 0.2), transparent 72%),
+    linear-gradient(180deg, #0a0b0f, #050609); }
+.site-nav-panel { min-height: 14.5rem; justify-content: center; gap: clamp(0.4rem, 1.5vw, 2.2rem); padding: 1.45rem max(1.5rem, calc(50vw - 47rem)) 1.5rem; list-style: none; border: 0; border-bottom: 1px solid hsl(var(--brass) / 0.55); box-shadow: 0 1px 0 #000, 0 2.6rem 4rem -1rem rgb(0 0 0 / 0.85); color: inherit; }
+.site-nav-panel li { flex: 0 1 9.5rem; min-width: 0; }
+.site-nav-panel a { --seal: 0 0; display: block; padding-bottom: 0.4rem; border-radius: 0.8rem; font-family: var(--font-serif); font-size: 1.125rem; font-weight: 460; line-height: 1.15; letter-spacing: -0.012em; text-align: center; text-wrap: balance; color: hsl(var(--foreground) / 0.92); transition: color 0.25s ease, text-shadow 0.4s var(--ease-out); }
+.site-nav-panel a::before { content: ""; display: block; width: min(100%, 8.4rem); aspect-ratio: 1; margin: 0 auto 0.55rem; background: url("/shadow/v2/base-seals.webp") var(--seal) / 500% 400% no-repeat; transform-origin: 53% 2%; transition: transform 0.9s var(--ease-out), opacity 0.35s ease; }
+.site-nav-panel a:is(:hover, :focus-visible) { color: #fff; text-shadow: -0.4em 0.5em 0.17em hsl(var(--glow) / 0.42), 0.42em 0.58em 0.2em hsl(var(--glow-warm) / 0.52); }
+.site-nav-panel a:is(:hover, :focus-visible)::before { transform: rotate(-3.5deg) scale(1.05); }
+.site-nav-panel:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible)::before { opacity: 0.5; }
+.site-nav-panel a[aria-current="page"] { color: hsl(var(--lamp)); }
+.site-nav-panel a:focus-visible { outline: 2px solid hsl(var(--lamp)); outline-offset: -2px; }
+.site-nav-panel a[href="/source-readout"] { --seal: 25% 0; } .site-nav-panel a[href="/atlas"] { --seal: 50% 0; } .site-nav-panel a[href="/arithmetic"] { --seal: 75% 0; } .site-nav-panel a[href="/arithmetic/observatory"] { --seal: 100% 0; }
+.site-nav-panel a[href="/reflective"] { --seal: 0 33.333%; } .site-nav-panel a[href="/arithmetic/two-geometries"] { --seal: 25% 33.333%; } .site-nav-panel a[href="/quantum-measurement"] { --seal: 50% 33.333%; } .site-nav-panel a[href="/consciousness"] { --seal: 75% 33.333%; } .site-nav-panel a[href="/riemann-hypothesis"] { --seal: 100% 33.333%; }
+.site-nav-panel a[href="/discovery"] { --seal: 0 66.667%; } .site-nav-panel a[href="/monograph"] { --seal: 25% 66.667%; } .site-nav-panel a[href="/papers"] { --seal: 50% 66.667%; } .site-nav-panel a[href="/articles"] { --seal: 75% 66.667%; } .site-nav-panel a[href="/problems"] { --seal: 100% 66.667%; }
+.site-nav-panel a[href="/research-map"] { --seal: 0 100%; } .site-nav-panel a[href="/about"] { --seal: 25% 100%; }
+
+/* What opens it. Each on its own line: a browser that lacks one keeps the others. */
+.site-nav-panel:popover-open { position: fixed; display: flex; }
+@media (hover: hover) {
+  /* A parked pointer must not hide an open menu, even in the instant
+     between the trigger losing focus and its first link receiving focus. */
+  .site-header:not([data-quiet]) .site-nav:not(:has(:popover-open)) .site-nav-group:hover > .site-nav-panel { display: flex; }
+}
+@supports not selector(:popover-open) { .site-nav-group:focus-within > .site-nav-panel { display: flex; } }
+/* The drawer's own dark stays for a moment, so going from word to word never shows the page between two drawers. */
+.site-nav::after { content: ""; position: absolute; z-index: 1; inset: var(--header-height) 0 auto 0; height: 14.5rem; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav::after { transition: opacity 0.22s ease 0.12s; }
+  .site-nav:has(.site-nav-panel:hover)::after, .site-nav:has(.site-nav-group:hover)::after { opacity: 1; }
+  .site-header[data-quiet] .site-nav::after { opacity: 0; transition: none; }
+  .site-nav-panel { animation: drawer 0.28s ease 0.12s backwards; }
+  @keyframes drawer { from { opacity: 0; } }
+  .site-nav-panel a::before { animation: hang 1.15s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s backwards; }
+  .site-nav-panel li:nth-child(even) a::before { animation-name: hang-back; }
+  @keyframes hang { from { rotate: 9deg; } } @keyframes hang-back { from { rotate: -7deg; } }
+}
+
+.site-menu-toggle { border-color: hsl(var(--brass) / 0.5); background: radial-gradient(5rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--glow-warm) / 0.28), transparent 72%), linear-gradient(175deg, hsl(222 11% 15%), hsl(222 14% 7%)); }
+.site-menu-toggle:hover { border-color: hsl(var(--lamp)); background: radial-gradient(5rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--glow-warm) / 0.5), transparent 72%), linear-gradient(175deg, hsl(222 11% 17%), hsl(222 14% 8%)); }
+
+/* The menu fills the window: words on the left, the plate turning on the right. */
+.site-menu { background: radial-gradient(60rem 40rem at 92% 10%, hsl(28 45% 42% / 0.18), transparent 66%), linear-gradient(180deg, #07080b, #040507); }
+.site-menu.is-full { position: absolute; top: 100%; right: 0; left: 0; display: block; height: calc(100dvh - var(--header-height)); max-height: none; overflow: hidden auto; animation: menu-open 0.5s var(--ease-out); }
+.site-menu.is-full .site-menu-inner { position: relative; z-index: 1; min-height: 100%; }
+.site-menu-plate { position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
+.site-menu-plate .plate { position: absolute; top: 4rem; right: -48vw; width: 118vw; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 62%); mask-image: linear-gradient(90deg, transparent 8%, #000 62%); }
+.site-menu a { position: relative; border-radius: 0.6rem; transition: background-color 0.3s ease; }
+.site-menu a strong { font-size: 1.45rem; font-weight: 480; letter-spacing: -0.018em; line-height: 1.2; transition: color 0.25s ease, text-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out); }
+.site-menu a:hover, .site-menu a[aria-current="page"] { background: radial-gradient(18rem circle at var(--mx, 0%) var(--my, 50%), hsl(var(--glow-warm) / 0.17), transparent 75%); }
+.site-menu a:is(:hover, :focus-visible) strong { color: #fff; transform: translate(0.2rem, -2px); text-shadow: -0.3em 0.42em 0.13em hsl(var(--glow) / 0.42), 0.32em 0.5em 0.16em hsl(var(--glow-warm) / 0.52); }
+@keyframes menu-open { from { opacity: 0; clip-path: circle(0 at calc(100% - 4rem) 0); } 40% { opacity: 1; } to { clip-path: circle(150% at calc(100% - 4rem) 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(1.1rem); } }
+.site-menu.is-full section { animation: rise 0.7s var(--ease-out) backwards; }
+.site-menu.is-full section:nth-child(2) { animation-delay: 70ms; } .site-menu.is-full section:nth-child(3) { animation-delay: 140ms; } .site-menu.is-full section:nth-child(4) { animation-delay: 210ms; }
+@media (max-width: 63.99em) { .site-menu.is-full .site-menu-plate { position: sticky; top: 0; height: 100%; margin-bottom: calc(var(--header-height) - 100dvh); } }
+@media (min-width: 64em) {
+  /* Two columns that fit the window whole: the programmes, with the longest notes, have one to themselves.
+     Everything is measured by the window's height, so nothing is cut off on a short screen. */
+  .site-menu.is-full { --step: clamp(0.62rem, 1.55vh, 1rem); }
+  .site-menu.is-full .site-menu-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto auto 1fr; align-content: center; gap: 0 3rem; width: 63%; max-width: 62rem; margin: 0; padding: calc(var(--step) * 1.5) 1rem calc(var(--step) * 1.5) max(2rem, calc(50vw - 46rem)); }
+  .site-menu.is-full section { grid-column: 1; padding-bottom: calc(var(--step) * 1.5); }
+  .site-menu.is-full section[aria-labelledby="menu-programmes"] { grid-column: 2; grid-row: 1 / span 3; }
+  .site-menu.is-full ul { margin-top: calc(var(--step) * 0.35); gap: 0; }
+  .site-menu.is-full a { padding-block: calc(var(--step) * 0.36); gap: 0; }
+  .site-menu.is-full a strong { font-size: clamp(1.14rem, 2.66vh, 1.6rem); }
+  .site-menu.is-full a span { font-size: clamp(0.8125rem, 1.72vh, 1rem); line-height: 1.38; }
+  .site-menu-plate .plate { top: 50%; right: -10vw; width: min(51vw, 104vh); opacity: 1; -webkit-mask-image: none; mask-image: none; translate: 0 -50%; }
+}
+
+/* The footer: the night side of a world, with the first light on its edge. */
+.site-footer { margin-top: 0; padding-top: clamp(7rem, 15vw, 14rem); border-top: 0; overflow: clip; isolation: isolate; }
+.site-footer::before { z-index: -1; top: clamp(4rem, 9vw, 8rem); left: 50%; width: max(150rem, 210vw); height: auto; aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 0, hsl(212 42% 13%), hsl(218 38% 6%) 12%, #050608 26%);
+  box-shadow: inset 0 2px 1px -0.5px hsl(36 100% 90% / 0.95), inset 0 5px 12px hsl(28 95% 66% / 0.55), inset 0 26px 90px hsl(var(--glow) / 0.28), 0 -1px 8px hsl(32 100% 74% / 0.6), 0 -14px 70px hsl(24 90% 58% / 0.28), 0 -40px 170px hsl(200 80% 50% / 0.16);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 40%, #000 60%, transparent 80%); mask-image: linear-gradient(90deg, transparent 20%, #000 40%, #000 60%, transparent 80%); }
+#main:has(> .page-enter > .page-bleed) + .site-footer, .keep-exploring + .site-footer { margin-top: 0; }
+.site-footer-inner { max-width: 80rem; padding-top: 0; }
+.site-footer-lead { grid-column: 1 / -1; text-align: center; }
+.site-footer-name { font-size: min(12.4vw, 10.9rem); white-space: nowrap; font-weight: 420; line-height: 0.92; letter-spacing: -0.055em; padding-bottom: 0.12em; color: transparent;
+  background: radial-gradient(26rem circle at var(--mx, 50%) calc(var(--my, 0px) - 12rem), #fffaf0, hsl(36 55% 74%) 34%, transparent 75%), linear-gradient(180deg, hsl(36 40% 84%), hsl(212 22% 36%) 88%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(calc(-0.35rem - var(--tx, 0) * 1.6rem) 0.9rem 0.35rem hsl(var(--glow) / 0.2)) drop-shadow(calc(0.4rem - var(--tx, 0) * 2.4rem) 1.2rem 0.5rem hsl(26 90% 40% / 0.28)); }
+.site-footer-tagline { max-width: none; margin-top: 1rem; font-size: 1.0625rem; }
+.site-footer a { transition: color 0.25s ease, text-shadow 0.35s var(--ease-out); }
+.site-footer a:hover { color: #fff; text-shadow: -0.4em 0.5em 0.18em hsl(var(--glow) / 0.42), 0.42em 0.6em 0.2em hsl(var(--glow-warm) / 0.5); }
+.site-footer-colophon { border-top-color: hsl(var(--brass) / 0.22); color: hsl(220 7% 62%); }
+@media (min-width: 60em) { .site-footer-inner { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); } }
+
+/* Both document heads opt in before the first paint when motion is enabled. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 2; }
+/* The object is carried over too: from one page to the next the browser moves it to its new place. */
+.stage > .plate, .rv-main::before { view-transition-name: plate; }
+::view-transition-group(plate) { animation-duration: 0.75s; animation-timing-function: cubic-bezier(0.3, 0.72, 0.12, 1); }
+::view-transition-old(root) { animation: leave 0.32s ease both; }
+::view-transition-new(root) { animation: arrive 0.6s var(--ease-out) both; }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(0.9rem); } }
+.page-enter { animation: arrive-in 0.7s var(--ease-out); }
+@keyframes arrive-in { from { opacity: 0; } 30% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .site-menu.is-full, .site-menu.is-full section, .page-enter { animation: none; }
+  .site-brand rect, .site-menu a strong { transition: none; transform: none !important; }
+}
+
+/* >>> READING */
+/* ============================================================
+   READING
+   The long texts: research editions, the monograph, articles, paper
+   notes, and the programme readers. Five older sets of class names
+   (.ed-, .pi-, .quantum-, .sr-, .rh-) and the MDX articles share one
+   page here: a chapter opens large, the text keeps a steady measure,
+   equations stand in a little light, results are lit plates, and the
+   chapters on either side are doors with light behind them.
+
+   Two works are plain HTML with no script (.rv-main), so everything
+   is CSS. Nothing moves behind text. All of it is for the screen:
+   printing keeps the plain style.
+   ============================================================ */
+
+@property --door { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@media screen {
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) {
+  --reading-size: clamp(1.125rem, 1.02rem + 0.36vw, 1.25rem);
+  --reading-leading: 1.74;
+  --ruled: linear-gradient(90deg, hsl(var(--brass) / 0.75), hsl(var(--brass) / 0.16) 46%, transparent);
+  --rail-line: hsl(var(--brass) / 0.26);
+}
+
+/* ---------- The setting of the two script-free works ----------
+   They get the same sky and the same dim plate as every other reading
+   page, as pictures. */
+body:has(> .rv-main) { position: relative; }
+body:has(> .rv-main) .site-atmosphere { background:
+    radial-gradient(1.3px 1.3px at 23px 41px, hsl(0 0% 100% / 0.42) 45%, transparent 55%) 0 0 / 347px 331px,
+    radial-gradient(1px 1px at 190px 120px, hsl(205 80% 88% / 0.34) 45%, transparent 55%) 0 0 / 521px 467px,
+    radial-gradient(1.6px 1.6px at 310px 262px, hsl(38 85% 84% / 0.34) 45%, transparent 55%) 0 0 / 733px 619px,
+    linear-gradient(180deg, #07080b, #06070a); }
+.rv-main { position: relative; z-index: 0; }
+.rv-main::before { content: ""; position: absolute; z-index: -1; top: -5rem; right: 0; width: 17rem; height: 30rem; opacity: 0.55; pointer-events: none; background: url("/shadow/v1/still-chords.webp") 0 0 / 30rem 30rem no-repeat; }
+/* The two longest works are served without scripts, so their object is turned here: a new view for each part of the book. */
+.rv-main::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-1.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(3)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-2.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(4)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-3.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(5)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-4.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(6), .rv-toc-group:nth-child(7)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-5.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(8), .rv-toc-group:nth-child(9)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-6.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(10), .rv-toc-group:nth-child(11)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-7.webp"); }
+.rv-main:has(:is(.rv-toc-group:nth-child(12)) a[aria-current])::before { background-image: url("/shadow/v2/turn-common-arithmetic-integers-8.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"])::before { background-image: url("/shadow/v2/turn-reflective-mathematics-1.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-7"], a[href$="mathematics/chapter-8"], a[href$="mathematics/chapter-9"], a[href$="mathematics/chapter-10"], a[href$="mathematics/chapter-11"], a[href$="mathematics/chapter-12"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-2.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-13"], a[href$="mathematics/chapter-14"], a[href$="mathematics/chapter-15"], a[href$="mathematics/chapter-16"], a[href$="mathematics/chapter-17"], a[href$="mathematics/chapter-18"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-3.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-19"], a[href$="mathematics/chapter-20"], a[href$="mathematics/chapter-21"], a[href$="mathematics/chapter-22"], a[href$="mathematics/chapter-23"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-4.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-24"], a[href$="mathematics/chapter-25"], a[href$="mathematics/chapter-26"], a[href$="mathematics/chapter-27"], a[href$="mathematics/chapter-28"], a[href$="mathematics/chapter-29"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-5.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-30"], a[href$="mathematics/chapter-31"], a[href$="mathematics/chapter-32"], a[href$="mathematics/chapter-33"], a[href$="mathematics/chapter-34"], a[href$="mathematics/chapter-35"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-6.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-36"], a[href$="mathematics/chapter-37"], a[href$="mathematics/chapter-38"], a[href$="mathematics/chapter-39"], a[href$="mathematics/chapter-40"], a[href$="mathematics/chapter-41"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-7.webp"); }
+.rv-main:has(a[href="/research/reflective-mathematics"]):has(.rv-toc-group :is(a[href$="mathematics/chapter-42"], a[href$="mathematics/chapter-43"], a[href$="mathematics/chapter-44"], a[href$="mathematics/chapter-45"], a[href$="mathematics/chapter-46"], a[href$="mathematics/appendix-a"], a[href$="mathematics/appendix-b"], a[href$="mathematics/appendix-c"], a[href$="mathematics/appendix-d"], a[href$="mathematics/appendix-e"], a[href$="mathematics/appendix-f"], a[href$="mathematics/references"]))::before { background-image: url("/shadow/v2/turn-reflective-mathematics-8.webp"); }
+@media (min-width: 48em) { .rv-main::before { top: -7rem; right: min(0px, 50% - 50vw); width: 28rem; height: 40rem; background-size: 40rem 40rem; opacity: 0.6; } }
+
+/* ---------- Where you are ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > .ed-links:first-of-type, .pi-breadcrumb, .quantum-reader-breadcrumb, .sr-breadcrumb, .rh-breadcrumb) { display: block; max-width: 34rem; margin-block: 0; font: 400 0.75rem/1.75 var(--font-mono); letter-spacing: 0.04em; text-transform: none; color: hsl(var(--faint-foreground)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > .ed-links:first-of-type, .pi-breadcrumb, .quantum-reader-breadcrumb, .sr-breadcrumb, .rh-breadcrumb) a { color: hsl(var(--muted-foreground)); text-decoration: none; transition: color 0.2s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > .ed-links:first-of-type, .pi-breadcrumb, .quantum-reader-breadcrumb, .sr-breadcrumb, .rh-breadcrumb) a:hover { color: hsl(var(--accent-strong)); text-decoration: underline; }
+
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > .ed-links:first-of-type, .pi-breadcrumb, .quantum-reader-breadcrumb, .sr-breadcrumb) > span:not([aria-current]) { margin-inline: 0.55em; color: hsl(var(--brass)); }
+
+/* ---------- The opening of a chapter ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > header, .pi-hero, .quantum-reader-header, .sr-reader-header, .rh-chapter-header, .rh-hero, .ra-reader-header, .alignment-reader-header, article.mx-auto > header) { position: relative; margin-block: 0 clamp(1.8rem, 4vw, 3rem); padding: clamp(3.2rem, 8vw, 7rem) 0 clamp(1.6rem, 3vw, 2.4rem); border-bottom: 0; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > header, .pi-hero, .quantum-reader-header, .sr-reader-header, .rh-chapter-header, .rh-hero, .ra-reader-header, .alignment-reader-header, article.mx-auto > header)::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 7px; pointer-events: none;
+  background: linear-gradient(hsl(var(--brass) / 0.6), hsl(var(--brass) / 0.6)) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, hsl(var(--brass) / 0.8) 0 1px, transparent 1px 60px), repeating-linear-gradient(90deg, hsl(var(--brass) / 0.5) 0 1px, transparent 1px 12px) 0 0 / 100% 4px no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 92%); mask-image: linear-gradient(90deg, #000, transparent 92%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader, .pi-hero, .quantum-reader-header, .sr-reader-header, .rh-chapter-header, .rh-hero, .rh-search,  .ra-reader-header, .alignment-reader-header, article.mx-auto > header) h1 { max-width: 19ch; margin: 1.1rem 0 1.5rem; font-family: var(--font-serif); font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4rem); font-weight: 420; line-height: 1.04; letter-spacing: -0.034em; text-wrap: balance; color: hsl(38 32% 93%); text-shadow: 0 0 2.5rem rgb(5 6 9 / 0.9), 0 1px 0.5rem rgb(5 6 9 / 0.6); }
+/* A long title takes a longer line instead of a taller block. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-edition h1 { font-size: clamp(2.2rem, 1.35rem + 3vw, 3.9rem); max-width: 21ch; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-kicker, .sr-eyebrow, .rh-kicker, .alignment-kicker, .ra-reader-header .c-eyebrow, article.mx-auto > header > p.font-mono:first-child) { font: 500 0.75rem/1.6 var(--font-mono); letter-spacing: 0.13em; text-transform: uppercase; color: hsl(var(--brass)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-summary, .pi-subtitle, .quantum-reader-subtitle, .ra-standfirst, .rh-lead) { max-width: 38rem; font: 400 clamp(1.2rem, 1.1rem + 0.4vw, 1.42rem)/1.55 var(--font-serif); color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) article.mx-auto > header > p.text-lg { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.42rem); line-height: 1.55; color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.pi-byline, .quantum-reader-byline, .rh-byline, .ra-byline, .alignment-byline, .sr-reader-meta) { font-size: 0.875rem; line-height: 1.75; color: hsl(var(--muted-foreground)); }
+
+.w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto > :is(header, nav:first-of-type) .text-faint { color: hsl(var(--muted-foreground)); }
+
+/* How far through the work this chapter is. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reading-position progress, .sr-reader-header progress, .monograph-progress) { height: 3px; border-radius: 3px; overflow: visible; background: repeating-linear-gradient(90deg, hsl(var(--brass) / 0.5) 0 1px, transparent 1px 12px), hsl(222 10% 14%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reading-position progress, .sr-reader-header progress, .monograph-progress)::-webkit-progress-bar { background: transparent; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reading-position progress, .sr-reader-header progress, .monograph-progress)::-webkit-progress-value { border-radius: 3px; background: linear-gradient(90deg, hsl(var(--brass) / 0.45), hsl(var(--lamp)) 86%, #fff); box-shadow: 0 0 12px hsl(var(--glow-warm) / 0.7); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reading-position progress, .sr-reader-header progress, .monograph-progress)::-moz-progress-bar { border-radius: 3px; background: linear-gradient(90deg, hsl(var(--brass) / 0.45), hsl(var(--lamp)) 86%, #fff); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-reading-position { font-size: 0.75rem; letter-spacing: 0.04em; }
+
+/* What can be done with the page: plain, engraved links with light under them. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-downloads, .ra-links, .rh-actions, .pi-actions, .ed-reader > .ed-links:not(:first-of-type), .ed-reader footer .ed-links) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.6rem; margin-top: 1.6rem; font: 500 0.875rem/1.4 var(--font-sans); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-downloads, .ra-links, .rh-actions, .pi-actions, .ed-reader > .ed-links:not(:first-of-type), .ed-reader footer .ed-links) > a:not(.sr-button, .c-button-primary, .rh-primary, .ed-first) { padding: 0.5rem 0.9rem; border: 1px solid transparent; border-radius: 0.6rem; color: hsl(var(--foreground) / 0.9); text-decoration: none;
+  background: linear-gradient(174deg, hsl(222 11% 14%), hsl(222 14% 8%)) padding-box, linear-gradient(174deg, hsl(41 26% 38%), hsl(222 9% 19%)) border-box; transition: color 0.25s ease, box-shadow 0.35s ease, transform 0.2s var(--ease-out); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-downloads, .ra-links, .rh-actions, .pi-actions, .ed-reader > .ed-links:not(:first-of-type), .ed-reader footer .ed-links) > a:not(.sr-button, .c-button-primary, .rh-primary, .ed-first):hover { color: #fff; text-decoration: none; transform: translateY(-1px); box-shadow: 0 0 0 1px hsl(var(--lamp) / 0.55), 0 0.9rem 2rem -0.9rem hsl(var(--glow-warm) / 0.6); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-first, .rh-primary, .alignment-reader .alignment-button:not(.alignment-button-outline)) { padding: 0.72rem 1.25rem; border: 0; border-radius: 0.7rem; color: #14110b; font: 600 1rem/1.4 var(--font-sans); text-decoration: none; background: linear-gradient(174deg, #f6e8cd, #d3b27c); box-shadow: inset 0 0 0 1px rgb(255 240 210 / 0.35), inset 0 -2px 0 rgb(90 60 20 / 0.35), 0 0.9rem 2.4rem -0.9rem hsl(36 80% 60% / 0.55); transition: box-shadow 0.35s ease, transform 0.2s var(--ease-out), filter 0.35s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-first, .rh-primary, .alignment-reader .alignment-button:not(.alignment-button-outline)):hover { color: #0d0a05; text-decoration: none; filter: brightness(1.06); transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgb(255 246 226 / 0.6), inset 0 -2px 0 rgb(90 60 20 / 0.3), 0 1.2rem 3.6rem -0.8rem hsl(36 90% 62% / 0.85); }
+
+/* The way into the contents, under a chapter's title. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details > summary { width: fit-content; max-width: 100%; padding: 0.45rem 0; list-style: none; font: 500 0.875rem/1.45 var(--font-sans); color: hsl(var(--accent)); text-decoration: underline; text-decoration-color: hsl(var(--accent) / 0.4); text-underline-offset: 0.3em; transition: color 0.2s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details > summary::-webkit-details-marker { display: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details > summary::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.75em 0.14em 0.1em; border: solid hsl(var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details[open] > summary::before { transform: rotate(45deg); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details > summary:hover { color: hsl(var(--accent-strong)); }
+
+/* The statements and proofs of a section, and the headings inside them, open with the same brass arrow. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-arguments summary { width: fit-content; max-width: 100%; padding: 0.45rem 0; list-style: none; cursor: pointer; font: 500 0.875rem/1.45 var(--font-sans); color: hsl(var(--accent)); text-decoration: underline; text-decoration-color: hsl(var(--accent) / 0.4); text-underline-offset: 0.3em; transition: color 0.2s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-arguments summary::-webkit-details-marker { display: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-arguments summary::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.75em 0.14em 0.1em; border: solid hsl(var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-arguments, .ed-stages)[open] > summary::before { transform: rotate(45deg); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-arguments summary:hover { color: hsl(var(--accent-strong)); }
+
+/* ---------- The text ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .pi-prose, .quantum-publication-text, .ra-publication-text, .continuity-publication-text, .sr-technical, .rh-reading-body) { font-family: var(--font-serif); font-size: var(--reading-size); line-height: var(--reading-leading); color: hsl(40 16% 88%); hanging-punctuation: first last; hyphens: manual; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-publication-text p { margin: 1.15em 0; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text .ed-lead) { margin: 0 0 1.6em; padding-bottom: 0; font-size: 1.24em; line-height: 1.46; color: hsl(var(--lamp)); text-wrap: pretty; }
+/* The first letter of an article or monograph chapter. */
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto > div.border-t > p:first-child::first-letter { -webkit-initial-letter: 3; initial-letter: 3; margin-right: 0.12em; font-weight: 380; color: hsl(var(--lamp)); text-shadow: 0 0 1.4rem hsl(var(--glow-warm) / 0.55); }
+}
+.w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto > div.border-t { border-top: 0; margin-top: 0; }
+
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-publication-text, .quantum-environment, .quantum-publication-text section, .quantum-publication-text div) > .quantum-anchor:empty { display: block; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-publication-text > .quantum-anchor:first-child + :is(p, h2, .quantum-anchor + h2, .quantum-anchor + p) { margin-top: 0; }
+
+/* Headings inside a chapter stand on a ruled line that fades out. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > h2, .ed-text h3:not(.ed-toc-head), .pi-prose > h2, .pi-main section > h2, .quantum-publication-text h2, .ra-publication-text h2, .continuity-publication-text h2, .sr-technical h2, .rh-reading-body h2, .rh-intro > h2, article.mx-auto h2) { margin: 2.4em 0 0.85em; padding: 0 0 0.5em; border: 0; border-bottom: 1px solid; border-image: var(--ruled) 1; font-family: var(--font-serif); font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.05rem); font-weight: 460; line-height: 1.16; letter-spacing: -0.022em; color: hsl(38 32% 93%); text-wrap: balance; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.pi-prose > a:first-child + h2, .pi-prose > h2:first-child, .quantum-publication-text > h2:first-child, .sr-technical > h2:first-child, .pi-main section:first-child > h2:first-child) { margin-top: 0.2em; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text h4:not(.ed-para-head), .pi-prose h3, .quantum-publication-text h3, .ra-publication-text h3, .continuity-publication-text h3, .sr-technical h3, .rh-reading-body h3, article.mx-auto > div h3) { font-family: var(--font-serif); font-size: clamp(1.28rem, 1.2rem + 0.35vw, 1.48rem); font-weight: 520; line-height: 1.25; letter-spacing: -0.012em; color: hsl(38 30% 91%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-text h4.ed-para-head { font-size: 1.08em; color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .quantum-publication-text, .sr-technical, .rh-reading-body, .pi-prose) :target:not(:empty) { border-radius: 0.25rem; outline: 0; background: hsl(var(--glow-warm) / 0.1); box-shadow: 0 0 0 0.5rem hsl(var(--glow-warm) / 0.1), 0 0 2.4rem hsl(var(--glow-warm) / 0.16); }
+
+/* ---------- Results are lit plates ----------
+   The light always comes from the upper left. Brass for what is proved,
+   the cool light for what is defined, amber for what is assumed. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.edition-result, .quantum-environment:not(.quantum-proof, .quantum-abstract), .math-environment, .sr-technical :is(.theorem, .lemma, .proposition, .corollary, .definition, .convention, .assumption)) { --tone: var(--glow-warm);
+  position: relative; margin: 2.4em 0; padding: 1.35rem clamp(1.1rem, 3vw, 1.9rem) 1.15rem; border: 1px solid transparent; border-radius: 0.9rem; overflow: visible;
+  background: radial-gradient(34rem 15rem at 0 0, hsl(var(--tone) / 0.095), transparent 72%) padding-box, linear-gradient(170deg, hsl(222 13% 9.6%), hsl(222 15% 6.2%)) padding-box, radial-gradient(26rem 14rem at 0 0, hsl(var(--tone) / 0.75), transparent 78%) border-box, linear-gradient(hsl(222 9% 17%), hsl(222 9% 13%)) border-box;
+  box-shadow: 0 1.6rem 3rem -2rem #000; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.edition-result:is([id^="definition"], [id^="notation"], [id^="convention"], [id^="construction"]), .quantum-definition, .math-environment[data-kind="definition"], .sr-technical :is(.definition, .convention)) { --tone: 192 70% 58%; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-assumption, .quantum-counterexample, .sr-technical .assumption, .edition-result:is([id^="assumption"], [id^="hypothesis"], [id^="open"], [id^="conjecture"])) { --tone: 32 92% 56%; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-remark, .quantum-example, .math-environment[data-kind="remark"], .math-environment[data-kind="proof-sketch"], .edition-result:is([id^="remark"], [id^="example"], [id^="question"])) { --tone: 220 12% 58%; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .edition-mainthm { background: radial-gradient(44rem 22rem at 0 0, hsl(var(--glow-warm) / 0.17), transparent 74%) padding-box, linear-gradient(170deg, hsl(222 13% 10.5%), hsl(222 15% 6.4%)) padding-box, radial-gradient(40rem 22rem at 0 0, hsl(var(--lamp)), transparent 82%) border-box, linear-gradient(hsl(41 24% 28%), hsl(222 9% 15%)) border-box; box-shadow: 0 0 5rem -1.5rem hsl(var(--glow-warm) / 0.32), 0 1.6rem 3rem -2rem #000; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-text :is(.edition-result, .edition-proof) > h4 { margin: 0 0 0.75em; font-size: 1.08em; font-weight: 600; line-height: 1.38; letter-spacing: -0.004em; color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .edition-result:is([id^="definition"], [id^="notation"], [id^="convention"], [id^="construction"]) > h4 { color: hsl(var(--accent-strong)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .edition-result:is([id^="remark"], [id^="example"], [id^="question"]) > h4 { color: hsl(38 20% 82%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.edition-result, .quantum-environment, .math-environment) > :last-child { margin-bottom: 0.2em; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-environment-heading { margin-bottom: 0.9rem; font: 600 0.8125rem/1.6 var(--font-mono); letter-spacing: 0.07em; color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-environment-heading > span { font: 600 1.0625rem/1.5 var(--font-serif); color: hsl(var(--foreground)); }
+.w:is([data-mode="reading"], [data-mode="door"]) .math-environment::after { display: none; }
+
+/* A proof is quieter: set in, beside a line that runs down to its end mark. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.edition-proof, .quantum-proof, .sr-technical .proof) { position: relative; margin: 1.6em 0 2.8em; padding: 0.1rem 0 0.1rem clamp(1.1rem, 2.6vw, 1.9rem); border: 0; border-radius: 0; background: linear-gradient(180deg, hsl(var(--brass) / 0.55), hsl(var(--brass) / 0.14) 40%, hsl(var(--brass) / 0.4)) 0 0 / 1px 100% no-repeat; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-text .edition-proof > h4 { font-style: italic; font-weight: 500; color: hsl(38 20% 82%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.edition-proof::after, .quantum-qed, .ed-qed) { color: hsl(var(--lamp)); text-shadow: 0 0 0.8rem hsl(var(--glow-warm) / 0.9); }
+
+/* ---------- Equations have room and a little light ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text .edition-formula, .quantum-equation) > .katex-display { margin: 0 auto; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text .edition-formula, .quantum-equation, .pi-prose > .katex-display, .sr-technical .math.display, article.mx-auto > div > .katex-display, article.mx-auto p > .katex-display, .pi-prose p > .katex-display) { margin: 1.7em 0; padding: 0.7rem 0.4rem; border-radius: 0.6rem; background: radial-gradient(46% 62% at 50% 50%, hsl(var(--glow-warm) / 0.075), transparent); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.edition-result, .edition-proof, .quantum-environment, .math-environment) :is(.edition-formula, .quantum-equation) { margin-block: 1.15em; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-equation > .katex-display { padding-block: 0.5rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.eq-nos, .quantum-equation-number, .katex-tag) { color: hsl(var(--brass)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .eq-nos { font-size: 0.8125rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-equation-number { font-size: 0.8125rem; }
+.w:is([data-mode="reading"], [data-mode="door"]) .equation-panel { padding: 1.8rem 1.5rem; border: 1px solid transparent; border-radius: 0.9rem; background: radial-gradient(32rem 14rem at 50% 0, hsl(var(--glow-warm) / 0.13), transparent 74%) padding-box, linear-gradient(170deg, hsl(222 13% 10%), hsl(222 15% 6.4%)) padding-box, radial-gradient(20rem 9rem at 50% 0, hsl(var(--lamp)), transparent 80%) border-box, linear-gradient(hsl(222 9% 17%), hsl(222 9% 13%)) border-box; }
+/* Formulas set as drawings: as large, as bright and as centred as the written ones. */
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical .sr-formula { margin-block: 1.5rem; border-color: transparent; background: radial-gradient(50% 70% at 50% 40%, hsl(var(--glow-warm) / 0.08), transparent); }
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical .sr-formula-scroll { padding-block: 0.6rem; font-size: calc(var(--reading-size) * 0.98); }
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical .sr-formula img { margin-inline: auto; }
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical :is(.sr-formula img, .sr-vector-inline) { filter: invert(1) brightness(0.97) drop-shadow(0 0 0.35px hsl(40 20% 92% / 0.9)); }
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical .sr-formula :is(figcaption, details) { font: 0.75rem/1.6 var(--font-sans); color: hsl(var(--muted-foreground)); }
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical .sr-formula summary { width: fit-content; font: inherit; }
+
+/* Reassembled expressions in the original source-vector readers. A
+   display, including its tag, scrolls as a single keyboard target. */
+.sr-technical .sr-checked-body { font: var(--reading-size)/var(--reading-leading) var(--font-serif); overflow-wrap: anywhere; }
+.sr-technical .sr-checked-body .katex { font-size: 1.02em; }
+.sr-technical .sr-checked-equation { display: flex; align-items: center; gap: 0.3rem; max-width: 100%; overflow-x: auto; padding: 0.55rem 0.12rem; }
+.sr-technical .sr-checked-equation > .katex-display { flex: none; overflow: visible; min-width: max-content; margin: 0 auto; padding: 0.3rem; }
+.sr-technical .sr-checked-equation > .katex-display > .katex > .katex-html > .katex-tag { position: static; display: inline-block; margin-inline-start: 1em; font-size: 0.88em; }
+.sr-technical .sr-checked-body > .katex { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; padding-block: .15em; }
+.sr-technical .sr-formula[data-vector-part] { text-align: left; }
+.sr-technical .sr-formula[data-vector-part] summary { padding: .35rem 0; color: hsl(var(--accent)); }
+.sr-technical .sr-formula[data-vector-part] pre { font: .84rem/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+.w:is([data-mode="reading"], [data-mode="door"]) .sr-technical .sr-formula[data-vector-part^="-"] { margin-top: -1.5rem; padding-top: 0; background: transparent; }
+.sr-technical :is(.sr-checked-equation, .sr-formula-scroll, .sr-checked-body > .katex):focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: -2px; }
+/* A gold edge where a formula or table runs on past the side of the page.
+   Each edge has its own animation over the last few pixels of the scroll at
+   that side, so it is lit only while more than that is out of sight. Rounding
+   makes many short formulae a pixel or two "wider" than their box: for those
+   the animation never leaves its dark part. No script: the streamed
+   monographs have none. */
+@property --more-left { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --more-right { syntax: "<number>"; inherits: false; initial-value: 0; }
+@supports (animation-timeline: scroll(self x)) {
+  @media screen {
+    :is(.ed-text .edition-formula, .ed-text .ed-table-wrap, .sr-checked-equation, .sr-formula-scroll, .quantum-equation) {
+      box-shadow: inset calc(var(--more-left) * 3px) 0 hsl(var(--brass) / .65), inset calc(var(--more-right) * -3px) 0 hsl(var(--brass) / .65);
+      animation: more-left linear both, more-right linear both;
+      animation-timeline: scroll(self x), scroll(self x);
+      animation-range: 0px 6px, calc(100% - 6px) 100%;
+    }
+  }
+  @media screen and (max-width:40em) {
+    .ed-text :is(p,li) .katex:not(.katex-display>.katex) {
+      box-shadow: inset calc(var(--more-left) * 3px) 0 hsl(var(--brass) / .65), inset calc(var(--more-right) * -3px) 0 hsl(var(--brass) / .65);
+      animation: more-left linear both, more-right linear both;
+      animation-timeline: scroll(self x), scroll(self x);
+      animation-range: 0px 6px, calc(100% - 6px) 100%;
+    }
+  }
+  @keyframes more-left { 0%, 99% { --more-left: 0; } 100% { --more-left: 1; } }
+  @keyframes more-right { 0% { --more-right: 1; } 1%, 100% { --more-right: 0; } }
+}
+
+/* ---------- Tables, figures, code, quotations, notes ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) article :is(td, th) { overflow-wrap: break-word; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-table-wrap { width: fit-content; max-width: 100%; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-publication-table { margin: 2.4rem 0 3rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-publication-table .quantum-anchor { display: block; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-publication-table > p { margin-block: 0; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-publication-table > .quantum-table-wrap { margin-block: 1rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text .ed-table-wrap, .quantum-table-wrap, article div.my-7.overflow-auto) { border: 0; border-block: 1px solid hsl(var(--brass) / 0.55); border-radius: 0; background: linear-gradient(180deg, hsl(222 13% 9% / 0.75), transparent 9rem); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .quantum-publication-text, .pi-prose, article.mx-auto) table { font-family: var(--font-sans); font-size: 0.96875rem; line-height: 1.55; font-variant-numeric: tabular-nums lining-nums; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .quantum-publication-text, article) :is(th, td) { padding: 0.8rem 1rem; border-bottom: 1px solid hsl(222 9% 17%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .quantum-publication-text, article) thead th { border-bottom-color: hsl(var(--brass) / 0.4); background: transparent; color: hsl(var(--lamp)); font: 600 0.8125rem/1.45 var(--font-sans); letter-spacing: 0.01em; text-transform: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .quantum-publication-text, article) tbody tr { transition: background-color 0.2s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .quantum-publication-text, article) tbody tr:hover { background: hsl(var(--glow-warm) / 0.045); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .pi-prose, .quantum-publication-text) figure > img { border-radius: 0.8rem; box-shadow: 0 0 0 1px hsl(var(--brass) / 0.3), 0 2.4rem 4rem -2rem #000, 0 0 5rem -2.4rem hsl(var(--glow-warm) / 0.5); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .pi-prose, .quantum-publication-text) figcaption { max-width: 40rem; margin-top: 1.1rem; font: 0.9375rem/1.6 var(--font-sans); color: hsl(var(--muted-foreground)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text .ed-code, article pre) { border: 1px solid hsl(222 9% 17%); border-radius: 0.8rem; background: linear-gradient(170deg, hsl(222 14% 8.4%), hsl(222 16% 5%)); box-shadow: inset 0 1px 0 hsl(var(--lamp) / 0.12); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .pi-prose, .sr-technical, article.mx-auto) blockquote { margin: 1.9em 0; padding: 0.1em 0 0.1em 1.5em; border-left: 2px solid; border-image: linear-gradient(180deg, hsl(var(--lamp)), hsl(var(--brass) / 0.2)) 1; font-size: calc(var(--reading-size) * 1.06); font-style: italic; color: hsl(38 28% 84%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) article blockquote > p { font-size: inherit; color: inherit; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, article.mx-auto) hr { height: 5px; margin: 3.4rem auto; border: 0; width: min(18rem, 60%); background: linear-gradient(hsl(var(--brass) / 0.6), hsl(var(--brass) / 0.6)) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, hsl(var(--brass) / 0.6) 0 1px, transparent 1px 12px); -webkit-mask-image: linear-gradient(90deg, transparent, #000, transparent); mask-image: linear-gradient(90deg, transparent, #000, transparent); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) article.mx-auto > section > p:not([class*="text-xs"], [class*="font-mono"], .section-label) { font-family: var(--font-serif); font-size: var(--reading-size); line-height: var(--reading-leading); }
+/* The heading after a rule needs no second rule above it. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) article.mx-auto :is(hr + h2, h2 + h2) { margin-top: 0; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-source-note, .pi-scope, .rv-banner, .rv-placeholder) { border: 1px solid hsl(222 9% 18%); border-radius: 0.8rem; padding: 1.2rem 1.4rem; background: linear-gradient(170deg, hsl(222 13% 9.4%), hsl(222 15% 6.4%)); font-size: 0.9375rem; line-height: 1.65; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-banner { border-color: hsl(var(--amber) / 0.4); }
+
+/* ---------- Contents ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-contents, .ed-text .ed-sections ol, .rh-contents, .ed-text .ed-toc) a { text-decoration: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-contents a, .ed-text .ed-sections a) { position: relative; border-bottom: 1px solid hsl(222 9% 15.5%); color: hsl(38 22% 88%); font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.35; transition: color 0.25s ease, padding 0.35s var(--ease-out), background-color 0.3s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-contents a, .ed-text .ed-sections a):hover { padding-left: 0.6rem; color: #fff; text-decoration: none; background: linear-gradient(90deg, hsl(var(--glow-warm) / 0.13), transparent 70%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-contents a[aria-current] { color: hsl(var(--lamp)); background: linear-gradient(90deg, hsl(var(--glow-warm) / 0.17), transparent 70%); box-shadow: inset 2px 0 0 hsl(var(--lamp)); padding-left: 0.8rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group { border: 0; border-top: 1px solid hsl(var(--brass) / 0.32); border-radius: 0; padding: 0.55rem 0; background: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group > summary { flex-wrap: nowrap; padding: 0.45rem 0; list-style: none; font: 500 1.25rem/1.35 var(--font-serif); letter-spacing: -0.01em; color: hsl(38 28% 90%); transition: color 0.25s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group > summary::-webkit-details-marker { display: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group > summary > span:first-child::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.75em 0.14em 0.15em; border: solid hsl(var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group[open] > summary > span:first-child::before { transform: rotate(45deg); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group > summary:hover { color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group > summary small { flex: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rv-toc-group .ed-contents a { font-size: 1.0625rem; }
+
+/* The rail beside the text. A lamp marks the chapter and, where the
+   browser can tell, the section being read. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-aside, .sr-reader-aside, .ra-toc, .alignment-toc, .continuity-toc, .pi-toc) { font: 0.875rem/1.5 var(--font-sans); scrollbar-width: thin; scrollbar-color: hsl(var(--brass) / 0.4) transparent; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-aside, .sr-reader-aside, .ra-toc, .alignment-toc, .continuity-toc, .pi-toc) summary { padding: 0.35rem 0; font: 500 0.75rem/1.5 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: hsl(var(--brass)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents ol, .c-all-contents ol, .ra-toc ol, .alignment-toc ol, .continuity-toc ol, .pi-toc ol, .sr-reader-aside nav, .sl-all-contents nav) { gap: 0; margin: 0.5rem 0 0 0.3rem; padding: 0; list-style: none; border-left: 1px solid var(--rail-line); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents, .c-all-contents, .ra-toc, .alignment-toc, .continuity-toc, .pi-toc) li { margin: 0; padding: 0; border: 0; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .pi-toc ul { margin: 0; padding: 0 0 0.5rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents li, .c-all-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc li, .sr-reader-aside nav, .sl-all-contents nav, .chapter-rail li) > a { position: relative; display: block; padding: 0.38rem 0 0.38rem 1.05rem; color: hsl(var(--muted-foreground)); text-decoration: none; transition: color 0.25s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents .quantum-toc-subsection, .ra-subsection, .pi-toc ul li) > a { padding-left: 1.9rem; font-size: 0.8125rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents li, .c-all-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc li, .sr-reader-aside nav, .sl-all-contents nav, .chapter-rail li) > a::before { content: ""; position: absolute; top: 0.95em; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: #fff4dc; opacity: 0; transform: scale(0.2); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); box-shadow: 0 0 0 1px hsl(var(--lamp) / 0.5), 0 0 10px 2px hsl(var(--glow-warm) / 0.95), 0 0 26px 7px hsl(var(--glow-warm) / 0.4); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents li, .c-all-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc li, .sr-reader-aside nav, .sl-all-contents nav, .chapter-rail li) > a:hover { color: hsl(var(--foreground)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents li, .c-all-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc li, .sr-reader-aside nav, .sl-all-contents nav, .chapter-rail li) > a[aria-current] { color: hsl(var(--lamp)); font-weight: 500; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader-contents li, .c-all-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc li, .sr-reader-aside nav, .sl-all-contents nav, .chapter-rail li) > a[aria-current]::before { opacity: 1; transform: none; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.sr-reader-aside nav, .alignment-toc li, .continuity-toc li) > a { display: flex; gap: 0.6rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-key-links { gap: 0.9rem; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-key-links a { height: 100%; padding: 1.15rem 1.25rem; border: 1px solid transparent; border-radius: 0.9rem; font: 500 1.125rem/1.35 var(--font-serif); color: hsl(38 28% 90%); text-decoration: none; background: linear-gradient(168deg, hsl(222 13% 10.5%), hsl(222 15% 6.4%)) padding-box, linear-gradient(168deg, hsl(41 26% 36%), hsl(222 9% 15%) 60%) border-box; transition: color 0.25s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-key-links a:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 0 0 1px hsl(var(--lamp) / 0.5), 0 1.4rem 2.6rem -1.4rem hsl(var(--glow-warm) / 0.55); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-key-links span { margin-top: 0.4rem; font: 0.8125rem/1.5 var(--font-mono); color: hsl(var(--brass)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-contents > li { border-top-color: hsl(var(--brass) / 0.28); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-contents > li > a { font-size: 1.1875rem; color: hsl(38 28% 90%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-contents a:hover { color: hsl(var(--lamp)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.alignment-toc, .continuity-toc) a { font-size: 0.84375rem; line-height: 1.5; }
+@supports (scroll-target-group: auto) {
+  .w:is([data-mode="reading"], [data-mode="door"]) :is(.quantum-reader-contents ol, .ra-toc details:first-child ol, .alignment-toc ol, .continuity-toc ol, .pi-toc ul, .chapter-rail ol) { scroll-target-group: auto; }
+  .w:is([data-mode="reading"], [data-mode="door"]) :is(.quantum-reader-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc ul li, .chapter-rail li) > a:target-current { color: hsl(var(--lamp)); }
+  .w:is([data-mode="reading"], [data-mode="door"]) :is(.quantum-reader-contents li, .ra-toc li, .alignment-toc li, .continuity-toc li, .pi-toc ul li, .chapter-rail li) > a:target-current::before { opacity: 1; transform: none; }
+}
+
+/* ---------- On to the next chapter ----------
+   Two doors, each a little open. Light falls through the gap and widens
+   when a door is pointed at. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: clamp(4rem, 9vw, 7rem) 0 2.5rem; padding: 0; border: 0; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) > a:not(.quantum-chapter-contents-link), .w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors a:is([rel="prev"], [rel="next"]) { --door: 0; --hinge: 0%; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 11.5rem; max-width: none; padding: 1.5rem 1.6rem; overflow: hidden; border: 1px solid transparent; border-radius: 1rem; font: 440 clamp(1.15rem, 1rem + 0.6vw, 1.5rem)/1.24 var(--font-serif); letter-spacing: -0.014em; text-align: left; text-decoration: none; text-wrap: balance; color: hsl(38 28% 90%);
+  background: radial-gradient(calc(9rem + var(--door) * 20rem) calc(13rem + var(--door) * 9rem) at var(--hinge) 42%, hsl(var(--glow-warm) / calc(0.3 + var(--door) * 0.24)), transparent 74%) padding-box, linear-gradient(168deg, hsl(222 13% 10%), hsl(222 16% 5.4%)) padding-box, radial-gradient(14rem 13rem at var(--hinge) 42%, hsl(var(--lamp)), transparent 82%) border-box, linear-gradient(hsl(222 9% 19%), hsl(222 9% 12%)) border-box;
+  transition: --door 0.6s var(--ease-out), transform 0.5s var(--ease-out), color 0.3s ease, box-shadow 0.6s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) > a:last-child:not(:first-child), .w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors a[rel="next"] { --hinge: 100%; text-align: right; align-items: flex-end; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) > a:not(.quantum-chapter-contents-link)::before, .w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors a:is([rel="prev"], [rel="next"])::before { content: ""; position: absolute; top: 12%; bottom: 36%; left: var(--hinge); width: 3px; margin-left: -1.5px; border-radius: 3px; background: #fff6e2; box-shadow: 0 0 calc(12px + var(--door) * 16px) calc(1px + var(--door) * 5px) hsl(var(--glow-warm)), 0 0 calc(50px + var(--door) * 60px) calc(6px + var(--door) * 16px) hsl(var(--glow-warm) / 0.5); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) > a:not(.quantum-chapter-contents-link):is(:hover, :focus-visible), .w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors a:is([rel="prev"], [rel="next"]):is(:hover, :focus-visible) { --door: 1; color: #fff; text-decoration: none; transform: translateY(-3px); box-shadow: 0 2rem 4rem -2rem hsl(var(--glow-warm) / 0.5); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-chapter-navigation span, .rh-pagination small, .sr-chapter-navigation small, .chapter-doors a > span:first-child:not(:only-child)) { display: block; margin: 0 0 0.6rem; font: 500 0.75rem/1.5 var(--font-mono); letter-spacing: 0.05em; text-transform: none; color: hsl(var(--brass)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-chapter-navigation strong { margin: 0; font: inherit; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-chapter-navigation .quantum-chapter-contents-link { grid-column: 1 / -1; grid-row: 2; justify-self: center; display: inline-flex; padding: 0.6rem 1.2rem; border: 1px solid hsl(var(--brass) / 0.4); border-radius: 0.7rem; font-size: 0.9375rem; color: hsl(var(--foreground)); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .quantum-chapter-navigation .quantum-chapter-contents-link:hover { border-color: hsl(var(--lamp)); }
+
+.w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(4rem, 9vw, 7rem); padding-top: 0; border-top: 0; }
+.w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+.w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors a > span { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
+
+/* The record of publication, after the text. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > footer { display: block; margin-top: 3rem; padding-top: 1.8rem; border-top: 1px solid; border-image: var(--ruled) 1; font-size: 0.9375rem; }
+
+.w:is([data-mode="reading"], [data-mode="door"]) .quantum-reader > section > h2 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.008em; }
+
+/* ---------- Searching a work ---------- */
+.w:is([data-mode="reading"], [data-mode="door"]) .rh-search > h1 { margin-top: clamp(3rem, 7vw, 6rem); }
+.w:is([data-mode="reading"], [data-mode="door"]) .rh-search form button { flex: none; padding: 0 1.4rem; border: 0; border-radius: 0.8rem; color: #14110b; font: 600 1rem/1 var(--font-sans); background: linear-gradient(174deg, #f6e8cd, #d3b27c); box-shadow: inset 0 0 0 1px rgb(255 240 210 / 0.35), inset 0 -2px 0 rgb(90 60 20 / 0.35); transition: filter 0.3s ease, box-shadow 0.35s ease; }
+.w:is([data-mode="reading"], [data-mode="door"]) .rh-search form button:hover { filter: brightness(1.07); box-shadow: inset 0 0 0 1px rgb(255 246 226 / 0.6), 0 0.6rem 2.4rem -0.6rem hsl(36 90% 62% / 0.85); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.sr-search, .c-search, .rh-search) input:is([type="search"], [type="text"], :not([type])) { width: 100%; padding: 0.95rem 1.15rem; border: 1px solid transparent; border-radius: 0.8rem; color: hsl(var(--foreground)); font: 1.0625rem/1.4 var(--font-sans); background: radial-gradient(26rem 5rem at 0 100%, hsl(var(--glow-warm) / 0.12), transparent 80%) padding-box, linear-gradient(174deg, hsl(222 15% 5.4%), hsl(222 13% 9.4%)) padding-box, linear-gradient(174deg, hsl(222 9% 20%), hsl(41 34% 44%)) border-box; box-shadow: inset 0 0.5rem 1.2rem -0.6rem #000; transition: box-shadow 0.35s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.sr-search, .c-search, .rh-search) input:focus { box-shadow: inset 0 0.5rem 1.2rem -0.6rem #000, 0 0 0 1px hsl(var(--lamp) / 0.8), 0 0 3rem -0.6rem hsl(var(--glow-warm) / 0.6); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-search-results li { border-top-color: hsl(222 9% 16%); transition: background-color 0.25s ease; }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-search-results li:hover { background: linear-gradient(90deg, hsl(var(--glow-warm) / 0.08), transparent 70%); }
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .rh-search-results a { font: 500 1.1875rem/1.35 var(--font-serif); }
+
+/* ---------- Measures and columns ---------- */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader { max-width: 49rem; }
+/* Text keeps its measure; results, formulas and tables may run a little wider. */
+:is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-text, .pi-prose, .quantum-publication-text, .ra-publication-text, .continuity-publication-text, .sr-technical, .rh-reading-body) > :is(p, ul, ol, h2, h3, h4, blockquote) { max-width: 44.5rem; }
+@media (min-width: 80em) {
+  /* The contents of a research edition stand in the rail, beside the first lines. */
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader { max-width: none; padding-left: 17.7rem; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > * { max-width: 49rem; }
+  /* Keep the statement guide in the text column. Both lists can be open at once. */
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details:not(.ed-arguments) { position: absolute; z-index: 1; top: calc(100% + clamp(1.8rem, 4vw, 3rem)); left: -17.7rem; width: 14.5rem; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details:not(.ed-arguments)[open] > :not(summary) { max-height: calc(100vh - 12rem); margin-top: 0.6rem; padding-right: 0.6rem; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: hsl(var(--brass) / 0.4) transparent; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details :is(.ed-contents a, .rv-toc-group .ed-contents a) { grid-template-columns: minmax(1.6em, max-content) minmax(0, 1fr); padding: 0.5rem 0; font: 0.9375rem/1.4 var(--font-sans); }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details .ed-contents a small { grid-column: 2; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) .ed-reader > header > details .rv-toc-group > summary { flex-wrap: wrap; font-size: 1.0625rem; }
+  .w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto:has(> .chapter-rail) { display: grid; grid-template-columns: 13.5rem minmax(0, 44rem); column-gap: 4.2rem; max-width: none; justify-content: start; }
+  .w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto:has(> .chapter-rail) > * { grid-column: 2; min-width: 0; }
+  .w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto > .chapter-rail { grid-column: 1; grid-row: 3 / span 40; align-self: start; position: sticky; top: 6rem; max-height: calc(100vh - 8rem); margin: 1rem 0 0; padding: 0 0.5rem 0 0.3rem; overflow: auto; border: 0; background: none; box-shadow: none; scrollbar-width: thin; scrollbar-color: hsl(var(--brass) / 0.4) transparent; }
+  .w:is([data-mode="reading"], [data-mode="door"]) article.mx-auto > .chapter-rail ol { display: block; border-left: 1px solid var(--rail-line); }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reading-layout, .pi-layout, .sr-reading-layout, .ra-reader-layout, .alignment-reader-layout, .continuity-reading-layout) { grid-template-columns: 13.5rem minmax(0, 49rem); gap: 4.2rem; }
+  .w:is([data-mode="reading"], [data-mode="door"]) :is(.quantum-reader-header, .quantum-reader-breadcrumb) { margin-left: 0; }
+  /* The opening lines stand over the text, not over the rail. */
+  .w:is([data-mode="reading"], [data-mode="door"]) article:has(> :is(.quantum-reading-layout, .pi-layout, .sr-reading-layout, .ra-reader-layout, .alignment-reader-layout)) > :is(.quantum-reader-header, .quantum-reader-breadcrumb, .pi-breadcrumb, .pi-hero, .sr-breadcrumb, .sr-reader-header, .ra-reader-header, .alignment-reader-header, .quantum-chapter-navigation) { margin-left: 17.7rem; }
+  .w:is([data-mode="reading"], [data-mode="door"]) :is(.quantum-reader-header, .pi-hero, .sr-reader-header, .ra-reader-header, .alignment-reader-header, .quantum-chapter-navigation) { max-width: 49rem; }
+  .w:is([data-mode="reading"], [data-mode="door"]) .rh-edition :is(.rh-chapter, .rh-intro, .rh-hero, .rh-search, article > .rh-breadcrumb) { max-width: 49rem; margin-left: 17.7rem; margin-right: 0; }
+  .w:is([data-mode="reading"], [data-mode="door"]) .rh-edition .rh-chapter > .rh-breadcrumb { margin-left: 0; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.quantum-reader, .pi-edition, .sr-reader) { max-width: none; }
+}
+/* On a narrow page the plate is behind the opening lines, so those are brighter. */
+@media (max-width: 63.99em) {
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > .ed-links:first-of-type, .pi-breadcrumb, .quantum-reader-breadcrumb, .sr-breadcrumb, .rh-breadcrumb), :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > .ed-links:first-of-type, .pi-breadcrumb, .quantum-reader-breadcrumb, .sr-breadcrumb, .rh-breadcrumb) :is(a, [aria-current]) { color: hsl(40 14% 84%); text-shadow: 0 0 6px #050609, 0 0 2px #050609; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.section-label, .quantum-reader-kicker, .sr-eyebrow, .rh-kicker) { text-shadow: 0 0 6px #050609, 0 0 2px #050609; }
+}
+@media (max-width: 50em) {
+  .w:is([data-mode="reading"], [data-mode="door"]) .pi-toc details[open] > ol { max-height: 17rem; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: hsl(var(--brass) / 0.4) transparent; }
+}
+@media (max-width: 47.99em) {
+  .rv-main::before { top: -0.7rem; width: 12.1rem; height: 14rem; opacity: 0.9; background-size: 14rem 14rem; }
+  :is(.w.w.w[data-mode="reading"], .rv-main.rv-main.rv-main) article > :is(nav:first-of-type, .quantum-reader-breadcrumb, .pi-breadcrumb, .sr-breadcrumb, .rh-breadcrumb, .ed-links:first-of-type):not(header ~ *) { max-width: 48vw; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-reader > header, .pi-hero, .quantum-reader-header, .sr-reader-header, .rh-chapter-header, .rh-hero, .ra-reader-header, .alignment-reader-header, article.mx-auto > header) { padding-top: 6.5rem; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) { gap: 0.7rem; }
+  :is(.w:is([data-mode="reading"], [data-mode="door"]), .rv-main) :is(.ed-pager, .pi-pagination, .rh-pagination, .sr-chapter-navigation, .quantum-chapter-navigation) > a:not(.quantum-chapter-contents-link), .w:is([data-mode="reading"], [data-mode="door"]) .chapter-doors a:is([rel="prev"], [rel="next"]) { min-height: 10rem; padding: 1.1rem; font-size: 1.0625rem; }
+}
+}
+/* <<< READING */
+
 .ed-reader{--rh-rule:hsl(var(--border-strong));--rh-quiet:hsl(var(--muted-foreground));max-width:51rem;margin:auto;min-width:0;overflow-wrap:anywhere}
 /* Printed glyph dimensions are in PDF points. Bring their x-height up to the reading size. */
 .ed-reader .rh-formula-original .rh-notation-vector{zoom:1.65}
+/* A retained fragment link within running prose must stay on that line. */
+.ed-reader .rh-prose .rh-source-anchor { display:inline-block; width:0; height:0 }
+.ed-reader .rh-inline-math .rh-notation-vector { max-width:none }
+.ed-reader .rh-formula[data-equation-part]::before {
+  display: block;
+  content: attr(aria-label);
+  font-size: .86rem;
+  font-weight: 600;
+  margin-block-end: .35rem;
+}
 .ed-reader .rh-reading-body .rh-formula-transcript{max-width:100%;overflow-x:auto}
+.ed-reader .rh-semantic-display{margin:.55rem 0;font-size:1em}
+.ed-reader .rh-semantic-display .katex{font-size:1.02em}
+.ed-reader .rh-semantic-display>.katex-display{margin-block:.55em}
+.ed-reader .rh-semantic-display:focus-visible{outline-offset:-2px}
+.ed-reader .rh-formula .rh-printed-source{margin:.45rem 0}
+.ed-reader .rh-paired-reading{display:inline-block;margin-block:.4rem;font:1rem/1.5 var(--font-sans);text-decoration:underline}
 .ed-reader .rh-reading-body h2{font-size:1.45em;font-weight:560}
 .ed-reader .rh-reading-body table{font:1rem/1.55 var(--font-sans);text-align:left}
 .ed-reader .rh-reading-body th,.ed-reader .rh-reading-body td{padding:.6rem}
@@ -1190,6 +1729,25 @@ main p a:not([class*="rounded"]):not([class*="button"]):not([class*="btn"]):hove
 .ed-text table{font:1rem/1.5 var(--font-sans);min-width:32rem;margin:auto}
 .ed-text th,.ed-text td{padding:.65rem;border-bottom:1px solid hsl(var(--border-strong));text-align:left;vertical-align:top}
 .ed-reader summary{cursor:pointer;color:hsl(var(--accent))}
+.ed-arguments{margin-top:.5rem;overflow-wrap:anywhere}
+.ed-replay{margin:1.8rem 0 2.4rem;max-width:67ch;border-left:2px solid hsl(var(--brass)/.55);padding-inline-start:clamp(.9rem,3vw,1.5rem)}
+.ed-replay h2{margin:0 0 .55rem;font:1.5rem/1.35 var(--font-serif)}
+.ed-replay p{font:1.03rem/1.68 var(--font-sans);margin:.6rem 0}
+.ed-replay a{text-underline-offset:.2em;text-decoration:underline}
+.ed-arguments nav{font:.96rem/1.6 var(--font-sans);margin-top:.8rem}
+.ed-arguments nav p{max-width:62ch;color:hsl(var(--muted-foreground));font-size:.88rem}
+.ed-arguments nav ol{list-style:none;padding:0;margin:0}
+.ed-arguments nav>ol>li{border-top:1px solid hsl(var(--brass)/.25);padding:.9rem 0}
+.ed-arguments nav>ol>li>a{color:hsl(var(--lamp));font:1.16rem/1.45 var(--font-serif)}
+.ed-arguments a{display:inline-block;max-width:100%;padding:.18rem 0;color:hsl(var(--accent))}
+.ed-arguments a:hover,.ed-arguments a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.ed-arguments :is(a,summary):focus-visible{outline:2px solid hsl(var(--accent));outline-offset:.15rem}
+.ed-arguments .ed-proof-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:.22rem 1.25rem;margin-top:.18rem}
+.ed-arguments .ed-record{color:hsl(var(--brass))}
+.ed-arguments .ed-stages{max-width:66ch;margin-top:.25rem}
+.ed-arguments .ed-stages ol{border-inline-start:1px solid hsl(var(--brass)/.4);padding-inline-start:1rem;margin:.65rem 0 0 .22rem}
+.ed-arguments .ed-stages li+li{margin-top:.25rem}
+@media print{.ed-arguments{display:none}}
 .ed-contents{margin:1rem 0 2rem}
 .ed-contents a{display:grid;align-items:baseline;grid-template-columns:2em 1fr auto;gap:.45em;padding:1rem 0;border-bottom:1px solid hsl(var(--border-strong));font-size:1.07rem}
 .ed-contents a[aria-current]{color:hsl(var(--lamp))}
@@ -1221,3 +1779,59 @@ main p a:not([class*="rounded"]):not([class*="button"]):not([class*="btn"]):hove
 .rv-pilot-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 1.5rem;font:.88rem/1.4 var(--font-sans)}
 .rv-pilot-strip a{padding:.42rem .75rem;border:1px solid hsl(var(--border-strong));border-radius:6px;background:hsl(var(--surface));color:hsl(var(--accent))}
 .rv-pilot-strip a:hover{border-color:hsl(var(--accent)/.6);text-decoration:none}
+/* Editions transcribed from a published PDF */
+.ed-text .ed-page{position:relative;top:-.2em}
+.ed-text .ed-nb{white-space:nowrap}
+.ed-text .ed-nb>.katex:not(.katex-display>.katex){max-width:calc(100% - .6em)}
+/* Keep a tuple and its following punctuation together on the smallest
+   phones. Ordinary prose can still take the full reading size. */
+@media screen and (max-width:21.5em){
+  .ed-text :is(p,li) .katex:not(.katex-display>.katex){font-size:max(1rem,.925em)}
+}
+.ed-text .ed-sc{font-variant-caps:small-caps}
+.ed-text .ed-qed{color:hsl(var(--brass));margin-left:.4em}
+.ed-text .ed-end{margin:0;text-align:right}
+.ed-text .ed-end:not(:has(.ed-qed)){height:0}
+.ed-text .ed-centre{text-align:center}
+.edition-proof:has(>.ed-open)::after{content:none}
+.edition-result>h4 .katex,.edition-proof>h4 .katex{font-size:1em}
+.ed-text ol.explicit-steps:has(>li>.ed-label){padding-left:0}
+.ed-text ol.explicit-steps>li:has(>.ed-label){display:grid;grid-template-columns:minmax(1.9em,max-content) minmax(0,1fr);column-gap:.65em}
+.ed-text .ed-label{color:hsl(var(--brass));font-variant-numeric:lining-nums;white-space:nowrap}
+.ed-text ol.explicit-steps>li:has(>.ed-label+div>.edition-formula:only-child){align-items:center}
+.ed-text ol.explicit-steps>li>.ed-label+div>.edition-formula:only-child{margin:0;padding:.12em 0;background:none}
+.ed-text ol.explicit-steps>li>.ed-label+div>.edition-formula:only-child>.katex-display{margin:0;padding:0}
+.ed-text li>div>p:first-child,.ed-text li>p:first-child{margin-top:0}
+.ed-text li>div>p:last-child,.ed-text li>p:last-child{margin-bottom:.2em}
+.ed-text .ed-table-wrap:has(>.eq-nos){display:flex;align-items:center;gap:1rem}
+.ed-text figure.ed-table .ed-table-wrap{margin-bottom:.6em}
+.ed-text table.ed-compact{min-width:0}
+.ed-text table.ed-program{min-width:0;width:100%;line-height:1.65}
+.ed-text .ed-program [data-loop-depth] td{padding-block:.32rem;border:0}
+.ed-text .ed-program [data-loop-depth="1"] td{padding-inline-start:1.85rem}
+.ed-text .ed-program [data-loop-depth="2"] td{padding-inline-start:3.05rem}
+.ed-text .ed-program [data-loop-depth="0"] td{padding-block-start:.8rem}
+.ed-text :is(th,td).is-c{text-align:center}
+.ed-text :is(th,td).is-r{text-align:right;font-variant-numeric:tabular-nums}
+.ed-text thead th{vertical-align:bottom;color:hsl(var(--lamp))}
+.ed-text figure>img[style]{display:block;box-sizing:content-box;max-width:calc(100% - 1.8rem);height:auto;margin:auto;padding:.9rem}
+.ed-text .ed-code{overflow-x:auto;margin:1.3em 0;padding:.9rem 1.1rem;border:1px solid hsl(var(--border-strong));border-radius:6px;background:hsl(var(--surface));font:.92rem/1.7 var(--font-mono)}
+.ed-text .ed-code:focus-visible{outline:2px solid hsl(var(--accent));outline-offset:2px}
+.ed-text code{font-family:var(--font-mono);font-size:.9em;overflow-wrap:anywhere}
+.ed-text .ed-toc small,.ed-text h3 small{color:hsl(var(--brass));font:.8rem var(--font-mono);white-space:nowrap}
+.ed-text .ed-sections{margin:2.4rem 0 1rem;font-family:var(--font-sans)}
+.ed-text .ed-sections ol,.ed-text ul.ed-toc,.ed-text ul.ed-index{list-style:none;padding:0}
+.ed-text .ed-sections li{margin:0}
+.ed-text .ed-sections a{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:.4em;padding:.72rem 0;border-bottom:1px solid hsl(var(--border-strong));font-size:1.02rem;line-height:1.45;text-decoration:none}
+.ed-text .ed-sections a:hover{text-decoration:underline}
+.ed-text .ed-sections a>span{color:hsl(var(--brass));font:.82rem/1.8 var(--font-mono)}
+.ed-text .ed-toc li{display:flex;justify-content:space-between;gap:1rem;margin:0;padding:.45rem 0;border-bottom:1px solid hsl(var(--border)/.7);font:1rem/1.5 var(--font-sans)}
+.ed-text .ed-toc-head{margin:2rem 0 .4rem;font-size:1.2rem}
+.ed-text .ed-index{columns:2;column-gap:2.4rem;font:.98rem/1.55 var(--font-sans)}
+.ed-text .ed-index li{margin:.28em 0;padding-left:1.2em;text-indent:-1.2em;break-inside:avoid}
+.ed-text .ed-index li.is-sub{padding-left:2.4em}
+@media(max-width:40em){
+  .ed-text .ed-index{columns:1}
+  .ed-text .ed-sections a{grid-template-columns:3.1em minmax(0,1fr)}
+  .ed-text figure>img[style]{padding:.35rem;max-width:calc(100% - .7rem)}
+}

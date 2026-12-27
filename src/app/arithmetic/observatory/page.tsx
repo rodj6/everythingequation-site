@@ -1,5 +1,5 @@
 import {guides} from "./guide"
-import {base, Identity, metadataFor, plates, Prints} from "./exhibits"
+import {base, Identity, metadataFor, ObservatoryResearch, plates, Prints} from "./exhibits"
 
 export const metadata=metadataFor()
 
@@ -21,32 +21,35 @@ const stops=[
 export default function Observatory(){
   return <>
     <Identity/>
-    <header className="ao-hero">
+    <header className="ao-hero landing-hero is-split">
       <div>
-        <div className="ao-kicker">Ten instruments · Six papers</div>
+        <div className="ao-kicker">Ten instruments · Six core papers</div>
         <h1>Arithmetic<br/><em>Observatory</em></h1>
         <p>Start at 1. Each coloured thread multiplies your number by a prime. How many different paths lead to 210?</p>
         <div className="ao-launch">
-          <a className="ao-primary" href={base+"/divisors"}>Explore the lattice →</a>
+          <a className="ao-primary btn-lit" href={base+"/divisors"}>Explore the lattice →</a>
           <a href="#tour">Watch the tour · 1:15</a>
         </div>
       </div>
       <a href={base+"/divisors"} aria-label="Open Divisors at 210">
-        <img fetchPriority="high" src="/observatory/lattice.webp" width="1840" height="1280" alt="Sixteen divisors on five levels. The highlighted path goes from 1 through 2, 6 and 30 to 210."/>
+        <img fetchPriority="high" src="/observatory/lit/lattice.webp" width="1302" height="1174" alt="Sixteen divisors on five levels. The highlighted path goes from 1 through 2, 6 and 30 to 210."/>
       </a>
     </header>
 
     <section className="ao-section" id="instruments">
       <div className="ao-kicker">Jeremy Rodgers · The Arithmetic Behind the Shadows</div>
       <h2>What survives a measurement?</h2>
-      <p className="ao-lead">Change one number, move the cut or take a step. Each instrument opens on a worked example and leads back to the definitions, assumptions and results in the <a href="/arithmetic">six papers</a>.</p>
+      <p className="ao-lead">Change one number, move the cut or take a step. The instruments lead back to the <a href="/arithmetic">six core papers</a>.
+        The Signs experiment also led to the first <a href="#research">Observatory publication</a>.</p>
       <ol className="ao-index">{guides.map((g,i)=>
-        <li key={g.slug}><a href={base+"/"+g.slug}>
+        <li key={g.slug}><a className="lit" href={base+"/"+g.slug}>
+          <img src={"/observatory/lit/"+g.slug+".webp"} width="920" height="640" alt="" aria-hidden loading="lazy" decoding="async"/>
           <b>{String(i+1).padStart(2,"0")}</b><strong>{g.name}</strong>
           <span>{g.question}</span><i aria-hidden>↗</i>
         </a></li>)}</ol>
     </section>
 
+    <ObservatoryResearch/>
     <section className="ao-section" id="tour">
       <div className="ao-kicker">A silent film · 75 seconds</div>
       <h2>From one thread to four points</h2>
@@ -91,18 +94,22 @@ export default function Observatory(){
           <p>11 pages connecting the instruments to the papers. Pages 10–11 distinguish two reconstruction questions.</p>
           <h3><a href="/observatory/Research_Findings.pdf">Research Findings ↗</a></h3>
           <p>Three supplementary notes with separate page numbering. Start with <a href="/observatory/Research_Findings.pdf#page=1">images and signs</a>, <a href="/observatory/Research_Findings.pdf#page=6">return orbits</a> or <a href="/observatory/Research_Findings.pdf#page=9">fixed probes</a>.</p>
+          <p>Follow the <a href="/observatory/Research_Findings.pdf#page=2">grid comparison</a> and
+            the <a href="/observatory/Research_Findings.pdf#page=4">cost of one global sign</a> into
+            <a href="/research/two-geometries/section-1#sub-1.3"> the paper’s account of the original experiment</a>.</p>
         </div>
         <aside>
           <h3>Reading the evidence</h3>
           <p>The instruments explore finite examples and projections. Their calculations illustrate parts of the published arguments. The research notes add separate deductions.</p>
           <p>The notes describe a 116-page copy of Paper VI. Our links use the 117-page Hexagon edition. Add one to the printed page number for the cover. The live guides link directly to the relevant passages.</p>
           <p>The measured cuts in <a href={base+"/flags"}>Flags</a> and finite walks in <a href={base+"/marks"}>Marks</a> offer entry points to the programme. These examples leave open the identification with the entire proposed absolute shtuka. See <a href="/research/common-integral-images/section-21#sub-4">the conclusion of Paper VI, §21</a> for the distinction.</p>
+          <p>Interactive exhibition · <a href="/arithmetic/absolute-shtuka">The Absolute Shtuka — The Object Revealed</a>. Three different marks can give the same return lattices. What measurement tells them apart? For the marks and the prime returns, read <a href="/arithmetic/absolute-shtuka/mathematics/spec#spec-7">The geometric member</a>.</p>
           <p><a href={base+"/manifest.json"}>Instrument and source data · JSON ↗</a></p>
         </aside>
       </div>
     </section>
     <nav className="ao-end" aria-label="Continue exploring">
-      <a href="/arithmetic">← The arithmetic programme</a><a href="#instruments">Choose an instrument ↑</a>
+      <a href="/arithmetic">← The arithmetic programme</a><a href="/arithmetic/absolute-shtuka">The Absolute Shtuka →</a><a href="#instruments">Choose an instrument ↑</a>
     </nav>
   </>
 }

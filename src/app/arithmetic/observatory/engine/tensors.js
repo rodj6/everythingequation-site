@@ -27,9 +27,9 @@ function drawTensor(s,d,cam,T,z){
   if(!s.cut){
    for(let [a,b,k] of rec.triples){
     let X=C-104,x=C+104,h=Y(a),v=Y(b),t=.5+(k===5?-.22:k===6?.22:0);
-    line(X,h,x,v,col,7,.06);line(X,h,x,v,col,1.8,.84);
+    line(X,h,x,v,col,8,.08);line(X,h,x,v,'#02080c',4.4,.5);line(X,h,x,v,col,2.4,.9);
     let u=X+(x-X)*t,w=h+(v-h)*t;
-    disk(u,w,11,ink);ring(u,w,11,col,1,.85);txt(k+1,u,w,14,col);
+    badge(u,w,k+1,col,11,false,14);
     hit(u,w,15,(j?'Right':'Left')+' · nonzero entry ('+(a+1)+', '+(b+1)+', '+(k+1)+')')
    }
    for(let i=0;i<6;i++)for(let k of [0,1])badge(C+(k?104:-104),Y(i),i+1,ice,14,false,16);

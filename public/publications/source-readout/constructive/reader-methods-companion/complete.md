@@ -253,11 +253,11 @@ The product of the two setting histograms is sufficient for this likelihood task
 conditional product law, all permutations with the same histogram have identical likelihood ratios.
 The complete ordered physical archive is retained; the decoder’s sufficient statistic does not erase
 or return it to the source. For fixed setting counts, there are only
- nX+2
+(nX+2
 2
- nY +2
+)(nY +2
 2
- histograms. Their
+) histograms. Their
 rational probabilities can already be computed in polynomial time here; the ETH algorithm is not
 needed or claimed to speed this simple special case.
 Write the four likelihoods at record o as PX+(o), PX−(o), PY +(o), PY −(o). For any α ∈[0, 1], every
@@ -438,9 +438,9 @@ terminal Bayes decision attains the lower bound. The preceding symmetry promotes
 VB(1, 1, 1, 1)/4 to minimax equality over all randomized, nonanticipating protocols using this menu.
 For nonadaptive protocols, conditional product likelihoods imply that an action sequence’s Bayes
 risk depends only on its four action counts. Enumerate all
- B+3
+(B+3
 3
- count allocations and all ternary
+) count allocations and all ternary
 histograms within each setting. At a histogram the multiplicity-weighted contribution is the minimum of
 its two target likelihood sums, divided by four. This is an integer sum over 125B, with exact multinomial
 multiplicities. A mixture of schedules has average Bayes risk at least the smallest component risk. Root
@@ -626,10 +626,10 @@ be smaller than the minimum over its deterministic components.
 Proposition 3.2 (Explicit convergence allowance). Use the cumulative-coordinate simplex triangulation
 implemented in co nv ex _g ri d_ bo un d. py . At normalized grid beliefs,
 0 ≤Vt(w) −Lt(w) ≤t
- 4
+( 4
 M + ηv
 4N2
-
+)
 .
 Proof. In cumulative coordinates, each interpolating simplex vertex differs from the normalized child
 by less than 1/M in each cumulative coordinate. The four original probability coordinates consequently
@@ -662,9 +662,9 @@ L3 = 18278/171875.
 They are deliberately coarse and do not improve the existing small-horizon closed forms. Replays
 at (4, 8) and (8, 8) verify the same algorithm under coarser interpolation; exact results are supplied.
 There are
- M+3
+(M+3
 3
- belief points, 4N actions and three outcomes; a straightforward backup has O(tNM3)
+) belief points, 4N actions and three outcomes; a straightforward backup has O(tNM3)
 rational operations and O(NM3) cached interpolation storage. Each child needs at most four vertices.
 Bit complexity is additional and depends on the exact rational directions and horizon.
 To force the conservative allowance below 10−4 at thirteen trials, one sufficient choice is M >
@@ -711,9 +711,9 @@ Theorem 4.1 (Exact frozen-policy nuisance polynomial). For every such B-trial re
 is a rational polynomial qh(e, u, w) of total degree at most B. Its coefficients are computed bottom-up
 by the same three-child recurrence as the risk itself, with polynomial rather than scalar arithmetic. The
 number of possible monomials per label and node is at most
- B+3
+(B+3
 3
-. For gain floor ah > 0, the exact
+). For gain floor ah > 0, the exact
 physical parameter domain is
 Kh = {(e, u, w) : e ∈[η0, 1], u ≥0, |w| ≤tu, a2
 he2 ≤u2 + w2 ≤e2},
@@ -748,12 +748,12 @@ X
 aβ
 Y
 i
- ki
+(ki
 βi
-
- di
+)
+(di
 βi
-.
+).
 The Bernstein basis functions are nonnegative and sum to one, hence mink bk ≤q ≤maxk bk on Q.
 All entries are rational for the compiled policy and rational box. This standard polynomial-enclosure
 method is used here as an exact frozen-reader certificate, not claimed as a new approximation technique.
@@ -858,10 +858,10 @@ B
 B
 + εB,
 εB = 1 −
-
+(
 1 −ηv
 2M
-B
+)B
 ≤Bηv
 2M .
 Thus an independently certified grid interval [L, U] gives the continuous interval [max(0, L −εB), U]
@@ -1142,10 +1142,10 @@ batches do not certify them automatically. Use M independent trusted probes for 
 The recorded variable Z ∈{−1, 0, 1} estimates the four coefficients; the pooled click fraction over 4M
 probes estimates η. Hoeffding and a union bound give the simultaneous predeployment event
 Pr
-
+(
 max
 h {| bAh −Ah|, | bBh −Bh|} > u or |bη −η| > w
-
+)
 ≤8e−Mu2/2 + 2e−8Mw2.
 For completeness, the bounded-variable inequality follows by writing K(t) = log Eet(Z−EZ). Under
 exponential tilting, K′′(t) is a variance and is at most one quarter of the squared support width;
@@ -1154,13 +1154,13 @@ for an independent sample gives the two-sided bound 2e−2Mu2/(b−a)2. Apply wi
 the signed means and pooled clicks respectively, then union the five events. For α = 2−k the exact
 conservative choice
 M =
-
+⌈
 max
-2(k + 4)
+{2(k + 4)
 u2
 , k + 2
 8w2
-
+}⌉
 makes the failure probability at most α; total consumed stock is 4M. This bound covers every angle,
 because the coefficient error has absolute value at most u(| cos θ| + | sin θ|) ≤
 √
@@ -1227,3 +1227,57 @@ processes. Operations Research, 39(1):162–175, 1991. doi: 10.1287/opre.39.1.16
 [5] Jeremy Rodgers. Source–readout non-equivalence: Descent and equivariant reconstruction obstruc-
 tions, 2026. URL https://doi.org/10.5281/zenodo.21369967.
 20
+
+## Mathematical transcriptions by source page
+
+The original linear extraction above records PDF reading order. The following passages restore two-dimensional notation in TeX. A formula can span several source images.
+
+### Page 4
+
+The product of the two setting histograms is sufficient for this likelihood task: under the declared conditional product law, all permutations with the same histogram have identical likelihood ratios. The complete ordered physical archive is retained; the decoder’s sufficient statistic does not erase or return it to the source. For fixed setting counts, there are only $\binom{n_X+2}2\binom{n_Y+2}2$ histograms. Their rational probabilities can already be computed in polynomial time here; the ETH algorithm is not needed or claimed to speed this simple special case. Write the four likelihoods at record $o$ as $P_{X+}(o),P_{X-}(o),P_{Y+}(o),P_{Y-}(o)$. For any $\alpha\in[0,1]$, every decoder has worst-case error at least
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p004-00086.svg)
+
+### Page 7
+
+Homogeneity permits division by the integer gcd of a weight vector, giving an exact rational memoized computation. Every action is included at each node. Selecting a minimizing action and then a terminal Bayes decision attains the lower bound. The preceding symmetry promotes the root value $V_B(1,1,1,1)/4$ to minimax equality over all randomized, nonanticipating protocols using this menu. For nonadaptive protocols, conditional product likelihoods imply that an action sequence’s Bayes risk depends only on its four action counts. Enumerate all $\binom{B+3}3$ count allocations and all ternary histograms within each setting. At a histogram the multiplicity-weighted contribution is the minimum of its two target likelihood sums, divided by four. This is an integer sum over $125^B$, with exact multinomial multiplicities. A mixture of schedules has average Bayes risk at least the smallest component risk. Root symmetrization of a minimizing schedule gives the matching minimax upper bound, so this comparator includes every randomized nonadaptive schedule and terminal decision rule in the same menu.
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p007-00152.svg)
+
+### Page 10
+
+$$0\le V_t(w)-L_t(w)\le t\left(\frac4M+\frac{\eta v}{4N^2}\right).$$
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p010-00201.svg)
+
+### Page 11
+
+They are deliberately coarse and do not improve the existing small-horizon closed forms. Replays at $(4,8)$ and $(8,8)$ verify the same algorithm under coarser interpolation; exact results are supplied. There are $\binom{M+3}3$ belief points, $4N$ actions and three outcomes; a straightforward backup has $O(tNM^3)$ rational operations and $O(NM^3)$ cached interpolation storage. Each child needs at most four vertices. Bit complexity is additional and depends on the exact rational directions and horizon. To force the conservative allowance below $10^{-4}$ at thirteen trials, one sufficient choice is $M>1{,}040{,}000$ together with a correspondingly large angular resolution. A full uniform grid is therefore impractical as an immediate endpoint solver. Targeted refinements, stronger continuation bounds or a different structure could improve it, but were not established here. We record this limit rather than propose an enormous unperformed run. The branch’s current threshold statement remains $[13,14]$ for each class.
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p011-00208.svg)
+
+### Page 12
+
+Theorem 4.1 (Exact frozen-policy nuisance polynomial). For every such $B$-trial reader, each label risk is a rational polynomial $q_h(e,u,w)$ of total degree at most $B$. Its coefficients are computed bottom-up by the same three-child recurrence as the risk itself, with polynomial rather than scalar arithmetic. The number of possible monomials per label and node is at most $\binom{B+3}3$. For gain floor $a_h>0$, the exact physical parameter domain is
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p012-00222.svg)
+
+$$b_k=\sum_{\beta\le k}a_\beta\prod_i\frac{\binom{k_i}{\beta_i}}{\binom{d_i}{\beta_i}}.$$
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p012-00235.svg)
+
+### Page 14
+
+$$e_B^{\mathrm{cont}}\le e_B^{\mathrm{grid}}\le e_B^{\mathrm{cont}}+\epsilon_B,\qquad\epsilon_B=1-\left(1-\frac{\eta v}{2M}\right)^B\le\frac{B\eta v}{2M}.$$
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p014-00262.svg)
+
+### Page 19
+
+$$\Pr\left(\max_h\{|\widehat A_h-A_h|,|\widehat B_h-B_h|\}>u\ \text{or }|\widehat\eta-\eta|>w\right)\le8e^{-Mu^2/2}+2e^{-8Mw^2}.$$
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p019-00365.svg)
+
+For completeness, the bounded-variable inequality follows by writing $K(t)=\log\mathbb E e^{t(Z-\mathbb E Z)}$. Under exponential tilting, $K''(t)$ is a variance and is at most one quarter of the squared support width; $K(0)=K'(0)=0$ then bounds the moment generating function by $e^{t^2(b-a)^2/8}$. Chernoff optimization for an independent sample gives the two-sided bound $2e^{-2Mu^2/(b-a)^2}$. Apply widths two and one to the signed means and pooled clicks respectively, then union the five events. For $\alpha=2^{-k}$ the exact conservative choice $$M=\left\lceil\max\left\{\frac{2(k+4)}{u^2},\frac{k+2}{8w^2}\right\}\right\rceil$$
+
+[Vector source](/publications/source-readout/constructive/reader-methods-companion/math/p019-00366.svg)

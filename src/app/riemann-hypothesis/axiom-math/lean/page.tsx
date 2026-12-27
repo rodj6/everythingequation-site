@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AxiomCredit, AxiomProvenance, AxiomStatusRow, AxiomSubnav, Lean, PreprintPage } from "@/components/rh-museum/axiom-frame";
-import { Section, Tex, Wayfinding } from "@/components/rh-museum/frame";
+import { Relief, Section, Tex, Wayfinding } from "@/components/rh-museum/frame";
 import { axiomGallery, leanUrl } from "@/config/rh-museum-axiom";
 import { exhibitUrl } from "@/lib/rh-museum/exhibits";
 
@@ -18,6 +18,7 @@ export default function AxiomLean() {
     <div className="rhm-axiom">
       <Wayfinding current="axiom-math" />
       <header className="rhm-wrap rhm-exhibit-head">
+        <Relief name="axiom-math" long />
         <p className="rhm-label"><Link href={axiomGallery.routeUrl()}>Gallery 12 · Axiom Math</Link> · The Lean certificate</p>
         <h1>Seven theorems, three axioms, one file to read first</h1>
         <p className="rhm-lede">The deduction of the main theorems from three published results has been checked in Lean 4. This page says where the formal proof is, exactly what it assumes, and what it covers. It follows Appendix A of the preprint (<PreprintPage page={69} />) and the files of the release.</p>

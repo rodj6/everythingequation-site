@@ -26,9 +26,9 @@ with E,Z integral and U_{j} chosen from the designated contractions. We use two 
 
 the array D_{n} has a simulation with
 
-```text
-^{(}2^{⌊n/ρ⌋},(C+β)n,C^{′}n,Cn,βn^{)}.
-```
+$$
+\left(2^{\lfloor n/\rho\rfloor},(C+\beta)n,C'n,Cn,\beta n\right).
+$$
 
 Each contraction uses the four side wires of Definition 3.1, with its own split.
 

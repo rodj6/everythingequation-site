@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import LineChart, { type Series } from "./line-chart";
 import { riemannSiegelTheta, zeta } from "@/lib/rh-museum/numerics";
 import zerosData from "@/data/rh-museum/zeros.json";
-import { formatNumber, rangeFill, useCanvas, useNearViewport, useReducedMotion, type Frame } from "./canvas";
+import { drawLamp, formatNumber, rangeFill, strokeLight, useCanvas, useNearViewport, useReducedMotion, type Frame } from "./canvas";
 
 const T_MAX = 100, DT = 0.02, WINDOW = 36, TRAIL = 9;
 const SIGMAS = [0.5, 0.6, 0.75, 1];
@@ -80,25 +80,29 @@ export default function LandscapeExhibit() {
     ctx.strokeStyle = palette.alpha("stone", 0.22);
     ctx.beginPath(); ctx.moveTo(0, oy + 0.5); ctx.lineTo(width, oy + 0.5); ctx.moveTo(ox + 0.5, 0); ctx.lineTo(ox + 0.5, height); ctx.stroke();
     ctx.strokeStyle = palette.alpha("stone", 0.1);
+    const well = ctx.createRadialGradient(ox, oy, 0, ox, oy, 4.4 * scale);
+    well.addColorStop(0, palette.alpha("cyan", 0.13)); well.addColorStop(0.35, palette.alpha("cyan", 0.035)); well.addColorStop(1, palette.alpha("cyan", 0));
+    ctx.fillStyle = well; ctx.fillRect(0, 0, width, height);
     for (const r of [1, 2, 3, 4]) { ctx.beginPath(); ctx.arc(ox, oy, r * scale, 0, 7); ctx.stroke(); }
     ctx.font = `11px ${palette.mono}`; ctx.fillStyle = palette.stoneDim; ctx.textBaseline = "top";
     ctx.fillText("1", px(1) + 3, oy + 4); ctx.fillText("2", px(2) + 3, oy + 4); ctx.fillText("3", px(3) + 3, oy + 4);
     ctx.fillText("0", ox + 4, oy + 4);
     const from = Math.max(0, index - Math.round(TRAIL / DT));
     const colour = sigma === 0.5 ? "cyan" : "rose";
-    for (let i = from + 1; i <= index; i++) {
-      const age = (index - i) / (index - from || 1);
-      ctx.strokeStyle = palette.alpha(colour, 0.95 * (1 - age) ** 1.4 + 0.04);
-      ctx.lineWidth = 2.2 - 1.2 * age;
-      ctx.beginPath(); ctx.moveTo(px(track.re[i - 1]), py(track.im[i - 1])); ctx.lineTo(px(track.re[i]), py(track.im[i])); ctx.stroke();
+    // the path, brightest where it has just been
+    const piece = 9; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (let i = from; i < index; i += piece) {
+      const end = Math.min(index, i + piece), age = (index - end) / (index - from || 1), light = (1 - age) ** 1.4;
+      const path = new Path2D(); path.moveTo(px(track.re[i]), py(track.im[i]));
+      for (let j = i + 1; j <= end; j++) path.lineTo(px(track.re[j]), py(track.im[j]));
+      strokeLight(ctx, path, (a) => palette.alpha(colour, a * (0.95 * light + 0.04)), 2.6 - 1.4 * age, light);
     }
+    ctx.lineCap = "butt";
     // the origin: where a zero is
+    if (atZero && sigma === 0.5) drawLamp(ctx, ox, oy, 6, (a) => palette.alpha("amber", a), 11);
     ctx.strokeStyle = atZero && sigma === 0.5 ? palette.amberPale : palette.amber; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.arc(ox, oy, atZero && sigma === 0.5 ? 9 : 5, 0, 7); ctx.stroke();
-    ctx.fillStyle = sigma === 0.5 ? palette.cyanPale : palette.rose;
-    ctx.shadowColor = palette.alpha(colour, 0.9); ctx.shadowBlur = 12;
-    ctx.beginPath(); ctx.arc(px(track.re[index]), py(track.im[index]), 5, 0, 7); ctx.fill();
-    ctx.shadowBlur = 0;
+    drawLamp(ctx, px(track.re[index]), py(track.im[index]), 5, (a) => palette.alpha(colour, a), 7);
     ctx.fillStyle = palette.stoneDim; ctx.font = `12px ${palette.sans}`; ctx.textBaseline = "bottom";
     ctx.fillText("the value of ζ, drawn in the complex plane", 10, height - 8);
   };

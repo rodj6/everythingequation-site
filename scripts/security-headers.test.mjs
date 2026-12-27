@@ -569,6 +569,45 @@ test('reviewed dynamic HTML Route Handler excludes only its exact path from glob
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
 
+test('both streamed monographs are left to their own handlers and no neighbouring route is', async () => {
+  const root = await adapterFixture();
+  const works = ['common-arithmetic-integers', 'reflective-mathematics'];
+  try {
+    await writeJsonAt(root, '.next/server/app-paths-manifest.json', Object.fromEntries(works.map(id =>
+      ['/research/' + id + '/[chapter]/route', 'app/research/' + id + '/[chapter]/route.js'])));
+    await installSecurityHeaders(root);
+    const manifest = await jsonAt(root, '.next/routes-manifest.json');
+    const baseline = manifest.headers.find(rule => !rule.headers.some(h => h.key === HEADER_MARKER) && rule.headers.some(h => h.key === 'Content-Security-Policy'));
+    const covered = new RegExp(baseline.regex);
+    const config = await jsonAt(root, '.next/output/config.json');
+    for (const id of works) {
+      assert.equal(covered.test('/research/' + id), true);
+      assert.equal(covered.test('/research/' + id + '/section-6-7'), false);
+      assert.equal(covered.test('/research/' + id + '/section-6-7/extra'), true);
+      assert.equal(adapterPolicy(config, '/research/' + id + '/section-6-7'), undefined);
+    }
+    for (const url of ['/reflective', '/research/heat-ratio-law/section-3', '/research/arithmetic-spectral-bridge/section-1']) assert.equal(covered.test(url), true);
+    assert.equal(await verifyBuiltSecurityHeaders(root), 3);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('the Absolute Shtuka is left to its own policy and its text pages are not', async () => {
+  const root = await adapterFixture();
+  try {
+    await writeJsonAt(root, '.next/server/app-paths-manifest.json', { '/arithmetic/absolute-shtuka/route': 'app/arithmetic/absolute-shtuka/route.js' });
+    await installSecurityHeaders(root);
+    const manifest = await jsonAt(root, '.next/routes-manifest.json');
+    const baseline = manifest.headers.find(rule => !rule.headers.some(h => h.key === HEADER_MARKER) && rule.headers.some(h => h.key === 'Content-Security-Policy'));
+    const covered = new RegExp(baseline.regex);
+    assert.equal(covered.test('/arithmetic/absolute-shtuka'), false);
+    for (const url of ['/arithmetic', '/arithmetic/absolute-shtuka/mathematics', '/arithmetic/absolute-shtuka/manifest.json', '/arithmetic/absolute-shtukas']) assert.equal(covered.test(url), true);
+    const everywhere = manifest.headers.find(rule => rule.source === '/:path*' && rule.headers.some(h => h.key === 'X-Frame-Options'));
+    assert.ok(everywhere && !everywhere.headers.some(h => h.key === 'Content-Security-Policy'));
+    assert.equal(adapterPolicy(await jsonAt(root, '.next/output/config.json'), '/arithmetic/absolute-shtuka'), undefined);
+    assert.equal(await verifyBuiltSecurityHeaders(root), 3);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
 test('Paper V retains per-page hashes and uses the error fallback at the local rule limit', async () => {
   const root = await fixture();
   try {
@@ -596,4 +635,59 @@ test('Paper V retains per-page hashes and uses the error fallback at the local r
     await assert.rejects(installSecurityHeaders(root), /header-route budget/);
     assert.deepEqual(await jsonAt(root, '.next/routes-manifest.json'), built);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+ 
+test('immutable reader metadata carries distinct exact policies and excludes only built chapters', async () => {
+  const root = await fixture();
+  const prefix = '/research/two-geometries/';
+  const base = '.next/server/app' + prefix;
+  const chapters = ['section-1', 'section-10', 'appendix-a'];
+  const script = slug => '<script>show("' + slug + '")</script>';
+  try {
+    const manifest = await jsonAt(root, '.next/prerender-manifest.json');
+    for (const slug of chapters) {
+      const url = prefix + slug;
+      manifest.routes[url] = { initialRevalidateSeconds: false, dataRoute: url + '.rsc' };
+      await writeJsonAt(root, base + slug + '.meta', { headers: { 'x-nextjs-prerender': '1' } });
+      await fs.writeFile(path.join(root, base + slug + '.html'), script(slug));
+    }
+    await writeJsonAt(root, '.next/prerender-manifest.json', manifest);
+    const report = await installSecurityHeaders(root);
+    assert.equal(report.chapterPolicyCount, chapters.length);
+    assert.equal(await verifyBuiltSecurityHeaders(root), 6);
+    const { headers } = await jsonAt(root, '.next/routes-manifest.json');
+    const policies = url => headers.filter(r => r.headers.some(h => h.key === 'Content-Security-Policy') && new RegExp(r.regex).test(url));
+    for (const slug of chapters) {
+      assert.equal(policies(prefix + slug).length, 0);
+      const meta = await jsonAt(root, base + slug + '.meta');
+      assert.equal(meta.headers['content-security-policy'], contentSecurityPolicy(inlineScriptHashes(script(slug))));
+    }
+    for (const tail of ['', 'section-11', 'section-1/more', 'missing.json']) assert.equal(policies(prefix + tail).length, 1);
+    const meta = await jsonAt(root, base + 'section-1.meta');
+    await installSecurityHeaders(root);
+    assert.deepEqual(await jsonAt(root, base + 'section-1.meta'), meta);
+    await fs.writeFile(path.join(root, base + 'section-1.html'), script('changed'));
+    await assert.rejects(verifyBuiltSecurityHeaders(root), /stale CSP/);
+    await installSecurityHeaders(root);
+    assert.equal(await verifyBuiltSecurityHeaders(root), 6);
+    meta.headers['content-security-policy'] = "script-src *";
+    await writeJsonAt(root, base + 'section-1.meta', meta);
+    await assert.rejects(installSecurityHeaders(root), /Unexpected Next reader CSP/);
+    delete meta.headers['x-nextjs-prerender'];
+    await writeJsonAt(root, base + 'section-1.meta', meta);
+    await assert.rejects(installSecurityHeaders(root), /incompatible Next reader metadata/);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('adapter chapter uses its own immutable initialHeaders without an additional local or deployed route rule', async () => {
+  const root = await adapterFixture();
+  try {
+    const chapter = 'research/two-geometries/section-8';
+    await writePrerender(root, chapter, adapterHtml.note);
+    const report = await installSecurityHeaders(root);
+    assert.equal(report.chapterPolicyCount, 1);
+    assert.equal(adapterPolicy(await jsonAt(root, '.next/output/config.json'), '/' + chapter), undefined);
+    assert.equal(await cachedPolicy(root, chapter), contentSecurityPolicy(inlineScriptHashes(adapterHtml.note)));
+    assert.equal(await verifyBuiltSecurityHeaders(root), 4);
+  } finally { await fs.rm(root, {recursive:true, force:true}); }
 });

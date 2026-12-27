@@ -38,7 +38,9 @@ try{
    await previous.blur()
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
    view.keyboard='Forward and back, Enter and Space, visible focus'
-   if(width===1440)await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>Number.isFinite(a.effect?.getTiming().iterations)).map(a=>a.finished.catch(()=>{}))))
+   // Scroll timelines have a finite iteration count but cannot finish at
+   // the top of the page. Wait only for running, time-driven transitions.
+   if(width===1440)await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.timeline===document.timeline&&a.playState==='running'&&Number.isFinite(a.effect?.getTiming().iterations)).map(a=>a.finished.catch(()=>{}))))
    else assert.equal(await hero.locator('.ar-path').first().evaluate(el=>getComputedStyle(el).animationName),'none')
   }
   await page.screenshot({path:dir+'/'+width+'-hero.png'})
@@ -199,7 +201,40 @@ try{
    await page.evaluate(()=>document.querySelectorAll('.ar-detail').forEach(d=>d.open=true))
    assert.equal(await page.locator('.ar-cite pre:visible').count(),6)
   }
-  const wide=await page.evaluate(()=>[...document.querySelectorAll('.ar *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2&&!e.closest('math,.katex,.ar-eq,svg')&&!['auto','scroll'].includes(getComputedStyle(e).overflowX)).map(e=>e.tagName+' '+e.className))
+  const {wide,extensions}=await page.evaluate(()=>{
+   const all=[...document.querySelectorAll('.ar *')]
+   const scan=()=>all.filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2&&!e.closest('math,.katex,.ar-eq,svg')&&!['auto','scroll'].includes(getComputedStyle(e).overflowX))
+   const label=e=>e.tagName+' '+e.className
+   const over=scan(),extensions=[]
+   // Check the real mobile lab panels, artwork and controls before
+   // distinguishing deliberate margin extensions from clipped text.
+   const wide=[]
+   for(const e of document.querySelectorAll('.ar-instrument svg,.ar-lab,.ar-flagship-card,.ar button,.ar input')){
+    const r=e.getBoundingClientRect()
+    if(!r.width||!r.height)continue
+    if(r.left< -1||r.right>innerWidth+1)wide.push(label(e)+' out of view')
+    const p=e.parentElement.getBoundingClientRect()
+    if(r.left<p.left-1||r.right>p.right+1)extensions.push([label(e),Math.round(r.left),Math.round(r.right)])
+   }
+   // Both gradients are decorative. The instrument's SVG and the labs
+   // intentionally use negative horizontal margins on phones. Repeat the
+   // intrinsic-width check without those four design effects only.
+   if(over.length){
+    const style=document.createElement('style')
+    style.textContent='.ar-instrument::before,.ar-flagship-card::after{display:none!important}'+
+      '.ar .ar-instrument svg{width:100%!important;margin-inline:0!important}'+
+      '@media(max-width:47.99em){.ar .ar-lab{margin-inline:0!important}}'
+    document.head.append(style)
+    try{
+     const remaining=new Set(scan())
+     for(const e of over){
+       if(remaining.has(e)||!e.matches('.ar-inner,.ar-hero,.ar-flagship-card,.ar-chapter,.ar-instrument'))wide.push(label(e))
+     }
+    }finally{style.remove()}
+   }
+   return {wide,extensions}
+  })
+  view.marginExtensions=extensions
   if(wide.length)result.errors.push([width,'wide',wide.slice(0,10)])
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1))
   if(width===1440&&base.endsWith(':3218')){

@@ -1,10 +1,11 @@
 import { instrumentsForPaper } from "@/lib/observatory";
+import { shtukaPath, works as shtukaWorks } from "@/lib/absolute-shtuka";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPapers, loadProblems, getPaper } from "@/lib/registry";
 import { site } from "@/config/site";
-import { arithmeticPreview, arithmeticProgramme, arithmeticPublication, paperVArchiveBanner, paperVCoverage, paperVIReviewHighlights } from "@/lib/arithmetic-publications";
+import { arithmeticPublication, isReflective, paperVArchiveBanner, paperVCoverage, paperVIReviewHighlights, publicationProgramme } from "@/lib/arithmetic-publications";
 import {liftEditions} from "@/lib/source-lift";
 import { gravityEditions } from "@/config/paper-integrations";
 import { Badge } from "@/components/cards";
@@ -33,6 +34,7 @@ export async function generateMetadata({
   const paper = await getPaper(slug);
   if (!paper) return {};
   const arithmetic = arithmeticPublication(slug);
+  const { preview } = publicationProgramme(slug);
   const description =
     paper.summary?.trim() || paper.role || site.description;
   return {
@@ -42,11 +44,11 @@ export async function generateMetadata({
     ...(arithmetic ? {
       keywords: arithmetic.keywords,
       authors: [{ name: arithmetic.author.name }],
-      twitter: { card: "summary_large_image", title: paper.displayTitle, description, images: [arithmeticPreview] },
+      twitter: { card: "summary_large_image", title: paper.displayTitle, description, images: [preview] },
     } : {}),
     openGraph: {
       type: "article",
-      ...(arithmetic ? { images: [arithmeticPreview], publishedTime: arithmetic.datePublished, authors: [arithmetic.author.name] } : {}),
+      ...(arithmetic ? { images: [preview], publishedTime: arithmetic.datePublished, authors: [arithmetic.author.name] } : {}),
       title: paper.displayTitle,
       description,
       url: `${site.url}/papers/${paper.slug}`,
@@ -55,7 +57,7 @@ export async function generateMetadata({
     other: {
       citation_title: paper.displayTitle,
       citation_author: site.author.name,
-      ...(paper.date ? { citation_publication_date: paper.date } : {}),
+      ...(paper.date && !paper.dateKind ? { citation_publication_date: paper.date } : {}),
       ...(paper.doi ? { citation_doi: paper.doi } : {}),
       ...(paper.pdfUrl && paper.slug !== "yang-mills" ? { citation_pdf_url: `${site.url}${paper.pdfUrl}` } : {}),
     },
@@ -75,6 +77,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
   const loader = (manualPapers as Record<string, (() => Promise<any>) | undefined>)[paper.slug];
 
   const arithmetic = arithmeticPublication(slug);
+  const programme = publicationProgramme(slug);
   const isPaperVArchive = paper.slug === "common-arithmetic-integers";
   const isPaperVI = paper.slug === "common-integral-images";
   const publisherName = arithmetic?.publisher?.name ?? paper.publisher?.name ?? paper.recordLabel ?? "Zenodo";
@@ -92,7 +95,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
         ? { jobTitle: consciousnessPublication.authorRole }
         : { affiliation: { "@type": "Organization", name: site.author.affiliation } }),
     },
-    datePublished: paper.date ?? undefined,
+    datePublished: paper.dateKind ? undefined : paper.date,
     ...(isRiemannHypothesis ? {
       "@id": site.url + rhPublication.citationRoute + "#publication",
       alternateName: `${rhPublication.title}: ${rhPublication.subtitle}`,
@@ -130,7 +133,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
 
   const citationUrl = paper.doi ? `https://doi.org/${paper.doi}` : (recordUrl ?? "");
   const citation = `${paper.metadata?.creators?.join(", ") || site.author.name}. ${
-    paper.date ? `(${paper.date.slice(0, 4)}). ` : ""
+    paper.date && !paper.dateKind ? `(${paper.date.slice(0, 4)}). ` : ""
   }${paper.displayTitle}${paper.version ? ` (${paper.version})` : ""}.${
     citationUrl ? ` ${citationUrl}` : ""
   }`;
@@ -155,7 +158,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
           ) : null}
           {paper.date ? (
             <time dateTime={paper.date} className="font-mono text-xs text-faint">
-              {paper.date}
+              {paper.dateKind ? "Web edition · " : ""}{paper.date}
             </time>
           ) : null}
         </div>
@@ -166,6 +169,9 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
         {paper.subtitle ? (
           <p className="mt-3 text-lg leading-relaxed text-mute">{paper.subtitle}</p>
         ) : null}
+        {paper.editionDomain === "Shadow Theory" && (
+          <p className="mt-5 text-mute">Part of <a className="text-glow" href="/framework">Shadow Theory</a>. Read the <a className="text-glow" href={paper.webUrl}>complete article</a> or try <a className="text-glow" href="/framework#internal-observation">the fifth observation</a>.</p>
+        )}
         {arithmetic && (
           <div className="mt-5 space-y-3 leading-relaxed text-mute">
             <p>
@@ -173,21 +179,39 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
               {isPaperVI ? " · hexagon:2612.03641v1 · math.NT, math.AG, MSC 11G50 · ORCID 0009-0004-4292-7944" : ""}
             </p>
             <p>{arithmetic.creditText}</p>
+            {slug==="two-geometries"&&<>
+              <Link className="text-glow hover:underline" href="/arithmetic/two-geometries">Explore the four Signs experiments →</Link>
+              <details><summary className="cursor-pointer text-glow">Abstract and BibTeX</summary>
+                <p className="mt-3 whitespace-pre-line">{arithmetic.abstract}</p>
+                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap break-words rounded border border-edge p-4 text-sm" tabIndex={0}>
+                  {["@misc{rodgers2026twogeometries,","  author = {Rodgers, Jeremy},","  title = {{"+arithmetic.name+"}},","  year = {"+arithmetic.datePublished.slice(0,4)+"},","  publisher = {Zenodo},","  note = {Research preprint},","  doi = {"+arithmetic.identifier+"},","  url = {https://doi.org/"+arithmetic.identifier+"}","}"].join("\n")}
+                </pre>
+              </details>
+            </>}
+            {["integral-images","common-integral-images"].includes(slug)&&<p>Related reading · <Link className="text-glow hover:underline" href="/arithmetic/two-geometries#hidden-prime">Which paired measurements distinguish identical overlap records?</Link></p>}
             {isPaperVI && (
               <p className="text-sm">
                 The web edition uses the 26 LaTeX files for Hexagon v1. The local PDF is the author&apos;s MiKTeX 25.12 build. Its cover shows a DOI that the source archive lists as reserved. Cite the Hexagon record for this version.
               </p>
             )}
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-glow">
-              <Link href="/arithmetic">{arithmeticProgramme.name} →</Link>
+              <Link href={programme.href}>{programme.name} →</Link>
               <Link href={`/discovery?paper=${slug}#index`}>Mathematical index →</Link>
             </div>
-            <nav aria-label="Related instruments" className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
+            {isReflective(slug) && (
+              <details><summary className="cursor-pointer text-glow">BibTeX</summary>
+                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap break-words rounded border border-edge p-4 text-sm" tabIndex={0}>
+                  {["@misc{rodgers2026" + slug.replaceAll("-", "") + ",", "  author = {Rodgers, Jeremy},", "  title = {{" + arithmetic.name + "}},", "  year = {" + arithmetic.datePublished.slice(0, 4) + "},", "  publisher = {Zenodo},", "  note = {Research preprint},", "  doi = {" + arithmetic.identifier + "},", "  url = {https://doi.org/" + arithmetic.identifier + "}", "}"].join("\n")}
+                </pre>
+              </details>
+            )}
+            {!isReflective(slug) && <nav aria-label="Related instruments" className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
               <Link href="/arithmetic/observatory" className="font-medium text-glow hover:underline">Arithmetic Observatory →</Link>
+              {shtukaWorks.some(work => work.url.endsWith("/research/" + slug)) && <a href={shtukaPath} className="font-medium text-glow hover:underline">The Absolute Shtuka →</a>}
               {instrumentsForPaper(slug).map(item => (
                 <Link href={item.href} prefetch={false} key={item.id} className="text-glow underline underline-offset-4">{item.name}</Link>
               ))}
-            </nav>
+            </nav>}
           </div>
         )}
         {isPaperVArchive && (

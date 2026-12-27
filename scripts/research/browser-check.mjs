@@ -17,12 +17,18 @@ const sample={
  'sequence-fields':'appendix-h', 'measured-subspaces':'section-1', 'fixed-prime':'section-6',
  'integral-images':'section-4', 'common-integral-images':'section-11',
  'common-arithmetic-integers':'section-3',
+ 'reflective-mathematics':'section-6-7', 'arithmetic-spectral-bridge':'section-7', 'heat-ratio-law':'section-3',
 }
 const extraSamples={
  'common-arithmetic-integers':['section-1','section-12','section-18','section-26','section-28','section-39','section-40','appendix-a83','appendix-a84','appendix-a98','appendix-a109','appendix-a130','appendix-a175','appendix-a178','appendix-a180','appendix-a187','appendix-a194','appendix-a199','appendix-a205','appendix-a212','appendix-a215','appendix-a221','appendix-a230','appendix-a235','appendix-a236'],
+ // Figures, wide tables, the longest chapters, references and the indexes.
+ 'reflective-mathematics':['title-page','at-a-glance','chapter-1','section-1-1','section-9-10','section-12-8','section-22-1','section-29-39','section-31-14','section-46-12','section-a-4','section-e-9','section-e-10','references','notation-index','principal-results','subject-index'],
+ 'arithmetic-spectral-bridge':['section-1','section-11','appendix-c','references'],
+ 'heat-ratio-law':['section-1','section-10','section-11','references'],
 }
 try{
- for(const width of [1280,390]){
+ // The two widths are independent, so they run side by side.
+ await Promise.all([1280,390].map(async width=>{
   let page,visits=0
   const open=async()=>{
   const current=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1})
@@ -70,23 +76,29 @@ try{
    await page.screenshot({caret:'initial',path:dir+'/'+width+'-graph.png'})
   }
   await visit('/arithmetic',true)
+  await visit('/reflective',true)
   for(const p of catalogue){
    const chapters=JSON.parse(fs.readFileSync('content/research-editions/'+p.id+'/chapters.json'))
    const isArithmetic=Object.hasOwn(arithmetic,p.id)
-   if(isArithmetic)await visit('/papers/'+p.id,true)
-   await visit('/research/'+p.id,p.id==='quintic'||isArithmetic)
+   if(isArithmetic||p.series==='reflective')await visit('/papers/'+p.id,true)
+   await visit('/research/'+p.id,p.id==='quintic'||isArithmetic||p.series==='reflective')
    const chosen=chapters.find(c=>c.slug===(sample[p.id]||'section-3'))
    if(!chosen)throw Error('Missing sample chapter for '+p.id)
    await visit('/research/'+p.id+'/'+chosen.slug,true)
    await page.locator('.ed-reader header details summary').first().click()
-   if(await page.locator('.ed-contents a').count()!==chapters.length)errors.push([p.id,'contents'])
+   // The long monograph lists chapter openings and the open chapter only.
+   const listed=await page.locator('.ed-contents a').evaluateAll(links=>links.map(a=>a.pathname))
+   const complete=p.id==='reflective-mathematics'
+    ?listed.includes('/research/'+p.id+'/'+chosen.slug)&&chapters.filter(c=>/^chapter-\d+$/.test(c.slug)).every(c=>listed.includes('/research/'+p.id+'/'+c.slug))
+    :listed.length===chapters.length
+   if(!complete)errors.push([p.id,'contents'])
    for(const extraSlug of extraSamples[p.id]||[]){
     await visit('/research/'+p.id+'/'+extraSlug,true)
    }
   }
   for(const url of ['/','/articles','/papers','/research-map','/source-readout','/source-readout/gravity-and-holography','/quantum-measurement','/monograph','/consciousness','/problems','/riemann-hypothesis','/research/spherical-brst/appendix-a','/research/unsharpness/section-5','/research/paths-records/section-1'])await visit(url)
   await page.close()
- }
+ }))
 }finally{
  await browser.close()
  fs.writeFileSync('research-audit/browser.json',JSON.stringify({excluded:['Vercel-hosted analytics'],checks,errors},null,2)+'\n')

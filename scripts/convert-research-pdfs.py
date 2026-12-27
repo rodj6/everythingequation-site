@@ -693,6 +693,10 @@ def convert(edition):
         path.write_text(body,encoding='utf-8')
         (content/(slug+'.md')).write_text(md.strip()+'\n',encoding='utf-8')
     (content/'chapters.json').write_text(json.dumps(chapters,indent=2,ensure_ascii=False)+'\n', encoding='utf-8')
+    if edition in ('faraday','observable-completion'):
+        import runpy
+        runpy.run_path(str(ROOT/'scripts/position_readings.py'))['apply_readings'](edition)
+        audit=json.loads(coverage_path.read_text('utf8'))
     print(edition,len(chapters),audit['counts'],audit['unidentifiedGlyphs'],flush=True)
 
 LEADS = {

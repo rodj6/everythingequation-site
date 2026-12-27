@@ -1,90 +1,43 @@
 /**
- * Camera rig. The visitor travels along the bench from station to station.
- *
- * Each station says what to look at, from which direction, and how much of the
- * world must fit in the frame. The distance is then solved for the current
- * window shape, so the same station frames its subject on a phone and on a wide
- * monitor. Tall windows use their own viewing directions, because a long bench
- * seen side-on does not fit a portrait screen.
+ * Camera rig. The visitor travels along the bench from one fixed eye point to
+ * the next (see src/atlas/optics/views.ts). At rest the eye stands exactly at
+ * the view's own point, so the photograph of that view can take over; while the
+ * visitor turns the instrument, the live drawing carries the picture.
  */
 import * as THREE from "three";
-import { LEVEL, STATION_X, type StageId } from "./config";
+import { compactness, eyeAt, eyePosition, VIEWS, windowRect, type Cover, type Eye, type Projection, type Rect, type Vec3, type ViewId } from "../optics/views";
 
-interface Station {
-  target: [number, number, number];
-  /** Direction from the subject toward the camera (need not be unit length). */
-  from: [number, number, number];
-  /** World width and height that must stay visible. */
-  fit: [number, number];
-  fov: number;
-}
-
-const AXIS = LEVEL.axis;
-
-const LANDSCAPE: Record<StageId, Station> = {
-  overview: { target: [-0.3, 1.6, 0], from: [-0.86, 0.27, 1.02], fit: [9.5, 4.7], fov: 26 },
-  source: { target: [STATION_X.lamp + 0.35, AXIS - 0.12, 0], from: [-0.5, 0.26, 1], fit: [3.9, 3.0], fov: 28 },
-  law: { target: [STATION_X.law + 0.1, AXIS - 0.1, 0], from: [-0.62, 0.28, 1], fit: [3.6, 3.0], fov: 28 },
-  aperture: { target: [STATION_X.iris, AXIS - 0.04, 0], from: [-1, 0.22, 0.92], fit: [3.0, 2.6], fov: 28 },
-  field: { target: [STATION_X.cell, AXIS - 0.1, 0], from: [-0.4, 0.3, 1], fit: [3.0, 2.5], fov: 28 },
-  readout: { target: [STATION_X.screen - 0.25, AXIS, 0], from: [-1, 0.16, 0.98], fit: [4.3, 3.6], fov: 28 },
-};
-
-const PORTRAIT: Record<StageId, Station> = {
-  overview: { target: [0.4, 1.3, 0], from: [-1, 0.52, 0.86], fit: [6.4, 9.4], fov: 30 },
-  source: { target: [STATION_X.lamp + 0.3, AXIS - 0.15, 0], from: [-0.55, 0.3, 1], fit: [2.5, 4.2], fov: 30 },
-  law: { target: [STATION_X.law, AXIS - 0.12, 0], from: [-0.7, 0.3, 1], fit: [2.2, 3.8], fov: 30 },
-  aperture: { target: [STATION_X.iris, AXIS - 0.06, 0], from: [-1, 0.24, 0.7], fit: [2.2, 3.8], fov: 30 },
-  field: { target: [STATION_X.cell, AXIS - 0.12, 0], from: [-0.55, 0.3, 1], fit: [2.2, 3.6], fov: 30 },
-  readout: { target: [STATION_X.screen - 0.1, AXIS - 0.05, 0], from: [-1, 0.14, 0.62], fit: [3.1, 4.6], fov: 30 },
-};
-
-/** How quickly the camera settles on a new station (per second). */
-/**
- * The plate views (Boundary, History) look at the readout plate as squarely as
- * the field cell in front of it allows. The galaxy lies behind the plate from here.
- */
-const PLATE_LANDSCAPE: Station = { target: [STATION_X.screen, AXIS + 0.02, 0], from: [-1, 0.1, 0.76], fit: [3.7, 3.3], fov: 26 };
-const PLATE_PORTRAIT: Station = { target: [STATION_X.screen, AXIS, 0], from: [-1, 0.1, 0.66], fit: [2.5, 3.5], fov: 30 };
-
-const TRAVEL_RATE = 2.6;
-/** Limits of the visitor's own orbit around the current subject (radians). */
+/** Seconds for a move between neighbouring stations, and for the longest move. */
+const TRAVEL = { short: 1.15, long: 1.75 } as const;
+/** Limits of the visitor's own turn around the current subject (radians). */
 const ORBIT_LIMIT = { yaw: 0.5, pitchUp: 0.3, pitchDown: 0.14 };
 
-function solveStation(station: Station, aspect: number): { position: THREE.Vector3; target: THREE.Vector3; fov: number } {
-  const target = new THREE.Vector3(...station.target);
-  const direction = new THREE.Vector3(...station.from).normalize();
-  const vertical = THREE.MathUtils.degToRad(station.fov);
-  const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * aspect);
-  const distance = Math.max(
-    station.fit[1] / 2 / Math.tan(vertical / 2),
-    station.fit[0] / 2 / Math.tan(horizontal / 2),
-  );
-  return { position: target.clone().addScaledVector(direction, distance), target, fov: station.fov };
-}
+const ease = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
 
 export class CameraRig {
-  stage: StageId = "overview";
+  view: ViewId = "overview";
   private aspect = 1.6;
-  private readonly goalPosition = new THREE.Vector3();
-  private readonly goalTarget = new THREE.Vector3();
-  private goalFov = 28;
+  private compact = 0;
   private readonly position = new THREE.Vector3();
   private readonly target = new THREE.Vector3();
-  private fov = 28;
+  private readonly startPosition = new THREE.Vector3();
+  private readonly startTarget = new THREE.Vector3();
+  private readonly goalPosition = new THREE.Vector3();
+  private readonly goalTarget = new THREE.Vector3();
+  private rect: Rect = { l: -0.3, r: 0.3, b: -0.2, t: 0.2 };
+  private startRect: Rect = this.rect;
+  private goalRect: Rect = this.rect;
+  private progress = 1;
+  private duration = 1;
   private yaw = 0;
   private pitch = 0;
   private zoom = 1;
   private goalYaw = 0;
   private goalPitch = 0;
   private goalZoom = 1;
-  private readonly pointer = new THREE.Vector2();
-  private readonly pointerGoal = new THREE.Vector2();
-  /** Fraction of the view covered by interface panels, so the subject can be re-centred. */
-  private readonly inset = new THREE.Vector2();
-  private readonly insetGoal = new THREE.Vector2();
+  private cover: Cover = {};
   private settled = false;
-  private plateView = false;
+  private eye: Eye = eyeAt([0, 0, 10], [0, 0, 0]);
 
   constructor(private readonly camera: THREE.PerspectiveCamera, private reducedMotion: boolean) {}
 
@@ -92,49 +45,77 @@ export class CameraRig {
     this.reducedMotion = value;
   }
 
-  setAspect(aspect: number): void {
+  setWindow(width: number, height: number): void {
+    const aspect = width / Math.max(1, height);
     this.aspect = aspect;
-    this.applyStage(false);
+    this.compact = compactness(width);
+    this.goalRect = windowRect(this.view, aspect, this.cover, this.goalZoom, this.compact);
+    this.rect = this.goalRect;
+    this.settled = false;
   }
 
-  setStage(stage: StageId, immediate = false): void {
-    this.stage = stage;
-    this.goalYaw = 0;
-    this.goalPitch = 0;
+  /** Travel to a view. A move that is interrupted continues smoothly from wherever the eye is. */
+  setView(view: ViewId, immediate = false): void {
+    if (this.view === view && !immediate) {
+      // Coming back to rest at the same place: undo the visitor's own turn.
+      this.goalYaw = this.goalPitch = 0;
+      this.setZoom(1);
+      this.settled = false;
+      return;
+    }
+    this.view = view;
+    this.startPosition.copy(this.position);
+    this.startTarget.copy(this.target);
+    this.startRect = this.rect;
+    this.goalPosition.set(...eyePosition(VIEWS[view]));
+    this.goalTarget.set(...VIEWS[view].target);
+    this.goalYaw = this.goalPitch = 0;
     this.goalZoom = 1;
-    this.applyStage(immediate || this.reducedMotion);
+    this.goalRect = windowRect(view, this.aspect, this.cover, 1, this.compact);
+    const travel = this.startPosition.distanceTo(this.goalPosition);
+    this.duration = THREE.MathUtils.lerp(TRAVEL.short, TRAVEL.long, THREE.MathUtils.clamp(travel / 14, 0, 1));
+    this.progress = 0;
+    this.settled = false;
+    if (immediate || this.reducedMotion) this.finish();
+  }
+
+  private finish(): void {
+    this.progress = 1;
+    this.position.copy(this.goalPosition);
+    this.target.copy(this.goalTarget);
+    this.rect = this.goalRect;
+    this.yaw = this.goalYaw;
+    this.pitch = this.goalPitch;
+    this.zoom = this.goalZoom;
+    this.write();
   }
 
   /** Visitor drag: turn around the current subject, within limits. */
-  /** Look at the readout plate (the Boundary and History views), or return to the stage. */
-  setPlateView(on: boolean, immediate = false): void {
-    if (this.plateView === on && !immediate) return;
-    this.plateView = on;
-    this.goalYaw = 0;
-    this.goalPitch = 0;
-    this.goalZoom = 1;
-    this.applyStage(immediate || this.reducedMotion);
-  }
-
   orbitBy(deltaYaw: number, deltaPitch: number): void {
     this.goalYaw = THREE.MathUtils.clamp(this.goalYaw + deltaYaw, -ORBIT_LIMIT.yaw, ORBIT_LIMIT.yaw);
     this.goalPitch = THREE.MathUtils.clamp(this.goalPitch + deltaPitch, -ORBIT_LIMIT.pitchDown, ORBIT_LIMIT.pitchUp);
     this.settled = false;
   }
 
+  /** Let the instrument swing back to the view's own angle. */
+  releaseOrbit(): void {
+    this.goalYaw = this.goalPitch = 0;
+    this.settled = false;
+  }
+
   zoomBy(factor: number): void {
-    this.goalZoom = THREE.MathUtils.clamp(this.goalZoom * factor, 0.55, 1.5);
+    this.setZoom(THREE.MathUtils.clamp(this.goalZoom * factor, 0.55, 1.35));
+  }
+
+  private setZoom(zoom: number): void {
+    this.goalZoom = zoom;
+    this.goalRect = windowRect(this.view, this.aspect, this.cover, zoom, this.compact);
     this.settled = false;
   }
 
-  setPointer(x: number, y: number): void {
-    this.pointerGoal.set(x, y);
-    this.settled = false;
-  }
-
-  /** x: fraction of width hidden on the right; y: fraction of height hidden at the bottom. */
-  setInset(right: number, bottom: number): void {
-    this.insetGoal.set(right, bottom);
+  setCover(cover: Cover): void {
+    this.cover = cover;
+    this.goalRect = windowRect(this.view, this.aspect, cover, this.goalZoom, this.compact);
     this.settled = false;
   }
 
@@ -142,71 +123,63 @@ export class CameraRig {
     return this.settled;
   }
 
-  private applyStage(immediate: boolean): void {
-    const landscape = solveStation(this.plateView ? PLATE_LANDSCAPE : LANDSCAPE[this.stage], this.aspect);
-    const portrait = solveStation(this.plateView ? PLATE_PORTRAIT : PORTRAIT[this.stage], this.aspect);
-    // Blend between the two families of views around a square window.
-    const mix = THREE.MathUtils.smoothstep(this.aspect, 0.78, 1.18);
-    this.goalPosition.lerpVectors(portrait.position, landscape.position, mix);
-    this.goalTarget.lerpVectors(portrait.target, landscape.target, mix);
-    this.goalFov = THREE.MathUtils.lerp(portrait.fov, landscape.fov, mix);
-    this.settled = false;
-    if (immediate) {
-      this.position.copy(this.goalPosition);
-      this.target.copy(this.goalTarget);
-      this.fov = this.goalFov;
-      this.yaw = this.goalYaw;
-      this.pitch = this.goalPitch;
-      this.zoom = this.goalZoom;
-      this.inset.copy(this.insetGoal);
-      this.write(0);
-    }
+  /** True when the eye stands exactly at the view's own point (zoom allowed): the photograph fits. */
+  get atRest(): boolean {
+    return this.progress >= 1 && Math.abs(this.yaw) + Math.abs(this.pitch) < 0.0004 && Math.abs(this.goalYaw) + Math.abs(this.goalPitch) < 0.0004;
   }
 
-  update(delta: number, time: number): void {
-    const k = this.reducedMotion ? 1 : 1 - Math.exp(-TRAVEL_RATE * delta);
+  /** How near the end of a move the eye is (0..1). */
+  get arrival(): number {
+    return this.progress;
+  }
+
+  projection(width: number, height: number): Projection {
+    return { eye: this.eye, rect: this.rect, width, height };
+  }
+
+  update(delta: number): void {
     const fast = this.reducedMotion ? 1 : 1 - Math.exp(-7 * delta);
-    this.position.lerp(this.goalPosition, k);
-    this.target.lerp(this.goalTarget, k);
-    this.fov += (this.goalFov - this.fov) * k;
-    this.yaw += (this.goalYaw - this.yaw) * fast;
-    this.pitch += (this.goalPitch - this.pitch) * fast;
-    this.zoom += (this.goalZoom - this.zoom) * fast;
-    this.pointer.lerp(this.pointerGoal, fast * 0.5);
-    this.inset.lerp(this.insetGoal, k);
-    const remaining =
-      this.position.distanceTo(this.goalPosition) + this.target.distanceTo(this.goalTarget) +
-      Math.abs(this.goalYaw - this.yaw) + Math.abs(this.goalPitch - this.pitch) + Math.abs(this.goalZoom - this.zoom) +
-      this.pointer.distanceTo(this.pointerGoal) + this.inset.distanceTo(this.insetGoal);
-    this.settled = remaining < 0.0015;
-    this.write(time);
+    if (this.progress < 1) {
+      this.progress = Math.min(1, this.progress + delta / this.duration);
+      const e = ease(this.progress);
+      this.position.lerpVectors(this.startPosition, this.goalPosition, e);
+      // The gaze leads the feet a little, as it does when walking up to something.
+      this.target.lerpVectors(this.startTarget, this.goalTarget, ease(Math.min(1, this.progress * 1.08)));
+      const mix = (a: number, b: number) => a + (b - a) * e;
+      const s = this.startRect, g = this.goalRect;
+      this.rect = { l: mix(s.l, g.l), r: mix(s.r, g.r), b: mix(s.b, g.b), t: mix(s.t, g.t) };
+    } else {
+      const step = (a: number, b: number) => (Math.abs(b - a) < 0.00002 ? b : a + (b - a) * fast);
+      const s = this.rect, g = this.goalRect;
+      this.rect = { l: step(s.l, g.l), r: step(s.r, g.r), b: step(s.b, g.b), t: step(s.t, g.t) };
+    }
+    const approach = (a: number, b: number) => (Math.abs(b - a) < 0.0003 ? b : a + (b - a) * fast);
+    this.yaw = approach(this.yaw, this.goalYaw);
+    this.pitch = approach(this.pitch, this.goalPitch);
+    this.zoom = approach(this.zoom, this.goalZoom);
+    const r = this.rect, g = this.goalRect;
+    this.settled = this.progress >= 1 && this.yaw === this.goalYaw && this.pitch === this.goalPitch && r.l === g.l && r.r === g.r && r.b === g.b && r.t === g.t;
+    this.write();
   }
 
-  private write(time: number): void {
-    const offset = this.position.clone().sub(this.target);
-    // Where panels or controls cover part of the view, stand back a little so the subject still fits in what is left.
-    const distance = offset.length() * this.zoom * (1 + 0.6 * (this.inset.x + this.inset.y));
-    const spherical = new THREE.Spherical().setFromVector3(offset);
-    // A slow, small drift keeps reflections alive without moving the subject.
-    const drift = this.reducedMotion ? 0 : 1;
-    spherical.theta += this.yaw + this.pointer.x * 0.035 + Math.sin(time * 0.11) * 0.012 * drift;
-    spherical.phi = THREE.MathUtils.clamp(
-      spherical.phi - this.pitch - this.pointer.y * 0.02 + Math.sin(time * 0.083 + 1.3) * 0.006 * drift,
-      0.35,
-      1.52,
-    );
-    spherical.radius = distance;
-    const position = new THREE.Vector3().setFromSpherical(spherical).add(this.target);
-    this.camera.position.copy(position);
-    this.camera.fov = this.fov;
-    this.camera.lookAt(this.target);
-    // Shift the picture so the subject sits in the part of the view not covered by panels.
-    const full = this.camera.view ? this.camera.view.fullWidth : 0;
-    if (this.inset.lengthSq() > 1e-6 || full) {
-      const w = 1000;
-      const h = Math.round(1000 / this.camera.aspect);
-      this.camera.setViewOffset(w, h, Math.round(this.inset.x * w * 0.5), Math.round(this.inset.y * h * 0.5), w, h);
+  private write(): void {
+    const position = this.position.clone();
+    if (this.yaw || this.pitch) {
+      const spherical = new THREE.Spherical().setFromVector3(position.clone().sub(this.target));
+      spherical.theta += this.yaw;
+      spherical.phi = THREE.MathUtils.clamp(spherical.phi - this.pitch, 0.35, 1.52);
+      position.setFromSpherical(spherical).add(this.target);
     }
-    this.camera.updateProjectionMatrix();
+    this.eye = eyeAt(position.toArray() as Vec3, this.target.toArray() as Vec3);
+    this.camera.position.copy(position);
+    this.camera.lookAt(this.target);
+    const { l, r, b, t } = this.rect;
+    const n = this.camera.near;
+    // The camera's own numbers, for anything that reads them; the picture uses the exact rectangle.
+    this.camera.fov = THREE.MathUtils.radToDeg(Math.atan(t) - Math.atan(b));
+    this.camera.aspect = (r - l) / (t - b);
+    this.camera.projectionMatrix.makePerspective(l * n, r * n, t * n, b * n, n, this.camera.far, this.camera.coordinateSystem);
+    this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+    this.camera.updateMatrixWorld();
   }
 }

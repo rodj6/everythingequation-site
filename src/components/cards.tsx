@@ -2,9 +2,15 @@
  * CARD COMPONENTS: paper, problem, and article cards used across index pages.
  * Server-rendered; all text is crawlable HTML.
  */
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { LoadedPaper, LoadedProblem } from "@/lib/registry";
 import { articleUrl, type ArticleMeta } from "@/lib/articles";
+import { shadeOf } from "@/shadow/worlds";
+import Face, { thumb } from "@/components/face";
+
+/** A card carries the shadow of the page it opens. */
+const shade = (href: string) => ({ "--shade": `url("${thumb(href, 520)}")` }) as CSSProperties;
 
 const categoryBadge: Record<string, { label: string; cls: string }> = {
   canonical: {
@@ -48,7 +54,7 @@ export function PaperCard({ paper }: { paper: LoadedPaper }) {
         : "paper-index-card"
       : "";
   return (
-    <article className={`card-surface card-surface-hover relative flex h-full flex-col overflow-hidden p-5 ${paperClass}`}>
+    <article data-shade={shadeOf(paper.displayTitle, paper.webUrl)} style={shade(`/papers/${paper.slug}`)} className={`face-card card-surface card-surface-hover relative flex h-full flex-col overflow-hidden p-5 ${paperClass}`}>
       <div className="flex items-center gap-2">
         {paper.number ? (
           <span className="font-mono text-sm font-bold text-glow">
@@ -104,13 +110,14 @@ export function ProblemCard({ problem }: { problem: LoadedProblem }) {
       <span className="mt-auto pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-amberc">
         {problem.maturity === "constitutive-results" ? "Results & research status →" : "Investigate target →"}
       </span>
+      <Face href={`/problems/${problem.slug}`} size={520} className={problem.maturity === "constitutive-results" ? "phase phase-full" : "phase"} />
     </article>
   );
 }
 
 export function ArticleCard({ article }: { article: ArticleMeta }) {
   return (
-    <article className="card-surface card-surface-hover relative flex h-full flex-col p-5">
+    <article data-shade={shadeOf(article.tags.join(" "), article.title)} style={shade(articleUrl(article))} className="face-card card-surface card-surface-hover relative flex h-full flex-col p-5">
       <div className="flex flex-wrap items-center gap-2 text-[0.68rem]">
         {article.date ? (
           <time dateTime={article.date} className="font-mono uppercase tracking-wider text-faint">

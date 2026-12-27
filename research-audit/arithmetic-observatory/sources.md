@@ -45,6 +45,8 @@ The plates refer to the original filenames numbered 01–21 in the [saved views]
 
 ## Publication boundaries
 
+**Subsequent publication.** The Signs investigation underlies [Two Geometries of Arithmetic Sign Classes](../../content/research-editions/two-geometries/section-1.md), §1.3. The author cites *The cost of one global sign*, Findings pp. 2, 4–5. The earlier note derives the grid count, the cost of a shared reflection and the two midpoint tests. Its indicator-vector observation precedes sign identification. The new paper proves strict positivity on the complete quotient for the specified range of powers and compares two distances after sign identification. The [Signs verification notes](../two-geometries/SIGNS.md) separate the additional work from the original inventory below.
+
 Companion pp. 1, 9 and 10 and Field Guide p. 24 explain the larger constructions. The applied statements in Companion p. 9 refer to II Theorem 8.16, III Theorems 6.1 and 7.1, and VI Corollary 17.7 and Theorems 18.1 and 19.1. They require the hypotheses and external inputs of the papers. The illustrations do not establish the uniform or global conclusions.
 
 For the connection with absolute shtukas, consult V Lemma 29.2 and Proposition 40.1, printed pp. 195 and 247, and VI §21.2, physical p. 88, under `section-21#sub-4`. A measured Frobenius rank comparison and a one-leg comparison under specified reduction hypotheses have precise contexts. The finite examples do not identify a unique global absolute shtuka, a physical operator or a solution to the Riemann Hypothesis.

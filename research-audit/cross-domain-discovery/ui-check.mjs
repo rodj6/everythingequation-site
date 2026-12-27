@@ -25,6 +25,14 @@ try {
       labelErrors:[...document.querySelectorAll('.discovery input,.discovery select')].filter(e=>!e.labels?.length).length,
       duplicateIds:document.querySelectorAll('[id]').length-new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size
     }))
+    if(result.overflow>0){
+      result.spill=await page.evaluate(()=>{
+        const outside=[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1)
+        return {now:document.documentElement.scrollWidth-innerWidth,
+          edge:outside.sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right).slice(0,4).map(e=>[e.tagName,e.id,String(e.className).slice(0,70),e.getBoundingClientRect().right,getComputedStyle(e).transform]),
+          animations:document.getAnimations().filter(a=>a.playState==='running').slice(0,4).map(a=>[a.animationName,a.transitionProperty,String(a.effect.target?.className)])}
+      })
+    }
     report.checks.push({name,...result})
     assert.ok(result.overflow<=0&&result.reduced&&!result.emptyLinks&&!result.labelErrors&&!result.duplicateIds,name+' '+JSON.stringify(result))
   }
@@ -170,6 +178,44 @@ try {
     assert.equal((await evidence.innerText()).includes('Related by wording only'),wording)
     report.illustrations.push({proposal:item.id,instruments:actual,wordingOnly:wording})
   }
+  // Observatory paper. Start with an older question and traverse its incoming
+  // link to the new arithmetic result. Reverse the join from that record.
+  const signsLead=leads.find(c=>c.target==='common-arithmetic-integers:problem:recognition'&&
+    c.sources.includes('two-geometries:proposition:9.1'))
+  assert.ok(signsLead)
+  const locate=id=>'/discovery?paper='+id.split(':')[0]+'&record='+encodeURIComponent(id)+'#index'
+  await visit(page,locate(signsLead.target))
+  const fromPaperV=at('.dc-edge').filter({has:at('a[href="/discovery#'+signsLead.id+'"]')})
+  await fromPaperV.waitFor()
+  await control(passage,'Direction').selectOption('incoming')
+  await fromPaperV.locator('.dc-nodes a').filter({hasText:'two-geometries:proposition:9.1'}).click()
+  await at('.dc-passage .dc-edge').first().waitFor()
+  await control(passage,'Direction').selectOption('outgoing')
+  assert.equal(await fromPaperV.count(),1)
+  const exhibitLinks=await at('#index nav[aria-label="Signs experiments"] a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))
+  assert.equal(new Set(exhibitLinks).size,4)
+  assert.ok(exhibitLinks.includes('/arithmetic/two-geometries#hidden-prime'))
+  assert.equal(await at('#index a[href="/publications/research-editions/two-geometries/paper.pdf"]').count(),1)
+  await page.setViewportSize({width:320,height:740})
+  await box('Signs reading from Paper V')
+  await fromPaperV.locator('a[href="/discovery#'+signsLead.id+'"]').click()
+  await at('#'+signsLead.id+'[open]').waitFor()
+  await at('#'+signsLead.id+' .dc-trail a[href="/arithmetic/two-geometries"]').waitFor()
+  await box('Signs proposal with a marked slope')
+  await visit(page,'/discovery?leadPaper=two-geometries#questions')
+  const linked=leads.filter(c=>c.evidence.some(e=>e.paper==='two-geometries'))
+  await page.waitForFunction(n=>document.querySelectorAll('.dc-lead').length===n,linked.length)
+  assert.deepEqual(await ids(),linked.map(t=>t.id))
+  const role=control(questions,/^Direction/)
+  const directions={}
+  for(const value of ['incoming','outgoing']){
+    await role.selectOption(value)
+    directions[value]=linked.filter(c=>value==='incoming'?c.target.startsWith('two-geometries:'):c.sources.some(s=>s.startsWith('two-geometries:'))).map(c=>c.id)
+    assert.ok(directions[value].length)
+    assert.deepEqual(await ids(),directions[value])
+  }
+  report.signs={lead:signsLead.id,directions,exhibitLinks}
+
   const edition='common-arithmetic-integers'
   const sections=['section-19','appendix-a235']
   report.sections=[]
@@ -192,8 +238,18 @@ try {
         await box('Paper V record')
       }
     }else{
-      assert.equal(count,0)
-      await at('#index').getByText('This section has no separate records.',{exact:false}).waitFor()
+      // A235 is a concordance. Its context record is now a graph endpoint.
+      // It must not acquire a theorem or proof just from the chapter link.
+      assert.equal(count,1)
+      const row=at('.dc-row')
+      assert.equal(await row.getAttribute('data-record-id'),edition+':section:'+section)
+      await row.locator('button').press('Enter')
+      await row.locator('.dc-text').filter({hasText:'Three detailed concordance tables'}).waitFor()
+      assert.equal(await row.getByText('Read in context',{exact:false}).getAttribute('href'),'/research/'+edition+'/'+section)
+      await row.locator('.dc-edge').first().waitFor()
+      await control(index,/^Record type/).selectOption('theorem')
+      assert.equal(await at('.dc-row').count(),0)
+      await at('#index').getByText('No matches.',{exact:false}).waitFor()
     }
     report.sections.push({section,href,visibleRows:count})
   }

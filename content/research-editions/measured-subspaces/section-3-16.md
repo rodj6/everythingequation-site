@@ -20,9 +20,9 @@ Proof. Use (iii) and Lemma 3.22 to form U_{∗}, then (i) to select a program P 
 
 The whole factor t^{h}_{0} goes in the left boundary and is covered by both norm budgets. Apply Lemma 3.20 with (ii) to pass from [L(E^{∘})]_{i} to [L(M)]_{j∗}. The matrix L(M) has width at most j_{∗}. Its entry norms are at most
 
-```text
-_{|Γ||Ω|}B+1_{2}(B+2)m2_{≤2}(B+2)(g+m2)_{=2}c2_{,}
-```
+$$
+|\Gamma||\Omega|^{B+1}2^{(B+2)m_2}\le2^{(B+2)(g+m_2)}=2^{c_2},
+$$
 
 by the triangle inequality for the displayed line sum, counting both boundaries among the B+2 factors. Since H_{j∗}=h≥c_{2}+s we obtain
 

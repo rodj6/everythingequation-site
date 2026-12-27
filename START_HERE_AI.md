@@ -11,6 +11,12 @@ EverythingEquation serves human readers and AI researchers. A new article must p
 
 These files are maintainer documentation. Keep them outside public research exports. A public Git repository can expose any tracked file, even when the website does not serve it. Keep credentials and private research out of the repository entirely.
 
+## Publications from Observatory instruments
+
+The arithmetic programme has six core papers. Paper VI remains the flagship. For additional research arising from an instrument, start with the [Observatory publication procedure](RESEARCH_INTEGRATION_MANUAL.md#observatory-publications) and the [Signs audit](research-audit/two-geometries/INTEGRATION.md).
+
 ## For every change to the corpus
 
 Follow the [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md). Save a before copy including ignored exports. Compare the private structural review, both directions of the proposal queue, source pages, instrument links and older problems. Test an unfamiliar reader’s path through the public trails. Leave new research conclusions for author review.
+
+For Shadow Theory, the two arithmetic papers, the Reflective Mathematics monograph and Two Geometries, see the [edition and graph checks](research-audit/shadow-release/README.md). They cover the PDF sources, full web text, reader navigation, interactive examples, historical URLs and discovery evidence.

@@ -10,6 +10,7 @@ import {
   monographParts,
 } from "@/lib/monograph";
 import MdxContent from "@/components/mdx-content";
+import MathTitle from "@/components/math-title";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -151,14 +152,14 @@ export default async function MonographItemPage({
       {item.sections.length > 1 ? (
         <nav
           aria-label={`Sections of ${item.label || item.title}`}
-          className="card-surface mt-6 px-5 py-4"
+          className="chapter-rail card-surface mt-6 px-5 py-4"
         >
           <p className="section-label">In this {item.kind === "appendix" ? "appendix" : "chapter"}</p>
           <ol className="mt-3 grid gap-x-6 gap-y-1 text-[0.85rem] leading-snug text-mute sm:grid-cols-2">
             {item.sections.map((s) => (
               <li key={s.anchor}>
                 <a href={`#${s.anchor}`} className="inline-block py-[3px] hover:text-fg">
-                  <span className="font-mono text-faint">{s.number}</span> {s.title}
+                  <span className="font-mono text-faint">{s.number}</span> <MathTitle>{s.title}</MathTitle>
                 </a>
               </li>
             ))}
@@ -173,7 +174,7 @@ export default async function MonographItemPage({
       {/* Prev / contents / next */}
       <nav
         aria-label="Monograph navigation"
-        className="mt-14 grid gap-3 border-t border-edge pt-6 sm:grid-cols-3"
+        className="chapter-doors mt-14 grid gap-3 border-t border-edge pt-6 sm:grid-cols-3"
       >
         <div>
           {prev ? (

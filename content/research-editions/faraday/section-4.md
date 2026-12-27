@@ -28,11 +28,7 @@ absorbs 100% of the O(ε^{2}) radial-time friction identically into total time d
 
 The CCM rescaling (4.2) is the exact classical Einstein counterpart of Scheme C’s Chart A → Chart B traceless-warp diffeomorphism (Proposition 1(2)): both eliminate an O(ε^{2}) radial-time gauge drift to isolate the intrinsic H^{2} curvature interaction at order ε^{2}. Notice that the residual CCM mass potential V_{CCM}=
 
-```text
-E2
-```
-
-((v_{ρ}))/(2R_{0}^{4})(̄y_{1}^{2}−3̄y_{2}^{2}) is O(ε^{4}) for oscillator modes (and O(ε^{2}δ^{2}) on zero-mode packets of width σ_{⊥}, while commuting identically with Q^{E}_{R}, U^{ E}_{R}), and the running radius r(t_{E})^{−2} =R_{0}^{−2}−2v_{ρ}^{E}t_{E}/R_{0}^{4}+ · · · shifts the integrated Faraday angle only at O(ε^{4}∆t^{2}_{E}) (verify_03).
+$\frac{(v_\rho^E)^2}{2R_0^4}(\bar y_1^2-3\bar y_2^2)$ is O(ε^{4}) for oscillator modes (and O(ε^{2}δ^{2}) on zero-mode packets of width σ_{⊥}, while commuting identically with Q^{E}_{R}, U^{ E}_{R}), and the running radius r(t_{E})^{−2} =R_{0}^{−2}−2v_{ρ}^{E}t_{E}/R_{0}^{4}+ · · · shifts the integrated Faraday angle only at O(ε^{4}∆t^{2}_{E}) (verify_03).
 
 Before quantizing (4.3), we settle whether the spatially homogeneous k_{σ}=0 zero mode (q_{+}, q_{×}, p_{+}, p_{×}) belongs dynamically in the reduced Einstein colliding-wave phase space. Expanding the raw horocyclic twist Euler–Lagrange equations □y_{1} = +2εe^{4εy1}( ˙y_{2}^{2}−y_{2}^{′2}), □y_{2} = −4ε( ˙y_{1}y˙_{2}−y_{1}^{′}y_{2}^{′}) (with ε = 1/R_{0}) around colliding unit-wavenumber waves y_{j}^{(0)}(t, σ) = \frac{i}{\sqrt{2}}(a_{j}e^{−i(t+σ)}+ã_{j}e^{−i(t−σ)}) + c.c. via a two-scale Birkhoff– Gustavson normal form (verify_08) shows that colliding k_{σ}= ±1 waves dynamically source both k_{σ}= ±2 harmonics and the k_{σ}= 0 zero mode (y_{1}^{(1)}|_{(1,1)}= −a_{2}ã_{2}e^{−2it}, y_{2}^{(1)}|_{(1,1)}= (a_{1}ã_{2} + a_{2}ã_{1})e^{−2it}). Decomposing the exact classical secular equation ia˙_{2}=(4)/(R_{0}^{2})a_{1}(̃a_{1}ã^{∗}_{2}−ã^{∗}_{1}ã_{2}) = −(4i)/(R_{0}^{2})a_{1}S_{L}^{cl} by intermediate spatial wavenumber gives
 
@@ -48,9 +44,9 @@ Thus truncating out the k_{σ}=0 zero mode breaks classical SO(2) Ehlers symmetr
 
 On the Scheme C side, the areal coordinate ρ = e^{2X2} evolves along the boosted on-shell classical trajectory with conformal-parameter rate (in τ_{Q}= q_{̂2}/(α^{′}ω_{0}))
 
-```text
-v_{ρ}^{Q}:=(dρ)/(dτ_{Q})|||_{X2=0}= α^{′}√(23α^{′})/(3)(6k̄_{̂1} + 17ω_{0})/(√253). (4.5)
-```
+$$
+v_\rho^Q:=\left.\frac{d\rho}{d\tau_Q}\right|_{X^2=0}=\alpha'\sqrt{\frac{23\alpha'}3}\,\frac{6\bar k_{\hat1}+17\omega_0}{\sqrt{253}}.\tag{4.5}
+$$
 
 At the exact rational on-shell fiducial momentum (k̄_{̂1}, ω_{0}) = ((4)/(3√α^{′}) ,(7)/(3√α^{′}) ) (which satisfies ω_{0}^{2}−k̄_{̂1}^{2}=(49−16)/(9α^{′})=
 

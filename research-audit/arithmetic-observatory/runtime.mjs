@@ -22,7 +22,7 @@ try{
   window.framesPainted=0
   const original=CanvasRenderingContext2D.prototype.setTransform
   CanvasRenderingContext2D.prototype.setTransform=function(...a){
-   if(this.canvas.id==='scene')window.framesPainted++
+   if(this.canvas.id==='scene'){window.framesPainted++;window.lastPaint=performance.now()}
    return original.apply(this,a)
   }
  })
@@ -55,7 +55,10 @@ try{
   assert.equal(result.researchData,0)
   records.bundles.push({slug,...result})
   if(!slug)continue
-  await page.waitForTimeout(180)
+  // A 340 ms exponential fade lights the new canvas. Check that it finishes
+  // within a bounded interval and that a resting scene stays completely idle.
+  const settle=()=>page.waitForFunction(()=>performance.now()-window.lastPaint>220,null,{timeout:6000})
+  await settle()
   const paints=()=>page.evaluate(()=>window.framesPainted)
   const initial=await paints()
   await page.waitForTimeout(400)
@@ -89,13 +92,22 @@ try{
   await session.send('Page.setWebLifecycleState',{state:'active'})
   await page.waitForFunction(()=>!document.hidden)
   await page.locator('#restart').click()
-  await page.waitForTimeout(250)
+  await settle()
   const paused=await paints()
   await page.waitForTimeout(400)
   assert.equal(paused,await paints())
   records.navigation.push({slug,initial,whileInteracting:on,active,offscreen:out,paused})
   console.log(slug,records.navigation.at(-1))
  }
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto(base+'/divisors',{waitUntil:'load'})
+ await page.waitForFunction(()=>window.framesPainted>0)
+ await page.evaluate(()=>document.fonts.ready)
+ await page.waitForTimeout(180)
+ const reduced=await page.evaluate(()=>window.framesPainted)
+ await page.waitForTimeout(800)
+ assert.equal(reduced,await page.evaluate(()=>window.framesPainted))
+ records.reducedMotion={slug:'divisors',initial:reduced,idle:800}
  assert.deepEqual(records.errors,[])
  records.passed=true
 }finally{

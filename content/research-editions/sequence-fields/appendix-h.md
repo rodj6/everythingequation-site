@@ -202,9 +202,9 @@ d(S(P),S(Q))≥2M_{∗}/3,
 
 with equality exactly for Q=±P+T , 0_{E}≠T∈E[2]. For distinct nonconstant P,Q and U as in Corollary H.5,
 
-```text
-_{V∈{}max_{0E,U}}d(S(P+V),S(Q+V))≥2M_{∗}/3.
-```
+$$
+\max_{V\in\{0_E,U\}}d(S(P+V),S(Q+V))\ge 2M_*/3.
+$$
 
 Thus among nonconstant points the two reports determine the point uniquely if each distance from the true support is strictly less than one third of its mass. Whenever nonconstant points exist, allowing equality destroys this guarantee even for the full family of fixed [m]P+V , with errors measured separately against each true output mass.
 

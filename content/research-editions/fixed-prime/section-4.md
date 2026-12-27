@@ -26,11 +26,9 @@ Lemma 4.2 (Recovering smaller widths). Let P be product-additive on S, finite of
 
 Proof. Use the type argument of [6, §A8]. Discard zero blocks by projection and padding. In the n-th power of a direct sum of l nonzero tensors X_{i}, group words by counts n_{i}. Each such part is equivalent in both directions by the specified maps to
 
-```text
-_{⊗} ( )
-X_{i}^{ni} ⊗ D_{S}′ (n!)/(∏_{i}n_{i}!) .
-i
-```
+$$
+\bigotimes_i X_i^{n_i}\ \otimes\ D_{S'}\left(\frac{n!}{\prod_i n_i!}\right).
+$$
 
 Indeed the tag word is visible at each point carrying data. Sort the factors there by this word, retaining the word itself as the shared index. The inverse undoes the sorting. Projection to a type is possible at each site, giving the lower bound by the largest type value. The ordinary sum adds at most the fixed width times llog(n+1) to this maximum. With b=b(S^{′}) >0 the sum over types of the exponentials of their values divided by b is exactly (∑_{i}exp(P (X_{i})/b))^{n}. Its logarithm differs from the log of the largest term by at most llog(n+1). Divide by n. For b=0 the largest type value is nmax_{i}P (X_{i}).
 

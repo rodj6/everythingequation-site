@@ -12,9 +12,11 @@ import { rhChapters, rhChapterUrl, rhFinalAssemblyUrl, rhLiteratureAuditUrl, rhP
 import { rhMuseum } from '@/config/rh-museum';
 import { exhibits as museumExhibits } from '@/lib/rh-museum/exhibits';
 import museumChapters from '@/generated/rh-museum/manuscript.json';
-import {researchEditions} from '@/lib/research-editions';
-import {paperVArchiveBanner, paperVCoverage} from '@/lib/arithmetic-publications';
-import { instruments, observatoryPath } from '@/lib/observatory';
+import {researchEditions, shadowFoundation, shadowCompanions} from '@/lib/research-editions';
+import readingExperiments from '@content/research-editions/experiments.json';
+import { records as shtukaRecords, shell as shtukaShell, shtukaPath, shtukaSources, shtukaText, shtukaTitle, sources as shtukaLocations } from '@/lib/absolute-shtuka';
+import {isReflective, observatoryResearch, paperVArchiveBanner, paperVCoverage, reflectiveProgramme} from '@/lib/arithmetic-publications';
+import { instruments, observatoryPath, publicationPath } from '@/lib/observatory';
 import { ads4Edition, newReadingEditions, readingChapterUrl } from '@/config/new-reading-editions';
 /**
  * MACHINE-READABLE ENDPOINT GENERATORS
@@ -75,11 +77,11 @@ function atomTimestamp(value: string): string {
 const gravityNew = gravityEditions.filter(p => p.series === 'gravity-holography');
 const gravityEditionDates = new Map(gravityNew.map(p => [p.id, p.date]));
 const editionDate = (id: string, sourceReadout: boolean) => paperIntegrations.find(p=>p.id===id&&p.series==='source-lift')?.date ?? gravityEditionDates.get(id) ?? (sourceReadout ? '2026-11-05' : '2026-10-23');
-const publicationListingRoutes = new Set(['/', '/articles', '/papers', '/source-readout']);
+const publicationListingRoutes = new Set(['/', '/articles', '/papers', '/source-readout', '/framework', '/quantum-measurement', '/research-map', '/reflective', '/atlas', '/discovery']);
 const readingReleaseDate = newReadingEditions.reduce((latest, edition) => {
   const date = edition.publicationDate ?? edition.date;
   return date > latest ? date : latest;
-}, rhPublication.date);
+}, researchEditions.reduce((latest,p)=>p.date>latest?p.date:latest,rhPublication.date));
 
 export async function generateSitemap(baseUrl: string): Promise<string> {
   const canonicalBase = normalizeBaseUrl(baseUrl);
@@ -89,6 +91,8 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
 
   const urls: Array<{ loc: string; lastmod?: string; priority: string }> = [
     ...instruments.map(item => ({ loc: item.href, priority: '0.8' })),
+    // The exhibition itself comes from the navigation list. These are its text pages.
+    ...[shtukaText, ...shtukaRecords.map(item => item.url), shtukaSources].map(loc => ({ loc, priority: '0.8' })),
     ...researchEditions.flatMap(p=>[p.route,...p.chapters.filter(c=>c.compiled!==false).map(c=>p.route+'/'+c.slug)].map(loc=>({loc,lastmod:p.date,priority:'0.8'}))),
     ...newReadingEditions.flatMap(edition => {
       const lastmod = edition.publicationDate ?? edition.date;
@@ -133,11 +137,11 @@ export async function generateSitemap(baseUrl: string): Promise<string> {
       loc: n.href,
       ...(publicationListingRoutes.has(n.href)
         ? { lastmod: readingReleaseDate }
-        : ['/framework', '/consciousness', '/about'].includes(n.href) ? { lastmod: editorialUpdateDate } : {}),
+        : ['/consciousness', '/about'].includes(n.href) ? { lastmod: editorialUpdateDate } : {}),
       priority:
         n.href === '/'
           ? '1.0'
-          : n.href === '/arithmetic' || n.href === '/monograph' || n.href === '/atlas' || n.href === '/quantum-measurement' || n.href === '/consciousness'
+          : n.href === '/arithmetic' || n.href === '/reflective' || n.href === '/monograph' || n.href === '/atlas' || n.href === '/quantum-measurement' || n.href === '/consciousness'
             ? '0.9'
             : '0.8',
     })),
@@ -317,14 +321,23 @@ export async function generateLlmsTxt(): Promise<string> {
     '',
     site.description,
     '',
+    '## Shadow Theory',
+    '- [Framework and reading order]('+baseUrl+'/framework) · Start with the source, the available operations and the question the observer wants to answer. The seven-paper sequence keeps its published numbering.',
+    '- ['+shadowFoundation.title+']('+baseUrl+shadowFoundation.route+') · Foundational study of internal observation. [Complete Markdown]('+baseUrl+shadowFoundation.pdf.replace(/paper\.pdf$/,'article.md')+') · [Sections and individual results]('+baseUrl+'/research-data/work/'+shadowFoundation.id+'.json)',
+    '- [Compare two spectra]('+baseUrl+'/discovery#six-levels) · Editorial calculation for review. The proposed research links have no authority as mathematical premises.',
+    '',
     '## Mathematical discovery',
     '- [Research questions and evidence]('+baseUrl+'/research-data/trails.json) · Choose a question and follow its path for sources, conditions, limitations and next tests. These are proposed readings. Confirm the mathematics in the original edition.',
-    '- [Illustrated passages]('+baseUrl+'/research-data/illustrations.json) · Reproduce a saved example and inspect the cited passage or its proof locator.',
+    '- [Illustrated passages]('+baseUrl+'/research-data/illustrations.json) · Use instruments for Observatory plates and experiments for the reading editions. Follow the cited passages and proof locators.',
+    ...observatoryResearch.map(p=>'- [' + p.title + '](' + baseUrl + p.observatory.feature + ') · Arithmetic Observatory Research. [Full text](' + baseUrl + '/research/' + p.id + '), [mathematical records](' + baseUrl + '/research-data/work/' + p.id + '.json), [DOI](https://doi.org/' + p.doi + ').'),
     `- [Arithmetic Observatory](${baseUrl}${observatoryPath}) · Ten interactive instruments. The [instrument index](${baseUrl}${observatoryPath}/manifest.json) pairs each example with its limits, source pages, record identifiers and Discovery links. Cite the original paper for a theorem.`,
     ...instruments.map(item => `  - [${item.name}](${baseUrl}${item.href}) · ${item.question}`),
+    `- [${shtukaTitle}](${baseUrl}${shtukaPath}) · Interactive exhibition by Jeremy Rodgers. ${shtukaShell.introduction} [${shtukaShell.mathematics.title}](${baseUrl}${shtukaText}) as HTML, [source locations](${baseUrl}${shtukaSources}) and the [exhibition index](${baseUrl}${shtukaPath}/manifest.json) with every section, qualification and reference. ${shtukaShell.settled.text}`,
+    ...shtukaRecords.map(item => `  - [${item.title}](${baseUrl}${item.url}) · ${item.name} · ${item.status}`),
     paperVCoverage.uncompiledCount === 0
       ? '- [The Arithmetic Behind the Shadows]('+baseUrl+'/arithmetic) · Six-paper programme: Flagship Paper VI (Hexagon v1, 117 pp, hexagon:2612.03641v1) and Papers I–V (Zenodo, including all '+paperVCoverage.totalCount+' reader units of Paper V\'s 3,480-page monograph at /research/common-arithmetic-integers and /discovery?paper=common-arithmetic-integers) have on-site reading editions, research indexes and original PDFs. Papers IV, V and VI also include LaTeX source and reproducibility archives. See /arithmetic#publications for attribution and specialist-review highlights.'
       : '- [The Arithmetic Behind the Shadows]('+baseUrl+'/arithmetic) · Six-paper programme: Flagship Paper VI (Hexagon v1, 117 pp, hexagon:2612.03641v1) and Papers I–IV (Zenodo) have complete on-site reading editions and theorem-graph indexing; Paper V (Zenodo 10.5281/zenodo.25282862, 3,480 pp) at /research/common-arithmetic-integers and /discovery?paper=common-arithmetic-integers: '+paperVArchiveBanner+' Full PDF, LaTeX source and reproducibility archives are available now. See /arithmetic#publications for attribution and specialist-review highlights.',
+    '- ['+reflectiveProgramme.name+']('+baseUrl+'/reflective) · The monograph Reflective Mathematics (Edition 1.0, 2,688 pp) and Papers I and II. Subjects: fibres of observations, Smith depths of integral maps, heat-ratio laws of finite abelian groups, marked harmonic cubics, persistent settings and integral alignment. Complete on-site editions, research indexes and original PDFs. Research preprints with internal checks and no external peer review.',
     '- [Retrieval and citation guide]('+baseUrl+'/llms-full.txt)',
     '- [Dataset manifest]('+baseUrl+'/research-data/manifest.json) · [Human explorer]('+baseUrl+'/discovery)',
     'Read the source passage and proof before citing any indexed statement. Proposed links are research questions.',
@@ -513,7 +526,7 @@ export async function generateLlmsTxt(): Promise<string> {
     '',
     '## Key pages',
     '',
-    `- [Framework](${baseUrl}/framework): the seven-paper sequence and core vocabulary`,
+    `- [Shadow Theory](${baseUrl}/framework) · The seven-paper sequence, internal observation, related research and core vocabulary`,
     `- [Reality Atlas](${baseUrl}/atlas): interactive source-to-readout instrument with ${atlasStats.representedNodes} entries (${atlasStats.architectureEntries} typed structures of the realization programme and ${atlasStats.researchEntries} entries drawn from ${atlasStats.papersLinked} published papers and articles), ${atlasStats.representedEdges} connections, an evidence status on every entry (proved, conditional, construction, measured, interpretation, open or historical), equation-level navigation and reversible observable traces`,
     `- [The Monograph](${baseUrl}/monograph): complete Version ${site.monograph.version} web edition of the TOE monograph (DOI ${site.monograph.doi})`,
     `- [Quantum Measurement](${baseUrl}/quantum-measurement): equilibrium uniqueness, two measurement constructions, nonequilibrium records and complete technical reading paths`,
@@ -579,11 +592,24 @@ export async function generateGraph() {
   const publicProblemSlugs = new Set(problems.map((problem) => problem.slug));
 
   const nodes = [
+    {id:'articles',type:'reading-index',title:'Articles',url:baseUrl+'/articles'},
+    {id:'papers',type:'publication-index',title:'Papers',url:baseUrl+'/papers'},
+    {id:'shadow-theory',type:'research-programme',title:'Shadow Theory',url:baseUrl+'/framework',readingOrder:baseUrl+'/framework#research-paths'},
+    {id:'discovery',type:'research-index',title:'Mathematical discovery',url:baseUrl+'/discovery',manifest:baseUrl+'/research-data/manifest.json'},
+    ...readingExperiments.map(item=>({id:item.id,type:'interactive-example',title:item.name,url:baseUrl+item.url,scope:item.scope,question:item.question})),
     {id:'arithmetic',type:'research-programme',title:'The Arithmetic Behind the Shadows',url:baseUrl+'/arithmetic'},
+    {id:'reflective',type:'research-programme',title:reflectiveProgramme.name,url:reflectiveProgramme.url.replace(site.url,baseUrl)},
     {
       id: 'arithmetic-observatory', type: 'interactive-exhibit', title: 'Arithmetic Observatory',
       url: baseUrl + observatoryPath, manifest: baseUrl + observatoryPath + '/manifest.json',
     },
+    {
+      id: 'absolute-shtuka', type: 'interactive-exhibit', title: shtukaTitle, url: baseUrl + shtukaPath,
+      manifest: baseUrl + shtukaPath + '/manifest.json', text: baseUrl + shtukaText, description: shtukaShell.description, scope: shtukaShell.conventions.text,
+    },
+    ...shtukaRecords.map(item => ({
+      id: 'absolute-shtuka:' + item.id, type: 'exhibition-record', title: item.name + ' · ' + item.title, url: baseUrl + item.url, status: item.status,
+    })),
     ...instruments.map(item => ({
       id: item.id, type: 'mathematical-instrument', title: item.name + ' · ' + item.title,
       url: baseUrl + item.href, question: item.question, scope: item.scope,
@@ -625,6 +651,7 @@ export async function generateGraph() {
       role: p.role ?? null,
       version: p.version ?? null,
       date: p.date ?? null,
+      ...(p.dateKind?{dateKind:p.dateKind}:{}),
       doi: p.doi ?? null,
       zenodo: p.zenodoId ?? null,
       url: `${baseUrl}/papers/${p.slug}`,
@@ -643,12 +670,15 @@ export async function generateGraph() {
     })),
     ...articles.map((a) => {
       const edition = newReadingEditions.find(item => item.route === a.href);
+      const reader = researchEditions.find(p=>p.route===a.href);
       return {
         id: `article:${a.slug}`,
         type: 'article',
         title: a.title,
         date: a.date ?? null,
         tags: a.tags ?? [],
+        ...(reader?{doi:reader.doi,workIndex:baseUrl+'/research-data/work/'+reader.id+'.json',
+          ...(reader.dateKind?{dateKind:reader.dateKind}:{})}:{}),
         url: `${baseUrl}${articleUrl(a)}`,
         ...(edition ? {
           doi: edition.doi,
@@ -838,7 +868,49 @@ export async function generateGraph() {
     relation: string;
     [key: string]: unknown;
   }> = [];
+  // Membership in a library is a navigation relation, including for
+  // historical records. Match an edition only by its exact reading URL.
+  for(const p of papers)edges.push({from:'papers',to:'paper:'+p.slug,relation:'lists-publication'})
+  for(const entry of articles){
+    const id='article:'+entry.slug, url=articleUrl(entry)
+    edges.push({from:'articles',to:id,relation:'lists-article'})
+    const matches=papers.filter(p=>p.webUrl===url)
+    if(matches.length===1&&!newReadingEditions.some(v=>v.id===entry.slug)&&entry.slug!=='riemann-hypothesis'){
+      edges.push({from:id,to:'paper:'+matches[0].slug,relation:'publication-record'})
+    }
+    for(const edition of liftEditions)if(edition.url===url)
+      edges.push({from:id,to:'lift:'+edition.id,relation:'links-to-edition'})
+  }
+  edges.push({from:'shadow-theory',to:'paper:'+shadowFoundation.id,relation:'foundational-study-of-internal-observation'})
+  for(const p of canonical)edges.push({from:'shadow-theory',to:'paper:'+p.slug,relation:'foundational-sequence',order:p.number})
+  for(const p of shadowCompanions)edges.push({from:'shadow-theory',to:'paper:'+p.id,relation:'related-reading',url:baseUrl+'/framework#research-paths'})
+  for(const to of ['source-readout','monograph','quantum-measurement','consciousness','arithmetic','reflective']){
+    edges.push({from:'shadow-theory',to,relation:'related-reading',url:baseUrl+'/framework#research-paths'})
+  }
+  for(const item of readingExperiments){
+    const path=item.url.split('#')[0].slice(1)
+    edges.push({from:path==='framework'?'shadow-theory':'/'+path===shtukaPath?'absolute-shtuka':path,to:item.id,relation:'contains-interactive-example'})
+    const chapters=new Map<string,typeof item.passages>()
+    for(const pin of item.passages){
+      const [,work,section]=pin.url.split('#')[0].split('/').slice(1)
+      const chapter='edition:'+work+':'+section
+      chapters.set(chapter,[...chapters.get(chapter)??[],{...pin,url:baseUrl+pin.url}])
+    }
+    for(const [to,evidence] of chapters)edges.push({from:item.id,to,relation:'illustrates-passage',evidence})
+  }
   edges.push({ from: 'arithmetic', to: 'arithmetic-observatory', relation: 'has-interactive-companion' });
+  edges.push({ from: 'arithmetic', to: 'absolute-shtuka', relation: 'has-interactive-companion' });
+  // Where the exhibition's own concordance points. A reference is a location, never an inferred dependency.
+  for (const item of shtukaRecords) {
+    edges.push({ from: 'absolute-shtuka', to: 'absolute-shtuka:' + item.id, relation: 'contains-record' });
+    const cited = shtukaLocations.filter(source => item.sections.some(section => section.refs.includes(source.id)));
+    for (const reader of new Set(cited.map(source => source.reader))) {
+      edges.push({
+        from: 'absolute-shtuka:' + item.id, to: 'paper:' + reader.split('/').at(-1), relation: 'references-source-passage',
+        passages: cited.filter(source => source.reader === reader).map(source => ({ url: source.url, page: source.pdfPage, label: source.ref })),
+      });
+    }
+  }
   for (const item of instruments) {
     edges.push({ from: 'arithmetic-observatory', to: item.id, relation: 'contains-instrument' });
     // Editorial reading links only. Never infer a mathematical dependency from a demonstration.
@@ -851,11 +923,25 @@ export async function generateGraph() {
       });
     }
   }
+  for (const {id,observatory} of observatoryResearch) {
+    const {instrument:source,origin} = publicationPath(id,observatory)
+    const paper = "paper:" + id
+    const evidence = baseUrl + origin
+    edges.push({from:"arithmetic-observatory",to:paper,relation:"research-publication",url:baseUrl+observatory.feature})
+    edges.push({from:paper,to:source.id,relation:"arose-from",evidence})
+  }
   for (const p of researchEditions) {
     if (['sequence-fields','measured-subspaces','fixed-prime','integral-images','common-integral-images','common-arithmetic-integers'].includes(p.id)) {
       edges.push({from:'arithmetic',to:'paper:'+p.id,relation:'contains-publication'})
     }
-    for (const c of p.chapters.filter(ch=>ch.compiled!==false)) edges.push({from:'paper:'+p.id,to:'edition:'+p.id+':'+c.slug,relation:'contains-reading-chapter'})
+    if (isReflective(p.id)) edges.push({from:'reflective',to:'paper:'+p.id,relation:'contains-publication'})
+    let prior
+    for (const c of p.chapters.filter(ch=>ch.compiled!==false)){
+      const to='edition:'+p.id+':'+c.slug
+      edges.push({from:'paper:'+p.id,to,relation:'contains-reading-chapter'})
+      if(prior)edges.push({from:prior,to,relation:'reading-order'})
+      prior=to
+    }
   }
   for (const edition of newReadingEditions) {
     const articleId = `article:${edition.id}`;

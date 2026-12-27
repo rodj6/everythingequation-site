@@ -22,17 +22,17 @@ Two sharp auxiliary lemmas supply the entire technical backbone for matching low
 
 Lemma 8.7 (Uniform Spectral-Spread Bound and Direct ℂP^{d−1} Spectral-Gap Covering). Let
 
-```text
-d ≥2.
-```
+$$
+d\ge2.
+$$
 
 (a) Exact uniform spectral-spread bound: Every σ∈Herm(ℂ^{d}) with tr σ=1 and λ_{min}(σ)=
 
 −m < 0 satisfies
 
-```text
-λ_{max}(σ) ≤ 1+(d−1)m, ∆_{σ}:= λ_{max}(σ)−λ_{min}(σ) ≤ 1+dm = 1−d λ_{min}(σ),(8.20)
-```
+$$
+\lambda_{\max}(\sigma)\le1+(d-1)m,\qquad\Delta_\sigma:=\lambda_{\max}(\sigma)-\lambda_{\min}(\sigma)\le1+dm=1-d\,\lambda_{\min}(\sigma),\tag{8.20}
+$$
 
 with equality attained by diag(1 + (d −1)m, −m, . . . , −m). Moreover, for every c ≥0, the function m→→ (m−c)/(1+dm) is strictly increasing on (0, ∞). Consequently, for every σ ∈𝒮_{−}(ε)
 
@@ -82,15 +82,15 @@ Now fix ϑ_{0} ∈ (0, π/2], |e_{j}⟩, and |ψ⟩. Define the two half-angle i
 
 By Theorem 7.9(b), both balls have exact Haar volume v:=(sin^{2}(ϑ_{0}/2))^{d−1}∈(0, 1). Decomposing χ_{i}= v 1 + χ^{∘}_{i} with χ^{∘}_{i} ∈L_{0}^{2}(ℂP^{ d−1}) and ‖χ^{∘}_{i}‖_{2}^{2}= v(1 −v) gives, for n = n(ϑ_{0}) in (8.22) (so λ^{n}_{S}= e^{−nγS} ≤v),
 
-```text
-⟨χ_{2}, T_{S}^{n}χ_{1}⟩_{L}2_{(ℂP}d−1_{)} = v^{2} + ⟨χ^{∘}_{2}, T^{ n}_{S}χ^{∘}_{1}⟩≥ v^{2} −λ^{n}_{S}v(1 −v) ≥ v^{2} −v^{2}(1 −v) = v^{3} > 0.
-```
+$$
+\langle\chi_2,T_S^n\chi_1\rangle_{L^2(\mathbb CP^{d-1})}=v^2+\langle\chi_2^\circ,T_S^n\chi_1^\circ\rangle\ge v^2-\lambda_S^n v(1-v)\ge v^2-v^2(1-v)=v^3>0.
+$$
 
 Expanding (T_{S}^{n}χ_{1})([ϕ]) = A^{−n} ∑_{u∈𝒰}n χ_{1}([V_{u}ϕ]) (with V_{u}= V_{un}· · · V_{u1}), strict positivity of the integral yields u ∈𝒰^{n} and [ϕ] ∈ℂP^{d−1} with ϑ(ϕ, ψ) < ϑ_{0}/2 and ϑ(V_{u}ϕ, e_{j}) < ϑ_{0}/2. By unitary invariance and the triangle inequality, ϑ(V_{u}^{∗}e_{j}, ψ) ≤ϑ(V_{u}^{∗}e_{j}, ϕ)+ϑ(ϕ, ψ) = ϑ(e_{j}, V_{u}ϕ)+ϑ(ϕ, ψ) <
 
-```text
-ϑ_{0}.
-```
+$$
+\vartheta_0.
+$$
 
 <!-- Source PDF page 62 -->
 
@@ -158,9 +158,9 @@ fixed 0 ≤η< 1, as ∆ε_{η}↓0 the uniform noise tolerance obeys the sharp 
 
 and in particular under sharp readout (η= 0),
 
-```text
-_{d}^{d γ}_{ −}^{S}_{1 }(1 −o(1))(ε)/(log(1/ε)) ≤ p_{crit}(ε) ≤ (dlog A)/(d −1)(1 + o(1))(ε)/(log(1/ε)). (8.29)
-```
+$$
+\frac{d\,\gamma_S}{d-1}(1-o(1))\frac{\varepsilon}{\log(1/\varepsilon)}\le p_{\mathrm{crit}}(\varepsilon)\le\frac{d\log A}{d-1}(1+o(1))\frac{\varepsilon}{\log(1/\varepsilon)}.\tag{8.29}
+$$
 
 The lower and upper asymptotic constants share the exact dimension-and-blur factor (d(1−η))/(d−1)
 
@@ -194,9 +194,9 @@ Hence every p<1 −(1 + d(1 −η)α∆ε_{η})^{−1/N(ϑ0)} satisfies (8.12) (
 
 (c) The upper bound in (8.28) follows directly from (8.25) since log(1 + d(1 −η)∆ε_{η}) = d(1−η)∆ε_{η}(1+O(∆ε_{η})) and log(1/r_{0}(ε, η)) = log(1/∆ε_{η})+O(1). For the lower bound, choose α := 1 −(log(1/∆ε_{η}))^{−1} → 1 as ∆ε_{η} ↓ 0. Then log(1)/(1−α) = log log(1/∆ε_{η}) = o(log(1/∆ε_{η})), so (8.27) gives N(ϑ_{0}) = (d−1)/(γ_{S})log(1/∆ε_{η})(1 + o(1)), and (8.26) yields
 
-```text
-p_{crit}(ε; η) ≥ 1 −exp(−(log(1 + d(1 −η)α∆ε_{η}))/(N(ϑ_{0}))) = (d(1 −η)γ_{S})/(d −1)(1 −o(1))(∆ε_{η})/(log(1/∆ε_{η})),
-```
+$$
+p_{\mathrm{crit}}(\varepsilon;\eta)\ge1-\exp\left(-\frac{\log(1+d(1-\eta)\alpha\Delta\varepsilon_\eta)}{N(\vartheta_0)}\right)=\frac{d(1-\eta)\gamma_S}{d-1}(1-o(1))\frac{\Delta\varepsilon_\eta}{\log(1/\Delta\varepsilon_\eta)},
+$$
 
 <!-- Source PDF page 64 -->
 
@@ -234,9 +234,9 @@ scaling explicitly as ≥ (c_{gold}−o(1))((1 −η)∆ε_{η})^{3/2} with c_{g
 
 alongside its matched A = 5 necessary upper bound p^{gold}_{crit}(ε; η) ≤p_{Haar}^{(A=5)}(ε; η) ≤((4(1−η) log 5)/(3)+
 
-```text
-o(1))(∆εη)/(log(1/∆εη)) ((4 log 5)/(3) ≈2.1459).
-```
+$$
+o(1)\big)\frac{\Delta\varepsilon_\eta}{\log(1/\Delta\varepsilon_\eta)}\ \left(\tfrac{4\log5}{3}\approx2.1459\right).
+$$
 
 (c) Certified all-word surviving non-PSD witness under sharp readout: On ℐ_{p,}^{sym}_{0}^{,SU(4)} (A = 10,
 
@@ -274,9 +274,9 @@ Remark 8.10 (Readout Noise vs. Accumulated Control Noise: The Logarithmic Penalt
 
 once, giving exact tolerance η_{crit}(ε)= (dε)/(1+dε) ∼dε (linear in ε, surviving floor ε_{readout}(η)=
 
-```text
-(η)/(d(1−η))).
-```
+$$
+\tfrac{\eta}{d(1-\eta)}\big).
+$$
 
 • Per-gate control depolarization p (η= 0): Navigating ℂP^{d−1} to within Fubini–Study angle
 

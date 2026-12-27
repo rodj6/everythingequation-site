@@ -35,17 +35,28 @@ function inspect(route){
  files.set(file,ids)
  return ids
 }
+// The exhibition is one document sent by a Route Handler. Its own reader resolves #read/<section>.
+const exhibition=read('content/exhibitions/absolute-shtuka/index.html'),exhibitionPath='/arithmetic/absolute-shtuka'
+const exhibitionSections=JSON.parse(/<script id="record" type="application\/json">([\s\S]*?)<\/script>/.exec(exhibition)[1]).parts.map(p=>'read/'+p.id)
+const exhibitionTargets=new Set(['',...exhibitionSections,...Array.from(exhibition.slice(exhibition.indexOf('<body')).matchAll(/<\w+[^>]*? id="([^"]+)"/g),m=>m[1])])
 const pubs=JSON.parse(read('content/research-editions/catalog.json'))
 const sitemap=read(root+'/sitemap.xml.body')
 const llms=read(root+'/llms.txt.body')
 const graph=JSON.parse(read(root+'/graph.json.body'))
 const feed=read(root+'/feed.xml.body')
 const dynamicChapterTargets=new Map()
+if(!sitemap.includes('/reflective</loc>')||!llms.includes('/reflective'))issues.push('Unindexed programme /reflective')
 for(const p of pubs){
  const route='/research/'+p.id
  if(!llms.includes(route)||!feed.includes(route)||!graph.nodes.some(n=>n.webEdition?.endsWith(route)))issues.push('Publication indexing '+p.id)
  if(createHash('sha256').update(fs.readFileSync('public'+p.pdf)).digest('hex')!==p.sha256)issues.push('PDF mismatch '+p.id)
  inspect('/papers/'+p.id)
+ if(p.observatory){
+  const {feature,instrument}=p.observatory
+  if(!sitemap.includes(feature+'</loc>')||!llms.includes(feature))issues.push('Unindexed Observatory study '+feature)
+  inspect(feature)
+  inspect('/arithmetic/observatory/'+instrument)
+ }
  const chapters=JSON.parse(read('content/research-editions/'+p.id+'/chapters.json'))
  const isGzEdition=chapters.some(c=>typeof c.compiled==='boolean')
  inspect(route)
@@ -62,7 +73,11 @@ for(const p of pubs){
   }
  }
 }
-for(const url of ['/','/articles','/papers','/source-readout','/source-readout/gravity-and-holography','/quantum-measurement','/research-map','/atlas','/discovery','/arithmetic'])inspect(url)
+for(const url of ['/','/articles','/papers','/source-readout','/source-readout/gravity-and-holography','/quantum-measurement','/research-map','/atlas','/discovery','/arithmetic','/reflective',exhibitionPath+'/mathematics',exhibitionPath+'/mathematics/sources',...new Set(exhibitionSections.map(id=>exhibitionPath+'/mathematics/'+id.slice(5).split('-')[0]))]){
+ inspect(url)
+ if(url.startsWith(exhibitionPath)&&!sitemap.includes(url+'</loc>'))issues.push('Not in sitemap '+url)
+}
+if(!sitemap.includes(exhibitionPath+'</loc>')||!llms.includes(exhibitionPath)||!graph.nodes.some(n=>n.id==='absolute-shtuka'))issues.push('Unindexed exhibition')
 const catalogue=JSON.parse(read('public/research-data/catalog.json'))
 for(const p of catalogue.works){
  const data=JSON.parse(read('public'+p.index))
@@ -77,6 +92,10 @@ for(const [from,href] of targets){
  counts.links++
  if(fs.existsSync('public'+url)&&fs.statSync('public'+url).isFile())continue
  if(fs.existsSync(root+url+'.body'))continue
+ if(url.replace(/\/$/,'')===exhibitionPath){
+  if(!exhibitionTargets.has(hash))issues.push('Missing '+u.href+' from '+from)
+  continue
+ }
  if(dynamicChapterTargets.has(url)){
   const dyn=dynamicChapterTargets.get(url)
   if(hash&&dyn.compiled){

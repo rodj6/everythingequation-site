@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OaLean, OaRef, OpenAiCredit, OpenAiProvenance, OpenAiStatusRow, OpenAiSubnav } from "@/components/rh-museum/openai-frame";
-import { Section, Wayfinding } from "@/components/rh-museum/frame";
+import { Relief, Section, Wayfinding } from "@/components/rh-museum/frame";
 import { openAiGallery, openAiLeanUrl, openAiPointer } from "@/config/rh-museum-openai";
 import { axiomGallery } from "@/config/rh-museum-axiom";
 import { exhibitUrl } from "@/lib/rh-museum/exhibits";
@@ -20,6 +20,7 @@ export default function OpenAiLeanPage() {
       <Wayfinding current="openai-erh" />
       <header className="rhm-exhibit-head">
         <div className="rhm-wrap">
+          <Relief name="openai-erh" long />
           <p className="rhm-label">Gallery 13 · The Lean library</p>
           <h1>Five formal statements, and what the checker is allowed to assume</h1>
           <div style={{ marginTop: "1.4rem" }}><OpenAiStatusRow /></div>

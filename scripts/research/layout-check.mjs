@@ -51,7 +51,12 @@ try{
    ['bistochastic-dilations/section-1','table','table'],
    ['spherical-brst/section-3','.edition-formula','display'],
    ['observable-completion/section-5','.rh-formula','vector'],
-   ['faraday/section-4','table','pdf-table']]){
+   ['faraday/section-4','table','pdf-table'],
+   ['reflective-mathematics/section-1-1','.ed-text img','reflective-diagram'],
+   ['reflective-mathematics/section-12-8','table','reflective-table'],
+   ['reflective-mathematics/section-6-7','.edition-formula','reflective-display'],
+   ['arithmetic-spectral-bridge/section-1','.ed-text img','bridge-diagram'],
+   ['heat-ratio-law/section-10','table','ratio-table']]){
    await page.goto(base+'/research/'+slug)
    await page.evaluate(()=>document.fonts.ready)
    const el=page.locator(selector).first()

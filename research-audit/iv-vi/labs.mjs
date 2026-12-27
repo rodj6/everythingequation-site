@@ -98,7 +98,7 @@ try{
   if(motion==='reduce'){
     assert.ok(await lab.getByRole('button',{name:'Auto-play off (reduced motion)'}).isDisabled())
     await keyIn(hero,'Next integer')
-    assert.equal(await hero.locator('.ar-path').nth(0).evaluate(e=>getComputedStyle(e).animationName),'none')
+    assert.deepEqual(await hero.locator('.ar-path').evaluateAll(nodes=>nodes.map(e=>getComputedStyle(e).animationName)),Array(8).fill('none'))
   }
   if(width===320||width===1440){
     await press(lab,'End')
@@ -182,9 +182,19 @@ try{
     assert.equal((await stats(prime))[0],'2401')
     assert.equal(await prime.locator('.ar-matrix').nth(1).evaluate(e=>e.scrollWidth>e.clientWidth+2&&!['auto','scroll'].includes(getComputedStyle(e).overflowX)),false)
     await click(cost,'Unequal entries')
-    view.barTransition=await cost.locator('.ar-bars rect').first().evaluate(e=>getComputedStyle(e).transitionDuration)
-    const durations=view.barTransition.split(',').map(s=>parseFloat(s)/(s.endsWith('ms')?1000:1))
-    assert.ok(durations.every(t=>motion==='reduce'?t<=0.00001:t===0.5))
+    // instrument.css now sets a shared timing for each individual SVG
+    // property. Test both moving parts of both bars and reduced motion.
+    const segments=await cost.locator('.ar-bars rect').evaluateAll(nodes=>nodes.map(e=>{
+      const style=getComputedStyle(e)
+      const durations=style.transitionDuration.split(',').map(s=>parseFloat(s)/(s.endsWith('ms')?1000:1))
+      return Object.fromEntries(style.transitionProperty.split(',').map((p,i)=>[p.trim(),durations[i%durations.length]]))
+    }))
+    assert.equal(segments.length,6)
+    for(const row of segments){
+      if(motion==='reduce')assert.ok(Object.values(row).every(t=>t<=0.00001))
+      else assert.deepEqual([row.x,row.width],[.42,.42])
+    }
+    view.barTransition=segments[0]
     await click(cost,'Skew rows')
     await click(cost,'Diagonal')
     await click(cost,'Sign matrix')
@@ -204,7 +214,10 @@ try{
   if(width===1440){
     await keyIn(hero,'Next integer')
     view.delays=await hero.locator('.ar-path').evaluateAll(paths=>paths.map(p=>getComputedStyle(p).animationDelay))
-    assert.deepEqual(view.delays,['0s','0.36s','0.72s','1.08s'])
+    const sequence=['0s','0.36s','0.72s','1.08s']
+    assert.deepEqual(view.delays,[...sequence,...sequence]) // shadows followed by the lit paths
+    const geometry=await hero.locator('.ar-path').evaluateAll(paths=>paths.map(p=>p.getAttribute('d')))
+    assert.deepEqual(geometry.slice(0,4),geometry.slice(4))
     await keyIn(hero,'Previous integer','Space')
     assert.ok((await hero.innerText()).includes('13 → 1 · 1 · 5 · 13'))
     await press(lab,'End')

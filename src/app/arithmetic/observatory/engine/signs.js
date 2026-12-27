@@ -36,6 +36,10 @@ function drawSigns(s,d,cam,T,z=3){
  tag(ok?'210   /   ORTHOGRAPHIC PROJECTION':'330   /   SCHEMATIC ONLY',C,43,accent,15);
  haze(C,H,261,accent,.069);dial(C,H,232,232,144);
  if(ok){
+  // A glass globe around the four points. Shading only.
+  const g=ctx.createRadialGradient(C-232*.42,H-232*.5,9,C,H,232);g.addColorStop(0,'rgba(226,246,250,.20)');g.addColorStop(.35,'rgba(120,180,195,.06)');g.addColorStop(.86,'rgba(20,60,74,.05)');g.addColorStop(1,'rgba(150,214,226,.24)');disk(C,H,231,g)
+ }
+ if(ok){
    // z = 0 is the central plane. Ellipse and meridians are reference only.
    let ry=R*sin(pitch);
    ring(C,H,R,teal,.9,.41,ry);
@@ -65,8 +69,8 @@ function drawSigns(s,d,cam,T,z=3){
    line(x,y,u,v,muted,1,.35,[2,6]);
    if(t>0){
      const X=x+(u-x)*t,Y=y+(v-y)*t;
-     line(x,y,X,Y,c,12,.05);line(x,y,X,Y,c,6,.14);
-     line(x,y,X,Y,c,2.35,1-.10*depth(e),ok?[]:[8,5]);
+     line(x,y,X,Y,c,12,.07);line(x,y,X,Y,'#02080c',5.4,.5);
+     line(x,y,X,Y,c,3.1,1-.10*depth(e),ok?[]:[8,5]);
      for(let l=1;l<10;l++){
        let a=l/10;
        if(a<t)disk(x+(u-x)*a,y+(v-y)*a,l===5?3:1.4,c,.93)

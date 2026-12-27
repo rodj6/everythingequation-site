@@ -1,3 +1,4 @@
+import { shadeStyle } from '@/components/face';
 import ResearchShelf from '@/components/research-shelf';
 import SourceLiftFeature from '@/components/source-lift-feature';
 import Link from 'next/link';
@@ -43,8 +44,8 @@ export default function GravityAndHolography() {
         <h2>Follow the complete arguments</h2>
         <p>Read the transport reconstruction first, then follow the modular and local horizon results into the boundary-ball pair and the AdS4 reconstruction. Each paper fixes the preparation and the family of measurements that make its result possible.</p>
         <ol className="pi-chapter-list">
-          {gravityEditions.map(p => <li key={p.id}><Link href={p.url} prefetch={false}><h3>{p.title}</h3><p>{p.description}</p><span>Read the full edition →</span></Link></li>)}
-          <li><Link href={ads4Edition.route} prefetch={false}><h3>{ads4Edition.title}</h3><p>{ads4Edition.description}</p><span>Read the AdS4 reconstruction →</span></Link></li>
+          {gravityEditions.map(p => <li key={p.id} style={shadeStyle(p.url)}><Link href={p.url} prefetch={false}><h3>{p.title}</h3><p>{p.description}</p><span>Read the full edition →</span></Link></li>)}
+          <li style={shadeStyle(ads4Edition.route)}><Link href={ads4Edition.route} prefetch={false}><h3>{ads4Edition.title}</h3><p>{ads4Edition.description}</p><span>Read the AdS4 reconstruction →</span></Link></li>
         </ol>
         <p><a href={gravityErrataSupplement}>Download the targeted checks for both corrections ↓</a> The individual editions link their full verification suites.</p>
         <p><Link href="/source-readout#sr-search-title">Search the Source–Readout programme →</Link> · <a href="/source-readout/manifest.json">Machine-readable chapter inventory ↗</a></p>

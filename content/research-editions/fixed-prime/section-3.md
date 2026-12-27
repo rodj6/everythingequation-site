@@ -167,9 +167,9 @@ Proof of Theorem 3.3, (b) implies (a). A price λ_{0} gives price λ by sending 
 
 For a rational T on S use the rational envelope at p and take v|p. On its short decompositions of T^{n}, clause (iii) bounds P_{v} on each term by its rational cost. Adding l terms costs at most
 
-```text
-^{(}b_{v}(S)+|S|(λ)/(2)1_{v|∞}^{)}logl
-```
+$$
+\left(b_v(S)+|S|\tfrac{\lambda}{2}\mathbf{1}_{v\mid\infty}\right)\log l
+$$
 
 above their maximum. Indeed fold the direct sum at each site, using operator norm 1 at finite places and √l at infinity. Clauses (ii) and (iii) therefore give P_{v}(T ) ≤p_{p,λ}(T ) after division by n. For any allowed rational list Σ, omit the nonpositive terms outside its inverse image in (iii), and use ∑_{v|p}n_{v}=1. Then
 
@@ -243,9 +243,9 @@ M=(ℓ+1)^{q}, B=ℓ^{q}, β(1−B/M)<ϵ.
 
 Thus each copy is translated by ∑_{i}t_{i}y_{i} for t∈{0,...,ℓ}^{q}. At each of the B internal nodes r∈{1,...,ℓ}^{q} one collects leg i from copy r−e_{i}. There are q(M−B) >0 exterior legs. For arbitrarily large multiples ν of one integer take a contraction of value >N(h_{0}−2ϵ), where
 
-```text
-D=νM, N=mD.
-```
+$$
+D=\nu M,\qquad N=mD.
+$$
 
 <!-- Source PDF page 13 -->
 

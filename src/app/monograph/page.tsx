@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Face from "@/components/face";
+import MathTitle from "@/components/math-title";
 import { site } from "@/config/site";
 import {
   listMonographItems,
@@ -79,7 +81,7 @@ export default function MonographPage() {
       />
 
       {/* ================= HEADER ================= */}
-      <header className="mx-auto max-w-3xl text-center">
+      <header className="landing-hero mx-auto max-w-3xl text-center">
         <p className="section-label">The Monograph · Version {m.version} · {m.published}</p>
         <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
           <span className="text-luminous">{m.title}</span>
@@ -232,7 +234,7 @@ export default function MonographPage() {
 
         <nav aria-label="Monograph contents" className="mt-6 space-y-10">
           {monographParts.map((part) => (
-            <div key={part.number}>
+            <div key={part.number} className="spread">
               <p className="section-label">Part {part.numeral}</p>
               <h3 className="mt-1 text-xl font-semibold tracking-tight">{part.title}</h3>
               {part.intro ? (
@@ -250,6 +252,7 @@ export default function MonographPage() {
                         <span className="mt-1 block text-base font-semibold text-fg group-hover:text-glow-strong">
                           {c.title}
                         </span>
+                        <Face href={`/monograph/${c.slug}`} />
                       </Link>
                       {c.sections.length > 0 ? (
                         <ol className="mt-3 grid gap-x-6 gap-y-0.5 text-[0.83rem] leading-snug text-mute sm:grid-cols-2">
@@ -260,7 +263,7 @@ export default function MonographPage() {
                                 className="inline-block py-[3px] hover:text-fg"
                               >
                                 <span className="font-mono text-faint">{s.number}</span>{" "}
-                                {s.title}
+                                <MathTitle>{s.title}</MathTitle>
                               </Link>
                             </li>
                           ))}
@@ -272,7 +275,7 @@ export default function MonographPage() {
             </div>
           ))}
 
-          <div>
+          <div className="spread">
             <p className="section-label">Back matter</p>
             <ol className="mt-4 space-y-4">
               {appendices.map((a) => (
@@ -284,13 +287,14 @@ export default function MonographPage() {
                     <span className="mt-1 block text-base font-semibold text-fg group-hover:text-glow-strong">
                       {a.title}
                     </span>
+                    <Face href={`/monograph/${a.slug}`} />
                   </Link>
                   {a.sections.length > 0 ? (
                     <ol className="mt-3 grid gap-x-6 gap-y-0.5 text-[0.83rem] leading-snug text-mute sm:grid-cols-2">
                       {a.sections.map((s) => (
                         <li key={s.anchor}>
                           <Link href={`/monograph/${a.slug}#${s.anchor}`} className="inline-block py-[3px] hover:text-fg">
-                            <span className="font-mono text-faint">{s.number}</span> {s.title}
+                            <span className="font-mono text-faint">{s.number}</span> <MathTitle>{s.title}</MathTitle>
                           </Link>
                         </li>
                       ))}
@@ -307,6 +311,7 @@ export default function MonographPage() {
                     <span className="mt-1 block text-base font-semibold text-fg group-hover:text-glow-strong">
                       {bibliography.stats.bibliographyEntries} external references
                     </span>
+                    <Face href={`/monograph/${bibliography.slug}`} />
                   </Link>
                 </li>
               ) : null}

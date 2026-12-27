@@ -38,7 +38,10 @@ export interface StudioEnvironment {
   dispose: () => void;
 }
 
-export function createStudioEnvironment(renderer: THREE.WebGLRenderer, sky?: THREE.Object3D): StudioEnvironment {
+/** What three's generator keeps to itself: its two filters, made when its size is known. */
+interface Filters { _setSize?: (size: number) => void; _allocateTargets?: () => THREE.WebGLRenderTarget; _blurMaterial?: THREE.Material | null; _ggxMaterial?: THREE.Material | null }
+
+export async function createStudioEnvironment(renderer: THREE.WebGLRenderer, sky?: THREE.Object3D): Promise<StudioEnvironment> {
   const scene = new THREE.Scene();
   // The galaxy beyond the readout is part of what the metal and glass reflect.
   if (sky) scene.add(sky);
@@ -66,6 +69,26 @@ export function createStudioEnvironment(renderer: THREE.WebGLRenderer, sky?: THR
   }
 
   const generator = new THREE.PMREMGenerator(renderer);
+  // Have the shaders made off to one side first; drawn straight away, they would hold the page still for a second or more.
+  const inner = generator as unknown as Filters;
+  try {
+    inner._setSize?.(256);
+    const trial = inner._allocateTargets?.();
+    if (trial) {
+      const sheet = new THREE.PlaneGeometry(2, 2);
+      // The sheets these are really drawn on carry no normals, and three makes a different shader when they do.
+      sheet.deleteAttribute("normal");
+      const filters = [inner._blurMaterial, inner._ggxMaterial].filter((material): material is THREE.Material => Boolean(material));
+      const camera = new THREE.PerspectiveCamera(90, 1, 0.1, 60);
+      const before = renderer.getRenderTarget();
+      renderer.setRenderTarget(trial);
+      const jobs = [renderer.compileAsync(scene, camera), renderer.compileAsync(new THREE.Scene().add(...filters.map((material) => new THREE.Mesh(sheet, material))), camera)];
+      renderer.setRenderTarget(before);
+      await Promise.all(jobs);
+      trial.dispose();
+      sheet.dispose();
+    }
+  } catch { /* A later version of three may arrange this differently; the next line works on its own. */ }
   const target = generator.fromScene(scene, 0.035, 0.1, 60);
   generator.dispose();
   for (const item of disposables) item.dispose();

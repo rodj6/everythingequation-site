@@ -270,8 +270,8 @@ one-transition model: there are no later transitions back into the untriggered s
 or continuum response may be used, but its amplitude map must actually be supplied.
 Define the complete amplitude isometry
 VXψ = NX(T)ψ ⊕
-t 7→BX(t)NX(t)ψ
-
+[t 7→BX(t)NX(t)ψ
+]
 in
 H0 ⊕L2([0, T]; O).
 (8)
@@ -543,10 +543,10 @@ An approximate repair can cluster rates while retaining their original label. Fo
 by κ > 0, the exact affinity of its complete time/null law is
 aT (γ, κ) = 2√γκ
 γ + κ +
-
+(
 1 −2√γκ
 γ + κ
-
+)
 e−(γ+κ)T/2.
 (22)
 This follows by adding the null overlap e−(γ+κ)T/2 to the integral of √γκe−(γ+κ)t/2. Cauchy–Schwarz
@@ -707,9 +707,9 @@ average success.
 □
 For any allowed loss ceiling 0 < ε < 1, exact heralding requires and permits
 M ≥
-N −1
+⌈N −1
 ε
-
+⌉
 .
 (26)
 At the hypothetical N = 180 energy-mode encoding, one-percent null probability requires at least
@@ -1028,10 +1028,10 @@ consumption but is not used in this count). If the protocol instead has at most 
 separate stock-loss flag when K > m, its classical report law is within Pr{K > m} in total variation of
 the exact law (padded with a zero-probability loss flag). For m + 1 > η,
 Pr{K > m} ≤e−η
-
+(
 eη
 m + 1
-m+1
+)m+1
 .
 14
 
@@ -1042,9 +1042,9 @@ Proof. Apply a putative m-copy effect to |ψp,φ⟩= √p |0⟩+ eiφ√1 −p |
 independent of φ, average the effect over the common phase. On these symmetric inputs its expectation
 becomes Pm
 k=0
- m
+(m
 k
-pk(1 −p)m−kek, with fixed 0 ≤ek ≤1. This is a polynomial in p, whereas 1 −e−ηp2
+)pk(1 −p)m−kek, with fixed 0 ≤ek ≤1. This is a polynomial in p, whereas 1 −e−ηp2
 is not. Extra state-independent ancillas or randomization do not change the polynomial obstruction.
 For the random-stock construction the no-click probability is E(1 −xy)K = exp(−ηxy). Couple the
 exact and truncated protocols using the same K and tests; their classical reports differ only on K > m.
@@ -1539,13 +1539,13 @@ A probe with no observations gives no constraint and cannot trigger a complete c
 M1: finite-budget, all-prefix coverage.
 With probability at least 1 −α, simultaneously for every
 opened epoch, both conclusive labels, every probe, and every observed prefix n,
-bpy,j,n −1
+|bpy,j,n −1
 n
 n
 X
 k=1
 py,j,k
- ≤u(n).
+| ≤u(n).
 21
 
 
@@ -1572,16 +1572,16 @@ Hoeffding lemma gives the exponential supermartingale with compensator nθ2/8, a
 times are predictable and chosen from the preceding record. At a fixed observed sample index n,
 optional stopping, or extension of a stopped stream, gives
 Pr
-
-
-
+⎛
+⎝
+|
 X
 k≤n
 (Xk −pk)
-
+|
 > nb
-
-≤2e−2nb2.
+⎞
+⎠≤2e−2nb2.
 At b = u(n) the right side is 6δ/(π2n2), summing to δ over all n ≥1. Union over 2JK streams proves the
 claim, conditional on every history at which an epoch is opened and then averaged over those histories.
 No stationarity or fresh statistical independence has been used. Conditional probe-preparation error
@@ -1649,9 +1649,9 @@ One-dimensional minors are immediate. Their signs are decided exactly by integer
 no floating-point tolerance is used in these 7168 checks. The vertex s = (1, 1, 1, −1, −1, −1, 1, −1, −1)
 gives
 H =
-
-
-
+⎛
+⎜
+⎝
 1
 −2 + 2i
 −2
@@ -1661,9 +1661,9 @@ H =
 −2
 −2 −2i
 1
-
-
-,
+⎞
+⎟
+⎠,
 whose characteristic polynomial (λ −1)[(λ −1)2 −20] attains the claimed radius. The finite sign checks
 plus this witness prove equality. They do not claim that every sign vertex is itself a physical effect.
 Set bE± = R(bp±) and bE∅= I −bE+ −bE−. If these are not physical, define
@@ -2146,3 +2146,55 @@ Brecht, and Christine Silberhorn. Realization of a multi-output quantum pulse ga
 high-dimensional temporal modes of single-photon states. PRX Quantum, 4:020306, 2023. doi:
 10.1103/PRXQuantum.4.020306. URL https://arxiv.org/abs/2211.05693.
 31
+
+## Mathematical transcriptions by source page
+
+The original linear extraction above records PDF reading order. The following passages restore two-dimensional notation in TeX. A formula can span several source images.
+
+### Page 4
+
+$$V_X\psi=N_X(T)\psi\ \oplus\ [t\mapsto B_X(t)N_X(t)\psi]\quad\text{in}\quad\mathcal H_0\oplus L^2([0,T];\mathcal O).\tag{8}$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p004-00032.svg)
+
+### Page 8
+
+$$a_T(\gamma,\kappa)=\frac{2\sqrt{\gamma\kappa}}{\gamma+\kappa}+\left(1-\frac{2\sqrt{\gamma\kappa}}{\gamma+\kappa}\right)e^{-(\gamma+\kappa)T/2}.\tag{22}$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p008-00098.svg)
+
+### Page 10
+
+$$M\ge\left\lceil\frac{N-1}{\epsilon}\right\rceil.\tag{26}$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p010-00142.svg)
+
+### Page 14
+
+$$\Pr\{K>m\}\le e^{-\eta}\left(\frac{e\eta}{m+1}\right)^{m+1}.$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p014-00276.svg)
+
+### Page 15
+
+Proof. Apply a putative $m$-copy effect to $|\psi_{p,\phi}\rangle=\sqrt p\,|0\rangle+e^{i\phi}\sqrt{1-p}\,|1\rangle$. Since the desired result is independent of $\phi$, average the effect over the common phase. On these symmetric inputs its expectation becomes $\sum_{k=0}^m\binom{m}{k}p^k(1-p)^{m-k}e_k$, with fixed $0\le e_k\le1$. This is a polynomial in $p$, whereas $1-e^{-\eta p^2}$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p015-00277.svg)
+
+### Page 21
+
+M1: finite-budget, all-prefix coverage. With probability at least $1-\alpha$, simultaneously for every opened epoch, both conclusive labels, every probe, and every observed prefix $n$, $$\left|\widehat p_{y,j,n}-\frac1n\sum_{k=1}^n p_{y,j,k}\right|\le u(n).$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p021-00439.svg)
+
+### Page 22
+
+$$\Pr\left(\left|\sum_{k\le n}(X_k-p_k)\right|>nb\right)\le 2e^{-2nb^2}.$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p022-00449.svg)
+
+### Page 23
+
+$$H=\begin{pmatrix}1&-2+2i&-2\\-2-2i&1&-2+2i\\-2&-2-2i&1\end{pmatrix},$$
+
+[Vector source](/publications/source-readout/constructive/detector-interfaces-companion/math/p023-00474.svg)

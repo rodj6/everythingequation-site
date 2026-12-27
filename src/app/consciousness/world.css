@@ -1,0 +1,74 @@
+/* CONSCIOUSNESS: violet dusk. The page's own look; the older rules in consciousness.css still set its structure. */
+.w .consciousness-section { max-width: none; --c-violet: #cdbdf7; }
+@media (min-width: 64em) { .w[data-world="consciousness"][data-mode="landing"] .c-hero { padding-block: 1rem; } }
+.w[data-world="consciousness"][data-mode="landing"] .c-hero h1 { max-width: none; font-size: clamp(3.3rem, 13.6vw, 6.6rem); margin: 1.2rem 0 0.2rem -0.04em; }
+.w .c-hero-line { font-size: clamp(1.7rem, 3.1vw, 2.9rem); color: hsl(var(--foreground) / 0.8); }
+.w .c-hero-description { font-size: 1.125rem; line-height: 1.65; color: hsl(var(--foreground) / 0.88); }
+.w .c-hero-bottom { display: grid; gap: 1.4rem; justify-content: start; }
+.w .c-eyebrow, .w .c-edition, .w .c-section-number, .w .c-edition-strip, .w .c-network-labels span { font-size: 0.75rem; }
+.w .c-button { font-size: 0.95rem; padding: 0.95rem 1.4rem; }
+.w :is(.c-text-link, .c-status, .c-network figcaption div > span, .c-overview-nav, .c-overview-nav li a, .c-section-heading > a, .c-history-note) { font-size: 0.875rem; }
+.w .c-actions .c-text-link { font-size: 0.95rem; color: hsl(var(--foreground) / 0.8); }
+.w .c-editorial-body { font-size: 1.125rem; line-height: 1.75; color: hsl(var(--foreground) / 0.9); }
+.w .c-editorial-body h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); font-weight: 430; line-height: 1.1; letter-spacing: -0.03em; color: #fff8ea; }
+.w .c-editorial-body section { padding-top: 2.4rem; border-top: 1px solid hsl(262 50% 78% / 0.18); }
+.w .c-development-note { max-width: 58rem; margin-block: 7rem 3rem; }
+.w :is(.c-development-note, .c-section-heading, .c-publication-footer) h2 { font-size: clamp(2.1rem, 4.8vw, 4.1rem); font-weight: 420; line-height: 1.02; letter-spacing: -0.038em; text-wrap: balance; color: #fff8ea; }
+
+/* The two minds, across the whole window, with empty space between them. */
+.w .c-minds { width: 100vw; margin: 0 calc(50% - 50vw) 4rem; border: 0; border-radius: 0; overflow: visible; background: radial-gradient(38vw 26vw at 27% 42%, hsl(192 80% 42% / 0.16), transparent 70%), radial-gradient(38vw 26vw at 73% 42%, hsl(262 80% 56% / 0.17), transparent 70%); }
+.w .c-minds::before { display: none; }
+.c-minds-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 100rem; margin: 0 auto; }
+.c-mind { position: relative; aspect-ratio: 1.2; max-height: 46rem; width: 100%; cursor: grab; touch-action: pan-y; }
+.c-mind:active { cursor: grabbing; }
+.c-mind img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.c-minds-art.is-live img { opacity: 0; transition: opacity 0.6s; }
+.c-minds-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: plate-wake 0.9s ease both; }
+.w .c-minds .c-network-labels { max-width: 100rem; margin: -1rem auto 0; padding-bottom: 2.6rem; }
+.w .c-minds .c-network-labels strong { font-family: var(--font-serif); font-size: clamp(1.15rem, 2.7vw, 2.4rem); font-weight: 420; letter-spacing: -0.025em; line-height: 1.1; color: #c9f3fa; text-shadow: 0 0 2.4rem hsl(192 90% 55% / 0.6); }
+.w .c-minds .c-network-labels > div + div strong { color: #e4dafe; text-shadow: 0 0 2.4rem hsl(262 90% 66% / 0.7); }
+.w .c-minds figcaption { max-width: 76rem; margin: 0 auto; border-top: 0; padding: 1.2rem 1.2rem 0; }
+.w .c-minds figcaption p { font-size: 1.0625rem; }
+.w .c-minds figcaption button { min-height: 2.9rem; padding: 0.5rem 1.15rem; border: 1px solid hsl(262 60% 78% / 0.5); border-radius: 0.7rem; font-size: 0.8125rem; color: #f1ebff; background: radial-gradient(6rem circle at var(--mx, 50%) var(--my, 0%), hsl(262 80% 72% / 0.35), transparent 72%), linear-gradient(174deg, hsl(250 16% 16%), hsl(240 16% 8%)); }
+.w .c-minds figcaption button:hover { border-color: #e4dafe; }
+
+.w .c-guide-grid { gap: 1rem; border: 0; }
+.w .c-guide-grid > a { overflow: hidden; border: 1px solid hsl(262 30% 70% / 0.2); border-radius: 1rem; padding: 2rem 2rem 2.6rem; background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), hsl(262 80% 70% / 0.2), transparent 70%) no-repeat, linear-gradient(165deg, hsl(250 16% 11%), hsl(236 18% 6%)); background-size: 0 0, auto; transition: border-color 0.4s ease, transform 0.5s var(--ease-out); }
+.w .c-guide-grid > a:hover { background-size: auto, auto; border-color: hsl(262 80% 82% / 0.7); transform: translateY(-3px); }
+.w .c-guide-grid :is(h2, h3) { font-size: 1.5rem; line-height: 1.2; font-weight: 440; }
+.w .c-guide-grid p { font-size: 1rem; line-height: 1.6; }
+.w .c-publication-footer > p:not(.c-eyebrow) { font-size: 0.95rem; }
+@media (max-width: 680px) {
+  .w .c-mind { aspect-ratio: 1.05; }
+  .w .c-minds .c-network-labels span { font-size: 0.6875rem; letter-spacing: 0.05em; }
+  .w .c-minds .c-network-labels { gap: 0.8rem; margin-top: 0; }
+  .w .c-overview-nav ol { grid-template-columns: 1fr; }
+}
+
+/* The eight publications: each a doorway with a close view of its own shadow. */
+.w .c-programme { padding-block: 5rem; border: 0; }
+.w .c-programme-intro { max-width: 46rem; font-size: 1.12rem; line-height: 1.65; color: hsl(var(--foreground) / 0.84); }
+.w .c-programme-grid { gap: 1rem; border: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.w .c-programme-grid > a { --pic: "mind"; position: relative; isolation: isolate; overflow: hidden; min-height: 25rem; padding: 11.5rem 1.8rem 1.8rem; border: 1px solid hsl(262 40% 74% / 0.24); border-radius: 1.1rem; background: linear-gradient(168deg, #13141c, #08080d); transition: transform 0.6s var(--ease-out), border-color 0.4s ease, box-shadow 0.5s ease; }
+.w .c-programme-grid > a::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 13rem; background: var(--view, url("/shadow/v1/still-mind.webp")) var(--at, 50% 44%) / var(--zoom, 215%) no-repeat; opacity: 0.72; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); transition: opacity 0.6s ease, transform 1.4s var(--ease-out); }
+.w .c-programme-grid > a:nth-child(2) { --view: url("/shadow/v1/still-metrics.webp"); --at: 50% 50%; }
+.w .c-programme-grid > a:nth-child(3) { --view: url("/shadow/v1/still-tesseract.webp"); --at: 48% 46%; --zoom: 190%; }
+.w .c-programme-grid > a:nth-child(4) { --view: url("/shadow/v1/still-print.webp"); --at: 46% 50%; }
+.w .c-programme-grid > a:nth-child(5) { --view: url("/shadow/v1/still-tree.webp"); --at: 50% 34%; --zoom: 180%; }
+.w .c-programme-grid > a:nth-child(6) { --view: url("/shadow/v1/still-labyrinth.webp"); --at: 50% 50%; }
+.w .c-programme-grid > a:nth-child(7) { --view: url("/shadow/v1/still-mirror.webp"); --at: 48% 46%; --zoom: 200%; }
+.w .c-programme-grid > a:nth-child(8) { --view: url("/shadow/v1/still-slits.webp"); --at: 50% 50%; --zoom: 230%; }
+.w .c-programme-grid > a:hover { transform: translateY(-5px); border-color: hsl(262 80% 84% / 0.8); box-shadow: 0 2.4rem 4rem -2rem hsl(262 80% 60% / 0.65); }
+.w .c-programme-grid > a:hover::before { opacity: 1; transform: scale(1.07) rotate(-1.5deg); }
+.w .c-programme-grid h3 { max-width: none; font-size: 1.75rem; font-weight: 430; line-height: 1.08; letter-spacing: -0.025em; }
+.w .c-programme-grid p { font-size: 1rem; line-height: 1.58; color: hsl(var(--foreground) / 0.78); }
+.w .c-programme-link { font-size: 0.95rem; }
+@media (min-width: 64em) { .w .c-programme-grid { grid-template-columns: repeat(12, 1fr); } .w .c-programme-grid > a { grid-column: span 4; } .w .c-programme-grid > a:nth-child(-n + 2) { grid-column: span 6; padding-top: 15rem; } .w .c-programme-grid > a:nth-child(-n + 2)::before { height: 17rem; --zoom: 150%; } .w .c-programme-grid > a:nth-child(-n + 2) h3 { font-size: 2.6rem; } }
+
+/* The two development notes and the model note: open spreads instead of boxes. */
+.w .c-development-note { position: relative; max-width: none; margin-block: 7rem; padding: 3rem 0 0; border: 0; border-top: 1px solid hsl(262 50% 78% / 0.28); background: none; }
+.w .c-development-note::before { content: ""; position: absolute; top: -1px; left: 0; width: 9rem; height: 1px; background: #e4dafe; box-shadow: 0 0 22px 3px hsl(262 90% 70% / 0.9); }
+.w .c-development-note p:not(.c-eyebrow) { font-size: 1.14rem; line-height: 1.65; color: hsl(var(--foreground) / 0.86); }
+.w .c-development-note a { font-size: 1rem; }
+@media (min-width: 64em) { .w .c-development-note { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 4.5rem; } .w .c-development-note > :is(.c-eyebrow, h2) { grid-column: 1; } .w .c-development-note > h2 { grid-row: 2 / span 6; margin: 0; } .w .c-development-note > :not(.c-eyebrow, h2) { grid-column: 2; margin-top: 0; } .w .c-development-note > p:not(.c-eyebrow) { margin-bottom: 1.4rem; } .w .c-development-note > :nth-child(3) { grid-row: 2; } .w .c-development-note > :nth-child(4) { grid-row: 3; } .w .c-development-note > :nth-child(5) { grid-row: 4; } }
+@media (min-width: 48em) and (max-width: 63.99em) { .w[data-world="consciousness"][data-mode="landing"] .c-hero h1 { font-size: 11vw; white-space: nowrap; } }

@@ -40,11 +40,16 @@ test('isolated workflow preserves old identities and re-evaluates both direction
   save(initial+'annotation-sources.json',pins)
  }
  try{
-  for(const name of ['build','source-text','discovery','decisions','records','trails']){
+  for(const name of ['build','source-text','discovery','decisions','records','trails','transcript-evidence','argument-guide','reading-index','edition-links','edition-passages','reference-locations']){
    const file='scripts/research/'+name+'.mjs'
    save(file,fs.readFileSync(file,'utf8'))
   }
-  save('scripts/research/comparisons.mjs','export const comparisons=[]')
+  save('scripts/research/comparisons.mjs','export const comparisons=[];export function checkedLocation(){}')
+  save(initial+'bibliography.json',[])
+  save(initial+'argument-locations.json',{})
+  save(initial+'experiments.json',[])
+  save(initial+'reference-locations.json',{mentions:[],printed:[],ambiguous:[]})
+  save(initial+'record-aliases.json',[])
   save('src/app/arithmetic/observatory/guide.ts','export const guides=[]')
   save('src/app/arithmetic/observatory/views.json',{})
   save('scripts/research/editions.mjs','export function editions(){return []}')

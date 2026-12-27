@@ -14,6 +14,21 @@ Run the commands here from the website root with Node 24 and the existing lockfi
 | [Engine](../../src/app/arithmetic/observatory/engine/) | Plain JavaScript modules scoped to a single mount. The live site has no global Observatory control object. |
 | [observatory.ts](../../src/lib/observatory.ts) and [manifest route](../../src/app/arithmetic/observatory/manifest.json/route.ts) | Publication joins, links and machine-readable examples. |
 | [Asset directory](../../public/observatory/) | Original PNG plates, triptych, PDFs and film plus local WebP previews. |
+| [Signs calculations](../../src/app/arithmetic/observatory/sign-geometry.ts) and [research views](../../src/app/arithmetic/observatory/sign-exhibits.tsx) | Arithmetic and accessible, server-rendered views linked to the paper, with scoped styles in sign-exhibits.css. |
+
+## A paper arising from an instrument
+
+The original collection still has ten instruments and 21 plates. A separate research publication gets its own registered edition, citation, physical source mapping and evidence review under the [integration manual](../../RESEARCH_INTEGRATION_MANUAL.md). Keep the six core papers distinct. Store the instrument slug and research feature path with the new catalogue entry. In the corresponding guide, record the publication ID, title, feature URL and stable experiment fragments in `research`. For each source under `sources`, verify the section, anchor, physical PDF page and record ID. When a source has no record, use its exact passage without assigning a different result.
+
+The [guide](../../src/app/arithmetic/observatory/guide.ts) feeds both the public instrument manifest and the research illustrations projection. Keep saved plates under their original keys in views.json. Each research feature renders its own additional calculations. Keep the mathematics available in the initial HTML, including the keyboard-accessible tables, any limits on dimensions and a description of what each drawing measures. Run `npm run research:update` to regenerate machine discovery, then exercise the links and the complete suite below.
+
+For the first publication, use [the Signs verification notes](../two-geometries/SIGNS.md). Run these from the site root in addition to the original engine suite. Python 3.11 or newer needs only the standard library. The browser check requires the local production server.
+
+```sh
+node --test scripts/research/sign-exhibits.test.mjs
+python -B research-audit/two-geometries/appendix.py
+node research-audit/two-geometries/signs-browser.mjs
+```
 
 ## Change a calculation
 

@@ -21,13 +21,13 @@ function drawReturn(s,d,cam,T,z){
  }
  const X=292,Y=303,R=209,rot=cam.yaw-PI/2,f=d.frame;
  for(let i=1;i<=4;i++){ring(X,Y,R*i/4,teal,1,.19);line(...at(X,Y,R,rot+i*PI/2),...at(X,Y,R,rot+(i+2)*PI/2),teal,.6,.23)}
- dial(X,Y,R,R,180,rot);ring(X,Y,R+24,gold,.75,.35);
+ dial(X,Y,R,R,180,rot);haze(X,Y,R*1.3,teal,.08);
  let last;
  for(let i=0;i<=k;i++){
   let t=rot+i*f.theta,u=at(X,Y,R,t);
   if(last){
-   line(...last,...u,i===k?gold:teal, i===k?2.6:1.25,i===k?.97:.57);
-   if(i===k)ring(X,Y,R-15,gold,2,.43,R-15,t-f.theta,t)
+   line(...last,...u,'#02080c',i===k?5.5:3,.42);line(...last,...u,i===k?gold:teal, i===k?3.2:1.6,i===k?.97:.66);
+   if(i===k)ring(X,Y,R-15,gold,2.6,.6,R-15,t-f.theta,t)
   }
   last=u
  }
@@ -62,6 +62,7 @@ function drawMotion(s,d,cam,T,z){
  const N=16,side=432,x0=233,y0=90,h=side/N;
  if(s.dual){
   let loc=(i,j)=>[460+i*h/2,305-j*h/2];
+  slab(230,75,460,460);
   for(let i=-N;i<=N;i++){
     line(...loc(i,-N),...loc(i,N),muted,.65,i===0?.74:.21);
     line(...loc(-N,i),...loc(N,i),muted,.65,i===0?.74:.21)
@@ -75,6 +76,7 @@ function drawMotion(s,d,cam,T,z){
   tag('−16',214,305);tag('+16',706,305)
  }else{
   const loc=(i,j)=>[244+i*side,521-j*side],count=min(M,1500);
+  slab(244,89,432,432);
   tag('Γ / Z²    ·    '+M+' CLASSES',460,37,teal,16);
   for(let i=0;i<=10;i++){
     line(...loc(i/10,0),...loc(i/10,1),teal,i%10?1:1.6,i%10?.15:.52);
@@ -114,10 +116,10 @@ function drawMarks(s,d,cam,T,z){
  }
  d.orders.forEach(({N,order,delta},j)=>{
    const x=245+430*j,y=293,r=169,q=j?5:3,clr=j?teal:gold,T0=cam.yaw-PI/2,loc=i=>at(x,y,r,T0+TAU*i/N);
-   tag('q = '+q+'   /   '+N+' CLASSES',x,45,clr,16);
+   tag('q = '+q+'   /   '+N+' CLASSES',x,37,clr,16);
    haze(x,y,r*1.35,clr,.07);dial(x,y,r+17,r+17,N*3,T0);ring(x,y,r,clr,1,.52);
    const vertices=seq(order+1,i=>loc(i*delta%N));
-   poly(vertices,clr,1.05,.55);
+   poly(vertices,clr,1.05,.42);
    for(let i=0;i<=min(z,order)-1;i++)line(...vertices[i],...vertices[i+1],clr,1.7,.88);
    for(let i=0;i<N;i++){
     const pos=loc(i);
@@ -125,7 +127,7 @@ function drawMarks(s,d,cam,T,z){
     let m=MarkMath.orbit(t,q)[i];hit(...pos,10,'['+i+']P on C'+t+'   mod '+q+'\nu = ['+m.u+']\nv = ['+(m.v.length?m.v:'0')+']  ·  low first')
    }
    ring(...loc(0),9,ice,1);dot(...loc(z*delta%N),6,white);
-   txt('0',...at(x,y,r+31,T0),14,ice);txt('step +'+delta,x,522,17,clr);txt('order  '+order,x,555,26,white,serif);
+   txt('0',...at(x,y,r+43,T0),14,ice);txt('step +'+delta,x,522,17,clr);txt('order  '+order,x,555,26,white,serif);
  });
  note('Coloured beads form the subgroup. White marks the current sum.',460,612)
 }

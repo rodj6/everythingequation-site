@@ -8,9 +8,9 @@ We now resolve the exact structural hierarchy linking Silos 3 and 5: finite-stat
 
 Let C be a finite state set (|C|=n), ℬ a finite readout/action-record alphabet, and {A_{b}}_{b∈ℬ} nonnegative n × n matrices such that ∑_{b∈ℬ}A_{b} is row-stochastic (for controlled instruments {K_{a,o}}, ∑_{o}K_{a,o} is row-stochastic for each admitted action a; all theorems below hold verbatim for controlled alphabets by indexing b = (a, o)). For an initial row vector ν ∈ ℝ^{C} and any finite word w= b_{1} · · · b_{k}∈ℬ^{∗}, the word weight is p_{ν}(w) := νA_{w}1, where A_{w}:= A_{b1} · · · A_{bk} and
 
-```text
-1 = (1, . . . , 1)^{⊤}.
-```
+$$
+\mathbf1=(1,\ldots,1)^\top.
+$$
 
 In accordance with Theorem 2.2, let W :=span{A_{w}1:w∈ℬ^{∗}}⊆ℝ^{C}, N :=W^{⊥} ={ν ∈ ℝ^{C}: νg= 0 ∀g∈W}, V := ℝ^{C}/N with quotient surjection π: ℝ^{C}↠V , induced linear maps A_{b} (π(ν)A_{b}= π(νA_{b})), and mass functional ev(π(ν)) = ν1. Define the all-future trace-equivalence relation on points of C:
 
@@ -86,10 +86,9 @@ v_{2}= v_{3}= (1)/(2)(v_{0}+v_{1})} has dim W = 2, dim N = 2 with N = span{((1)/
 
 (b) Tier 1 (SPC-2 Assumption 16.4) fails: Although 2 ∼_{∞} 3, for symbol b = 0 and class
 
-```text
-D= {2, 3} ∈Z_{∞},
-A_{0}(2, {2, 3}) = 0 ≠ (5)/(32) = A_{0}(3, {2, 3}).
-```
+$$
+\begin{gathered}D=\{2,3\}\in Z_\infty,\\ A_0(2,\{2,3\})=0\ne\frac5{32}=A_0(3,\{2,3\}).\end{gathered}
+$$
 
 (c) Tier 2 (Linear OOM) closes autonomously on all words w∈{0, 1}^{∗}: Under the surjection
 
@@ -111,18 +110,17 @@ Proof. Nonnegativity and row-stochasticity are checked by inspection of (5.2).
 
 (a) Let U := {v ∈ ℝ^{4} : v_{2} = v_{3} = (1)/(2)(v_{0}+v_{1})}, which has dim U = 2. We have 1 = (1, 1, 1, 1)^{⊤}∈U and A_{0}1 = ((3)/(4),(1)/(4),(1)/(2),(1)/(2))^{⊤}∈U, which are linearly independent and hence span U. For any v∈U:
 
-```text
-(A_{0}v)_{2}= (5v_{0} + 27v_{1})/(64) = (1)/(2)((6v_{0} + 42v_{1})/(64)+(4v_{0} + 12v_{1})/(64))= (1)/(2)((A_{0}v)_{0} + (A_{0}v)_{1}),
-(A_{0}v)_{3}= (22v_{1} + 10v_{2})/(64) = (22v_{1} + 5(v_{0} + v_{1}))/(64) = (5v_{0} + 27v_{1})/(64) = (A_{0}v)_{2},
-```
+$$
+\begin{aligned}(A_0 v)_2&=\frac{5v_0+27v_1}{64}=\frac12\left(\frac{6v_0+42v_1}{64}+\frac{4v_0+12v_1}{64}\right)=\frac12((A_0v)_0+(A_0v)_1),\\ (A_0v)_3&=\frac{22v_1+10v_2}{64}=\frac{22v_1+5(v_0+v_1)}{64}=\frac{5v_0+27v_1}{64}=(A_0v)_2,\end{aligned}
+$$
 
 so A_{0}(U) ⊆ U. By the 0 ↔ 1 symmetry of (5.2), A_{1}(U) ⊆ U likewise. By the generation certificate [65, Lemma M.2], W = U with horizon 1, N = U^{⊥} has the stated basis, and evaluating A_{0}1 = ((3)/(4),(1)/(4),(1)/(2),(1)/(2))^{⊤} yields Z_{∞}= {{0}, {1}, {2, 3}}.
 
 (b) Immediate from A_{0}(2, 2) + A_{0}(2, 3) = 0 and A_{0}(3, 2) + A_{0}(3, 3) = (10)/(64) = (5)/(32). (c) Clearly ker π= N. Since π(e_{0}) = (1, 0), π(e_{1}) = (0, 1), and the rows of A_{b} are π(e_{0}A_{b}) and π(e_{1}A_{b}), checking π(e_{2}A_{b}) = (1)/(2)(π(e_{0}A_{b})+π(e_{1}A_{b})) = π(e_{2})A_{b} and π(e_{3}A_{b}) = π(e_{2}A_{b}) = π(e_{3})A_{b} verifies π(uA_{b}) = π(u)A_{b} for all u ∈ ℝ^{4}. Induction on |w| gives uA_{w}1 = π(u)A_{w}1̄ for every
 
-```text
-w∈{0, 1}^{∗}.
-```
+$$
+w\in\{0,1\}^*.
+$$
 
 (d) For every w∈{0, 1}^{∗}, let (g_{0}(w), g_{1}(w))^{⊤}:=A_{w}(1, 1)^{⊤}. We prove by induction on |w| that g_{0}(w) > 0, g_{1}(w) > 0, and r(w) := g_{0}(w)/g_{1}(w) ∈ [(2)/(7),(7)/(2)]. For w = ε, g_{0} = g_{1} = 1 and r(ε) = 1 ∈[(2)/(7),(7)/(2)]. If g_{0}, g_{1}> 0 with r= g_{0}/g_{1}> 0, then left multiplication by A_{0} gives positive entries with ratio
 
@@ -132,21 +130,21 @@ w∈{0, 1}^{∗}.
 
 and left multiplication by A_{1} gives positive entries with ratio
 
-```text
-(6r + 2)/(21r + 3) = (2)/(7)+(8/7)/(21r + 3) ∈((2)/(7),^{ 2}_{3})⊂[(2)/(7),^{ 7}_{2}].
-```
+$$
+\frac{6r+2}{21r+3}=\frac27+\frac{8/7}{21r+3}\in\left(\frac27,\frac23\right)\subset\left[\frac27,\frac72\right].
+$$
 
 Hence for every finite word w∈{0, 1}^{∗},
 
-```text
-νA_{w}1 = π(ν)A_{w}1̄ = (6)/(5)g_{0}(w)−(1)/(5)g_{1}(w) = g_{1}(w)((6)/(5)r(w) −(1)/(5))≥g_{1}(w)((6)/(5)·(2)/(7)−(1)/(5))= (1)/(7)g_{1}(w) > 0,
-```
+$$
+\nu A_w\mathbf1=\pi(\nu)\overline A_w\overline{\mathbf1}=\frac65g_0(w)-\frac15g_1(w)=g_1(w)\left(\frac65r(w)-\frac15\right)\ge g_1(w)\left(\frac65\cdot\frac27-\frac15\right)=\frac17g_1(w)>0,
+$$
 
 so π(ν) ∈K^{rec}. Conversely, any p ∈ℝ^{4} with p −ν∈N has the form
 
-```text
-p =((6)/(5)+(c_{1} + c_{2})/(2), −(1)/(5)+(c_{1} + c_{2})/(2), −c_{1}, −c_{2}), c_{1}, c_{2}∈ℝ.
-```
+$$
+p=\left(\frac65+\frac{c_1+c_2}2,-\frac15+\frac{c_1+c_2}2,-c_1,-c_2\right),\qquad c_1,c_2\in\mathbb R.
+$$
 
 Nonnegativity p ≥ 0 forces −c_{1} ≥ 0 and −c_{2} ≥ 0 (hence c_{1}+ c_{2} ≤ 0), while p_{1} ≥ 0 forces c_{1} + c_{2}≥ (2)/(5), a contradiction. Thus π(ν) ∈K^{rec} \ K.
 
@@ -174,11 +172,9 @@ Proposition 5.4 (Observationally Silent Tier 1 Breakdown and Linear Horizon Stab
 
 family on C= {0, 1, 2, 3}:
 
-```text
-( 6 42 0 0) ( 12 4 0 0)
-A_{0}(ε) = (1)/(64)(((^{4}_{5}^{12}_{27}^{0}_{0}^{0}_{0}))), A_{1}(ε) = (1)/(64)(((^{42}_{27}^{6}_{5}^{0}_{0}^{0}_{0}))).
-5(1 −ε) 27 −5ε 10ε 0 27 −5ε 5(1 −ε) 10ε 0
-```
+$$
+A_0(\varepsilon)=\frac1{64}\begin{pmatrix}6&42&0&0\\4&12&0&0\\5&27&0&0\\5(1-\varepsilon)&27-5\varepsilon&10\varepsilon&0\end{pmatrix},\qquad A_1(\varepsilon)=\frac1{64}\begin{pmatrix}12&4&0&0\\42&6&0&0\\27&5&0&0\\27-5\varepsilon&5(1-\varepsilon)&10\varepsilon&0\end{pmatrix}.
+$$
 
 For every ε∈[0, 1], the observable subspace W, partition Z_{∞}={{0}, {1}, {2, 3}}, Tier 2 OOM (A_{0}, A_{1}), and every finite-word probability p_{ν}(w) are identically independent of ε (TV ≡0). At ε = 0, Tier 1 (SPC-2 Assumption 16.4) holds identically; for every ε ∈(0, 1], Tier 1 fails with defect A_{0}(ε)(3, {2, 3}) −A_{0}(ε)(2, {2, 3}) = (5)/(32)ε > 0.
 
@@ -196,11 +192,8 @@ Proof. (a) Since row 3 of A_{b}(ε) differs from row 2 by (5ε)/(32)(−1, −1,
 
 S_{1}(ν) ≤∑_{b}‖ν(A_{b} −Ã_{b})‖_{1}≤‖ν‖_{1}δ= δ. For L ≥2, write w= bu with |u| = L −1:
 
-```text
-S_{L}(ν) ≤∑ ∑ ||ν(A_{b} −Ã_{b})A_{u}1|| +∑ ∑ ||(νÃ_{b})(A_{u} −Ã_{u})1||
-∑b |u|=L−1 ∑ b |u|=L−1
-≤ ‖ν(A_{b} −Ã_{b})‖_{1} + ‖νÃ_{b}‖_{1} (L −1)δ≤δ + (L −1)δ= Lδ,
-b b
-```
+$$
+\begin{aligned}S_L(\nu)&\le\sum_b\sum_{|u|=L-1}|\nu(A_b-\widetilde A_b)A_u\mathbf1|+\sum_b\sum_{|u|=L-1}|(\nu\widetilde A_b)(A_u-\widetilde A_u)\mathbf1|\\&\le\sum_b\|\nu(A_b-\widetilde A_b)\|_1+\sum_b\|\nu\widetilde A_b\|_1(L-1)\delta\le\delta+(L-1)\delta=L\delta,\end{aligned}
+$$
 
 using ∑_{|u|=L−1}A_{u}1 = 1 and ∑_{b}‖νÃ_{b}‖_{1}= 1. Dividing by 2 gives (5.3).

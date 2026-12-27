@@ -8,7 +8,7 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { useCanvas, useNearViewport, type Frame } from "./canvas";
+import { drawLamp, strokeLight, useCanvas, useNearViewport, type Frame } from "./canvas";
 
 interface MapNode {
   id: string; kind: string; number: string; title: string; chapter: string; anchor: string; part: string; section: string;
@@ -128,8 +128,11 @@ export default function ProofMap({ source = "written-account" }: { source?: MapS
     const sel = placed.get(selected);
     const selUses = new Set(uses.get(selected) ?? []), selUsedBy = new Set(usedBy.get(selected) ?? []);
     bands.forEach((band, index) => {
-      ctx.fillStyle = palette.alpha("stone", index % 2 ? 0.035 : 0.06);
-      ctx.fillRect(0, band.y, w, band.height);
+      // each part is a shelf: lit along its upper edge, falling into shade
+      const shelf = ctx.createLinearGradient(0, band.y, 0, band.y + band.height);
+      shelf.addColorStop(0, palette.alpha("stone", index % 2 ? 0.1 : 0.13)); shelf.addColorStop(0.5, palette.alpha("stone", 0.045)); shelf.addColorStop(1, palette.alpha("stone", 0.015));
+      ctx.fillStyle = shelf; ctx.fillRect(0, band.y, w, band.height);
+      ctx.fillStyle = palette.alpha("amber", 0.34); ctx.fillRect(0, band.y, w, 1);
       ctx.fillStyle = palette.amber; ctx.font = `11px ${palette.mono}`; ctx.textBaseline = "top"; ctx.textAlign = "left";
       ctx.fillText(`${band.part.toUpperCase()} · ${partNote(band.part).toUpperCase()}`.slice(0, Math.max(24, Math.floor((w - 28) / 7.2))), 14, band.y + 8);
     });
@@ -141,6 +144,11 @@ export default function ProofMap({ source = "written-account" }: { source?: MapS
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, bend = Math.min(60, Math.abs(a.y - b.y) * 0.25 + Math.abs(a.x - b.x) * 0.08);
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx + bend, my, b.x, b.y); ctx.stroke();
     };
+    const lit = (a: Placed, b: Placed, colour: "cyan" | "amber") => {
+      const bend = Math.min(60, Math.abs(a.y - b.y) * 0.25 + Math.abs(a.x - b.x) * 0.08), path = new Path2D();
+      path.moveTo(a.x, a.y); path.quadraticCurveTo((a.x + b.x) / 2 + bend, (a.y + b.y) / 2, b.x, b.y);
+      strokeLight(ctx, path, (alpha) => palette.alpha(colour, alpha * 0.8), 1.4, 0.8);
+    };
     // the route from the final corollary, always faintly visible
     for (const [from, list] of uses) {
       const a = placed.get(from);
@@ -149,14 +157,15 @@ export default function ProofMap({ source = "written-account" }: { source?: MapS
     }
     if (closure && sel) for (const id of closure) for (const to of uses.get(id) ?? []) { const a = placed.get(id), b = placed.get(to); if (a && b) curve(a, b, palette.alpha("cyan", 0.1), 1); }
     if (sel) {
-      for (const id of selUses) { const b = placed.get(id); if (b) curve(sel, b, palette.alpha("cyan", 0.75), 1.4); }
-      for (const id of selUsedBy) { const a = placed.get(id); if (a) curve(a, sel, palette.alpha("amber", 0.75), 1.4); }
+      for (const id of selUses) { const b = placed.get(id); if (b) lit(sel, b, "cyan"); }
+      for (const id of selUsedBy) { const a = placed.get(id); if (a) lit(a, sel, "amber"); }
     }
     for (const node of placed.values()) {
       const isSel = node.id === selected, isUse = selUses.has(node.id), isUsedBy = selUsedBy.has(node.id), inClosure = closure?.has(node.id);
       const library = node.kind === "Library input";
       const radius = isSel ? 7 : Math.min(6.2, (library ? 2.6 : 3.1) + Math.sqrt(node.usedBy) * 0.7);
       const fill = isSel ? palette.paper : isUse || inClosure ? palette.cyan : isUsedBy ? palette.amber : library ? palette.alpha("cyan", 0.38) : node.depth !== null && node.depth <= 2 ? palette.amberPale : palette.alpha("stone", node.kind === "Definition" ? 0.42 : 0.7);
+      if (isSel || isUse || isUsedBy) drawLamp(ctx, node.x, node.y, 2, (alpha) => palette.alpha(isUsedBy ? "amber" : "cyan", alpha), isSel ? 15 : 8);
       ctx.fillStyle = fill;
       if (node.kind === "Theorem" || node.kind === "Corollary") ctx.fillRect(node.x - radius, node.y - radius, radius * 2, radius * 2);
       else if (node.kind === "Definition" || node.kind === "Remark") { ctx.strokeStyle = fill; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(node.x, node.y, radius - 0.5, 0, 7); ctx.stroke(); }

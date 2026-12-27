@@ -44,10 +44,9 @@ h_{Tn}(σ_{n})<inf_{T} h_{T}(σ_{n})+σ_{n}/8.
 
 Indeed a near minimizer may be enlarged by the preceding test. We prove
 
-```text
-^{∩}V_{Tn}=^{∩}V_{T}.
-n T
-```
+$$
+\bigcap_n V_{T_n}=\bigcap_T V_T.
+$$
 
 For the nontrivial inclusion let d belong to the left side. Keep a fixed representative d_{i} and fix any finite T . For each n separately put S=T_{n}∪T and σ=σ_{n}. Clear the denominators in a witness on T_{n} for d by a positive integer q_{i} with logq_{i}=o(H_{i}). There are only finitely many entries for this fixed n. On a large set this gives an integer solution u_{i} at slack σ/4 with projection q_{i}d_{i}.
 

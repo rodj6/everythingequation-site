@@ -1,0 +1,110 @@
+/* Research views for Signs. Keep the original Observatory's dark glass,
+   brass labels and cyan controls, scoped outside the canvas engine. */
+.sg-lab {
+  --sg-cyan: hsl(var(--accent-strong));
+  --sg-gold: hsl(var(--brass));
+  --sg-line: #30434b;
+  --sg-text: #c7cfd4;
+  --sg-ink: hsl(var(--foreground));
+  color: var(--sg-text);
+  font: 1.03rem/1.6 var(--font-sans);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.sg-lab section {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  margin-block: clamp(5rem, 11vw, 9.5rem);
+}
+.sg-lab :is(h2,h3) {
+  color: var(--sg-ink);
+  font: 450 clamp(2.3rem, 6.2cqi, 4.5rem)/1.04 var(--font-serif);
+  letter-spacing: -.035em;
+  margin: .38em 0;
+  text-wrap: balance;
+}
+.sg-lab h3 {font-size:1.6rem;letter-spacing:-.015em;margin:0 0 .6em}
+.sg-lab p {margin:.65em 0 1em;max-width:70ch;color:var(--sg-text)}
+.sg-lab .sg-lead {font:1.28rem/1.55 var(--font-serif);max-width:62ch;margin-bottom:1.5rem}
+.sg-lab .sg-reading {font:450 clamp(1.55rem,3vw,2.15rem)/1.2 var(--font-serif);color:var(--sg-ink);margin:.55em 0}
+.sg-lab strong {font-weight:550;color:hsl(var(--lamp))}
+.sg-lab .sg-kicker,.sg-lab th {
+  font:500 .8rem/1.5 var(--font-mono);
+  color:var(--sg-gold);
+}
+.sg-lab .sg-kicker {letter-spacing:.075em}
+.sg-lab :is(a,summary) {color:var(--sg-cyan);text-underline-offset:.22em;cursor:pointer}
+.sg-lab :is(a,summary):hover {color:white;text-decoration:underline}
+.sg-lab :focus-visible {outline:2px solid var(--sg-cyan);outline-offset:3px}
+.sg-lab .sg-links,.sg-lab .sg-tools,.sg-choices>div,.sg-lab .sg-buttons,.sg-stats {
+  display:flex;
+  gap:.45rem;
+  flex-wrap:wrap;
+}
+.sg-lab .sg-tools {align-items:end;gap:.9rem 1.6rem;margin-bottom:1.25rem}
+.sg-lab .sg-links {gap:.5em 1.2em;margin-top:1.4em;font-size:.94rem}
+.sg-lab :is(label,legend,dt) {display:block;font-size:.92rem;color:var(--sg-text);min-width:0}
+.sg-lab :is(select,button) {
+  font:500 .95rem/1.3 var(--font-sans);
+  color:var(--sg-cyan);
+  padding:.5rem .8rem;
+  cursor:pointer;
+  min-height:2.75rem;
+  max-width:100%;
+}
+.sg-lab select {display:block;color:var(--sg-ink);margin-top:.35rem;font-family:var(--font-mono)}
+.sg-lab legend {margin:0 0 .35rem}
+.sg-lab summary {list-style:revert;padding:.6em 0}
+.sg-lab details {border-block:1px solid var(--sg-line)}
+.sg-lab .sg-grid {display:grid;align-items:start;gap:clamp(1.3rem,4vw,3rem)}
+.sg-lab :is(fieldset,figure,.sg-grid>*) {min-width:0}
+.sg-lab .sg-tile {width:100%;max-width:34rem;margin:auto}
+.sg-lab .sg-tile svg {width:100%;display:block}
+/* The desk the controls stand on, and the panes that hold a reading. */
+.sg-lab section>.sg-tools {padding:1.1rem 1.3rem 1.3rem;border:1px solid #2c3840;border-radius:1rem;background:linear-gradient(170deg,rgb(24 33 40/.95),rgb(11 16 20/.95));box-shadow:inset 0 1px 0 rgb(255 240 214/.12),1rem 2rem 2.4rem -1.8rem #000;margin-bottom:2rem}
+.sg-lab :is(.sg-main,.sg-inset) {border:1px solid transparent;border-radius:1.2rem;background:radial-gradient(70% 26rem at 16% 0,rgb(214 156 86/.12),transparent 70%) padding-box,linear-gradient(170deg,rgb(20 28 35/.97),rgb(9 13 17/.97)) padding-box,linear-gradient(165deg,#e9c485,#6f5230 14%,#27323a 42%,#1b242b 70%,#3f6f7b) border-box;box-shadow:inset 0 1px 0 rgb(255 240 214/.12),1.6rem 3rem 4rem -2.4rem #000,-1.4rem 1.6rem 5rem -2.8rem rgb(70 150 180/.35)}
+.sg-lab .sg-note,.sg-lab figcaption {font-size:.93rem;line-height:1.5;margin-top:.8rem;color:#b8bec6}
+.sg-lab .sg-stats {gap:.6rem 1.8rem;margin:1rem 0}
+.sg-lab dd {font:500 1.25rem/1.5 var(--font-mono);color:hsl(var(--lamp))}
+.sg-lab .sg-mono {font: .9rem/1.7 var(--font-mono)}
+.sg-lab :is(.sg-main,.sg-inset) {padding:clamp(.8rem,3cqi,2rem)}
+.sg-lab .sg-main {margin:1.6rem 0}
+.sg-lab .sg-main p:last-child {margin-bottom:0}
+.sg-lab .sg-spectrum {margin:1rem 0;font: .88rem/1.4 var(--font-mono)}
+.sg-spectrum>div {display:grid;grid-template-columns:11ch minmax(0,1fr) 10ch;align-items:center;gap:.5em;color:#e5eaed}
+.sg-spectrum>div[data-negative=true] {color:#fca997}
+.sg-spectrum span:last-child {text-align:right}
+.sg-track {position:relative;height:2.3rem;background:repeating-linear-gradient(90deg,rgb(230 190 126/.34) 0 1px,transparent 1px 5%) 0 100%/calc(100% + 1px) .3rem no-repeat}
+.sg-track i {transition:left .45s var(--ease-out),width .45s var(--ease-out)}
+.sg-track::before {content:"";position:absolute;inset:0 50% 0 auto;width:1px;background:#79959c}
+.sg-track i {display:block;position:absolute;top:50%;color:#7ed8db;transform:translate(-50%,-50%)}
+.sg-track i:first-child {border-top:3px solid;transform:translateY(-50%);filter:drop-shadow(0 0 5px currentColor) drop-shadow(1px 4px 1.5px #000)}
+.sg-track i:nth-child(2) {height:.8rem;width:.8rem;background:radial-gradient(circle at 34% 28%,#fff,#9ff0f3 24%,#2b8f95 74%,#0e4a50);border-radius:50%;box-shadow:.12rem .26rem .3rem #000,0 0 .8rem rgb(126 224 230/.6)}
+.sg-track i:last-child {height:1.3rem;width:1.3rem;border:3px solid #f0c680;border-radius:50%;box-shadow:.12rem .26rem .3rem #000,inset .08rem .14rem .16rem rgb(0 0 0/.8),0 0 .9rem rgb(255 200 120/.45)}
+.sg-spectrum [data-negative=true] i:first-child {border-top-style:dashed;color:#fca997}
+.sg-lab .sg-scroll {margin:1rem 0;overflow-x:auto;overscroll-behavior-x:contain;max-width:100%}
+.sg-lab .sg-hint {display:none;font-size:.88rem}
+.sg-lab .sg-matrix {border-collapse:separate;border-spacing:0;width:100%;font:.89rem/1.45 var(--font-mono);color:var(--sg-ink)}
+.sg-lab caption {caption-side:top;font:1rem/1.45 var(--font-sans);text-align:left;color:var(--sg-text);margin-bottom:.6em}
+.sg-lab :is(td,th) {text-align:center;padding:.6em .7em;white-space:nowrap;border-bottom:1px solid var(--sg-line)}
+.sg-lab th:first-child {position:sticky;left:0;background:#0f181c;border-right:1px solid var(--sg-line)}
+.sg-lab :is(td,th) {transition:background .25s,color .25s,box-shadow .25s}
+.sg-lab table [data-band=true] {background:#14262e}
+.sg-lab table [data-pick=true] {background:linear-gradient(180deg,#f6d59b,#c08a47);color:#1c1206;font-weight:600;border-radius:.4rem;box-shadow:inset 0 1px 0 rgb(255 255 255/.55),0 0 1.2rem -.2rem rgb(255 200 120/.7)}
+@container (min-width:48rem) {
+  .sg-lab .sg-grid {grid-template-columns:1fr 1fr}
+  .sg-lab .sg-main {grid-template-columns: .82fr 1.18fr}
+}
+@container (max-width:24rem) {
+  .sg-lab .sg-spectrum {font-size:.75rem}
+  .sg-lab :is(td,th) {padding:.5em}
+}
+@container (max-width:42rem) {
+  .sg-lab .sg-hint {display:block}
+}
+@media (prefers-reduced-motion:reduce) {
+  .sg-track i,.sg-lab :is(td,th) {transition:none}
+}
+@media (scripting:none) {
+  .sg-lab :is(.sg-tools,.sg-choices,.sg-buttons,input) {display:none}
+}
+

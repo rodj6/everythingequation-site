@@ -1,10 +1,13 @@
 import ResearchShelf from '@/components/research-shelf';
+import { SoundingLink } from '@/components/shadow-research';
 import ArithmeticFeature from '@/components/arithmetic-feature';
 import ContinuityNoteFeature from '@/components/continuity-note-feature';
 import RelationalAwarenessFeature from '@/components/relational-awareness-feature';
 import ShadowModelOverview from '@/components/shadow-model-overview';
 import {alignment} from '@/lib/alignment';
 import SealedLeakyFeature from '@/components/sealed-leaky-feature';
+import Face from "@/components/face";
+import HandoffWires from "@/components/handoff-wires";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonicalPapers, loadProblems } from "@/lib/registry";
@@ -56,8 +59,8 @@ export default async function ResearchMapPage() {
 
   return (
     <div className="space-y-16">
-      <section className="card-surface p-6" aria-label="Source and readout development"><p className="section-label">The source–readout programme</p><h2 className="mt-2 text-2xl font-bold">From exact foundations to constructive readers.</h2><p className="mt-3 text-mute">The seven-paper sequence establishes the mathematics. Five constructive studies develop quantum sources, phase-sensitive records, feedback, validation resources and certified finite readout design.</p><Link href="/source-readout" className="mt-4 inline-block text-glow">Complete articles and connected reading paths →</Link></section>
-      <header className="max-w-3xl">
+      <section className="map-ribbon card-surface p-6" aria-label="Source and readout development"><p className="section-label">The source–readout programme</p><h2 className="mt-2 text-2xl font-bold">From exact foundations to constructive readers.</h2><p className="mt-3 text-mute">The seven-paper sequence establishes the mathematics. Five constructive studies develop quantum sources, phase-sensitive records, feedback, validation resources and certified finite readout design.</p><Link href="/source-readout" className="mt-4 inline-block text-glow">Complete articles and connected reading paths →</Link></section>
+      <header className="landing-hero max-w-3xl">
         <p className="section-label">Research map</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
           The shape of the programme
@@ -79,7 +82,8 @@ export default async function ResearchMapPage() {
           calls for.
         </p>
       </header>
-<ArithmeticFeature />
+      <SoundingLink />
+      <ArithmeticFeature />
         <ResearchShelf domain="" />
 
       <ShadowModelOverview compact />
@@ -89,20 +93,20 @@ export default async function ResearchMapPage() {
         <p className="section-label">Quantum programme · Updated October 2026</p>
         <h2 id="measurement-map-heading" className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Where quantum measurement enters</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-mute">The source–readout foundation identifies what a bounded description retains and what it loses. The measurement programme adds physical constitutions that specify event histories and material records. The relation to the foundation is conceptual; the interaction catalogue, guidance law and initial statistics are additional physical premises.</p>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-edge">
-          <table className="w-full min-w-[38rem] text-left text-sm leading-relaxed">
+        <div className="bench-table mt-6 overflow-x-auto rounded-xl border border-edge">
+          <table role="table" className="w-full min-w-[38rem] text-left text-sm leading-relaxed">
             <caption className="sr-only">The quantum measurement results and their distinct hypotheses</caption>
-            <thead className="bg-raised text-fg"><tr><th className="p-4">Construction</th><th className="p-4">Physical premises</th><th className="p-4">Proved connection</th></tr></thead>
-            <tbody className="divide-y divide-edge text-mute">
-              <tr><th className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/hybrid-bell-paths">Hybrid Bell paths →</Link></th><td className="p-4 align-top">P1–P4 interaction catalogue; independent spatial-gas preparation; finite graph and horizon</td><td className="p-4 align-top">Bond currents → exported packets → gas contacts and recombination → controlled complete Bell-path limit → autonomous physical records</td></tr>
-              <tr><th className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/equilibrium-records">Equilibrium records →</Link></th><td className="p-4 align-top">Universal spinor inventory; kinetic-momentum guidance; complete initial equilibrium and finite independent ready stock</td><td className="p-4 align-top">Continuous configuration paths → trapped pointers and retained resources → autonomous finite programme → output and archive-history bounds</td></tr>
-              <tr><th className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/control-consistency">Control consistency →</Link></th><td className="p-4 align-top">Regular projective density assignment; common-control consistency; connected fixed interactions</td><td className="p-4 align-top">Local scalar controls characterize the Born density; refinements retain their own additional hypotheses</td></tr>
-              <tr><th className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/preparation-returns">Preparation returns →</Link></th><td className="p-4 align-top">Engineered reference preparation and exact-return library; statistical return invariance</td><td className="p-4 align-top">Unique invariant Born measure among all Borel probabilities; randomized convergence and retained-history inverse echoes</td></tr>
-              <tr><th className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/nonequilibrium-records">Nonequilibrium records →</Link></th><td className="p-4 align-top">Two separate effective Hamiltonians, restricted entrance laws and finite readiness resources</td><td className="p-4 align-top">Joint earlier-label and entire symbolic record-law bounds, plus separate actual copy-and-hold guarantees</td></tr>
-              <tr><th className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/conditional-gaussian-preparation">Conditional preparation →</Link></th><td className="p-4 align-top">Full conditional original-law scores and moments; smooth Gaussian controls; retained archive and separate receiver</td><td className="p-4 align-top">Quantitative subsystem readiness and a compatible one-use instrument, with an obstruction for unrestricted fine archives</td></tr>
-              <tr><th className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/repeated-position-records">Repeated position records →</Link></th><td className="p-4 align-top">Specified full-bank law, effective controls, finite receiver and reset stocks, calibration assumptions</td><td className="p-4 align-top">Joint copying and whole-history retention through later operations, with correlations retained during wave reset</td></tr>
-              <tr><th className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/reference-weighted-flows">Deterministic quantum flows →</Link></th><td className="p-4 align-top">Complete continuity equation, local regularity, integrability, boundary control and an admitted original law</td><td className="p-4 align-top">Reference-compatible deterministic histories, transport by reweighting and stability under the stated comparison assumptions</td></tr>
-              <tr><th className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/complete-current-estimates">Complete-current estimates →</Link></th><td className="p-4 align-top">Declared quantum parent, forcing and source regularity, spectral and energy controls</td><td className="p-4 align-top">Coherent response and electron/source current estimates with feedback retained; history probabilities require additional geometric and flow inputs</td></tr>
+            <thead role="rowgroup" className="bg-raised text-fg"><tr role="row"><th role="columnheader" className="p-4">Construction</th><th role="columnheader" className="p-4">Physical premises</th><th role="columnheader" className="p-4">Proved connection</th></tr></thead>
+            <tbody role="rowgroup" className="divide-y divide-edge text-mute">
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/hybrid-bell-paths">Hybrid Bell paths →</Link><Face href="/quantum-measurement/research/hybrid-bell-paths" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">P1–P4 interaction catalogue; independent spatial-gas preparation; finite graph and horizon</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Bond currents → exported packets → gas contacts and recombination → controlled complete Bell-path limit → autonomous physical records</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/equilibrium-records">Equilibrium records →</Link><Face href="/quantum-measurement/research/equilibrium-records" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Universal spinor inventory; kinetic-momentum guidance; complete initial equilibrium and finite independent ready stock</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Continuous configuration paths → trapped pointers and retained resources → autonomous finite programme → output and archive-history bounds</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/control-consistency">Control consistency →</Link><Face href="/quantum-measurement/research/control-consistency" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Regular projective density assignment; common-control consistency; connected fixed interactions</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Local scalar controls characterize the Born density; refinements retain their own additional hypotheses</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/preparation-returns">Preparation returns →</Link><Face href="/quantum-measurement/research/preparation-returns" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Engineered reference preparation and exact-return library; statistical return invariance</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Unique invariant Born measure among all Borel probabilities; randomized convergence and retained-history inverse echoes</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/nonequilibrium-records">Nonequilibrium records →</Link><Face href="/quantum-measurement/research/nonequilibrium-records" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Two separate effective Hamiltonians, restricted entrance laws and finite readiness resources</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Joint earlier-label and entire symbolic record-law bounds, plus separate actual copy-and-hold guarantees</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/conditional-gaussian-preparation">Conditional preparation →</Link><Face href="/quantum-measurement/research/conditional-gaussian-preparation" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Full conditional original-law scores and moments; smooth Gaussian controls; retained archive and separate receiver</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Quantitative subsystem readiness and a compatible one-use instrument, with an obstruction for unrestricted fine archives</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/repeated-position-records">Repeated position records →</Link><Face href="/quantum-measurement/research/repeated-position-records" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Specified full-bank law, effective controls, finite receiver and reset stocks, calibration assumptions</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Joint copying and whole-history retention through later operations, with correlations retained during wave reset</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-glow"><Link href="/quantum-measurement/research/reference-weighted-flows">Deterministic quantum flows →</Link><Face href="/quantum-measurement/research/reference-weighted-flows" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Complete continuity equation, local regularity, integrability, boundary control and an admitted original law</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Reference-compatible deterministic histories, transport by reweighting and stability under the stated comparison assumptions</td></tr>
+              <tr role="row"><th role="rowheader" className="p-4 align-top font-medium text-vio"><Link href="/quantum-measurement/research/complete-current-estimates">Complete-current estimates →</Link><Face href="/quantum-measurement/research/complete-current-estimates" /></th><td role="cell" data-label="Physical premises" className="p-4 align-top">Declared quantum parent, forcing and source regularity, spectral and energy controls</td><td role="cell" data-label="Proved connection" className="p-4 align-top">Coherent response and electron/source current estimates with feedback retained; history probabilities require additional geometric and flow inputs</td></tr>
             </tbody>
           </table>
         </div>
@@ -115,7 +119,7 @@ export default async function ResearchMapPage() {
         <p className="section-label">Consciousness · SPC-2 · Relational awareness, development, agency and alignment</p>
         <h2 id="consciousness-map-heading" className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">From a certified vessel to a perspective</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-mute">The source–readout foundation and physical constitutions are antecedents. SPC-2 adds its own psychophysical premises; the awareness-aspect commitment is not derived from physics. Certified realization includes a declared selection doctrine before the constitutive laws apply.</p>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="stages mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["A0 · Awareness", "An ontological aspect commitment, distinct from a localized subject or an additional force."],
             ["A1 · Admission", "Qualifying native organization with executable return and predictive conditions."],
@@ -130,7 +134,7 @@ export default async function ResearchMapPage() {
             ["paper-2", "2 · Boundaries", "Determine what survives perturbation, which information is joint, and when effective interfaces compose."],
             ["paper-3", "3 · Interfaces", "Measure the distinct demands of model capacity, candidate production, calibration selection and validation."],
             ["paper-4", "4 · Realizations", "Recover binary coordinates under a declared response model and examine recoding and grain in a bounded SPC-2/IIT comparison."],
-          ].map(([id, title, body]) => <Link key={id} href={`/consciousness/research/${id}`} className="rounded-xl border border-edge p-4 hover:border-edge-strong"><h3 className="font-semibold text-glow">{title}</h3><p className="mt-3 text-sm leading-relaxed text-mute">{body}</p></Link>)}
+          ].map(([id, title, body]) => <Link key={id} href={`/consciousness/research/${id}`} className="rounded-xl border border-edge p-4 hover:border-edge-strong"><h3 className="font-semibold text-glow">{title}</h3><p className="mt-3 text-sm leading-relaxed text-mute">{body}</p><Face href={`/consciousness/research/${id}`} /></Link>)}
         </div>
         <div className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-glow"><Link href="/consciousness">The complete model →</Link><Link href="/consciousness/monograph">Monograph and formal dependencies →</Link><Link href="/consciousness/research">The research sequence →</Link><Link href="/problems/consciousness">Research status →</Link></div>
       </section>
@@ -154,6 +158,7 @@ export default async function ResearchMapPage() {
         <h2 id="pipeline-heading" className="text-2xl font-bold tracking-tight">
           The canonical sequence
         </h2>
+        <div className="sequence">
         <ol className="relative mt-8 space-y-0 border-l border-edge-strong pl-6 sm:pl-8">
           {canonical.map((p, i) => {
             const n = p.number ?? i + 1;
@@ -190,10 +195,13 @@ export default async function ResearchMapPage() {
                 <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-faint">
                   {handoff[n]}
                 </p>
+                <Face href={`/papers/${p.slug}`} />
               </li>
             );
           })}
         </ol>
+        <HandoffWires />
+        </div>
       </section>
 
       {/* Branches */}
@@ -207,7 +215,7 @@ export default async function ResearchMapPage() {
           support, and result a dedicated public record must establish.
         </p>
 
-        <div className="card-surface mt-8 p-6">
+        <div className="branches card-surface mt-8 p-6">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-greenc">
             The seven-paper foundation
           </p>
@@ -223,6 +231,7 @@ export default async function ResearchMapPage() {
                 <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-wider text-faint">
                   {p.maturity === "constitutive-results" ? "published constitutive results" : "branch target · open"}
                 </span>
+                <Face href={`/problems/${p.slug}`} />
               </Link>
             ))}
           </div>

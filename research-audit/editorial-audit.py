@@ -18,7 +18,9 @@ base=Path('content/research-editions')
 verification=Path('research-audit')
 images=Path('tmp/editorial-audit')
 images.mkdir(parents=True,exist_ok=True)
-catalog=[p for p in load(base/'catalog.json') if p.get('tex')]
+# This comparison requires a reviewed single .tex next to its .aux.
+# The three later source ZIPs have their own IV–VI comparison and replay.
+catalog=[p for p in load(base/'catalog.json') if (p.get('tex') or '').endswith('.tex')]
 
 def pdfcheck(source,reprint,key):
     # Two different tests: rendered grayscale pixels (sensitive to typesetting)

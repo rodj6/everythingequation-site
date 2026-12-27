@@ -69,7 +69,15 @@ const index=read(manifest.trails), illustrations=read(index.illustrations)
 const leads=read(base+'discoveries.json')
 assert.deepEqual(index.questions.map(q=>q.id),leads.map(q=>q.id))
 for(const [i,q] of index.questions.entries()){
-  const {discovery:d,endpoints,illustrations:examples}=read(q.path)
+  const {discovery:d,endpoints,illustrations:examples,experiments}=read(q.path)
+  assert.deepEqual(experiments.map(e=>e.id),q.experiments)
+  for(const entry of experiments){
+    const item=illustrations.experiments.find(t=>t.id===entry.id)
+    assert.ok(item&&item.questions.includes(q.path)&&item.url===entry.url&&item.scope===entry.scope)
+    const hits=item.passages.map(p=>p.record).filter(id=>[...d.sources,d.target].includes(id))
+    assert.ok(hits.length)
+    assert.deepEqual(entry.citations,hits)
+  }
   assert.deepEqual(d,leads[i])
   assert.deepEqual(endpoints.map(e=>e.id),[...d.sources,d.target])
   assert.equal(d.status,'proposed')
@@ -91,16 +99,18 @@ for(const [i,q] of index.questions.entries()){
     assert.ok(item.questions.includes(q.path)&&item.passages.some(p=>p.record===example.cited))
   }
 }
-for(const item of illustrations.instruments){
-  counts.plates+=item.examples.length
+for(const item of [...illustrations.instruments,...illustrations.experiments]){
+  counts.plates+=item.examples?.length||0
   for(const p of item.passages.filter(p=>p.record)){
     const r=checkEndpoint(p.endpoint)
+    if(p.digest)assert.equal(sha(r.text),p.digest)
     assert.equal(r.id,p.record)
     assert.equal(r.url,p.url)
     assert.equal(r.page,p.page)
     assert.equal(p.pdf,p.endpoint.pdf+'#page='+p.page)
   }
 }
+counts.editionExperiments=illustrations.experiments.length
 const quantile=p=>cost[Math.floor(p*(cost.length-1))].bytes
 cost.sort((a,b)=>a.bytes-b.bytes)
 const stats={revision:manifest.revision,counts,distinctFilesRead:used.size,

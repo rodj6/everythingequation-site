@@ -385,6 +385,8 @@ body:has(.rhm) .keep-exploring { display: none; }
 .rhm-reader-main { min-width: 0; }
 .rhm-reader-main > header h1 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.12; margin: 0.5rem 0 0.8rem; max-width: none; }
 .rhm-reader-meta { font-family: var(--font-sans); font-size: 0.875rem; color: hsl(var(--rhm-stone)); display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
+.rhm-legacy-target { display: none; }
+.rhm-legacy-target:target { display: block; margin-bottom: 1.25rem; padding: 1rem; border: 1px solid currentColor; scroll-margin-top: 7rem; }
 .rhm-reader-notice { margin: 1.1rem 0 1.6rem; padding: 0.75rem 1rem; border: 1px dashed hsl(var(--rhm-amber) / 0.55); border-radius: 4px; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.55; color: hsl(var(--rhm-stone)); }
 .rhm-reader-body { max-width: 48rem; }
 .rhm-reader-body > .rhm-math-text { font-size: var(--reading-size); }
@@ -451,7 +453,7 @@ body:has(.rhm) .keep-exploring { display: none; }
   .rhm-ridge.is-awake .rhm-ridge-sweep { animation: none; }
   .rhm-ridge-light { display: none; }
   .rhm-room:hover { transform: none; }
-  .rhm *, .rhm *::before, .rhm *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .rhm *, .rhm *::before, .rhm *::after { transition: none !important; animation-duration: 0.01ms !important; }
 }
 @media print {
   .rhm-way, .rhm-stage-bar, .rhm-entrance-actions, .rhm-pager { display: none; }

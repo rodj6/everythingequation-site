@@ -31,7 +31,12 @@ for(const [i,book] of books.entries()){
  assert.equal(rows.length,work.recordCount)
  for(const row of rows){
    assert.equal(row.credit,work.credit)
-   assert.ok(row.page && row.url && row.version)
+   assert.ok(row.url && row.version,row.id)
+   if(row.kind==='publication'){
+     assert.equal(row.origin,'edition-metadata')
+     assert.equal(row.id,book+':publication:edition')
+     assert.equal(row.url,work.url)
+   }else assert.ok(Number.isInteger(row.page)&&row.page>0,row.id)
    if(!isAuthorTex)assert.ok(row.transcriptionWarning)
    records.set(row.id,row)
  }
@@ -113,7 +118,16 @@ assert.ok(leads.some(e=>e.target==='sequence-fields:ingredient:intrinsic-separat
 assert.ok(leads.some(e=>e.target==='fixed-prime:ingredient:every-object'&&e.missing.length))
 assert.ok(leads.some(e=>e.target==='fixed-prime:theorem:3.3'&&e.missing.includes('tensor:fixed-geometry-satisfies-definition-three-one')))
 assert.ok(papers.some(p=>p.id==='common-arithmetic-integers'&&p.chapterCount===279),'Paper V must be fully indexed (279 units) in /discovery')
-assert.equal(citations.length,97)
+// Preserve 142 reviewed references and the two added contextual readings.
+// Count the eleven exact-volume bibliography links separately.
+const bibliographic=citations.filter(e=>e.type==='cites-publication')
+assert.equal(citations.length-bibliographic.length,144)
+assert.deepEqual(bibliographic.map(e=>e.sources[0]).sort(),[
+ ...[1,2,3,4,5].map(n=>'arithmetic-spectral-bridge:reference:'+n),
+ ...[20,61,62,72,73].map(n=>'reflective-mathematics:reference:'+n),
+ 'sounding-the-source:reference:5'
+].sort())
+for(const e of bibliographic)assert.equal(records.get(e.target)?.kind,'publication',e.target)
 report.recordCount=records.size
 report.citations=citations.map(e=>({id:e.id,sources:e.sources,target:e.target,type:e.type}))
 report.proposals=leads.map(({id,type,sources,target,method,title,missing})=>({id,type,sources,target,method,title,missing}))

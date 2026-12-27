@@ -369,21 +369,50 @@ function abc(a,b){
 
 // draw.js
 // Orthographic rendering on a calibrated plate. Layout positions are schematic.
+//
+// Two stages. paintScene draws the measurement on a clear sheet, exactly in the
+// plate's coordinates. lightScene then hangs that sheet over a dark steel ground
+// and lights it: a warm lamp (the visitor's pointer) and a fixed cool light each
+// cast their own soft shadow of everything drawn, and bright lines glow a little.
+// Moving the lamp repeats only the second stage, so it stays cheap.
 const gold='#f8c77c',teal='#6ce4d2',ice='#ddeff2',muted='#90adb8',indigo='#a6afff',rose='#f38f82',ink='#07151c',faint='#415c65',white='#fff2d7';
 const spectrum=[teal,gold,indigo,rose,'#9bdd8c','#e99cd2','#7abbff','#d4d785','#e3b998'];
 let drawingLabels=[],footnotes=[],keyItems=[],collect=false;
 let ctx, hits=[], smallScreen=false;
-const serif='Georgia,"Times New Roman",serif',mono='Consolas,"Liberation Mono","DejaVu Sans Mono",monospace',sans='Arial,sans-serif';
+const face=(name,fallback)=>(getComputedStyle(root).getPropertyValue(name).trim()||fallback).replace(/\s+/g,' ');
+const serif=face('--font-serif','Georgia,serif'),mono=face('--font-mono','Consolas,monospace'),sans=face('--font-sans','Arial,sans-serif');
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const tone=(c,k)=>{const to=k>0?255:0,f=abs(k);return 'rgb('+rgb(c).map(v=>round(v+(to-v)*f)).join(',')+')'};
 const at=(x,y,r,t,h=r)=>[x+r*cos(t),y+h*sin(t)];
-function line(x,y,X,Y,c=muted,w=1,alpha=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(x,y);ctx.lineTo(X,Y);stroke(c,w,alpha);ctx.setLineDash([])}
+function line(x,y,X,Y,c=muted,w=1,alpha=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(x,y);ctx.lineTo(X,Y);stroke(c,w,alpha);if(!moving&&w>=1.6&&alpha>.5)stroke('#fffaf0',w*.32,alpha*.62);ctx.setLineDash([])}
 function stroke(c,w=1,alpha=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.globalAlpha=alpha;ctx.stroke();ctx.globalAlpha=1}
 function fill(c,alpha=1){ctx.fillStyle=c;ctx.globalAlpha=alpha;ctx.fill();ctx.globalAlpha=1}
-function poly(pts,c,w=1,a=1,bg=null){ctx.beginPath();for(let i=0;i<pts.length;i++)ctx[i?'lineTo':'moveTo'](...pts[i]);if(bg)fill(bg);if(w)stroke(c,w,a)}
+function poly(pts,c,w=1,a=1,bg=null){ctx.beginPath();for(let i=0;i<pts.length;i++)ctx[i?'lineTo':'moveTo'](...pts[i]);if(bg)fill(bg);if(w){stroke(c,w,a);if(!moving&&w>=1.6&&a>.5)stroke('#fffaf0',w*.32,a*.6)}}
 function disk(x,y,r,c,a=1){ctx.beginPath();ctx.arc(x,y,r,0,TAU);fill(c,a)}
 function ring(x,y,r,c=gold,w=1,a=1,h=r,start=0,end=TAU){ctx.beginPath();ctx.ellipse(x,y,r,max(h,.1),0,start,end);stroke(c,w,a)}
-function rect(x,y,w,h,c,alpha=1){ctx.beginPath();ctx.rect(x,y,w,h);fill(c,alpha)}
+// A bar or cell is a block of glass: rounded along its narrow side, with the lamp on its upper edge.
+function rect(x,y,w,h,c,alpha=1){
+ if(w<0){x+=w;w=-w}
+ ctx.beginPath();ctx.rect(x,y,w,h);fill(c,alpha);
+ if(alpha<.05||min(w,h)<4||w>700&&h>300)return;
+ const wide=w>=h,g=wide?ctx.createLinearGradient(0,y,0,y+h):ctx.createLinearGradient(x,0,x+w,0),k=min(1,alpha+.25);
+ g.addColorStop(0,'rgba(255,250,238,.34)');g.addColorStop(.28,'rgba(255,250,238,.10)');g.addColorStop(.62,'rgba(0,8,14,.06)');g.addColorStop(1,'rgba(0,8,14,.46)');
+ fill(g,k);
+ ctx.beginPath();ctx.moveTo(x+.5,y+.6);ctx.lineTo(x+w-.5,y+.6);stroke('#fff6e2',.9,.5*k);
+ ctx.beginPath();ctx.moveTo(x+.5,y+h-.5);ctx.lineTo(x+w-.5,y+h-.5);stroke('#000',1,.4*k)
+}
+// Glows, beads and lenses are drawn once and stamped, so many of them cost little more than one.
+const stamps=new Map();
+// While a view is moving, glows and highlights along the lines are left out. They return when it rests.
+let moving=false;
+function stamp(key,size,draw){
+ let e=stamps.get(key);
+ if(!e){e=document.createElement('canvas');e.width=e.height=size;draw(e.getContext('2d',{willReadFrequently:true}),size/2);stamps.set(key,e)}
+ return e
+}
 function haze(x,y,r,c,opacity=.2,H=r){
- ctx.save();ctx.translate(x,y);ctx.scale(1,H/r);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');disk(0,0,r,g,opacity);ctx.restore()
+ const e=stamp('haze'+c,128,(g,R)=>{const q=g.createRadialGradient(R,R,0,R,R,R);q.addColorStop(0,c);q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,2*R,2*R)});
+ ctx.globalAlpha=opacity;ctx.drawImage(e,x-r,y-H,2*r,2*H);ctx.globalAlpha=1
 }
 function txt(v,x,y,size=14,c=ice,font=mono,align='center',alpha=1,bold='',maxW=1200){
  if(collect)drawingLabels.push(String(v))
@@ -392,47 +421,152 @@ function txt(v,x,y,size=14,c=ice,font=mono,align='center',alpha=1,bold='',maxW=1
 }
 function tag(v,x,y,c=teal,size=13){txt(v,x,y,size,c,mono)}
 function note(v,x,y,maxW=830){if(collect)footnotes.push(v);txt(v,x,y,17,'#bed0d6',sans,'center',1,'',maxW)}
-function dot(x,y,r,c){haze(x,y,4*r,c,.27);disk(x,y,r,c);disk(x-r*.14,y-r*.17,r*.48,white,.85)}
+const bead=c=>stamp('bead'+c,192,(g,half)=>{
+ const R=half/2;
+ const glow=g.createRadialGradient(R*2,R*2,R*.7,R*2,R*2,R*2),[u,v,w]=rgb(c);
+ glow.addColorStop(0,'rgba('+u+','+v+','+w+',.42)');glow.addColorStop(.4,'rgba('+u+','+v+','+w+',.12)');glow.addColorStop(1,'rgba('+u+','+v+','+w+',0)');
+ g.fillStyle=glow;g.fillRect(0,0,R*4,R*4);
+ const body=g.createRadialGradient(R*1.66,R*1.55,R*.04,R*2,R*2,R*1.02);
+ body.addColorStop(0,'#fffdf6');body.addColorStop(.2,tone(c,.62));body.addColorStop(.55,c);body.addColorStop(.86,tone(c,-.42));body.addColorStop(1,tone(c,-.12));
+ g.fillStyle=body;g.beginPath();g.arc(R*2,R*2,R,0,TAU);g.fill()
+});
+function dot(x,y,r,c){ctx.drawImage(bead(c),x-r*2.1,y-r*2.1,r*4.2,r*4.2)}
 function hit(x,y,r,info,action,w=0){hits.push({x,y,r,info,action,w})}
 function ticks(x,y,w,h,n,offset=0,col=muted,al=.7){
  for(let i=0;i<n;i++){const j=TAU*i/n+offset,z=i%10===0?9:i%5===0?6:3;line(...at(x,y,w,j,h),...at(x,y,w+z,j,h*(w+z)/w),col,i%5===0?1.3:.8,al*(i%5===0?1:.5))}
 }
-function dial(x,y,r,h=r,n=120,rot=0){
- ring(x,y,r,muted,1,.4,h);ring(x,y,r+15,muted,.7,.35,h*(r+15)/r);
- ticks(x,y,r+2,(r+2)*h/r,n,rot)
+// A turned brass ring, fifteen units wide, with its scale cut into it.
+const brass=['#3b2814','#c99a58','#ffe9bd','#a9773a','#4a3218','#8f6631','#f3cf93','#7d5729','#2f2011','#a87a3f','#ffdfa6','#6b4a24','#3b2814'];
+function metal(x,y,turn=0){
+ if(!ctx.createConicGradient)return '#a87f4a';
+ const g=ctx.createConicGradient(turn-2.2,x,y);brass.forEach((c,i)=>g.addColorStop(i/(brass.length-1),c));return g
 }
-function back(W,H){
- let g=ctx.createRadialGradient(W*.52,H*.48,5,W*.52,H*.48,max(W,H)*.61);
- g.addColorStop(0,'#122e38');g.addColorStop(.56,'#0a1b23');g.addColorStop(1,'#050e13');
- rect(0,0,W,H,g);
- for(let i=1;i<19;i++){let a=W*i/19;line(a,0,a,H,'#305367',.6,.14)}
- for(let j=1;j<13;j++)line(0,H*j/13,W,H*j/13,'#305367',.6,.14);
+function dial(x,y,r,h=r,n=120,rot=0){
+ const R=r+15,q=h/r;
+ ctx.save();ctx.translate(x,y);ctx.scale(1,q);
+ ctx.beginPath();ctx.arc(0,0,r-1,0,TAU);
+ const bowl=ctx.createRadialGradient(-r*.3,-r*.38,r*.1,0,0,r);bowl.addColorStop(0,'rgba(96,138,152,.17)');bowl.addColorStop(.7,'rgba(10,22,30,.30)');bowl.addColorStop(1,'rgba(2,7,11,.66)');fill(bowl);
+ ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.arc(0,0,r,0,TAU,true);fill(metal(0,0),.94);
+ ctx.beginPath();ctx.arc(0,0,R-1,0,TAU);stroke('#fff0cf',.9,.55);
+ ctx.beginPath();ctx.arc(0,0,r+1,0,TAU);stroke('#1a0f05',1.6,.75);
+ ctx.beginPath();ctx.arc(0,0,r-1.4,0,TAU);stroke('#ffe3ae',.8,.5);
+ ctx.restore();
+ for(let i=0;i<n;i++){const j=TAU*i/n+rot,z=i%10===0?11:i%5===0?8:4.5,w=r+2;
+  ctx.beginPath();ctx.moveTo(...at(x,y,w,j,h*w/r));ctx.lineTo(...at(x,y,w+z,j,h*(w+z)/r));stroke('#1c1006',i%5===0?1.5:.9,i%5===0?.92:.62)}
+}
+// A sheet of glass seen from the side: one level of a stack.
+function tray(x,y,R,ry,lit){
+ ctx.save();ctx.translate(x,y);ctx.scale(1,ry/R);
+ const g=ctx.createRadialGradient(-R*.35,-R*.5,R*.08,0,0,R);
+ g.addColorStop(0,lit?'rgba(255,220,160,.17)':'rgba(150,220,230,.12)');g.addColorStop(.6,'rgba(70,130,145,.055)');g.addColorStop(1,'rgba(130,205,215,.13)');
+ ctx.beginPath();ctx.arc(0,0,R,0,TAU);fill(g);ctx.restore();
+ ctx.beginPath();ctx.ellipse(x,y+3.2,R,ry,0,.08,PI-.08);stroke('#0b2028',3.4,.85);
+ ctx.beginPath();ctx.ellipse(x,y+4.6,R,ry,0,.1,PI-.1);stroke(lit?gold:'#5fa5ac',.9,.5);
+ ctx.beginPath();ctx.ellipse(x,y,R,ry,0,0,TAU);stroke(lit?metal(x,y):'#8fc6cc',lit?1.9:1,lit?.95:.5)
+}
+// A square pane in a brass frame.
+function slab(x,y,w,h){
+ const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'rgba(120,180,195,.13)');g.addColorStop(.5,'rgba(20,48,60,.20)');g.addColorStop(1,'rgba(70,120,140,.10)');
+ ctx.beginPath();ctx.rect(x,y,w,h);fill(g);
+ const m=ctx.createLinearGradient(x,y,x+w,y+h);['#ffe9bd','#a9773a','#4a3218','#e3b26c','#7d5729','#2f2011'].forEach((c,i)=>m.addColorStop(i/5,c));
+ ctx.beginPath();ctx.rect(x-7,y-7,w+14,h+14);stroke('#04080b',9,.8);ctx.beginPath();ctx.rect(x-7,y-7,w+14,h+14);stroke(m,6,.95);
+ for(const [u,v] of [[x-7,y-7],[x+w+7,y-7],[x-7,y+h+7],[x+w+7,y+h+7]])dot(u,v,4.6,gold)
+}
+// The steel ground under the sheet. Drawn once for each size.
+let bench=null;
+function ground(cw,ch,ratio){
+ if(bench&&bench.width===cw&&bench.height===ch)return bench;
+ const e=bench=document.createElement('canvas'),g=e.getContext('2d');e.width=cw;e.height=ch;
+ const base=g.createLinearGradient(0,0,cw*.2,ch);base.addColorStop(0,'#141d25');base.addColorStop(.55,'#0e161d');base.addColorStop(1,'#090e13');
+ g.fillStyle=base;g.fillRect(0,0,cw,ch);
+ const u=ratio,cx=cw/2,cy=ch*.48;
+ // Turned steel: the faint rings a lathe leaves. The pattern repeats, so it has no meaning to read.
+ g.lineWidth=u*.7;
+ for(let r=9*u,i=0;r<Math.hypot(cx,cy)*1.1;r+=(2.2+(i*7%5)*.55)*u,i++){g.strokeStyle='rgba('+(i%2?'190,220,235,':'0,0,0,')+(i%2?.018+(i*13%7)*.0035:.09)+')';g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
+ const grid=(step,a)=>{for(let i=1;i*step<cw;i++){g.fillStyle='rgba(0,0,0,'+a*2.4+')';g.fillRect(round(i*step),0,u,ch);g.fillStyle='rgba(170,215,230,'+a+')';g.fillRect(round(i*step)+u,0,u,ch)}
+  for(let i=1;i*step<ch;i++){g.fillStyle='rgba(0,0,0,'+a*2.4+')';g.fillRect(0,round(i*step),cw,u);g.fillStyle='rgba(170,215,230,'+a+')';g.fillRect(0,round(i*step)+u,cw,u)}};
+ grid(cw/20,.045);
+ const v=g.createRadialGradient(cx,cy,ch*.3,cx,cy,cw*.66);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');g.fillStyle=v;g.fillRect(0,0,cw,ch);
+ return e
 }
 const rad=(i,n)=>i*TAU/n-PI/2;
 function arrow(x,y,X,Y,c,w=1.2){line(x,y,X,Y,c,w);let a=Math.atan2(Y-y,X-x);poly([at(X,Y,9,a+2.75),[X,Y],at(X,Y,9,a-2.75)],c,w)}
+// A numbered lens in a metal collar.
+function lens(c,active){return stamp('lens'+c+active,232,(g,o)=>{
+ const r=88,ring=(R,style,w,a=1)=>{g.globalAlpha=a;g.strokeStyle=style;g.lineWidth=w;g.beginPath();g.arc(o,o,R,0,TAU);g.stroke();g.globalAlpha=1};
+ g.globalAlpha=.85;g.fillStyle='#05090c';g.beginPath();g.arc(o,o,r*1.085,0,TAU);g.fill();g.globalAlpha=1;
+ // Pale lenses are cut darker, so the white numeral stays easy to read.
+ const [u,v,w]=rgb(c),pale=clamp((u*.3+v*.59+w*.11-150)/90,0,1),q=g.createRadialGradient(o-r*.34,o-r*.5,r*.06,o,o,r);
+ q.addColorStop(0,tone(c,(active?.42:.16)-.35*pale));q.addColorStop(.4,tone(c,(active?-.46:-.66)-.2*pale));q.addColorStop(1,tone(c,-.88));
+ g.fillStyle=q;g.beginPath();g.arc(o,o,r,0,TAU);g.fill();
+ const m=g.createLinearGradient(o-r*.7,o-r,o+r*.7,o+r);m.addColorStop(0,tone(c,.66));m.addColorStop(.42,c);m.addColorStop(.62,tone(c,-.58));m.addColorStop(1,tone(c,.1));
+ ring(r,m,active?12.5:9.2);ring(r-11,'#000',4.6,.38);
+ g.globalAlpha=active?.17:.10;g.fillStyle='#fff';g.beginPath();g.ellipse(o-r*.12,o-r*.5,r*.58,r*.3,-.25,0,TAU);g.fill()
+})}
 function badge(x,y,t,c,r=19,active=false,fs=16){
- if(active){haze(x,y,r*2.3,c,.36);ring(x,y,r+5,c,1,.6)}
- disk(x,y,r,ink);const g=ctx.createRadialGradient(x-r*.25,y-r*.54,r*.1,x,y,r);g.addColorStop(0,c+(active?'77':'38'));g.addColorStop(1,c+'0a');disk(x,y,r,g);
- ring(x,y,r,c,active?1.9:1.3,.88);ring(x,y,r-3,c,1,.16);
- txt(t,x,y+.5,fs,active?white:ice,serif,'center',1,'',r*1.72)
+ if(active){haze(x,y,r*2.4,c,.34);ring(x,y,r+5.5,c,1.1,.6)}
+ const w=r*116/88;ctx.drawImage(lens(c,active),x-w,y-w,2*w,2*w);
+ txt(t,x,y+.5,fs,active?white:'#f1fafb',serif,'center',1,'600',r*1.72)
 }
 function legend(items,y=610){
  if(collect)keyItems=items
  let widths=items.map(t=>t[0].length*(smallScreen?10:8.65)+42),x=460-widths.reduce((a,b)=>a+b,0)/2;
- items.forEach(([t,c],i)=>{disk(x+12,y,4,c);txt(t,x+25,y,14,c,mono,'left');x+=widths[i]})
+ items.forEach(([t,c],i)=>{dot(x+12,y,4.6,c);txt(t,x+25,y,14,c,mono,'left');x+=widths[i]})
 }
-function render(canvas,W,H,ratio,s,d,cam,time,progress,active=true){
+function paintScene(canvas,W,H,ratio,s,d,cam,time,progress,active=true){
  collect=active
  if(active){drawingLabels=[];footnotes=[];keyItems=[]}
- ctx=canvas.getContext('2d');let cw=round(W*ratio),ch=round(H*ratio);
+ // The sheet is many small strokes on a small canvas: the processor draws it sooner than a busy graphics chip.
+ ctx=canvas.getContext('2d',{willReadFrequently:true});let cw=round(W*ratio),ch=round(H*ratio);
  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap='round';ctx.lineJoin='round';hits=[];
- smallScreen=W<600;back(W,H);
+ smallScreen=W<600;
  let scale=min(W/910,H/634)*cam.zoom;
  ctx.translate(W/2+cam.panX*W,H/2+cam.panY*H);ctx.scale(scale,scale);ctx.translate(-460,-320);
  const funcs=[drawFactors,drawResidues,drawImage,drawScale,drawFlags,drawReturn,drawMotion,drawMarks,drawSigns,drawTensor];
  funcs[s.scene](s,d,cam,time,progress);
- if(active)cam.scale=scale;
+ return scale
+}
+const rest={x:.30,y:.16};
+// Quarter-size copies of the sheet: two shadows and the glow. Refreshed only when the sheet changes.
+const cast={warm:null,cool:null,glow:null};
+function castScene(scene){
+ const w=max(1,round(scene.width/4)),h=max(1,round(scene.height/4));
+ for(const [key,tint,soft] of [['glow',null,2.6],['warm','#010409',1.1],['cool','#0a0502',1.9]]){
+  const e=cast[key]||(cast[key]=document.createElement('canvas'));if(e.width!==w||e.height!==h){e.width=w;e.height=h}
+  const g=e.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);
+  if('filter' in g)g.filter='blur('+soft+'px)';
+  g.drawImage(scene,0,0,w,h);if('filter' in g)g.filter='none';
+  if(tint){g.globalCompositeOperation='source-in';g.fillStyle=tint;g.fillRect(0,0,w,h)}
+ }
+}
+function lightScene(canvas,ratio,scene,lamp=rest,power=1){
+ const g=canvas.getContext('2d'),w=scene.width,h=scene.height;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(ground(w,h,ratio),0,0);
+ const x=w*lamp.x,y=h*lamp.y,pool=(px,py,r,stops)=>{const q=g.createRadialGradient(px,py,0,px,py,r);stops.forEach(([a,c])=>q.addColorStop(a,c));g.fillStyle=q;g.fillRect(0,0,w,h)};
+ g.globalCompositeOperation='lighter';g.globalAlpha=power;
+ pool(x,y,w*.72,[[0,'rgba(196,140,76,.42)'],[.3,'rgba(150,102,56,.22)'],[.7,'rgba(70,48,30,.07)'],[1,'rgba(0,0,0,0)']]);
+ pool(w*.86,h*1.02,w*.62,[[0,'rgba(38,98,126,.44)'],[.5,'rgba(20,58,80,.18)'],[1,'rgba(0,0,0,0)']]);
+ g.globalCompositeOperation='source-over';
+ // The lamp stands close, so its shadow spreads away from it. The cool light is far off, so its shadow only slides.
+ const k=.026;
+ g.globalAlpha=.55*power;g.drawImage(cast.cool,-w*.013,-h*.024,w,h);
+ g.globalAlpha=.74*power;g.drawImage(cast.warm,-x*k+w*.004,-y*k+h*.011,w*(1+k),h*(1+k));
+ g.globalAlpha=power;g.drawImage(scene,0,0);
+ g.globalCompositeOperation='lighter';g.globalAlpha=.36*power;g.drawImage(cast.glow,0,0,w,h);
+ // The front glass catches the lamp.
+ g.globalAlpha=power;const sheen=g.createLinearGradient(x-w*.5,0,x+w*.34,h);
+ sheen.addColorStop(.30,'rgba(255,255,255,0)');sheen.addColorStop(.42,'rgba(255,244,222,.030)');sheen.addColorStop(.455,'rgba(255,244,222,.008)');sheen.addColorStop(.49,'rgba(255,244,222,.040)');sheen.addColorStop(.60,'rgba(255,255,255,0)');
+ g.fillStyle=sheen;g.fillRect(0,0,w,h);
+ g.globalCompositeOperation='source-over';g.globalAlpha=1
+}
+// The finished plate in one call, for saving a picture.
+function render(canvas,W,H,ratio,s,d,cam,time,progress,active=true){
+ const sheet=document.createElement('canvas'),kept={...cast},bank=bench;cast.warm=cast.cool=cast.glow=null;moving=false;
+ paintScene(sheet,W,H,ratio,s,d,cam,time,progress,active);castScene(sheet);lightScene(canvas,ratio,sheet);
+ Object.assign(cast,kept);bench=bank
 }
 
 // layers.js
@@ -453,10 +587,10 @@ function drawFactors(s,d,cam,T,z){
  for(let r=h;r>=0;r--){
   const level=levels[r],len=level.length,{rad:R,y,ry}=orb(r,len);
   if(!s.metric&&(h<=9||r%2===0)){
-   haze(C,y,R*1.22,teal,r===lift?.13:.062,max(24,ry*1.35));
-   ring(C,y,R,teal,1,.3,ry);
-   ring(C,y,R*.94,teal,.55,.27,ry*.94);
-   if(h<=6){ticks(C,y,R+3,ry*(1+3/R),120,spin,muted,.53);ring(C,y,R+20,muted,.6,.32,ry*(1+20/R))}
+   haze(C,y,R*1.22,r===lift?gold:teal,r===lift?.12:.05,max(24,ry*1.35));
+   tray(C,y,R*1.07,ry*1.07,r===lift);
+   ring(C,y,R*.94,teal,.55,.22,ry*.94);
+   if(h<=6){ticks(C,y,R+3,ry*(1+3/R),120,spin,muted,.53);ring(C,y,R*1.07+13,muted,.6,.22,(R*1.07+13)*ry/R)}
    if(!smallScreen||h<7)txt(s.metric?'Ω '+r:'Ω = '+r,850,y,13,muted,mono,'right')
   }
   level.forEach(({d:v},i)=>{
@@ -475,8 +609,9 @@ function drawFactors(s,d,cam,T,z){
   const {from,to,p,r}=e,{x,y}=maps[from],{x:X,y:l}=maps[to],col=spectrum[fv.indexOf(p)],high=r<=lift;
   const tx=x+(X-x)*.1,ty=y+(l-y)*.47,ux=X+(x-X)*.1,uy=l+(y-l)*.42;
   ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(tx,ty,ux,uy,X,l);
-  if(!dense&&high)stroke(col,accent?10:4,accent?.095:.035);
-  stroke(col,accent?2.9:dense?1:1.65,high?(accent?1:dense?.35:.79):.11);
+  if(!dense&&high&&(!moving||accent)){stroke(col,accent?10:5,accent?.13:.05);stroke('#02080c',accent?5.2:3.4,.5)}
+  stroke(col,accent?3.3:dense?1:1.9,high?(accent?1:dense?.35:.86):.11);
+  if(!dense&&high&&!moving)stroke('#fffaf0',accent?1.1:.55,accent?.85:.5);
   if(high&&!dense){
     let t=mod(phase+p*.123,1),b=1-t,interp=(v,w,u,k)=>b*b*b*v+3*b*b*t*w+3*b*t*t*u+t*t*t*k;
     dot(interp(x,tx,ux,X),interp(y,ty,uy,l),accent?3.5:2,col)
@@ -526,7 +661,8 @@ function drawResidues(s,d,cam,T,z){
  for(let j=0;j<L;j++){
    let y=base-stretch*j;line(95,y,838,y,muted,.6,.24,[4,5]);
    txt(j?'mod '+pn(p,j):'mod 1',30,y,14,muted,mono,'left','1','',113);
-   if(j===0||j<=d.equal)ring(460,y,168,teal,1,.2,min(22,stretch*.38))
+   if(j===0||j<=d.equal)tray(460,y,172,min(23,stretch*.39),j===d.equal);
+   else for(const side of [-1,1])tray(coord(j,side<0)[0],y,76,min(15,stretch*.27),j===k)
  }
  for(let j=1;j<=k;j++){
   let together=j<=d.equal;
@@ -540,8 +676,8 @@ function drawResidues(s,d,cam,T,z){
      line(x,y,tip,Y,muted,.7,.21);ring(tip,Y,2,muted,1,.45)
     }
    }
-   line(x,y,X,Y,c,8,.09);line(x,y,X,Y,c,2,.95);
-   let t=mod(T*.00044,1);dot(x+(X-x)*t,y+(Y-y)*t,3,c)
+   line(x,y,X,Y,c,11,.1);line(x,y,X,Y,'#02080c',5.6,.5);line(x,y,X,Y,c,3.2,.96);
+   let t=mod(T*.00044,1);dot(x+(X-x)*t,y+(Y-y)*t,4,c)
   }
  }
  for(let j=0;j<=k;j++)for(let left of j<=d.equal?[true]:[true,false]){
@@ -588,25 +724,37 @@ function drawScale(s,d,cam,T,z){
  let t=s.scale===1?1:z,x=d.x,y=d.y,entries=[...d.terms.map(([p,k])=>[p,-k*log(p)*t]),['∞',d.rate*t]],n=entries.length;
  let maxV=max(.1,...entries.map(a=>abs(a[1]))),w=min(135,724/n);
  tag('LOG ABSOLUTE VALUES    /    j = '+z,460,54,teal,15);
- line(62,300,858,300,muted,1.3,.64);
+ haze(460,300,430,gold,.10,70);
  for(let j of [1,-1])for(let f of [.5,1]){
    let g=300-j*f*180;line(79,g,853,g,muted,.6,.28,[3,5]);txt(fmt(maxV*f*j,maxV<.2?2:1),66,g,13,muted,mono,'right')
  }
  entries.forEach(([p,k],i)=>{
   let u=460+w*(i-(n-1)/2),v=300-k/maxV*180,c=p==='∞'?white:k>0?teal:gold;
-  const grad=ctx.createLinearGradient(0,v,0,300);grad.addColorStop(0,c+'a6');grad.addColorStop(1,c+'16');
-  rect(u-w*.28,v,w*.56,300-v,grad);line(u-w*.28,v,u+w*.28,v,c,2);
+  // Each bar is a glass column lit from the left, filled from the beam to its value.
+  const half=w*.28,low=min(v,300),tall=abs(300-v),grad=ctx.createLinearGradient(u-half,0,u+half,0);
+  [[0,.34],[.16,.95],[.3,.7],[.62,.42],[.86,.62],[1,.2]].forEach(([t,a])=>grad.addColorStop(t,c+round(a*255).toString(16).padStart(2,'0')));
+  ctx.beginPath();ctx.rect(u-half,low,2*half,tall);fill(grad,.86);
+  const fall=ctx.createLinearGradient(0,v,0,300);fall.addColorStop(0,'rgba(3,9,14,0)');fall.addColorStop(1,'rgba(3,9,14,.68)');ctx.beginPath();ctx.rect(u-half,low,2*half,tall);fill(fall);
+  if(tall>1){ctx.beginPath();ctx.ellipse(u,v,half,min(7,half*.2),0,0,TAU);fill(tone(c,.28),.92);stroke(tone(c,.7),1.1,.95)}
   txt((k>0?'+':'')+fmt(k,2),u,v+(k>0?-20:20),15,c,mono,'center',1,'',w-3);
   badge(u,530,p,c,20,p==='∞',18);hit(u,530,24,'Place '+p+'\nlog |xⱼ| = '+fmt(k,6))
  });
+ {
+  // The beam: turned brass with a lit upper edge, in front of the columns it carries.
+  const bar=ctx.createLinearGradient(0,295,0,305);bar.addColorStop(0,'#fff0cb');bar.addColorStop(.2,'#d8a761');bar.addColorStop(.6,'#8a6230');bar.addColorStop(1,'#2f2011');
+  ctx.beginPath();ctx.rect(62,295.5,796,9);fill(bar);
+  for(const u of [62,858])dot(u,300,9,gold);
+  for(let i=0;i<=60;i++)line(74+i*12.88,297,74+i*12.88,i%5?299.5:302.5,'#1c1006',.8,.7)
+ }
  note('Finite places and the real place balance exactly. Bar heights are rounded.',460,600)
 }
+let relief=null;
 function drawFlags(s,d,cam,T,z){
  if(s.flag){
    const r=168,pts=seq(3,i=>at(460,308,r,rad(i,3)+cam.yaw)),names=['First bit','Second bit','XOR'];
-   poly([...pts,pts[0]],muted,1,.48);
+   haze(460,308,250,teal,.10);dial(460,308,r+46,r+46,120,cam.yaw);poly([...pts,pts[0]],muted,1,.48);
    for(let i=0;i<3;i++){
-     let [x,y]=pts[i];line(460,308,x,y,teal,2);dot(x,y,8,gold);
+     let [x,y]=pts[i];line(460,308,x,y,'#02080c',7,.5);line(460,308,x,y,teal,4);dot(x,y,11,gold);
      let f=(x-460)/r,g=(y-308)/r;
      txt(names[i],x+f*68,y+g*42,22,white,serif);
      tag('D / 2',(460+x)/2+20*g,(308+y)/2-20*f,teal)
@@ -624,18 +772,37 @@ function drawFlags(s,d,cam,T,z){
   line(...project(-bound,i,0),...project(bound,i,0),muted,.65,.4);
   line(...project(i,-bound,0),...project(i,bound,0),muted,.65,.4)
  }
- let u=s.u/sd,v=s.v/sd,tiles=[],g=41,h=bound*2/g;
- const axis=seq(g+1,i=>i*h-bound);let xx=[...axis,u].sort((a,b)=>a-b),yy=[...axis,v].sort((a,b)=>a-b);
- for(let i=0;i<xx.length-1;i++)for(let j=0;j<yy.length-1;j++){
-   let x=xx[i],y=yy[j],X=xx[i+1],Y=yy[j+1],val=f((x+X)/2,(y+Y)/2);
-   const pts=[[x,y],[X,y],[X,Y],[x,Y]].map(([t,r])=>project(t,r,f(t,r)));
-   let sel=x>=u&&y>=v;
-   tiles.push({pts,sel,z:x*sin(yaw)+y*cos(yaw),val,edge:x===u||y===v})
+ const u=s.u/sd,v=s.v/sd,cy=cos(yaw),sy=sin(yaw);
+ // The surface itself changes only with the cuts. Turning it just projects it again.
+ if(!relief||relief.u!==u||relief.v!==v||relief.bound!==bound){
+  const g=41,h=bound*2/g,axis=seq(g+1,i=>i*h-bound),xx=[...axis,u].sort((a,b)=>a-b),yy=[...axis,v].sort((a,b)=>a-b),tiles=[];
+  for(let i=0;i<xx.length-1;i++)for(let j=0;j<yy.length-1;j++){
+   const x=xx[i],y=yy[j],X=xx[i+1],Y=yy[j+1],val=f((x+X)/2,(y+Y)/2);
+   tiles.push({x,y,X,Y,a:f(x,y),b:f(X,y),c:f(X,Y),d:f(x,Y),val,sel:x>=u&&y>=v,nx:(x+X)/2*val*1.35,ny:(y+Y)/2*val*1.35,z:0})
+  }
+  relief={u,v,bound,tiles}
  }
+ const tiles=relief.tiles,paint=(h,s,l)=>'hsl('+h+' '+s+'% '+round(l*2)/2+'%)';
+ for(const t of tiles)t.z=t.x*sy+t.y*cy;
  tiles.sort((l,r)=>l.z-r.z);
- for(let {pts,sel,val,edge} of tiles){
-   let c=sel?gold:teal;poly([...pts,pts[0]],c,.8,sel?.65:.32,sel?'hsl(35 58% '+(16+43*val)+'%)':'hsl(192 52% '+(9+22*val)+'%)');
- }
+ // The lamp stands to the upper left of the reader: slopes that face it are brighter.
+ const lx=-.66*cy+.1*sy,ly=.66*sy+.1*cy,ka=72*a,kb=288*b,quad=[0,0,0,0,0,0,0,0];
+ const place=({x,y,X,Y,a:p,b:q,c:r,d:w})=>{
+  quad[0]=460+(x*cy-y*sy)*72;quad[1]=363+ka*(x*sy+y*cy)-p*kb;
+  quad[2]=460+(X*cy-y*sy)*72;quad[3]=363+ka*(X*sy+y*cy)-q*kb;
+  quad[4]=460+(X*cy-Y*sy)*72;quad[5]=363+ka*(X*sy+Y*cy)-r*kb;
+  quad[6]=460+(x*cy-Y*sy)*72;quad[7]=363+ka*(x*sy+Y*cy)-w*kb
+ };
+ // Two fills: the tile in its line colour, then its face a hair smaller.
+ const trace=k=>{
+  const mx=(quad[0]+quad[4])/2,my=(quad[1]+quad[5])/2;
+  for(let n=0;n<8;n+=2){const dx=quad[n]-mx,dy=quad[n+1]-my,z=1-(k?.42:-.35)/(sqrt(dx*dx+dy*dy)||1);if(n)ctx.lineTo(mx+dx*z,my+dy*z);else ctx.moveTo(mx+dx*z,my+dy*z)}
+ };
+ const ink=({val,sel,nx,ny},k)=>{
+  const shade=clamp((nx*lx+ny*ly+.74)/sqrt(1+nx*nx+ny*ny),0,1);
+  return k?(sel?paint(35,62,5+(16+30*val)*(.35+1.25*shade)):paint(192,50,3+(11+17*val)*(.35+1.3*shade))):sel?paint(37,62,26+34*shade*(.5+val)):paint(186,46,17+30*shade*(.45+val))
+ };
+ for(const t of tiles){place(t);for(let k=0;k<2;k++){ctx.fillStyle=ink(t,k);ctx.beginPath();trace(k);ctx.fill()}}
  for(let [isU,col] of [[true,gold],[false,white]]){
   let atU=t=>isU?[u,t]:[t,v];
   poly(seq(140,i=>{let [x,y]=atU(-bound+2*bound*i/139);return project(x,y,f(x,y))}),col,1.8,.93);
@@ -741,13 +908,13 @@ function drawReturn(s,d,cam,T,z){
  }
  const X=292,Y=303,R=209,rot=cam.yaw-PI/2,f=d.frame;
  for(let i=1;i<=4;i++){ring(X,Y,R*i/4,teal,1,.19);line(...at(X,Y,R,rot+i*PI/2),...at(X,Y,R,rot+(i+2)*PI/2),teal,.6,.23)}
- dial(X,Y,R,R,180,rot);ring(X,Y,R+24,gold,.75,.35);
+ dial(X,Y,R,R,180,rot);haze(X,Y,R*1.3,teal,.08);
  let last;
  for(let i=0;i<=k;i++){
   let t=rot+i*f.theta,u=at(X,Y,R,t);
   if(last){
-   line(...last,...u,i===k?gold:teal, i===k?2.6:1.25,i===k?.97:.57);
-   if(i===k)ring(X,Y,R-15,gold,2,.43,R-15,t-f.theta,t)
+   line(...last,...u,'#02080c',i===k?5.5:3,.42);line(...last,...u,i===k?gold:teal, i===k?3.2:1.6,i===k?.97:.66);
+   if(i===k)ring(X,Y,R-15,gold,2.6,.6,R-15,t-f.theta,t)
   }
   last=u
  }
@@ -782,6 +949,7 @@ function drawMotion(s,d,cam,T,z){
  const N=16,side=432,x0=233,y0=90,h=side/N;
  if(s.dual){
   let loc=(i,j)=>[460+i*h/2,305-j*h/2];
+  slab(230,75,460,460);
   for(let i=-N;i<=N;i++){
     line(...loc(i,-N),...loc(i,N),muted,.65,i===0?.74:.21);
     line(...loc(-N,i),...loc(N,i),muted,.65,i===0?.74:.21)
@@ -795,6 +963,7 @@ function drawMotion(s,d,cam,T,z){
   tag('−16',214,305);tag('+16',706,305)
  }else{
   const loc=(i,j)=>[244+i*side,521-j*side],count=min(M,1500);
+  slab(244,89,432,432);
   tag('Γ / Z²    ·    '+M+' CLASSES',460,37,teal,16);
   for(let i=0;i<=10;i++){
     line(...loc(i/10,0),...loc(i/10,1),teal,i%10?1:1.6,i%10?.15:.52);
@@ -834,10 +1003,10 @@ function drawMarks(s,d,cam,T,z){
  }
  d.orders.forEach(({N,order,delta},j)=>{
    const x=245+430*j,y=293,r=169,q=j?5:3,clr=j?teal:gold,T0=cam.yaw-PI/2,loc=i=>at(x,y,r,T0+TAU*i/N);
-   tag('q = '+q+'   /   '+N+' CLASSES',x,45,clr,16);
+   tag('q = '+q+'   /   '+N+' CLASSES',x,37,clr,16);
    haze(x,y,r*1.35,clr,.07);dial(x,y,r+17,r+17,N*3,T0);ring(x,y,r,clr,1,.52);
    const vertices=seq(order+1,i=>loc(i*delta%N));
-   poly(vertices,clr,1.05,.55);
+   poly(vertices,clr,1.05,.42);
    for(let i=0;i<=min(z,order)-1;i++)line(...vertices[i],...vertices[i+1],clr,1.7,.88);
    for(let i=0;i<N;i++){
     const pos=loc(i);
@@ -845,7 +1014,7 @@ function drawMarks(s,d,cam,T,z){
     let m=MarkMath.orbit(t,q)[i];hit(...pos,10,'['+i+']P on C'+t+'   mod '+q+'\nu = ['+m.u+']\nv = ['+(m.v.length?m.v:'0')+']  ·  low first')
    }
    ring(...loc(0),9,ice,1);dot(...loc(z*delta%N),6,white);
-   txt('0',...at(x,y,r+31,T0),14,ice);txt('step +'+delta,x,522,17,clr);txt('order  '+order,x,555,26,white,serif);
+   txt('0',...at(x,y,r+43,T0),14,ice);txt('step +'+delta,x,522,17,clr);txt('order  '+order,x,555,26,white,serif);
  });
  note('Coloured beads form the subgroup. White marks the current sum.',460,612)
 }
@@ -919,6 +1088,10 @@ function drawSigns(s,d,cam,T,z=3){
  tag(ok?'210   /   ORTHOGRAPHIC PROJECTION':'330   /   SCHEMATIC ONLY',C,43,accent,15);
  haze(C,H,261,accent,.069);dial(C,H,232,232,144);
  if(ok){
+  // A glass globe around the four points. Shading only.
+  const g=ctx.createRadialGradient(C-232*.42,H-232*.5,9,C,H,232);g.addColorStop(0,'rgba(226,246,250,.20)');g.addColorStop(.35,'rgba(120,180,195,.06)');g.addColorStop(.86,'rgba(20,60,74,.05)');g.addColorStop(1,'rgba(150,214,226,.24)');disk(C,H,231,g)
+ }
+ if(ok){
    // z = 0 is the central plane. Ellipse and meridians are reference only.
    let ry=R*sin(pitch);
    ring(C,H,R,teal,.9,.41,ry);
@@ -948,8 +1121,8 @@ function drawSigns(s,d,cam,T,z=3){
    line(x,y,u,v,muted,1,.35,[2,6]);
    if(t>0){
      const X=x+(u-x)*t,Y=y+(v-y)*t;
-     line(x,y,X,Y,c,12,.05);line(x,y,X,Y,c,6,.14);
-     line(x,y,X,Y,c,2.35,1-.10*depth(e),ok?[]:[8,5]);
+     line(x,y,X,Y,c,12,.07);line(x,y,X,Y,'#02080c',5.4,.5);
+     line(x,y,X,Y,c,3.1,1-.10*depth(e),ok?[]:[8,5]);
      for(let l=1;l<10;l++){
        let a=l/10;
        if(a<t)disk(x+(u-x)*a,y+(v-y)*a,l===5?3:1.4,c,.93)
@@ -1027,9 +1200,9 @@ function drawTensor(s,d,cam,T,z){
   if(!s.cut){
    for(let [a,b,k] of rec.triples){
     let X=C-104,x=C+104,h=Y(a),v=Y(b),t=.5+(k===5?-.22:k===6?.22:0);
-    line(X,h,x,v,col,7,.06);line(X,h,x,v,col,1.8,.84);
+    line(X,h,x,v,col,8,.08);line(X,h,x,v,'#02080c',4.4,.5);line(X,h,x,v,col,2.4,.9);
     let u=X+(x-X)*t,w=h+(v-h)*t;
-    disk(u,w,11,ink);ring(u,w,11,col,1,.85);txt(k+1,u,w,14,col);
+    badge(u,w,k+1,col,11,false,14);
     hit(u,w,15,(j?'Right':'Left')+' · nonzero entry ('+(a+1)+', '+(b+1)+', '+(k+1)+')')
    }
    for(let i=0;i<6;i++)for(let k of [0,1])badge(C+(k?104:-104),Y(i),i+1,ice,14,false,16);
@@ -1099,7 +1272,7 @@ function syncStep(){
  for(let id of ['play','scrub','prev','step'])$(id).disabled=n===0;
  $('speed').disabled=n===0;
  $('scrub').setAttribute('aria-valuetext',n?l+' '+step+' of '+n:'No steps for this input');
- $('play').innerHTML=playing?'Ⅱ Pause':'▶ Play';invalidate()
+ $('play').innerHTML=playing?'Ⅱ Pause':'▶ Play';morph();invalidate()
 }
 function stop(){playing=false;timer=0;syncStep()}
 function setStep(z){
@@ -1475,6 +1648,7 @@ function start(record,params=new URLSearchParams()) {
  else if(!Object.keys(overrides).length)setStep(record.step)
  Object.assign(cam,record.view,readNumbers(params,cameraLimits))
  clock=record.clock
+ view.settled=false
  $('pan').setAttribute('aria-pressed','false')
  $('speed').value='1'
  invalidate()
@@ -1515,10 +1689,20 @@ function invalidate(){
  wake()
 }
 function halt(){cancelAnimationFrame(frame);frame=0;now=0}
+// What eases between one setting and the next: the view, the lamp and the picture itself.
+// The measurement on the sheet is always the exact one for the current settings.
+const sheet=document.createElement('canvas'),earlier=document.createElement('canvas'),blend=document.createElement('canvas')
+const light={x:-.1,y:.05,power:0},aim={x:rest.x,y:rest.y}
+const view={...defaults(),settled:false}
+let fade=1,morphing=false,shown=step,soft=false,beat=false
+function morph(){if(!reduce.matches&&sheet.width&&light.power>.2)morphing=true}
+function copy(from,to){
+ if(to.width!==from.width||to.height!==from.height){to.width=from.width;to.height=from.height}
+ const g=to.getContext('2d');g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(from,0,0);return g
+}
 function animate(t){
  frame=0
- const elapsed=now?min(t-now,100):0
- if(now && elapsed<32&&!dirty){wake();return}
+ const elapsed=now?min(t-now,100):16
  now=t
  if(playing){
   timer+=elapsed*Number($('speed').value)
@@ -1529,15 +1713,62 @@ function animate(t){
   }
   if(!reduce.matches&&(scene===0||scene===1&&!S.res)){clock+=elapsed;dirty=true}
  }
- if(dirty&&canvas.clientWidth&&canvas.clientHeight){
-  render(canvas,canvas.clientWidth,canvas.clientHeight,min(2.2,devicePixelRatio),S,D,cam,clock,step)
+ if(!canvas.clientWidth||!canvas.clientHeight){now=0;return}
+ const still=reduce.matches,near=(a,b,e)=>abs(a-b)<e,glide=ms=>still?1:1-exp(-elapsed/ms)
+ let turning=false
+ for(const key of ['yaw','pitch','zoom','panX','panY']){
+  if(view[key]===cam[key])continue
+  view[key]=!view.settled||near(view[key],cam[key],.0006)?cam[key]:view[key]+(cam[key]-view[key])*glide(drag?38:130)
+  turning=true
+ }
+ view.settled=true
+ // Only the edge pairs of Signs are drawn a fraction at a time.
+ const goal=step
+ if(shown!==goal){shown=scene!==8||near(shown,goal,.004)?goal:shown+(goal-shown)*glide(210);dirty=true}
+ // A moving view is drawn at standard resolution, and sharpened the moment it rests.
+ const quick=turning||!!drag,painting=dirty||turning||soft&&!quick,ratio=min(quick?1.25:2.2,devicePixelRatio)
+ soft=quick
+ if(painting){
+  if(morphing&&sheet.width){copy(fade<1?blend:sheet,earlier);fade=0;morphing=false}
+  moving=quick
+  cam.scale=paintScene(sheet,canvas.clientWidth,canvas.clientHeight,ratio,S,D,view,clock,shown)
   dirty=false
+  // Light each slide's track as far as its knob.
+  for(const e of root.querySelectorAll('input[type=range]'))e.style.setProperty('--at',(e.value-e.min)/(e.max-e.min||1))
   updateLegend()
   syncInspector()
  }
- if(playing)wake()
+ const fading=fade<1
+ if(fading){
+  fade=still||earlier.width!==sheet.width||earlier.height!==sheet.height?1:min(1,fade+elapsed/320)
+  if(fade<1){
+   const g=copy(earlier,blend),m=fade*fade*(3-2*fade)
+   g.globalCompositeOperation='copy';g.globalAlpha=1-m;g.drawImage(earlier,0,0)
+   g.globalCompositeOperation='lighter';g.globalAlpha=m;g.drawImage(sheet,0,0)
+   g.globalAlpha=1
+  }
+ }
+ const picture=fade<1?blend:sheet
+ // The soft shadows need only every second frame of a moving view.
+ beat=quick&&!beat
+ if((painting||fading)&&(!quick||beat))castScene(picture)
+ let lit=false
+ for(const [key,to,ms] of [['x',aim.x,190],['y',aim.y,190],['power',1,340]]){
+  if(light[key]===to)continue
+  light[key]=near(light[key],to,.0015)?to:light[key]+(to-light[key])*glide(ms);lit=true
+ }
+ if(painting||fading||lit)lightScene(canvas,ratio,picture,light,light.power)
+ if(playing||turning||fading||lit||soft||shown!==goal||dirty)wake()
  else now=0
 }
+// The pointer carries the lamp. It goes back to its hook when the pointer leaves.
+canvas.addEventListener('pointermove',e=>{
+ if(reduce.matches)return
+ const box=canvas.getBoundingClientRect()
+ aim.x=clamp((e.clientX-box.left)/box.width,0,1);aim.y=clamp((e.clientY-box.top)/box.height,0,1);wake()
+},options)
+canvas.addEventListener('pointerleave',()=>{aim.x=rest.x;aim.y=rest.y;wake()},options)
+document.fonts?.ready.then(()=>{if(!disposed)invalidate()})
 // Mirror the drawing in text. Large point sets are searched on demand instead
 // of creating a keyboard stop or DOM element per lattice point.
 let cursor=0
@@ -1589,6 +1820,7 @@ function dispose(){
  hits=[]
  ctx=null
  canvas.width=canvas.height=0
+ for(const e of [sheet,earlier,blend,cast.warm,cast.cool,cast.glow,bench])if(e)e.width=e.height=0
  root.querySelector('.ao-workspace').hidden=true
  delete root.dataset.ready
 }

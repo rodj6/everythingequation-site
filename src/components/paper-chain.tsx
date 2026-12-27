@@ -6,6 +6,7 @@
  */
 import Link from "next/link";
 import type { LoadedPaper } from "@/lib/registry";
+import Face from "./face";
 
 const stageWord: Record<number, string> = {
   1: "Non-equivalence",
@@ -68,6 +69,7 @@ export default function PaperChain({ papers }: { papers: LoadedPaper[] }) {
               href={`/papers/${p.slug}`}
               className="card-surface card-surface-hover paper-stage group flex h-full flex-col p-5"
             >
+              <Face href={`/papers/${p.slug}`} size={520} />
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <span className="font-mono text-2xl font-bold text-glow/90">
                   {String(stageOf(p, i)).padStart(2, "0")}
@@ -104,6 +106,7 @@ export default function PaperChain({ papers }: { papers: LoadedPaper[] }) {
           href={`/papers/${witness.slug}`}
           className="card-surface card-surface-hover paper-witness group mt-4 flex flex-col border-l-4 border-l-[hsl(var(--green))] p-5 sm:p-6"
         >
+          <Face href={`/papers/${witness.slug}`} size={520} />
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <span className="font-mono text-2xl font-bold text-greenc">07</span>
             <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-greenc">

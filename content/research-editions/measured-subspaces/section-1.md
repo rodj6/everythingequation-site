@@ -169,12 +169,9 @@ Use z_{U},z_{U}′ in that order. Each satisfies the grid condition at radius on
 
 At threshold t the length is e=max(0,3−⌈t⌉). In the usual monomial order the second matrix reverses the coefficients up to sign, since its row forms are the second variable and the negative of the first. For e≥3 the coefficient with index 1 is free in both charts, so evaluation is onto. For e=2 the two coefficients range independently over U and U^{′}, and for e=1 the constant belongs to both. The length-zero image is zero. Hence
 
-```text
-^{⎧}⎪_{⎪⎪}⊤ t≤0,
-_{E(p)(t)=}^{⎨}U∨U^{′} 0<t≤1,
-⎪_{⎪⎪}U∧U^{′} 1<t≤2,
-^{⎩}⊥ t>2.
-```
+$$
+E(p)(t)=\begin{cases}\top&t\le0,\\U\vee U'&0<t\le1,\\U\wedge U'&1<t\le2,\\\bot&t>2.\end{cases}
+$$
 
 The same description holds over the residue field with the reduced inputs. To check the extended evaluation here, cap e at 5, which leaves this image unchanged. Multiplying each allowed form of the capped length by the product of squares of the two first forms gives an allowed multiple in the extended construction. Conversely any form contributing there has its product in the span of monomial multiples of the allowed forms. Evaluation at (1,1) takes the product of squares to 1, so its value lies in the original image. At length zero all the multiples vanish, again giving the zero image.
 

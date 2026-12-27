@@ -23,7 +23,7 @@ export function metadataFor(index?:number):Metadata {
   const g=index===undefined?null:guides[index]
   const title=g?g.name+" · "+collection:collection
   const description=g?g.question+" "+g.intro:
-    "Follow one integer through ten interactive instruments. Compare prime returns, integral images and arithmetic motion with Jeremy Rodgers’ six arithmetic papers."
+    "Follow one integer through ten instruments, six core papers and Jeremy Rodgers’ research on sign classes arising from the Arithmetic Observatory."
   const url=base+(g?"/"+g.slug:"")
   const image=g?"/observatory/plates/"+plates.find(p=>p.state.scene===index)!.file+".png":"/observatory/lattice.webp"
   return {
@@ -42,7 +42,9 @@ export function Identity({index}:{index?:number}) {
     {"@type":"BreadcrumbList",itemListElement:crumbs.map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))},
     g?{"@type":"LearningResource",name:g.name+" · "+collection,url:here,
        isPartOf:{"@id":url},description:g.intro,learningResourceType:"Interactive example",
-       citation:g.sources.map(s=>site.url+s.href)}:
+       citation:g.sources.map(s=>site.url+s.href),
+       ...(g.research&&{subjectOf:{"@type":"ScholarlyArticle",name:g.research.title,url:site.url+"/research/"+g.research.paper},
+         hasPart:g.research.exhibits.map(e=>({"@type":"LearningResource",name:e.label,url:site.url+e.href}))})}:
       {"@type":"CollectionPage","@id":url,url,name:collection,hasPart:guides.map(x=>({
         "@type":"LearningResource",name:x.name,url:url+"/"+x.slug,description:x.question
       }))},
@@ -53,11 +55,33 @@ export function Identity({index}:{index?:number}) {
       <a href="/arithmetic">Arithmetic</a><span>/</span>
       {g?<><a href={base}>Observatory</a><span>/</span><h1>{g.name}</h1></>:<span>Observatory</span>}
       <div className="ao-jumps">
-        {g?<><a href="#reading">How it works</a><a href="#sources">Sources</a></>:
-          <>{["Instruments","Tour","Plates","Books"].map(t=><a key={t} href={"#"+t.toLowerCase()}>{t}</a>)}</>}
+        {g?<><a href="#reading">How it works</a>{g.research&&<a href="#research">Research</a>}<a href="#sources">Sources</a></>:
+          <>{["Instruments","Research","Tour","Plates","Books"].map(t=><a key={t} href={"#"+t.toLowerCase()}>{t}</a>)}</>}
       </div>
     </nav>
   </>
+}
+
+export function ObservatoryResearch({slug}:{slug?:string}) {
+  const entries = guides.filter(g=>g.research && (!slug || slug===g.slug))
+  if (!entries.length) return null
+  return <section id="research" className="ao-section">
+    <div className="ao-kicker">Arithmetic Observatory Research</div>
+    {entries.map(g=>{
+      const publication = g.research!
+      return <div key={publication.paper}>
+        <h2><a href={publication.href}>{publication.title} ↗</a></h2>
+        {g.slug==="signs"&&<p className="ao-lead">The <a href={base+"/signs"}>Signs</a> instrument
+          and <a href="/observatory/Research_Findings.pdf#page=5">the original four-point test</a> led to a question.
+          What if we change the way we measure length, while keeping every overlap?
+          At 2310 the same eight classes give a Euclidean simplex for one choice and an impossible Euclidean fit for the other.</p>}
+        <div className="ao-launch">
+          <a href={"/research/"+publication.paper}>Read the paper →</a>
+          {publication.exhibits.map(e=><a key={e.href} href={e.href}>{e.label} ↗</a>)}
+        </div>
+      </div>
+    })}
+  </section>
 }
 
 export function Prints({items}:{items:typeof plates}) {

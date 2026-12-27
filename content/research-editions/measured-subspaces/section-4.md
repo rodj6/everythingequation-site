@@ -199,10 +199,9 @@ except opposite corners of the outer square, and put R_{2}=R_{E}(U). Both are no
 
 Let S be the product of the following equality tensors on these sites. In each coordinate direction take the 2m lines across [−1,1]^{2} at transverse coordinates −1+i/m for i∈[2m]. Place equality of alphabet Q^{r} between the ends of each line. On the two diagonals of the outer square also place equality of alphabet Q^{rq}. The value of S in a flat is exactly (8m+8√2q)rU. We prove
 
-```text
-_{S≼R⊗(2m+1)⊗R⊗β,} b_{∗}=8m(r−1)+10τmr+8√2qr,_{(4.5)}
-^{12} β=⌈b_{∗}+1⌉.
-```
+$$
+S\preccurlyeq R_1^{\otimes(2m+1)}\otimes R_2^{\otimes\beta},\quad\begin{aligned}b_*&=8m(r-1)+10\tau mr+8\sqrt{2}\,qr,\\\beta&=\lceil b_*+1\rceil.\end{aligned}\tag{4.5}
+$$
 
 Cost of one grid with fixed counts. Take integers h,k^{′}≥1, g=2mh. At each fine square take k^{′} copies of a crossing. Replace the tensor there by the sum of the words in L_{0},L_{1},L_{2} having prescribed counts n_{a0},n_{a1},n_{a2} of sum k^{′}. Contract on shared sides by summing the common Q^{k′} label, and group the boundary at the prescribed sites y_{au}. Multiply by the two outer diagonal equalities of alphabet Q^{hk′q}. Denote the resulting tensor by W . Let 0≤µ_{a}≤n_{a0} be integers, M_{0}=∑_{a}µ_{a}. We claim that for every value Ψ on Λ, at the identity assignment,
 
@@ -333,9 +332,9 @@ If 𝒫_{Φ}(X; id;s,H,c) holds and c≥10M, then
 
 Proof. Fix 0<η≤ (log2)/2. At arbitrarily large good lengths l for X use the comparison with rate η, exponent 7M+1≥1 and multiplier 1/2. For each of its J≤e^{ηl} contractions approximate the corresponding 2^{−hj}X^{⊗l} by D_{j} modulo integers using Definition 4.7. Tensor with b^{⊗l} and apply the sign matrices. Both operations preserve integral corrections. At each output the contraction sums over at most e^{2Ml} inputs and the additional entries have size at most e^{Ml}. The sum of the substituted rational arrays therefore approximates (e_{∗}P_{Q})^{⊗l}/2 modulo integers with error at most
 
-```text
-_{e}−(7M+1)l_{+e}(η+3M−c)l
-```
+$$
+e^{-(7M+1)l}+e^{(\eta+3M-c)l}
+$$
 
 and has entries bounded by e^{(η+3M+H)l}. Its value is at most
 
@@ -453,9 +452,9 @@ Proposition 4.11 (Uniform lower bound for rational approximants). Let Φ∈K, le
 
 Proof. Use Lemma 4.10 with κ/3 and put C=10B_{0}+1. Take ε=min(κ/3,1)>0. For the tensor X supplied there, Lemma 4.8 gives approximation with parameters
 
-```text
-^{(}ϱ(s+κN/3)+ε, ϱH+ε, ϱCN−ε^{)}
-```
+$$
+\left(\varrho(s+\kappa N/3)+\varepsilon,\quad\varrho H+\varepsilon,\quad\varrho CN-\varepsilon\right)
+$$
 
 by moving to the net, regrouping and passing to the fixed power. The last parameter is at least 10B_{0}N since N,ϱ≥1. With M=B_{0}N, Lemma 4.9 and the upper bound for Φ(b) give
 

@@ -305,12 +305,12 @@ Mk =
 k
 X
 l=0
- k
+(k
 l
-
- 3
+)
+(3
 l
-hlPl.
+)hlPl.
 (20)
 The coefficients outside Mk are nonnegative and sum to one. Thus positive control matrices certify
 positivity on the whole interval, not at sampled values.
@@ -398,14 +398,14 @@ j(T λ
 aj)2 = 1+r2/2,
 independently of a; recursion proves the chi-square identity. Therefore
 TV(Pλ,n, Un) ≤min
-
+{
 1,
 q
 (n −2)d(r)/2, 1
 2
 q
 (1 + r2/2)n−2 −1
-
+}
 .
 (23)
 The second bound is Pinsker and the third is Cauchy–Schwarz. Since d(r) = r2/4 + O(r3), fixed finite
@@ -453,17 +453,17 @@ Theorem 2.1 (Exact binomial reduction of the finite-record discrepancy). For N �
 and R = Pk
 t=1 1{Yt = Yt+2}. Then
 TV(Pλ,N, UN) = TV
- Bin(k, λ/3), Bin(k, 1/3)
-.
+(Bin(k, λ/3), Bin(k, 1/3)
+).
 The count R is a sufficient statistic for this binary experiment. Thus even retaining every symbol gives
 no stronger test for these two models than retaining that count. This is an assertion about the declared
 classical word record, not about their microscopic output environments.
 Proof. For each word with r repeats,
 Pλ,N(y)
 UN(y) = λr
-3 −λ
+(3 −λ
 2
-k−r
+)k−r
 .
 Conditional on every positive-probability preceding history, the next repeat indicator has probability
 λ/3. Iterating conditional probabilities proves that these k indicators are iid Bernoulli, despite the
@@ -483,18 +483,18 @@ both word laws agree.
 
 Two closed-form bounds are also available:
 TV(Pλ,N, UN) ≤min
-
-
-1, 1
+⎧
+⎨
+⎩1, 1
 2
-s
+s(
 1 + (1 −λ)2
 2
-k
+)k
 −1
-
-
-,
+⎫
+⎬
+⎭,
 TV(Pλ,N, UN) ≤
 v
 u
@@ -707,12 +707,12 @@ q
 1 −∥Pnb∥2) ≤2e/s.
 The bound ∥Qb∥≤Tr Qb = 3 and the triangle inequality after applying √Qb give
 ⟨z, Qbz⟩≤
-√e +
+(√e +
 √
 3
 q
 2e/s
-2
+)2
 =: l= e(1 +
 q
 6/s)2.
@@ -896,11 +896,11 @@ If a normalized observed triple distribution p′ lies at TV distance η from th
 its conditional transition in any middle-symbol fibre obeys
 max
 i,j
-
+|
 p′(i, y, j)
 P
 k p′(i, y, k) −Tij
- ≤
+| ≤
 2η
 m−2 −η.
 Both the single-entry and row-mass probability errors are at most η; the inequality follows by adding
@@ -1602,9 +1602,9 @@ orthogonal reducing eigenvectors. The remaining orthogonal space is one-dimensio
 Diagonalizing it gives the displayed form.
 Linear rank three makes the three diagonal response
 functionals independent. The Choi matrix then splits into three positive 2-by-2 blocks
- 1 λi
+( 1 λi
  ̄λi 1
-
+)
 under
 congruence. Two have rank one and the third has rank one or two, proving the last statement.
 □
@@ -1627,13 +1627,13 @@ h3(2 −h)
 2(h + 1)(3h + 2),
 a(h) = 1
 2
-
-1 +
+⎛
+⎝1 +
 s
 2 −h
 3h + 2
-
-,
+⎞
+⎠,
 t(h)2 =
 h(2 −h)
 2(h + 1)(3h + 2).
@@ -1679,15 +1679,15 @@ j
 ∥σj −ρR/3∥1 ≤
 X
 j
-
-2
+⎡
+⎣2
 3 Tr σj + 1
 3
 X
 k̸=j
 Tr σk
-
-= 4
+⎤
+⎦= 4
 3.
 The standard stabilization of channel trace-distance discrimination permits restriction to positive joint
 inputs. Hence half the diamond distance between MP and D is at most 2/3. A Fourier eigenstate gives
@@ -1783,3 +1783,77 @@ Physical Review A, 113:062461, 2026. doi: 10.1103/plt9-cm1x. URL https://arxiv.o
 [12] John Watrous. The Theory of Quantum Information. Cambridge University Press, 2018. doi:
 10.1017/9781316848142. URL https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf.
 25
+
+## Mathematical transcriptions by source page
+
+The original linear extraction above records PDF reading order. The following passages restore two-dimensional notation in TeX. A formula can span several source images.
+
+### Page 4
+
+$$P(ht)=\sum_{k=0}^3\binom3k t^k(1-t)^{3-k}M_k,\qquad M_k=\sum_{l=0}^k\frac{\binom kl}{\binom3l}h^l P_l.\tag{20}$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p004-00061.svg)
+
+### Page 5
+
+$$\operatorname{TV}(P_{\lambda,n},U_n)\le\min\left\{1,\sqrt{(n-2)d(r)/2},\tfrac12\sqrt{(1+r^2/2)^{n-2}-1}\right\}.\tag{23}$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p005-00091.svg)
+
+### Page 6
+
+$$\operatorname{TV}(P_{\lambda,N},U_N)=\operatorname{TV}(\operatorname{Bin}(k,\lambda/3),\operatorname{Bin}(k,1/3)).$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p006-00098.svg)
+
+$$\frac{P_{\lambda,N}(y)}{U_N(y)}=\lambda^r\left(\frac{3-\lambda}2\right)^{k-r}.$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p006-00101.svg)
+
+### Page 7
+
+$$\begin{aligned}\operatorname{TV}(P_{\lambda,N},U_N)&\le\min\left\{1,\frac12\sqrt{\left(1+\frac{(1-\lambda)^2}{2}\right)^k-1}\right\},\\\operatorname{TV}(P_{\lambda,N},U_N)&\le\sqrt{1-\left[\frac{\sqrt\lambda+2\sqrt{(3-\lambda)/2}}3\right]^{2k}}.\end{aligned}$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p007-00120.svg)
+
+The first follows from $\operatorname{TV}\le\tfrac12\sqrt{\chi^2}$ and the binomial likelihood second moment; the second follows by Cauchy–Schwarz from the product Bhattacharyya affinity. In particular, the one-state comparator meets TV tolerance $\epsilon$ whenever
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p007-00121.svg)
+
+### Page 10
+
+$$\langle z,Q_b z\rangle\le\left(\sqrt e+\sqrt3\sqrt{2e/s}\right)^2=:\ell=e(1+\sqrt{6/s})^2.$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p010-00181.svg)
+
+### Page 12
+
+$$\max_{i,j}\left|\frac{p'(i,y,j)}{\sum_k p'(i,y,k)}-T_{ij}\right|\le\frac{2\eta}{m^{-2}-\eta}.$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p012-00230.svg)
+
+### Page 23
+
+orthogonal reducing eigenvectors. The remaining orthogonal space is one-dimensional, so $K$ is normal. Diagonalizing it gives the displayed form. Linear rank three makes the three diagonal response functionals independent. The Choi matrix then splits into three positive 2-by-2 blocks $\begin{pmatrix}1&\lambda_i\\\bar\lambda_i&1\end{pmatrix}$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p023-00488.svg)
+
+under congruence. Two have rank one and the third has rank one or two, proving the last statement. $\square$ For a non-trace-preserving branch with faithful input effect on its two-dimensional input support, an invertible input whitening makes it trace preserving without changing ranks or distinct pure rays. In a putative equality profile $(a,b)=(1,2)$, two other output planes project to distinct rays in this branch’s input plane, and equality requires their posterior outputs to have rank two. Thus the lemma applies to that branch. It is only a necessary normal form: its output-congruence diagonal structure is not literal commutativity of the physical output states, and no global full-law realization follows from it alone.
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p023-00489.svg)
+
+$$r(h)^2=\frac{h^3(2-h)}{2(h+1)(3h+2)},\quad a(h)=\frac12\left(1+\sqrt{\frac{2-h}{3h+2}}\right),\quad t(h)^2=\frac{h(2-h)}{2(h+1)(3h+2)}.$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p023-00491.svg)
+
+### Page 24
+
+$$\sum_j\|\sigma_j-\rho_R/3\|_1\le\sum_j\left[\frac23\operatorname{Tr}\sigma_j+\frac13\sum_{k\ne j}\operatorname{Tr}\sigma_k\right]=\frac43.$$
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p024-00509.svg)
+
+### Page 25
+
+$\sqrt{71-17\sqrt{17}}/4$. For complete channels retaining final memory, the current universal bounds are $48{,}145{,}437\,3^{n-4}$; the explicit mixed source at $.99$ attains $50{,}152{,}456\,3^{n-4}$. Earlier specified-channel costs remain valid for those channels, but are not universal process minima. The current one-step qutrit optimum is nine on the certified high-noise interval. These overlays identify the current process-wide status; historical tables continue to describe their explicitly specified channels rather than different updated channels.
+
+[Vector source](/publications/source-readout/constructive/quantum-source-technical-companion/math/p025-00517.svg)

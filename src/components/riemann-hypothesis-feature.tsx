@@ -3,7 +3,7 @@ import { rhPublication } from "@/lib/riemann-hypothesis";
 
 export default function RiemannHypothesisFeature() {
   return (
-    <section
+    <section data-plate="zeta"
       aria-labelledby="riemann-hypothesis-feature"
       className="card-surface relative overflow-hidden border border-[hsl(var(--accent)/0.35)] px-6 py-8 sm:px-10 sm:py-10"
     >

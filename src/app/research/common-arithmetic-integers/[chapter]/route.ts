@@ -1,15 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import zlib from "node:zlib";
-import { Readable } from "node:stream";
-import { createHash } from "node:crypto";
 import { site } from "@/config/site";
-import { footerLinks, groupedNavigation } from "@/config/navigation";
 import { instrumentsForPaper } from "@/lib/observatory";
 import { jsonLdText } from "@/lib/json-ld";
 import { arithmeticPreview, arithmeticProgramme, describePaperVCoverage } from "@/lib/arithmetic-publications";
 import catalog from "@content/research-editions/catalog.json";
-import { browserHeaders, contentSecurityPolicy } from "../../../../../scripts/security-policy.mjs";
+import {
+  buildSecurityHeaders,
+  escHtml,
+  readFragment,
+  renderDocument,
+  streamFragment,
+  type StreamedChapter,
+  type StreamedEdition,
+} from "@/lib/streamed-edition";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -20,52 +24,7 @@ const EDITION_DIR = path.join(process.cwd(), "content", "research-editions", SLU
 const CHAPTERS_JSON_PATH = path.join(EDITION_DIR, "chapters.json");
 const SAFE_SLUG_RE = /^[a-z0-9-]+$/;
 
-interface PaperVChapter {
-  slug: string;
-  number: string;
-  title: string;
-  partGroup?: string;
-  firstPage: number;
-  lastPage: number;
-  pageStart?: number;
-  pageEnd?: number;
-  sourceFile?: string;
-  compiled?: boolean;
-  htmlGzBytes?: number;
-  txtGzBytes?: number;
-}
-
-interface CatalogEntry {
-  id: string;
-  title: string;
-  author: string;
-  domain: string;
-  doi: string | null;
-  conceptDoi?: string | null;
-  recordUrl: string;
-  date: string;
-  version?: string | null;
-  pages: number;
-  pdf: string;
-  tex: string | null;
-  reproducibilityZip?: string | null;
-  headline: string;
-  summary: string;
-  keywords?: string[];
-  credit?: string;
-}
-
-const navGroups = groupedNavigation();
-
-function escHtml(value: string): string {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-function unavailable(edition: CatalogEntry, page = 1): Response {
+function unavailable(edition: StreamedEdition, page = 1): Response {
   const html =
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>Chapter unavailable</title><main><h1>Chapter temporarily unavailable</h1>' +
@@ -74,8 +33,8 @@ function unavailable(edition: CatalogEntry, page = 1): Response {
   return new Response(html, { status: 500, headers: buildSecurityHeaders("", "no-store") });
 }
 
-function getEditionMeta(): CatalogEntry {
-  const found = (catalog as CatalogEntry[]).find((p) => p.id === SLUG);
+function getEditionMeta(): StreamedEdition {
+  const found = (catalog as StreamedEdition[]).find((p) => p.id === SLUG);
   if (!found) {
     return {
       id: SLUG,
@@ -101,99 +60,8 @@ function getEditionMeta(): CatalogEntry {
   return found;
 }
 
-function buildSecurityHeaders(ldJson: string, cacheControl: string): Headers {
-  const ldHash = `'sha256-${createHash("sha256").update(ldJson, "utf8").digest("base64")}'`;
-  const csp = contentSecurityPolicy([ldHash]);
-  const headers = new Headers();
-  for (const h of browserHeaders()) {
-    headers.set(h.key, h.key.toLowerCase() === "content-security-policy" ? csp : h.value);
-  }
-  headers.set("Content-Type", "text/html; charset=utf-8");
-  headers.set("Cache-Control", cacheControl);
-  return headers;
-}
-
-function renderSiteHeader(): string {
-  const brandGlyph =
-    '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">' +
-    '<rect x="9.5" y="9.5" width="14" height="14" rx="3" stroke="hsl(var(--brass))" stroke-width="1.25" opacity="0.5"/>' +
-    '<rect x="6" y="6" width="14" height="14" rx="3" stroke="hsl(var(--brass))" stroke-width="1.25" opacity="0.85"/>' +
-    '<rect x="2.5" y="2.5" width="14" height="14" rx="3" fill="hsl(var(--surface-raised))" stroke="hsl(var(--foreground))" stroke-width="1.25"/>' +
-    "</svg>";
-
-  const desktopNavItems = navGroups
-    .map((group, gi) => {
-      const divider = gi > 0 ? '<li aria-hidden="true" class="site-nav-rule"></li>' : "";
-      const links = group.items
-        .map((item) => {
-          const current = item.href === "/arithmetic" ? ' aria-current="page"' : "";
-          return `<li><a href="${escHtml(item.href)}"${current}>${escHtml(item.label)}</a></li>`;
-        })
-        .join("");
-      return divider + links;
-    })
-    .join("");
-
-  const drawerSections = navGroups
-    .map(
-      (group) =>
-        `<section aria-labelledby="rv-menu-${escHtml(group.id)}">` +
-        `<h2 id="rv-menu-${escHtml(group.id)}" class="section-label">${escHtml(group.label)}</h2>` +
-        `<ul>${group.items
-          .map(
-            (item) =>
-              `<li><a href="${escHtml(item.href)}"${item.href === "/arithmetic" ? ' aria-current="page"' : ""}>` +
-              `<strong>${escHtml(item.label)}</strong>` +
-              (item.description ? `<span>${escHtml(item.description)}</span>` : "") +
-              `</a></li>`
-          )
-          .join("")}</ul></section>`
-    )
-    .join("");
-
-  return (
-    `<header class="site-header">` +
-    `<div class="site-header-bar">` +
-    `<a href="/" aria-label="${escHtml(site.name)} homepage" class="site-brand">${brandGlyph}<span>${escHtml(site.name)}</span></a>` +
-    `<nav aria-label="Primary" class="site-nav"><ul>${desktopNavItems}</ul></nav>` +
-    `</div>` +
-    `<details class="rv-menu-details">` +
-    `<summary class="site-menu-toggle rv-menu-summary" aria-label="Toggle site menu">` +
-    `<span class="rv-menu-open"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></span>` +
-    `<span class="rv-menu-close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Close</span></span>` +
-    `</summary>` +
-    `<nav aria-label="Primary menu" class="site-menu"><div class="site-menu-inner">${drawerSections}</div></nav>` +
-    `</details>` +
-    `</header>`
-  );
-}
-
-function renderSiteFooter(): string {
-  const navCols = navGroups
-    .map(
-      (group) =>
-        `<div><p class="section-label">${escHtml(group.label)}</p><ul>` +
-        group.items.map((item) => `<li><a href="${escHtml(item.href)}">${escHtml(item.label)}</a></li>`).join("") +
-        `</ul></div>`
-    )
-    .join("");
-
-  const machineCol = footerLinks
-    .map((item) => `<li><a href="${escHtml(item.href)}">${escHtml(item.label)}</a></li>`)
-    .join("");
-
-  return (
-    `<footer class="site-footer"><div class="site-footer-inner">` +
-    `<div class="site-footer-lead"><p class="site-footer-name">${escHtml(site.name)}</p><p class="site-footer-tagline">${escHtml(site.tagline)}</p></div>` +
-    `<nav aria-label="Footer" class="site-footer-nav">${navCols}</nav>` +
-    `<nav aria-label="Machine-readable endpoints" class="site-footer-machine"><p class="section-label">Machine-readable</p><ul>${machineCol}</ul></nav>` +
-    `<p class="site-footer-colophon">&copy; 2026 ${escHtml(site.author.name)}. ${escHtml(site.name)} publishes a seven-paper mathematical foundation, an RS2 physical witness, complete TOE, quantum measurement and SPC-2 consciousness web editions, and research results with explicit domains.</p>` +
-    `</div></footer>`
-  );
-}
-
-function groupChaptersByPart(chapters: PaperVChapter[]): Array<{ name: string; items: PaperVChapter[] }> {
-  const map = new Map<string, PaperVChapter[]>();
+function groupChaptersByPart(chapters: StreamedChapter[]): Array<{ name: string; items: StreamedChapter[] }> {
+  const map = new Map<string, StreamedChapter[]>();
   for (const ch of chapters) {
     const group = ch.partGroup || "Chapters";
     if (!map.has(group)) map.set(group, []);
@@ -202,7 +70,7 @@ function groupChaptersByPart(chapters: PaperVChapter[]): Array<{ name: string; i
   return [...map.entries()].map(([name, items]) => ({ name, items }));
 }
 
-function renderGroupedToc(chapters: PaperVChapter[], activeSlug: string): string {
+function renderGroupedToc(chapters: StreamedChapter[], activeSlug: string): string {
   const groups = groupChaptersByPart(chapters);
   const compiledTotal = chapters.filter((c) => c.compiled === true).length;
   const hasPartial = compiledTotal < chapters.length;
@@ -249,61 +117,7 @@ function renderGroupedToc(chapters: PaperVChapter[], activeSlug: string): string
   );
 }
 
-function renderDocument(opts: {
-  pageTitle: string;
-  description: string;
-  canonicalPath: string;
-  edition: CatalogEntry;
-  ldJson: string;
-  articleHtml: string;
-}): string {
-  const { pageTitle, description, canonicalPath, edition, ldJson, articleHtml } = opts;
-  const fullTitle = `${pageTitle} · ${site.name}`;
-  const canonicalUrl = `${site.url}${canonicalPath}`;
-  const pdfFullUrl = `${site.url}${edition.pdf}`;
-
-  return [
-    "<!DOCTYPE html>",
-    '<html lang="en">',
-    "<head>",
-    '<meta charset="utf-8">',
-    '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<title>${escHtml(fullTitle)}</title>`,
-    `<meta name="description" content="${escHtml(description)}">`,
-    `<link rel="canonical" href="${escHtml(canonicalUrl)}">`,
-    `<meta property="og:type" content="article">`,
-    `<meta property="og:title" content="${escHtml(pageTitle)}">`,
-    `<meta property="og:description" content="${escHtml(description)}">`,
-    `<meta property="og:url" content="${escHtml(canonicalUrl)}">`,
-    `<meta property="og:image" content="${escHtml(arithmeticPreview.url)}">`,
-    `<meta property="og:image:width" content="${arithmeticPreview.width}">`,
-    `<meta property="og:image:height" content="${arithmeticPreview.height}">`,
-    `<meta name="keywords" content="${escHtml((edition.keywords ?? []).join(", "))}">`,
-    `<meta name="citation_title" content="${escHtml(edition.title)}">`,
-    `<meta name="citation_author" content="${escHtml(edition.author)}">`,
-    edition.doi ? `<meta name="citation_doi" content="${escHtml(edition.doi)}">` : "",
-    `<meta name="citation_pdf_url" content="${escHtml(pdfFullUrl)}">`,
-    `<meta name="citation_publication_date" content="${escHtml(edition.date)}">`,
-    '<link rel="preload" href="/fonts/v1/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">',
-    '<link rel="preload" href="/fonts/v1/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">',
-    '<link rel="stylesheet" href="/styles/katex.min.css">',
-    '<link rel="stylesheet" href="/styles/research-v.css">',
-    `<script type="application/ld+json">${ldJson}</script>`,
-    "</head>",
-    "<body>",
-    '<a href="#main" class="skip-link">Skip to content</a>',
-    '<div class="site-atmosphere" aria-hidden="true"></div>',
-    renderSiteHeader(),
-    `<main id="main" class="rv-main">${articleHtml}</main>`,
-    renderSiteFooter(),
-    "</body>",
-    "</html>",
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
-function renderEditionFooter(edition: CatalogEntry, pageStart?: number, chapter?: string): string {
+function renderEditionFooter(edition: StreamedEdition, pageStart?: number, chapter?: string): string {
   const pdfHref = pageStart ? `${edition.pdf}#page=${pageStart}` : edition.pdf;
   const pdfLabel = pageStart ? `Original PDF · p. ${pageStart}` : "Download PDF";
   return (
@@ -338,7 +152,7 @@ export async function GET(
 ): Promise<Response> {
   const { chapter: rawSlug } = await context.params;
   const edition = getEditionMeta();
-  let chapters: PaperVChapter[];
+  let chapters: StreamedChapter[];
   try {
     chapters = JSON.parse(await fs.promises.readFile(CHAPTERS_JSON_PATH, "utf8"));
     if (!Array.isArray(chapters)) return unavailable(edition);
@@ -367,6 +181,8 @@ export async function GET(
       description: edition.summary,
       canonicalPath: BASE_ROUTE,
       edition,
+      preview: arithmeticPreview,
+      section: "/arithmetic",
       ldJson,
       articleHtml,
     });
@@ -450,6 +266,8 @@ export async function GET(
       description: `${ch.title} (pp. ${pageStart}–${pageEnd}) in ${edition.title}.`,
       canonicalPath,
       edition,
+      preview: arithmeticPreview,
+      section: "/arithmetic",
       ldJson,
       articleHtml,
     });
@@ -459,16 +277,10 @@ export async function GET(
     });
   }
 
-  const gzPath = path.join(EDITION_DIR, `${ch.slug}.html.gz`);
   // Read only the compact, build-verified asset before committing a cacheable
   // response. A missing or truncated chapter must still lead to the right PDF.
-  let compressed: Buffer;
-  try {
-    compressed = await fs.promises.readFile(gzPath);
-    if (compressed.length !== ch.htmlGzBytes) return unavailable(edition, pageStart);
-  } catch {
-    return unavailable(edition, pageStart);
-  }
+  const compressed = await readFragment(path.join(EDITION_DIR, `${ch.slug}.html.gz`), ch);
+  if (!compressed) return unavailable(edition, pageStart);
   // No expanded chapter buffering. Some fragments exceed 5 MB.
   const fragmentHtml = "\0chapter\0";
 
@@ -495,24 +307,14 @@ export async function GET(
     description: `${ch.title} (pp. ${pageStart}–${pageEnd}) in ${edition.title}.`,
     canonicalPath,
     edition,
+    preview: arithmeticPreview,
+    section: "/arithmetic",
     ldJson,
     articleHtml,
   });
 
   const [prefix, suffix] = html.split(fragmentHtml);
-  async function* streamChapter() {
-    yield Buffer.from(prefix);
-    const unzip = zlib.createGunzip();
-    try {
-      unzip.end(compressed);
-      yield* unzip;
-    } finally {
-      unzip.destroy();
-    }
-    yield Buffer.from(suffix);
-  }
-  const body = Readable.toWeb(Readable.from(streamChapter(), { objectMode: false }));
-  return new Response(body as ReadableStream<Uint8Array>, {
+  return new Response(streamFragment(prefix, compressed, suffix), {
     status: 200,
     headers: buildSecurityHeaders(ldJson, "public, max-age=0, s-maxage=86400, stale-while-revalidate=3600"),
   });

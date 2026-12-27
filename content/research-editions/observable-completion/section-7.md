@@ -32,9 +32,9 @@ E_{w}= M_{b}^{∗}_{1}· · · M_{b}^{∗}_{L}M_{bL}· · · M_{b1}.
 
 Theorem 7.1 (Concrete 9-Outcome Two-Qubit Instrument Eliminating All Pseudo-States). Fix any real angle θ∈ℝ with θ/π∈/ℚ. Define the 9-outcome quantum instrument ℐ_{θ}= {Φ_{b}}_{b∈ℬ} on M_{4}(ℂ) over ℬ= {e, A_{Y} , A_{Z}, B_{Y} , B_{Z}, m_{00}, m_{01}, m_{10}, m_{11}} with single Kraus operators Φ_{b}(ρ) =
 
-```text
-M_{b}ρM_{b}^{∗}:
-```
+$$
+M_b\rho M_b^*:
+$$
 
 • Five weighted unitary control branches (M_{b}:= (1)/(3)V_{b}):
 
@@ -54,9 +54,9 @@ Then:
 
 (a) Valid CP∑trace-preserving instrument: Each Φ_{b} is completely positive and ∑_{b∈ℬ}M_{b}^{∗}M_{b}=
 
-```text
-(5)/(9)I_{4} +(4)/(9)_{a,b}|ab⟩⟨ab| = I_{4}.
-```
+$$
+\tfrac59I_4+\tfrac49\sum_{a,b}|ab\rangle\langle ab|=I_4.
+$$
 
 (b) Legal finite-word realization of Schmidt–Euler projectors: For every 6-tuple of nonnegative
 
@@ -74,9 +74,9 @@ E_{w}= (4)/(9)· 9^{−(L−1)} |ψ_{w}⟩⟨ψ_{w}|, (E_{w})/(tr E_{w}) = |ψ_{
 
 where
 
-```text
-_{|ψw⟩=}(_{e}ik_{1}θZ_{e}−ik_{2}θY_{e}ik_{3}θZ_{⊗e}iℓ_{1}θZ_{e}−iℓ_{2}θY )_{e}−inθX⊗X_{|00⟩.(7.4)}
-```
+$$
+|\psi_w\rangle=\left(e^{ik_1\theta Z}e^{-ik_2\theta Y}e^{ik_3\theta Z}\otimes e^{i\ell_1\theta Z}e^{-i\ell_2\theta Y}\right)e^{-in\theta X\otimes X}|00\rangle.\tag{7.4}
+$$
 
 (c) All-word elimination of every two-qubit pseudo-state: 𝒫_{1}(ℂ^{4}) ⊆\overline{ℰ}, and consequently ℐ_{θ}
 
@@ -90,9 +90,9 @@ is tomographically complete (N = {0}) and eliminates every non-PSD trace-one can
 
 Proof. (a) Each V_{b} is unitary and {|ab⟩⟨ab|} is a complete orthogonal set of projections, so
 
-```text
-∑_{b∈ℬ}Φ^{†}_{b}(I_{4}) = 5 ·(1)/(9)I_{4} +(4)/(9)∑_{a,b}|ab⟩⟨ab| = I_{4}.
-```
+$$
+\sum_{b\in\mathcal B}\Phi_b^\dagger(I_4)=5\cdot\tfrac19 I_4+\tfrac49\sum_{a,b}|ab\rangle\langle ab|=I_4.
+$$
 
 (b) Applying (7.1) to w=A^{k}_{Z}^{1}A^{k}_{Y}^{2}A^{k}_{Z}^{3}B_{Z}^{ℓ1}B_{Y}^{ℓ2}e^{n}m_{00} from right to left gives first Φ^{†}_{m00}(I_{4})= (4)/(9)|00⟩⟨00|. Next, the five adjoint unitary Kraus operators are
 
@@ -121,9 +121,9 @@ e^{iγ}|ψ⟩ = (e^{iϕ1Z}e^{−iϕ2Y}e^{iϕ3Z}⊗e^{iβ1Z}e^{−iβ2Y} )e^{−i
 
 Since θ/π∈/ ℚ, Kronecker’s theorem implies that {mθmod 2π:m∈ℤ_{≥0}} is dense in ℝ/2πℤ (indeed {mθmod π : m ∈ ℤ_{≥0}} is already dense in ℝ/πℤ, and shifting any angle by π only flips the global sign ±1 because e^{iπG}= −I whenever G^{2}= I). Choosing sequences of nonnegative integers (k_{1}, k_{2}, k_{3}, ℓ_{1}, ℓ_{2}, n) approximating (ϕ_{1}, ϕ_{2}, ϕ_{3}, β_{1}, β_{2}, α) arbitrarily closely modulo π yields |ψ_{w}⟩⟨ψ_{w}|→|ψ⟩⟨ψ|. Hence 𝒫_{1}(ℂ^{4})⊆\overline{ℰ}, and Theorem 6.7(a) gives K̃_{q}^{rec}=𝒟(ℂ^{4}) and
 
-```text
-N = {0}.
-```
+$$
+N=\{0\}.
+$$
 
 (d) For θ=arccos(3/5), suppose for contradiction that θ/π∈ℚ. Then ζ=e^{iθ} is a root of unity, hence an algebraic integer, so 2 cos θ= ζ +ζ^{−1} is an algebraic integer lying in ℚ. Because ℤ is integrally closed in ℚ, this would force 2 cos θ = (6)/(5) ∈ ℤ, a contradiction. The identities in (a)–(d) are verified symbolically in exact sympy arithmetic in verify_05 [5.3].
 
@@ -160,9 +160,9 @@ Proof. (a) For w= u_{1} · · · u_{r}∈𝒰^{∗}, Φ^{†}_{w}(I_{d}) = (∏_
 
 Φ_{m}^{†} (E_{w}′) = q_{m}|e_{m}⟩⟨e_{m}|E_{w}′|e_{m}⟩⟨e_{m}| = q_{m}⟨e_{m}|E_{w}′|e_{m}⟩|e_{m}⟩⟨e_{m}|, and applying Φ^{†}_{u} conjugates by
 
-```text
-V_{u}^{∗}.
-```
+$$
+V_u^*.
+$$
 
 <!-- Source PDF page 43 -->
 
@@ -284,9 +284,9 @@ I_{d} =E_{ε} ∈C_{eﬀ}^{(L)} and η cannot be PSD (as tr(ηP)<0), we either h
 
 σ :=η/ tr η ∈K̃_{q}^{(L)}\ 𝒟(ℂ^{d}), or tr η =0, in which case σ_{t} := (1)/(d)I_{d}+ tη ∈K̃_{q}^{(L)}\ 𝒟(ℂ^{d}) for all
 
-```text
-t > 1/(d | tr(ηP)|).
-```
+$$
+t>1/(d\,|\operatorname{tr}(\eta P)|).
+$$
 
 To make the detection length quantitative, we first prove two sharp elementary lemmas: a quadratic eigenvector-sensitivity bound (avoiding naive linear dependence on vector error) and a self-contained golden-ratio circle-covering lemma.
 
@@ -306,9 +306,9 @@ Proof. Because tr σ = 1, λ_{max}(σ) ≥ (1)/(d) > 0, so ∆_{σ} > ε > 0. Wr
 
 Now δ_{v}^{2}=2(1 −cos ϑ)=4 sin^{2}(ϑ/2), whence sin^{2} ϑ=4 sin^{2}(ϑ/2) cos^{2}(ϑ/2)=δ_{v}^{2}(1 −δ_{v}^{2}/4). If δ_{v}= 0, then ⟨ϕ|σ|ϕ⟩= λ_{min}(σ) ≤−ε < 0. If 0 < δ_{v}≤√ε/∆_{σ}, then sin^{2}ϑ < δ_{v}^{2}≤ε/∆_{σ}, giving
 
-```text
-⟨ϕ|σ|ϕ⟩< −ε + ∆_{σ}(ε/∆_{σ}) = 0.
-```
+$$
+\langle\phi|\sigma|\phi\rangle<-\varepsilon+\Delta_\sigma(\varepsilon/\Delta_\sigma)=0.
+$$
 
 Lemma 7.7 (Golden-Ratio Fibonacci Circle Covering). Let φ := (1+√5)/(2), τ := φ^{−1}= (√5−1)/(2), and let F_{1}= F_{2}= 1, F_{k+1}= F_{k} + F_{k−1} be the Fibonacci numbers.
 
@@ -407,9 +407,9 @@ and set δ_{ε}:= (ε)/(∆σψ) = ((d−1)ε)/(1+dε). Assume δ_{ε}≤ (1)/(2
 
 𝒟(ℂ^{d}) (pure or mixed) with leading eigenvector u_{1}, the detected projective region C( Ê) := {[ψ]∈ℂP^{d−1} :tr(σ_{ψ}(ε) Ê)<0} is contained inside the Fubini–Study ball B_{FS}(u_{1}, δ_{ε}):=
 
-```text
-{[ψ] ∈ℂP^{d−1}: 1 −|⟨ψ|u_{1}⟩|^{2}< δ_{ε}}.
-```
+$$
+\{[\psi]\in\mathbb CP^{d-1}:1-|\langle\psi|u_1\rangle|^2<\delta_\varepsilon\}.
+$$
 
 (b) Exact Haar volume and finite-horizon escape fraction: The unitarily invariant normalized
 
@@ -431,9 +431,9 @@ L > (d −1)/(log B)log((1 + dε)/((d −1)ε)) − (log(B/(B −1)))/(log B). (
 
 Proof. (a) Direct trace evaluation gives
 
-```text
-tr(σ_{ψ}(ε) Ê)= (1 + ε)/(d −1)(1 −⟨ψ|Ê|ψ⟩)−ε⟨ψ|Ê|ψ⟩= (1 + dε)/(d −1)(1 −δ_{ε} −⟨ψ|Ê|ψ⟩),
-```
+$$
+\operatorname{tr}(\sigma_\psi(\varepsilon)\widehat E)=\frac{1+\varepsilon}{d-1}(1-\langle\psi|\widehat E|\psi\rangle)-\varepsilon\langle\psi|\widehat E|\psi\rangle=\frac{1+d\varepsilon}{d-1}(1-\delta_\varepsilon-\langle\psi|\widehat E|\psi\rangle),
+$$
 
 so [ψ]∈C( Ê) ⇐⇒⟨ψ|Ê|ψ⟩>1 −δ_{ε}. Write the spectral decomposition Ê=∑^{d}_{j=1}λ_{j}|u_{j}⟩⟨u_{j}| with λ_{1} ≥ λ_{2} ≥· · · ≥ λ_{d} ≥ 0, ∑_{j}λ_{j} = 1, and set p_{j} := |⟨ψ|u_{j}⟩|^{2}. If λ_{1} ≤ 1−δ_{ε}, then
 

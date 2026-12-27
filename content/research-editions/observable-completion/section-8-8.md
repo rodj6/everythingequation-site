@@ -53,22 +53,19 @@ D((1 −p)R_{u⃗b}) = (1 −p)^{2}D(⃗b) + p(2 −p). (8.120)
 
 • Coherent Lüders readout m_{j} (j ∈{0, 1}, c_{j} := (−1)^{j}c, probability q(1+c_{j}bz)/(2), total q): b^{′}= Ψ_{j}(⃗b), where
 
-```text
-√ √ ) ( )
-Ψ_{j}(⃗b) := (1 −c^{2}b_{x})/(1 + c_{j}b_{z}), (1 −c^{2}b_{y})/(1 + c_{j}b_{z}), (b_{z} + c_{j})/(1 + c_{j}b_{z}) , D Ψ_{j}(⃗b) = (1 −c^{2})/((1 + c_{j}b_{z})^{2})D(⃗b).
-(8.121)
-```
+$$
+\Psi_j(\vec b):=\left(\frac{\sqrt{1-c^2}\,b_x}{1+c_j b_z},\ \frac{\sqrt{1-c^2}\,b_y}{1+c_j b_z},\ \frac{b_z+c_j}{1+c_j b_z}\right),\qquad D(\Psi_j(\vec b))=\frac{1-c^2}{(1+c_j b_z)^2}D(\vec b).\tag{8.121}
+$$
 
 (b) Self-adjoint impurity operator and universal harmonic Lyapunov contraction: On L^{2}(S^{2}, dµ),
 
 define the positive linear operators
 
-```text
-(ℳ_{imp}f)(⃗v) := (1 −c^{2})/(2(1 −cv_{z}))f(ϕ_{0}(⃗v))+(1 −c^{2})/(2(1 + cv_{z}))f(ϕ_{1}(⃗v)), 𝒬_{imp} := (1−q)T+qℳ_{imp},
-_{2} √_{2} (8.122)
-```
+$$
+(\mathcal M_{\mathrm{imp}}f)(\vec v):=\frac{1-c^2}{2(1-cv_z)}f(\phi_0(\vec v))+\frac{1-c^2}{2(1+cv_z)}f(\phi_1(\vec v)),\qquad \mathcal Q_{\mathrm{imp}}:=(1-q)T+q\mathcal M_{\mathrm{imp}},\tag{8.122}
+$$
 
-where ϕ_{0}(⃗v) = ((√1−c vx)/(1−cvz),(1−c vy)/(1−cvz),(vz−c)/(1−cvz)) = ψ_{1}(⃗v) and ϕ_{1}(⃗v) = ψ_{0}(⃗v). Then ℳ_{imp} and
+where $\phi_0(\vec v)=\left(\frac{\sqrt{1-c^2}v_x}{1-cv_z},\frac{\sqrt{1-c^2}v_y}{1-cv_z},\frac{v_z-c}{1-cv_z}\right)=\psi_1(\vec v)$ and ϕ_{1}(⃗v) = ψ_{0}(⃗v). Then ℳ_{imp} and
 
 𝒬_{imp} are self-adjoint on L^{2}(S^{2}) with (ℳ_{imp}1)(⃗v)= (1−c^{2})/(1−c^{2}v_{z}^{2}) ≤1. Moreover, letting h_{0} :=
 
@@ -115,11 +112,7 @@ for every Ê ∈𝒟(ℂ^{2}), induction on T ≥ 0 (prepending b ∈ℬ to w �
 
 {BB_{t}}_{t≥0} starting at⃗B_{0}=⃗0 (Ê_{∅}= (1)/(2)I_{2}). Under control u, Φ^{(}_{u}^{p)†}( Ê) = p_{0} ·(1)/(2)(I_{2} + (1 −p)(R_{u⃗b}) ·⃗σ) has trace p_{0} and Bloch vector (1 −p)R_{u⃗b}, giving (8.120). Under readout m_{0} (F_{0}=diag(α, β) with α = (1+c)/(2), β = (1−c)/(2), 4αβ = 1−c^{2}, so 2√αβ = √1 −c^{2}), direct 2×2 multiplication gives tr(F_{0}Ê) = (1+cbz)/(2) and normalized Bloch vector Ψ_{0}(⃗b) in (8.121), while 1 −‖Ψ_{0}(⃗b)‖^{2} =
 
-```text
-(1+cbz)^{22222}
-```
-
-^{−(1−}_{(1+}^{c)(}_{cb}^{b}_{z}^{x}_{)}^{+}_{2}^{by)−(bz+c)} = ((1−c^{2})(1−‖⃗b‖^{2}))/((1+cbz)^{2}) (using (1 + cb_{z})^{2}−(b_{z} + c)^{2}= (1 −c^{2})(1 −b^{2}_{z})); m_{1} follows by c →→−c (verify_11 [11.1]).
+$\frac{(1+cb_z)^2-(1-c^2)(b_x^2+b_y^2)-(b_z+c)^2}{(1+cb_z)^2}=\frac{(1-c^2)(1-\lVert\vec b\rVert^2)}{(1+cb_z)^2}$ (using (1 + cb_{z})^{2}−(b_{z} + c)^{2}= (1 −c^{2})(1 −b^{2}_{z})); m_{1} follows by c →→−c (verify_11 [11.1]).
 
 (b) For f, g ∈ L^{2}(S^{2}), changing variables u = ϕ_{0}(v) (v = ψ_{0}(u), dµ(u) = J_{0}(v) dµ(v) = (1−c^{2})/((1−cvz)^{2}) dµ(v), and 1 + cu_{z}= (1−c^{2})/(1−cvz)) gives
 
@@ -200,11 +193,9 @@ w∈ℬ^{T+} w∈ℬ^{T+}
 
 every u ∈𝒰, every j ∈{0, 1} (c_{j} := (−1)^{j}c), every p ∈ [0, 1), every⃗v ∈ S^{2}, and every
 
-```text
-τ ∈(0, 1),
-Φ^{(}_{u}^{p)}(H(⃗v, τ)) = p_{0}(1 −p) H(R_{u}^{fwd}v, τ_{c}),
-Φ^{(}_{m}^{η,}_{j}^{0)}(H(⃗v, τ)) = q(R_{j}(⃗v, τ))/(2)H(v_{j}^{′}(⃗v, τ), τ^{ ′}_{j}(⃗v, τ)), (8.127)
-```
+$$
+\begin{gathered}\tau\in(0,1),\\ \Phi_u^{(p)}\big(H(\vec v,\tau)\big)=p_0(1-p)\,H\left(R_u^{\mathrm{fwd}}\vec v,\ \tau_c\right),\\ \Phi_{m_j}^{(\eta,0)}\big(H(\vec v,\tau)\big)=q\,\frac{R_j(\vec v,\tau)}2\,H(\vec v'_j(\vec v,\tau),\ \tau'_j(\vec v,\tau)),\end{gathered}\tag{8.127}
+$$
 
 where V_{u}(⃗v ·⃗σ)V_{u}^{∗}= (R_{u}^{fwd}v) ·⃗σ, τ_{c}:= (τ−p/2)/(1−p), and
 
@@ -218,12 +209,9 @@ v_{j}^{′}(⃗v, τ) := (1 −c^{2}v_{x}, 1 −c^{2}v_{y}, v_{z} + c_{j}(2τ−
 
 Consequently, defining the positive linear operator ℒ_{p} on nonnegative functions F :S^{2}× (0, 1) →ℝ_{≥0} (extended by F(·, τ) := 0 for τ ≤0) by
 
-```text
-∑ ( ) ∑1 ( )
-(ℒ_{p}F)(⃗v, τ) := (1 −q)(1 −p) (1)/(A) F R_{u}^{fwd}v,τ_{c} + q (R_{j}(⃗v, τ))/(2)F v_{j}^{′}(⃗v, τ),τ^{ ′}_{j}(⃗v, τ) ,
-u∈𝒰 j=0
-(8.129)
-```
+$$
+(\mathcal L_pF)(\vec v,\tau):=(1-q)(1-p)\frac1A\sum_{u\in\mathcal U}F(R_u^{\mathrm{fwd}}\vec v,\ \tau_c)+q\sum_{j=0}^1\frac{R_j(\vec v,\tau)}2\,F(\vec v'_j(\vec v,\tau),\ \tau'_j(\vec v,\tau)),\tag{8.129}
+$$
 
 we have 𝒰_{T}^{(p}_{+1}^{)} = ℒ_{p}𝒰_{T}^{(p)} identically for every T ≥0. Moreover, 𝒰_{T}^{(p}_{+1}^{)} (⃗v, τ) ≥𝒰_{T}^{(p)}(⃗v, τ) for all T ≥0, and
 
@@ -268,9 +256,9 @@ Consequently, setting τ_{∗} := min{(1−c)/(4), (1−θ_{V})/(4qK_{1})} = min
 
 Proof. (a) Since tr H(⃗v, τ) = 2τ−1, applying Φ^{(}_{u}^{p)} yields
 
-```text
-Φ^{(}_{u}^{p)}(H(⃗v, τ)) = p_{0}[(τ−(1)/(2))I_{2} +(1 −p)/(2)(R_{u}^{fwd}v) ·⃗σ] = p_{0}(1 −p) H(R_{u}^{fwd}v, (τ−p/2)/(1 −p)),
-```
+$$
+\Phi_u^{(p)}\big(H(\vec v,\tau)\big)=p_0\left[\left(\tau-\frac12\right)I_2+\frac{1-p}2(R_u^{\mathrm{fwd}}\vec v)\cdot\vec\sigma\right]=p_0(1-p)\,H\left(R_u^{\mathrm{fwd}}\vec v,\ \frac{\tau-p/2}{1-p}\right),
+$$
 
 using τ_{c} −(1)/(2) = (τ−1/2)/(1−p). For m_{0} (F_{0}=diag(α, β) with α= (1+c)/(2), β= (1−c)/(2), α + β=1, α −β=c,
 
@@ -297,17 +285,15 @@ w∈ℬ^{T}
 
 (b) For every pure state P⃗u=|⃗u⟩⟨⃗u| and every b∈ℬ at p=0, Φ^{(0)}_{b}^{†}(P⃗u)=w_{b}(⃗u) P_{ψb(⃗u)} is again rank 1 (w_{b}(⃗u) = ‖K_{b}^{∗}u‖^{2}> 0). By adjointness and positive homogeneity,
 
-```text
-∑(tr(Φ^{(0)}_{b} (H(⃗v, τ)) P⃗u)) = ∑w_{b}(⃗u)(τ−t(ψ_{b}(⃗u),⃗v))_{+} = (𝒫[(τ−t(·,⃗v))_{+}])(⃗u).
-b∈ℬ^{+} b∈ℬ
-```
+$$
+\sum_{b\in\mathcal B}\left(\operatorname{tr}\big(\Phi_b^{(0)}(H(\vec v,\tau))\,P_{\vec u}\big)\right)_+=\sum_{b\in\mathcal B}w_b(\vec u)\left(\tau-t(\psi_b(\vec u),\vec v)\right)_+=\big(\mathcal P\big[(\tau-t(\cdot,\vec v))_+\big]\big)(\vec u).
+$$
 
 Integrating both sides against ρ_{∞}(⃗u) dµ(⃗u) uses (8.127) (at p = 0) on the left to produce (ℒ_{0}U_{0})(⃗v, τ) and uses 𝒫^{∗}ρ_{∞}=ρ_{∞} on the right to produce U_{0}(⃗v, τ), proving ℒ_{0}U_{0}=U_{0}. Since t(⃗u,⃗v) ∼ Uniform[0, 1] under µ and c_{0} ≤ ρ_{∞} ≤ 2 −c_{0}, integrating (τ −t)_{+} over [0, τ] gives (c_{0})/(2)τ^{ 2}≤U_{0}(⃗v, τ) ≤ (2−c_{0})/(2)τ^{ 2}. Next, because ℒ_{p} and ℒ_{0} share identical readout branches,
 
-```text
-(ℒ_{p}U_{0}−ℒ_{0}U_{0})(⃗v, τ) = (1−q) (1)/(A)∑∫ [(1−p)(τ_{c}−t(⃗u, R_{u}^{fwd}v))_{+}−(τ−t(⃗u, R_{u}^{fwd}v))_{+}]ρ_{∞}(⃗u) dµ(⃗u).
-u∈𝒰^{S2}
-```
+$$
+(\mathcal L_p U_0-\mathcal L_0 U_0)(\vec v,\tau)=(1-q)\frac1A\sum_{u\in\mathcal U}\int_{S^2}\left[(1-p)\big(\tau_c-t(\vec u,R_u^{\mathrm{fwd}}\vec v)\big)_+-\big(\tau-t(\vec u,R_u^{\mathrm{fwd}}\vec v)\big)_+\right]\rho_\infty(\vec u)\,d\mu(\vec u).
+$$
 
 <!-- Source PDF page 122 -->
 
@@ -341,9 +327,9 @@ We now assemble Lemmas 8.34–8.35 and Theorem 8.29(c) into the sharp passive qu
 
 Theorem 8.36 (Sharp Passive Qubit Theorem at Linear Control Noise: Simultaneous Ω(ε) Pooled Weight and Θ(ε) Tolerance). Fix d=2, a symmetric finite unitary control alphabet 𝒰 (A = |𝒰| ≥2) with spectral gap γ_{S}> 0 on L^{2}_{0}(S^{2}), and fixed readout blur η∈(0, 1) and readout branch weight q∈(0, 1) in the Sobolev-contractive regime (8.110) (κ^{∗}< 1, κ < 1, c_{0}> 0). Hold the instrument ℐ_{p,η,0}, control alphabet 𝒰, blur η, and branch weights p_{u}= (1−q)/(A), q strictly fixed as
 
-```text
-ε ↓0.
-```
+$$
+\varepsilon\downarrow0.
+$$
 
 (a) Uniform passive Ω(ε) pooled weight at linear noise p = c_{p}ε: Let (h, θ, τ_{∗}) be any triple
 
@@ -407,11 +393,7 @@ uniformly over all⃗v∈S^{2}.
 
 Step 1 (Base lower bound at fixed depth T_{0} on [τ_{∗},(1)/(2)]). For every τ ∈ [τ_{∗},(1)/(2)], set r_{τ} := (9)/(10)τ ≥τ_{b} and take the smooth bump g_{rτ} (t) = (1 −t/r_{τ})^{2}_{+} from the proof of Theorem 8.29(c)(ii)
 
-```text
-3/2
-```
-
-(∫_{S2} g_{rτ} ρ_{∞}dµ≥^{c0}_{3}^{rτ}, ‖∆g_{rτ} ‖_{L}2 ≤ √_{3}^{2}_{rτ} ). By our choice of T_{1}^{(0)} in (8.135), (κ^{∗})^{T (0)1} ≤ (c_{0}τ_{b})/(40√3) ≤
+(∫_{S2} g_{rτ} ρ_{∞}dµ≥^{c0}_{3}^{rτ}, ‖∆g_{rτ} ‖_{L}2 ≤ √_{3}^{2}_{rτ} ). By our choice of T_{1}^{(0)} in (8.135), $(\kappa^*)^{T_1^{(0)}}\le\frac{c_0\tau_b^{3/2}}{40\sqrt3}\le$
 
 $$
 \frac{c_0 r_\tau^{3/2}}{40\sqrt{3}}
@@ -419,22 +401,13 @@ $$
 
 , so for every x ∈S^{2},
 
-```text
-(𝒫^{T (0)1} g_{rτ})(x) ≥ (c_{0}r_{τ})/(3)−(4)/(√3r_{τ})(κ^{∗})^{T (0)1} ≥ (9)/(10)·(c_{0}r_{τ})/(3) = (27)/(100)c_{0} τ.
-(0)
-```
+$$
+(\mathcal P^{T_1^{(0)}}g_{r_\tau})(x)\ge\frac{c_0r_\tau}{3}-\frac4{\sqrt{3r_\tau}}(\kappa^*)^{T_1^{(0)}}\ge\frac9{10}\cdot\frac{c_0r_\tau}3=\frac{27}{100}\,c_0\,\tau.
+$$
 
-By Theorem 8.29(c)(i) at d=2 and our choice of√T_{2}^{(0)}, the purified set 𝒢_{2}^{(0)} :={w_{2} ∈ℬ^{T2} :
+By Theorem 8.29(c)(i) at d=2 and our choice of$T_2^{(0)}$, the purified set $\mathcal G_2^{(0)}:=\{w_2\in\mathcal B^{T_2^{(0)}}\colon$
 
-```text
-(0)
-```
-
-1 −λ_{max}( Ê_{w}^{(0)}_{2}) ≤δ_{2}^{(0)}} satisfies ∑_{w2 /∈𝒢}(0)tr E_{w}^{(0)}_{2} ≤ 2/δ_{2}^{(0)}θ_{pur}^{T2} ≤ (1)/(10), hence ∑_{w2∈𝒢}(0)tr E_{w}^{(0)}_{2} ≥
-
-```text
-2 2
-```
+1 −λ_{max}( Ê_{w}^{(0)}_{2}) ≤δ_{2}^{(0)}} satisfies $\sum_{w_2\notin\mathcal G_2^{(0)}}\operatorname{tr}E_{w_2}^{(0)}\le\sqrt{2/\delta_2^{(0)}}\,\theta_{\mathrm{pur}}^{T_2^{(0)}}\le\tfrac1{10}$, hence $\sum_{w_2\in\mathcal G_2^{(0)}}\operatorname{tr}E_{w_2}^{(0)}\ge$
 
 2 − (1)/(10) = (19)/(10). For every w_{2} ∈𝒢_{2}^{(0)} (with leading eigenvector |u_{1}(w_{2})⟩) and every w_{1} ∈ℬ^{T (0)1}, setting v_{1}:= K_{w}^{∗}_{1}u_{1}(w_{2}), the condition-number estimate from the proof of Theorem 8.29(c)(ii)
 
@@ -472,9 +445,9 @@ We prove by induction on n ≥0 that 𝒰_{T}^{(p}_{0}^{)}_{+n}(⃗v, τ) ≥Φ_
 
 • Base case (n=0): On τ ∈[τ_{∗},(1)/(2)], (8.139) gives 𝒰_{T}^{(p}_{0}^{)}(⃗v, τ)≥αU_{0}(⃗v, τ)≥Φ_{0}(⃗v, τ). On τ ∈
 
-```text
-[0, τ_{∗}],αU_{0}(⃗v, τ) ≤ (α(2−c_{0}))/(2)τ^{2}≤ (α(2−c_{0}))/(2)τ_{∗}τ = Ah_{min}τ ≤Aτh(⃗v),soΦ_{0}(⃗v, τ) = 0 ≤𝒰_{T}^{(p}_{0}^{)}(⃗v, τ)
-```
+$$
+[0,\tau_*],\ \alpha U_0(\vec v,\tau)\le\frac{\alpha(2-c_0)}2\tau^2\le\frac{\alpha(2-c_0)}2\tau_*\,\tau=A h_{\min}\tau\le A\tau h(\vec v),\ \text{so }\Phi_0(\vec v,\tau)=0\le\mathcal U_{T_0}^{(p)}(\vec v,\tau)
+$$
 
 trivially.
 
@@ -490,12 +463,9 @@ Ch_{min}≥ (α(2−c_{0}))/(4), this forces τ > (p)/(2) strictly, whence τ_{c
 
 Therefore every point (⃗v^{′}, τ^{′}) queried by (ℒ_{p}Φ_{n})(⃗v, τ) lies in S^{2}×(0,(1)/(2)], where 𝒰_{T}^{(p}_{0}^{)}_{+n}(⃗v^{′}, τ^{ ′}) ≥ Φ_{n}(⃗v^{′}, τ^{′}) ≥αU_{0}(⃗v^{′}, τ^{′}) −(Cp + Aθ^{n})τ^{′}h(⃗v^{′}). By positivity of ℒ_{p}, Lemma 8.35(b) ((8.132)), and our contraction hypothesis (ℒ_{p}(τh))(⃗v, τ) ≤θτh(⃗v),
 
-```text
-𝒰_{T}^{(p}_{0}^{)}_{+n+1}(⃗v, τ) = (ℒ_{p}𝒰_{T}^{(p}_{0}^{)}_{+n})(⃗v, τ) ≥ α(ℒ_{p}U_{0})(⃗v, τ) −(Cp + Aθ^{n})(ℒ_{p}(τh))(⃗v, τ)
-≥ αU_{0}(⃗v, τ) −(α(1 −q)(2 −c_{0}))/(2)p τ−([Cp + Aθ^{n})θτh(⃗v) ]
-= αU_{0}(⃗v, τ) −(Cp + Aθ^{n+1})τh(⃗v) + C(1 −θ)h(⃗v) −(α(1 −q)(2 −c_{0}))/(2) p τ
-≥ Φ_{n+1}(⃗v, τ),
-```
+$$
+\begin{aligned}\mathcal U_{T_0+n+1}^{(p)}(\vec v,\tau)&=(\mathcal L_p\mathcal U_{T_0+n}^{(p)})(\vec v,\tau)\ge\alpha(\mathcal L_p U_0)(\vec v,\tau)-(Cp+A\theta^n)(\mathcal L_p(\tau h))(\vec v,\tau)\\ &\ge\alpha U_0(\vec v,\tau)-\frac{\alpha(1-q)(2-c_0)}2\,p\,\tau-(Cp+A\theta^n)\theta\tau h(\vec v)\\ &=\alpha U_0(\vec v,\tau)-(Cp+A\theta^{n+1})\tau h(\vec v)+\left[C(1-\theta)h(\vec v)-\frac{\alpha(1-q)(2-c_0)}2\right]p\,\tau\\ &\ge\Phi_{n+1}(\vec v,\tau),\end{aligned}
+$$
 
 since C(1 −θ)h(⃗v) ≥C(1 −θ)h_{min}≥ (α(1−q)(2−c_{0}))/(2) by (8.135).
 
@@ -521,9 +491,9 @@ and therefore tr(σÊ_{w}^{(p,η,0)})≤tr(̃σÊ_{w}^{(p,η,0)})<−(1)/(2)ε
 
 0 ≤[τ−δ( Ê_{w}, [⃗v])]_{+}≤τ and vanishes outside S(σ),
 
-```text
-(τ)/(2) tr(E_{S}^{(p,η,}_{(σ)}^{0)}) ≥𝒰_{T}^{(p}_{(}^{)}_{ε)}(⃗v, τ) ≥ (αc_{0})/(4)τ^{ 2} =⇒ tr(E_{S}^{(p,η,}_{(σ)}^{0)}) ≥ (αc_{0})/(2)τ = (αc_{0})/(4) (ε)/(1 + 2ε) ≥ c_{W}ε,
-```
+$$
+\frac\tau2\,\operatorname{tr}(E_{S(\sigma)}^{(p,\eta,0)})\ge\mathcal U_{T(\varepsilon)}^{(p)}(\vec v,\tau)\ge\frac{\alpha c_0}4\,\tau^2\quad\Longrightarrow\quad\operatorname{tr}(E_{S(\sigma)}^{(p,\eta,0)})\ge\frac{\alpha c_0}2\,\tau=\frac{\alpha c_0}4\frac{\varepsilon}{1+2\varepsilon}\ge c_W\,\varepsilon,
+$$
 
 proving (8.137).
 
@@ -551,10 +521,9 @@ readout (η= 0) are excluded below exponent s^{early}_{pool,low}= 1 +(log(7/6))/
 
 (1)/(500)) and τ_{∗} = (1)/(5) certifies raw upper endpoint θ ≤ 0.9994295966 ≤ 0.99942960 < 1, giving directly log(1/θ) ≥ 5.70562739 . . .×10^{−4} ≥ 5.705627×10^{−4}. Together with c_{0} ≥ 0.875546, Theorem 8.36(a) certifies for every 0 < ε ≤ ε_{0} := 1.3005×10^{−3}, every 0 ≤ p ≤ 5.5540 × 10^{−5}ε, and every σ ∈𝒮_{−}(ε) at candidate-independent depth T(ε) =
 
-```text
-27,909 +⌈(log(2.0644/ε))/(5.705627×10^{−4})⌉:
-tr(E_{S}^{(p,}_{(σ}^{1}_{)}^{/2,0)}) ≥ 0.039242 ε, tr(σÊ_{S}^{(p,}_{(σ}^{1}_{)}^{/2,0)}) ≤−(1)/(2)ε.
-```
+$$
+\begin{gathered}27{,}909+\left\lceil\frac{\log(2.0644/\varepsilon)}{5.705627\times10^{-4}}\right\rceil:\\\operatorname{tr}(E_{S(\sigma)}^{(p,1/2,0)})\ge0.039242\,\varepsilon,\qquad\operatorname{tr}(\sigma\hat E_{S(\sigma)}^{(p,1/2,0)})\le-\frac12\,\varepsilon.\end{gathered}
+$$
 
 (c) Exact finite-tree replay and representative passive pooled-event verification: Exhaustive
 

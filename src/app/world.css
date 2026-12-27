@@ -1,0 +1,144 @@
+/* ============================================================
+   THE WORLD
+   Everything that makes a page part of the same universe: space
+   behind it, the plate at its head, and materials that answer to
+   the visitor's light. Shared base styles, the header, the footer
+   and the reading voice are in globals.css.
+
+   Every rule about page content starts with `.w`, the class that
+   src/components/shell.tsx puts on <main> everywhere except the
+   Atlas, Discovery (kept as they were) and the RH Museum (which has
+   its own building). See DESIGN.md.
+   ============================================================ */
+
+@property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --edge-lit { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+body { position: relative; }
+
+/* ---------- Space ---------- */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(70rem 44rem at 88% -8%, hsl(28 45% 42% / 0.13), transparent 64%),
+    radial-gradient(60rem 48rem at -6% 82%, hsl(205 60% 40% / 0.10), transparent 62%),
+    linear-gradient(180deg, #07080b, #050609 60%, #07080b); }
+.sky-stars { position: absolute; inset: 0; background:
+    radial-gradient(1.3px 1.3px at 23px 41px, hsl(0 0% 100% / 0.75) 45%, transparent 55%) 0 0 / 347px 331px,
+    radial-gradient(1px 1px at 190px 120px, hsl(205 80% 88% / 0.6) 45%, transparent 55%) 0 0 / 521px 467px,
+    radial-gradient(1.6px 1.6px at 310px 262px, hsl(38 85% 84% / 0.6) 45%, transparent 55%) 0 0 / 733px 619px; }
+.sky-stars.is-b { background:
+    radial-gradient(1.8px 1.8px at 120px 380px, hsl(210 90% 90% / 0.85) 40%, transparent 60%) 0 0 / 1013px 877px,
+    radial-gradient(1.2px 1.2px at 610px 190px, hsl(36 90% 84% / 0.8) 40%, transparent 60%) 0 0 / 839px 691px,
+    radial-gradient(1px 1px at 77px 505px, hsl(0 0% 100% / 0.6) 45%, transparent 55%) 0 0 / 911px 797px; }
+.sky-stars.is-c { background:
+    radial-gradient(1.5px 1.5px at 410px 90px, hsl(0 0% 100% / 0.8) 40%, transparent 60%) 0 0 / 947px 1009px,
+    radial-gradient(1.4px 1.4px at 220px 640px, hsl(200 90% 88% / 0.75) 40%, transparent 60%) 0 0 / 1129px 743px; }
+.sky[data-mode="reading"] { background: linear-gradient(180deg, #07080b, #06070a); }
+.sky[data-mode="reading"] .sky-stars { opacity: 0.45; }
+.sky[data-mode="reading"] :is(.is-b, .is-c) { display: none; }
+
+/* The galaxy lies in its own tilted plane and turns in it, about once in ten minutes. */
+.sky-galaxy { position: absolute; left: 50%; top: 46%; width: 108rem; height: 108rem; margin: -54rem 0 0 -30rem; opacity: 0.15; transform: perspective(120rem) rotateX(64deg) rotateY(-14deg) rotateZ(-18deg); }
+.sky-galaxy i { position: absolute; inset: 0; background: url("/shadow/v1/galaxy.webp") center / contain no-repeat; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-galaxy i { animation: galaxy-turn 600s linear infinite; }
+  .sky:not([data-mode="reading"]) .is-b { animation: twinkle 5.3s ease-in-out infinite; }
+  .sky:not([data-mode="reading"]) .is-c { animation: twinkle 7.9s -3.1s ease-in-out infinite; }
+}
+@keyframes galaxy-turn { to { transform: rotate(-360deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 42% { opacity: 0.28; } 61% { opacity: 0.8; } 74% { opacity: 0.45; } }
+
+/* ---------- The plate ---------- */
+.plate { position: relative; aspect-ratio: 1; }
+.plate-still, .plate-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.plate-canvas { animation: plate-wake 0.9s ease both; }
+.plate.is-live .plate-still { opacity: 0; transition: opacity 0s 0.9s; }
+@keyframes plate-wake { from { opacity: 0; } }
+
+.stage { position: absolute; inset: 0 0 auto; z-index: 0; height: 72rem; overflow: clip; pointer-events: none; }
+.stage .plate { position: absolute; }
+.w { position: relative; z-index: 1; }
+
+.stage[data-mode="landing"] .plate { top: -9vw; right: -44vw; width: 132vw; }
+.stage[data-mode="reading"] .plate { top: -5rem; right: -13rem; width: 30rem; opacity: 0.55; }
+/* As the page is read the plate sinks away behind it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sky-galaxy { animation: galaxy-dim linear both; animation-timeline: scroll(root); animation-range: 0 64rem; }
+    .stage { animation: stage-sink linear both; animation-timeline: scroll(root); animation-range: 0 60rem; }
+  }
+}
+@keyframes galaxy-dim { from { opacity: 0.5; } to { opacity: 0.13; } }
+@keyframes stage-sink { to { transform: translate3d(0, 20rem, 0); opacity: 0; } }
+
+@media (min-width: 48em) {
+  .stage[data-mode="landing"] .plate { top: -2rem; right: -20vw; width: 82vw; }
+  .stage[data-mode="reading"] .plate { top: -7rem; right: -12rem; width: 40rem; opacity: 0.6; }
+}
+@media (min-width: 64em) {
+  .stage[data-mode="landing"] .plate { top: calc(var(--header-height) + min(0px, (100svh - 62rem) / 2.6)); right: max(-10rem, calc(50vw - 47rem)); width: clamp(38rem, 57vw, 60rem); }
+}
+
+/* ---------- Opening of a section ---------- */
+.w .landing-hero { position: relative; }
+.w[data-mode="landing"] .landing-hero { padding-top: 68vw; border-bottom: 0; }
+.w[data-mode="landing"] .landing-hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 11.5vw, 4.6rem); font-weight: 430; line-height: 0.99; letter-spacing: -0.038em; text-wrap: balance; }
+@media (min-width: 48em) { .w[data-mode="landing"] .landing-hero { padding-top: 12rem; max-width: 34rem; margin-inline: 0; } }
+@media (min-width: 64em) {
+  .w[data-mode="landing"] .landing-hero { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: min(52rem, calc(100svh - var(--header-height) - 2rem)); max-width: min(35rem, 47%); margin: -3.5rem 0 4rem; padding-block: 3rem; }
+  .w[data-mode="landing"] .landing-hero h1 { font-size: clamp(3.6rem, 5.6vw, 6.1rem); }
+}
+
+/* ---------- Materials that answer to light ----------
+   The pointer is a lamp: a lit spot on the face of the card, a brighter
+   one on its edge, and a slight lean toward it. */
+.w :is(.card-surface, .thread-card, .pi-card, .sr-paper-card, .lit) {
+  --face: hsl(222 14% 8.2%); --rim: hsl(222 9% 18%);
+  border: 1px solid transparent; border-radius: 1rem;
+  background:
+    radial-gradient(24rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--lamp) / calc(var(--lit) * 0.13)), transparent 62%) padding-box,
+    linear-gradient(168deg, hsl(222 13% 10.5% / 0.96), hsl(222 15% 6.4% / 0.96)) padding-box,
+    radial-gradient(17rem circle at var(--mx, 30%) var(--my, 0%), hsl(var(--lamp) / var(--edge-lit)), transparent 66%) border-box,
+    linear-gradient(168deg, hsl(220 9% 27%), hsl(222 10% 12%) 46%) border-box;
+  box-shadow: 0 1.6rem 3rem -1.8rem rgb(0 0 0 / 0.9);
+  transition: --lit 0.35s ease, --edge-lit 0.35s ease, transform 0.5s var(--ease-out), box-shadow 0.5s ease;
+}
+.w :is(.card-surface, .thread-card, .pi-card, .sr-paper-card, .lit):hover { --lit: 1; --edge-lit: 0.9; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .w :is(.card-surface-hover, .thread-card, .pi-card, .sr-paper-card, .lit):hover { transform: perspective(60rem) rotateX(calc(var(--ty, 0) * -3.2deg)) rotateY(calc(var(--tx, 0) * 3.2deg)) translateY(-3px); box-shadow: calc(var(--tx, 0) * -2.6rem) calc(2rem + var(--ty, 0) * -1.6rem) 3.4rem -1.4rem rgb(0 0 0 / 0.95); }
+}
+
+/* ---------- Buttons ----------
+   The main one is lit paper; the others are engraved metal that takes light. */
+.w :is(a[class*="bg-[hsl(var(--accent))]"], .home-button.is-primary, .sr-button, .c-button-primary, .btn-lit) {
+  position: relative; border: 0; border-radius: 0.7rem; color: #14110b; font-weight: 600;
+  background: radial-gradient(9rem circle at var(--mx, 24%) var(--my, 0%), #fffaf0, transparent 72%), linear-gradient(174deg, #f6e8cd, #d3b27c);
+  box-shadow: 0 0 0 1px rgb(255 240 210 / 0.35) inset, 0 -2px 0 rgb(90 60 20 / 0.35) inset, 0 0.9rem 2.4rem -0.9rem hsl(36 80% 60% / 0.55);
+  transition: box-shadow 0.35s ease, transform 0.2s var(--ease-out), filter 0.35s ease;
+}
+.w :is(a[class*="bg-[hsl(var(--accent))]"], .home-button.is-primary, .sr-button, .c-button-primary, .btn-lit):hover { color: #0d0a05; filter: brightness(1.06); box-shadow: 0 0 0 1px rgb(255 246 226 / 0.6) inset, 0 -2px 0 rgb(90 60 20 / 0.3) inset, 0 1.2rem 3.6rem -0.8rem hsl(36 90% 62% / 0.85); transform: translateY(-2px); text-decoration: none; }
+.w :is(a[class*="border-edge"][class*="rounded-lg"], .home-button:not(.is-primary), .c-button:not(.c-button-primary)) {
+  border: 1px solid transparent; border-radius: 0.7rem;
+  background: radial-gradient(8rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--lamp) / calc(var(--lit) * 0.16)), transparent 70%) padding-box, linear-gradient(174deg, hsl(222 11% 15%), hsl(222 14% 8%)) padding-box, radial-gradient(7rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--lamp) / var(--edge-lit)), transparent 72%) border-box, linear-gradient(174deg, hsl(41 26% 44%), hsl(222 9% 20%)) border-box;
+  transition: --lit 0.3s ease, --edge-lit 0.3s ease, transform 0.2s var(--ease-out);
+}
+.w :is(a[class*="border-edge"][class*="rounded-lg"], .home-button:not(.is-primary), .c-button:not(.c-button-primary)):hover { --lit: 1; --edge-lit: 1; transform: translateY(-2px); }
+.w :is(a, button):is([class*="button"], [class*="btn"], [class*="rounded-lg"]):active { transform: translateY(1px); }
+
+/* Openings that carry a figure of their own: the words face the plate, the figure follows beneath. */
+@media (min-width: 64em) {
+  .w[data-mode="landing"] .landing-hero.is-split { display: block; max-width: none; min-height: 0; padding-block: 0; }
+  .w[data-mode="landing"] .landing-hero.is-split > :first-child { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: min(52rem, calc(100svh - var(--header-height) - 2rem)); max-width: min(35rem, 47%); }
+}
+.w[data-mode="landing"] .landing-hero.text-center { text-align: left; }
+.w[data-mode="landing"] .landing-hero.text-center > div { justify-content: flex-start; }
+
+/* Tablets: the plate has the top of the page to itself, and the words begin under it. */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .w[data-mode="landing"] .landing-hero { padding-top: 52vw; max-width: 42rem; }
+}
+
+/* On a phone a chapter shows the whole object, small, beside the way back and above the title. */
+@media (max-width: 47.99em) { .stage[data-mode="reading"] .plate { top: 3.1rem; right: -1.9rem; width: 14rem; opacity: 0.9; } }
+@media (min-width: 48em) and (max-width: 63.99em) { .stage[data-mode="reading"] .plate { top: -13rem; right: -17rem; opacity: 0.36; } }

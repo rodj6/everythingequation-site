@@ -1,0 +1,114 @@
+/* ============================================================
+   THE LAMP, EVERYWHERE
+   world.css lights the shared cards. The blocks here were built by hand
+   for one section and carry a face of their own, so the same light is
+   laid over that face instead of replacing it: at rest nothing changes.
+
+     lean    a panel or card: lit near the pointer, and it leans toward it
+             (the big panels do the same in a cheaper way, further down)
+     lit     long text, or something with controls: the light, but no lean
+     row     one link in a ruled list
+     link    a line of text that is a link
+     button  the lamp-gold button inside a panel
+
+   A new kind of block joins by adding its selector to a list below, and to
+   LIT in src/components/shell.tsx, which tells it where the pointer is.
+   ============================================================ */
+
+/* The light itself: a faint wash on the face, and a bright line on the edge. */
+.w.w :is([data-plate], .continuity-feature, .qm-reading-card, .c-programme-grid > a, .c-guide-grid > a, .rm-works > div, .ar-flagship-card, .ar-monograph-band, .ar-review-box, .ar-map a,
+  .philosophical-clarification-companion, .c-a0-note, .agency-equation-panel, .alignment-framing, .alignment-result, .ra-identity, .ra-evidence-panel, .c-edition-note, .edition-result, .sr-search, .c-search, .sl-search, .qm-explorer, .qm-interface-note, .qm-status, .sr-route-grid > a, .lamp-bench),
+.w.w:not([data-mode="reading"], [data-mode="door"]) :is(a, li, aside, div)[class*="rounded-xl"][class*="border"]:not(.stages > li, .bench-table, [class*="overflow"]),
+.w.w ~ .keep-exploring .thread-card { position: relative; isolation: isolate; }
+
+@media (hover: hover) {
+  .w.w :is([data-plate], .continuity-feature, .qm-reading-card, .c-programme-grid > a, .c-guide-grid > a, .rm-works > div, .ar-flagship-card, .ar-monograph-band, .ar-review-box, .ar-map a,
+    .philosophical-clarification-companion, .c-a0-note, .agency-equation-panel, .alignment-framing, .alignment-result, .ra-identity, .ra-evidence-panel, .c-edition-note, .edition-result, .sr-search, .c-search, .sl-search, .qm-explorer, .qm-interface-note, .qm-status, .sr-route-grid > a, .lamp-bench)::after,
+  .w.w:not([data-mode="reading"], [data-mode="door"]) :is(a, li, aside, div)[class*="rounded-xl"][class*="border"]:not(.stages > li, .bench-table, [class*="overflow"])::after,
+  .w.w ~ .keep-exploring .thread-card::after {
+    content: ""; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; margin: 0; padding: 1px; border: 0; border-radius: inherit; box-shadow: none; transform: none; pointer-events: none;
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--lamp)), transparent 68%);
+    -webkit-mask: linear-gradient(rgb(0 0 0 / 0.15) 0 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-over, xor;
+    mask: linear-gradient(rgb(0 0 0 / 0.15) 0 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: add, exclude;
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .w.w :is([data-plate], .continuity-feature, .qm-reading-card, .c-programme-grid > a, .c-guide-grid > a, .rm-works > div, .ar-flagship-card, .ar-monograph-band, .ar-review-box, .ar-map a,
+    .philosophical-clarification-companion, .c-a0-note, .agency-equation-panel, .alignment-framing, .alignment-result, .ra-identity, .ra-evidence-panel, .c-edition-note, .edition-result, .sr-search, .c-search, .sl-search, .qm-explorer, .qm-interface-note, .qm-status, .sr-route-grid > a, .lamp-bench):hover::after,
+  .w.w:not([data-mode="reading"], [data-mode="door"]) :is(a, li, aside, div)[class*="rounded-xl"][class*="border"]:not(.stages > li, .bench-table, [class*="overflow"]):hover::after,
+  .w.w ~ .keep-exploring .thread-card:hover::after { opacity: 1; }
+  .w.w:not([data-mode="reading"], [data-mode="door"]) :is(a, li, aside, div)[class*="rounded-xl"][class*="border"]:not(.stages > li, .bench-table, [class*="overflow"]):hover { border-color: hsl(var(--lamp) / 0.5); }
+  .w.w .stages > li { transition: border-color 0.35s ease, box-shadow 0.5s ease; }
+  .w.w .stages > li:hover { border-color: hsl(var(--lamp) / 0.85); box-shadow: 0 1.2rem 3rem -1.4rem hsl(var(--glow-warm) / 0.55); }
+}
+
+/* The lean. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .w.w :is([data-plate], .continuity-feature, .qm-reading-card, .c-programme-grid > a, .c-guide-grid > a, .rm-works > div, .ar-flagship-card, .ar-monograph-band, .ar-review-box, .ar-map a),
+  .w.w:not([data-mode="reading"], [data-mode="door"]) :is(a, li, aside, div)[class*="rounded-xl"][class*="border"]:not(.stages > li, .bench-table, [class*="overflow"]),
+  .w.w ~ .keep-exploring .thread-card { transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease, border-color 0.4s ease; }
+  .w.w :is([data-plate], .continuity-feature, .qm-reading-card, .c-programme-grid > a, .c-guide-grid > a, .rm-works > div, .ar-flagship-card, .ar-monograph-band, .ar-review-box, .ar-map a):hover,
+  .w.w:not([data-mode="reading"], [data-mode="door"]) :is(a, li, aside, div)[class*="rounded-xl"][class*="border"]:not(.stages > li, .bench-table, [class*="overflow"]):hover,
+  .w.w ~ .keep-exploring .thread-card:hover {
+    transform: perspective(60rem) rotateX(calc(var(--ty, 0) * -3.2deg)) rotateY(calc(var(--tx, 0) * 3.2deg)) translateY(-3px);
+    box-shadow: inset 0 1px 0 hsl(40 60% 90% / 0.1), calc(var(--tx, 0) * -2.6rem) calc(2rem + var(--ty, 0) * -1.6rem) 3.4rem -1.4rem rgb(0 0 0 / 0.95);
+  }
+  /* Plain plates standing in a row or a stack lean like the ones that are links. */
+  .w.w:not([data-mode="reading"], [data-mode="door"]) :is(:is(li, article).card-surface, .home-body .card-surface, .grid > .card-surface):not(.card-surface-hover, [data-plate]):hover {
+    transform: perspective(60rem) rotateX(calc(var(--ty, 0) * -3.2deg)) rotateY(calc(var(--tx, 0) * 3.2deg)) translateY(-3px);
+  }
+}
+
+/* The big panels. Repainting one of these for every step of the pointer is slow
+   on a modest computer, so here the light is a disc that slides (nothing is
+   repainted), the edge lights evenly and the shadow holds still. Their pointer
+   position has names of its own that nothing inside them inherits, so the
+   browser need not look through the whole panel again each time. A large panel
+   also turns less, so its edge travels about as far as a card's. */
+@property --panel-mx { syntax: "*"; inherits: false; }
+@property --panel-my { syntax: "*"; inherits: false; }
+@property --panel-tx { syntax: "*"; inherits: false; }
+@property --panel-ty { syntax: "*"; inherits: false; }
+@media (hover: hover) {
+  .w.w :is([data-plate], .continuity-feature, .ar-flagship-card) { overflow: hidden; }
+  .w.w.w :is([data-plate], .continuity-feature, .ar-flagship-card)::after {
+    --panel-mx: inherit; --panel-my: inherit;
+    inset: 0 auto auto 0; width: 56rem; height: 56rem; margin: -28rem 0 0 -28rem; padding: 0; border-radius: 50%; will-change: transform, opacity;
+    background: radial-gradient(closest-side, hsl(var(--lamp) / 0.17), hsl(var(--lamp) / 0.07) 45%, transparent); -webkit-mask: none; mask: none;
+    transform: translate(var(--panel-mx, 0px), var(--panel-my, 0px));
+  }
+  .w.w.w :is([data-plate], .continuity-feature):hover { border-color: hsl(var(--lamp) / 0.6); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .w.w.w :is([data-plate], .continuity-feature, .ar-flagship-card):hover {
+    transform: perspective(60rem) rotateX(calc(var(--panel-ty, 0) * -1 * var(--panel-lean, 2.6deg))) rotateY(calc(var(--panel-tx, 0) * var(--panel-lean, 2.6deg))) translateY(-3px);
+    box-shadow: inset 0 1px 0 hsl(40 60% 90% / 0.14), 0 2.4rem 3.4rem -1.4rem rgb(0 0 0 / 0.95);
+  }
+  .w.w [data-plate]:has([class*="rounded-xl"]) { --panel-lean: 1.6deg; }
+}
+
+/* One link in a ruled list: the light passes under it and its name warms. */
+.w.w :is(.agency-related, .alignment-related, .ra-related, .ra-evidence-panel, .c-reference-links, .continuity-related) > a,
+.w.w :is(.ra-questions > div > a, .quantum-book-part > header > a, .quantum-book-companions > div > a) { transition: background-color 0.35s ease; }
+.w.w :is(.agency-related, .alignment-related, .ra-related, .ra-evidence-panel, .c-reference-links, .continuity-related) > a:is(:hover, :focus-visible),
+.w.w :is(.ra-questions > div > a, .quantum-book-part > header > a, .quantum-book-companions > div > a):is(:hover, :focus-visible) { background-image: radial-gradient(17rem circle at var(--mx, 30%) var(--my, 50%), hsl(var(--glow-warm) / 0.2), transparent 74%); }
+.w.w :is(.agency-related, .alignment-related, .ra-related, .ra-evidence-panel, .c-reference-links, .continuity-related) > a:is(:hover, :focus-visible) :is(strong, h3, h4),
+.w.w :is(.ra-questions > div > a, .quantum-book-part > header > a, .quantum-book-companions > div > a):is(:hover, :focus-visible) :is(strong, h3, h4) { color: #fff; text-shadow: 0 0 1.1em hsl(var(--glow-warm) / 0.75); }
+.w.w .sr-route-grid > a:hover, .w.w .sr-route-grid > a:hover * { text-decoration: none; }
+
+/* A line of text that is a link: it casts the two shadows, as links do elsewhere. */
+.w.w :is(.alignment-feature-secondary, .philosophical-clarification-link, .c-text-link, .qm-text-link, .c-development-note a, .c-edition-strip a, .c-section-heading > a, .agency-result-link, .agency-philosophy a, .agency-downloads a,
+  .alignment-doi, .alignment-inline-link, .alignment-text-link, .alignment-three a, .alignment-result-heading a, .alignment-result-footer a, .continuity-actions a, .continuity-answer a, .continuity-toc li > a, .ra-two a, .ra-identity a, .ra-editorial a, .ra-evidence > div:not(.ra-evidence-panel) > a,
+  .pi-toc > a, .quantum-book-header-bottom > a, .quantum-book-entry aside > a, .c-book-intro aside > a, .c-research-library h3 > a, .c-reference :is(h2, h3, dt) > a, .development-reader > footer > a, .quantum-reader-end > a, .quantum-heading-link,
+  [class*="flex-wrap"][class*="text-glow"] > a, :is(h2, h3)[class*="font-semibold"]:not(.spread *) > a):not([class*="button"]):is(:hover, :focus-visible) { color: #fff; text-shadow: -0.3em 0.42em 0.13em hsl(var(--glow) / 0.42), 0.32em 0.5em 0.16em hsl(var(--glow-warm) / 0.52); }
+.w.w summary:not(.dc-lead > *) { transition: color 0.25s ease; }
+.w.w summary:not(.dc-lead > *):hover { color: hsl(var(--lamp)); }
+
+/* The lamp-gold button inside a panel. */
+.w.w :is(.alignment-feature-entry > a:not(.alignment-feature-secondary), .continuity-feature a[href$="continuity"]) { background: radial-gradient(9rem circle at var(--mx, 24%) var(--my, 0%), #fffdf6, transparent 72%), linear-gradient(178deg, #fff6e2, hsl(38 72% 74%) 62%, hsl(33 52% 58%)); transition: box-shadow 0.35s ease, transform 0.2s var(--ease-out), filter 0.35s ease; }
+.w.w :is(.alignment-feature-entry > a:not(.alignment-feature-secondary), .continuity-feature a[href$="continuity"]):hover { color: #0d0a05; filter: brightness(1.06); box-shadow: 0 0 0 1px rgb(255 246 226 / 0.6) inset, 0 1.2rem 3.6rem -0.8rem hsl(36 90% 62% / 0.85); transform: translateY(-2px); }
+.w.w :is(.alignment-feature-entry > a:not(.alignment-feature-secondary), .continuity-feature a[href$="continuity"]):active { transform: translateY(1px); }
+
+/* The measurement explainer's own controls. */
+.w.w .qm-switch button:not([aria-pressed="true"]):hover { color: #fff; background: radial-gradient(7rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--lamp) / 0.2), transparent 72%); }
+.w.w .qm-stages button:not([aria-current]):hover { color: #fff; background: radial-gradient(11rem circle at var(--mx, 50%) var(--my, 0%), hsl(var(--glow-warm) / 0.24), transparent 74%); }
+.w.w .qm-play:not(:disabled):hover { color: #fff; text-shadow: 0 0 14px currentColor; }

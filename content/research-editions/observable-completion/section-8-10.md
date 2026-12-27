@@ -42,11 +42,7 @@ of cardinality A_{d} :=6d(d −1) (branch count B_{d} =6d^{2}−5d, canonical co
 
 (a) Zero-hidden-constant Carlen–Carvalho–Loss spectral gap on L^{2}_{0}(S^{2d−1}) and L^{2}_{0}(ℂP^{ d−1}):
 
-Let Q_{d}:= (1)/((^{d}))∑_{0≤a<b≤d−1}P_{ab} be the pairwise-block SU(2)-projection average on L^{2}(S^{2d−1}).
-
-```text
-2
-```
+Let $Q_d:=\frac1{\binom{d}{2}}\sum_{0\le a<b\le d-1}P_{ab}$ be the pairwise-block SU(2)-projection average on L^{2}(S^{2d−1}).
 
 Then for every d ≥ 3, the coordinate-stabilizer projection average K_{d} := (1)/(d)∑^{d}_{m}^{−}_{=0}^{1} K_{d}^{(m}_{−1}^{)} satisfies exactly ‖K_{d}|_{L}2_{0(S}2d−1_{)}‖=‖K_{d}|_{L}2_{0(ℂP} d−1_{)}‖= (d+2)/(d^{2}) (attained uniquely on the k =2
 
@@ -54,11 +50,9 @@ spherical-harmonic space ℋ_{2,2} via the exact Jacobi reproducing-kernel Gram 
 
 (−1)^{k}/(^{k+}_{k}^{d−2})), yielding ‖Q_{d}|_{L}2_{0(S}2d−1_{)}‖≤µ̃_{d}:= 1 −(2(d+1))/(3d(d−1)) and unconditionally for every
 
-```text
-d ≥2:
-‖‖ || ‖‖ ‖‖ || ‖‖ ( √ )
-T_{𝒰}(d)_{L20(ℂP d−1)} ≤ T_{𝒰}(d)_{L20(S2d−1)} ≤ λ^{(}_{S}^{d)} := 1 − 1 −(5)/(3) (2(d + 1))/(3d(d −1)) < 1 (8.164)
-```
+$$
+\begin{gathered}d\ge2:\\ \left\|T_{\mathcal U^{(d)}}|_{L^2_0(\mathbb CP^{d-1})}\right\|\le\left\|T_{\mathcal U^{(d)}}|_{L^2_0(S^{2d-1})}\right\|\le\lambda_S^{(d)}:=1-\left(1-\frac{\sqrt5}3\right)\frac{2(d+1)}{3d(d-1)}<1\end{gathered}\tag{8.164}
+$$
 
 (recovering λ^{(2)}_{S} = √_{3}^{5} and λ^{(3)}_{S} = (15+4√5)/(27), and certifying explicitly λ^{(4)}_{S} = (39+5√5)/(54) ≈0.929266
 
@@ -72,10 +66,9 @@ Let Π_{sym} be the orthogonal projection onto Sym^{2}(ℂ^{d}) ⊂ℂ^{d}⊗ℂ
 
 U· M :=(U^{⊗2})^{∗}MU^{⊗2} on Herm(Sym^{2}(ℂ^{d})). Define the SU(d)-intertwining linear maps into Hermitian transverse matrix fields (W([ψ]) = P_{ψ}⊥W([ψ])P_{ψ}⊥) by
 
-```text
-Φ_{1}(M)([ψ]) := ⟨ψ^{⊗2}|M|ψ^{⊗2}⟩P_{ψ}⊥, Φ_{2}(M)([ψ]) := P_{ψ}⊥ tr_{1}((P_{ψ} ⊗I_{d})M)P_{ψ}⊥.
-(8.165)
-```
+$$
+\Phi_1(M)([\psi]):=\langle\psi^{\otimes2}|M|\psi^{\otimes2}\rangle\,P_{\psi^\perp},\qquad\Phi_2(M)([\psi]):=P_{\psi^\perp}\,\operatorname{tr}_1\big((P_\psi\otimes I_d)M\big)\,P_{\psi^\perp}.\tag{8.165}
+$$
 
 Then ‖Φ_{1}(M)([ψ])‖_{op}≤‖M‖_{op} and ‖Φ_{2}(M)([ψ])‖_{op}≤ (1)/(2)‖M‖_{op} for every M ∈Herm(Sym^{2}(ℂ^{d})) and every [ψ] ∈ ℂP^{d−1}. Setting M_{0} := ∑^{d}_{j=0}^{−1}P_{j}⊗P_{j} ∈ Herm(Sym^{2}(ℂ^{d})) and M^{˚}_{0} := M_{0}− (2)/(d+1)Π_{sym}, we have Φ_{1}(M_{0}) = S_{1}, Φ_{2}(M_{0}) = S_{2} (with S_{0}([ψ]) := P_{ψ}⊥, S_{1}([ψ]) :=
 
@@ -99,10 +92,9 @@ and intertwines (I−𝒯_{vec})Φ_{i}(K)=Φ_{i}( M^{˚}_{0})=:B_{i} (i=1, 2, wh
 
 (ii) For the explicit coordinate-block alphabet 𝒰^{(d)}, M^{˚}_{0} is an exact eigenvector of T_{𝒰}^{(2)}_{(d)} with exact rational eigenvalue
 
-```text
-T_{𝒰}^{(2)}_{(d)}( ˚M_{0}) = λ^{(}_{vec}^{d)}M^{˚}_{0}, 𝒯_{vec}^{(d)}B_{i} = λ_{vec}^{(d)}B_{i} (i = 1, 2), λ^{(}_{vec}^{d)} := 1 −(32(d + 1))/(75 d(d −1))
-(8.167)
-```
+$$
+T_{\mathcal U^{(d)}}^{(2)}(\mathring M_0)=\lambda_{\mathrm{vec}}^{(d)}\,\mathring M_0,\qquad\mathcal T_{\mathrm{vec}}^{(d)} B_i=\lambda_{\mathrm{vec}}^{(d)} B_i\quad(i=1,2),\qquad\lambda_{\mathrm{vec}}^{(d)}:=1-\frac{32(d+1)}{75\,d(d-1)}\tag{8.167}
+$$
 
 (giving (9)/(25),(161)/(225),(37)/(45),(29)/(35) for d = 2, 3, 4, 5).
 
@@ -140,11 +132,9 @@ orthogonal ranges and ‖K_{d}|_{ℋp,q}‖= (1)/(d). When p=q=k≥1 (ℋ_{k,k} 
 
 unique unit zonal harmonic centered at [e_{m}], proportional to P_{k}^{(d−2,0)}(1 −2t_{m}) (t_{m}:=1 −x_{m}, solving the radial ℂP^{d−1} Casimir ODE 2t(1 −t)f^{′′}+ 2((d −1) −dt)f^{′}+ 2k(k + d −1)f = 0; [33], checked symbolically for d ∈{3, 4, 5}, k ≤ 5 in verify_13 [13.1]). By the zonal reproducing-kernel identity on the two-point homogeneous space ℂP^{d−1}, for all m ≠ n (t_{m}([e_{n}]) = 1):
 
-```text
-_{P} (d−2,0)_{(−1)(−1)k}
-g_{k,k}^{(d)} := ⟨ϕ_{k,k}^{(m)},ϕ_{k,k}^{(n)}⟩_{L}2_{(ℂP} d−1_{)} = (k)/((d−2,0)) = (_{k+d−2}).
-P_{k} (1)_{k}
-```
+$$
+g_{k,k}^{(d)}:=\langle\phi_{k,k}^{(m)},\phi_{k,k}^{(n)}\rangle_{L^2(\mathbb CP^{d-1})}=\frac{P_k^{(d-2,0)}(-1)}{P_k^{(d-2,0)}(1)}=\frac{(-1)^k}{\binom{k+d-2}{k}}.
+$$
 
 The d × d Gram matrix (1 −g_{k,k}^{(d)})I_{d}+ g_{k,k}^{(d)}11^{⊤} has eigenvalues 1 + (d −1)g_{k,k}^{(d)} (mult. 1) and
 
@@ -152,11 +142,7 @@ The d × d Gram matrix (1 −g_{k,k}^{(d)})I_{d}+ g_{k,k}^{(d)}11^{⊤} has eige
 
 g_{1}^{(d}_{,1}^{)}=−(1)/(d−1) and norm (1)/(d−1); k=2 gives g_{2}^{(d}_{,2}^{)}= (2)/(d(d−1)) and norm (1)/(d)(1 +(2)/(d))= (d+2)/(d^{2}) > (1)/(d−1) (since
 
-```text
-−1
-```
-
-(d+2)(d−1)−d^{2}= d−2 > 0 for all d ≥3); and for every k≥3, |g_{k,k}^{(d)}| ≤(^{d+1}_{3} ) = (6)/((d+1)d(d−1)) <
+(d+2)(d−1)−d^{2}= d−2 > 0 for all d ≥3); and for every k≥3, $|g_{k,k}^{(d)}|\le\binom{d+1}3^{-1}=\frac6{(d+1)d(d-1)}<$
 
 (2)/(d(d−1)) (as d + 1 ≥ 4), so both eigenvalues stay strictly below 1 + (2)/(d). Since (1)/(d) < (d+2)/(d^{2}) as well,
 
@@ -211,18 +197,15 @@ Lemma 8.44 (General-d Second-Order Transverse Drift, Equivariant ℋ_{2,2} Cance
 
 operator 𝒬_{mat}:= (1 −q)𝒯_{mat} + qℳ_{mat} on continuous Hermitian fields W : ℂP^{d−1}→Herm(ℂ^{d}) by
 
-```text
-∑ ∑_{d−1} 1/2 1/2
-(𝒯_{mat}W)([ψ]) := (1)/(A) V_{u}^{∗}W([V_{u}ψ])V_{u}, (ℳ_{mat}W)([ψ]) := (F_{j} W(ϕ_{j}([ψ]))F_{j})/(det(F_{j})⟨ψ|F^{−1}|ψ⟩^{d}),
-u∈𝒰 j=0^{j}
-(8.168)
-```
+$$
+(\mathcal T_{\mathrm{mat}}W)([\psi]):=\frac1A\sum_{u\in\mathcal U}V_u^* W([V_u\psi])V_u,\qquad(\mathcal M_{\mathrm{mat}}W)([\psi]):=\sum_{j=0}^{d-1}\frac{F_j^{1/2}W(\phi_j([\psi]))F_j^{1/2}}{\det(F_j)\langle\psi|F_j^{-1}|\psi\rangle^d},\tag{8.168}
+$$
 
 together with the functional V_{W} (H) := ∫_{ℂPd−1} 1_{{⟨ψ|H|ψ⟩>0}} tr(W([ψ])(−H)) dµ(ψ), its transverse block (𝒬_{vec}W)([ψ]) := P_{ψ}⊥(𝒬_{mat}W)([ψ])P_{ψ}⊥, and its off-diagonal vector |ξ([ψ])⟩ :=
 
-```text
-qP_{ψ}⊥(ℳ_{mat}W)([ψ])|ψ⟩∈ψ^{⊥} (M_{oﬀ}:= sup_{[ψ]∈ℂP} d−1 ‖ξ([ψ])‖_{2}).
-```
+$$
+qP_{\psi^\perp}(\mathcal M_{\mathrm{mat}}W)([\psi])|\psi\rangle\in\psi^\perp\quad(M_{\mathrm{off}}:=\sup_{[\psi]\in\mathbb CP^{d-1}}\lVert\xi([\psi])\rVert_2).
+$$
 
 (a) Exact general-d second-order transverse drift, Haar average −(d)/(d+1)S_{0}, uniform remainder,
 
@@ -251,9 +234,9 @@ Moreover, for all 0 ≤ c ≤ (1)/(6d) and all [ψ] ∈ ℂP^{ d−1}, the remai
 
 (b) Exact intertwining, general-d anisotropic estimates, depolarization monotonicity, and all-anisotropy contraction: The exact intertwining identity (ℒ_{0}V_{W} )(H) = V_{𝒬matW} (H) holds on all of Herm(ℂ^{d}). For any smooth transverse section 0<w_{min}P_{ψ}⊥ ≤W([ψ])≤w_{max}P_{ψ}⊥ and any τ_{∗} ∈ (0, 1), write H ∈ℋ_{1}^{+}(d) with eigenvalues a > 0 > −b_{1} ≥· · · ≥−b_{d−1},
 
-```text
-B :=∑^{d}_{i=1}^{−1}b_{i}, r_{i} := (a)/(a+b_{i}), Ω_{τ}^{(d}_{∗}^{)} :={H ∈ℋ_{1}^{+}(d): (a)/(B) ≤τ_{∗}}, 𝒟_{∗}^{(d)} :=Ω^{(}_{ρ}^{d}_{2}^{)}_{τ∗}∪Herm_{≤0}(ℂ^{d}),
-```
+$$
+B:=\sum_{i=1}^{d-1}b_i,\quad r_i:=\frac a{a+b_i},\quad\Omega_{\tau_*}^{(d)}:=\{H\in\mathcal H_1^+(d):\tfrac aB\le\tau_*\},\quad\mathcal D_*^{(d)}:=\Omega_{\rho^2\tau_*}^{(d)}\cup\mathrm{Herm}_{\le0}(\mathbb C^d),
+$$
 
 and c_{V} := w_{min} −(d−1)/(d)w_{max}τ_{∗}. Then:
 
@@ -277,9 +260,9 @@ in 𝒟_{∗}^{(d)}.
 
 with c_{0}≤ρ_{∞}≤C_{∞} and c_{V} > 0, then for every H∈Ω^{(}_{τ}^{d}_{∗}^{)} and p ∈[0, 1),
 
-```text
-(ℒ_{p}U_{0})(H) ≥ U_{0}(H) −((1 −q)C_{∞} 1 + (d −1)τ_{∗})/(d c_{V})( )p V_{W} (H). (8.172)
-```
+$$
+(\mathcal L_p U_0)(H)\ge U_0(H)-\frac{(1-q)C_\infty(1+(d-1)\tau_*)}{d\,c_V}\,p\,V_W(H).\tag{8.172}
+$$
 
 Whenever w_{min}≥((d−1)/(d)+ τ_{∗})w_{max}, one has V_{W} (Φ̃^{(}_{u}^{p)}(H))≤V_{W}(V_{u}HV_{u}^{∗}) for all H ∈
 
@@ -289,10 +272,9 @@ Whenever w_{min}≥((d−1)/(d)+ τ_{∗})w_{max}, one has V_{W} (Φ̃^{(}_{u}^{
 
 every H∈Ω^{(}_{τ}^{d}_{∗}^{)} and p ∈[0, 1),
 
-```text
-(ℒ_{p}V_{W} )(H) ≤ θ V_{W} (H), θ := θ_{V} +(2M_{oﬀ} τ_{∗}(1 + τ_{∗}) +(d−1)/(d)(θ_{V} −θ_{V,min})w_{max}τ_{∗})/(w_{min} −(d−1)/(d)w_{max}τ_{∗})√ .
-(8.173)
-```
+$$
+(\mathcal L_p V_W)(H)\le\theta\,V_W(H),\qquad\theta:=\theta_V+\frac{2M_{\mathrm{off}}\sqrt{\tau_*(1+\tau_*)}+\tfrac{d-1}{d}(\theta_V-\theta_{V,\min})w_{\max}\tau_*}{w_{\min}-\tfrac{d-1}{d}w_{\max}\tau_*}.\tag{8.173}
+$$
 
 (c) Universal small-c contraction for arbitrary gap alphabet 𝒰 ⊂ SU(d): Let K = (I −
 
@@ -322,11 +304,11 @@ On 𝒰^{(d)}, W = S_{0}+β_{1}S_{1}+β_{2}S_{2} (β_{1}, β_{2} > 0, asymptotic
 
 {p_{0}≥· · · ≥p_{d−1}≥0, ∑_{m}p_{m}= 1}, writing S(p) := ∑^{d}_{l=0}^{−1}p^{2}_{l}, ω_{m}(p) := 1+β_{1}S(p)+β_{2}p_{m},
 
-```text
-τ_{m}(p) := (1+(1−λ_{vec}^{(d)})((2)/(d+1)β_{1}+ (1)/(d+1)β_{2}))+λ^{(}_{vec}^{d)}(β_{1}S(p)+β_{2}p_{m}), u_{j} := (1−sp_{j})/(β), w_{j} :=
-```
+$$
+\tau_m(p):=\left(1+(1-\lambda_{\mathrm{vec}}^{(d)})\left(\frac2{d+1}\beta_1+\frac1{d+1}\beta_2\right)\right)+\lambda_{\mathrm{vec}}^{(d)}(\beta_1S(p)+\beta_2p_m),\quad u_j:=\frac{1-sp_j}{\beta},\quad w_j:=\frac\beta\alpha(1-sp_j)^{-d}
+$$
 
-(β)/(α)(1 −sp_{j})^{−d}, µ_{m}(p) := ∑^{d}_{j=0}^{−1}w_{j}f_{j,m} ω_{m}(p_{ϕj}), and ν_{m}(p) := ∑^{d}_{j=0}^{−1}w_{j}(f_{j,m} −u^{−}_{j}^{1}) ω_{m}(p_{ϕj}):
+, µ_{m}(p) := ∑^{d}_{j=0}^{−1}w_{j}f_{j,m} ω_{m}(p_{ϕj}), and ν_{m}(p) := ∑^{d}_{j=0}^{−1}w_{j}(f_{j,m} −u^{−}_{j}^{1}) ω_{m}(p_{ϕj}):
 
 (i) Exact rational elementary-symmetric criterion: The bundle inequalities θ_{V,min}W < 𝒬_{vec}W < θ_{V} W hold on ℂP^{d−1} if and only if for d^{hi}_{m} := θ_{V}ω_{m}−(1 −q)τ_{m}−qµ_{m} and d^{lo}_{m} :=(1 −q)τ_{m}+ qµ_{m}−θ_{V,min}ω_{m}, the 2(d −1) rational functions e_{s}(p, d^{∗}):= ∑_{m}^{d−}_{=0}^{1} p_{m}∑_{S⊆{0,...,d−1}\{m}, |S|=s}∏_{k∈S}d_{k}^{∗} (s=1, . . . , d −1, ∗∈{hi, lo}) are strictly
 
@@ -343,20 +325,17 @@ j=0 j=0 j=0
 + ψ_{0}(p_{m}) + β_{1}S(p) ψ_{1}(p_{m}), (8.176)
 ```
 
-where ϕ_{0}(x) := βK_{w}(1 −sx)^{−d}+ β_{1}βK_{w}((β^{2})/(α^{2})−1)x^{2}(1 −sx)^{−(d+2)}, ϕ_{1}(x) := βK_{w}(1 −
+where ϕ_{0}(x) := βK_{w}(1 −sx)^{−d}+ β_{1}βK_{w}((β^{2})/(α^{2})−1)x^{2}(1 −sx)^{−(d+2)},
 
-```text
-sx)^{−(d+2)}, ϕ_{2}(x):= βK_{w}(1 −sx)^{−(d+1)}, ψ_{0}(x):=(α −β)K_{w}((1 −sx)^{−d}+ β_{1}((β^{2})/(α^{2})−
-```
+$$
+\phi_1(x):=\beta K_w(1-sx)^{-(d+2)},\quad\phi_2(x):=\beta K_w(1-sx)^{-(d+1)},\quad\psi_0(x):=(\alpha-\beta)K_w\left((1-sx)^{-d}+\beta_1\left(\frac{\beta^2}{\alpha^2}-1\right)x^2(1-sx)^{-(d+2)}\right)
+$$
 
-1)x^{2}(1 −sx)^{−(d+2)}), and ψ_{1}(x) := (α −β)K_{w}(1 −sx)^{−(d+2)}. Consequently, if uniform Taylor-remainder bounds yield ∆_{min} ≤ (1 −q)τ_{m}(p) + qµ_{m}(p) −ω_{m}(p) ≤ ∆_{max} < 0 across all p ∈∆_{d−1} and m, then θ_{V} := 1 +(∆max)/(wmax) < 1 and θ_{V,min}:= 1 +(^{∆}min)/(^{w}min) hold with zero Weyl-box subdivision. Likewise, ν_{m}(p) = C_{indep}(p) + G_{m}(p) with
+, and ψ_{1}(x) := (α −β)K_{w}(1 −sx)^{−(d+2)}. Consequently, if uniform Taylor-remainder bounds yield ∆_{min} ≤ (1 −q)τ_{m}(p) + qµ_{m}(p) −ω_{m}(p) ≤ ∆_{max} < 0 across all p ∈∆_{d−1} and m, then θ_{V} := 1 +(∆max)/(wmax) < 1 and θ_{V,min}:= 1 +(^{∆}min)/(^{w}min) hold with zero Weyl-box subdivision. Likewise, ν_{m}(p) = C_{indep}(p) + G_{m}(p) with
 
-```text
-G_{m}(p) := (α −β)K_{w}[(1 −sp_{m})^{−d}−1 + β_{1}(1 −sp_{m})^{−d}S(ϕ_{m})]
-[ ∑d−1 ]
-+ β_{2}p_{m}βsK_{w} (1 −sp_{m})^{−(d+2)}− p_{j}(1 −sp_{j})^{−(d+2)} , (8.177)
-j=0
-```
+$$
+\begin{aligned}G_m(p)&:=(\alpha-\beta)K_w\big[(1-sp_m)^{-d}-1+\beta_1(1-sp_m)^{-d}S(\phi_m)\big]\\&\quad+\beta_2p_m\beta s K_w\left[(1-sp_m)^{-(d+2)}-\sum_{j=0}^{d-1}p_j(1-sp_j)^{-(d+2)}\right],\end{aligned}\tag{8.177}
+$$
 
 so Popoviciu’s variance inequality [58] certifies M_{oﬀ} =q sup_{p}√Var_{p}(G)≤ (q)/(2)(G_{max} − G_{min}) with zero Weyl-box subdivision.
 
@@ -427,11 +406,7 @@ block P_{ψ}⊥(ℳ_{mat}S_{0})|ψ⟩= P_{ψ}⊥diag(ν_{0}^{(0)}, . . . , ν_{d
 
 (c(1−c))/(1+(d−1)c)(1 −s(c)x_{m})^{−d}= c(1 −dc) + d^{2}c^{2}x_{m} + O_{d}(c^{3}), proving the off-diagonal expansion.
 
-(b) Exact intertwining (ℒ_{0}V_{W} )(H) = V_{𝒬matW} (H) follows identically as in Lemma 8.40(b) using the general-d projective Jacobian J_{ϕj}([ψ]) = (det(F_{j})⟨ψ|F_{j}^{−1}|ψ⟩^{d})^{−1} and indicator identity 1_{{⟨ϕj|F} 1/2_{HF}1/2_{|ϕj⟩>0}} =1_{{⟨ψ|H|ψ⟩>0}}. For H ∈ℋ_{1}^{+}(d) with −H =H_{−}−H_{+} (H_{+} =a|u_{0}⟩⟨u_{0}|,
-
-```text
-j j
-```
+(b) Exact intertwining (ℒ_{0}V_{W} )(H) = V_{𝒬matW} (H) follows identically as in Lemma 8.40(b) using the general-d projective Jacobian J_{ϕj}([ψ]) = (det(F_{j})⟨ψ|F_{j}^{−1}|ψ⟩^{d})^{−1} and indicator identity $\mathbf1_{\{\langle\phi_j|F_j^{1/2}HF_j^{1/2}|\phi_j\rangle>0\}}=\mathbf1_{\{\langle\psi|H|\psi\rangle>0\}}$. For H ∈ℋ_{1}^{+}(d) with −H =H_{−}−H_{+} (H_{+} =a|u_{0}⟩⟨u_{0}|,
 
 H_{−} = ∑_{i}^{d}_{=1}^{−1}b_{i}|u_{i}⟩⟨u_{i}|, tr H_{−} = B), on R_{+}(H) = {[ψ] : ⟨ψ|H|ψ⟩ > 0} the Haar simplex coordinates x_{i} = r_{i}u_{i} (u ∈ ∆^{std}_{d−1}, density (d−1)! dx_{1} · · · dx_{d−1}) give µ(R_{+}(H)) = ∏^{d}_{i=1}^{−1}r_{i}, ∫_{R+}x_{k} dµ = (r_{k})/(d)∏ r_{i}, and ∫_{R+}⟨ψ|H|ψ⟩dµ = (a)/(d)∏ r_{i}. Therefore
 
@@ -450,9 +425,9 @@ w_{max}B, integrating over R_{+}(H) gives the equivalence in (i); domain invaria
 
 ⟨ψ|H^{2}|ψ⟩= a^{2}x_{0}+∑^{d}_{i=1}^{−1}b_{i}^{2}x_{i}< a(a+B) ≤τ_{∗}(1+τ_{∗})B^{2}, so |V_{Roﬀ}(H)| ≤2M_{oﬀ}√τ_{∗}(1 + τ_{∗})B∏r_{i}; combining with V_{rP Pψ}(H) ≤0 and the transverse bound
 
-```text
-tr((𝒬_{vec}W)(H_{−}−H_{+})) ≤ θ_{V} tr(W(−H))+ (θ_{V} −θ_{V,min})w_{max} tr(P_{ψ}⊥H_{+})
-```
+$$
+\operatorname{tr}((\mathcal Q_{\mathrm{vec}}W)(H_--H_+))\le\theta_V\operatorname{tr}(W(-H))+(\theta_V-\theta_{V,\min})w_{\max}\operatorname{tr}(P_{\psi^\perp}H_+)
+$$
 
 proves (8.173).
 
@@ -517,9 +492,9 @@ _{k=1} 2k(k + d −1)
 
 (since the k-th summand decays as Θ_{d}(k^{−3}); explicitly C_{Sob}^{(2)} = (1)/(2), C_{Sob}^{(3)} =√(ζ(3))/(32)+(3)/(256), and
 
-```text
-C_{Sob}^{(4)} =√(7ζ(3))/(1944)+(119)/(419,904) ≈0.06791018).
-```
+$$
+C_{\mathrm{Sob}}^{(4)}=\sqrt{\frac{7\zeta(3)}{1944}+\frac{119}{419{,}904}}\approx0.06791018).
+$$
 
 (b) Analytic all-ℂP^{d−1} Lüders pullback bounds M_{d}(η), M_{d}^{∗}(η)=1 + O_{d}(c) and uniform stationary density: For the noiseless Markov kernel 𝒫g= (1 −q)Tg + q∑^{d}_{j=0}^{−1}p_{j}(g ∘ψ_{j}) and
 
@@ -547,10 +522,9 @@ k=1^{k}
 
 Then ‖(−∆_{Cas})^{d/2}(𝒫^{∗}f)‖_{L}2≤κ_{d}‖(−∆_{Cas})^{d/2}f‖_{L}2 on H_{0}^{d}(ℂP^{ d−1}) and ‖(−∆_{Cas})^{d/2}(𝒫g)‖_{L}2≤ κ_{d}^{∗}‖(−∆_{Cas})^{d/2}g‖_{L}2 on H^{d}(ℂP^{ d−1}). As c ↓0, M_{d}(η), M^{ ∗}_{d}(η) = 1+O_{d}(c) and ‖(−∆_{Cas})^{d/2}W‖_{L}2= O_{d}(c^{2}), so for every fixed q∈(0, 1) and all sufficiently small c > 0 (and likewise for every fixed η∈(0, 1) at sufficiently small q> 0), we have κ_{d}< 1, κ^{∗}_{d}< 1, and
 
-```text
-c_{0} := 1 −(C_{Sob}^{(d)} q ‖(−∆_{Cas})^{d/2}W‖_{L}2)/(1 −κ_{d}) > 0, 0 < c_{0} ≤ ρ_{∞}([ϕ]) ≤ 2 −c_{0} =: C_{∞}
-(8.180)
-```
+$$
+c_0:=1-\frac{C_{\mathrm{Sob}}^{(d)}\,q\,\|(-\Delta_{\mathrm{Cas}})^{d/2}W\|_{L^2}}{1-\kappa_d}>0,\qquad0<c_0\le\rho_\infty([\phi])\le2-c_0=:C_\infty\tag{8.180}
+$$
 
 uniformly over ℂP^{d−1} for the unique stationary probability density ρ_{∞}∈H^{d}(ℂP^{d−1}).
 
@@ -560,16 +534,9 @@ uniformly over ℂP^{d−1} for the unique stationary probability density ρ_{�
 
 anisotropy ratios ̃b_{1}: · · · : ̃b_{d−1}∈(0, ∞)^{d−1}:
 
-```text
-∫ g ̃_{H} dµ = (d! d!)/((2d −1)!)q_{s}^{2d−1}I_{Haar}( H̃),
-ℂP^{d−1}
-(‖(−∆_{Cas})^{d/2}g ̃_{H}‖_{L}2_{(ℂP} d−1_{)})/(∫_{d−1} g ̃dµ) < R_{d}(τ_{∗}, s_{b}),
-ℂP H
-( )d( )(d−1)/2
-R_{d}(τ_{∗}, s_{b}) := ((2d −1)!)/(d! (d −1)!)((2d^{3})^{d/2})/(_{q}(3d−1)/2) 1 +(1)/(τ_{∗}) 1 +(1)/((d −1)τ_{∗}) .
-s
-(8.181)
-```
+$$
+\begin{gathered}\int_{\mathbb CP^{d-1}}g_{\widetilde H}\,d\mu=\frac{d!\,d!}{(2d-1)!}q_s^{2d-1}I_{\mathrm{Haar}}(\widetilde H),\\ \frac{\|(-\Delta_{\mathrm{Cas}})^{d/2}g_{\widetilde H}\|_{L^2(\mathbb CP^{d-1})}}{\int_{\mathbb CP^{d-1}}g_{\widetilde H}\,d\mu}<R_d(\tau_*,s_b),\\ R_d(\tau_*,s_b):=\frac{(2d-1)!}{d!\,(d-1)!}\frac{(2d^3)^{d/2}}{q_s^{(3d-1)/2}}\left(1+\frac1{\tau_*}\right)^d\left(1+\frac1{(d-1)\tau_*}\right)^{(d-1)/2}.\end{gathered}\tag{8.181}
+$$
 
 In particular, whenever κ_{d} < 1, κ^{∗}_{d} < 1, and c_{0} > 0, the unmodified noiseless passive
 
@@ -586,15 +553,7 @@ a_{1},...,a_{d}
 
 with zero curvature terms, and likewise ‖DD^{r}f‖_{L}2 = ‖(−∆_{Cas})^{r/2}f‖_{L}2 is bounded above by (λ_{1}^{(d)})^{−(d−r)/2}‖(−∆_{Cas})^{d/2}f‖_{L}2. On ℂP^{ d−1}, the Weyl dimension formula gives N_{k}^{(d)}= dim ℋ_{k,k}=
 
-```text
-2k+d−1(k+d
-```
-
-_{k}^{−2})^{2} = Θ_{d}(k^{2d−3}) while (λ_{k}^{(d)})^{d} = (2k(k+d−1))^{d} = Θ_{d}(k^{2d}), so the spherical-
-
-```text
-d−1
-```
+$\frac{2k+d-1}{d-1}\binom{k+d-2}{k}^2=\Theta_d(k^{2d-3})$ while (λ_{k}^{(d)})^{d} = (2k(k+d−1))^{d} = Θ_{d}(k^{2d}), so the spherical-
 
 harmonic addition theorem and Cauchy–Schwarz yield (8.178) with convergent Θ_{d}(k^{−3}) tail; at d=4, partial fractions on N_{k}^{(4)}/(2k(k + 3))^{4} =(k + 1)^{2}(k + 2)^{2}(2k + 3)/(192k^{4}(k + 3)^{4}) sum
 
@@ -614,11 +573,9 @@ For higher derivatives, H_{oﬀ}(X) = |e_{j}⟩⟨u|+|u⟩⟨e_{j}| (u ∈e^{⊥
 
 −2d(A −(tr A)/(d)I_{d}) gives inductively for every m ≥1:
 
-```text
-d∑^{2}−1 ‖‖ ‖‖ ‖‖‖ ‖‖‖_{2}
-[X_{c1}, [· · ·, [X_{cm}, P_{ϕ}] · · · ]]^{2}_{HS} = (2d)^{m−1} · 2d P_{ϕ} −(1)/(d)I_{d} = 2(d −1)(2d)^{m−1}.
-c_{1},...,cm=1^{HS}
-```
+$$
+\sum_{c_1,\ldots,c_m=1}^{d^2-1}\big\|[X_{c_1},[\cdots,[X_{c_m},P_\phi]\cdots]]\big\|_{\mathrm{HS}}^2=(2d)^{m-1}\cdot2d\left\|P_\phi-\frac1d I_d\right\|_{\mathrm{HS}}^2=2(d-1)(2d)^{m-1}.
+$$
 
 Therefore ‖DD^{m}C_{j}^{∓}([ϕ])‖_{ℓ}2_{(op)} ≤ √2 sinh ξ√2(d −1)(2d)^{m−1} = K_{m} for all m ≥ 1. Similarly,
 
@@ -740,11 +697,11 @@ p^{pool}_{crit}^{,unif}(ε; η, 0, c^{′}ε^{d−1}) = Θ_{d}(ε) (ε ↓0), (8
 
 closing the passive coherent Lüders pooled weight-exponent bracket completely to [d−1, d−1] at linear control noise and matching Theorem 8.27(b)’s universal O_{d}(ε^{d−1}) ceiling to the exact exponent in every dimension d ≥ 2. On the exact same fixed instrument, passive classical confusion (λ = 1), every fixed partial dephasing λ ∈(0, 1], and sharp readout (η= 0) fail both the weight exponent (excluded below s^{early}_{pool,low}= (d −1)(1 +(log(1/(1−q)))/(log Λ_{ctrl})) > d −1 even at p = 0) and the noise scale (capped at O_{d}(ε/ log(1/ε)) for every W_{min}> 0).
 
-Proof. (a) Fix 0<ε≤ε_{0} and 0≤p≤c_{p}ε, and set τ(ε):= (ε)/(2(1+dε)) and H_{iso}(ψ, τ):=|ψ⟩⟨ψ| −
+Proof. (a) Fix 0<ε≤ε_{0} and 0≤p≤c_{p}ε, and set τ(ε):= (ε)/(2(1+dε)) and
 
-```text
-(1 −τ)I_{d}.
-```
+$$
+H_{\mathrm{iso}}(\psi,\tau):=|\psi\rangle\langle\psi|-(1-\tau)I_d.
+$$
 
 Step 1 (Uniform anisotropic base bound at fixed depth T_{0} on ℋ_{1}^{+}(d) \ Ω_{τ}^{(d}_{∗}^{)}). Given H ∈
 
@@ -776,19 +733,13 @@ $$
 
 [0,(9)/(10)] gives upon summing and dividing by d:
 
-```text
-( )d−1 ( )2d
-F_{T}^{(0)}_{0} ( ̃H) ≥ (1 −δ_{2}^{(0)})/(d) (10)/(9) (10d −1)/(10)(d! d!)/((2d −1)!) (9)/(10) c_{0} I_{Haar}( H̃) = κ^{(}_{0}^{d)}I_{Haar}( ̃H).
-d−1
-```
+$$
+F_{T_0}^{(0)}(\widetilde H)\ge\frac{1-\delta_2^{(0)}}{d}\left(\frac{10}{9}\right)^{d-1}\frac{10d-1}{10}\frac{d!\,d!}{(2d-1)!}\left(\frac9{10}\right)^{2d}c_0I_{\mathrm{Haar}}(\widetilde H)=\kappa_0^{(d)}I_{\mathrm{Haar}}(\widetilde H).
+$$
 
-By AM–GM, ∏^{d}_{i=1}^{−1}(1 + ̃b_{i}) ≤(1 +(1)/((d−1)τ∗))^{d−1}, so I_{Haar}( ̃H) ≥ ((d−1)^{d−1}τ_{∗})/(d(1+(d−1)τ∗)^{d−1}) . Since ‖H̃‖_{op}≤ (1)/(τ∗)
+By AM–GM, $\prod_{i=1}^{d-1}(1+\tilde b_i)\le\left(1+\frac1{(d-1)\tau_*}\right)^{d-1}$, so $I_{\mathrm{Haar}}(\widetilde H)\ge\frac{(d-1)^{d-1}\tau_*^{d-1}}{d(1+(d-1)\tau_*)^{d-1}}$ . Since ‖H̃‖_{op}≤ (1)/(τ∗)
 
-```text
-(d)
-```
-
-and p ≤c_{p}ε ≤ (1)/(2)c_{p,τ}ε_{0}≤p_{max}^{(d)}_{,0}, Lemma 8.40(a) yields 2T_{0}p‖H̃‖_{op}≤ (2T_{0}p_{max,0})/(τ∗) ≤ (1)/(2)κ_{0}^{(d)}I_{Haar}( ̃H),
+and p ≤c_{p}ε ≤ (1)/(2)c_{p,τ}ε_{0}≤p_{max}^{(d)}_{,0}, Lemma 8.40(a) yields $2T_0p\|\widetilde H\|_{\mathrm{op}}\le\frac{2T_0p^{(d)}_{\max,0}}{\tau_*}\le\frac12\kappa_0^{(d)}I_{\mathrm{Haar}}(\widetilde H)$,
 
 hence F_{T}^{(p}_{0}^{)}(H) ≥ (1)/(2)κ_{0}^{(d)}I_{Haar}(H) ≥αU_{0}(H) for all H∈ℋ_{1}^{+}(d) \ Ω_{τ}^{(d}_{∗}^{)}.
 
@@ -856,12 +807,11 @@ while on the exact same (q = (1)/(20), η = (999)/(1000)) 𝒰^{(4)} instrument,
 
 0.935192, κ_{4}^{∗}≤0.932133, and c_{0}≥0.999912. Taking W = S_{0}+(4,539)/(1,000,000,000)S_{1}+(1,823)/(1,000,000,000)S_{2}
 
-and τ_{∗} = (1)/(5,000) (0 Weyl boxes) certifies θ_{V} ≤ 0.9999999928, θ_{V,min} ≥ 0.9999999827, M_{oﬀ}≤1.6213×10^{−7}, raw θ≤0.9999999973501 ≤0.9999999974, and log(1/θ) ≥2.60000× 10^{−9}. Theorem 8.46(a) certifies for every 0 < ε ≤ ε_{0} := 1.4162×10^{−15}, every 0 ≤ p ≤ 1.1044×10^{−10}ε, and every σ ∈𝒮_{−}(ε) at candidate-independent depth T(ε) =
+and τ_{∗} = (1)/(5,000) (0 Weyl boxes) certifies θ_{V} ≤ 0.9999999928, θ_{V,min} ≥ 0.9999999827, M_{oﬀ}≤1.6213×10^{−7}, raw θ≤0.9999999973501 ≤0.9999999974, and log(1/θ) ≥2.60000× 10^{−9}. Theorem 8.46(a) certifies for every 0 < ε ≤ ε_{0} := 1.4162×10^{−15}, every 0 ≤ p ≤ 1.1044×10^{−10}ε, and every σ ∈𝒮_{−}(ε) at candidate-independent depth
 
-```text
-1,133,639,424 +⌈(log(0.004802/ε))/(2.60000×10^{−9})⌉(T_{1}^{(0)}= 845,T_{2}^{(0)}= 1,133,638,579):
-tr(E_{S}^{(p,}_{(σ}^{999}_{)}^{/1000,0)}) ≥ 0.002055 ε^{3}, tr(σÊ_{S}^{(p,}_{(σ}^{999}_{)}^{/1000,0)}) ≤−(1)/(2)ε
-```
+$$
+\begin{gathered}T(\varepsilon)=1{,}133{,}639{,}424+\left\lceil\frac{\log(0.004802/\varepsilon)}{2.60000\times10^{-9}}\right\rceil\quad(T_1^{(0)}=845,\ T_2^{(0)}=1{,}133{,}638{,}579)\colon\\ \operatorname{tr}\big(E_{S(\sigma)}^{(p,999/1000,0)}\big)\ge0.002055\,\varepsilon^3,\qquad\operatorname{tr}\big(\sigma\widehat E_{S(\sigma)}^{(p,999/1000,0)}\big)\le-\frac12\varepsilon\end{gathered}
+$$
 
 <!-- Source PDF page 158 -->
 

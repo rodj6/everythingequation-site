@@ -115,9 +115,9 @@ The relation to differential measurements is already visible in the relative de 
 
 Here ∂_{z} differentiates at fixed r, and the first identity represents the Gauss–Manin derivative. On the smooth affine open where y≠0, the lift acts by ∂_{z}y=−y/(2(r−z)), so the relative Lie derivative of dr/(2y) gives this expression. The forms represent second-kind classes on the proper curve, which inject on restriction. Modulo exact forms and the holomorphic line, the coefficient of rη is κ=dz/(2z(z−1)) after inserting dz. The basis is independent since a primitive of (r−c)η would have a single simple pole. Consequently
 
-```text
-^{(}dlogz,dlog(1−z),dlog(z/(1−z))^{)}=2κ(z−1,z,−1).
-```
+$$
+\big(d\log z,d\log(1-z),d\log(z/(1-z))\big)=2\kappa\,(z-1,z,-1).
+$$
 
 For several parameters pulled back to a common smooth base, each nonzero maximal wedge uses distinct blocks. In each such wedge the factors are exactly the displayed coefficients times the wedge of the respective κ’s. A common nonzero integral power a multiplies every s-row minor by a^{s}, preserving their projective height by the product formula. This explains why the labelled characters retain information lost in this degree.
 

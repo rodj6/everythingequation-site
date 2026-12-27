@@ -37,10 +37,9 @@ Lemma 8.22 (Attainment, Exact Per-Letter Retention Bracket, and Mandatory Readou
 
 every u ∈𝒰, and every j∈{1, . . . , d},
 
-```text
-tr(Φ_{u}^{(p)†}(E)) = p_{u}tr(E), qβ tr(E) ≤ tr(Φ_{m}^{(η,λ}_{j}^{)†}(E)) = qtr(F_{j}E) ≤ qαtr(E),
-(8.76)
-```
+$$
+\operatorname{tr}\big(\Phi_u^{(p)\dagger}(E)\big)=p_u\,\operatorname{tr}(E),\qquad q\beta\,\operatorname{tr}(E)\le\operatorname{tr}\big(\Phi_{m_j}^{(\eta,\lambda)\dagger}(E)\big)=q\,\operatorname{tr}(F_jE)\le q\alpha\,\operatorname{tr}(E),\tag{8.76}
+$$
 
 with tr(Φ_{m}^{(η,λ}_{j}^{)†}(I_{d})) = q. Consequently, every legal word w containing n_{m}(w) ≥1 readouts and control letters u_{1}, . . . , u_{nc} obeys the exact two-sided weight bracket
 
@@ -78,9 +77,9 @@ Consequently, every legal word w detecting any canonical witness σ_{ψ}(ε) (tr
 
 must contain strictly more than (log(1+1/ε))/(2 log ρ) readout letters:
 
-```text
-n_{m}(w) ≥ m_{min}(ε, η) := ⌊(log(1 + 1/ε))/(2 log ρ)⌋+ 1 > (log(1 + 1/ε))/(2 log ρ). (8.80)
-```
+$$
+n_m(w)\ge m_{\min}(\varepsilon,\eta):=\left\lfloor\frac{\log(1+1/\varepsilon)}{2\log\rho}\right\rfloor+1>\frac{\log(1+1/\varepsilon)}{2\log\rho}.\tag{8.80}
+$$
 
 Proof. (a) Since 𝒟_{p}, V_{u}^{∗}(·)V_{u}, and 𝒵_{λ} are all trace-preserving, tr(Φ^{(}_{u}^{p)†}(E))=p_{u} tr(E) and by
 
@@ -92,11 +91,7 @@ p_{0}q^{2}tr(F_{0}[(1 −p)F_{3} +(p)/(4)I_{4}]) = (4)/(49)((9)/(49))^{2}[(3)/(1
 
 to (81)/(117,649) at p = 1.
 
-(b) By (8.53) and trace preservation of 𝒵_{Λk}, tr(Φ_{m}^{(η,λ}_{k}^{)†}(E)) = (qα)^{k}tr(D_{1,k}ED_{1,k}). Ap
-
-```text
-1
-```
+(b) By (8.53) and trace preservation of 𝒵_{Λk}, $\operatorname{tr}(\Phi_{m_1^k}^{(\eta,\lambda)\dagger}(E))=(q\alpha)^k\operatorname{tr}(D_{1,k}ED_{1,k})$. Ap
 
 plying the denominator lower bound from the proof of Lemma 8.13(c) with τ = 1/4 (exactly as in Theorems 8.14(b) and 8.19(a), using ‖D_{1,k}ϕ‖^{2} ≥ c^{2} ≥ (1)/(1+ρ) and δ ≤ δ_{safe}) yields
 
@@ -128,24 +123,23 @@ $$
 
 >1, δ_{safe}= (1)/(20(1+ρ)), ζ_{0}= (1)/(40(1+ρ)), and a finite instrument ℐ_{p,η,λ} with p_{u}>0, q>0,
 
-```text
-∑_{u∈𝒰}p_{u} + q= 1.
-```
+$$
+\sum_{u\in\mathcal U}p_u+q=1.
+$$
 
 (a) Achievable weight and uniform Ω(ε) margin (adaptive-tail, final-cap-matched compiler):
 
 Under the hypotheses of Theorem 8.19(a) for a cap ζ∈(0, ζ_{0}], budget split α_{1}+α_{2}+α_{3}< 1, and λ ∈[0, 1] obeying (8.67), set τ_{1}:= min{(1)/(4)δ_{safe},α_{1}(ε)/(1+dε)} and
 
-```text
-M_{∗} := max{1, ⌈(log_{+} (3)/(4)δ_{safe}/τ_{1})/(log(1/γ(ζ)))( )⌉},
-ζ_{end} :=_{2 }^{1}min{(3)/(4)δ_{safe}, τ_{1} γ(ζ)^{−(M∗−1)}} ≥ (15(1 + ρ))/(232ρ)ζ.
-```
+$$
+\begin{aligned}M_*&:=\max\left\{1,\left\lceil\frac{\log_+(\frac34\delta_{\mathrm{safe}}/\tau_1)}{\log(1/\gamma(\zeta))}\right\rceil\right\},\\ \zeta_{\mathrm{end}}&:=\frac12\min\left\{\frac34\delta_{\mathrm{safe}},\,\tau_1\,\gamma(\zeta)^{-(M_*-1)}\right\}\ge\frac{15(1+\rho)}{232\rho}\,\zeta.\end{aligned}
+$$
 
 Let L_{max}:= max{L_{0}(ζ), L_{0}(ζ_{end})}, and let p^{∗}_{suﬀ}(ε; η, λ) denote the right-hand side of (8.68) with L_{0}(ζ) replaced by L_{max} in the first two arguments and kept as L_{0}(ζ) in the third when M_{∗}≥2 (and replaced by L_{0}(ζ_{end}) when M_{∗}= 1). Then for every fractional slack θ∈(0, 1) and every p ∈[0,(1 −θ)p^{∗}_{suﬀ}(ε; η, λ)], every σ∈𝒮_{−}(ε) is detected by an explicit legal word w of total control length N_{c}≤(M_{∗}−1)L_{0}(ζ) + L_{0}(ζ_{end}) and total readout length
 
-```text
-N_{m} ≤ N_{m}^{∗} := (log 2(d −1)/τ_{1})/(2 log ρ)( )+ (M_{∗}−1)(1 +(log(400/29))/(2 log ρ))+ 1 (8.81)
-```
+$$
+N_m\le N_m^*:=\frac{\log(2(d-1)/\tau_1)}{2\log\rho}+(M_*-1)\left(1+\frac{\log(400/29)}{2\log\rho}\right)+1\tag{8.81}
+$$
 
 <!-- Source PDF page 91 -->
 
@@ -189,10 +183,9 @@ qr_{max}^{|w|−1} yields W_{best}(ε, p; η, λ) ≤ (q)/(rmax)((B)/(B−1))^{l
 
 (ii) Tier 2 (Exact Moran–Kraft trace-retention cost counting): Let κ_{∗}>1 be the unique solution to Φ(κ_{∗}) :=∑_{u∈𝒰}p_{u}^{κ∗}+ d(qα)^{κ∗} = 1 (since Φ(1) =1 + q(d −1)(1 −η)>1). Discarding trailing pure-control suffixes and applying exact B-ary tree-leaf conservation yields, with zero logarithmic or +δ loss,
 
-```text
-_{q} ( )1/κ∗
-W_{best}(ε, p; η, λ) ≤_{rmin} (d)/(B −1) δ_{ε}^{scost}, s_{cost} := (d −1)/(κ_{∗}), (8.85)
-```
+$$
+W_{\mathrm{best}}(\varepsilon,p;\eta,\lambda)\le\frac{q}{r_{\min}}\left(\frac{d}{B-1}\right)^{1/\kappa_*}\delta_\varepsilon^{\,s_{\mathrm{cost}}},\qquad s_{\mathrm{cost}}:=\frac{d-1}{\kappa_*},\tag{8.85}
+$$
 
 which strictly sharpens Tier 1 (s_{cost}> s_{len}) whenever {p_{u}}_{u∈𝒰} ∪{qα} are not all equal.
 
@@ -200,9 +193,9 @@ which strictly sharpens Tier 1 (s_{cost}> s_{len}) whenever {p_{u}}_{u∈𝒰} �
 
 transition matrix M(}κ, θ) yields, for every s < s^{Lud}_{low} := sup{(d−1+θ/(2 log ρ))/(κ) : κ > 0, θ≥
 
-```text
-0, ρ_{PF}(M(κ, θ)) < 1 ,
-```
+$$
+0,\ \rho_{\mathrm{PF}}(M(\kappa,\theta))<1\},
+$$
 
 W_{best}(ε, p; η, λ) < ε^{s} ∀ sufficiently small ε > 0, (8.86)
 
@@ -242,13 +235,9 @@ In every case (t_{0} < M_{∗}−1 and t_{0} = M_{∗}−1), the base step satis
 
 For the length and weight bounds, clearly N_{c}≤(M_{∗}−1)L_{0}(ζ) + L_{0}(ζ_{end}), while using the exact algebraic cancellation (4ρ)/((1+ρ)^{2}ζ)· γ(ζ)= (400)/(29) (and (200)/(29) for γ_{Lud}) in k_{max}(ζ) gives, for every
 
-```text
-0 ≤t_{0}≤M_{∗}−1,
-t∑_{0}−1
-N_{m} = k_{t} + r(t_{0})
-t=0( )
-≤ t_{0} 1 +(log(1/γ(ζ)) + log(400/29))/(2 log ρ) + 1 +(log(2(d −1)/τ_{1}) −t_{0} log(1/γ(ζ)))/(2 log ρ) ≤ N_{m}^{∗},
-```
+$$
+\begin{aligned}&0\le t_0\le M_*-1,\\N_m&=\sum_{t=0}^{t_0-1}k_t+r(t_0)\\&\le t_0\left(1+\frac{\log(1/\gamma(\zeta))+\log(400/29)}{2\log\rho}\right)+1+\frac{\log(2(d-1)/\tau_1)-t_0\log(1/\gamma(\zeta))}{2\log\rho}\le N_m^*,\end{aligned}
+$$
 
 <!-- Source PDF page 93 -->
 
@@ -286,13 +275,13 @@ Fix W ∈(0, q] and t:=W/q∈(0, 1]. Since r_{max}<1, the set of internal nodes 
 
 and non-decreasing tr E_{w0}) to a canonical word obeying the stated forbidden-transition rules: Φ_{m}^{(η,λ}_{j}^{)†}∘Φ_{m}^{(η,λ}_{l}^{)†} =Φ_{m}^{(η,λ}_{l}^{)†}∘Φ_{m}^{(η,λ}_{j}^{)†} (all p, η, λ), Φ^{(}_{q}^{p}_{B}^{)†}∘Φ_{q}^{(p}_{A}^{)†} =Φ_{q}^{(p}_{A}^{)†}∘Φ_{q}^{(p}_{B}^{)†} (all p, η, λ), and
 
-at p = 0 both bb^{−1} → ε and Φ_{m}^{(η,λ}_{j}^{)†}∘Φ_{z}^{(0)†} = Φ_{z}^{(0)†}∘Φ_{m}^{(η,λ}_{j}^{)†} (z ∈{A^{±}_{Z}^{1}, B_{Z}^{±1}}). Termination of∑this rewriting system is guaranteed by strict descent of the lexicographic tuple
+at p = 0 both bb^{−1} → ε and Φ_{m}^{(η,λ}_{j}^{)†}∘Φ_{z}^{(0)†} = Φ_{z}^{(0)†}∘Φ_{m}^{(η,λ}_{j}^{)†} (z ∈{A^{±}_{Z}^{1}, B_{Z}^{±1}}). Termination ofthis rewriting system is guaranteed by strict descent of the lexicographic tuple
 
-```text
-(|w_{0}|, −_{i: w0,i∈ℳ}i, #{(i < k) : w_{0,i} ∈ Q_{B}, w_{0,k} ∈ Q_{A}}, #{(i < k) : w_{0,i} = m_{j}, w_{0,k} =
-```
+$$
+\big(|w_0|,-\sum_{i:\,w_{0,i}\in\mathcal M}i,\ \#\{(i<k):w_{0,i}\in Q_B,w_{0,k}\in Q_A\},\ \#\{(i<k):w_{0,i}=m_j,w_{0,k}=m_l,j>l\}\big)
+$$
 
-m_{l}, j> l}). For any κ > 0, θ≥0 with ρ_{PF}(M(κ, θ)) < 1, (I−M(κ, θ))^{−1}=∑^{∞}_{ℓ=0}M(κ, θ)^{ℓ} converges; by Markov’s inequality applied to (8.77) and (8.80), the number of canonical measurement-terminated words with tr E_{w0} ≥ W and n_{m}(w_{0}) ≥ m_{min}(ε, η) is at most C(κ, θ)W^{−κ}e^{−θmmin(ε,η)}. Pairing with δ_{ε}^{d−1} gives C^{′}(κ, θ)ε^{d−1+θ/(2 log ρ)−κs} → 0 for every s < (d−1+θ/(2 log ρ))/(κ), proving (8.86). (Without commutations, M(κ, θ) reduces to scalar ∑_{u}p_{u}^{κ}+ d(qα)^{κ}e^{θ}< 1, yielding s_{tilt}.)
+. For any κ > 0, θ≥0 with ρ_{PF}(M(κ, θ)) < 1, (I−M(κ, θ))^{−1}=∑^{∞}_{ℓ=0}M(κ, θ)^{ℓ} converges; by Markov’s inequality applied to (8.77) and (8.80), the number of canonical measurement-terminated words with tr E_{w0} ≥ W and n_{m}(w_{0}) ≥ m_{min}(ε, η) is at most C(κ, θ)W^{−κ}e^{−θmmin(ε,η)}. Pairing with δ_{ε}^{d−1} gives C^{′}(κ, θ)ε^{d−1+θ/(2 log ρ)−κs} → 0 for every s < (d−1+θ/(2 log ρ))/(κ), proving (8.86). (Without commutations, M(κ, θ) reduces to scalar ∑_{u}p_{u}^{κ}+ d(qα)^{κ}e^{θ}< 1, yielding s_{tilt}.)
 
 <!-- Source PDF page 94 -->
 
@@ -300,11 +289,7 @@ m_{l}, j> l}). For any κ > 0, θ≥0 with ρ_{PF}(M(κ, θ)) < 1, (I−M(κ, θ
 
 [0, 1]. Deleting any adjacent inverse pair bb^{−1} inside the pure-control prefix u=u_{1}bb^{−1}u_{2}
 
-```text
-tr E
-```
-
-gives E_{w} =p_{b}p_{b}−1[(1 −p)^{2}E_{u1u2mjw}′+ (1 −(1 −p)^{2})(u_{2}mjw^{′})/(d)(∏_{u1}p_{a})I_{d}] with exact trace p_{b}p_{b}−1 tr E_{u1u2mjw}′ <tr E_{u1u2mjw}′; since tr(σ_{ψ}(ε)I_{d})=1>0, detection is preserved while weight strictly increases. Similarly, commuting q_{B}q_{A} → q_{A}q_{B} inside u preserves E_{w} identically. Thus every σ_{ψ}(ε) detected at weight ≥ W has a detecting word with canonical
+gives $E_w=p_b p_{b^{-1}}\left[(1-p)^2E_{u_1u_2m_jw'}+(1-(1-p)^2)\frac{\operatorname{tr}E_{u_2m_jw'}}d\left(\prod_{u_1}p_a\right)I_d\right]$ with exact trace p_{b}p_{b}−1 tr E_{u1u2mjw}′ <tr E_{u1u2mjw}′; since tr(σ_{ψ}(ε)I_{d})=1>0, detection is preserved while weight strictly increases. Similarly, commuting q_{B}q_{A} → q_{A}q_{B} inside u preserves E_{w} identically. Thus every σ_{ψ}(ε) detected at weight ≥ W has a detecting word with canonical
 
 prefix u, which by (8.77) and (8.80) must obey ∏^{|}_{i}^{u}_{=1}^{|} p_{ui} ≥ W_{ctrl} := W/[q(qα)^{mmin(ε,η)−1}], and by Lemma 8.17(c) must lie in ∪^{d}_{l=1}B_{FS}(V_{u}^{∗}e_{l}, min{1,(1)/(λ)δ_{ε}}) independent of j and w^{′}.
 
@@ -366,9 +351,9 @@ p^{unif}_{crit}(ε; η, λ, ε^{s}) ≍_{d,η,𝒰,s} p^{sup}_{crit}(ε; η, λ,
 
 with matching prefactor (dγ_{S})/(d−1)(1 −o(1)) on λ/ε →∞ and exact linear-regime iff λ(ε) =
 
-```text
-O(ε).
-```
+$$
+O(\varepsilon).
+$$
 
 (ii) Completely effective, zero-hidden-constant separation on ℐ_{p,}^{sym}_{1/2}^{,SU(4)}_{,λ} (without Bourgain– Gamburd): By 50-digit interval-arithmetic certification of the 167-point circle cover {k arccos(3/5) mod π: |k| ≤83} (L_{0}= 498, cap ζ≤0.004912 < ζ_{0}; verify_09 [9.3]), at the completely explicit common budget exponent s=390 (for λ=0; s=497 for λ ≤Cε), for all sufficiently small ε > 0 coherent Lüders unconditionally satisfies
 
@@ -416,9 +401,9 @@ Theorem 8.23(a)’s compiler uses F_{j}^{1/2} solely for cooling along |e_{1}⟩
 
 Proof. (a) Given σ ∈𝒮_{−}(ε) with ground eigenvector |ψ⟩, apply Lemma 8.7(a)–(b) at η_{eﬀ} =0 with α_{0}:= 1 −(log(1/ε))^{−1} and sin^{2}ϑ_{0}= ((1−α_{0})ε)/(1+dε) to obtain u ∈𝒰^{n} with
 
-```text
-n = ⌈((d −1) log 4(1 + dε)/((1 −α_{0})ε))/(γ_{S})( )⌉ = (d −1)/(γ_{S})log(1/ε) + O(log log(1/ε))
-```
+$$
+n=\left\lceil\frac{(d-1)\log\big(4(1+d\varepsilon)/((1-\alpha_0)\varepsilon)\big)}{\gamma_S}\right\rceil=\frac{d-1}{\gamma_S}\log(1/\varepsilon)+O(\log\log(1/\varepsilon))
+$$
 
 and x_{u,j}(σ) ≤−α_{0}ε. For any 0 ≤ p ≤ 1 −(1 + dα_{0}ε)^{−(1−θ)/n} (which equals (1 −θ)(dγ_{S})/(d−1)(1 − o(1))(ε)/(log(1/ε))), we have (1 −p)^{n}(1 −d x_{u,j}(σ)) ≥(1 + dα_{0}ε)^{θ}, so the sharp-readout pairing obeys
 
@@ -432,19 +417,11 @@ choosing k:= ⌈(log(2/δ+d+1))/(2 log ρ)⌉= (log(1/ε))/(2 log ρ)+O_{d,η,θ
 
 <!-- Source PDF page 97 -->
 
-proving the first bound in (8.89). The exact trace formula of Theorem 8.11(c) yields tr E_{um}^{conf}_{k}=
-
-```text
-j
-```
+proving the first bound in (8.89). The exact trace formula of Theorem 8.11(c) yields $\operatorname{tr}E_{um_j^k}^{\mathrm{conf}}=$
 
 (∏^{n}_{i=1}p_{ui})q^{k}(α^{k}+ (d −1)β^{k})≥p^{n}_{min}(qα)^{k} =ε^{sach∗+O(log log(1/ε)/ log(1/ε))}, which is ≥ε^{s} for every fixed s>s^{∗}_{ach} and all sufficiently small ε≤ε_{0}(s, θ). Pairing with the universal upper bound p^{sup}_{crit}(ε; η, 1, ε^{s}) ≤p^{conf}_{crit}(ε; η) ≤ (d log A)/(d−1)(1 + o(1))(ε)/(log(1/ε)) gives (8.90).
 
-```text
-∗
-```
-
-(b) Part (i) combines Theorem 8.23(a) (choosing ν := (s−s_{ach})/(2s^{∗}_{ach}) > 0 so c ε^{(1+ν)sach∗} ≥ ε^{s}
+(b) Part (i) combines Theorem 8.23(a) (choosing $\nu:=\frac{s-s^*_{\mathrm{ach}}}{2s^*_{\mathrm{ach}}}>0$ so c ε^{(1+ν)sach∗} ≥ ε^{s}
 
 for small ε), part (a) at λ = 1, and the unconstrained upper bounds of Theorems 8.14(a) and 8.19(b)–(c). For (ii), 50-digit interval arithmetic (mpmath.iv in verify_09 [9.3]) certifies that {k arccos(3/5) mod π : |k| ≤ 83} has maximal half-gap r_{ub} ≤ 0.01168719, so the 6-angle Schmidt–Euler map of Theorem 7.1(b) and Lemma 7.6 covers ℂP^{3} within sin^{2}ϑ ≤ δ_{v}^{2}(1 −δ_{v}^{2}/4)≤0.00491115<ζ_{0}≈0.00772542 using control length at most L_{0}=6 × 83=498. Running the fixed-cover adaptive-tail construction of Theorem 8.23(a) using 𝒲_{ζ} uniformly for all blocks (so L_{max}= L_{0}= 498 identically, with M = max{1, ⌈log_{+}((3)/(4)δ_{safe}/τ_{1})/ log(1/γ_{Lud}(ζ))⌉} and N_{c}≤(M+ 1)L_{0}, absorbing the fixed O(1) extra block p^{L}_{0}^{0} into the strict exponent slack) at θ= (1)/(2) and (α_{1}, α_{2}, α_{3}) = ((1)/(12),(1)/(2),(1)/(6)) yields 1 −α_{1} −α_{2} −α_{3}= (1)/(4), so d(1 −α_{1} −α_{2} −α_{3})ε = ε. For all ε ∈(0, 0.0051], the third term 1 −(1 + ε)^{−1/498} is strictly the binding minimum in (8.68) (verify_09 [9.3]), supplying sufficient noise (1 −θ)p^{∗}_{suﬀ} = (1)/(2)[1 −(1 + ε)^{−1/498}] and normalized margin at most −θ(1−α_{1} −α_{2} −α_{3})(ε)/(1+4ε) = −(ε)/(8(1+4ε)) via (8.82). Evaluating the resulting weight exponent of (8.82) gives 389.9506 < 390 (λ = 0, using γ_{Lud}) and 496.6014 < 497 (λ ≤Cε, using γ), while L^{gold}_{0} ((1)/(2)) = 1,218 yields 1,289.0409 < 1,290, so all O(1) prefactors are absorbed for all sufficiently small ε> 0. Part (iii) verifies unitarity, determinant 1, and exact Bloch rotation cosine (|2/√5|^{2}−1 −1)/2=−3/5 for {(I± 2iσ_{a})/√5}_{a∈{x,y,z}} (verify_09 [9.3]) and substitutes the proved exact spectral gap γ_{S}= log(3/√5) of [48, Theorem 1.1] on L^{2}_{0}(S^{2}) = L^{2}_{0}(ℂP^{ 1}) into (i) and (a), giving s^{LPS}_{ach} ≈8.6542475<9. Part (c) follows immediately by comparing the explicit proved exponents in Theorem 8.23(a)–(b) and part (a).
 
@@ -456,9 +433,9 @@ Corollary 8.25 (Certified Representative Shared-Budget Legal Words and Adaptive-
 
 (4)/(49), q= (9)/(49)): Consider the canonical near-boundary witness σ_{ψc}(10^{−2}) with |ψ_{c}⟩:= (19|00⟩+4|11⟩)/(√377)
 
-```text
-(tr σ_{ψc}= 1,λ_{min}= −10^{−2}).
-```
+$$
+(\operatorname{tr}\sigma_{\psi_c}=1,\ \lambda_{\min}=-10^{-2}).
+$$
 
 • All-word classical-confusion survival at p= (3)/(200) =0.015: Because n_{max}(0.015, 10^{−2})≈ 2.5951 < 3, exhaustive evaluation of all 111 prefixes u ∈∪^{2}_{n=0}𝒰_{10}^{n} (minimum +0.004713) plus the analytic n≥3 lower bound +0.001525 certifies that σ_{ψc}(10^{−2}) survives all infinitely many words of ℐ_{0}^{sym}_{.015}^{,SU(4)}_{,1/2,1} regardless of weight.
 
@@ -466,9 +443,9 @@ Corollary 8.25 (Certified Representative Shared-Budget Legal Words and Adaptive-
 
 p_{Haar}^{conf}) and at λ=ε= (1)/(100) with identical weight and exact pairing −(71,319,488,873)/(72,917,287,343,750) ≈
 
-```text
-−0.000978.
-```
+$$
+-0.000978.
+$$
 
 <!-- Source PDF page 98 -->
 

@@ -47,9 +47,9 @@ Around the fiducial point (u_{0}, r_{0}) = (U_{0}, R_{0}) with R_{0} = √α^{�
 
 h_{×} = q_{×} for fibre Riemann normal coordinates and setting α^{′} = 1 with ε^{2} stripped inside local vertex formulas, restoring ε^{2}= α^{′}/R_{0}^{2} in physical observables):
 
-```text
-h^{A}_{++}= w_{c}X^{2} +(4)/(3)h^{2}_{×}, h^{A}_{××}= w_{c}X^{2} +(4)/(3)h^{2}_{+}, h^{A}_{+×}= −(4)/(3)h_{+}h_{×}, ϕ^{A}= −√β X^{2}, (2.7)
-```
+$$
+h^A_{++}=w_cX^2+\frac43h_\times^2,\qquad h^A_{\times\times}=w_cX^2+\frac43h_+^2,\qquad h^A_{+\times}=-\frac43h_+h_\times,\qquad\phi^A=-\sqrt\beta\,X^2,\tag{2.7}
+$$
 
 where w_{c}:= 2√β= 2√23/3 (and ϕ^{A} is the O(ε^{2}) logarithmic-dilaton perturbation around r= R_{0}, distinct from the zeroth-order linear dilaton s_{a}q^{a}). Applying the linearized target-space diffeomorphism
 
@@ -87,9 +87,9 @@ strictly independent of the one-loop dressing switch, the two-loop Metsaev–Tse
 
 (y_{1}, y_{2}) = (R_{0}ψ, w/R_{0}) with traceless radial warp ds^{2}_{ﬁb,tw}= dy_{1}^{2}+e^{4εy1}dy_{2}^{2}+w_{c}X^{2}(dy_{1}^{2}−dy_{2}^{2}) and shifted dilaton Φ_{tw}= Φ_{Ernst} + 2εy_{1} −(1)/(2)w_{c}X^{2}, the exact O(ε^{2}) Riemann normal coordinate map
 
-```text
-y_{1}= h_{+} + εh^{2}_{×}−(4)/(3)ε^{2}h_{+}h^{2}_{×}+ O(ε^{3}), y_{2}= h_{×} −2εh_{+}h_{×} + ε^{2}h_{×}((8)/(3)h^{2}_{+}−(4)/(3)h^{2}_{×})+ O(ε^{3}) (2.11)
-```
+$$
+y_1=h_++\varepsilon h_\times^2-\frac43\varepsilon^2h_+h_\times^2+O(\varepsilon^3),\qquad y_2=h_\times-2\varepsilon h_+h_\times+\varepsilon^2 h_\times\left(\frac83h_+^2-\frac43h_\times^2\right)+O(\varepsilon^3)\tag{2.11}
+$$
 
 followed by the traceless-warp diffeomorphism ξ^{tw}= (0, −(1)/(4)w_{c}(h^{2}_{+}−h^{2}_{×}),(1)/(2)w_{c}X^{2}h_{+}, −(1)/(2)w_{c}X^{2}h_{×}) transforms (ds^{2}_{ﬁb,tw}, Φ_{tw}) identically into Chart B (2.9) up to the linear term +2εh_{+} in Φ_{tw}, which is an O(ε) SO(2) rotation of the spacelike dilaton axis in the (X̂^{1}, h_{+}) plane with sin φ =√12/11 ε (preserving η_{ab} identically and entering the quartic metric perturbation only at O(ε^{3})).
 
@@ -115,10 +115,9 @@ At level (1, 1) (one right-moving k_{σ}= +1 graviton and one left-moving k_{σ}
 
 On ℂ^{4∼}=ℂ^{2}_{R}⊗ℂ_{L}^{2} (with tensor ordering |i⟩_{R} ⊗|j⟩_{L} permuted to (2.13)), define the right- and left-moving gravitational Stokes and circular-helicity operators in terms of Pauli matrices σ_{x}, σ_{y}, σ_{z}:
 
-```text
-Q_{R}= σ_{z}⊗I_{2}, U_{R}= σ_{x} ⊗I_{2}, Ŝ_{R}= (−σ_{y}) ⊗I_{2}, Q_{L}= I_{2} ⊗σ_{z}, U_{L}= I_{2} ⊗σ_{x}, Ŝ_{L}= I_{2} ⊗(−σ_{y}).
-(2.14)
-```
+$$
+Q_R=\sigma_z\otimes I_2,\quad U_R=\sigma_x\otimes I_2,\quad\widehat S_R=(-\sigma_y)\otimes I_2,\qquad Q_L=I_2\otimes\sigma_z,\quad U_L=I_2\otimes\sigma_x,\quad\widehat S_L=I_2\otimes(-\sigma_y).\tag{2.14}
+$$
 
 In oscillator form, Q^{(0)}_{R} =a^{†}_{+}a_{+}−a^{†}_{×}a_{×}, U^{ (0)}_{R} =a^{†}_{+}a_{×}+ a_{×}^{†}a_{+}, and Ŝ_{R}^{(0)}=i(a^{†}_{+}a_{×}−a_{×}^{†}a_{+}) (where a^{†}_{i} := α_{−}^{i}_{1}, ã^{†}_{j} :=α̃_{−}^{j}_{1}), satisfying the 𝔰𝔲(2) commutation relations [Q_{R}, U_{R}]=−2iŜ_{R}, [U_{R},Ŝ_{R}]=−2iQ_{R}, and [Ŝ_{R}, Q_{R}] = −2iU_{R}. Right- and left-circular single-graviton helicity eigenstates are
 

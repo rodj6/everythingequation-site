@@ -22,6 +22,7 @@ import { boundaryView, entryViews, historyView, type AtlasViewId } from "@/data/
 import type { InstrumentPart } from "./engine/config";
 import { initialBoundary, type BoundaryState } from "./lenses/boundary";
 import { initialHistory, type HistoryState } from "./lenses/history";
+import { readLab, writeLab, type Lab } from "./labs";
 import { pictureFromQuery, type AtlasPicture } from "./quality";
 
 export type AtlasMode = "explore" | "guided" | "trace";
@@ -155,6 +156,8 @@ export interface AtlasAddress {
   view: AtlasViewId;
   boundary: BoundaryState;
   history: HistoryState;
+  /** An open exhibit, layered over everything above: closing it leaves the rest as it was. */
+  lab: Lab | null;
 }
 
 const isStage = (value: string | null): value is AtlasStage => Boolean(value && (stageOrder as string[]).includes(value));
@@ -210,7 +213,7 @@ export function readAddress(search: string): AtlasAddress {
     retain: params.get("retain") !== "0",
   };
 
-  return { mode, stage, focus, tab, tour, trace: activeRoute?.id ?? null, aperture, probe, picture, view, boundary, history };
+  return { mode, stage, focus, tab, tour, trace: activeRoute?.id ?? null, aperture, probe, picture, view, boundary, history, lab: readLab(params) };
 }
 
 /** The view an entry asks for when it is a stop of a tour: its own plate view, or the whole instrument. */
@@ -255,41 +258,8 @@ export function writeAddress(url: URL, state: AtlasAddress): URL {
     params.delete("view");
     set("quality", state.picture);
   }
+  writeLab(params, state.lab);
   return url;
-}
-
-// ───────────────────────────── Prepared pictures ─────────────────────────────
-
-/** Folder of the prepared pictures. A new set of pictures gets a new folder. */
-export const STILLS_PATH = "/atlas-stills/v3";
-/** The iris settings a prepared picture exists for. */
-export const STILL_APERTURES = [0.08, 0.38, 0.9] as const;
-/** Stages that have a picture for each iris setting; the others have one, at the default opening. */
-const STILL_APERTURE_STAGES = new Set<AtlasStage>(["overview", "aperture", "readout"]);
-
-export function nearestStillAperture(aperture: number): number {
-  return STILL_APERTURES.reduce((best, value) => (Math.abs(value - aperture) < Math.abs(best - aperture) ? value : best), STILL_APERTURES[1]);
-}
-
-/** Address of the prepared picture for a stage. `shape` is "wide" for landscape frames, "tall" for narrow ones. */
-/** Stages that also have pictures with the second probe in the light. */
-const STILL_PROBE_STAGES = new Set<AtlasStage>(["overview", "readout"]);
-
-/** True when a prepared picture can show the second probe for this stage. */
-export function stillShowsProbe(stage: AtlasStage): boolean {
-  return STILL_PROBE_STAGES.has(stage);
-}
-
-/** Address of the prepared picture for a stage. `shape` is "wide" for landscape frames, "tall" for narrow ones. */
-export function stillUrl(stage: AtlasStage, aperture: number, shape: "wide" | "tall", probe = false): string {
-  const opening = STILL_APERTURE_STAGES.has(stage) ? nearestStillAperture(aperture) : DEFAULT_APERTURE;
-  const withProbe = probe && STILL_PROBE_STAGES.has(stage) ? "-p" : "";
-  return `${STILLS_PATH}/${stage}-${Math.round(opening * 100).toString().padStart(2, "0")}${withProbe}-${shape}.webp`;
-}
-
-/** Address of the prepared picture for the plate views: the readout plate, faced and clear. */
-export function plateStillUrl(shape: "wide" | "tall"): string {
-  return `${STILLS_PATH}/plate-${shape}.webp`;
 }
 
 export { stageOrder };

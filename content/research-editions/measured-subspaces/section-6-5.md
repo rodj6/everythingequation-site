@@ -105,11 +105,9 @@ Proof. The metric assertion of Lemma 2.15 needs only the local relative size and
 
 For H>0 use the complete valuated interval [o,σ_{H}o] and its ordinary filtrations
 
-```text
-^{⎧}⎪_{⎨}σ_{H}o a≤−H,
-B_{H}(a)=_{⎪}(σ_{−a}B∨o)∧σ_{H}o −H<a≤0,
-^{⎩}o a>0.
-```
+$$
+B_H(a)=\begin{cases}\sigma_H o&a\le-H,\\(\sigma_{-a}B\vee o)\wedge\sigma_H o&-H<a\le0,\\o&a>0.\end{cases}
+$$
 
 Continuity in the interior follows from the drift and contraction, and the endpoint conventions give left continuity. For u>0 the directed loss from B_{H}(a) to C_{H}(a−u) is zero unless −H+u<a≤0. Elsewhere in this interval it is bounded by r(B,σ_{u}C). At a=−Hv, 0<v<1, it tends to that bound as H→∞, since undoing the common shift clips the two points between P_{Hv} and P_{−H(1−v)}. The clipping errors vanish by the tails. Apply dominated convergence in v,u in both directions, with the integrable majorant from the metric triangle through σ_{u/2}o. This gives
 
@@ -193,11 +191,7 @@ t≥0
 
 The join increases with t. Intersecting with P_{a} and shifting by τ_{−a} gives the same join, with parameter t+a. It is therefore pure and minimal by the same identity for any pure majorant. Since t as a matrix commutes with shifts and to≤o, its image of each expanded term is below tŜ. Images commute with increasing joins
 
-```text
-̂
-```
-
-as checked on cuts. This proves the saturated image assertion. Minimality gives Ŝ∨T=Ŝ∨T̂. For integral n≥0,
+as checked on cuts. This proves the saturated image assertion. Minimality gives $\widehat{S\vee T}=\widehat{\hat S\vee\hat T}$. For integral n≥0,
 
 ```text
 d_{n+1}(S)−d_{n}(S)=r(S∧P_{n},P_{n+1})=d_{1}(o∧τ_{−n}S).
@@ -223,9 +217,9 @@ For the first identity split the loss from S to P_{n} through K_{n}, which conta
 
 The pure metric is rk S+rk T−2 rk(S∧T ). The triangle inequality and contraction of the lattice operations follow from modularity as in Lemma 2.6. The cut metric at depth m is bounded by m times this metric, by using the cut of the common meet. Thus a Cauchy sequence has compatible limits at all cuts. Its limit is pure, since S∧P_{a}=τ_{a}S passes to each cut m>a by modularity on the left and translation of the (m−a)-cut on the right. Ranks converge by the unit cut. Finally the metric equals
 
-```text
-_{n}sup_{≥1}(2d_{n}(S∨T)/n−rkS−rkT)
-```
+$$
+\sup_{n\ge1}(2d_n(S\vee T)/n-\operatorname{rk}S-\operatorname{rk}T)
+$$
 
 by the upper bound, limit and modularity. This supremum is lower semicontinuous under cut convergence. Letting one index of a Cauchy pair tend to the cut limit thus proves metric convergence. Completeness and the
 
@@ -235,11 +229,9 @@ dimension argument in Lemma 2.4 also give order completeness of the pure lattice
 
 Lemma 6.17 (Integrating a pure flag). Let A(b) ≤o^{I} be decreasing in 𝒞_{I}, pure for each b, and put m=|I|. If rk A(b) −m1_{{b<0}} is integrable, the following join in 𝒞_{I} exists in ℒ_{I} and satisfies
 
-```text
-_{∨} ∫
-B= τ_{−b}A(b), valB= (rkA(b)−m1_{{b<0}})db.
-b∈ℝ^{ℝ}
-```
+$$
+B=\bigvee_{b\in\mathbb R}\tau_{-b}A(b),\qquad\operatorname{val}B=\int_{\mathbb R}(\operatorname{rk}A(b)-m\mathbf{1}_{\{b<0\}})\,\mathrm db.
+$$
 
 For arbitrary, possibly impure D(b) ≤o in 𝒞_{I} with τ_{−b}D(b) ≤N ∈ℒ_{I} for all b, and ϕ>0, provided the indicated integrand is integrable,
 
@@ -334,9 +326,9 @@ Proposition 6.20 (Comparison in every arity). There are equivariant order maps L
 
 Proof. Use the presentations Az with Kz=0, z_{i} in designated steps, of Lemma 6.6. Here A is a matrix local to the proof. Clear denominators in the equations, and multiply the output by a common positive integer to make its matrix integral, which does not change the rational image. Let D be the product of the proposed local steps and use
 
-```text
-A(D̂∩kerK)
-```
+$$
+A(\widehat{D\cap\ker K})
+$$
 
 for the image of the presentation. The product is pure by the shift and direct sum laws. The rank of this expression equals
 
@@ -427,11 +419,9 @@ where the superscript s refers to the actual test data on both blocks. By Lemma 
 
 To separate the successive losses set
 
-```text
-_{∨}n
-C_{0}=D_{0}∨ τ_{iθ}W_{i}∨P_{(n+1)θ}, C_{i}=C_{i−1}∨τ_{iθ}D_{i}.
-i=1
-```
+$$
+C_0=D_0\vee\bigvee_{i=1}^n \tau_{i\theta}W_i\vee P_{(n+1)\theta},\qquad C_i=C_{i-1}\vee\tau_{i\theta}D_i.
+$$
 
 For i≥1, C_{i−1}≤D_{i−1}∨τ_{iθ}W_{i}∨P_{(i+1)θ}. Indeed previous terms are below D_{i−1} and the remaining later terms are in the last cut. Intersect the bound with P_{iθ}. The last two terms already lie in that cut, so modularity and purity of D_{i−1} give τ_{iθ}(D_{i−1}∨W_{i}∨P_{θ}). Consequently
 

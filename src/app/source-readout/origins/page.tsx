@@ -81,7 +81,14 @@ export default function SourceReadoutOrigins() {
 
     <section id="reading" className="card-surface scroll-mt-24 p-6">
       <h2 className="text-2xl font-bold tracking-tight">Follow the development</h2>
-      <ul className="mt-5 space-y-3 text-sm leading-relaxed text-glow"><li><Link href="/source-readout#foundations">Read the seven mathematical foundations and physical witness →</Link></li><li><Link href="/source-readout#constructive">Read the constructive sources, readers and certification results →</Link></li><li><Link href="/sealed-or-leaky">Continue into hidden information and operational access →</Link></li><li><Link href="/monograph">Explore the wider source-to-readout architecture →</Link></li><li><Link href="/legacy/what-is-the-everything-equation">Consult the preserved historical Everything Equation page →</Link></li></ul>
+      <ul className="mt-5 space-y-3 text-sm leading-relaxed text-glow">
+        <li><Link href="/source-readout#foundations">Read the seven mathematical foundations and physical witness →</Link></li>
+        <li><Link href="/source-readout#constructive">Read the constructive sources, readers and certification results →</Link></li>
+        <li><Link href="/sealed-or-leaky">Continue into hidden information and operational access →</Link></li>
+        <li><Link href="/monograph">Explore the wider source-to-readout architecture →</Link></li>
+        <li><Link href="/legacy/what-is-the-everything-equation">Consult the preserved historical Everything Equation page →</Link></li>
+        <li><Link href="/legacy/monograph">Read the original Tier-0 monograph introduction and reading guide →</Link></li>
+      </ul>
     </section>
   </article>;
 }

@@ -14,7 +14,14 @@ export interface LampPart {
   group: THREE.Group;
   /** The glowing window; its brightness follows the lamp level. */
   window: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  /** Draw the six plates of the source cartridge out of the nose (1) or seat them (0). */
+  setApart: (amount: number) => void;
 }
+
+/** The six entries of the source formation package, one thin plate each. */
+export const SOURCE_PLATES = 6;
+/** Position of plate `i` in front of the lamp housing when the cartridge is drawn out. */
+export const sourcePlateX = (i: number, amount = 1): number => FRONT + THREE.MathUtils.lerp(-0.028 - i * 0.004, 0.1 + i * 0.118, amount);
 
 const BODY_RADIUS = 0.56;
 const REAR = -0.72;
@@ -122,6 +129,33 @@ export function createLamp(kit: MaterialKit, fonts: EngravingFonts, postTop: num
   cover.userData.noShadow = true;
   group.add(cover);
 
+  // The cartridge: six thin glass plates that slide out of the nose on two rods.
+  const plates: THREE.Group[] = [];
+  for (let i = 0; i < SOURCE_PLATES; i++) {
+    const plate = new THREE.Group();
+    const r = OPTICS.lampWindowRadius + 0.006;
+    plate.add(new THREE.Mesh(turned([{ x: -0.007, r: r - 0.022, bevel: 0.002 }, { x: -0.007, r, bevel: 0.002 }, { x: 0.007, r, bevel: 0.002 }, { x: 0.007, r: r - 0.022, bevel: 0.002 }], 88, true), kit.brass));
+    const pane = new THREE.Mesh(discX(r - 0.02, 64), kit.glass);
+    pane.userData.noShadow = true;
+    plate.add(pane);
+    plates.push(plate);
+    group.add(plate);
+  }
+  const rails = new THREE.Group();
+  for (const side of [-1, 1]) {
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 14), kit.rod);
+    rod.rotation.z = Math.PI / 2;
+    rod.position.set(0.5, -0.16, side * 0.24);
+    rails.add(rod);
+  }
+  group.add(rails);
+  const setApart = (amount: number) => {
+    plates.forEach((plate, i) => { plate.position.x = sourcePlateX(i, amount); plate.visible = amount > 0.002; });
+    rails.visible = amount > 0.002;
+    rails.position.x = FRONT - 0.06;
+    rails.scale.x = Math.max(0.01, sourcePlateX(SOURCE_PLATES - 1, amount) - FRONT + 0.09);
+  };
+
   // Engraved designation on the operator's side of the body, wrapped to the curve.
   const plate = engravedBand(BODY_RADIUS + 0.002, 0.4, 0.56, 0.5, [400, 300], (ctx, w, h) => {
     ctx.textAlign = "center";
@@ -190,5 +224,6 @@ export function createLamp(kit: MaterialKit, fonts: EngravingFonts, postTop: num
   group.add(relief);
   group.position.set(x0, y0, 0);
   enableShadows(group);
-  return { group, window };
+  setApart(0);
+  return { group, window, setApart };
 }

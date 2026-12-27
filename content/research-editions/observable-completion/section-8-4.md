@@ -85,12 +85,9 @@ a pure-control word (including w = ε), then Φ^{(}_{u}^{p)†}(I_{d}) = p_{u}I_
 
 E_{w}^{(p,0),reset} ∈ C_{eﬀ}(ℐ_{p,}^{reset}_{0} ). If w contains a measurement, decompose w uniquely at its first measurement as w = u m_{j} w^{′} (u ∈𝒰^{n}, m_{j} ∈ℳ, w^{′} ∈ (𝒰 ∪ℳ)^{∗}). By complete positivity,
 
-```text
-E_{w}^{conf}_{′} ∈Herm_{+}(ℂ^{d}),so
-∑ ∑d
-Φ_{m}^{(η}_{j}^{),conf †}(E_{w}^{conf}′ ) = qα P_{j}E_{w}^{conf}′ P_{j}+ qβ P_{l}E_{w}^{conf}′ P_{l} = c_{l} P_{l},
-l≠j l=1
-```
+$$
+\begin{gathered}E_{w'}^{\mathrm{conf}}\in\mathrm{Herm}_+(\mathbb C^d),\ \text{so}\\\Phi_{m_j}^{(\eta),\mathrm{conf}\,\dagger}(E_{w'}^{\mathrm{conf}})=q\alpha\,P_jE_{w'}^{\mathrm{conf}}P_j+q\beta\sum_{l\ne j}P_lE_{w'}^{\mathrm{conf}}P_l=\sum_{l=1}^dc_lP_l,\end{gathered}
+$$
 
 with c_{j} :=qα⟨e_{j}|E_{w}^{conf}_{′} |e_{j}⟩≥0 and c_{l} :=qβ⟨e_{l}|E_{w}^{conf}_{′} |e_{l}⟩≥0 (l≠j). Applying the linear map
 
@@ -108,11 +105,7 @@ This covers zero effects seamlessly (c_{l}= 0 contributes 0 ∈C_{eﬀ}) and hol
 
 Direction 2 (\overline{C_{eff}} (ℐ_{p,}^{reset}_{0} )⊆\overline{C_{eff}} (ℐ_{p,η}^{conf}) for 0≤η<1): Every pure-control word coincides in both instruments. By Lemma 8.4(a) at η= 0, every measurement-containing word w= um_{j}w^{′}
 
-of ℐ_{p,}^{reset}_{0} satisfies E_{w}^{(p,0),reset}= c^{′}_{w}Φ_{u}^{(p)†}(P_{j}) with c^{′}_{w}= qtr(ω_{j}E_{w}^{(p,}_{′}^{0),reset}) ≥0 (if c^{′}_{w}= 0, 0 ∈\overline{C_{eff}} trivially). Since 0≤η<1 implies α>β≥0 and r:=β/α∈[0, 1), induction on k≥1 using P_{a}P_{b}= δ_{ab}P_{a} gives Φ^{(}_{m}^{η}_{k}^{),conf †}(I_{d}) = q^{k}(α^{k}P_{j} +β^{k}(I_{d} −P_{j})). Applying the fixed linear map Φ^{(}_{u}^{p)†}
-
-```text
-j
-```
+of ℐ_{p,}^{reset}_{0} satisfies E_{w}^{(p,0),reset}= c^{′}_{w}Φ_{u}^{(p)†}(P_{j}) with c^{′}_{w}= qtr(ω_{j}E_{w}^{(p,}_{′}^{0),reset}) ≥0 (if c^{′}_{w}= 0, 0 ∈\overline{C_{eff}} trivially). Since 0≤η<1 implies α>β≥0 and r:=β/α∈[0, 1), induction on k≥1 using P_{a}P_{b}= δ_{ab}P_{a} gives $\Phi_{m_j^k}^{(\eta),\mathrm{conf}\,\dagger}(I_d)=q^k(\alpha^kP_j+\beta^k(I_d-P_j))$. Applying the fixed linear map Φ^{(}_{u}^{p)†}
 
 and dividing by (qα)^{k}> 0 yields
 
@@ -132,17 +125,9 @@ strict positive definiteness (E >0⇒Φ^{†}_{b}(E)>0); since E_{ε} =I_{d} >0,
 
 1}, (8.34) immediately equates W, N =W^{⊥}, K̃_{q}^{rec}, K_{q}^{rec}, p^{conf}_{∗} (σ; η)=p^{reset}_{∗} (σ; 0), and (8.35). At p = p_{∗}(σ; 0) with 0 < η < 1, every word w = um_{j}w^{′} satisfies (8.37) with c_{l} > 0 for all l
 
-(since E_{w}^{conf}_{′} > 0); because ∑^{d}_{l=1}E_{um}^{(p∗}_{l}^{,0),reset} = q(∏p_{ui})I_{d} pairs with σ to q(∏p_{ui}) > 0 while each summand is ≥0, at least one summand is strictly positive, giving tr(σE_{w}^{conf}) > 0 for every finite w, while u^{∗}m^{k}_{j}∗ drives tr(σ ̂E_{u}^{conf}_{∗mk∗}) →0.
+(since E_{w}^{conf}_{′} > 0); because ∑^{d}_{l=1}E_{um}^{(p∗}_{l}^{,0),reset} = q(∏p_{ui})I_{d} pairs with σ to q(∏p_{ui}) > 0 while each summand is ≥0, at least one summand is strictly positive, giving tr(σE_{w}^{conf}) > 0 for every finite w, while u^{∗}m^{k}_{j}∗ drives $\operatorname{tr}(\sigma\hat E_{u^* m_{j^*}^k}^{\mathrm{conf}})\to0$.
 
-```text
-j
-```
-
-(c) Using Φ^{(}_{u}^{p)†}(I_{d})=(∏_{i}^{n}_{=1}p_{ui})I_{d} and Φ^{(}_{u}^{p)†}(P_{j})=(∏^{n}_{i=1}p_{ui}) ̂E_{u,j}^{(p,0)} in (8.38) gives E_{um}^{conf}_{k} =
-
-```text
-j
-```
+(c) Using Φ^{(}_{u}^{p)†}(I_{d})=(∏_{i}^{n}_{=1}p_{ui})I_{d} and Φ^{(}_{u}^{p)†}(P_{j})=(∏^{n}_{i=1}p_{ui}) ̂E_{u,j}^{(p,0)} in (8.38) gives $E_{u m_j^k}^{\mathrm{conf}}=$
 
 (∏^{n}_{i=1}p_{ui})q^{k}[(α^{k}−β^{k})Ê_{u,j}^{(p,0)}+ β^{k}I_{d}], whose trace is (∏^{n}_{i=1}p_{ui})q^{k}(α^{k} + (d −1)β^{k}). Pairing with
 
@@ -154,9 +139,9 @@ because Φ_{m}^{(η}_{j}^{),conf †} destroys all off-diagonal coherences of th
 
 Lüders update Ψ_{m}^{(η}_{j}^{)†}(E) = qF^{ 1}_{j}^{/2}EF_{j}^{1/2}, by contrast, preserves off-diagonal coherences while differentially amplifying |e_{j}⟩ against |e_{j}⟩^{⊥} without incurring control depolarization p. We now prove that this breaks through the sharp-readout cone strictly across the entire interior (p, η) ∈
 
-```text
-(0, 1)^{2}.
-```
+$$
+(0,1)^2.
+$$
 
 Theorem 8.12 (Exact Characterization and Certified All-Word Separation for the Coherent Lüders Instrument). Maintain the common setup (8.32)–(8.33) for any finite unitary control alphabet 𝒰 on ℂ^{d} (d ≥2).
 
@@ -214,9 +199,9 @@ Full exact word weights and independent Schrödinger forward-propagation replays
 
 Proof. (a) Pure-control words agree across all three instruments. For 0 ≤ η < 1 and any
 
-```text
-(u, j),Ψ_{m}^{(η}_{kj}^{)†}(I_{d})=q^{k}F^{ k}_{j} =q^{k}(α^{k}P_{j}+ β^{k}(I_{d} −P_{j}))=Φ^{(}_{m}^{η}_{kj}^{),conf †}(I_{d}),so(qα)^{−k}E_{um}^{Lud}_{kj} →Φ^{(}_{u}^{p)†}(P_{j})
-```
+$$
+(u,j),\ \Psi_{m_j^k}^{(\eta)\dagger}(I_d)=q^k F_j^k=q^k(\alpha^kP_j+\beta^k(I_d-P_j))=\Phi_{m_j^k}^{(\eta),\mathrm{conf}\,\dagger}(I_d),\ \text{so }(q\alpha)^{-k}E_{um_j^k}^{\mathrm{Lud}}\to\Phi_u^{(p)\dagger}(P_j)
+$$
 
 identically to (8.38), establishing \overline{C_{eff}} (ℐ_{p,}^{reset}_{0} ) = \overline{C_{eff}} (ℐ_{p,η}^{conf}) ⊆ \overline{C_{eff}} (ℐ_{p,η}^{Lud}) (while \overline{C_{eff}} (ℐ_{p,η}^{reset}) ⊆
 
@@ -234,17 +219,17 @@ q⟨e_{j}|E_{w}′|e_{j}⟩Φ_{u}^{(p)†}(P_{j}) (both attaining qΦ^{(}_{u}^{p
 
 cone{P_{1}, . . . , P_{d}} (where D_{0} = ∏F_{j}^{1}_{s}^{/2} is diagonal), giving \overline{C_{eff}} (ℐ_{1}^{Lud}_{,η} ) = cone{P_{1}, . . . , P_{d}} =
 
-```text
-\overline{C_{eff}} (ℐ_{1}^{conf}_{,η} ).
-```
+$$
+\overline C_{\mathrm{eff}}(\mathcal I_{1,\eta}^{\mathrm{conf}}).
+$$
 
 (b) Suppose first that every V_{u} (u ∈𝒰) is monomial in {|e_{j}⟩}, i.e. permutes {P_{1}, . . . , P_{d}}.
 
 Because I_{d} and every F_{j}^{1/2} are diagonal and 𝒟_{p} preserves diagonal matrices, induction on word length shows E_{w}^{Lud} ∈ cone{P_{1}, . . . , P_{d}} for every w ∈ (𝒰 ∪ℳ)^{∗}, whence \overline{C_{eff}} (ℐ_{p,η}^{Lud}) =
 
-```text
-cone{P_{1}, . . . , P_{d}} = \overline{C_{eff}} (ℐ_{p,η}^{conf}).
-```
+$$
+\operatorname{cone}\{P_1,\ldots,P_d\}=\overline{C_{\mathrm{eff}}}(\mathcal I_{p,\eta}^{\mathrm{conf}}).
+$$
 
 Conversely, fix (p, η) ∈ (0, 1)^{2} and suppose some V_{u} (u ∈𝒰) is not monomial. Then for some l∈{1, . . . , d}, the unit vector |ϕ⟩:=V_{u}^{∗}|e_{l}⟩ has at least two nonzero coordinates ϕ_{a}≠0
 
@@ -258,11 +243,7 @@ Hermitian operator
 
 Its computational-basis diagonals satisfy ⟨e_{j}|σ_{c}|e_{j}⟩ = δ_{jb} ≥ 0 (ruling out detection by every
 
-```text
-2
-```
-
-n = 0 sharp effect P_{j}), and its eigenvalues are 0 (multiplicity d−2) and \frac{1\pm\sqrt{1+4c^2}}{2}, so λ_{min}(σ_{c}) =
+n = 0 sharp effect P_{j}), and its eigenvalues are 0 (multiplicity d−2) and $\frac{1\pm\sqrt{1+4c^2}}{2}$, so λ_{min}(σ_{c}) =
 
 (−2c^{2})/(1+√1+4c^{2}) > −c^{2}= −(p)/(d(1−p)). Hence every n ≥1 sharp-readout effect satisfies
 
@@ -298,11 +279,7 @@ whose trace is β^{k} independent of k. Pairing with E_{A}^{Lud}_{Zem01} = p_{AZ
 tr σ_{EW}E_{m}^{Lud}_{k01AZem01} = p_{AZ}p_{e}q^{k+1}β^{k} (1 −s_{2})/(4)−(288)/(625)s_{2} (α)/(β) .
 ```
 
-For the subset 𝒰_{3}= {e, A_{Y} , B_{Y} , B_{Z}} lacking A_{Z} (and equally for 𝒰_{2}, 𝒰_{4}, the 5-control alphabet, and ℐ_{p,η}^{sym,SU(4)}), conjugating by the qubit-exchange operator 𝔽 maps V_{AZ} →→ V_{BZ}, V_{e} →→ V_{e}, P_{01} →→ P_{10}, F_{01} →→ F_{10}, and σ_{EW} →→ σ_{EW}, so the legal word w_{k}^{′} := m_{10}^{k} B_{Z}em_{10} satisfies the exact twin identity tr(σ_{EW}E_{m}^{Lud}_{kBZem10})=p_{BZ}p_{e}q^{k+1}β^{k}[(1−s_{2})/(4)−(288)/(625)s_{2}((α)/(β))^{k/2}] with the identical
-
-```text
-10
-```
+For the subset 𝒰_{3}= {e, A_{Y} , B_{Y} , B_{Z}} lacking A_{Z} (and equally for 𝒰_{2}, 𝒰_{4}, the 5-control alphabet, and ℐ_{p,η}^{sym,SU(4)}), conjugating by the qubit-exchange operator 𝔽 maps V_{AZ} →→ V_{BZ}, V_{e} →→ V_{e}, P_{01} →→ P_{10}, F_{01} →→ F_{10}, and σ_{EW} →→ σ_{EW}, so the legal word w_{k}^{′} := m_{10}^{k} B_{Z}em_{10} satisfies the exact twin identity $\operatorname{tr}(\sigma_{\mathrm{EW}}E_{m_{10}^k B_Z e m_{10}}^{\mathrm{Lud}})=p_{B_Z}p_e q^{k+1}\beta^k\left[\frac{1-s_2}{4}-\frac{288}{625}s_2\left(\frac\alpha\beta\right)^{k/2}\right]$ with the identical
 
 trace ratio and normalized pairing. For every p ∈[0, 1) and η∈(0, 1), s_{2}> 0 and (α/β)^{k/2}→∞ as k →∞, yielding strict negativity and proving (8.41). At (p, η)=((1)/(2),(1)/(2)), k =2 eliminates all square roots (F_{01}^{2} and F^{ 2}_{10} are rational) and gives the exact rational normalized pairing −(277)/(29,320) for both m^{2}_{01}A_{Z}em_{01} and m^{2}_{10}B_{Z}em_{10}, whereas p = (1)/(2) > 1 − (25)/(√1777) ensures all-word classical-confusion survival by Theorems 8.6(b) and 8.11(b).
 
@@ -338,11 +315,7 @@ Lemma 8.13 (Mixed-State Detection Criterion and Exact d-Dimensional Lüders Infi
 
 Contraction). Let d ≥ 2 and fix 0 < η < 1, setting ρ := √α/β = √(d−(d−1)η)/(η) > 1 and
 
-D_{k}:= P_{1} + ρ^{−k}(I_{d} −P_{1}) (k≥1), so that Ψ_{m}^{(η}_{k}^{)†}(E) = (qα)^{k}D_{k}ED_{k}.
-
-```text
-1
-```
+D_{k}:= P_{1} + ρ^{−k}(I_{d} −P_{1}) (k≥1), so that $\Psi_{m_1^k}^{(\eta)\dagger}(E)=(q\alpha)^k D_k E D_k$.
 
 (a) Uniform mixed-state detection criterion: For every σ∈𝒮_{−}(ε) (ε>0) with ground eigenvector |ψ⟩ and every nonzero E∈Herm_{+}(ℂ^{d}),
 
@@ -363,18 +336,15 @@ unit vector |ψ⟩∈ℂ^{d},
 
 c^{2} :=|⟨e_{1}|ϕ⟩|^{2} ∈(0, 1), set |ϕ^{′}⟩:=D_{k}|ϕ⟩/‖D_{k}ϕ‖ with c^{′2} :=|⟨e_{1}|ϕ^{′}⟩|^{2} =c^{2}/‖D_{k}ϕ‖^{2}, and define the exact contraction coefficient
 
-```text
-_{ρ}−2k
-κ(c, k) :=_{‖Dkϕ‖4} = (c^{′2}(1 −c^{′2}))/(c^{2}(1 −c^{2})). (8.44)
-```
+$$
+\kappa(c,k):=\frac{\rho^{-2k}}{\lVert D_k\phi\rVert^4}=\frac{c^{\prime 2}(1-c^{\prime 2})}{c^2(1-c^2)}.\tag{8.44}
+$$
 
 Then for every nonzero E ∈ Herm_{+}(ℂ^{d}) with δ := δ(E, [ϕ]) and every τ > 0 satisfying
 
-```text
-(1−δ)/(1+τ)−(δ)/(τ‖D_{k}ϕ‖^{2}) > 0,
-δ(D_{k}ED_{k},[ϕ^{′}]) ≤^{κ(c, k) δ} . (8.45)
-(1 −δ)/(1 + τ)−(δ)/(τ ‖D_{k}ϕ‖^{2})
-```
+$$
+\begin{gathered}\frac{1-\delta}{1+\tau}-\frac{\delta}{\tau\lVert D_k\phi\rVert^2}>0,\\ \delta(D_kED_k,[\phi'])\le\frac{\kappa(c,k)\,\delta}{\dfrac{1-\delta}{1+\tau}-\dfrac{\delta}{\tau\lVert D_k\phi\rVert^2}}.\end{gathered}\tag{8.45}
+$$
 
 Proof. (a) Let λ_{min}(σ) = −m ≤−ε. By Lemma 8.7(a), λ_{max}(σ) ≤ 1 + (d −1)m, giving the operator inequality σ≤−m|ψ⟩⟨ψ|+(1+(d−1)m)(I_{d} −|ψ⟩⟨ψ|). Pairing with Ê∈𝒟(ℂ^{d}) yields tr(σÊ) ≤−m(1−δ)+(1+(d−1)m)δ= −m+(1+dm)δ. Since m →→ (m)/(1+dm) is strictly increasing
 
@@ -449,9 +419,9 @@ where D= diag(√t_{1}, . . . ,√t_{d}) (t_{j} ≥0) is the diagonal product of
 
 E_{w}^{Lud} =0. Otherwise rescale D so that (1)/(d)∑_{j}^{d}_{=1}t_{j} =1; then tr(Dσ_{∗}D)=∑^{d}_{j=1}t_{j}⟨e_{j}|σ_{∗}|e_{j}⟩=
 
-```text
-(1)/(d)∑^{d}_{j=1}t_{j}= 1.
-```
+$$
+\tfrac1d\sum_{j=1}^d t_j=1.
+$$
 
 We claim λ_{min}(Dσ_{∗}D) ≥−ε. By continuity of λ_{min} on {t ∈ ℝ^{d}_{≥0} : (1)/(d)∑ t_{j} = 1}, assume all t_{j} > 0. If λ_{min}(Dσ_{∗}D) ≥ 0 the claim is trivial; otherwise let λ := λ_{min}(Dσ_{∗}D) < 0. Because A_{λ}:= adiag(t_{1}, . . . , t_{d}) −λI_{d}> 0 is invertible and Dσ_{∗}D= adiag(t_{1}, . . . , t_{d}) −(b)/(d)|v⟩⟨v| (v_{j} =√t_{j}), the matrix determinant lemma det(A_{λ}−(b)/(d)|v⟩⟨v|)=det(A_{λ})(1 −(b)/(d)⟨v|A^{−}_{λ}^{1}|v⟩)=0 yields the exact secular equation
 
@@ -467,9 +437,9 @@ Jensen’s inequality with (1)/(d)∑_{j}^{d}_{=1}t_{j}= 1 gives 1 ≤b g(1) = (
 
 λ_{min}(Dσ_{∗}D) ≥−ε. Therefore, since X∈Herm_{+}(ℂ^{d}) and tr(Dσ_{∗}D) = 1,
 
-```text
-tr((Dσ_{∗}D) 𝒟_{p}(X)) = (1 −p) tr((Dσ_{∗}D)X)+(p)/(d)(tr X) tr(Dσ_{∗}D) ≥ ((p)/(d)−(1 −p)ε)tr X.
-```
+$$
+\operatorname{tr}\big((D\sigma_*D)\,\mathcal D_p(X)\big)=(1-p)\operatorname{tr}\big((D\sigma_*D)X\big)+\frac pd(\operatorname{tr} X)\operatorname{tr}(D\sigma_*D)\ge\left(\frac pd-(1-p)\varepsilon\right)\operatorname{tr}X.
+$$
 
 Whenever p ≥ (dε)/(1+dε), the right-hand side is ≥0 for every w, proving (8.46).
 
@@ -509,19 +479,11 @@ which uses at most (t_{0} + 1)L_{0} ≤(M+ 1)L_{0} =O(L_{0} log(1 + 1/ε)) contr
 
 all p∈[0, p_{suﬀ}(ε; η)]. Let E_{t0} :=Ψ_{m}^{(η}_{1}r^{)†}(I_{d})∝P_{1}+ ρ^{−2r}(I_{d}−P_{1}), and define inductively from
 
-t = t_{0} −1 down to t = 0 the suffix effects Ẽ_{t}:= Φ^{(}_{w}^{p}_{(}^{)}_{t}^{†}_{+1)}(E_{t+1}) and E_{t}:= Ψ^{(}_{m}^{η}_{kt}^{)†}(Ẽ_{t}) ∝D_{kt}Ẽ_{t}D_{kt},
-
-```text
-1
-```
+t = t_{0} −1 down to t = 0 the suffix effects Ẽ_{t}:= Φ^{(}_{w}^{p}_{(}^{)}_{t}^{†}_{+1)}(E_{t+1}) and $E_t:=\Psi_{m_1^{k_t}}^{(\eta)\dagger}(\tilde E_t)\propto D_{k_t}\tilde E_t D_{k_t}$,
 
 with final effect E_{w}^{Lud}= Φ_{w}^{(p}_{(0)}^{)†}(E_{0}). Track δ_{t}:= δ(E_{t}, [ϕ^{′}_{t}]) and δ̃_{t}:= δ( ̃E_{t}, [ϕ_{t}]):
 
-```text
-_{c}′2
-```
-
-• Base step (t = t_{0}): Because ⟨ϕ^{′}_{t0}| ̂E_{t0}|ϕ^{′}_{t0}⟩≥ (t_{0})/(1+(d−1)ρ^{−2r}) ≥ c_{t}^{′2}_{0} −(d−1)ρ^{−2r}, we have
+• Base step (t = t_{0}): Because $\langle\phi'_{t_0}|\hat E_{t_0}|\phi'_{t_0}\rangle\ge\frac{c_{t_0}^{\prime 2}}{1+(d-1)\rho^{-2r}}\ge c_{t_0}^{\prime 2}-(d-1)\rho^{-2r}$, we have
 
 δ_{t0}≤(1 −c_{t}^{′2}_{0}) + (d −1)ρ^{−2r}. In the full-M case (t_{0}= M), δ_{M} ≤ (1)/(2)δ_{safe} +(1)/(4)δ_{safe}= (3)/(4)δ_{safe}; in an early-stop case (t_{0}< M), δ_{t0}≤ (1)/(2)γ^{M}δ_{safe} +(1)/(2)γ^{M}δ_{safe}= γ^{M}δ_{safe}≤ (3)/(4)δ_{safe}.
 

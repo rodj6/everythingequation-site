@@ -114,15 +114,15 @@ Hence the eigenvalues λ_{max}≥λ_{min}> 0 of Φ^{†}_{w}(I) = c_{w}(I+⃗u_{
 
 Therefore, for any σ(⃗r) = (1)/(2)(I+⃗r ·⃗σ) with 1 < ‖rr‖_{2}≤ (29)/(11), Cauchy–Schwarz yields
 
-```text
-tr(Φ_{w}(σ(⃗r)))= tr(σ(⃗r) Φ^{†}_{w}(I))= c_{w}(1 +⃗r ·⃗u_{w}) ≥c_{w}(1 −‖⃗r‖_{2} ·(11)/(29))≥0 ∀w∈{0, 1}^{∗}.
-```
+$$
+\operatorname{tr}\big(\Phi_w(\sigma(\vec r))\big)=\operatorname{tr}\big(\sigma(\vec r)\,\Phi_w^\dagger(I)\big)=c_w(1+\vec r\cdot\vec u_w)\ge c_w\left(1-\|\vec r\|_2\cdot\frac{11}{29}\right)\ge0\qquad\forall w\in\{0,1\}^*.
+$$
 
 For σ with⃗r= ((6)/(5),(8)/(5), 0), ‖rr‖_{2}= 2, λ_{min}(σ) = −(1)/(2) < 0, and 1−2·(11)/(29) = (7)/(29) > 0. Because N = {0}, no density matrix is equivalent to σ. (In verify_04, exact rational arithmetic across all 511 words of length ≤ 8 confirms 100% strict positivity with max_{|w|≤8} ‖⃗u_{w}‖_{2} = 0.290067 ≤ (11)/(29) ≈
 
-```text
+$$
 0.379310.)
-```
+$$
 
 ## 6.3 Exact Synchronous Product Cones, Classical Simpliciality Equivalence, and Entanglement Bifurcation
 
@@ -150,15 +150,15 @@ Theorem 6.4 (Exact Synchronous Product Cone, Classical Simpliciality Equivalence
 
 sources and quantum instruments,
 
-```text
-_{W}(1⊗2)_{= W}(1)_{⊗W}(2)_{,V}(1⊗2)_{∼= V}(1)_{⊗V}(2)_{,(6.2)}
-```
+$$
+W^{(1\otimes2)}=W^{(1)}\otimes W^{(2)},\qquad V^{(1\otimes2)}\cong V^{(1)}\otimes V^{(2)},\tag{6.2}
+$$
 
 the closed word-effect cones C_{eﬀ}^{(i)} are proper cones in W^{ (i)}, and the synchronous product word-effect cone and record-positive cone satisfy the exact identities
 
-```text
-_{Ceﬀ}(1⊗2)_{= Ceﬀ}(1)_{⊗min Ceﬀ}(2)_{,V+}rec,(1⊗2)_{= V+}rec,(1)_{⊗max V+}rec,(2)_{,(6.3)}
-```
+$$
+\overline{C_{\mathrm{eff}}^{(1\otimes2)}}=\overline{C_{\mathrm{eff}}^{(1)}}\otimes_{\min}\overline{C_{\mathrm{eff}}^{(2)}},\qquad V_+^{\mathrm{rec},(1\otimes2)}=V_+^{\mathrm{rec},(1)}\otimes_{\max}V_+^{\mathrm{rec},(2)},\tag{6.3}
+$$
 
 with product evaluation functional ev_{12}= ev_{1} ⊗ev_{2} strictly positive on V_{+}^{rec,(1⊗2)}\ {0} and
 
@@ -210,9 +210,9 @@ Proof. (a) Every synchronous product word effect has the form (A^{(1)}_{w1}^{∗
 
 C_{eﬀ}^{(1)}⊗_{min} C_{eﬀ}^{(2)} is closed by Lemma 6.3, taking closures yields
 
-```text
-_{Ceﬀ}(1⊗2)_{⊆Ceﬀ}(1)_{⊗min Ceﬀ}(2)_{.}
-```
+$$
+\overline{C_{\mathrm{eff}}^{(1\otimes2)}}\subseteq\overline{C_{\mathrm{eff}}^{(1)}}\otimes_{\min}\overline{C_{\mathrm{eff}}^{(2)}}.
+$$
 
 For the reverse inclusion, let w_{1}∈ℬ_{1}^{∗} and w_{2}∈ℬ_{2}^{∗} be arbitrary finite words of lengths m_{1}= |w_{1}| and m_{2}= |w_{2}|, and set m := max(m_{1}, m_{2}). Assuming without loss of generality m_{1}≥m_{2} and setting k := m_{1}−m_{2} ≥ 0, the normalization condition ∑_{b2∈ℬ2}A_{b}^{(2)}_{2}^{∗}1_{2} = 1_{2} and the word-adjoint rule A_{w}^{(2)}_{2u}^{∗}= A_{w}^{(2)}_{2}^{∗}A_{u}^{(2)∗} yield by induction on k the nonnegative suffix-padding identity
 
@@ -237,9 +237,9 @@ span(C_{eﬀ}^{(i)})=W^{ (i)}), hence is a proper cone in W^{ (i)}. By the Bipol
 
 (C_{eﬀ}^{(i)})^{∗} is a proper cone in V^{(i)} satisfying D_{i}^{∗}= C_{eﬀ}^{(i)}. Taking duals of (6.3) in V^{(1)}⊗V^{(2)} therefore yields
 
-```text
-_{V+}rec,(1⊗2)_{=}(_{Ceﬀ}(1⊗2))∗_{=}(_{D1∗⊗minD2∗})∗_{= D1 ⊗max D2= V+}rec,(1)_{⊗max V+}rec,(2)_{.}
-```
+$$
+V_+^{\mathrm{rec},(1\otimes2)}=\left(\overline{C_{\mathrm{eff}}^{(1\otimes2)}}\right)^*=(D_1^*\otimes_{\min}D_2^*)^*=D_1\otimes_{\max}D_2=V_+^{\mathrm{rec},(1)}\otimes_{\max}V_+^{\mathrm{rec},(2)}.
+$$
 
 Because 1_{12} = 1_{1}⊗1_{2} induces ev_{12} = ev_{1}⊗ev_{2}, strict positivity of ev_{12} on V_{+}^{rec,(1⊗2)}\ {0} follows directly from Theorem 6.1(b) applied to 𝒮^{(1⊗2)}.
 
@@ -255,9 +255,9 @@ By local cone exactness, V_{+}^{rec,(i)} = V_{+}^{(i)} for i = 1, 2, so (a) give
 
 By Theorem 6.1(a), both V_{+}^{(1)} and V_{+}^{(2)} are closed, pointed, generating (hence proper) cones in finite-dimensional real vector spaces, so every hypothesis of the cone-entangleability theorem of Aubrun, Lami, Palazuelos, and Plávala [4, Theorem A] is verified. Consequently,
 
-```text
-_{Kcl}(1⊗2)_{= Kcl}rec,(1⊗2)_{⇐⇒V+}(1⊗2)_{= V+}rec_{,cl},(1⊗2)
-```
+$$
+K_{\mathrm{cl}}^{(1\otimes2)}=K_{\mathrm{cl}}^{\mathrm{rec},(1\otimes2)}\Longleftrightarrow V_+^{(1\otimes2)}=V_{+,\mathrm{cl}}^{\mathrm{rec},(1\otimes2)}
+$$
 
 ⇐⇒ V_{+}^{(1)}⊗_{min} V_{+}^{(2)}= V_{+}^{(1)}⊗_{max} V_{+}^{(2)} ⇐⇒ V_{+}^{(1)} or V_{+}^{(2)} is simplicial.
 
@@ -293,9 +293,9 @@ v_{a0}=((1)/(2),(1)/(2), 0, 0)^{⊤}, v_{a1}=(0, 0,(1)/(2),(1)/(2))^{⊤}, v_{b0
 
 and the reset-to-uniform substochastic matrices A_{s}:= v_{s}u^{⊤} with u = ((1)/(4),(1)/(4),(1)/(4),(1)/(4))^{⊤}. Then A_{s}≥0, ∑_{s∈ℬ}A_{s}1=1, and since u^{⊤}v_{s} = (1)/(4) for every s∈ℬ, every nonempty word w =s_{1} · · · s_{m} has effect A_{w}1 = 4^{−(m−1)}v_{s1}. Hence W = span{1, x, y} (dim W = 3, N = span{(1, −1, 1, −1)}) with orthogonal observables x = (1, 1, −1, −1)^{⊤} = 2(v_{a0} −v_{a1}) and y = (1, −1, −1, 1)^{⊤} = 2(v_{b0}−v_{b1}). An element g=α1 + βx + γy∈W satisfies g≥0 iff α≥|β| + |γ|, in which case g ∈ cone{v_{a0}, v_{a1}, v_{b0}, v_{b1}} = C_{eﬀ}. Thus C_{eﬀ} = W ∩ℝ^{4}_{≥0} and K_{cl} = K_{cl}^{rec} (zero local pseudo-states), while the projected state set K_{cl}={(1, ξ, η):|ξ|, |η|≤1} is the non-simplicial square
 
-```text
-[−1, 1]^{2}.
-```
+$$
+[-1,1]^2.
+$$
 
 On the synchronous product 𝒮 ⊗𝒮 (16 states), define the exact rational signed vector
 
@@ -334,9 +334,9 @@ K̃_{q}^{rec} := {σ∈Herm(ℂ^{d}) : tr σ= 1, tr(σE_{w}) ≥0∀w∈ℬ^{∗
 
 Notice that when ℐ is tomographically complete (N = W^{⊥} = {0}), π is the identity and
 
-```text
-_{K}̃_{q}rec_{= Kq}rec_{.}
-```
+$$
+\widetilde K_{\mathrm q}^{\mathrm{rec}}=K_{\mathrm q}^{\mathrm{rec}}.
+$$
 
 Theorem 6.7 (Exact Measurement Criterion for Pseudo-State Elimination and Incomplete--Tomography Quotient). Let ℐ = {Φ_{b}}_{b∈ℬ} be a quantum instrument on M_{d}(ℂ) (d ≥ 1) with normalized nonzero word-effect set ℰ in (6.6).
 
@@ -370,9 +370,9 @@ Proof. First observe that ℰ ⊆𝒟(ℂ^{d}) and 𝒟(ℂ^{d}) is compact, so 
 
 (a) (i) ⇒ (ii): Let σ∈C_{eﬀ}^{∗} ={H ∈Herm(ℂ^{d}):tr(HE_{w})≥0∀w}. Since I_{d} =E_{ε} ∈C_{eﬀ}, tr σ ≥0. If tr σ >0, then σ/ tr σ ∈K̃_{q}^{rec} =𝒟(ℂ^{d}), so σ ∈Herm_{+}(ℂ^{d}). If tr σ =0, then for every t > 0 the matrix σ_{t}:= (1)/(d)I_{d} +tσ satisfies tr σ_{t}= 1 and tr(σ_{t}E_{w}) = (1)/(d)tr(E_{w})+t tr(σE_{w}) ≥0 for all w, so σ_{t} ∈ K̃_{q}^{rec} = 𝒟(ℂ^{d}). Dividing by t and sending t →∞ yields σ ∈ Herm_{+}(ℂ^{d}) (and tr σ = 0 forces σ = 0; in particular, every Z ∈ N satisfies tr Z = 0 and Z ∈ C_{eﬀ}^{∗}, proving N = {0} automatically). Thus C_{eﬀ}^{∗} ⊆ Herm_{+}(ℂ^{d}), while C_{eﬀ} ⊆ Herm_{+}(ℂ^{d}) gives Herm_{+}(ℂ^{d})=Herm_{+}(ℂ^{d})^{∗} ⊆C_{eﬀ}^{∗}. Hence C_{eﬀ}^{∗} =Herm_{+}(ℂ^{d}), and the Bipolar Theorem gives
 
-```text
-\overline{C_{eff}} = (C_{eﬀ}^{∗} )^{∗}= Herm_{+}(ℂ^{d}).
-```
+$$
+\overline{C_{\mathrm{eff}}}=(C_{\mathrm{eff}}^*)^*=\mathrm{Herm}_+(\mathbb C^d).
+$$
 
 (ii) ⇒ (iii): Intersect \overline{C_{eff}} = Herm_{+}(ℂ^{d}) with {tr = 1} using (6.8). (iii) ⇒ (iv) (extreme-point step): Let P = |ψ⟩⟨ψ| ∈𝒫_{1}(ℂ^{d}). By (iii), P ∈conv(\overline{ℰ}), so there exist m≥1, scalars t_{1}, . . . , t_{m} >0 with ∑^{m}_{j=1}t_{j} =1, and matrices A_{1}, . . . , A_{m} ∈\overline{ℰ} ⊆𝒟(ℂ^{d}) such that P =∑^{m}_{j=1}t_{j}A_{j}. For every vector ϕ ⊥ψ,
 

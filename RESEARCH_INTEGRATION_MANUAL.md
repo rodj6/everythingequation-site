@@ -1,5 +1,15 @@
 # Research integration manual
 
+## Observatory publications
+
+Use [Two Geometries](research-audit/two-geometries/INTEGRATION.md) as the first example. The originating Signs experiment, a publication and its teaching exhibits have separate identities. Keep the six core abstracts and the Paper VI feature intact.
+
+1. Check the deposit and licence. Add a publication in `content/papers.yaml` and its matching edition in `content/research-editions/catalog.json`. Give the edition an `observatory` object with the instrument slug, feature route, title, subtitle and complete abstract. The catalogue drives `observatoryResearch` and the series in `src/lib/arithmetic-publications.ts`. Reuse the same identifier for the reader, citation and work index. Check the canonical URL and JSON-LD on all three public views.
+2. Preserve the original files and provenance. Follow the source format for the new deposit. For Signs the [edition guide](research-audit/two-geometries/EDITION.md) covers the checked PDF, per-page transcription, compiler, vector crops, labels and comparisons. Keep a PDF-derived edition out of the author TeX and position-only conversion batches.
+3. Link the feature from the programme, navigation, catalogue, Atlas, reader and relevant related works. Check the instrument guide, exact proof links, reciprocal routes, findings PDF, accessible examples, input limits, keyboard operation and no-script content. The [Signs guide](research-audit/two-geometries/SIGNS.md) describes the independent checks. New instruments need their own source evidence and test cases.
+4. Add source-backed records, review every new evidence pin and compare the entire corpus. Follow [the graph contract](MATHEMATICAL_KNOWLEDGE_GRAPH.md), [discovery maintenance](research-audit/cross-domain-discovery/MAINTENANCE.md) and [release checklist](RESEARCH_VERIFICATION_CHECKLIST.md). Check both directions of the work and instrument relationships. Register the originating passage and exhibit fragments in `publicationPaths` in `src/lib/observatory.ts`. The reader and site graph check them against the instrument guide. The current origin is §1.3.
+5. Include both build layouts and actual served response checks in every release. The [security guide](SECURITY_HEADERS.md) describes the exact policies for immutable and streamed chapters.
+
 ## Scope and setup
 
 Read START_HERE_AI.md, AGENTS.md and the existing programme documentation. SITE_MAINTENANCE_MANUAL.md covers the conventional registries. ARTICLE_AUTHORING_GUIDE.md describes manuscript rendering. ATLAS-UPDATING.md documents stage and display constraints. Use the design tokens in src/app/globals.css. Keep this repository offline except for authorised public bibliographic checks and dependency installation.
@@ -45,6 +55,8 @@ Use the sibling `New Papers` folder and Python with PyMuPDF and lxml. Read [the 
 For an isolated Paper V rebuild, add `--chapters section-12` to the single-slug command in place of `--all`. Existing unit inventories preserve totals. Rebuild the complete volume for a source revision, macro or numbering change. Run the source checks and evidence review before regeneration of the research graph. The optional `node scripts/research/review-citations.mjs --session` shows locator differences. For each independently verified change enter its edge ID, exact token and specific review reason on one line. Type `end` to stop. Confirm the read-only review reports no stale evidence. Do not use an earlier token after changes to the source.
 
 ## Index and compare
+
+For the PDF transcriptions follow the [edition audit](research-audit/shadow-release/README.md). Generate the native reader first. The graph builder adds the statement routes and the streamed chapter handler reads the generated routes. After changing a paragraph boundary, compare equation and proof IDs, the URL and digest of each affected discovery witness, and both directions of the chapter links. A move to another JSON part can leave a link stale even when the statement is identical.
 
 Read MATHEMATICAL_KNOWLEDGE_GRAPH.md. Register each public source in scripts/research/sources.mjs or the shared editions adapter. Any new format needs an explicit public adapter. Keep draft, unrelated, internal and private content out. The historical acquisition tools are optional network operations for explicitly public records with compatible rights. Their individual checksummed extracts are in content/research-archive. Inspect public licences before extending the allowed set.
 

@@ -98,6 +98,9 @@ export class Beam {
       uAxisY: { value: LEVEL.axis },
       /** x position and strength of the travelling pulse shown in trace mode. */
       uPulse: { value: new THREE.Vector2(0, 0) },
+      /** Share of the light that leaves the aperture by the route in use, and where that is decided. */
+      uAfter: { value: 1 },
+      uRouteX: { value: STATION_X.iris + 0.2 },
     };
 
     // --- The beam volume: a tube whose radius is solved in the vertex shader.
@@ -172,6 +175,8 @@ export class Beam {
           uniform vec3 uWarm;
           uniform vec3 uNeutral;
           uniform vec2 uPulse;
+          uniform float uAfter;
+          uniform float uRouteX;
           varying vec3 vWorld;
           varying vec3 vNormal;
           varying float vAxial;
@@ -192,6 +197,7 @@ export class Beam {
             // The iris passes only part of the light on.
             float passed = clamp(vRadiusAtIris * vRadiusAtIris / (0.34 * 0.34), 0.03, 1.0);
             float power = mix(1.0, passed, smoothstep(uIrisX - 0.02, uIrisX + 0.04, vAxial));
+            power *= mix(1.0, uAfter, smoothstep(uRouteX - 0.02, uRouteX + 0.04, vAxial));
             // The same light in a narrower beam is denser, so thin sections glow more.
             float density = power * 0.4 / max(vRadius, 0.13);
             // Glass scatters a little more than air.
@@ -252,6 +258,8 @@ export class Beam {
           uniform float uOpen;
           uniform float uIrisX;
           uniform float uScale;
+          uniform float uAfter;
+          uniform float uRouteX;
           attribute vec3 aSeed;
           varying float vGlow;
           void main() {
@@ -264,7 +272,7 @@ export class Beam {
             float off = length(p.yz - vec2(uAxisY, 0.0));
             float r = beamRadius(p.x);
             float inside = 1.0 - smoothstep(r * 0.82, r * 1.04, off);
-            float passed = mix(1.0, mix(0.25, 1.0, uOpen), step(uIrisX, p.x));
+            float passed = mix(1.0, mix(0.25, 1.0, uOpen), step(uIrisX, p.x)) * mix(1.0, uAfter, step(uRouteX, p.x));
             // Motes glint: brightness flickers as they tumble.
             float glint = 0.55 + 0.45 * sin(uTime * (0.7 + aSeed.y * 1.6) + aSeed.x * 90.0);
             vGlow = inside * passed * glint * (0.15 + aSeed.z * aSeed.z * 1.1);
@@ -366,6 +374,7 @@ export class Beam {
           uCentre: { value: new THREE.Vector3(STATION_X.cell, LEVEL.axis, 0) },
           uHalfX: { value: half.x },
           uHighlight: { value: 0 },
+          uFieldLevel: { value: 1 },
           uDiscs: { value: FIELD_DISCS },
           uMaxRadius: { value: Math.min(half.y, half.z) - 0.05 },
         },
@@ -396,6 +405,8 @@ export class Beam {
           uniform float uOpen;
           uniform float uLevel;
           uniform float uHighlight;
+          uniform float uAfter;
+          uniform float uFieldLevel;
           uniform vec3 uCoherent;
           uniform vec3 uNeutral;
           varying vec2 vDisc;
@@ -411,7 +422,7 @@ export class Beam {
             float ends = smoothstep(0.0, 0.06, vAlong) * (1.0 - smoothstep(0.94, 1.0, vAlong));
             vec3 color = mix(uNeutral, uCoherent, 0.82) * (ring * 1.15 + film);
             float passed = mix(0.45, 1.0, uOpen);
-            gl_FragColor = vec4(color * envelope * ends * passed * (1.0 + uHighlight * 0.9) * uLevel, 1.0);
+            gl_FragColor = vec4(color * envelope * ends * passed * (1.0 + uHighlight * 0.9) * uLevel * uAfter * uFieldLevel, 1.0);
           }
         `,
         blending: THREE.AdditiveBlending,
@@ -448,6 +459,21 @@ export class Beam {
 
   setFieldHighlight(amount: number): void {
     this.field.material.uniforms.uHighlight.value = amount;
+  }
+
+  /** Where along the bench the route decides how much light goes on. */
+  setRouteX(x: number): void {
+    this.volume.material.uniforms.uRouteX.value = x;
+  }
+
+  /** Light let through by the route in use (1 full, 0 none). */
+  setAfter(amount: number): void {
+    this.volume.material.uniforms.uAfter.value = amount;
+  }
+
+  /** The travelling field pattern gives way while a single mode is read. */
+  setFieldLevel(amount: number): void {
+    this.field.material.uniforms.uFieldLevel.value = amount;
   }
 
   setPointScale(pixelsPerUnitAtOneUnit: number): void {

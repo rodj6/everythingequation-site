@@ -6,19 +6,22 @@
  * darkness with almost no stars, and the sky fills toward the readout, where a
  * spiral galaxy lies beyond the plate.
  *
- * Two layers, both procedural (no image files):
+ * Three layers:
  *
- *   - a sky sphere whose shader draws the galaxy's diffuse light, spiral arms,
- *     dust lanes and star-forming knots for every pixel, so it stays sharp at
- *     any resolution;
- *   - a few thousand individual stars as points, with a realistic spread of
- *     brightness and colour, denser in the galaxy's disc.
+ *   - the galaxy itself: one picture laid on a tilted disc that turns, slowly
+ *     enough to be calm and fast enough to be seen (one turn in ten minutes);
+ *   - several thousand individual stars as points. Those of the galaxy turn
+ *     with it; those of our own sky twinkle, each at its own pace;
+ *   - a very faint glow of distant gas, so the dark has depth.
+ *
+ * The whole sky also sways by about a degree over a minute and a half, as it
+ * would from a craft at rest. With reduced motion everything holds still.
  *
  * The same sky is added to the studio environment, so brass and glass reflect
  * it and the galaxy lights the instrument from behind.
  */
 import * as THREE from "three";
-import { seededRandom } from "./textures";
+import { fbm, seededRandom } from "./textures";
 
 /** Where the galaxy sits and how it is turned. Directions are in world space. */
 export const GALAXY = {
@@ -158,20 +161,110 @@ const SKY_FRAGMENT = /* glsl */ `
   }
 `;
 
+/** Seconds for one turn of the galaxy. */
+export const GALAXY_TURN = 600;
+/** Half-width of the galaxy picture, in disc radii. */
+const PICTURE_REACH = 1.5;
+
+const DISC_FRAGMENT = /* glsl */ `
+  precision highp float;
+  varying vec3 vDirection;
+  uniform vec3 uCentre;
+  uniform vec3 uAxisU;
+  uniform vec3 uAxisV;
+  uniform vec3 uNormal;
+  uniform float uRadius;
+  uniform float uAngle;
+  uniform float uShown;
+  uniform sampler2D uGalaxy;
+  uniform sampler2D uGlow;
+  void main() {
+    vec3 d = normalize(vDirection);
+    vec3 color = vec3(0.0);
+    float along = dot(uCentre, uNormal) / dot(d, uNormal);
+    if (along > 0.0 && uShown > 0.0) {
+      vec3 p = d * along - uCentre;
+      vec2 q = vec2(dot(p, uAxisU), dot(p, uAxisV)) / uRadius;
+      float c = cos(uAngle);
+      float s = sin(uAngle);
+      vec2 uv = vec2(c * q.x + s * q.y, c * q.y - s * q.x) / ${(2 * PICTURE_REACH).toFixed(1)} + 0.5;
+      if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) {
+        // The picture stores sqrt(c / (c + 0.35)).
+        vec3 e = texture2D(uGalaxy, uv).rgb;
+        e = min(e * e, vec3(0.985));
+        color += 0.35 * e / (1.0 - e) * 1.15 * uShown;
+      }
+    }
+    // The bulge is a ball: a little light by angle from the centre.
+    float away = acos(clamp(dot(d, uCentre), -1.0, 1.0));
+    color += vec3(1.0, 0.82, 0.58) * 0.05 * exp(-away * away / 0.004) * uShown;
+    // Distant gas. Very faint, and fainter still toward the source end.
+    vec2 g = vec2(atan(d.z, d.x) * 0.15915 + 0.5, d.y * 0.5 + 0.5);
+    vec3 glow = texture2D(uGlow, g).rgb;
+    color += glow * glow * 0.06 * (0.22 + 0.78 * smoothstep(-0.5, 0.8, dot(d, uCentre)));
+    gl_FragColor = vec4(color, 1.0);
+  }
+`;
+
+/** A small tiling picture of thin gas in two cool colours and one warm one. */
+function glowTexture(): THREE.DataTexture {
+  const w = 256;
+  const h = 128;
+  const data = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const u = x / w;
+      const v = y / h;
+      const bend = fbm(u, v, 3, 3, 5) - 0.5;
+      const body = fbm(u + bend * 0.12, v + bend * 0.2, 4, 5, 11);
+      const band = Math.exp(-Math.pow((v - 0.5 - 0.14 * Math.sin(u * Math.PI * 2 + 1)) / 0.2, 2));
+      const thick = Math.max(0, (body - 0.47) * 4.2) * (0.35 + 0.65 * band);
+      const hue = fbm(u, v, 2, 2, 29);
+      const i = (y * w + x) * 4;
+      data[i] = 255 * Math.min(1, thick * (0.3 + 0.34 * hue));
+      data[i + 1] = 255 * Math.min(1, thick * (0.52 + 0.06 * hue));
+      data[i + 2] = 255 * Math.min(1, thick * (0.78 - 0.1 * hue));
+      data[i + 3] = 255;
+    }
+  }
+  const texture = new THREE.DataTexture(data, w, h);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 const STAR_VERTEX = /* glsl */ `
   attribute float aSize;
   attribute vec3 aColor;
+  attribute float aDisc;
   uniform float uPixelScale;
   uniform float uTime;
+  uniform float uAngle;
+  uniform vec3 uCentre;
+  uniform vec3 uNormal;
   varying vec3 vColor;
   varying float vSize;
   void main() {
     vColor = aColor;
-    // The brighter stars scintillate, slowly and each at its own pace. uTime stays 0 when motion is reduced.
-    float phase = fract(sin(dot(position.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2832;
-    float lively = smoothstep(1.6, 3.2, aSize);
-    vColor *= 1.0 + 0.22 * lively * sin(uTime * (0.6 + phase * 0.22) + phase) * step(0.0001, uTime);
-    vec4 clip = projectionMatrix * viewMatrix * vec4(position, 0.0);
+    float seed = fract(sin(dot(position.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    float phase = seed * 6.2832;
+    // Twinkling: two unrelated slow beats, so no star repeats itself, and a slight change of colour with it.
+    // Bright stars do it most, as real ones do. uTime stays 0 when motion is reduced.
+    float lively = mix(0.12, 0.5, smoothstep(1.2, 3.4, aSize)) * (1.0 - 0.75 * aDisc) * step(0.0001, uTime);
+    float beat = sin(uTime * (1.1 + seed * 1.9) + phase) * 0.6 + sin(uTime * (2.7 + seed * 2.3) + phase * 3.0) * 0.4;
+    vColor *= 1.0 + lively * beat;
+    vColor *= 1.0 + vec3(0.12, 0.0, -0.12) * lively * sin(uTime * 1.7 + phase * 5.0);
+    vec3 p = position;
+    if (aDisc > 0.5) {
+      // Stars of the galaxy go round with it, about its own axis.
+      vec3 q = p - uCentre;
+      float c = cos(uAngle);
+      float s = sin(uAngle);
+      p = uCentre + q * c + cross(uNormal, q) * s + uNormal * dot(uNormal, q) * (1.0 - c);
+    }
+    vec4 clip = projectionMatrix * viewMatrix * vec4((modelMatrix * vec4(p, 0.0)).xyz, 0.0);
     gl_Position = vec4(clip.xy, clip.w * 0.9999, clip.w);
     // Never smaller than about a pixel and a half, or faint stars flicker as the view turns.
     vSize = max(aSize * uPixelScale, 1.6);
@@ -192,7 +285,9 @@ const STAR_FRAGMENT = /* glsl */ `
     // A tight core with a faint skirt, like a star through a good lens.
     float core = exp(-r2 * 7.0);
     float skirt = exp(-r2 * 2.2) * 0.22;
-    gl_FragColor = vec4(vColor * (core + skirt), 1.0);
+    // The few brightest carry a fine cross, as they do through a real objective.
+    float cross = (exp(-abs(p.x) * 26.0) * exp(-abs(p.y) * 3.4) + exp(-abs(p.y) * 26.0) * exp(-abs(p.x) * 3.4)) * smoothstep(4.6, 7.5, vSize) * 0.5 * (1.0 - r2);
+    gl_FragColor = vec4(vColor * (core + skirt + cross), 1.0);
   }
 `;
 
@@ -204,8 +299,10 @@ export interface Cosmos {
   /** World-space direction of the galaxy's centre (for the back light). */
   centre: THREE.Vector3;
   setPixelScale: (scale: number) => void;
-  /** Seconds, for the slow scintillation of the stars; pass 0 to hold them still. */
+  /** Seconds, for the turning galaxy and the twinkling stars; pass 0 to hold them still. */
   setTime: (time: number) => void;
+  /** Hand over the galaxy picture once it has loaded. */
+  setGalaxy: (texture: THREE.Texture) => void;
   dispose: () => void;
 }
 
@@ -240,11 +337,14 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
     uDetail: { value: options.detail },
   });
 
+  const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+  blank.needsUpdate = true;
+  const glow = glowTexture();
   const skyGeometry = new THREE.SphereGeometry(1, 48, 24);
   const skyMaterial = new THREE.ShaderMaterial({
-    uniforms: uniforms(),
+    uniforms: { ...uniforms(), uAngle: { value: 0 }, uShown: { value: 0 }, uGalaxy: { value: blank }, uGlow: { value: glow } },
     vertexShader: SKY_VERTEX,
-    fragmentShader: SKY_FRAGMENT,
+    fragmentShader: DISC_FRAGMENT,
     side: THREE.BackSide,
     depthWrite: false,
     depthTest: false,
@@ -262,6 +362,7 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
+  const inGalaxy = new Float32Array(count);
   const random = seededRandom(4217);
   const direction = new THREE.Vector3();
   for (let i = 0; i < count; i++) {
@@ -284,8 +385,7 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
       direction.copy(centre)
         .addScaledVector(axisU, u * GALAXY.radius)
         .addScaledVector(axisV, v * GALAXY.radius)
-        .addScaledVector(normal, lift)
-        .normalize();
+        .addScaledVector(normal, lift);
     } else {
       // Foreground: uniform on the sphere, then thinned away from the readout side.
       for (let attempt = 0; attempt < 12; attempt++) {
@@ -298,6 +398,7 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
         if (random() < keep) break;
       }
     }
+    inGalaxy[i] = inDisc ? 1 : 0;
     positions[i * 3] = direction.x;
     positions[i * 3 + 1] = direction.y;
     positions[i * 3 + 2] = direction.z;
@@ -313,9 +414,10 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
   const starGeometry = new THREE.BufferGeometry();
   starGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   starGeometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+  starGeometry.setAttribute("aDisc", new THREE.BufferAttribute(inGalaxy, 1));
   starGeometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
   const starMaterial = new THREE.ShaderMaterial({
-    uniforms: { uPixelScale: { value: 1 }, uTime: { value: 0 } },
+    uniforms: { uPixelScale: { value: 1 }, uTime: { value: 0 }, uAngle: { value: 0 }, uCentre: { value: centre }, uNormal: { value: normal } },
     vertexShader: STAR_VERTEX,
     fragmentShader: STAR_FRAGMENT,
     blending: THREE.AdditiveBlending,
@@ -333,7 +435,8 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
   group.name = "cosmos";
   group.add(sky, stars);
 
-  const extra: Array<{ dispose: () => void }> = [];
+  const extra: Array<{ dispose: () => void }> = [blank, glow];
+  let shown = 0;
   return {
     group,
     centre,
@@ -359,7 +462,23 @@ export function createCosmos(options: { stars: number; detail: number }): Cosmos
       starMaterial.uniforms.uPixelScale.value = scale;
     },
     setTime: (time) => {
+      const angle = (time / GALAXY_TURN) * Math.PI * 2;
       starMaterial.uniforms.uTime.value = time;
+      starMaterial.uniforms.uAngle.value = angle;
+      skyMaterial.uniforms.uAngle.value = angle;
+      // The gentle sway of a craft at rest.
+      const sway = time > 0 ? 1 : 0;
+      group.rotation.set(Math.sin(time / 17) * 0.009 * sway, Math.sin(time / 14.3) * 0.02 * sway, Math.sin(time / 23) * 0.006 * sway);
+      skyMaterial.uniforms.uShown.value = shown;
+    },
+    setGalaxy: (texture) => {
+      texture.colorSpace = THREE.NoColorSpace;
+      texture.generateMipmaps = true;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.anisotropy = 4;
+      skyMaterial.uniforms.uGalaxy.value = texture;
+      shown = 1;
+      extra.push(texture);
     },
     dispose: () => {
       skyGeometry.dispose();

@@ -4,7 +4,7 @@ import path from 'node:path'
 import zlib from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
-import {browserHeaders} from '../../scripts/security-policy.mjs'
+import {browserHeaders,contentSecurityPolicy} from '../../scripts/security-policy.mjs'
 const compare=process.env.COMPARE_ORIGIN
 if(compare&&!/^http:\/\/127\.0\.0\.1:\d+$/.test(compare))throw Error('Compare only with a separate local build')
 const out=fileURLToPath(new URL(compare?'transport-repeat.json':'transport.json',import.meta.url))
@@ -57,6 +57,7 @@ for(const id of ids){
   if(gz){
    const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
    check(scripts.length===1&&scripts[0][1].includes('application/ld+json')&&policy.includes('sha256-'+sha(scripts[0][2],'base64')),route,'hash')
+   check(scripts.length===1&&policy===contentSecurityPolicy(["'sha256-"+sha(scripts[0][2],'base64')+"'"]),route,'exact streamed chapter policy')
    check(r.headers.get('cache-control')==='public, max-age=0, s-maxage=86400, stale-while-revalidate=3600',route,'lifetime')
    if(compare){
     const other=await fetch(compare+route,{redirect:'error'})

@@ -1,0 +1,47 @@
+.rm-lab .rm-stepper{display:grid;grid-template-columns:minmax(0,1fr) 2.75rem 2.4rem 2.75rem;align-items:center;gap:.3rem;font-size:.92rem}
+.rm-lab .rm-stepper button{padding:0;min-width:2.75rem;font-size:1.15rem}
+.rm-lab .rm-stepper button:disabled{opacity:.4;cursor:default}
+.rm-lab .rm-stepper button{border-radius:50%;aspect-ratio:1}
+.rm-lab .rm-stepper output{text-align:center;font:500 1.15rem/2.2rem var(--font-mono);color:#ffdc9f;border-radius:.45rem;background:#05080b;box-shadow:var(--slot-shadow),0 0 0 1px #2c3840;text-shadow:0 0 1rem rgb(255 190 100/.5)}
+.rm-lab .rm-matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem 1.6rem;margin-bottom:1rem}
+.rm-lab .rm-quaternion{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.rm-lab .rm-prime{display:grid;gap:.5rem;min-width:min(100%,15rem)}
+.rm-lab .rm-prime select{width:100%}
+.rm-lab .rm-bars{width:100%;display:block;font-family:var(--font-mono)}
+.rm-lab .rm-table{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+.rm-lab .rm-table span{white-space:nowrap}
+.rm-lab .rm-frames{display:grid;gap:1.4rem;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin-block:1.4rem}
+.rm-lab .rm-frame{margin:0}
+.rm-lab .rm-frame svg{width:100%;max-width:21rem;display:block;margin:auto;border-radius:50%;aspect-ratio:1;padding:.9rem;font-family:var(--font-mono)}
+.rm-lab .rm-frame figcaption{text-align:center}
+.rm-lab sup,.rm-lab sub{line-height:0}
+.rm-hero figure{margin:3rem auto 5rem;max-width:62rem}
+.rm-hero figure svg{display:block;width:100%;overflow:visible;font-family:var(--font-serif)}
+.rm-solid{filter:drop-shadow(5px 8px 5px rgb(0 0 0/.75)) drop-shadow(-4px 5px 8px rgb(60 150 180/.22))}
+.rm-bead{filter:drop-shadow(1.6px 3px 1.4px rgb(0 0 0/.85))}
+.rm-thread{filter:drop-shadow(2px 4px 1.6px rgb(0 0 0/.8)) drop-shadow(0 0 3px currentColor)}
+.rm-hero figcaption{font-size:.92rem;line-height:1.6;color:hsl(var(--muted-foreground));margin-top:.8rem}
+.rm-works{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));margin-block:2.4rem 3rem}
+.rm-works>div{border:1px solid transparent;border-radius:1.2rem;padding:1.6rem;background:linear-gradient(170deg,rgb(20 28 35/.95),rgb(9 13 17/.95)) padding-box,linear-gradient(165deg,#e9c485,#6f5230 14%,#27323a 42%,#1b242b 70%,#3f6f7b) border-box;box-shadow:inset 0 1px 0 rgb(255 240 214/.12),1.4rem 2.6rem 3.4rem -2.2rem #000}
+.rm-works h3{font:500 1.55rem/1.2 var(--font-serif);margin:.5rem 0 .7rem;text-wrap:balance}
+.rm-works p:not(.section-label),.rm-prose p{color:hsl(var(--muted-foreground));line-height:1.7;margin-block:.7rem}
+.rm-works .tg-actions{font-size:.92rem}
+.rm-parts{display:grid;gap:1.2rem 2.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.rm-parts h3{font:500 1.3rem/1.25 var(--font-serif);margin-bottom:.6rem}
+.rm-parts ol{list-style:none;padding:0}
+.rm-parts li a{display:grid;grid-template-columns:2rem 1fr;gap:.45rem;padding:.55rem 0;border-bottom:1px solid hsl(var(--border));line-height:1.45}
+.rm-parts li span{font:.84rem/1.7 var(--font-mono);color:hsl(var(--brass))}
+.rm-section{padding-block:clamp(3.5rem,8vw,7rem)}
+.rm-section>h2{font:450 clamp(2.4rem,5.4vw,4.4rem)/1.04 var(--font-serif);letter-spacing:-.025em;margin-block:.7rem 1.2rem;text-wrap:balance}
+.rm-prose{max-width:46rem}
+.rm-evidence{width:100%;border-collapse:collapse;font-size:.98rem;line-height:1.55}
+.rm-evidence :is(th,td){text-align:left;vertical-align:top;padding:.75rem .9rem .75rem 0;border-bottom:1px solid hsl(var(--border))}
+.rm-evidence thead th{color:hsl(var(--brass));font:500 .82rem/1.5 var(--font-mono)}
+.rm-evidence tbody th{font-weight:550;min-width:9rem}
+@media(max-width:44rem){
+  .rm-evidence,.rm-evidence tbody,.rm-evidence tr,.rm-evidence :is(th,td){display:block}
+  .rm-evidence thead{display:none}
+  .rm-evidence tr{border-bottom:1px solid hsl(var(--border-strong));padding-block:.6rem}
+  .rm-evidence :is(th,td){border:0;padding:.2rem 0}
+}
+.rm-lab .rm-frame text{paint-order:stroke;stroke:#061015;stroke-width:4.5px;stroke-linejoin:round}

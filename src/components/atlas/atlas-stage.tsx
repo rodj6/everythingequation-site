@@ -1,18 +1,23 @@
 "use client";
 
 /**
- * The picture of the instrument: a prepared still that appears at once, and
- * the live 3D engine drawn over it when the device can run it.
+ * The picture of the instrument: a finished still that appears at once, and
+ * the live engine drawn over it when the device can run it.
  *
  * This component owns the engine's lifetime, the pointer, and the labels that
- * float over the parts. It knows nothing about entries or panels; it is told
- * which stage to show and reports what the visitor points at.
+ * float over the parts. It knows nothing about entries or panels: it is told
+ * what the instrument should look like (one SceneState) and reports what the
+ * visitor points at. Where the glass lies in the picture is published on two
+ * buses, so the drawings of the page can lie exactly on it.
  */
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { AtlasEngine, InstrumentPart, ReadoutGroup } from "@/atlas/engine/engine";
 import type { QualityTier } from "@/atlas/engine/config";
-import { partStage, plateStillUrl, stagePart, stillUrl } from "@/atlas/model";
-import { stillPlateFrame, type PlateBus } from "@/atlas/lenses/plate";
+import { partStage } from "@/atlas/model";
+import type { PlateBus } from "@/atlas/lenses/plate";
+import type { GlassBus } from "@/atlas/optics/bus";
+import { pictureUrl, stillFor, type SceneState } from "@/atlas/optics/photos";
+import { compactness, eyeOf, photoBox, projectPoint, surface as glassSurface, surfacePoint, windowRect, type Projection } from "@/atlas/optics/views";
 import { decidePicture, lowerPicture, type AtlasPicture, type StillReason } from "@/atlas/quality";
 import { stageMeta, type AtlasStage } from "@/data/reality-atlas";
 
@@ -26,9 +31,13 @@ const ENGRAVING_FONTS = {
 
 /** Frame pacing (milliseconds between frames) at which the picture is made cheaper, or richer again. */
 const SLOW_FRAME = 30;
-const FAST_FRAME = 14;
+const FAST_FRAME = 18;
 /** Below about nine frames a second the live picture does more harm than good. */
 const UNUSABLE_FRAME = 110;
+/** How long the instrument stays where the visitor turned it before it swings back (milliseconds). */
+const SWING_BACK = 2600;
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface StageTrace {
   groupId: string | null;
@@ -36,15 +45,17 @@ export interface StageTrace {
 }
 
 export interface AtlasStageProps {
-  stage: AtlasStage;
-  aperture: number;
+  /** Everything the instrument should look like. */
+  scene: SceneState;
+  /** The element the visitor is reading about, brought forward a little. */
+  focusPart: InstrumentPart | null;
   onApertureChange: (value: number) => void;
-  /** The second probe: in the light or aside. */
-  probe: boolean;
-  /** A plate view (Boundary, History): the camera faces the readout plate and its marks clear. */
-  plateView: boolean;
-  /** Told where the plate lies in the picture, so a diagram can be drawn on it. */
+  /** A drawing covers the plate (Boundary, History): told where the plate lies. */
   plateBus: PlateBus;
+  /** An exhibit's drawings: told where every piece of glass lies. */
+  glassBus: GlassBus;
+  /** An exhibit is open: the parts are no longer buttons. */
+  exhibit: boolean;
   /** Sector whose cluster is emphasised on the screen. */
   highlightGroup: string | null;
   trace: StageTrace | null;
@@ -59,33 +70,18 @@ export interface AtlasStageProps {
   onPicture: (state: { live: boolean; tier: AtlasPicture; reason: StillReason | null }) => void;
   /** Fraction of the picture's height covered by controls at its foot; the subject is raised to clear them. */
   coveredBelow?: number;
-  /** Height in pixels of the controls lying over the top of the picture; labels are kept below them. */
+  /** Height in pixels of the controls lying over the top of the picture. */
   clearTop?: number;
   /** Text read out by assistive technology in place of the picture. */
   description: string;
   children?: ReactNode;
 }
 
+interface Box { width: number; height: number }
+
 export default function AtlasStage({
-  stage,
-  aperture,
-  onApertureChange,
-  probe,
-  plateView,
-  plateBus,
-  highlightGroup,
-  trace,
-  groups,
-  groupLabels,
-  requestedPicture,
-  reducedMotion,
-  onStage,
-  onGroup,
-  onPicture,
-  coveredBelow = 0,
-  clearTop = 0,
-  description,
-  children,
+  scene, focusPart, onApertureChange, plateBus, glassBus, exhibit, highlightGroup, trace, groups, groupLabels,
+  requestedPicture, reducedMotion, onStage, onGroup, onPicture, coveredBelow = 0, clearTop = 0, description, children,
 }: AtlasStageProps) {
   const surface = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -100,23 +96,21 @@ export default function AtlasStage({
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [overRing, setOverRing] = useState(false);
   const [dragging, setDragging] = useState<"orbit" | "ring" | null>(null);
-  /** Shape of the prepared picture that suits the frame; unknown until the frame has been measured. */
-  const [stillShape, setStillShape] = useState<"wide" | "tall" | null>(null);
+  /** Size of the picture; unknown until measured. */
+  const [box, setBox] = useState<Box | null>(null);
 
-  // The latest props, for callbacks that outlive a render.
-  const latest = useRef({ stage, aperture, probe, plateView, highlightGroup, trace, groups, reducedMotion, coveredBelow, clearTop });
-  latest.current = { stage, aperture, probe, plateView, highlightGroup, trace, groups, reducedMotion, coveredBelow, clearTop };
+  const cover = useMemo(() => ({ bottom: coveredBelow, top: box && box.height > 0 ? Math.min(0.3, clearTop / box.height) : 0 }), [coveredBelow, clearTop, box]);
   const shownGroup = hoverGroup ?? highlightGroup;
-  const shownGroupRef = useRef(shownGroup);
-  shownGroupRef.current = shownGroup;
+  // The latest props, for callbacks that outlive a render.
+  const latest = useRef({ scene, focusPart, highlightGroup, trace, groups, reducedMotion, cover, clearTop, shownGroup, exhibit });
+  useIsomorphicLayoutEffect(() => { latest.current = { scene, focusPart, highlightGroup, trace, groups, reducedMotion, cover, clearTop, shownGroup, exhibit }; });
 
-  // ── The prepared picture comes in two shapes; use the one nearer the frame's own.
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const element = surface.current;
     if (!element) return;
     const measure = () => {
-      const box = element.getBoundingClientRect();
-      if (box.height > 0) setStillShape(box.width / box.height < 1.14 ? "tall" : "wide");
+      const { width, height } = element.getBoundingClientRect();
+      if (width > 0 && height > 0) setBox((now) => (now && Math.abs(now.width - width) < 0.5 && Math.abs(now.height - height) < 0.5 ? now : { width, height }));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -151,11 +145,12 @@ export default function AtlasStage({
       // A label keeps clear of the controls along the top; its foot then no longer touches the part, which is fine.
       const y = Math.max(anchor.y, latest.current.clearTop + element.offsetHeight);
       element.style.transform = `translate3d(${anchor.x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -100%)`;
-      element.dataset.visible = anchor.visible ? "true" : "false";
+      element.dataset.visible = anchor.visible && !latest.current.exhibit && !latest.current.scene.blank ? "true" : "false";
     }
     const tag = tagRef.current;
     if (tag) {
-      const anchor = shownGroupRef.current ? anchors.groups.find((item) => item.id === shownGroupRef.current) : null;
+      const { shownGroup: wanted, exhibit: open } = latest.current;
+      const anchor = wanted && !open ? anchors.groups.find((item) => item.id === wanted) : null;
       if (anchor && anchor.visible) {
         tag.style.transform = `translate3d(${anchor.x.toFixed(1)}px, ${anchor.y.toFixed(1)}px, 0) translate(-50%, -160%)`;
         tag.dataset.visible = "true";
@@ -231,24 +226,22 @@ export default function AtlasStage({
         const { AtlasEngine } = await import("@/atlas/engine/engine");
         if (cancelled) return;
 
+        const size = surfaceElement.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
         engine = new AtlasEngine({
           canvas: canvasElement,
           quality: tier as QualityTier,
           fonts: ENGRAVING_FONTS,
           reducedMotion: latest.current.reducedMotion,
+          smallPhotographs: size.width * ratio < 1000,
         });
-        engine.init();
-        const box = surfaceElement.getBoundingClientRect();
-        engine.setSize(box.width, box.height, window.devicePixelRatio || 1);
+        await engine.init(); if (cancelled) return;         engine.setSize(size.width, size.height, ratio);
         engine.setReadoutGroups(latest.current.groups);
-        engine.setAperture(latest.current.aperture, true);
-        engine.setSecondProbe(latest.current.probe, true);
-        engine.setStage(latest.current.stage, true);
-        engine.setPlateView(latest.current.plateView, true);
-        engine.setFocusPart(stagePart[latest.current.stage]);
+        engine.setCover(latest.current.cover);
+        engine.setScene(latest.current.scene, true);
+        engine.setFocusPart(latest.current.focusPart);
         engine.setHighlight(latest.current.highlightGroup);
         engine.setTrace(latest.current.trace);
-        engine.setInset(0, latest.current.coveredBelow);
         engineRef.current = engine;
 
         let first = true;
@@ -256,19 +249,19 @@ export default function AtlasStage({
           placeLabels();
           watchPace();
           if (engine) {
-            // The diagram of a plate view is drawn by the page, over the plate: say where the plate is.
             const plate = engine.getPlateFrame();
-            plateBus.publish(latest.current.plateView || plate.amount > 0 ? plate : null);
+            const { scene: now, exhibit: open } = latest.current;
+            plateBus.publish(!open && (now.blank || plate.amount > 0) ? plate : null);
+            glassBus.publish({ projection: engine.getProjection(), blank: plate.amount, leaves: engine.getLeaves(), glass: engine.getGlass() });
           }
           if (first) {
-            first = false;
-            if (!cancelled) setLive(true);
+            first = false;             if (!cancelled) setLive(true);
           }
         };
 
         resizeObserver = new ResizeObserver((entries) => {
-          const size = entries[0]?.contentRect;
-          if (size && engine) engine.setSize(size.width, size.height, window.devicePixelRatio || 1);
+          const next = entries[0]?.contentRect;
+          if (next && next.width > 0 && engine) engine.setSize(next.width, next.height, window.devicePixelRatio || 1);
         });
         resizeObserver.observe(surfaceElement);
 
@@ -280,7 +273,8 @@ export default function AtlasStage({
         visibilityObserver.observe(surfaceElement);
         document.addEventListener("visibilitychange", run);
         run();
-      } catch {
+      } catch (error) {
+        console.error(error);
         fail("error");
       }
     };
@@ -309,66 +303,60 @@ export default function AtlasStage({
       engine?.dispose();
       setLive(false);
     };
-  }, [tier, placeLabels, plateBus]);
+  }, [tier, placeLabels, plateBus, glassBus]);
 
-  // ── Prepared pictures dissolve into one another: the one being left stays underneath while the next fades in.
-  const stillSrc = plateView ? plateStillUrl(stillShape ?? "wide") : stillUrl(stage, aperture, stillShape ?? "wide", probe);
-  const [stills, setStills] = useState<{ current: string; plate: boolean; shape: string | null; turn: number; previous: { src: string; plate: boolean } | null }>({ current: stillSrc, plate: plateView, shape: stillShape, turn: 0, previous: null });
-  if (stills.current !== stillSrc) {
-    // No dissolve when the page has only just learned which shape of picture fits: nothing was on show yet.
-    const dissolve = stills.shape !== null && stills.shape === stillShape;
-    setStills({ current: stillSrc, plate: plateView, shape: stillShape, turn: stills.turn + 1, previous: dissolve ? { src: stills.current, plate: stills.plate } : null });
-  } else if (stills.shape !== stillShape) {
-    setStills({ ...stills, shape: stillShape });
-  }
+  // ── The still picture lies exactly where the live one would be.
+  const projection: Projection | null = useMemo(() => {
+    if (!box) return null;
+    return { eye: eyeOf(scene.view), rect: windowRect(scene.view, box.width / box.height, cover, 1, compactness(box.width)), width: box.width, height: box.height };
+  }, [box, cover, scene.view]);
+  const placed: CSSProperties | undefined = useMemo(() => (projection ? photoBox(scene.view, projection.rect, projection.width, projection.height) : undefined), [projection, scene.view]);
+  const name = stillFor(scene);
+  const [still, setStill] = useState<{ name: string; style: CSSProperties | undefined; turn: number; previous: { name: string; style: CSSProperties | undefined } | null }>({ name, style: placed, turn: 0, previous: null });
+  if (still.name !== name) setStill({ name, style: placed, turn: still.turn + 1, previous: still.style ? { name: still.name, style: still.style } : null });
+  else if (still.style !== placed) setStill({ ...still, style: placed });
 
-  // ── With a prepared picture, the plate's position comes from a table made when the pictures were baked.
+  // ── With a still picture the page works out for itself where the glass is.
   useEffect(() => {
-    if (live) return;
-    const element = surface.current;
-    if (!plateView || !element || !stillShape) {
-      plateBus.publish(null);
-      return;
-    }
-    const place = () => {
-      const box = element.getBoundingClientRect();
-      plateBus.publish(stillPlateFrame(stillShape, { width: box.width, height: box.height }, { x: 0.5, y: 0.5 }));
-    };
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [live, plateView, stillShape, plateBus]);
+    if (live || !projection) return;
+    glassBus.publish({ projection, blank: scene.blank ? 1 : 0, leaves: scene.leaves ? 1 : 0, glass: scene.open ? 1 : 0 });
+    if (scene.blank && !exhibit) {
+      const plate = glassSurface("plate");
+      const at = (x: number, y: number) => projectPoint(projection, surfacePoint(plate, x, y));
+      const c = at(0, 0), right = at(1, 0), up = at(0, 1);
+      plateBus.publish({ cx: c.x, cy: c.y, ax: right.x - c.x, ay: right.y - c.y, bx: up.x - c.x, by: up.y - c.y, amount: 1 });
+    } else plateBus.publish(null);
+  }, [live, projection, scene, exhibit, glassBus, plateBus]);
 
   // ── Keep the engine in step with the page.
-  useEffect(() => {
-    engineRef.current?.setStage(stage);
-    engineRef.current?.setFocusPart(stagePart[stage]);
-  }, [stage, live]);
-  useEffect(() => { engineRef.current?.setAperture(aperture); }, [aperture, live]);
-  useEffect(() => { engineRef.current?.setSecondProbe(probe); }, [probe, live]);
-  useEffect(() => { engineRef.current?.setPlateView(plateView); }, [plateView, live]);
+  useEffect(() => { engineRef.current?.setScene(scene); }, [scene, live]);
+  useEffect(() => { engineRef.current?.setFocusPart(focusPart); }, [focusPart, live]);
   useEffect(() => { engineRef.current?.setHighlight(shownGroup); }, [shownGroup, live]);
   useEffect(() => { engineRef.current?.setTrace(trace); }, [trace, live]);
   useEffect(() => { engineRef.current?.setReadoutGroups(groups); }, [groups, live]);
   useEffect(() => { engineRef.current?.setReducedMotion(reducedMotion); }, [reducedMotion, live]);
-  useEffect(() => { engineRef.current?.setInset(0, coveredBelow); }, [coveredBelow, live]);
-  useEffect(() => { placeLabels(); }, [clearTop, placeLabels]);
+  useEffect(() => { engineRef.current?.setCover(cover); }, [cover, live]);
+  useEffect(() => { placeLabels(); }, [clearTop, exhibit, placeLabels]);
 
   // ── Pointer: drag to look around, drag the brass ring to work the iris, click to choose.
   const drag = useRef<{ id: number; x: number; y: number; travelled: number; mode: "orbit" | "ring"; angle: number } | null>(null);
   const hoverFrame = useRef(0);
+  const swing = useRef(0);
+  useEffect(() => () => window.clearTimeout(swing.current), []);
 
   const local = (event: ReactPointerEvent) => {
-    const box = surface.current!.getBoundingClientRect();
-    return { x: event.clientX - box.left, y: event.clientY - box.top, width: box.width, height: box.height };
+    const at = surface.current!.getBoundingClientRect();
+    return { x: event.clientX - at.left, y: event.clientY - at.top };
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const engine = engineRef.current;
     if (!engine || (event.pointerType === "mouse" && event.button !== 0)) return;
+    // Controls lying over the picture keep their own clicks and drags.
+    if ((event.target as HTMLElement).closest("button, a, input, label, select")) return;
+    window.clearTimeout(swing.current);
     const point = local(event);
-    const hit = engine.pick(point.x, point.y);
+    const hit = exhibit ? null : engine.pick(point.x, point.y);
     const mode = hit?.ring ? "ring" : "orbit";
     drag.current = { id: event.pointerId, x: point.x, y: point.y, travelled: 0, mode, angle: engine.ringAngle(point.x, point.y) };
     if (mode === "ring" || event.pointerType === "mouse") event.currentTarget.setPointerCapture(event.pointerId);
@@ -400,9 +388,8 @@ export default function AtlasStage({
       state.y = point.y;
       return;
     }
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || exhibit) return;
     // Hover: one pick per frame at most.
-    engine.setPointer((point.x / point.width) * 2 - 1, (point.y / point.height) * 2 - 1);
     cancelAnimationFrame(hoverFrame.current);
     hoverFrame.current = requestAnimationFrame(() => {
       const hit = engineRef.current?.pick(point.x, point.y) ?? null;
@@ -418,7 +405,8 @@ export default function AtlasStage({
     if (!state || state.id !== event.pointerId) return;
     drag.current = null;
     setDragging(null);
-    if (cancelled || !engine || state.travelled > 6) return;
+    if (state.travelled > 6 && state.mode === "orbit") swing.current = window.setTimeout(() => engineRef.current?.recentre(), SWING_BACK);
+    if (cancelled || !engine || state.travelled > 6 || exhibit) return;
     const point = local(event);
     const hit = engine.pick(point.x, point.y);
     if (!hit) return;
@@ -431,7 +419,6 @@ export default function AtlasStage({
     setHoverPart(null);
     setHoverGroup(null);
     setOverRing(false);
-    engineRef.current?.setPointer(0, 0);
   };
 
   // Pinch on a trackpad arrives as a wheel event with the control key held. Plain scrolling is left to the page.
@@ -447,15 +434,16 @@ export default function AtlasStage({
     return () => element.removeEventListener("wheel", onWheel);
   }, []);
 
-  const cursor = dragging === "ring" ? "grabbing" : dragging === "orbit" ? "grabbing" : overRing ? "grab" : hoverPart ? "pointer" : live ? "grab" : "default";
-  const activePart = stagePart[stage];
+  const cursor = dragging ? "grabbing" : overRing ? "grab" : hoverPart && !exhibit ? "pointer" : live ? "grab" : "default";
+  const entering = still.previous && !reducedMotion ? (still.turn % 2 ? "is-entering-a" : "is-entering-b") : undefined;
 
   return (
     <div
       ref={surface}
       className="atlas-surface"
       data-live={live ? "true" : "false"}
-      data-plate={plateView ? "true" : "false"}
+      data-plate={scene.blank && !exhibit ? "true" : "false"}
+      data-exhibit={exhibit ? "true" : "false"}
       style={{ cursor }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -463,25 +451,23 @@ export default function AtlasStage({
       onPointerCancel={(event) => endDrag(event, true)}
       onPointerLeave={onPointerLeave}
     >
-      {/* The prepared picture: first paint, and the whole picture when 3D is not available. */}
-      {stills.previous && !live && !reducedMotion ? (
-        <img key={`previous ${stills.previous.src}`} className="atlas-still-previous" data-plate={stills.previous.plate ? "true" : "false"} src={stills.previous.src} alt="" aria-hidden="true" draggable={false} />
-      ) : null}
-      <picture className="atlas-still">
-        {/* On a narrow screen the tall picture is right from the first paint. Once the fitting shape is known the
-            source names the same picture as the img, so the browser never fetches a second one. */}
-        <source media="(max-width: 47.99em)" srcSet={plateView ? plateStillUrl(stillShape ?? "tall") : stillUrl(stage, aperture, stillShape ?? "tall", probe)} />
-        <img
-          /* The element is kept (taking an img out of its picture makes the browser fetch its fallback);
-             the fade is restarted by alternating between two identical animations. */
-          className={stills.previous && !reducedMotion ? (stills.turn % 2 ? "is-entering-a" : "is-entering-b") : undefined}
-          src={stillSrc}
-          alt={live ? "" : description}
-          decoding="async"
-          draggable={false}
-          onAnimationEnd={() => setStills((current) => (current.previous ? { ...current, previous: null } : current))}
-        />
-      </picture>
+      {/* The finished picture: first paint, and the whole picture when 3D is not available. One left behind stays underneath while the next fades in. */}
+      <div className="atlas-still" data-placed={placed ? "true" : undefined}>
+        {still.previous && !live && !reducedMotion ? <img key={`previous ${still.previous.name}`} src={pictureUrl(still.previous.name)} style={still.previous.style} alt="" aria-hidden="true" draggable={false} /> : null}
+        <picture>
+          <source media="(max-width: 47.99em)" srcSet={pictureUrl(name, true)} />
+          <img
+            className={entering}
+            src={pictureUrl(name)}
+            style={placed}
+            alt={live ? "" : description}
+            decoding="async"
+            fetchPriority="high"
+            draggable={false}
+            onAnimationEnd={() => setStill((current) => (current.previous ? { ...current, previous: null } : current))}
+          />
+        </picture>
+      </div>
 
       {tier && tier !== "still" ? <canvas ref={canvas} key={tier} className="atlas-canvas" aria-hidden="true" /> : null}
 
@@ -496,7 +482,7 @@ export default function AtlasStage({
               type="button"
               tabIndex={-1}
               className="atlas-label"
-              data-active={activePart === part ? "true" : "false"}
+              data-active={focusPart === part ? "true" : "false"}
               data-hover={hoverPart === part ? "true" : "false"}
               data-visible="false"
               onPointerDown={(event) => event.stopPropagation()}

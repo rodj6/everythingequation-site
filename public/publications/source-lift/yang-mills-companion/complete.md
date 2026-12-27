@@ -228,13 +228,13 @@ dν(Ue),
 S(U) =
 X
 x,i<j
-
+[
 1 −1
 m Re tr
- Ux,iUx+ei,jU−1
+(Ux,iUx+ei,jU−1
 x+ej,iU−1
 x,j
-
+)]
 .
 The family includes a token space and continuous, gauge-invariant local insertions IN,p,v,x for every
 token v.
@@ -243,11 +243,11 @@ insertion: if two configurations agree on the links whose endpoints lie in the t
 their insertion values agree. There is a positive slope s such that
 sup
 p
-
+|
 βN,p
 log(h−1
 N ) −s
- −→0
+| −→0
 (N →∞).
 One hierarchy on a permitted refinement.
 For every strictly increasing sequence p(k) there
@@ -319,7 +319,7 @@ channel satisfies, for all sufficiently small r > 0,
 |Ca,j,λ(x; o)| ≤rj−|a|−ε
 whenever |xi −o| ≤Mr and |xi −xi′| ≥ηr for i ̸= i′. For a fixed spectator word b, c > 0 and
 D ≥0, the same cluster domain and the spectator separations |o −yl| ≥c and |yl −yl′| ≥c give
-
+|
 Sχ(a(x), b(y)) −
 D
 X
@@ -327,7 +327,7 @@ j=0
 X
 λ
 Ca,j,λ(x; o)Sχ(Oj,λ(o), b(y))
-
+|
 ≤rD+1−|a|−ε.
 This holds for all sufficiently small r, uniformly in all phases and also for the unselected hierarchy.
 All terms belong to the same hierarchy. The threshold may depend on the fixed words and the
@@ -490,14 +490,14 @@ For A ∈An, set
 (inc(U, tA))e = exp(tAe)Ue,
 ∇AF(U) = d
 dtF(inc(U, tA))
-
+|
 t=0
 .
 For an ordered list l= (A1, . . . , Aq), define recursively
 ∇∅F = F,
 ∇A::lF(U) = d
 dt(∇lF)(inc(U, tA))
-
+|
 t=0
 .
 (AB3)
@@ -535,8 +535,8 @@ es covB(Xi)bi ≤δ.
 (AB7)
 The representation used after the kinetic reset additionally has Ei(1) = 0. On a nonwrapping
 support its identity Hessian
-D2v 7→Ei(inc(1, v))
-
+D2[v 7→Ei(inc(1, v))
+]
 0[A, C]
 7
 
@@ -744,13 +744,13 @@ We next derive the chessboard inequality on an admissible rectangular tiling. Le
 its number of cells. For a function F in its strict reference chamber, write F (c) for its translated,
 reflected and, where prescribed, conjugated copy in cell c. Define
 R(F) =
-
+|
 *Y
 c
 F (c)
 +
 β
-
+|
 1/v
 .
 For different chamber functions Fc, let V (F•) = |⟨Q
@@ -776,14 +776,14 @@ eFc = Fc/(R(Fc) + ε),
 Every constant assignment of a normalized function has value at most 1, because its value is
 [R(Fc)/(R(Fc) + ε)]v. The maximum principle bounds their mixed assignment by 1. Rescale each
 cell and then let ε ↓0 to obtain
-
+|
 *Y
 c
 F (c)
 c
 +
 β
-
+|
 ≤
 Y
 c
@@ -1219,8 +1219,8 @@ n≥0
 1/2
 n
 !
- A−1Q(p) −I
-n
+(A−1Q(p) −I
+)n
 defines a bounded holomorphic periodic matrix function on the collar. On the real axis, diag-
 onalization reduces the series to the positive scalar square root, so P(p)∗= P(p), P(p)2 = Q(p)
 and √v I ≤P(p) ≤
@@ -1344,8 +1344,8 @@ c2
 +|p|2
 on the real cube, uniformly in M. For block L and alias l, put
 BM,L,l(p) = L2λM
- (p + 2π lift(l))/L
-.
+((p + 2π lift(l))/L
+).
 For l ̸= 0, choose a coordinate attaining grade(l) = 1 + maxa | lift(l)a|. The lower alias estimate
 gives BM,L,l ≥(c−ζ)2 grade(l)2 on the real cube. The holomorphic upper bound is C grade(l)2.
 Apply the reciprocal estimate with wl = grade(l)2 to obtain a fixed complex collar and |B−1
@@ -1372,12 +1372,12 @@ X
 l mod L
 decay2(l)
 ≤
-
-X
+⎡
+⎣X
 n∈Z
 (1 + |n|)−2
-
-
+⎤
+⎦
 4
 < ∞,
 uniformly in L. The centered representatives are injective, so each one-dimensional finite sum
@@ -1900,8 +1900,8 @@ all |qa(p)| ≤δ, the symbol departure estimate bounds every entry of Q(p)−Q(
 C to a positive value and choose δ = ηv/(2N2C). Then Q(p) ≥(v/2)I in that region.
 Elsewhere choose k with |qk(p)| > δ. Cartan decomposition gives x = y + z, with
 y = d2(p)
-qk(p)−1ιkx
-,
+[qk(p)−1ιkx
+],
 z = qk(p)−1ιkd3(p)x.
 Thus ∥z∥2 ≤Nδ−2∥d3(p)x∥2. Put M = N2C. The quadratic-form and cross-term bounds imply
 ⟨x, Qx⟩≥v∥y∥2 −2M∥y∥∥z∥−M∥z∥2
@@ -2082,10 +2082,10 @@ Ug
 =
 S
 m+
-T
+(T
 g −H
 U
-
+)
 .
 In the real even reduced convention m+ = m−= m this is the shorter m2 calculation; on the
 complex collar the two factors retain the source’s opposite-momentum convention.
@@ -2180,24 +2180,24 @@ metrics, d = d1(p) and δ = dL
 using −p. Write Fr(q) = hingesr(q) for the patch multiplier on r-forms, and Vr(q) = fluxr(q) for
 its transposed symbol at −q. Define
 Λ = m(q0)−1 mask2
- RL(q0,a)−1,
+(RL(q0,a)−1),
 y = |m(q0)|2hc/hf(q0),
 xa = Ta/ga,
 B = Hf(q0)
-diagpairs(xa + xc) −S mask2(x)
-,
+[diagpairs(xa + xc) −S mask2(x)
+],
 M = diag(ga).
 Here diagpairs sums the two coordinate entries in each two-form orientation. The principal wire
 is the regular expression
 W0 = yV2(q0)
 +
-BΛdM −Hf(q0)Λd diag(Ta)
-d∗.
+[BΛdM −Hf(q0)Λd diag(Ta)
+]d∗.
 For a vector x = (xa), let mask2(x) have diagonal entries xaxc at orientation {a, c}, and let
 diagpairs(xa + xc) have entries xa + xc. The entrywise identity
 I −mask2(1 −Sx) = S
-diagpairs(xa + xc) −S mask2(x)
-
+[diagpairs(xa + xc) −S mask2(x)
+]
 and covariance identity (3) prove
 SB = Hf(q0) −yV2(q0)Hc(p)F2(q0),
 by substitution in each two-form diagonal entry. Together with F2(q0)Λ = I and F2(q0)δ =
@@ -2713,10 +2713,10 @@ inverse and every zero-padded principal inverse column have price at most P at w
 For each column j choose a principal window Wj containing all coordinates within distance B
 of aj and contained within distance B+2. Its padded inverse column is
 Kij =
-
-
-
-(A|Wj)−1
+⎧
+⎨
+⎩
+[(A|Wj)−1]
 ij,
 i ∈Wj,
 0,
@@ -3208,8 +3208,8 @@ link comparison at the link e to U(t) = exp(tw), coarse comparison field 1, and 
 Q(t). It gives
 chord(U(t)e) ≤C port(parent(e), U(t))
 + chord
- Q(t)(parent(e),axis(e))
-.
+(Q(t)(parent(e),axis(e))
+).
 This upper bound is valid in the internal-block case as well, where adding the last nonnegative
 term is harmless. The port sum is bounded by the full macro-box sum of plaquette chords, including
 repetitions on a periodic lattice. Divide by |t| and pass to the limit. Each plaquette derivative is
@@ -4485,9 +4485,9 @@ threshold. If no spending base lies in that neighborhood, then every fine input 
 toll at most T: listed inputs exceeding T would themselves be spending witnesses, while unlisted
 inputs have toll at most t/2 ≤T. Likewise every one of its four boundary wires is at most T, using
 the unlisted bound 2Wt ≤T. Its toll is then at most
-
+(
 4 + DL−2q| box((j + 7)L)|
-
+)
 T.
 At fixed L, W, this is eventually at most δ, a contradiction. All relevant inputs lie in the plot dome
 by the distance bounds above, so the local predictor comparison applies.
@@ -5811,23 +5811,23 @@ We now supply the local estimate used in the earlier quadratic-plate absorption 
 one real accepted sector and its forest. For a variation u, let uhot be its restriction to the active
 bonds. At a coarse site o, define
 Io(u) =
-
-
+⎛
+⎝
 X
 dist(o,addr(e))≤3B
 ∥uhot(e)∥2
-
-
+⎞
+⎠
 1/2
 ,
 Ro(u) =
-
-
+⎛
+⎝
 X
 dist(o,root(p))≤Rmac+2
 ∥motion(u)p∥2
-
-
+⎞
+⎠
 1/2
 .
 Each individual term in either sum is bounded by its square root, because all summands are
@@ -6127,8 +6127,8 @@ The diagonal term is zero when either endpoint of its bond meets the radius-200B
 otherwise equals
 1
 2
-  joint(plateblank) −joint(plate)
-
+( joint(plateblank) −joint(plate)
+)
 e.
 The Haar term is the localized chart logarithm on active bonds outside the radius-304B seed dome
 and is zero otherwise. These signs are exponent signs: the activity is eShort −1.
@@ -6143,7 +6143,7 @@ common J(x) of rate −3/2. The protected-mean estimate bounds each of the at mo
 path values of μ by A(x), of rate −1. The extracted term is a sum of at most two nonnegative
 half-squares, so it is at most A(x)2. Since β ≤2βF (x), its row contribution is bounded by
 W(x) = 2βF (x)
- J(x) + A(x)2,
+(J(x) + A(x)2),
 of rate −1/2. The diagonal-log difference has a common bound Ediag(x) of rate −1/2, obtained by
 local gauge flattening and the principal-inverse comparison for the real and blank plates with the
 same window geometry. The localized Haar logarithm has bound CHaar fiery(x), also of rate −1/2.
@@ -6153,8 +6153,8 @@ To turn this pointwise bound into its sales bound, the center census is
 Every support is contained in the radius-(l + 1)B neighborhood of its center. Thus a common
 short-letter envelope Eshort(x) has weighted budget at most
 ballCost((l + 1)B)
- | Signed | spots(L) + 2 density(L)
-Eshort(x)ev ballCost(l+1).
+(| Signed | spots(L) + 2 density(L)
+)Eshort(x)ev ballCost(l+1).
 106
 
 
@@ -6854,14 +6854,14 @@ parents. Each internal vertex’s extra factor eδcB(Xi) cancels the extra suppo
 into K; only the root factor remains. Thus the original overlap-constrained weight product at
 exponent a is at most
 eδcB(Y )tm
-
-
+⎛
+⎝
 m
 Y
 j=0
 kj!
-
-
+⎞
+⎠
 m
 Y
 i=1
@@ -7430,8 +7430,8 @@ slope to b′
 ij = εiεjbπi,πj. Its constant term is
 a′
 i = εi
- aπi −1{axis i reversed}bπi,πi
-.
+(aπi −1{axis i reversed}bπi,πi
+).
 The subtraction is necessary because a reversed positive link is read from the shifted base. Direct
 substitution of the lifted-coordinate increment proves this formula on the nonwrapping support.
 Its curl is the signed plane reframe of the old curl. Pullback of exponential link increments is a
@@ -7676,9 +7676,9 @@ all-configuration estimate
 |J(U)| ≤|m| 2t el/ρ.
 On a healthy anchor the proxy has the derivative bill 1
 2pairBill(G, p)t2. Consequently
-|Lα,∆(U)| ≤|m|el/ρ 
+|Lα,∆(U)| ≤|m|el/ρ (
 2t|α + ∆| + 1
-2|∆| pairBill(G, p)t2
+2|∆| pairBill(G, p)t2)
 .
 A nonzero loan therefore has an actual unhealthy home, and its bound retains the path length and
 relaxation factor needed for its support charge. It is linear in (α, ∆), as is the freshness in ∆, so
@@ -7704,11 +7704,11 @@ i,j
 1
 2⟨fi, fj⟩= 1
 2
-
+‖
 X
 i
 fi
-
+‖
 2
 .
 Absolute convergence follows by domination by 1
@@ -7770,8 +7770,8 @@ identity for the trained stream says that this masked coefficient is minus the c
 log term. Reindexing its absolutely convergent series therefore gives the regular sum −log C(V ).
 Adjoin the literal path-score terms with their original supports. Their masked sum is
 −γR(V ) −β
- billcubic(V ) + billquartic(V )
- −billloop(V ).
+(billcubic(V ) + billquartic(V )
+) −billloop(V ).
 Thus the combined regular dictionary has additive sum equal to this expression minus log C(V ).
 No anchor is selected from an evaluated field: the anchor for each stream support is chosen once
 from that nonempty support, and its address is retained along the label equivalence.
@@ -8182,12 +8182,12 @@ with the extended local row expressions and retain the admission masks at their 
 output footprints. For a chosen ground H, retain only the finite Gaussian coordinates I(H) read
 there. The submatrix CI is positive definite at an actual admissible sector and has density
 (2π)−|I|/2 exp
-
+(
 −1
 2 log det CI −1
 2zT C−1
 I z
-
+)
 dz.
 (PRI5)
 Integrate the extended product against this density and the tree-gauge measure, then take the
@@ -8569,8 +8569,8 @@ been established. At a coarse configuration U, let a = eEA(U), let L(x, R) be th
 log increments relative to the unmarked branch, and let G(x, R) be the gas of the switched forced
 activities. The real identity is
 a eL(x,R)G(x, R) = P
- Buy(x, R)
-(U),
+(Buy(x, R)
+)(U),
 0 ≤x ≤1,
 with P the actual Mark push. The paid regular increments have a summable total budget.
 The forced-activity bounds give a summable paid expansion of the gas. Apply Sz to this identity,
@@ -8744,10 +8744,10 @@ tw(A)|
 R [X(U)]A dμ(U)|
 ZR
 ≤exp
-|Λ|
-2e0 + κ + βb(s) + 4dM log(16/s)
- + |V |(x + y + 2f)
-	 .
+{|Λ|
+[2e0 + κ + βb(s) + 4dM log(16/s)
+] + |V |(x + y + 2f)
+} .
 The scalar v0 cancels. This bound applies to the full denominator, with no change of law or
 restriction of the normalized numerator to the shelter.
 For a selected history use s = bgk = bβ−1/2
@@ -8845,8 +8845,8 @@ the cubic and quartic path series. The plaquette has length four and locality ra
 matrix product rule costs 2n per product; inversion costs one for unitary matrices. In particular,
 writing Cn(K, C) = n!K(1 + C)n, a walk of length at most r has derivative price
 Tn(r, C) = Cn
- e∥1∥[1 + 2n(1 + r)]n, C
-.
+(e∥1∥[1 + 2n(1 + r)]n, C
+).
 The Wilson price has bound P(C) = 1+∥traceCharge∥C, where traceCharge(M) = −Re tr(M)/m.
 If o is the purchased outer-link jet bound, the fine-link bound is Cf = H + 2nH2, H = o + ∥1∥,
 by the same product rule. These are ordinary finite-dimensional derivative bounds on the unit real
@@ -8902,11 +8902,11 @@ its counting gap is gP = 2/N2
 P . Put en = Cn(K, 1), and, for input link jets bounded by C, set
 Sn = P (2n[2nenTn(8R, Cn(C, 1))]en) ,
 RH = min
-
+(
 1,
 gP
 2(1 + Sn)
-
+)
 .
 (AS4a)
 There are two frame factors and an intervening route of length at most 8R; their product gives
@@ -8915,14 +8915,14 @@ RH ball changes the blank Hessian by at most SnRH ≤gP /2. Its inverse there ha
 bound 2/gP . Let J = 1 + 8RC/colorScale, the path chord price, and let A = alignCost J. For the
 purchased logarithm derivative bound D, valid inside chord radius δ, the frame radius is
 ρframe = min
-
+{
 RH, frameCut
 3J
 , δ
 A,
 RH
 NP DA
-
+}
 .
 (AS4b)
 The last term puts the logarithmic coordinate of the selected minimizing frame inside the Hilbert
@@ -9061,11 +9061,11 @@ show that, if 0 < b ≤a/4, the difference from B has entries bounded by
 Cb(4/a)e−(a/2) dist(li,lj).
 Choose
 b = min
-
+{
 a/4,
 M
 2{1 + C(4/a)Kc(a/2)}
-
+}
 .
 (US4)
 The quadratic-form price of the perturbation is at most M/2; hence the conjugated matrix has
@@ -9226,10 +9226,10 @@ width absorbs |x|. Summing the geometric coefficient bounds in each momentum coo
 the explicit price
 ∥G∥σ/4 ≤A 4
 σ
-
+[
 21 + σ/4
 σ/4
-v
+]v
 ,
 (ED2)
 where v is the number of momentum coordinates. Thus qiG = F −F|pi=0, including at every zero
@@ -9335,9 +9335,9 @@ For clarity the width and norm losses can also be followed without any existence
 Put slimt(a) = a/(t + 2), and, for a coordinate set of size m,
 Tm(a) = 16
 a
-2(1 + a/4)
+[2(1 + a/4)
 a/4
-m
+]m
 ,
 P(a) = T4(a/2),
 E(a) = a/16,
@@ -9602,11 +9602,11 @@ momentum calculations below. This argument uses them before integration, so its 
 absolute.
 To integrate, split the angular cube into |k| ≤μ, μ < |k| ≤1, and its part outside the unit ball.
 The first bound in (DR2) gives
-
+|
 Z
 |k|≤μ
 fμ(k) dk
- ≤Aμ−4 π2μ4
+| ≤Aμ−4 π2μ4
 2
 = π2A
 2 .
@@ -9925,8 +9925,8 @@ Fourier evaluation of the stationary pullback gives the exact alias formula
 H(p) = L4 X
 l
 S
- (p + 2πl)/L
-[nl
+((p + 2πl)/L
+)[nl
 −(p), nl
 +(p)].
 (DP8)
@@ -10232,9 +10232,9 @@ running use it. For each stage j ≥j0 ≥4, all pre-block parameters have alrea
 derivative order, support exponent, analytic width, path bound, column bound and drift allowance
 d(j). Let
 A(j) = log
-
+(
 1 + paths(j) + width(j)−1 + columns(j) + relaxation(j) + supportExp(j)
-
+)
 .
 Choose an odd integer block length Lj ≥3, at least every previously required lower bound, such
 that
@@ -10272,11 +10272,11 @@ x−1/2 exp((log log x)2) ≤1
 The ratio (log log x)2/ log x →0 proves this. For fixed j, the required lattice-size bound at logarith-
 mic scale u has the explicit form
 Vj(u) = Sj
- 1 + c(u) + c(u + log Lj)
-qj100(c(u) + 1)
+(1 + c(u) + c(u + log Lj)
+)qj100(c(u) + 1)
 + 100
- (j + 3)Lj + 1
-,
+((j + 3)Lj + 1
+),
 c(u) =
 l
 log2( ̄β + su)
@@ -10568,8 +10568,8 @@ A Wilson Yang–Mills construction
 J. Rodgers
 packet-energy charge σ = Ms, extracted suppression charge κ0 = Ms, and remainder charge γs, at
 coupling x/2. The connected support budget for that remainder is
-e−Mse eγs−1 −1
- ≤e−Ms(e −1) ≤e−2M1/5
+e−Ms[e eγs−1 −1
+] ≤e−Ms(e −1) ≤e−2M1/5
 s
 = κ(x)2
 (CAL21)
@@ -10735,20 +10735,20 @@ It uses the entire plaquette footprint, including a wrapping plaquette.
 For each plaquette P, write uP for its holonomy, rP = chord(uP ), and kP = b| curvature(uP )|2/2.
 Define its unpaid nonnegative part by
 dP (U) =
-
-
-
-
-
-
-
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪
+⎩
 price(uP ) −clinearθrP ,
 rP > θ,
-kP if the footprint is healthy, else b price(uP )
-
+[kP if the footprint is healthy, else b price(uP )
+]
 −
-kP if its anchor is kept, else 0
-,
+[kP if its anchor is kept, else 0
+],
 rP ≤θ.
 (FST2)
 The kept predicate is the exponentially relaxed plaquette test of the clip. On a kept anchor its own
@@ -10758,8 +10758,8 @@ Let Atop(U) denote the actual principal path action, including its clipped direc
 masked quartic term. Checking separately the healthy case, the unhealthy case with rP > θ, and
 the unhealthy case with rP ≤θ, gives the pointwise identity
 price(uP ) = baseTermP (U) + maskθ,P
-bQ4(curvature(uP ))
- + b maskθ,P [R(uP )] + dP (U). (FST3)
+[bQ4(curvature(uP ))
+] + b maskθ,P [R(uP )] + dP (U). (FST3)
 178
 
 
@@ -10935,8 +10935,8 @@ proving (FCA3) at every configuration, including flag boundaries. The site count
 bond count, is essential in this cancellation.
 The correction in this construction is the source Hessian projection:
 ∆(b) = Averaging. delta
- X. read(a(b))
-.
+(X. read(a(b))
+).
 (FCA10)
 Here X is the actual fixed source listing and a(b) its parameterized source. The affine-curvature
 Hessian projection, rebates, faults and low- and high-path loan identities in the coupling-reset
@@ -11412,7 +11412,7 @@ supports have cover number bounded by its site count. Thus multiplying any summa
 by its support exponential, even the early exponent s + 3, costs only a finite constant depending
 on that torus. Changing its derivative anchor also costs a finite constant:
 K =
- (1 + D)pk,
+((1 + D)p)k,
 (RB5)
 where D is the maximal torus separation; the direction triangle inequality gives this bound. Conse-
 quently the local source estimate supplies one summable envelope in the common anchored listing.
@@ -12066,11 +12066,11 @@ We explain how the local primitive estimates give an analytic estimate in this n
 finitely supported signed measure w = P
 j cjδtj on [−1, 1], say it has moment price r at radius
 p ≥1 if
-
+|
 X
 j
 cj(tj/p)n
-
+|
 ≤r
 for every n ≥0.
 (LCN2)
@@ -12344,9 +12344,9 @@ The remaining tree summation is positive. If vertex prices have hit allowance γ
 exponent s + δ, δ > 0, the rooted forest estimate of the connected expansion gives for the terms
 with m nonroot vertices the bound
 eδ covB(Y )
-4 ballCost(B)γ
+(4 ballCost(B)γ
 δ
-m
+)m
 .
 (ASP3)
 This estimate is proved by summing the leaf label at its first overlap with its parent: a radius-B
@@ -12486,10 +12486,10 @@ window and activity ball used in (LCN3). Recover the line series at radius q/4. 
 its degree-n coefficient a symmetric multilinear map: the finite difference formula divides by n!, has
 2n summands, and each sum of n unit vectors has norm at most n. Since nn/n! ≤en, the resulting
 multilinear coefficient is bounded by
-
+(
 2e
 (1/4)(q/4)
-n
+)n
 C,
 C = 2d or 2fi.
 (LCN5)
@@ -12697,11 +12697,11 @@ merely writing down the reference line bβm =  ̄β + sτm.
 Dividing by τm > 0, and then absorbing the fixed intercept  ̄β/τm, yields
 sup
 N≥m, p
-
+|
 βN,p,m
 τm
 −s
- −→0.
+| −→0.
 (RUN5)
 Explicitly apply (RUN4) with error ε/4, and take τm ≥4(| ̄β| + 1)/ε; the triangle inequality gives
 an error smaller than ε. Taking m = N proves the bare coupling slope in the theorem, uniformly
@@ -12812,17 +12812,17 @@ JV (z) ρCV (z′(z))
 .
 For positive covariances on the same d-dimensional real space this is
 JV (z)
- det C0
+( det C0
 det CV
-1/2
+)1/2
 exp
-
+{
 −1
 2z′TC−1
 V z′ + 1
 2zTC−1
 0 z
-
+}
 .
 The fixed-covariance expression follows only when CV = C0. The determinant and inverse deriva-
 tives in the protected-variable estimates below are precisely what control the genuinely varying
@@ -12872,8 +12872,8 @@ convergence application proves convergence of the full Gaussian–gauge integral
 For ordinary primitive derivatives, differentiation under the integral identifies the derivative of
 the local activity with the integral of its differentiated integrand. Its paid bound is
 C
- 1 + (p facescaleK + 1)
-j ≤C(p + 2)j facescaleKj,
+(1 + (p facescaleK + 1)
+)j ≤C(p + 2)j facescaleKj,
 because the face scale is at least one. Thus it has the required polynomial majorant. Marked
 primitive derivatives have the same form of estimate from their common marked budget.
 The
@@ -13251,8 +13251,8 @@ fixed orientation multiplier preserve all these bounds. The projected source inc
 compared scalar by the previous argument, so it may be used as one of those two parameters.
 For the low loans, the same reference-mark factorization gives exactly
 loanR(α, ∆) = loanR∗
- (m/m∗)α, (m/m∗)∆
-.
+((m/m∗)α, (m/m∗)∆
+).
 This follows from the literal loan definition: its live pair term is proportional to the mark, its
 proxy is independent of the numerical path coefficients, and its home and kept tests are common.
 In the direct case the mark is fixed.
@@ -13262,9 +13262,9 @@ arguments tend to zero. Thus the loan differences converge uniformly over config
 the boundary of a failed health test.
 The common absolute majorant for these loans is
 el/ρ|m|
-
+(
 2t(Bα + B∆) + 1
-2B∆pairBill t2
+2B∆pairBill t2)
 .
 The width hypothesis leaves a positive exponential margin after el/ρ is spent. The weighted low-pair
 budget and the finiteness of bounded-length labels therefore give uniformly small tails. Combining
@@ -13544,9 +13544,9 @@ sequence convergence.
 In their weighted row and column norms the finite suppliers give, for
 i < N ≤M,
 ∥UN,i −UM,i∥row, ∥UN,i −UM,i∥col ≤B clockk(i + 1)r
- aN
+( aN
 ai+1
-c
+)c
 ,
 c > 0.
 (SH9)
@@ -13828,12 +13828,12 @@ Expanding its product with nonnegative entries gives
 d
 X
 ν
-
-Y
+⎛
+⎝Y
 μ̸=ν
 2jaμ
-
-2jbν ≤
+⎞
+⎠2jbν ≤
 Y
 μ
 fμ.
@@ -14025,10 +14025,10 @@ proves convergence of each summed forced profile.
 The resulting real and imaginary forced comparisons recombine as
 Ld(Fn + iGn) −Ld(F ′
 n + iG′
-n) = Ld(Fn −F ′
+n) = Ld[(Fn −F ′
 n) + i(Gn −G′
 n)
-,
+],
 with the same fixed L and d. This proves the required forced comparison for the raw complex
 preparation. Its primary seed has the already compared coefficient. The linear projection estimate,
 residual and rebate bounds, and common keeper extension from the preceding section now give
@@ -14277,10 +14277,10 @@ this ground. Locality of the integrated activity therefore identifies the plante
 with the union-data activity. Independence on disjoint grounds factors the latter product, including
 the independent finite boundary averages. Hence
 receiptX
- [
+( [
 p∈A
 p
-
+)
 = 1{compatibility and exact flag coverage}
 Y
 p∈A
@@ -14464,16 +14464,16 @@ polynomial coefficient t; coefficient extraction is a continuous linear map and 
 integrable finite-dimensional integral. The root small-field estimate at k therefore gives the uniform
 disk bound
 |f(z)| ≤exp
- | Sitek | treasuryk +n(x + y + 2)
-
+(| Sitek | treasuryk +n(x + y + 2)
+)
 toll(wk, t)
 =: Bk,t.
 Here n is the number of insertion slots, x, y are their two root norm allowances, and the toll
 uses their positive weights. All volume dependence is at the fixed reporting level k; there is no
 exponential cost involving the increasingly fine level j.
 Applying (IC1) gives
-Stampj,t(P) −Stampj,t(restore(0, 0))
- ≤
+|Stampj,t(P) −Stampj,t(restore(0, 0))
+| ≤
 Bk,t
 brisk(Bj)/2.
 (IC2)
@@ -14587,15 +14587,15 @@ the real coordinates of Jj, regarded as complex numbers. Such evaluations separa
 reduce to the finitely many variables present, and successively use the fact that a nonzero one-
 variable polynomial cannot vanish at every real number.
 Give zj,a the bidegree (j + 2, 1). Thus the bidegree of a monomial zm is
-
-X
+⎛
+⎝X
 j,a
 (j + 2)mj,a,
 X
 j,a
 mj,a
-
-= (r, f).
+⎞
+⎠= (r, f).
 (PF2)
 The first entry is engineering degree and the second is number of fields. The horizon-d label space
 consists of the adjoint-invariant polynomials whose monomials have r ≤d. It is finite dimensional:
@@ -14741,11 +14741,11 @@ panel is B(trunkd(hj+2Jj)). Equations (PF7)–(PF8), and the chain rule through 
 give
 dq
 dhq Pi(slots of U(J, h))
-
+|
 h=0
 = dq
 dhq bi((hj+2Jj)j)
-
+|
 h=0
 ,
 0 ≤q ≤d.
@@ -14794,12 +14794,12 @@ Let
 let Td,N,p be the terminal coefficient isomorphism of the selected history. Put
 Id,N,p(v; o, U) = a−d
 N Sd
- θ−fi
+((θ−fi
 N (T −1
 d,N,pv)i
-
+)
 i; o, U
-
+)
 .
 (PF12)
 Thus calibration is applied first, threshold scaling second, and engineering normalization last. The
@@ -14886,14 +14886,14 @@ variables, multiply each by the threshold factor, and embed them in the one comm
 M(v) denote the resulting polynomial. For its actual symmetric covariance Q, Gaussian contraction
 means the finite linear operator
 WQ = exp
-
-1
+⎛
+⎝1
 2
 X
 α,β
 Qαβ∂α∂β
-
-.
+⎞
+⎠.
 (PC5)
 The exponential terminates on each polynomial. Apply WQ, substitute the linearized slot expres-
 sions in the radial-jet variables, and retain monomials of engineering weight at most d. The resulting
@@ -15321,7 +15321,7 @@ the matrix group is connected. Differentiate its adjoint action along the actual
 This gives
 d
 dt Adexp(tx) y
-
+|
 0
 = [x, y].
 (FC1)
@@ -15977,13 +15977,13 @@ clearing at order zero gives this conclusion immediately.
 Here is the exact finite expansion needed; it includes terms more singular than the pole being
 extracted. For integers r, M, write
 tr
-
-F(tx) −
+⎛
+⎝F(tx) −
 X
 j<M
 Wj(tx)
-
-−→K(x)
+⎞
+⎠−→K(x)
 (x ̸= 0),
 (HC2)
 where each Wj is a cleared homogeneous term of degree j, and K is a harmonic pole of degree r. If
@@ -16388,9 +16388,9 @@ curvature.
 Let W and ∇e,AW be continuous, and let S be bounded measurable and unchanged by this
 link variation. Haar invariance gives
 Eβ
- ∇e,AW −β⟨A, Ee⟩W
-S
- = 0.
+[(∇e,AW −β⟨A, Ee⟩W
+)S
+] = 0.
 (IC5)
 To justify differentiation, translate the derivative formula from zero to any t by the one-parameter
 group law. On the compact configuration space the continuous derivative of the Wilson-weighted
@@ -16564,11 +16564,11 @@ l=0
 X
 a<b
 incidenceν,a,b
-
+(
 F (l)
 ab (x) −F (l)
 ab (x −ei)
-
+)
 .
 The transport path drops out at this order because the curvature vanishes at the identity. The
 incidence signs are the same positive-link signs as in (IC5).
@@ -18203,8 +18203,8 @@ Rζ > 0, and U(x) for spatial translation. Thus F(u) = E(u) for u > 0; translati
 the heat flow and fix the unit vacuum Ω. For a field label v and p > 0, define its centered, buffered
 insertion by the bounded slab operator
 Bp(v) = place
- 2p, [(0, p; v)]
-.
+(2p, [(0, p; v)]
+).
 (SW1)
 Initially v belongs to one finite field space.
 Its matrix element between any two future-word
@@ -18292,8 +18292,8 @@ is asserted.
 Tested Cauchy–Riemann equations
 For a real spacetime configuration X, let
 fv,y(X) = Fn
- (ti(X) + iyi)i, (xi(X))i; v
-,
+((ti(X) + iyi)i, (xi(X))i; v
+),
 Ψv(y; φ) =
 Z
 fv,y(X)φ(X) dX,
@@ -18370,10 +18370,10 @@ the ordinary locally dominated derivative argument applies. Constancy of A on (0
 boundary limit at s ↓0 give
 c
 Wv(g) := Wv(H g) = Ψv
-
+(
 y; H
- e⟨ey,q⟩g(q)
-
+(e⟨ey,q⟩g(q)
+))
 .
 (FT2)
 This equality uses absolute frequency coordinates; it is not an assertion only in relative coordinates.
@@ -18520,7 +18520,7 @@ at E = 0. Mixed readings are obtained by polarization and obey the weighted Cauc
 inequality
 |⟨B, f(P)A⟩| ≤1
 2
-
+(
 t
 Z
 X dνB
@@ -18528,7 +18528,7 @@ i + t−1
 Z
 Z dνA
 i
-
+)
 if |f|2 ≤XZ,
 t > 0.
 (RT2)
@@ -18540,10 +18540,10 @@ All transverse moments needed below are finite after positive time damping. To p
 take the characteristic function of the finite damped measure and apply k pairs of forward and
 backward differences in a transverse direction j. Its integral multiplier, up to the cancelling sign of
 the difference pair, is
-
+|
 eihpj −1
 h
-
+|
 2k
 .
 The fundamental theorem of calculus bounds the difference expression by the corresponding 2k-th
@@ -19150,16 +19150,16 @@ Consider the real vector field on joint configuration space
 Vw(X) =
 X
 i
-
+(
 xi,a∂ti −w(yi + wti)∂xi,a
-
+)
 .
 Its divergence is zero. Its image under the linear part of Qw is exactly w times the Euclidean
 rotation vector field at Qw(X). This identity avoids division by w and remains valid at w = 0.
 Equation (BC1), the chain rule, and integration by parts applied to Sv(Qw(X))φ(X) give
 Z
-
-
+⎡
+⎢⎢⎣
 Fv(ζ(iw, X), x(X))
 X
 i
@@ -19168,8 +19168,8 @@ i
 X
 i
 Fv[i←Kavi](ζ(iw, X), x(X))φ(X)
-
-dX = 0.
+⎤
+⎥⎥⎦dX = 0.
 (BC2)
 The product being differentiated is smooth near the compact support: its folded points have strictly
 ordered heights and hence distinct positions. It extends by zero smoothly away from that support.
@@ -19187,9 +19187,9 @@ i
 Ba,y =
 X
 i
-
+(
 xi,a∂ti + (ti + iyi)∂xi,a
-
+)
 .
 (BC3)
 For a general Schwartz test, use compact cutoffs converging to it in Schwartz topology.
@@ -19211,8 +19211,8 @@ It is continuous in the Schwartz topology. Here is the bound that accounts for t
 an invertible linear map A, translation b, and seminorm pi,k(φ) = supX ∥X∥i∥Dkφ(X)∥, the chain
 rule and ∥X∥≤(∥A−1∥+ ∥b∥)(1 + ∥A(X −b)∥) give
 pi,k
- φ(A( · −b))
- ≤(∥A−1∥+ ∥b∥)i∥A∥k 2i max
+(φ(A( · −b))
+) ≤(∥A−1∥+ ∥b∥)i∥A∥k 2i max
 r≤i
 s≤k
 pr,s(φ).
@@ -19223,7 +19223,7 @@ seminorm.
 For a boost gs in direction a, pointwise differentiation of inverse placement gives
 d
 ds(gs · φ)
-
+|
 s=0
 = −Ba,0φ.
 (BC5)
@@ -19232,8 +19232,8 @@ gs·(−Ba,0φ), a strongly continuous Schwartz family by (BC4). The fundamental
 after evaluation at X writes the difference between the difference quotient and this derivative as
 Z 1
 0
-D(us) −D(0)
-(X) du.
+[D(us) −D(0)
+](X) du.
 The same equality holds after each spatial derivative. Taking each weighted supremum bounds
 its seminorm by sup0≤u≤1 pi,k(D(us) −D(0)), which tends to zero by continuity on the compact
 parameter interval. This proves (BC5) strongly without integrating in the Schwartz space itself.
@@ -19406,8 +19406,8 @@ The identification with a damped distribution requires an integral argument in S
 ogy. At a fixed interior Y , put g(q) = η(q)e−⟨Y,q⟩, a Schwartz test by (TL1), and gX(q) = ei⟨q,X⟩g(q).
 Its Fourier transform is the translate (H g)( · −X). For any Schwartz function h,
 pi,j
- h( · −X)
- ≤2i h
+(h( · −X)
+) ≤2i h
 pi,j(h) + ∥X∥ip0,j(h)
 i
 .
@@ -19423,8 +19423,8 @@ Wv to pass through this integral. Fourier inversion
 gives
 c
 Wv
- DY (Pφ)
- =
+(DY (Pφ)
+) =
 Z
 Fv(X + iY )φ(X) dX.
 (TL6)
@@ -19512,11 +19512,11 @@ For every unflattened adjacent gap, Y is already strictly timelike, so (LG1) rem
 neighborhood of b = 0 and of the given configuration. At the flattened pair, V is strictly timelike.
 Use the exact identity
 sin b V + (cos b −1)W = sin b
-
+(
 V −
 sin b
 1 + cos bW
-
+)
 .
 316
 
@@ -19772,10 +19772,10 @@ If the supports of φi, φj are mutually spacelike, that joint
 support lies in the set in (LC1). Permuting the joint product permutes exactly those two test
 factors. Place these factors between any two spectator word lists to obtain
 W
- a (v, φi)(w, φj) b
- = W
- a (w, φj)(v, φi) b
-.
+(a (v, φi)(w, φj) b
+) = W
+(a (w, φj)(v, φi) b
+).
 (LC2)
 No support restriction is placed on the spectator tests. This is the word relation that will give
 locality on the common field domain.
@@ -19816,11 +19816,11 @@ Consequently the kernel K(b, c) = W(b∗c) is Hermitian and positive: for any fi
 X
 α,β
 zαzβK(bα, bβ) =
-
+‖
 X
 α
 zαηbα
-
+‖
 2
 ≥0.
 321
@@ -19857,7 +19857,7 @@ assertion for ψ. The jointly continuous two-smearing Gram pairing used here fol
 of product tests in Schwartz topology and continuity of each fixed-label joint distribution.
 The word exchange identity (LC2), paired against all word probes, gives
 [Φ(x, φ), Φ(y, ψ)]
-
+|
 D = 0
 when the two test supports are mutually spacelike. Finally if Φ(x, φ) = 0 on D for every φ, all
 expectations with x in any slot vanish: pair its zero insertion against the reversed adjoint left
@@ -20043,11 +20043,11 @@ eitω(q) dμ(q),
 |h(z)| ≤C.
 For b ∈R, ε > 0, multiply by e−ibz−εz2. Cauchy’s theorem on rectangles between imaginary heights
 zero and s ≥0, followed by sending their vertical sides to infinity, gives
-
+|
 Z
 R
 h(t)e−ibt−εt2 dt
- ≤C
+| ≤C
 q
 π/ε ebs+εs2.
 (PA1)
@@ -20098,7 +20098,7 @@ to be asserted simultaneously.
 Let H0 be the heat-fixed subspace of the unselected chamber and P0 its orthogonal projection.
 Compress each slab operator to that subspace:
 m(w, d) = P0 place(d, w)
-
+|
 H0.
 Take the norm-closed unital star algebra generated by these operators. Once its commutativity
 and countable norm density are established below, it is a separable commutative C∗-algebra A. Its
@@ -20331,7 +20331,7 @@ i,j
 cicjM(b∗
 i bj),
 a
-
+|
 H0 = F ∗F.
 It is positive in the ambient bounded-operator algebra. Spectral permanence for a closed unital C∗-
 subalgebra makes its spectrum in the compression algebra nonnegative as well. Since χ(a) belongs
@@ -20388,8 +20388,8 @@ character.
 Smoothness in position uses the locally fixed translation and slab. On that neighborhood the
 compression-valued moment is exactly
 X 7−→P0 place
- d, τsw(X)
-
+(d, τsw(X)
+)|
 H0.
 The slab regularity estimate gives smoothness in operator norm at fixed d; the position translation
 is smooth and the compression map is bounded linear. The resulting smooth function agrees locally
@@ -20451,9 +20451,9 @@ Bound the diagonal terms by R2
 k, and the two symmetric off-diagonal terms by the prescribed pair
 comparisons. Passing through the limits in the stated order yields
 0 ≤(q + 1)
- R2
+(R2
 k + q(a + εk)
-.
+).
 (RS1)
 Only finitely many pair conditions are needed at each q, so their eventual tails can be intersected
 before the limit. If a + εk < 0, choosing q large contradicts (RS1). Thus a + εk ≥0 for every k, and
@@ -20586,11 +20586,11 @@ ary. The squared-norm criterion proves strong continuity of ζf; its compact sup
 integrable Hilbert-valued function. Fubini and the Gram formula yield
 Z Z
 Ksmear(f, g; X, Y ) dX dY =
-Z
+⟨Z
 ζf(X) dX,
 Z
 ζg(Y ) dY
-
+⟩
 .
 334
 
@@ -20791,8 +20791,8 @@ remainder costs r, t ≥0 satisfy
 r ≤K| core y|1 + et.
 Applying the inverse bound, the triangle inequality, and | core v|1 ≤|v|1 ≤Y , gives
 Y ≤K
- |u|1 + e(Y + t)
-,
+(|u|1 + e(Y + t)
+),
 r ≤KY + et.
 (AP7)
 Let Ci ≥1 be the column allowance at scale i, and put ai = 32(1 + Ci)2. The room and bank
@@ -20836,9 +20836,9 @@ gives
 ai|vi|1 ≤ci,
 gainChart(k, i)ci ≤ck,
 gainChart(k, i) = exp
-scale(k) −scale(i)
+[scale(k) −scale(i)
 8
-
+]
 .
 (AP10)
 338
@@ -20888,7 +20888,7 @@ and the spectator points satisfy
 (j ̸= j′),
 where M ≥0 and η, c > 0, then for each fixed truncation D and slack ε > 0, all sufficiently small
 r > 0 satisfy
-
+|
 Ss(a(x)b(y)) −
 D
 X
@@ -20896,7 +20896,7 @@ j=0
 X
 α∈Cj
 Cj,α(x, a; o) Ss(ej,α(o)b(y))
-
+|
 ≤rD+1−∆−ε.
 (OE1)
 Here s may be the unselected hierarchy or any character component. The threshold precedes every
@@ -21231,10 +21231,10 @@ The column count, the displayed chart factor, and the copy controls have rate ze
 level m + 1 has the same mesh exponent as m. Thus eT has rate τ −qa. The output quota is 2eT .
 Choose
 zT = exp
-(q + 1
+([(q + 1
 16)(a −b) −τ
-T
-
+]T
+)
 .
 The stock-opening level has the same exponent b as its starting level, and its stakes have upper
 rate zero. The error amplitude is
@@ -21386,11 +21386,11 @@ The compensation inequality underlying the sweep can be written without any scal
 If H is the original number of fields, s is the number of remaining groups, 0 < α ≤1, and w > 0,
 define
 K(i, j, s) =
-aj
+(aj
 ai
-4H α
+)4H (α
 8
-H(H−s)
+)H(H−s)
 w.
 (OE8)
 347
@@ -21567,19 +21567,19 @@ At the 2h occurrences replace each field by its adjoint on the alternating even 
 it on the odd positions. Adjoining preserves its paid allowance. The mixed chessboard inequality
 on the two nested chambers now bounds the integral of the product of all these translated fields
 by the product of all their allowances, namely
-
-
+⎡
+⎣
  Y
 i∈I
 Bi
-! 
-Y
+! ⎛
+⎝Y
 j∈J
 Dj
-
-
-
-
+⎞
+⎠
+⎤
+⎦
 2h
 .
 The register translation identity and conjugation of finite products identify this integrand with the
@@ -21674,8 +21674,8 @@ If the occurrence occupancy is at most s, the scalar coefficients have weighted
 bound a, the activity coefficients bound b, and Wi|ci| ≤T, extending their supports and charging
 representatives gives total sitewise envelope
 γ = 2(1 + s)η
- sTeα + a
- + (1 + s)b.
+(sTeα + a
+) + (1 + s)b.
 (OE10)
 For nonempty marker sets, (η/H)|A| ≤η/H.
 When a chosen representative is charged, there
@@ -22153,10 +22153,10 @@ finite iterated coefficient are smooth on their common open reader domain. Exten
 zero outside that domain gives measurable functions. If |g(z(i))| ≤C on the support of u, then
 |u(i)g(z(i))| ≤C|u(i)|
 almost everywhere, so this product is integrable and
-
+|
 Z
 u(i)g(z(i)) dμ(i)
- ≤BC.
+| ≤BC.
 (NE7)
 Apply this first to the direct coefficient with C = Tm,ε, then to its difference from the iterated
 coefficient with C = Tm,ε
@@ -22313,12 +22313,12 @@ has an assigned radius Ri ∈(0, 1]; the frame rescales its normal directions by
 whole normal extent and its subtraction halo fit a common detector collar B ∈(0, 1], with 2s ≤B.
 For every nonsingleton part, Ri is at most a fixed multiple of s. The detector requirement is
 B ≤clearance
-
-X
+⎛
+⎝X
 j
 dj
-
-.
+⎞
+⎠.
 The clearance is chosen decreasing with degree, so it also covers every projection degree used below.
 Other groups, their centers and their field expressions are read by a continuation constant along
 each current part’s normal directions; this permits use of ancestor-subtracted expressions as the
@@ -22686,8 +22686,8 @@ field expression has been formed, and before the lower forest is tested; (CE14) 
 subsequent shell induction keeps this root price intact.
 Consider now normalized normal tests
 fR(x) = R−νgf
- x −πgx + R−1πgx
-.
+(x −πgx + R−1πgx
+).
 (CE17)
 The normal frame is multiplication by R on Ng and identity on its complement. Its determinant is
 Rνg; composing fR with that frame gives R−νgf, so the determinant and test normalization cancel
@@ -22732,10 +22732,10 @@ extension is well defined.
 The compatible radius-dependent prescription is also explicit. Given any positive requested
 bounds fn, choose
 gn = min
-
+(
 fn, 2−n, clearance(n)
 2(n + 1)
-
+)
 ,
 t0 = g0,
 tn+1 = min(tn/8, gn+1).
@@ -22913,8 +22913,8 @@ family of limits and an integral.
 Let Π≤w be the prescribed finite projection. Subtracting it and passing to a coarser layer u ≤s
 gives
 Funds(s, c; e) =⇒Funds
- u, c −(w + 1)(s −u); e −Π≤we
-.
+(u, c −(w + 1)(s −u); e −Π≤we
+).
 (UC3)
 For a centered finite field sum this is immediate: all outputs of weight at most w cancel, and any
 surviving weight d ≥w + 1 satisfies
@@ -23064,8 +23064,8 @@ j
 (vj)aj wi,a1,...,ani.
 Define the finite position map
 CQ(w, b) = Λ
- Re Di(w; Mbvi1, . . . , Mbvini)
-
+(Re Di(w; Mbvi1, . . . , Mbvini)
+)
 i.
 (PT3)
 It is a polynomial in its finite real coordinates. Let w0
@@ -23247,10 +23247,10 @@ final physical normalization.
 The compact-profile convergence needed in (PT7) requires no distribution extension through
 collisions. If ψ is one of the allowed compact separated profiles and fk →f0 uniformly on its
 support, take δ = ε/(1 + ∥ψ∥L1). Eventually
-
+|
 Z
 ψ(fk −f0)
- ≤∥ψ∥L1 sup
+| ≤∥ψ∥L1 sup
 supp ψ
 |fk −f0| ≤∥ψ∥L1δ < ε.
 Smoothness of the separated moments makes both integrals ordinary Bochner integrals.
@@ -23374,10 +23374,10 @@ vT Shv = (2π)−4
 Z
 [−π,π]4 δ(p)−1 X
 c
- X
+( X
 a
 valh,a,c(p)
-2
+)2
 dp ≥0.
 Consequently Sh is the covariance of a possibly degenerate centered real Gaussian vector.
 No
@@ -23663,14 +23663,14 @@ The continuum candidate in this argument is the ordinary derivative ∂DG(z), wi
 (4π2∥z∥2)−1. One can identify it while retaining an integrable heat regulator b > 0: inverse Fourier
 transformation of the regulated differentiated inverse-square symbol gives
 ∂DG(z) −∂D
-
-G(z)e−π2∥z∥2/b
+(
+G(z)e−π2∥z∥2/b)
 (z ̸= 0).
 The Fourier convention in this formula has character e2πik·z. To remove heat take b = v−2, v →∞.
 The second term equals
 v|D|+2∂D
-
-Ge−π2∥·∥2
+(
+Ge−π2∥·∥2)
 (vz).
 Every derivative of the fixed function on the right decays faster than any inverse power at infinity,
 so this term tends to zero for z ̸= 0. At a fixed Fourier cutoff, dominated convergence also removes
@@ -23680,10 +23680,10 @@ For a physical displacement whose norm tends to infinity, the same comparison pr
 with F = 0, A(s) = 0. The annular summation-by-parts estimate is
 | annulush,s,D(x)| ≤CD
 s
-
+(
 2π
 ∥h lift(x)∥
-|D|+3
+)|D|+3
 .
 For each fixed s this tends to zero. The small-cutoffsize and B/s tail estimates remain valid once
 the physical distance is at least one. This proves the far-image scalar limit.
@@ -23747,21 +23747,21 @@ in q, one instead uses its uniform derivative bound on the rescaled Fourier box 
 N4 representatives then contribute, but N ≤4π/T, so the same CT v−4 bound results. Combining
 these facts with (PT29) gives
 |χeν(x) −1|v
-
+|
 X
 p
 χp(x)f(p)
- ≤CD,vT v−4.
+| ≤CD,vT v−4.
 Choose a coordinate whose physical displacement has absolute value at least half its Euclidean
 norm. For centered lifts, the chord inequality for the circle implies
 |χeν(x) −1| ≥∥h lift(x)∥/(Nh).
 Set v = |D| + 3 and restore the physical normalization. Using Ts = 2π/(Nh) gives
 | annulush,s,D(x)| ≤CD,v
 (2π)4s
-
+(
 2π
 ∥h lift(x)∥
-v
+)v
 .
 (PT30)
 The same bound holds for the high-frequency complement when 1/2 ≤hs ≤1.
@@ -23814,10 +23814,10 @@ so compact derivative bounds suffice. When ∥y∥≥1, use √a ≤2∥y∥and 
 Gaussian derivatives. Leibniz’s rule and bounded derivatives of MD give the stated common bound.
 Integrating by parts in the continuum Fourier integral now gives, for every integer j ≥0,
 ∥x∥j
-
+|
 Z
 e2πik·xHD,a(k) dk
- ≤CD,j,
+| ≤CD,j,
 a ≥0.
 For example select a coordinate with |xν| ≥∥x∥/2, integrate j times in that coordinate, and bound
 the resulting derivative in L1.
@@ -24286,9 +24286,9 @@ products. The at most N + 1 choices at each step and the bound B fit the display
 Combining this bound with (IG9), and then comparing the free-key polynomials under the two
 Gaussian data, gives total error at most
 CB,N
-nξ(B0 + ξ)n + Bn
+[nξ(B0 + ξ)n + Bn
 0 E
-.
+].
 (IG10)
 The common covariance estimates and small-mean estimates in the Gaussian comparison chapter
 give precisely these bounds on the pulled-back data, uniformly over the allowed small middle-stop
@@ -25097,12 +25097,12 @@ a two-point expectation. The paid product construction and weighted mesh interpo
 each finite family of exterior tests annihilating every D-field,
 sup
 y∈{rm/4<|y|<2rm}
-
+|
 X
 ν
 cνrh
 m⟨Jab(y)B(0) Oν⟩
- −→0.
+| −→0.
 (SC8)
 The schedule uses rm > 0 tending to zero and a finer mesh level j(m) with sj(m)/sm →t > 1. The
 product price chooses t = 1 + 1/[64(d + 12)], so (d + 12)(1 −t) = −1/64 > −1/32; its exponential
@@ -25134,9 +25134,9 @@ The d and 4 are the field weights, the h is the shell rescaling, and the additio
 of four-dimensional placement bounds. The adjacent insertion remainder starting at level k obeys
 the explicit induction bound
 mk,i ≤b
- ai
+( ai
 ak
-D+1 fi
+)D+1 fi
 fk
 ,
 (SC8b)
@@ -25436,8 +25436,8 @@ Rai(x) = δai −2xaxi/|x|2.
 This is an orthogonal reflection, since multiplying its two rows and summing the common index
 gives δab. The free curvature covariance has the form
 Curlabij(x) = D(x)
- RaiRbj −RajRbi
-,
+(RaiRbj −RajRbi
+),
 D(x) = 4 normal |x|−4.
 Orthogonality yields
 X
@@ -25651,9 +25651,9 @@ R3 aα(p)e−sωmα(p) dp.
 Polar coordinates and homogeneity reduce an elementary factor to
 1
 2
-Z
+(Z
 S2 P(θ) dθ
- Z ∞
+) Z ∞
 0
 rj+2(m2 + r2)(k−1)/2e−s
 √
@@ -25679,8 +25679,8 @@ J. Rodgers
 No real function with such a bounded-remainder expansion can have a nonzero finite limit after
 multiplication by s8 log2(1/s). To prove this, the bounded remainder contributes zero. Combine
 equal terms in the finite expansion and set s = 2−n. A nonzero term becomes a constant times
-
-2−(8+a)n nb+2.
+(
+2−(8+a))n nb+2.
 (TR17)
 Order the finitely many terms lexicographically by their exponential base and then their polynomial
 degree. If the largest base is below one, every term tends to zero. If it is at least one, its term
@@ -25730,8 +25730,8 @@ m2+r2 gives
 sMj+2,0 = (j + 3)Mj,1,
 d
 ds
- sj+3Mj,1
- = −m2sj+3Mj,0.
+(sj+3Mj,1
+) = −m2sj+3Mj,0.
 (TR19)
 The radial boundary terms vanish at zero and infinity. The derivative is integrable by the preceding
 bounds.
@@ -25867,8 +25867,8 @@ The operators Di commute. The photon measure scales with degree two: the pushfor
 k 7→rk is r−2λ. For a parcel B(d) = {|ki| ≤di} this gives
 νDiq(B(d)) = 1
 4νq
- B(d1, . . . , 2di, . . . , dn)
-.
+(B(d1, . . . , 2di, . . . , dn)
+).
 (TR28)
 415
 
@@ -25994,8 +25994,8 @@ Tb(f) = Ab(f) −(−1)bBb(f).
 (TR33)
 Here f is a spatial Schwartz test. These are continuous complex linear distributions. More precisely
 their norms are bounded by a constant, depending on q and the other tests, times the fixed seminorm
-2J ∥bf−∥0,0 + ∥bf−∥J,0 + ∥bf+∥0,0 + ∥bf+∥J,0
-,
+2J(∥bf−∥0,0 + ∥bf−∥J,0 + ∥bf+∥0,0 + ∥bf+∥J,0
+),
 J = d + 2 + b + 1.
 (TR34)
 The order of this seminorm does not depend on the other tests.
@@ -26346,15 +26346,15 @@ The distinguished scalar detector li satisfies, for a nonnegative control ti wit
 li(Xi) →−g,
 tili(KiΩi) →0,
 ti
- li(Ki∆i) + 4
- →0.
+(li(Ki∆i) + 4
+) →0.
 (TR42)
 The coefficient bound therefore kills the two error products. Applying li to (TR41) gives
 0 = li(Xi) + ci,0li(KiΩi) + ci,1li(Ki∆i).
 Equivalently,
 4ci,1 = li(Xi) + ci,0li(KiΩi) + ci,1
- li(Ki∆i) + 4
-.
+(li(Ki∆i) + 4
+).
 Thus ci,1 →−g/4 = forceR. The factor four is the exact scalar detector value, and the sign follows
 from the displayed equation. The primitive comparisons supplying (TR42) are unfolded with the
 detector construction.
@@ -26494,8 +26494,8 @@ The physical map Ki has the exact formula
 (KiT)a = Bir5
 i U−1
 i,5
- (div T)a
-.
+((div T)a
+).
 (TR49)
 The real symmetry restrictions make this a map between the stated real tensor spaces. Its prefactor
 is positive and Ui,5 is invertible, so KiT = 0 if and only if div T = 0. This proves the kernel
@@ -26617,9 +26617,9 @@ equation-of-motion annihilation and the readings 0, −4 on the two columns of (
 At finite level the same reading can be computed before quotienting. For a real regular local
 vector V = (Va), the coefficient functional M on its degree-five cards satisfies
 M
-
+(
 θ−2(altoD Va)a
-
+)
 = 1
 12 Re Holt(V ).
 (TR53)
@@ -26689,10 +26689,10 @@ bound is
 X
 i∈I
 es0 cover(Qi)
-
+|
 teasi
 h
- gi ≤σx.
+| gi ≤σx.
 (LCE3)
 Here s0 is the fixed support weight of the local budget, distinct from the chart radius s. Multiplying
 each summand by its projection price at most r+v and using the triangle inequality gives coefficient
@@ -26908,9 +26908,9 @@ cancellation identity, so its scalar reading is zero by (TR53). The term B gives
 Its difference from the finite-level scalar payment midPay /12 is at most calorie/12. Each of the
 four remaining terms W, altoD D, E, F, after multiplication by θ−2, has coefficient norm at most
 Wave(−1). Applying the operator norm of M and summing gives
-M(θ−2V ) −midPay
+|M(θ−2V ) −midPay
 12
- ≤4∥M∥Wave(−1) + calorie
+| ≤4∥M∥Wave(−1) + calorie
 12
 .
 (TR55)
@@ -27038,8 +27038,8 @@ its gauge comparison contraction. Both have the preceding bounds; their matrix t
 the actual finite matrices with the Fourier inverse matrices. Linearity and the triangle inequality
 therefore prove, with constants fixed before the positive lower mass cutoffis requested,
 ∃Cd,a,b ≥0 ∀δ > 0 ∀(μn)n,
-δ ≤μn ≤1 ∀n
- =⇒|Kd,a,b,n(μn)| ≤Cd,a,bμ−1
+[δ ≤μn ≤1 ∀n
+] =⇒|Kd,a,b,n(μn)| ≤Cd,a,bμ−1
 n
 eventually. (LR3)
 The eventual threshold may depend on δ and the moving mass family. Once δ is fixed, h ≤δ ≤μn
@@ -27060,14 +27060,14 @@ the volume large enough that the comparison and selector errors total less than 
 vanishing of that correction, including the actual second Taylor coefficient rather than merely its
 finite difference. Consequently
 midPayi = Re
-
-cresti −1
+⎛
+⎝cresti −1
 2
 X
 d,a
 floftd,a,i
-
-−→−12g.
+⎞
+⎠−→−12g.
 (TR59)
 The crest comparison identifies its limit with that of Xi; each displayed correction tends to zero.
 This proves the scalar payment limit used to choose the finite-level accuracy in (TR55).
@@ -27273,11 +27273,11 @@ c4
 Z
 Aμ
 PG(k) d4k = c4 4Cadj
-
+(
 1
 4 −4
 24 −1
-
+)
 2π2 log(1/μ) = −11Cadj
 24π2 log(1/μ) = −g log(1/μ). (TR68)
 Split the entire cube into r ≤μ, Aμ, and B\{r ≤1}. The unit ball is contained in the cube. On
@@ -27304,8 +27304,8 @@ The pole (TR66) comes from explicit vector and ghost traces. For a normalized ad
 generator Tb, tr(T 2
 b ) = −Cadj. This is the adjoint Casimir identity in an orthonormal color basis.
 For the external polarization in axis 1 and momentum te0, the continuum vector vertex is
- p(k)I4 + Q(t)
- ⊗Tb,
+(p(k)I4 + Q(t)
+) ⊗Tb,
 p(k) = −2ik1,
 Q(t)ab = 2it(δb0δa1 −δa0δb1).
 The ghost vertex is p(k)Tb. The free propagators are the scalar inverses r−2I, and the shifted
@@ -27977,13 +27977,13 @@ fourth-power allowance. These are the local and global bounds used to establish 
 estimate; no continuity of a hard healthy-set indicator is asserted.
 For each fixed degree-four free spectator w, the resulting two-point estimate after taking the
 coefficient limit is
-S
-
+|S
+(
 xi; a5
 i project(Xki −βkiZki), U(4)
 i
 w
- ≤Tau(ji, −100).
+)| ≤Tau(ji, −100).
 (TS5)
 The left-hand side is an actual fixed-placement hierarchy limit of its lattice two-point moment.
 The two lattice positions are the prescribed near point and the origin.
@@ -28144,8 +28144,8 @@ is
 | Sitem0 |/v = (aJ/am0)4.
 Taking the v-th root therefore proves the local rooted estimate
 |Q|1/v ≤exp
-(aJ/am0)4 treasury(m0) + 4
-
+[(aJ/am0)4 treasury(m0) + 4
+]
 w(m0)2
 .
 (TS8)
@@ -28263,8 +28263,8 @@ HM(V ) −HM(U) =
 X
 z∈Q
 covB(Q)≤M
-SQ(V ) −SQ(U)
-.
+[SQ(V ) −SQ(U)
+].
 For this finite set of supports, set
 tQ(U, j) =
 (
@@ -28337,10 +28337,10 @@ The normalization and support costs in the rooted estimate can be read directly 
 X
 e,c,i
 |wi|/h ≤cardB(x)
-X
+(X
 i<m
 |wi|
-
+)
 /h ≤x2
 eventually at each fixed m. The active-link count and fixed node sum have rate zero, while h−1
 has rate 1/2 + 1/24, strictly below two. Each lens is supported in the window of radius 2{(l +
@@ -28655,3 +28655,779 @@ Mechanics. Lecture Notes in Physics 159, Springer, 1982.
 Millennium Prize Problems, Clay Mathematics Institute and American Mathematical Society, 2006,
 129–152. https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf.
 456
+
+## Mathematical transcriptions by source page
+
+The original linear extraction above records PDF reading order. The following passages restore two-dimensional notation in TeX. A formula can span several source images.
+
+### Page 5
+
+$$d\mu_{N,p}(U)=Z_{N,p}^{-1}e^{-\beta_{N,p}S(U)}\prod_e d\nu(U_e),\qquad S(U)=\sum_{x,i<j}\left[1-\frac{1}{m}\operatorname{Re}\operatorname{tr}\left(U_{x,i}U_{x+e_i,j}U^{-1}_{x+e_j,i}U^{-1}_{x,j}\right)\right].$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p005-000021.svg)
+
+$$\sup_p\left|\frac{\beta_{N,p}}{\log(h_N^{-1})}-s\right|\longrightarrow 0\qquad(N\to\infty).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p005-000027.svg)
+
+### Page 6
+
+whenever $|x_i-o|\le Mr$ and $|x_i-x_{i'}|\ge\eta r$ for $i\ne i'$. For a fixed spectator word $b$, $c>0$ and $D\ge0$, the same cluster domain and the spectator separations $|o-y_l|\ge c$ and $|y_l-y_{l'}|\ge c$ give $$\left|S^\chi(a(x),b(y))-\sum_{j=0}^D\sum_\lambda C_{a,j,\lambda}(x;o)S^\chi(O_{j,\lambda}(o),b(y))\right|\le r^{D+1-|a|-\varepsilon}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p006-000040.svg)
+
+### Page 9
+
+$$(\operatorname{inc}(U,tA))_e=\exp(tA_e)U_e,\qquad \nabla_A F(U)=\left.\frac{d}{dt} F(\operatorname{inc}(U,tA))\right|_{t=0}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p009-000090.svg)
+
+$$\nabla_\varnothing F=F,\qquad \nabla_{A::\ell}F(U)=\left.\frac{d}{dt}(\nabla_\ell F)(\operatorname{inc}(U,tA))\right|_{t=0}.\tag{AB3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p009-000092.svg)
+
+The representation used after the kinetic reset additionally has $E_i(1)=0$. On a nonwrapping support its identity Hessian $$D^2[v\mapsto E_i(\operatorname{inc}(1,v))]_0[A,C]$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p009-000119.svg)
+
+### Page 13
+
+$$\mathcal{R}(F)=\left|\left\langle\prod_c F^{(c)}\right\rangle_\beta\right|^{1/v}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p013-000173.svg)
+
+Every constant assignment of a normalized function has value at most $1$, because its value is $[\mathcal R(F_c)/(\mathcal R(F_c)+\epsilon)]^v$. The maximum principle bounds their mixed assignment by $1$. Rescale each cell and then let $\epsilon\downarrow0$ to obtain $$\left|\left\langle\prod_c F_c^{(c)}\right\rangle_\beta\right|\le\prod_c\mathcal R(F_c).\tag{RP5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p013-016556.svg)
+
+### Page 21
+
+$$P(p)=\sqrt{A}\sum_{n\ge0}\binom{1/2}{n}\left(A^{-1}Q(p)-I\right)^n$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p021-000377.svg)
+
+### Page 23
+
+$$B_{M,L,l}(p)=L^2\lambda_M((p+2\pi\operatorname{lift}(l))/L).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p023-000436.svg)
+
+### Page 24
+
+$$\sum_{l\bmod L}\operatorname{decay}_2(l)\le\left[\sum_{n\in\mathbb{Z}}(1+|n|)^{-2}\right]^4<\infty,$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p024-000443.svg)
+
+### Page 32
+
+$$y=d_2(p)[q_k(p)^{-1}\iota_k x],\qquad z=q_k(p)^{-1}\iota_k d_3(p)x.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p032-000739.svg)
+
+### Page 35
+
+$$E_0-r_0=\frac{m_-S(FT-aH)}{Ug}=\frac{S}{m_+}\left(\frac{T}{g}-\frac{H}{U}\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p035-000796.svg)
+
+### Page 37
+
+$$\begin{aligned}\Lambda&=m(q_0)^{-1}\operatorname{mask}_2(R_L(q_{0,a})^{-1}),\\y&=|m(q_0)|^2h_c/h_f(q_0),\\x_a&=T_a/g_a,\\B&=H_f(q_0)[\operatorname{diag}_{\mathrm{pairs}}(x_a+x_c)-S\operatorname{mask}_2(x)],\\M&=\operatorname{diag}(g_a).\end{aligned}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p037-000830.svg)
+
+$$W_0=yV_2(q_0)+[B\Lambda dM-H_f(q_0)\Lambda d\operatorname{diag}(T_a)]d^*.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p037-000832.svg)
+
+$$I-\operatorname{mask}_2(1-Sx)=S[\operatorname{diag}_{\mathrm{pairs}}(x_a+x_c)-S\operatorname{mask}_2(x)]$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p037-000839.svg)
+
+### Page 46
+
+$$K_{ij}=\begin{cases}\left[(A|_{W_j})^{-1}\right]_{ij},&i\in W_j,\\0,&i\notin W_j.\end{cases}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p046-001075.svg)
+
+### Page 56
+
+$$\operatorname{chord}(U(t)_e)\le C\operatorname{port}(\operatorname{parent}(e),U(t))+\operatorname{chord}(Q(t)_{(\operatorname{parent}(e),\operatorname{axis}(e))}).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p056-001336.svg)
+
+### Page 79
+
+For completeness, every coarse face whose toll exceeds a fixed $\delta>0$ has an actual spending witness within distance $R$, once the scale parameter is late enough. Write $T$ for the large spending threshold. If no spending base lies in that neighborhood, then every fine input in its macro port has toll at most $T$: listed inputs exceeding $T$ would themselves be spending witnesses, while unlisted inputs have toll at most $t/2\le T$. Likewise every one of its four boundary wires is at most $T$, using the unlisted bound $2Wt\le T$. Its toll is then at most $$\left(4+DL^{-2}q|\operatorname{box}((j+7)L)|\right)T.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p079-016991.svg)
+
+### Page 103
+
+$$I_o(u)=\left(\sum_{\operatorname{dist}(o,\operatorname{addr}(e))\le3B}\|u_{\mathrm{hot}}(e)\|^2\right)^{1/2},\quad R_o(u)=\left(\sum_{\operatorname{dist}(o,\operatorname{root}(p))\le R_{\mathrm{mac}}+2}\|\operatorname{motion}(u)_p\|^2\right)^{1/2}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p103-002465.svg)
+
+### Page 108
+
+The diagonal term is zero when either endpoint of its bond meets the radius-$200B$ seed dome, and otherwise equals $$\tfrac12\big(\operatorname{joint}(\mathrm{plate}_{\mathrm{blank}})-\operatorname{joint}(\mathrm{plate})\big)_e.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p108-002598.svg)
+
+$$W(x)=2\beta_F(x)(J(x)+A(x)^2),$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p108-002610.svg)
+
+$$\operatorname{ballCost}((l+1)B)\left(|\mathrm{Signed}|\operatorname{spots}(L)+2\operatorname{density}(L)\right)E_{\mathrm{short}}(x)e^{v\operatorname{ballCost}(l+1)}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p108-002620.svg)
+
+### Page 120
+
+$$e^{\delta c_B(Y)}t^m\left(\prod_{j=0}^m k_j!\right)\prod_{i=1}^m K(S_{p(i)},i).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p120-002954.svg)
+
+### Page 129
+
+$$a'_i=\varepsilon_i(a_{\pi i}-\mathbf{1}_{\{\text{axis }i\text{ reversed}\}} b_{\pi i,\pi i}).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p129-003125.svg)
+
+### Page 133
+
+$$|L_{\alpha,\Delta}(U)|\le|m|e^{l/\rho}\left(2t|\alpha+\Delta|+\tfrac12|\Delta|\operatorname{pairBill}(G,p)t^2\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p133-003240.svg)
+
+$$\sum_{i,j}\tfrac12\langle f_i,f_j\rangle=\tfrac12\left\|\sum_i f_i\right\|^2.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p133-003243.svg)
+
+### Page 134
+
+$$-\gamma\mathcal{R}(V)-\beta(\operatorname{bill}_{\mathrm{cubic}}(V)+\operatorname{bill}_{\mathrm{quartic}}(V))-\operatorname{bill}_{\mathrm{loop}}(V).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p134-003254.svg)
+
+### Page 141
+
+$$(2\pi)^{-|I|/2}\exp\left(-\tfrac12\log\det C_I-\tfrac12 z^T C_I^{-1}z\right)\,dz.\tag{PRI5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p141-003399.svg)
+
+### Page 147
+
+$$a\,e^{L(x,R)}G(x,R)=\mathcal{P}(\operatorname{Buy}(x,R))(U),\qquad0\le x\le1,$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p147-003513.svg)
+
+### Page 150
+
+$$t_w(A)\frac{\left|\int[X(U)]_A\,d\mu(U)\right|}{Z_R}\le\exp\left\{|\Lambda|[2e_0+\kappa+\beta b(s)+4d_M\log(16/s)]+|V|(x+y+2f)\right\}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p150-003620.svg)
+
+### Page 152
+
+$$\mathcal{T}_n(r,C)=\mathcal{C}_n(e\|1\|[1+2^n(1+r)]^n,C).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p152-003645.svg)
+
+### Page 153
+
+$$S_n=\mathcal{P}\left(2^n[2^n e_n\mathcal{T}_n(8R,\mathcal{C}_n(C,1))]e_n\right),\quad R_H=\min\left(1,\frac{g_P}{2(1+S_n)}\right).\tag{AS4a}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p153-003653.svg)
+
+$$\rho_{\mathrm{frame}}=\min\left\{R_H,\frac{\mathrm{frameCut}}{3J},\frac{\delta}{A},\frac{R_H}{N_P D A}\right\}.\tag{AS4b}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p153-003663.svg)
+
+### Page 155
+
+Choose $$b=\min\left\{a/4,\frac{M}{2\{1+C(4/a)Kc(a/2)\}}\right\}.\tag{US4}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p155-003706.svg)
+
+### Page 158
+
+$$\|G\|_{\sigma/4}\le A\frac{4}{\sigma}\left[2\frac{1+\sigma/4}{\sigma/4}\right]^v,\tag{ED2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p158-003758.svg)
+
+### Page 159
+
+$$T_m(a)=\frac{16}{a}\left[\frac{2(1+a/4)}{a/4}\right]^m,\quad P(a)=T_4(a/2),\quad E(a)=a/16,\quad B_r(a)=\left(\frac{4}{r+1}\right)4(e^a+1).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p159-003794.svg)
+
+### Page 163
+
+To integrate, split the angular cube into $|k|\le\mu$, $\mu<|k|\le1$, and its part outside the unit ball. The first bound in (DR2) gives $$\left|\int_{|k|\le\mu}f_\mu(k)\,dk\right|\le A\mu^{-4}\frac{\pi^2\mu^4}{2}=\frac{\pi^2 A}{2}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p163-017225.svg)
+
+### Page 168
+
+$$H(p)=L^4\sum_\ell S((p+2\pi\ell)/L)[n_-^\ell(p),n_+^\ell(p)].\tag{DP8}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p168-004002.svg)
+
+### Page 172
+
+$$A(j)=\log\left(1+\operatorname{paths}(j)+\operatorname{width}(j)^{-1}+\operatorname{columns}(j)+\operatorname{relaxation}(j)+\operatorname{supportExp}(j)\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p172-004082.svg)
+
+### Page 173
+
+$$\begin{aligned}\mathcal V_j(u)&=S_j(1+c(u)+c(u+\log\mathcal L_j))^{q_j}100(c(u)+1)\\&\quad+100((j+3)\mathcal L_j+1),\\c(u)&=\left\lceil\log^2(\bar\beta+su)\right\rceil.\end{aligned}\tag{CAL3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p173-004106.svg)
+
+### Page 178
+
+$$e^{-M_s}[e^{e^{\gamma_s}-1}-1]\le e^{-M_s}(e-1)\le e^{-2 M_s^{1/5}}=\kappa(x)^2\tag{CAL21}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p178-004234.svg)
+
+### Page 180
+
+$$d_P(U)=\begin{cases}\operatorname{price}(u_P)-c_{\mathrm{linear}}\theta r_P,&r_P>\theta,\\{}[k_P\text{ if the footprint is healthy, else }b\operatorname{price}(u_P)]\\\quad-[k_P\text{ if its anchor is kept, else }0],&r_P\le\theta.\end{cases}\tag{FST2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p180-004305.svg)
+
+$$\operatorname{price}(u_P)=\operatorname{baseTerm}_P(U)+\operatorname{mask}_{\theta,P}[bQ_4(\operatorname{curvature}(u_P))]+b\operatorname{mask}_{\theta,P}[\mathcal R(u_P)]+d_P(U).\tag{FST3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p180-004318.svg)
+
+### Page 183
+
+$$\Delta(b)=\mathrm{Averaging}.\operatorname{delta}(X.\operatorname{read}(a(b))).\tag{FCA10}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p183-004389.svg)
+
+### Page 191
+
+$$K=\left((1+D)^p\right)^k,\tag{RB5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p191-004626.svg)
+
+### Page 202
+
+We explain how the local primitive estimates give an analytic estimate in this norm. For a finitely supported signed measure $w=\sum_j c_j\delta_{t_j}$ on $[-1,1]$, say it has moment price $r$ at radius $p\ge1$ if $$\left|\sum_j c_j(t_j/p)^n\right|\le r\qquad\text{for every }n\ge0.\tag{LCN2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p202-017364.svg)
+
+### Page 206
+
+$$e^{\delta\operatorname{cov}_B(Y)}\left(\frac{4\operatorname{ballCost}(B)\gamma}{\delta}\right)^m.\tag{ASP3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p206-005050.svg)
+
+### Page 208
+
+At any center $(\lambda,A)$ with $\Omega^{-1/32}\lambda\in[17/20,23/20]$ and $\|A\|_P\le1/8$, every neighboring center within distance $1/8$, followed by any direction of norm at most $1/4$, stays in the enlarged scalar window and activity ball used in (LCN3). Recover the line series at radius $q/4$. Polarization makes its degree-$n$ coefficient a symmetric multilinear map: the finite difference formula divides by $n!$, has $2^n$ summands, and each sum of $n$ unit vectors has norm at most $n$. Since $n^n/n!\le e^n$, the resulting multilinear coefficient is bounded by $$\left(\frac{2e}{(1/4)(q/4)}\right)^n C,\qquad C=2d\text{ or }2f_i.\tag{LCN5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p208-005102.svg)
+
+### Page 211
+
+$$\sup_{N\ge m,\ p}\left|\frac{\beta_{N,p,m}}{\tau_m}-s\right|\longrightarrow0.\tag{RUN5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p211-005173.svg)
+
+### Page 213
+
+$$J_V(z)\left(\frac{\det C_0}{\det C_V}\right)^{1/2}\exp\left\{-\tfrac12 {z'}^{\mathsf T}C_V^{-1}z'+\tfrac12 z^{\mathsf T}C_0^{-1}z\right\}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p213-005227.svg)
+
+### Page 214
+
+$$C(1+(p\,\mathrm{facescale}^K+1))^j\le C(p+2)^j\,\mathrm{facescale}^{Kj},$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p214-005245.svg)
+
+### Page 220
+
+$$\operatorname{loan}_R(\alpha,\Delta)=\operatorname{loan}_{R_*}((m/m_*)\alpha,(m/m_*)\Delta).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p220-005328.svg)
+
+$$e^{l/\rho}|m|\left(2t(B_\alpha+B_\Delta)+\tfrac12 B_\Delta\,\mathrm{pairBill}\,t^2\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p220-005329.svg)
+
+### Page 225
+
+$$\|U_{N,i}-U_{M,i}\|_{\mathrm{row}},\ \|U_{N,i}-U_{M,i}\|_{\mathrm{col}}\le B\operatorname{clock}_k(i+1)^r\left(\frac{a_N}{a_{i+1}}\right)^c,\qquad c>0.\tag{SH9}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p225-005399.svg)
+
+### Page 230
+
+$$d\sum_\nu\left(\prod_{\mu\ne\nu}2^j a_\mu\right)2^j b_\nu\le\prod_\mu f_\mu.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p230-005427.svg)
+
+### Page 233
+
+$$L^d(F_n+iG_n)-L^d(F'_n+iG'_n)=L^d[(F_n-F'_n)+i(G_n-G'_n)],$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p233-005469.svg)
+
+### Page 237
+
+$$\operatorname{receipt}_X\left(\bigcup_{p\in A}p\right)=\mathbf{1}_{\{\text{compatibility and exact flag coverage}\}}\prod_{p\in A}a_X(p).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p237-005549.svg)
+
+### Page 240
+
+Transport $P(z)$ to a fixed earlier level $k<j$. The retained transport theorem keeps its served insertion bound there. Integration is unchanged by transport, including after taking the finite polynomial coefficient $t$; coefficient extraction is a continuous linear map and commutes with this integrable finite-dimensional integral. The root small-field estimate at $k$ therefore gives the uniform disk bound $$|f(z)|\le\frac{\exp(|\mathrm{Site}_k|\operatorname{treasury}_k+n(x+y+2))}{\operatorname{toll}(w_k,t)}=:\mathcal B_{k,t}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p240-017550.svg)
+
+$$\left|\operatorname{Stamp}_{j,t}(P)-\operatorname{Stamp}_{j,t}(\operatorname{restore}(0,0))\right|\le\frac{\mathcal B_{k,t}}{\operatorname{brisk}(B_j)/2}.\tag{IC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p240-005602.svg)
+
+### Page 242
+
+$$\left(\sum_{j,a}(j+2)m_{j,a},\ \sum_{j,a}m_{j,a}\right)=(r,f).\tag{PF2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p242-005630.svg)
+
+### Page 244
+
+It follows from homogeneity in (PF4) and uniqueness of the edge equation. Along this curve the slot panel is $B(\operatorname{trunk}_d(h^{j+2}J_j))$. Equations (PF7)–(PF8), and the chain rule through order $d$, therefore give $$\left.\frac{d^q}{dh^q}P_i(\text{slots of }U(J,h))\right|_{h=0}=\left.\frac{d^q}{dh^q}b_i((h^{j+2}J_j)_j)\right|_{h=0},\quad0\le q\le d.\tag{PF10}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p244-005666.svg)
+
+### Page 245
+
+$$I_{d,N,p}(v;o,U)=a_N^{-d}S_d\left((\theta_N^{-f_i}(\mathcal T^{-1}_{d,N,p}v)_i)_i;o,U\right).\tag{PF12}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p245-005682.svg)
+
+### Page 246
+
+$$\mathcal W_Q=\exp\left(\frac12\sum_{\alpha,\beta}Q_{\alpha\beta}\partial_\alpha\partial_\beta\right).\tag{PC5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p246-005700.svg)
+
+### Page 252
+
+The low-degree classification uses simplicity of the actual color Lie algebra, without assuming that the matrix group is connected. Differentiate its adjoint action along the actual exponential curves. This gives $$\left.\frac{d}{dt}\operatorname{Ad}_{\exp(tx)}y\right|_0=[x,y].\tag{FC1}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p252-005826.svg)
+
+### Page 262
+
+$$t^r\left(F(tx)-\sum_{j<M}W_j(tx)\right)\longrightarrow K(x)\quad(x\ne0),\tag{HC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p262-006100.svg)
+
+### Page 269
+
+$$\mathbb E_\beta\left[(\nabla_{e,A}W-\beta\langle A,\mathcal E_e\rangle W)S\right]=0.\tag{IC5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p269-006300.svg)
+
+### Page 272
+
+The force-span assertion is a finite-dimensional annihilator argument with a concrete kernel calculation. Linearize a force transported from a lattice source to the root along a path avoiding that source edge. At linear order its value is a finite sum of transverse differences of the sampled curvature jets: $$\sum_{\ell=0}^{d-2}\sum_{a<b}\operatorname{incidence}_{\nu,a,b}\left(F_{ab}^{(\ell)}(x)-F_{ab}^{(\ell)}(x-e_i)\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p272-017710.svg)
+
+### Page 299
+
+$$B_p(v)=\operatorname{place}(2p,[(0,p;v)]).\tag{SW1}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p299-006914.svg)
+
+### Page 300
+
+For a real spacetime configuration $X$, let $$f_{v,y}(X)=F_n((t_i(X)+iy_i)_i,(x_i(X))_i;v),\qquad\Psi_v(y;\varphi)=\int f_{v,y}(X)\varphi(X)\,dX,$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p300-006953.svg)
+
+### Page 302
+
+$$\widehat W_v(g):=W_v(\mathscr H g)=\Psi_v\left(y;\mathscr H\left(e^{\langle y,q\rangle}g(q)\right)\right).\tag{FT2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p302-007002.svg)
+
+### Page 304
+
+$$|\langle B,f(P)A\rangle|\le\frac12\left(t\int X\,d\nu_i^B+t^{-1}\int Z\,d\nu_i^A\right)\quad\text{if }|f|^2\le XZ,\quad t>0.\tag{RT2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p304-007036.svg)
+
+All transverse moments needed below are finite after positive time damping. To prove this, take the characteristic function of the finite damped measure and apply $k$ pairs of forward and backward differences in a transverse direction $j$. Its integral multiplier, up to the cancelling sign of the difference pair, is $$\left|\frac{e^{ihp_j}-1}{h}\right|^{2k}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p304-017858.svg)
+
+### Page 313
+
+$$V_w(X)=\sum_i\left(x_{i,a}\partial_{t_i}-w(y_i+wt_i)\partial_{x_{i,a}}\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p313-007298.svg)
+
+$$\int\left[\begin{aligned}&F_v(\zeta(iw,X),x(X))\sum_i\{x_{i,a}\partial_{t_i}+iw\,\zeta_i(iw,X)\partial_{x_{i,a}}\}\varphi(X)\\&\quad-iw\sum_i F_{v[i\leftarrow K_a v_i]}(\zeta(iw,X),x(X))\varphi(X)\end{aligned}\right]\,dX=0.\tag{BC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p313-007305.svg)
+
+Replace $iw$ in the integrand of (BC2) by arbitrary $z\in U$. The integral is holomorphic on $U$. To justify this, regard the integrand as a continuous function on the compact support. Its dependence on $z$ is holomorphic at every point, and it is jointly continuous; locally the Cauchy formula is uniform on that compact set. Integration is a bounded linear functional on the continuous-function space and therefore preserves holomorphy. Equation (BC2) makes this holomorphic integral vanish at imaginary parameters accumulating at zero. The identity theorem on the connected set $U$ makes it vanish at $z=1$. Thus $$\sum_i\Psi_{v[i\leftarrow K_a v_i]}(y;\varphi)=\Psi_v(y;\mathcal B_{a,y}\varphi),\quad\mathcal B_{a,y}=\sum_i\left(x_{i,a}\partial_{t_i}+(t_i+iy_i)\partial_{x_{i,a}}\right).\tag{BC3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p313-017876.svg)
+
+### Page 314
+
+$$p_{i,k}(\varphi(A(\,\cdot-b)))\le(\|A^{-1}\|+\|b\|)^i\|A\|^k\,2^i\max_{\substack{r\le i\\s\le k}}p_{r,s}(\varphi).\tag{BC4}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p314-007315.svg)
+
+$$\left.\frac{d}{ds}(g_s\cdot\varphi)\right|_{s=0}=-\mathcal B_{a,0}\varphi.\tag{BC5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p314-007319.svg)
+
+This is also a derivative in Schwartz topology. In fact its pointwise derivative at arbitrary $s$ is $g_s\cdot(-\mathcal B_{a,0}\varphi)$, a strongly continuous Schwartz family by (BC4). The fundamental theorem of calculus after evaluation at $X$ writes the difference between the difference quotient and this derivative as
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p314-007320.svg)
+
+$$\int_0^1[D(us)-D(0)](X)\,du.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p314-007321.svg)
+
+### Page 317
+
+$$p_{i,j}(h(\,\cdot-X))\le 2^i\left[p_{i,j}(h)+\|X\|^i p_{0,j}(h)\right].\tag{TL5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p317-007382.svg)
+
+This follows from $\|q\|\le\|q-X\|+\|X\|$, splitting according to which summand is larger. Continuity of a tempered distribution bounds it by finitely many Schwartz seminorms. Thus $X\mapsto\widehat W_v(g_X)$ is continuous and has at most polynomial growth. Its product with any joint Schwartz test $\varphi(X)$ is absolutely integrable. For compactly supported $\varphi$, integrate $g_X\varphi(X)$ over its compact support. Uniform control of every jet permits the continuous functional $\widehat W_v$ to pass through this integral. Fourier inversion gives $$\widehat W_v(D_Y(\mathscr P\varphi))=\int\mathcal F_v(X+iY)\varphi(X)\,dX.\tag{TL6}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p317-007383.svg)
+
+### Page 318
+
+$$\sin b\,V+(\cos b-1)W=\sin b\left(V-\frac{\sin b}{1+\cos b}W\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p318-007429.svg)
+
+### Page 323
+
+$$W\left(a\,(v,\varphi_i)(w,\varphi_j)\,b\right)=W\left(a\,(w,\varphi_j)(v,\varphi_i)\,b\right).\tag{LC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p323-007522.svg)
+
+$$\sum_{\alpha,\beta}\overline{z_\alpha}z_\beta K(b_\alpha,b_\beta)=\left\|\sum_\alpha z_\alpha\eta_{b_\alpha}\right\|^2\ge0.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p323-007537.svg)
+
+### Page 324
+
+$$[\Phi(x,\varphi),\Phi(y,\psi)]|_{\mathcal D}=0$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p324-007561.svg)
+
+### Page 327
+
+For $b\in\mathbb R$, $\epsilon>0$, multiply by $e^{-ibz-\epsilon z^2}$. Cauchy’s theorem on rectangles between imaginary heights zero and $s\ge0$, followed by sending their vertical sides to infinity, gives $$\left|\int_{\mathbb R}h(t)e^{-ibt-\epsilon t^2}\,dt\right|\le C\sqrt{\pi/\epsilon}\,e^{bs+\epsilon s^2}.\tag{PA1}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p327-007667.svg)
+
+### Page 328
+
+$$m(w,d)=P_0\operatorname{place}(d,w)|_{\mathcal H_0}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p328-007686.svg)
+
+### Page 332
+
+Reflection positivity follows by applying $\chi$ to one positive quadratic expression. For finitely many future words $b_i$ and coefficients $c_i$, set $F=\sum_i c_i X_{b_i}$. Equation (PH3) gives the algebra element $$a=\sum_{i,j}\overline{c_i}c_j M(b_i^* b_j),\qquad a|_{\mathcal H_0}=F^*F.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p332-017886.svg)
+
+### Page 333
+
+$$X\longmapsto P_0\operatorname{place}(d,\tau_s w(X))|_{\mathcal H_0}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p333-007796.svg)
+
+### Page 334
+
+$$0\le(q+1)(R_k^2+q(a+\epsilon_k)).\tag{RS1}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p334-007818.svg)
+
+### Page 336
+
+there, and define it as zero elsewhere. Its diagonal and mixed Gram pairings are the corresponding smooth smeared hierarchy kernels. They are continuous, including across the cutoff support boundary. The squared-norm criterion proves strong continuity of $\zeta_f$; its compact support then gives an integrable Hilbert-valued function. Fubini and the Gram formula yield $$\iint K_{\mathrm{smear}}(f,g;X,Y)\,dX\,dY=\left\langle\int\zeta_f(X)\,dX,\int\zeta_g(Y)\,dY\right\rangle.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p336-007873.svg)
+
+### Page 340
+
+$$Y\le K(|u|_1+e(Y+t)),\qquad r\le KY+et.\tag{AP7}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p340-007957.svg)
+
+$$a_i|v_i|_1\le c_i,\qquad\operatorname{gainChart}(k,i)c_i\le c_k,\qquad\operatorname{gainChart}(k,i)=\exp\left[\frac{\operatorname{scale}(k)-\operatorname{scale}(i)}{8}\right].\tag{AP10}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p340-007985.svg)
+
+### Page 341
+
+where $M\ge0$ and $\eta,c>0$, then for each fixed truncation $D$ and slack $\epsilon>0$, all sufficiently small $r>0$ satisfy $$\left|S_s(a(x)b(y))-\sum_{j=0}^D\sum_{\alpha\in C_j}C_{j,\alpha}(x,a;o)\,S_s(e_{j,\alpha}(o)b(y))\right|\le r^{D+1-\Delta-\epsilon}.\tag{OE1}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p341-008000.svg)
+
+### Page 347
+
+The column count, the displayed chart factor, and the copy controls have rate zero; the adjacent level $m+1$ has the same mesh exponent as $m$. Thus $e_T$ has rate $\tau-qa$. The output quota is $2e_T$. Choose $$z_T=\exp\left([(q+\tfrac1{16})(a-b)-\tau]T\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p347-008161.svg)
+
+### Page 349
+
+$$\mathcal K(i,j,s)=\left(\frac{a_j}{a_i}\right)^{4H}\left(\frac{\alpha}{8}\right)^{H(H-s)}w.\tag{OE8}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p349-008224.svg)
+
+### Page 352
+
+$$\left[\left(\prod_{i\in I}B_i\right)\left(\prod_{j\in J}D_j\right)\right]^{2h}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p352-008272.svg)
+
+### Page 354
+
+$$\gamma=2(1+s)\eta(sTe^\alpha+a)+(1+s)b.\tag{OE10}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p354-008287.svg)
+
+### Page 361
+
+almost everywhere, so this product is integrable and $$\left|\int u(i)g(z(i))\,d\mu(i)\right|\le BC.\tag{NE7}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p361-008396.svg)
+
+### Page 364
+
+$$B\le\operatorname{clearance}\left(\sum_j d_j\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p364-008453.svg)
+
+### Page 366
+
+This proves the bound for the unsliced choice. For a specified shell index use (CE11) directly. Summing the finite component choices establishes (CE8), completing the finite induction. If the election at $i$ is the whole expression, all its choices occur, so (CE12) yields the exact root formula $$\int F=\sum_v\sum_{n=0}^\infty\int F_{v,n}.\tag{CE13}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p366-008516.svg)
+
+### Page 369
+
+$$f_R(x)=R^{-\nu_g} f(x-\pi_g x+R^{-1}\pi_g x).\tag{CE17}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p369-008550.svg)
+
+### Page 370
+
+$$g_n=\min\left(f_n,\,2^{-n},\,\frac{\operatorname{clearance}(n)}{2(n+1)}\right),\quad t_0=g_0,\quad t_{n+1}=\min(t_n/8,g_{n+1}).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p370-008559.svg)
+
+### Page 373
+
+This row estimate includes the full rotation average. For any varying rotation, finite-dimensional covariance and compactness of the orthogonal group preserve the rate of a coefficient vector. The rate bound for every varying choice is uniform over rotations eventually: otherwise selecting a violating rotation at each bad index contradicts that bound. The normalized Haar integral is then bounded by the same exponential bound. Conjugation preserves norms, and the fixed finite decoding maps preserve rates. This proves the detector-row estimate without exchanging a nonuniform family of limits and an integral. Let $\Pi_{\le w}$ be the prescribed finite projection. Subtracting it and passing to a coarser layer $u\le s$ gives $$\operatorname{Funds}(s,c;e)\implies\operatorname{Funds}\left(u,c-(w+1)(s-u);\,e-\Pi_{\le w}e\right).\tag{UC3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p373-018037.svg)
+
+### Page 375
+
+Define the finite position map $$\mathcal C_Q(w,b)=\Lambda(\operatorname{Re}D_i(w;M_b v_{i1},\ldots,M_b v_{in_i}))_i.\tag{PT3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p375-008687.svg)
+
+### Page 378
+
+The compact-profile convergence needed in (PT7) requires no distribution extension through collisions. If $\psi$ is one of the allowed compact separated profiles and $f_k\to f_0$ uniformly on its support, take $\delta=\varepsilon/(1+\|\psi\|_{L^1})$. Eventually $$\left|\int\psi(f_k-f_0)\right|\le\|\psi\|_{L^1}\sup_{\operatorname{supp}\psi}|f_k-f_0|\le\|\psi\|_{L^1}\delta<\varepsilon.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p378-018112.svg)
+
+### Page 380
+
+$$v^T S_h v=(2\pi)^{-4}\int_{[-\pi,\pi]^4}\delta(p)^{-1}\sum_c\left(\sum_a v_a l_{h,a,c}(p)\right)^2\,dp\ge0.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p380-008775.svg)
+
+### Page 385
+
+$$\partial_D G(z)-\partial_D\left(G(z)e^{-\pi^2\|z\|^2/b}\right)\quad(z\ne0).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p385-008886.svg)
+
+The Fourier convention in this formula has character $e^{2\pi i k\cdot z}$. To remove heat take $b=v^{-2}$, $v\to\infty$. The second term equals $$v^{|D|+2}\partial_D\left(Ge^{-\pi^2\|\cdot\|^2}\right)(vz).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p385-008887.svg)
+
+$$|\operatorname{annulus}_{h,s,D}(x)|\le\frac{C_D}{s}\left(\frac{2\pi}{\|h\operatorname{lift}(x)\|}\right)^{|D|+3}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p385-008892.svg)
+
+### Page 386
+
+$$|\chi_{e_\nu}(x)-1|^v\left|\sum_p\chi_p(x)f(p)\right|\le C_{D,v}T^{v-4}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p386-008932.svg)
+
+$$|\operatorname{annulus}_{h,s,D}(x)|\le\frac{C_{D,v}}{(2\pi)^4s}\left(\frac{2\pi}{\|h\operatorname{lift}(x)\|}\right)^v.\tag{PT30}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p386-008936.svg)
+
+### Page 387
+
+$$\|x\|^j\left|\int e^{2\pi i k\cdot x}H_{D,a}(k)\,dk\right|\le C_{D,j},\qquad a\ge0.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p387-008954.svg)
+
+### Page 394
+
+$$C_{B,N}\left[n\xi(B_0+\xi)^n+B_0^n E\right].\tag{IG10}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p394-009155.svg)
+
+### Page 406
+
+$$\sup_{y\in\{r_m/4<|y|<2r_m\}}\left|\sum_\nu c_\nu r_m^h\langle J_{ab}(y)B(0)\,\mathcal O_\nu\rangle\right|\longrightarrow0.\tag{SC8}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p406-009329.svg)
+
+### Page 407
+
+$$m_{k,i}\le b\left(\frac{a_i}{a_k}\right)^{D+1}\frac{f_i}{f_k},\tag{SC8b}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p407-009342.svg)
+
+### Page 411
+
+$$\operatorname{Curl}_{abij}(x)=D(x)(R_{ai}R_{bj}-R_{aj}R_{bi}),\quad D(x)=4\,\mathrm{normal}\,|x|^{-4}.$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p411-009413.svg)
+
+### Page 414
+
+$$\frac12\left(\int_{\mathbb S^2}P(\theta)\,d\theta\right)\int_0^\infty r^{j+2}(m^2+r^2)^{(k-1)/2}e^{-s\sqrt{m^2+r^2}}\,dr.\tag{TR16}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p414-009450.svg)
+
+### Page 415
+
+No real function with such a bounded-remainder expansion can have a nonzero finite limit after multiplication by $s^8\log^2(1/s)$. To prove this, the bounded remainder contributes zero. Combine equal terms in the finite expansion and set $s=2^{-n}$. A nonzero term becomes a constant times $$\left(2^{-(8+a)}\right)^n n^{b+2}.\tag{TR17}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p415-009452.svg)
+
+$$sM_{j+2,0}=(j+3)M_{j,1},\qquad\frac{d}{ds}(s^{j+3}M_{j,1})=-m^2s^{j+3}M_{j,0}.\tag{TR19}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p415-009463.svg)
+
+### Page 417
+
+$$\nu_{D_iq}(B(d))=\tfrac14\nu_q(B(d_1,\ldots,2d_i,\ldots,d_n)).\tag{TR28}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p417-009529.svg)
+
+### Page 419
+
+$$2^J(\|\widehat f_-\|_{0,0}+\|\widehat f_-\|_{J,0}+\|\widehat f_+\|_{0,0}+\|\widehat f_+\|_{J,0}),\qquad J=d+2+b+1.\tag{TR34}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p419-009548.svg)
+
+### Page 424
+
+$$\ell_i(X_i)\to-g,\qquad t_i\ell_i(K_i\Omega_i)\to0,\qquad t_i(\ell_i(K_i\Delta_i)+4)\to0.\tag{TR42}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p424-009612.svg)
+
+Equivalently, $$4c_{i,1}=\ell_i(X_i)+c_{i,0}\ell_i(K_i\Omega_i)+c_{i,1}(\ell_i(K_i\Delta_i)+4).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p424-009615.svg)
+
+### Page 426
+
+$$(K_i T)_a=B_i r_i^5\,U_{i,5}^{-1}((\operatorname{div}T)_a).\tag{TR49}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p426-009681.svg)
+
+### Page 428
+
+$$\mathcal M\left(\theta^{-2}(\operatorname{altoD}V_a)_a\right)=\frac{1}{12}\operatorname{Re}\operatorname{Holt}(V).\tag{TR53}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p428-009718.svg)
+
+### Page 429
+
+For the secondary surgery terms indexed by a finite set $I$, let $Q_i$ be their supports and $g_i$ their derivative envelopes before multiplying by the difference coefficient. The actual summable tail bound is $$\sum_{i\in I}e^{s_0\operatorname{cover}(Q_i)}\left|\frac{\mathrm{teas}_i}{h}\right|g_i\le\sigma_x.\tag{LCE3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p429-018418.svg)
+
+### Page 432
+
+The decomposition is exact because the local split satisfies $y+D=K$, and the regular-card map is additive on this regular split. The central term $K$ has zero Holt contraction by the finite-level cancellation identity, so its scalar reading is zero by (TR53). The term $B$ gives $\operatorname{Re}\operatorname{Holt}(B)/12$. Its difference from the finite-level scalar payment $\mathrm{midPay}/12$ is at most $\mathrm{calorie}/12$. Each of the four remaining terms $W,\operatorname{altoD}D,E,F$, after multiplication by $\theta^{-2}$, has coefficient norm at most $\operatorname{Wave}(-1)$. Applying the operator norm of $\mathcal M$ and summing gives $$\left|\mathcal M(\theta^{-2}V)-\frac{\mathrm{midPay}}{12}\right|\le4\|\mathcal M\|\operatorname{Wave}(-1)+\frac{\mathrm{calorie}}{12}.\tag{TR55}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p432-009828.svg)
+
+### Page 434
+
+$$\exists C_{d,a,b}\ge0\quad\forall\delta>0\ \forall(\mu_n)_n,\quad[\delta\le\mu_n\le1\ \forall n]\implies|\mathcal K_{d,a,b,n}(\mu_n)|\le C_{d,a,b}\mu_n^{-1}\quad\text{eventually}.\tag{LR3}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p434-009895.svg)
+
+### Page 435
+
+$$\mathrm{midPay}_i=\operatorname{Re}\left(\mathrm{crest}_i-\tfrac12\sum_{d,a}\mathrm{floft}_{d,a,i}\right)\longrightarrow-12g.\tag{TR59}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p435-009898.svg)
+
+### Page 437
+
+Substitution into (TR66) yields $$c_4\int_{\mathcal A_\mu} P_G(k)\,d^4 k=c_4\,4C_{\mathrm{adj}}\left(\tfrac14-\tfrac4{24}-1\right)2\pi^2\log(1/\mu)=-\frac{11C_{\mathrm{adj}}}{24\pi^2}\log(1/\mu)=-g\log(1/\mu).\tag{TR68}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p437-009952.svg)
+
+### Page 438
+
+This supplies the mass-independent constant in (TR56). It also displays the origin of the factor eleven and the normalization $g=2b_0$. The pole (TR66) comes from explicit vector and ghost traces. For a normalized adjoint-color generator $T_b$, $\operatorname{tr}(T_b^2)=-C_{\mathrm{adj}}$. This is the adjoint Casimir identity in an orthonormal color basis. For the external polarization in axis $1$ and momentum $te_0$, the continuum vector vertex is $$(p(k)I_4+Q(t))\otimes T_b,\quad p(k)=-2ik_1,\quad Q(t)_{ab}=2it(\delta_{b0}\delta_{a1}-\delta_{a0}\delta_{b1}).$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p438-009962.svg)
+
+### Page 448
+
+bounded by its small normalization times $e^{-\mathrm{prism}}$; after division by that normalization it is at most $e^{-\mathrm{prism}}$. Outside the healthy region use the sum of the uniform film bounds, covered by the same fourth-power allowance. These are the local and global bounds used to establish the equation probe estimate; no continuity of a hard healthy-set indicator is asserted. For each fixed degree-four free spectator $w$, the resulting two-point estimate after taking the coefficient limit is $$\left|S\left(x_i;\,a_i^5\operatorname{project}(X_{k_i}-\beta_{k_i}Z_{k_i}),U_i^{(4)}w\right)\right|\le\operatorname{Tau}(j_i,-100).\tag{TS5}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p448-010171.svg)
+
+### Page 450
+
+$$|Q|^{1/v}\le\frac{\exp[(a_J/a_{m_0})^4\operatorname{treasury}(m_0)+4]}{w(m_0)^2}.\tag{TS8}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p450-010222.svg)
+
+### Page 452
+
+$$H_M(V)-H_M(U)=\sum_{\substack{z\in Q\\\operatorname{cov}_B(Q)\le M}}[S_Q(V)-S_Q(U)].$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p452-010287.svg)
+
+### Page 453
+
+$h=\theta x^{-1/24}$, with its fixed node multiples, eventually satisfies the stronger chart condition $64D\le\theta$; thus it also satisfies the $8D\le\theta$ flag condition of (TS10). Let $\mathscr L_{e,t_i h}(U)$ be this lens with the finite stock exponent, and sum over the active links, color basis indices and nodes: $$\mathfrak M(U)=\frac1h\sum_{e,c}\sum_{i<m}w_i\,\mathscr L_{e,t_i h}(U).\tag{TS11}$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p453-010307.svg)
+
+$$\sum_{e,c,i}|w_i|/h\le\operatorname{card}_B(x)\left(\sum_{i<m}|w_i|\right)/h\le x^2$$
+
+[Vector source](/publications/source-lift/yang-mills-companion/math/p453-010313.svg)

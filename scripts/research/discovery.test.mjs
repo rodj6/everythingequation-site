@@ -2,6 +2,35 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { classify, taxonomy, comparePredicates, traceRequirements, discover, formulaShape, problemRecords } from './discovery.mjs'
 
+test('sign-orbit topics distinguish global reversal, Fourier characters and distance geometry',()=>{
+  const tags=['sign-orbits','character-sums','distance-geometry']
+  assert.deepEqual(tags.filter(k=>classify('Weighted Hamming metric, all-four character, centred Gram matrix.').includes(k)),tags)
+  assert.ok(tags.every(k=>taxonomy[k]))
+  for(const k of tags)assert.ok(!classify('Sign the schedule and record the maximum value. The character of a play.').includes(k))
+})
+
+test('two sign-orbit questions keep separate source passages and proposed ingredients',()=>{
+  const id='two-geometries'
+  const question=(section,anchor,page,text)=>({id:section,url:'/research/'+id+'/'+section,
+    text:'Introductory words. '+text,anchors:[{id:anchor,page,offset:20}]})
+  const a=question('section-6','pair-question',13,'This argument does not decide whether a single pair mode can vanish for distinct prime logarithms.')
+  const b=question('section-8','power-question',19,'The all-four character also explains why the restriction on powers in Theorem 7.1 matters. Here we vary the exponent on a fixed sign orbit. The optimal uniform range on Xₙ is a separate question.')
+  const book={id,status:'current',version:'1',sections:[a,b]}
+  const rows=problemRecords([],book)
+  assert.deepEqual(rows.map(r=>r.kind),['problem','problem','ingredient','ingredient'])
+  for(const [i,anchor] of ['pair-question','power-question'].entries()){
+    assert.ok(rows[i].url.endsWith('#'+anchor))
+    assert.equal(rows[i].page,[13,19][i])
+    assert.equal(rows[i].origin,'source-question')
+    assert.equal(rows[i+2].parent,rows[i].id)
+    assert.equal(rows[i+2].status,'proposed')
+    assert.ok(rows[i+2].structures.every(k=>taxonomy[k]))
+  }
+  assert.deepEqual(problemRecords([],{...book,id:'parallel-copy'}),[])
+  a.text=b.text='These issues were removed.'
+  assert.deepEqual(problemRecords([],book),[])
+})
+
 test('the arithmetic facets separate qualitative retention, valuation layers, degree and Gaussian measurements',()=>{
   const tags=classify('Fixed-prime criterion, valuation depth, integral nonexpanding derivations, ordered slopes, Gaussian steps, entropy coefficient and adaptive queries.')
   for(const tag of ['tensor-comparison','valuation-depth','sequence-fields','degree-polygons','measured-filtrations','entropy-bounds','active-probes']){

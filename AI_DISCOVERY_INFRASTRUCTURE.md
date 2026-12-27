@@ -34,6 +34,10 @@ This query reads the result collection. For an ingredient or other target outsid
 
 ## Follow a candidate to the source
 
+For a passage in Sounding the Source, open `/research-data/work/sounding-the-source.json`. Follow its `readingIndex` to find the proof of Theorem 9.3 in section 9. Look up each of the two record IDs in the work index, then follow `parts` for the exact records and `textParts` for the full section. The graph exposes the same relation in the opposite direction from the proof to the result. The worked experiment lives at `/framework#fifth-observation`. A finite illustration cannot establish a universal sufficiency claim.
+
+See the [graph guide](MATHEMATICAL_KNOWLEDGE_GRAPH.md#evidence-paths-and-qualifications) for the differences between a proof, a scoped argument, an earlier source and a discussion heading.
+
 Under `/research-data/` use `papers.jsonl` and `work/<id>.json` to select a publication. Locate the desired record in the work index and request its referenced part via `parts[record.part]`. Consult the enclosing text, linked definitions, exact numbered result, proof and original version. The approved manuscript governs any disagreement about a formula, especially diagrams and typography in PDF-derived passages.
 
 - `connections.jsonl` contains relationships with their own status. A `source-reference` documents an identified citation or use in the source. It makes no independent mathematical claim.
@@ -128,8 +132,14 @@ The build caches extraction at work level. The matching pass rebuilds in-memory 
 
 ## Current cross-domain review pass
 
-The [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md) accompanies the original workflow. npm run research:update runs the private [structural screen](scripts/research/screen.mjs). Both validate and verify recompute its contents. Six families compare different formulations, including finite spans versus positive cones, conditional ranks versus centred density changes and pair-sum probes versus moments. No score or logical offer comes from this queue.
+The [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md) accompanies the original workflow. npm run research:update runs the private [structural screen](scripts/research/screen.mjs). Both validate and verify recompute its contents. Thirteen families compare different formulations, including finite spans versus positive cones, conditional ranks versus centred density changes pair-sum probes versus moments, parity summaries, joint correlations, centred logarithms, marked slopes, inertia, squared distances and injective changes of scale. No score or logical offer comes from this queue.
 
 [AI comparisons](scripts/research/comparisons.mjs) use the editorial score and status with explicit origin, exact endpoint and PDF pins. The full builder fails on a missing or changed pin. A repeated formula with the same caption is excluded from syntax proposals. Logical offers require a result kind. Open problems may still receive offers. Optional logic.witnesses holds shared, fully qualified names and fixed values. Conflicting assignments eliminate a joint branch. This is an equality check on names, with no inference about unrecorded quantifiers.
 
 Use the trails and illustrations URLs from the manifest. Verify physical pages and source wording, inspect limitations, then read the linked results and their proof locators. The [audit](research-audit/cross-domain-discovery/README.md) includes a frozen benchmark and retrieval examples.
+
+### Observatory publications
+
+The first Signs publication uses the same matching engine as the core papers. Look up `two-geometries` in the work index and try `sign-orbits`, `distance-geometry` and `character-sums` in the structure indexes. The problems in §§6 and 8.2 keep the original text separately from the corresponding editorial ingredients. A question in one edition needs a current status check. The optional `research` field in an instrument entry links the associated publication and exhibits. Its saved plates remain in `examples`. Where a trail cites a passage in that publication the illustration can also include this research link.
+
+For revisions, follow the [Signs comparison audit](research-audit/two-geometries/discovery.md). Keep older readings and decisions intact. Review both sides of every new rule in `comparisons.mjs`, including physical PDF pages. After the standard research update run the private review and finite checks and compare candidate evidence before accepting a revised snapshot. Never treat an automatically suggested comparison as a premise.

@@ -1,0 +1,162 @@
+/* ============================================================
+   HOME, FRAMEWORK, SOURCE AND READOUT: below the opening
+   Loaded after sections.css, so a rule here may override one there.
+   The pictures are base-*.webp in public/shadow/v2 (sources in
+   C:\Users\jerem\Blender\shadow-site\base_*.py). See DESIGN.md.
+   ============================================================ */
+
+/* ---------- Home: one thread, three lamps ----------
+   Four photographs of one scene: the light of the room, then what each of three lamps adds. Light adds up, so
+   the pictures are simply added; every lamp that comes on finds another shadow of the same thread. */
+.home .home-lamps { pointer-events: none; }
+.home-lamps-view { position: relative; aspect-ratio: 1; isolation: isolate; }
+.home-lamps-view img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: plus-lighter; }
+@media (max-width: 56.24em) { .home .home-lamps { width: 112%; margin: 1rem -6% -2rem; } }
+@media (min-width: 56.25em) {
+  .home .home-statement-text { grid-template-columns: minmax(0, min(34rem, 47vw)) minmax(0, 1fr); grid-auto-rows: auto; column-gap: 1rem; row-gap: 0; }
+  .home .home-statement-text > p { grid-column: 1; }
+  .home .home-statement-text > p:not(.home-question) { display: grid; min-height: 74vh; align-content: center; }
+  .home .home-lamps { grid-column: 2; grid-row: 1 / span 2; margin-right: clamp(-9rem, 36rem - 50vw, 0rem); }
+  .home .home-lamps-view { position: sticky; top: calc(var(--header-height) + max(0rem, (100vh - var(--header-height) - 50rem) / 2)); width: min(100%, calc(100vh - var(--header-height) - 1rem)); margin-left: auto; }
+  .home .home-statement-text > p.home-question { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .home-lamps { view-timeline: --lamps block; }
+  .home-lamps-view img:not(.is-rest) { animation: lamp-on linear both; animation-timeline: --lamps; animation-range: cover 24% cover 33%; }
+  .home-lamps-view img.is-two { animation-range: cover 38% cover 47%; }
+  .home-lamps-view img.is-three { animation-range: cover 52% cover 60%; }
+  @keyframes lamp-on { from { opacity: 0; } }
+} }
+
+/* Small words people need, at a size people can read. */
+.home :is(.section-label, .door em) { font-size: 0.8125rem; }
+.home .home-body :is(span, p, a)[class*="text-xs"], .home .home-body [class*="text-[0.6"] { font-size: 0.875rem; }
+.home .projection-field .projection-label { font-size: 25px; letter-spacing: 0.01em; }
+.home .projection-field g[aria-hidden] .projection-label { transform: translateY(-238px); }
+
+/* ---------- An equation cut into brass ---------- */
+.plaque { position: relative; isolation: isolate; padding: 2.1rem 3.6rem; color: #1b1106; background: url("/shadow/v2/base-plaque.webp") center / 100% 100% no-repeat; }
+.card-surface .plaque.plaque { margin-inline: auto; max-width: 40rem; font-size: clamp(1.15rem, 0.95rem + 1vw, 1.75rem); }
+.plaque .katex-display { margin: 0; }
+.plaque .katex { color: #1a1005; text-shadow: 0 1px 0 rgb(255 232 180 / 0.75), 0 -1px 1px rgb(0 0 0 / 0.55); }
+@media (max-width: 40em) { .plaque { padding: 1.5rem 1.6rem; } }
+
+/* ---------- The seven papers: each with the shadow its own pages have ---------- */
+.w .paper-stage { min-height: 21rem; }
+.w .paper-stage::after { display: none; }
+.w .paper-architecture .face { position: absolute; z-index: 0; top: -0.7rem; right: -0.9rem; width: 12.4rem; }
+.w .paper-stage > .flex-wrap { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 8.6rem; max-width: 55%; }
+.w .paper-stage > .flex-wrap .uppercase { max-width: 9rem; line-height: 1.35; }
+.w .paper-witness { padding-right: min(19rem, 40%); }
+.w .paper-witness > .face { top: 50%; right: 0.4rem; width: min(17rem, 38%); translate: 0 -50%; }
+.w .paper-witness > .flex-wrap { justify-content: flex-start; column-gap: 1.6rem; }
+.w .paper-architecture :is(span, p, li)[class*="text-[0.6"], .w .paper-architecture span[class*="text-xs"] { font-size: 0.8125rem; letter-spacing: 0.06em; }
+@media (hover: hover) { .w .paper-architecture a:hover .face img { transform: rotate(-7deg) scale(1.05); } }
+@media (max-width: 40em) { .w .paper-witness { padding-right: 1.4rem; padding-top: 11rem; } .w .paper-witness > .face { top: -0.6rem; right: -0.6rem; width: 12.4rem; translate: none; } }
+
+/* ---------- Framework: the plate comes down beside the papers and turns to each as it is read ---------- */
+.w .fw-stages > .fw-stages-plate { position: sticky; z-index: 0; top: calc(var(--header-height) + 0.5rem); width: min(74%, 17rem); margin: 1.2rem auto -1.5rem; }
+.fw-stages > .fw-stages-plate .plate { position: relative; inset: auto; width: 100%; aspect-ratio: 1; margin: 0; opacity: 1; translate: none; transform: none; -webkit-mask-image: none; mask-image: none; }
+.w[data-world="framework"] .fw-stages article.card-surface { z-index: 1; }
+@media (min-width: 64em) {
+  .w[data-mode="landing"] .fw-stages.fw-stages.fw-stages > .fw-stages-plate { grid-column: 1; grid-row: 1 / span 30; align-self: start; top: calc(var(--header-height) + 14.5rem); width: min(108%, calc(100vh - var(--header-height) - 15.5rem)); min-width: 15rem; margin: 12rem 0 0 -4%; }
+  .w[data-mode="landing"] .fw-stages.fw-stages.fw-stages > .fw-stages-plate + * { margin-top: 0; }
+}
+
+/* ---------- Framework: Sounding the Source, its own plate beside the experiment ---------- */
+.w .fw-sounding > .fw-sounding-plate { width: min(86%, 21rem); margin: 0.6rem auto 0.4rem; }
+.fw-sounding > .fw-sounding-plate .plate { position: relative; inset: auto; width: 100%; aspect-ratio: 1; margin: 0; opacity: 1; translate: none; transform: none; -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 64em) {
+  .w[data-mode="landing"] .fw-sounding.fw-sounding.fw-sounding > .fw-sounding-plate { grid-column: 1; grid-row: 1 / span 30; position: sticky; align-self: start; top: calc(var(--header-height) + 9.5rem); width: min(112%, calc(100vh - var(--header-height) - 11rem)); min-width: 15rem; margin: 6.5rem 0 0 -7%; }
+  .w[data-mode="landing"] .fw-sounding.fw-sounding.fw-sounding > .fw-sounding-plate + * { margin-top: 0; }
+}
+/* Its chapter titles stay off the brass on a tablet. */
+@media (min-width: 48em) and (max-width: 63.99em) { .w.w[data-world="framework"][data-mode="reading"] .ed-reader > header > h1 { max-width: calc(50vw + 2.5rem); } }
+@media (min-width: 64em) and (max-width: 79.99em) { .w.w[data-world="framework"][data-mode="reading"] .ed-reader > header > h1 { max-width: calc(50vw - 1.5rem); } }
+/* The one folded list on the page opens with the brass arrow. */
+.fw-more > summary { width: fit-content; max-width: 100%; list-style: none; }
+.fw-more > summary::-webkit-details-marker { display: none; }
+.fw-more > summary::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.75em 0.14em 0.1em; border: solid hsl(var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
+.fw-more[open] > summary::before { transform: rotate(45deg); }
+
+/* ---------- Framework: the constructive papers, five plates on one lit rod ---------- */
+.fw-bench ol { position: relative; }
+.w .fw-bench ol > li.card-surface { position: relative; padding-left: 8.6rem; overflow: visible; }
+.w .fw-bench li > .face { position: absolute; z-index: 3; top: 50%; left: -2.6rem; width: 10.4rem; translate: 0 -50%; }
+.fw-bench ol::before, .fw-bench ol::after { content: ""; position: absolute; z-index: 1; top: -0.9rem; bottom: -0.9rem; left: 2.42rem; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #2a1c0b, hsl(var(--brass)) 35%, #f2d9a4 50%, hsl(var(--brass)) 62%, #1c1206); -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent); }
+.fw-bench ol::after { left: calc(2.42rem + 2px); width: 2px; background: #fff3d8; box-shadow: 0 0 12px 2px hsl(var(--glow-warm)), 0 0 44px 9px hsl(var(--glow-warm) / 0.45); -webkit-mask-image: none; mask-image: none; transform-origin: top; }
+@media (min-width: 40.01em) and (max-width: 63.99em) {
+  .w .fw-bench ol > li.card-surface { padding-left: 9.8rem; }
+  .w .fw-bench li > .face { left: -1.2rem; }
+  .fw-bench ol::before { left: 3.82rem; }
+  .fw-bench ol::after { left: calc(3.82rem + 2px); }
+  .w[data-world="framework"] .fw-stages article.card-surface { padding-right: 8.4rem; }
+}
+@media (max-width: 40em) { .w .fw-bench ol > li.card-surface { padding: 7.8rem 1.4rem 1.6rem; } .w .fw-bench li > .face { top: -0.9rem; left: -0.9rem; width: 9rem; translate: none; } .fw-bench ol::before, .fw-bench ol::after { display: none; } }
+
+/* ---------- Framework: the words. A beam stands across the page at reading height, and each word is lit as it comes to it. ---------- */
+.w .fw-words dl.space-y-4 > * + * { margin-top: 0; }
+.w .fw-words dl > div.card-surface { position: relative; display: grid; gap: 0.5rem; padding: 1.9rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.w .fw-words dl > div::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, hsl(var(--brass) / 0.5), hsl(var(--brass) / 0.12)); }
+.w .fw-words dl > div::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 -12rem; width: auto; height: auto; padding: 0; opacity: 0; background: radial-gradient(26rem 50% at 12rem 50%, hsl(var(--glow-warm) / 0.27), hsl(var(--glow-warm) / 0.1) 46%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 13rem); mask-image: linear-gradient(90deg, transparent, #000 13rem); }
+.w .fw-words dt { font-family: var(--font-serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem); font-weight: 430; line-height: 1.12; letter-spacing: -0.024em; text-wrap: balance; color: var(--ink); }
+.w .fw-words dd.text-sm { margin-top: 0; font-size: 1.0625rem; line-height: 1.66; color: hsl(var(--foreground) / 0.82); }
+.fw-beam { display: none; }
+@media (min-width: 64em) {
+  .w .fw-words dl > div.card-surface { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); column-gap: 2rem; }
+  .w[data-mode="landing"] .fw-words.fw-words.fw-words > .fw-beam { display: block; grid-column: 1; grid-row: 1 / span 30; position: sticky; z-index: -1; top: 56vh; height: 2px; margin: 24rem -3rem 0 -50vw; background: linear-gradient(90deg, transparent, hsl(var(--glow-warm) / 0.75) 45%, #fff3d8 88%, #fff3d8); box-shadow: 0 0 14px 1px hsl(var(--glow-warm) / 0.9), 0 0 70px 10px hsl(var(--glow-warm) / 0.28); }
+  .fw-beam::after { content: ""; position: absolute; top: -3.5rem; right: -3.5rem; width: 7rem; height: 7rem; border-radius: 50%; background: radial-gradient(closest-side, #fff6e2, hsl(38 95% 74% / 0.75) 8%, hsl(var(--glow-warm) / 0.24) 36%, transparent); }
+}
+
+/* ---------- Framework: ground, Ω and closure, as a ledger ---------- */
+.w .fw-equation dl.divide-y { border-color: hsl(var(--brass) / 0.4); }
+.w .fw-equation dl.divide-y > div { padding-block: 1.5rem; border-color: hsl(var(--brass) / 0.18); }
+.w .fw-equation dl.divide-y dt { font-size: 1.3rem; line-height: 1.2; text-wrap: balance; letter-spacing: -0.016em; color: hsl(var(--lamp)); }
+
+/* ---------- Framework: the light of two slits (computed, not drawn: base_slits.py) ---------- */
+.fw-slits-light { display: block; aspect-ratio: 1.25; margin: 1.5rem max(-6%, 50% - 50vw + 0.5rem) 0; background: url("/shadow/v2/base-slits.webp") center / cover no-repeat; mix-blend-mode: plus-lighter; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 84%, transparent), linear-gradient(transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 84%, transparent), linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
+@media (min-width: 64em) { .w[data-mode="landing"] .fw-slits.fw-slits.fw-slits > .fw-slits-light { grid-column: 1 / -1; grid-row: 31; aspect-ratio: 3.3; margin: 3rem calc(max(-9rem, 36rem - 50vw)) 0; } }
+
+/* ---------- Source and Readout ---------- */
+.w[data-mode="landing"] .sr-route-grid > a { min-height: 25rem; }
+.sr-route-grid .face { width: 13rem; margin: -1.6rem auto 0.6rem -1.4rem; }
+.w[data-mode="landing"] .sr-explanation > p + p { margin-top: 1.2rem; }
+@media (min-width: 36em) and (max-width: 63.99em) {
+  .w[data-mode="landing"] .sr-route-grid { grid-template-columns: minmax(0, 1fr); }
+  .w[data-mode="landing"] .sr-route-grid > a { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 2rem; align-content: center; min-height: 15rem; padding: 1rem 2rem; }
+  .w[data-mode="landing"] .sr-route-grid > a > .face { grid-area: 1 / 1 / span 5; align-self: center; margin: 0 0 0 -0.5rem; }
+  .sr-route-grid > a > h2 { grid-area: 2 / 2; align-self: end; }
+  .sr-route-grid > a > p { grid-area: 3 / 2; }
+  .w[data-mode="landing"] .sr-route-grid > a > span:not(.face) { grid-area: 4 / 2; margin-top: 0.7rem; }
+}
+@media (hover: hover) { .sr-route-grid a:hover .face img { transform: rotate(-7deg) scale(1.05); } }
+@media (min-width: 64em) {
+  .w[data-mode="landing"] .sr-explanation.sr-explanation > h2 { grid-row: 2 / span 2; align-self: start; margin-top: 1rem; }
+  .w[data-mode="landing"] .sr-explanation.sr-explanation > .sr-eyebrow + h2 + p { grid-row: 2; margin-top: 1.6rem; }
+  .w[data-mode="landing"] .sr-explanation.sr-explanation > .sr-eyebrow + h2 + p + p { grid-row: 3; }
+}
+.sr-twins { grid-column: 1 / -1; margin: 1.5rem clamp(-7rem, 36rem - 50vw, 0rem) -1rem; pointer-events: none; }
+.sr-twins img { display: block; width: min(100%, 78rem); height: auto; margin: 0 auto; }
+@media (max-width: 40em) { .sr-twins { margin-inline: -1rem; overflow: hidden; } .sr-twins img { width: 116%; max-width: none; margin-left: -8%; } }
+.w[data-mode="landing"] .sr-paper-card { --band: 13rem; --zoom: 27rem; --at: 47% 42%; }
+.w[data-mode="landing"] .sr-paper-card:nth-child(3n + 2) { --at: 54% 47%; }
+.w[data-mode="landing"] .sr-paper-card:nth-child(5n + 3) { --at: 41% 45%; }
+.w[data-mode="landing"] .sr-paper-card::before { opacity: 1; -webkit-mask-image: linear-gradient(#000 60%, transparent 97%); mask-image: linear-gradient(#000 60%, transparent 97%); }
+.w[data-mode="landing"] .sr-paper-card::after { background: radial-gradient(24rem 18rem at var(--mx, 34%) var(--my, 10%), transparent 28%, hsl(222 24% 4% / 0.24) 66%, hsl(222 24% 3% / 0.62)); }
+/* An odd one out takes the whole row instead of leaving half of it empty. */
+@media (min-width: 48em) { .w[data-mode="landing"] .sr-paper-grid > .sr-paper-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.w .sr-eyebrow { font-size: 0.8125rem; }
+.w .sr-programme table { font-size: 1.0625rem; line-height: 1.55; }
+.w .sr-programme th { font-size: 0.8125rem; }
+.w .sr-programme tbody tr { background: linear-gradient(90deg, hsl(var(--glow-warm) / 0.1), transparent 62%) 0 0 / 0 100% no-repeat; }
+.w .sr-programme tbody td:first-child { font-family: var(--font-serif); font-size: 1.28rem; line-height: 1.24; letter-spacing: -0.016em; color: var(--ink); }
+@media (hover: hover) { .w .sr-programme tbody tr { transition: background-size 0.5s var(--ease-out); } .w .sr-programme tbody tr:hover { background-size: 100% 100%; } }
+
+/* ---------- Light that moves as the page is read ---------- */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .fw-bench ol { view-timeline: --bench block; }
+  .fw-bench ol::after { animation: beam-down linear both; animation-timeline: --bench; animation-range: cover 22% cover 66%; }
+  @keyframes beam-down { from { transform: scaleY(0); } }
+  .w .fw-words dl > div::before { animation: word-lit linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  @keyframes word-lit { 0%, 26% { opacity: 0; } 42%, 50% { opacity: 1; } 66%, 100% { opacity: 0; } }
+} }

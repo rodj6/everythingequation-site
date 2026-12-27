@@ -10,11 +10,9 @@ Fix d ≥2, readout blur 0 < η< 1, a finite unitary control alphabet 𝒰 (A :=
 
 for λ∈[0, 1] define the partially dephased readout instrument ℐ_{p,η,λ}={Φ^{(}_{u}^{p)}}_{u∈𝒰}∪{Φ_{m}^{(η,λ}_{j}^{)}}^{d}_{j=1} by convexly mixing the Lüders and classical-confusion readout branches of (8.33):
 
-```text
-Φ_{m}^{(η,λ}_{j}^{)}(ρ) := (1−λ) Ψ^{(}_{m}^{η}_{j}^{)}(ρ)+λ Φ_{m}^{(η}_{j}^{),conf}(ρ) = (1−λ) qF_{j}^{1/2}ρF_{j}^{1/2}+λ q(αP_{j}ρP_{j} +β∑P_{l}ρP_{l}),
-l≠j
-(8.50)
-```
+$$
+\Phi_{m_j}^{(\eta,\lambda)}(\rho):=(1-\lambda)\,\Psi_{m_j}^{(\eta)}(\rho)+\lambda\,\Phi_{m_j}^{(\eta),\mathrm{conf}}(\rho)=(1-\lambda)\,qF_j^{1/2}\rho F_j^{1/2}+\lambda\,q\left(\alpha P_j\rho P_j+\beta\sum_{l\ne j}P_l\rho P_l\right),\tag{8.50}
+$$
 
 where α = 1 −(d−1)/(d)η> β= (η)/(d) > 0 and ρ :=√α/β=√(d−(d−1)η)/(η) > 1. Let ∆(X) :=∑^{d}_{l=1}P_{l}XP_{l} denote full computational-basis dephasing, and define the unital, trace-preserving, self-adjoint
 
@@ -36,30 +34,25 @@ Lemma 8.17 (Factorization, Cone Monotonicity, First-Readout Bound, and Mixed-Upd
 
 the (d + 1)-Kraus decomposition
 
-```text
-K_{j,}^{(η,λ}_{0}^{)}:=√q(1 −λ) F_{j}^{1/2}, K_{j,j}^{(η,λ)}:=√qλα P_{j}, K_{j,l}^{(η,λ)}:=√qλβ P_{l} (l ≠ j),
-```
+$$
+K_{j,0}^{(\eta,\lambda)}:=\sqrt{q(1-\lambda)}\,F_j^{1/2},\qquad K_{j,j}^{(\eta,\lambda)}:=\sqrt{q\lambda\alpha}\,P_j,\qquad K_{j,l}^{(\eta,\lambda)}:=\sqrt{q\lambda\beta}\,P_l\quad(l\ne j),
+$$
 
 is self-adjoint (Φ_{m}^{(η,λ}_{j}^{)†} = Φ_{m}^{(η,λ}_{j}^{)}), and shares the exact λ-independent one-step POVM
 
 Φ_{m}^{(η,λ}_{j}^{)†}(I_{d}) = qF_{j} and trace-preservation identity ∑_{u}Φ_{u}^{(p)†}(I_{d})+∑_{j}Φ_{m}^{(η,λ}_{j}^{)†}(I_{d}) = I_{d}. Moreover, 𝒵_{λ} commutes with every diagonal congruence X→→DXD:
 
-```text
-Φ^{(}_{m}^{η,λ}_{j}^{)†}(E) = q 𝒵_{λ}(F_{j}^{1/2}EF_{j}^{1/2}) = q F_{j}^{1/2}𝒵_{λ}(E) F_{j}^{1/2} ∀E∈M_{d}(ℂ). (8.52)
-```
+$$
+\Phi_{m_j}^{(\eta,\lambda)\dagger}(E)=q\,\mathcal Z_\lambda(F_j^{1/2}EF_j^{1/2})=q\,F_j^{1/2}\,\mathcal Z_\lambda(E)\,F_j^{1/2}\qquad\forall E\in M_d(\mathbb C).\tag{8.52}
+$$
 
 For k ≥ 1 consecutive identical readouts m^{k}_{j}, setting D_{j,k} := P_{j} +ρ^{−k}(I_{d}−P_{j}) and Λ_{k}:= 1 −(1 −λ)^{k}∈[0, 1] (obeying Λ_{k}≤kλ),
 
-```text
-Φ^{(}_{m}^{η,λ}_{kj}^{)†}(E) = (qα)^{k}𝒵_{Λk}(D_{j,k}ED_{j,k}), Φ_{m}^{(η,λ}_{kj}^{)†}(I_{d}) = q^{k}F_{j}^{k} = q^{k}(α^{k}P_{j}+ β^{k}(I_{d} −P_{j})),
-(8.53)
-```
+$$
+\Phi_{m_j^k}^{(\eta,\lambda)\dagger}(E)=(q\alpha)^k\mathcal Z_{\Lambda_k}(D_{j,k}ED_{j,k}),\qquad\Phi_{m_j^k}^{(\eta,\lambda)\dagger}(I_d)=q^k F_j^k=q^k(\alpha^kP_j+\beta^k(I_d-P_j)),\tag{8.53}
+$$
 
-so every diagonal effect (in particular E_{um}^{(p,η,λ}_{k}^{)}) is independent of λ, and every finite word
-
-```text
-j
-```
+so every diagonal effect (in particular $E_{um_j^k}^{(p,\eta,\lambda)}$) is independent of λ, and every finite word
 
 effect E_{w}^{(p,η,λ)} is strictly positive definite (E_{w}^{(p,η,λ)}> 0).
 
@@ -82,9 +75,9 @@ p^{reset}_{crit} (ε; 0) = p^{conf}_{crit}(ε; η) ≤ p_{crit}(ε; η, λ) ≤ 
 
 operator R ∈𝒟(ℂ^{d}), every unit vector |ϕ⟩∈ℂ^{d}, and every λ ∈[0, 1],
 
-```text
-⟨ϕ|𝒵_{λ}(R)|ϕ⟩≤ 1 −λ(1 −_{1}max_{≤l≤d}|⟨e_{l}|ϕ⟩|^{2}). (8.56)
-```
+$$
+\langle\phi|\mathcal Z_\lambda(R)|\phi\rangle\le1-\lambda\left(1-\max_{1\le l\le d}|\langle e_l|\phi\rangle|^2\right).\tag{8.56}
+$$
 
 For any legal word containing at least one readout, decomposed uniquely at its first readout in chronological order as w = u m_{j} w^{′} (u ∈𝒰^{n}, n ≥ 0, m_{j} ∈ℳ, w^{′} ∈ (𝒰∪ℳ)^{∗}), the normalized effect is
 
@@ -141,11 +134,7 @@ strict positive definiteness; induction from E_{ε}= I_{d}> 0 gives E_{w}^{(p,η
 l≠j
 ```
 
-For every l ∈{1, . . . , d}, (8.53) gives the rescaled superoperator 𝒮_{l,k}(E) := (qα)^{−k}Φ_{m}^{(η,λ}_{k}^{1)†}(E) =
-
-```text
-l
-```
+For every l ∈{1, . . . , d}, (8.53) gives the rescaled superoperator $\mathcal S_{l,k}(E):=(q\alpha)^{-k}\Phi_{m_l^k}^{(\eta,\lambda_1)\dagger}(E)=$
 
 D_{l,k}𝒵_{1−(1−λ1)}k(E)D_{l,k}: its (l, l) entry is E_{ll}, every other diagonal entry (a, a) (a ≠ l) is ρ^{−2k}E_{aa} →0, and every off-diagonal entry (a, b) (a≠b) has modulus ≤(1 −λ_{1})^{k}ρ^{−k}|E_{ab}|≤ ρ^{−k}|E_{ab}| → 0 as k →∞ (since ρ > 1). Thus 𝒮_{l,k} → P_{l}(·)P_{l} in superoperator norm as k →∞. Replacing each measurement letter m_{j} in any finite word w of ℐ_{p,η,λ2} by 𝒯_{j,k} :=
 
@@ -177,11 +166,9 @@ Hence detection forces (1 −p)^{n}((d−1)/(d)−λr_{u}(ψ)) > (d−1)/(d(1+d�
 
 (d) Write Ê_{Lud} :=D̂_{k}ED_{k} =∑_{i}w_{i}|χ_{i}⟩⟨χ_{i}| (w_{i} ≥0, ∑_{i}w_{i} =1, ‖χ_{i}‖=1) and decompose |χ_{i}⟩=e^{iθi}cos ϑ_{i} |ϕ^{′}⟩+ sin ϑ_{i} |u_{i}⟩ with ϑ_{i} ∈[0, π/2], |u_{i}⟩⊥|ϕ^{′}⟩, ‖u_{i}‖=1, and ∑_{i}w_{i} sin^{2} ϑ_{i} = δ_{Lud}. Writing |e_{1}⟩ = ⟨ϕ^{′}|e_{1}⟩|ϕ^{′}⟩+ |e_{1,⊥}⟩ with ‖e_{1,⊥}‖ = √1 −c^{′2} =: s^{′}, Cauchy–Schwarz gives |⟨e_{1}|u_{i}⟩| = |⟨e_{1,⊥}|u_{i}⟩| ≤ s^{′}. By the triangle inequality and AM–GM (2(s^{′}cos ϑ_{i})(c^{′}sin ϑ_{i}) ≤
 
-```text
-s^{′2}cos^{2}ϑ_{i} + c^{′2}sin^{2}ϑ_{i}),
-|⟨e_{1}|χ_{i}⟩|^{2} ≥ (c^{′}cos ϑ_{i} −sin ϑ_{i}|⟨e_{1}|u_{i}⟩|)^{2} ≥ c^{′2} cos^{2} ϑ_{i} −2c^{′}s^{′} cos ϑ_{i} sin ϑ_{i}
-≥ (c^{′2}−s^{′2}) cos^{2}ϑ_{i} −c^{′2}sin^{2}ϑ_{i} = 1 −2s^{′2}−(2 −3s^{′2}) sin^{2}ϑ_{i} ≥ 1 −2s^{′2}−2 sin^{2}ϑ_{i}.
-```
+$$
+\begin{aligned}&s^{\prime2}\cos^2\vartheta_i+c^{\prime2}\sin^2\vartheta_i),\\|\langle e_1|\chi_i\rangle|^2&\ge(c'\cos\vartheta_i-\sin\vartheta_i|\langle e_1|u_i\rangle|)^2\ge c^{\prime2}\cos^2\vartheta_i-2c's'\cos\vartheta_i\sin\vartheta_i\\&\ge(c^{\prime2}-s^{\prime2})\cos^2\vartheta_i-c^{\prime2}\sin^2\vartheta_i=1-2s^{\prime2}-(2-3s^{\prime2})\sin^2\vartheta_i\ge1-2s^{\prime2}-2\sin^2\vartheta_i.\end{aligned}
+$$
 
 Summing against w_{i} yields ⟨e_{1}|Ê_{Lud}|e_{1}⟩≥1 −2s^{′2}−2δ_{Lud}, whence
 
@@ -190,13 +177,11 @@ Summing against w_{i} yields ⟨e_{1}|Ê_{Lud}|e_{1}⟩≥1 −2s^{′2}−2δ_
 = 1 −3s^{′2}+ 2s^{′4}−2(1 −s^{′2})δ_{Lud} ≥ 1 −3s^{′2}−2δ_{Lud},
 ```
 
-proving the first bound in (8.59). By (8.53) and trace preservation of 𝒵_{Λk}, Φ_{m}^{(}̂^{η,λ}_{k}^{)†}(E)=(1 −
+proving the first bound in (8.59). By (8.53) and trace preservation of 𝒵_{Λk},
 
-```text
-1
-Λ_{k}) Ê_{Lud} + Λ_{k}∆( Ê_{Lud}),so
-δ(Φ_{m}^{(η,λ}_{k1}^{)†}(E), [ϕ^{′}]) = (1−Λ_{k})δ_{Lud}+Λ_{k}(1−⟨ϕ^{′}|∆( Ê_{Lud})|ϕ^{′}⟩) ≤ (1+Λ_{k})δ_{Lud}+3Λ_{k}s^{′2} ≤ 2δ_{Lud}+3kλs^{′2}.
-```
+$$
+\begin{gathered}\widehat{\Phi_{m_1^k}^{(\eta,\lambda)\dagger}}(E)=(1-\Lambda_k)\hat E_{\mathrm{Lud}}+\Lambda_k\Delta(\hat E_{\mathrm{Lud}}),\ \text{so}\\ \delta(\Phi_{m_1^k}^{(\eta,\lambda)\dagger}(E),[\phi'])=(1-\Lambda_k)\delta_{\mathrm{Lud}}+\Lambda_k(1-\langle\phi'|\Delta(\hat E_{\mathrm{Lud}})|\phi'\rangle)\le(1+\Lambda_k)\delta_{\mathrm{Lud}}+3\Lambda_k s^{\prime2}\le2\delta_{\mathrm{Lud}}+3k\lambda s^{\prime2}.\end{gathered}
+$$
 
 Finally, for (8.60), let λ_{min}(σ) = −m ≤−ε. By Lemma 8.7(a), σ ≤−m|ψ_{0}⟩⟨ψ_{0}|+(1+
 
@@ -258,10 +243,9 @@ while the cone inclusion (8.54) unconditionally transfers p_{crit}(ε; η, λ) �
 
 (ii) Matching lower bound under spectral gap γ_{S}> 0: If 𝒰 is symmetric with spectral gap γ_{S}> 0 on L^{2}_{0}(ℂP^{ d−1}) – in particular, for our symmetric Gaussian-rational SU(4) (A = 10, Bourgain–Gamburd [13]) and Sp(2) (A = 8, Benoist–de Saxcé [10]) instruments –  then for every fixed λ ∈(0, 1] and every 0 < η< 1,
 
-```text
-_{d}^{d γ}_{ −}^{S}_{1 }(1 −o(1))(ε)/(log(1/ε)) ≤ p_{crit}(ε; η, λ) ≤ (dlog A)/(d −1)(1 + o(1))(ε)/(log(1/ε)) (ε ↓0),
-(8.65)
-```
+$$
+\frac{d\,\gamma_S}{d-1}(1-o(1))\frac{\varepsilon}{\log(1/\varepsilon)}\le p_{\mathrm{crit}}(\varepsilon;\eta,\lambda)\le\frac{d\log A}{d-1}(1+o(1))\frac{\varepsilon}{\log(1/\varepsilon)}\qquad(\varepsilon\downarrow0),\tag{8.65}
+$$
 
 so p_{crit}(ε; η, λ)≍ (ε)/(log(1/ε)) for every fixed λ>0, whereas λ=0 retains p_{crit}(ε; η, 0)= Θ(ε) (Theorem 8.14). Thus there is no positive fixed dephasing threshold λ_{c}(η) > 0.
 
@@ -343,11 +327,11 @@ p_{crit}(ε; η, λ) ≥ min⎪ ( )_{−1/L0(ζ)} ⎪. (8.68)
 
 <!-- Source PDF page 84 -->
 
-Moreover, for every p ≥0 obeying the first two bounds in (8.68) and strictly below the third, every σ∈𝒮_{−}(ε) is detected by an explicit interleaved legal word w= w^{(0)}m^{k}_{1}^{0}w^{(1)} · · · w^{(t0)}m^{r}_{1} with capped adaptive block lengths 1 ≤ k_{t} ≤ k_{max}(ζ), using at most (M + 1)L_{0}(ζ) control steps and total word length at most (M +1)L_{0}(ζ)+Mk_{max}(ζ)+r, where τ_{1} := min{(1)/(4)δ_{safe},α_{1}(ε)/(1+dε)}, M := max{1, ⌈log(δ_{safe}/τ_{1})/ log(1/γ(ζ))⌉}, and r:= max{1, ⌈log(2(d−
+Moreover, for every p ≥0 obeying the first two bounds in (8.68) and strictly below the third, every σ∈𝒮_{−}(ε) is detected by an explicit interleaved legal word w= w^{(0)}m^{k}_{1}^{0}w^{(1)} · · · w^{(t0)}m^{r}_{1} with capped adaptive block lengths 1 ≤ k_{t} ≤ k_{max}(ζ), using at most (M + 1)L_{0}(ζ) control steps and total word length at most (M +1)L_{0}(ζ)+Mk_{max}(ζ)+r, where τ_{1} := min{(1)/(4)δ_{safe},α_{1}(ε)/(1+dε)}, M := max{1, ⌈log(δ_{safe}/τ_{1})/ log(1/γ(ζ))⌉}, and
 
-```text
-1)/τ_{1})/(2 log ρ)⌉}.
-```
+$$
+r:=\max\{1,\lceil\log(2(d-1)/\tau_1)/(2\log\rho)\rceil\}.
+$$
 
 (b) Exact necessary-and-sufficient scaling for the coherent linear law (arbitrary transitive finite
 
@@ -373,16 +357,15 @@ Conversely, if 𝒰 is symmetric with spectral gap γ_{S}> 0 on L^{2}_{0}(ℂP^{
 
 1/[R(log R)^{2}] (R:=λ/ε) matches (8.70) to the exact dimension prefactor (d)/(d−1) uniformly as ε ↓0 and λ/ε →∞:
 
-```text
-_{d}^{d γ}_{ −}^{S}_{1 }(1 −o(1))(ε)/(log(λ/ε)) ≤ p_{crit}(ε; η, λ) ≤ (dlog A)/(d −1)(1 + o(1))(ε)/(log(λ/ε)), (8.71)
-```
+$$
+\frac{d\,\gamma_S}{d-1}(1-o(1))\frac{\varepsilon}{\log(\lambda/\varepsilon)}\le p_{\mathrm{crit}}(\varepsilon;\eta,\lambda)\le\frac{d\log A}{d-1}(1+o(1))\frac{\varepsilon}{\log(\lambda/\varepsilon)},\tag{8.71}
+$$
 
 achieved by explicit legal words of total length L = O_{d,η,γS}(log(1/ε)). Combining (b) and (c), there exist constants c_{1}, c_{2}, ε_{0}> 0 (depending only on d, η, 𝒰) such that uniformly over all
 
-```text
-(ε, λ) ∈(0, ε_{0}] × [0, 1],
-c_{1}(ε)/(1 + log_{+}(λ/ε)) ≤ p_{crit}(ε; η, λ) ≤ c_{2}(ε)/(1 + log_{+}(λ/ε)). (8.72)
-```
+$$
+\begin{gathered}(\varepsilon,\lambda)\in(0,\varepsilon_0]\times[0,1],\\ c_1\frac{\varepsilon}{1+\log_+(\lambda/\varepsilon)}\le p_{\mathrm{crit}}(\varepsilon;\eta,\lambda)\le c_2\frac{\varepsilon}{1+\log_+(\lambda/\varepsilon)}.\end{gathered}\tag{8.72}
+$$
 
 Proof. (a) Compactness of ℂP^{d−1} and transitivity of G guarantee a finite cover 𝒲_{ζ}⊂𝒰^{∗} with
 
@@ -404,11 +387,7 @@ set the capped block length k_{t}:= min{k_{eq}, k_{max}(ζ)} ∈[1, k_{max}(ζ)]
 
 Define E_{t0}:= Φ^{(}_{m}^{η,λ}r_{1}^{)†}(I_{d}) = q^{r}(α^{r}P_{1} +β^{r}(I_{d} −P_{1})) (independent of λ by (8.53)), and inductively
 
-for t = t_{0} −1, . . . , 0 set Ẽ_{t}:= Φ^{(}_{w}^{p}_{(}^{)}_{t}^{†}_{+1)}(E_{t+1}) and E_{t}:= Φ_{m}^{(η,λ}_{kt}^{)†}(Ẽ_{t}), with E_{w}= Φ^{(}_{w}^{p}_{(0)}^{)†}(E_{0}). Track
-
-```text
-1
-```
+for t = t_{0} −1, . . . , 0 set Ẽ_{t}:= Φ^{(}_{w}^{p}_{(}^{)}_{t}^{†}_{+1)}(E_{t+1}) and $E_t:=\Phi_{m_1^{k_t}}^{(\eta,\lambda)\dagger}(\tilde E_t)$, with E_{w}= Φ^{(}_{w}^{p}_{(0)}^{)†}(E_{0}). Track
 
 δ_{t}:= δ(E_{t}, [ϕ_{t}^{′}]) and δ̃_{t}:= δ( ̃E_{t}, [ϕ_{t}]):
 
@@ -426,11 +405,11 @@ c^{2}_{t} ≥ (1)/(1+ρ), and (8.44) yields κ(c_{t}, k_{t}) = (c^{′}_{t}^{2}s
 
 – If k_{t}= k_{max}(ζ) < k_{eq} (capped), then (log x^{′}_{t})/(2 log ρ)+(1)/(2) ≥k_{max}(ζ)+1, whence x_{t}:= x^{′}_{t}ρ^{−2kmax(ζ)}≥
 
-ρ > 1 and c^{2}_{t} = (xt)/(1+xt) ≥ (ρ)/(1+ρ) > (1)/(2) > (1)/(1+ρ). Hence ‖D_{kt}ϕ_{t}‖^{2} ≥ c^{2}_{t} > (1)/(1+ρ) and κ(c_{t}, k_{t}) =
+ρ > 1 and c^{2}_{t} = (xt)/(1+xt) ≥ (ρ)/(1+ρ) > (1)/(2) > (1)/(1+ρ). Hence ‖D_{kt}ϕ_{t}‖^{2} ≥ c^{2}_{t} > (1)/(1+ρ) and
 
-```text
-(_{ρ}−2kmax(ζ))/(‖D_{kt}ϕt‖^{4}) ≤4ρ^{−2kmax(ζ)}≤ ((1+ρ)^{2})/(ρ)ζ.
-```
+$$
+\kappa(c_t,k_t)=\frac{\rho^{-2k_{\max}(\zeta)}}{\|D_{k_t}\phi_t\|^4}\le4\rho^{-2k_{\max}(\zeta)}\le\frac{(1+\rho)^2}{\rho}\zeta.
+$$
 
 In both cases Lemma 8.13(c) with τ = 1/4 has denominator ≥ (29)/(50) (identical to Theorem 8.14(b)), yielding δ_{t,Lud}:= δ(D_{kt}Ẽ_{t}D_{kt}, [ϕ^{′}_{t}]) ≤ (50)/(29)((1+ρ)^{2})/(ρ)ζδ̃_{t}= (1)/(2)γ(ζ)̃δ_{t}. Moreover, since
 
@@ -464,15 +443,11 @@ enough that z< min{e^{−2},ζ_{0} log(1/ζ_{0})} and ε ≤min{(1)/(d), (1)/(2)
 
 • For t:=log(1/z)≥2, log(1/ζ)=t + log(2t)≤2t, so B(ρ; ζ)≤Kζ log(1/ζ)≤Kz =y ≤
 
-```text
-1−γ(ζ)
-```
+$$
+\frac{1-\gamma(\zeta)}3
+$$
 
 (1)/(T)(ε)/(λ(1+dε)) and ζ< ζ_{0} (as 2 log log(1/ζ_{0}) < log(1/ζ_{0})), verifying (8.67).
-
-```text
-3
-```
 
 • By Lemma 8.7(b) with sin^{2}ϑ_{0} = ζ (sin^{2}(ϑ_{0}/2) > ζ/4), L_{0}(ζ) ≤⌈((d−1) log(4/ζ))/(γ_{S})⌉ = (d−1)/(γ_{S})(1 +
 
@@ -498,10 +473,9 @@ Corollary 8.20 (Explicit Golden-Angle Joint Bounds and Constructive Crossover Ve
 
 (α_{1}, α_{2}, α_{3}) = ((1)/(12),(1)/(2),(1)/(6)) in Theorem 8.19(a) yields B(√5; ζ_{0}) ≈0.027207, γ(ζ_{0}) ≈0.124760, and the explicit zero-hidden-constant guarantee
 
-```text
-p^{gold}_{crit}(ε;(1)/(2), λ) ≥ 1 −(1 + ε)^{−1/1218} ∼ (ε)/(1,218) ∀ε ∈(0, 0.0051], ∀λ ≤5.36(ε)/(1 + 4ε).
-(8.73)
-```
+$$
+p^{\mathrm{gold}}_{\mathrm{crit}}(\varepsilon;\tfrac12,\lambda)\ge1-(1+\varepsilon)^{-1/1218}\sim\frac{\varepsilon}{1{,}218}\qquad\forall\,\varepsilon\in(0,0.0051],\ \ \forall\,\lambda\le5.36\,\frac{\varepsilon}{1+4\varepsilon}.\tag{8.73}
+$$
 
 In the intermediate regime R := λ/ε →∞, combining L^{gold}_{0} (ζ) = 6⌊(3πφ^{3})/(√5ζ)⌋ with fixed
 

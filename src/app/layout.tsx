@@ -1,11 +1,19 @@
 import KeepExploring from "@/components/threads";
 import {continuityNote} from '@/lib/continuity-note';
 import "./globals.css";
+import "./world.css";
+import "./sections.css";
+import "./doors.css";
+import "./programmes.css";
+import "./library.css";
+import "./foundations.css";
+import "./lamp.css";
 import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { Lamp, Main, Sky, Stage } from "@/components/shell";
 import { site } from "@/config/site";
 import { consciousnessPublication } from "@/config/consciousness";
 
@@ -45,6 +53,7 @@ const websiteJsonLd = {
   description: site.description,
   hasPart: [
     { "@type": "CreativeWorkSeries", name: "The Arithmetic Behind the Shadows", url: `${site.url}/arithmetic` },
+    { "@type": "CreativeWorkSeries", name: "The Rodgers Programme in Reflective Mathematics", url: `${site.url}/reflective` },
     { "@type": "ScholarlyArticle", name: continuityNote.title, url: `${site.url}${continuityNote.url}`, sameAs: continuityNote.doiUrl },
     { "@type": "ScholarlyArticle", name: "From Physical Comparison to Relational Appearance: A Defeasible Current-Act Account", url: `${site.url}/consciousness/relational-awareness`, sameAs: "https://doi.org/10.5281/zenodo.23408737" },
     { "@type": "ScholarlyArticle", name: "Reflective Alignment and AI Consciousness", url: `${site.url}/consciousness/ai-alignment`, sameAs: "https://doi.org/10.5281/zenodo.23294465" },
@@ -65,8 +74,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth">
       <head>
+        {/* The browser checks both pages before a cold stylesheet may have arrived. */}
+        <style media="(prefers-reduced-motion: no-preference)">{'@view-transition { navigation: auto; }'}</style>
         {/* The two faces every page needs first; the rest load on demand. */}
         <link rel="preload" href="/fonts/v1/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/v1/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -84,13 +95,13 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        {/* Depth behind every page: two soft lights and a few fixed stars. Decoration only. */}
-        <div className="site-atmosphere" aria-hidden="true" />
+        {/* What surrounds the page and stays while pages change (src/components/shell.tsx). Decoration only. */}
+        <Sky />
+        <Stage />
+        <Lamp />
 
         <Header />
-        <main id="main" className="mx-auto w-full max-w-content flex-1 px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-          {children}
-        </main>
+        <Main>{children}</Main>
         <KeepExploring />
         <Footer />
         {process.env.NODE_ENV === "production" && <Analytics />}

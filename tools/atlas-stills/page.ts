@@ -6,6 +6,7 @@
 import { AtlasEngine } from "@/atlas/engine/engine";
 import type { QualityTier, StageId } from "@/atlas/engine/config";
 import { readoutGroups } from "@/atlas/model";
+import { REST_SCENE } from "@/atlas/optics/photos";
 
 declare global {
   interface Window {
@@ -33,21 +34,20 @@ const params = new URLSearchParams(location.search);
     },
     // Stills are taken with motion at rest, so every bake of the same view is identical.
     reducedMotion: true,
+    photographs: false,
   });
-  engine.init();
+  await engine.init();
   engine.setSize(window.innerWidth, window.innerHeight, window.devicePixelRatio);
   engine.setReadoutGroups(readoutGroups);
-  engine.setAperture(Number(params.get("aperture") ?? 0.38), true);
-  engine.setSecondProbe(params.get("probe") === "1", true);
   const stage = (params.get("stage") as StageId) ?? "overview";
-  engine.setStage(stage, true);
-  engine.setFocusPart(stage === "overview" ? null : stage);
-  // Stand a little further back than the live view: the page crops the picture to fit frames of other shapes.
-  if (params.get("plate") === "1") engine.setPlateView(true, true);
-  engine.zoomBy(Number(params.get("zoom") ?? 1));
+  const plate = params.get("plate") === "1";
   // The homepage picture places the instrument to one side, leaving room for the headline.
   const [insetRight, insetBottom] = (params.get("inset") ?? "0,0").split(",").map(Number);
-  engine.setInset(insetRight || 0, insetBottom || 0);
+  engine.setCover({ right: insetRight || 0, bottom: insetBottom || 0 });
+  engine.setScene({ ...REST_SCENE, view: plate ? "plate" : stage, blank: plate, aperture: Number(params.get("aperture") ?? 0.38), probe: params.get("probe") === "1" }, true);
+  engine.setFocusPart(stage === "overview" ? null : stage);
+  // Stand a little further back than the live view: the page crops the picture to fit frames of other shapes.
+  engine.zoomBy(Number(params.get("zoom") ?? 1));
   for (let frame = 0; frame < 4; frame++) engine.renderFrame(frame * 0.05);
   // Where the plate lies in this picture, as fractions of its width and height.
   const frame = engine.getPlateFrame();

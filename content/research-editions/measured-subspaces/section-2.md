@@ -334,9 +334,9 @@ r(S,T)=_{n}sup_{∈ℕ}r(S∨T∨τ_{n}o^{I},T∨τ_{n}o^{I}).
 
 Every sequence B_{n}∈ℒ_{I} with B_{n}=B_{n+1}∨τ_{n}o^{I} has a representative S∈𝒞_{I} with B_{n}=S∨τ_{n}o^{I} for all n∈ℕ. For each B∈ℒ_{I} require
 
-```text
-_{a→}lim_{+∞}^{(}r(B,τ_{−a}o^{I})+r(τ_{a}o^{I},B)^{)}=0.
-```
+$$
+\lim_{a\to+\infty}\left(r(B,\tau_{-a}o^I)+r(\tau_a o^I,B)\right)=0.
+$$
 
 Call S pure if S∈𝒞_{I}, S≤o^{I} and S∧τ_{u}o^{I}=τ_{u}S for every u≥0. Its local rank is rk S=r(S,τ_{1}o^{I}), finite since it is at most |I|.
 
@@ -678,11 +678,9 @@ P∈T
 
 a≥0, put
 
-```text
-^{⎧}⎪_{⎨}⊤_{()} t≤−a,
-y(t)=_{⎪}F_{x} θ+δ⌈(t−θ)/δ⌉ −a<t≤a,
-^{⎩}⊥ t>a.
-```
+$$
+y(t)=\begin{cases}\top&t\le-a,\\F_x(\theta+\delta\lceil(t-\theta)/\delta\rceil)&-a<t\le a,\\\bot&t>a.\end{cases}
+$$
 
 Then y is finite generated and D(y) ≤C(‖F_{x}‖+δ).
 

@@ -52,6 +52,8 @@ def scrape(doc, slug):
 def manuscript(key, cache=False):
     name, n = BOOKS[key]
     original = ROOT.parent/'New Papers'/(name+'_Jeremy_Rodgers.pdf')
+    if not original.is_file():
+        original = original.parent/'Done - already on site'/original.name
     raw = original.read_bytes()
     digest = sha256(raw).hexdigest()
     assert raw == (ASSETS/(key+'.pdf')).read_bytes(), key

@@ -26,13 +26,9 @@ scheduling), backed by an exact rational 8-word two-qubit pooled certificate on 
 
 Formal Pooled-Record Model and Thresholds. Let ℐ ={Φ_{b}}_{b∈ℬ} be a trace-preserving finite-alphabet quantum instrument on M_{d}(ℂ) (d≥2, ∑_{b∈ℬ}Φ_{b}^{†}(I_{d})=I_{d}). A subset ℒ⊂ℬ^{∗} is prefix-free if no w ∈ℒ is a proper prefix of another w^{′} ∈ℒ (equivalently, distinct records in ℒ represent mutually exclusive stopping events). More generally, a candidate-independent sequential protocol (allowing history-dependent choices of instruments and external randomization independent of the candidate σ, with all branching and coin probabilities charged into the CP outcome maps) induces a countable family of positive semidefinite leaf effects {E_{ω}}_{ω∈Ω}⊂Herm_{+}(ℂ^{d}) forming a sub-POVM: ∑_{ω∈Ω}E_{ω}≤I_{d} (with equality when stopping occurs with probability 1). For any nonempty accepting subset S⊆ℒ with E_{S}:=∑_{w∈S}E_{w}≠ 0, write Ê_{S} :=E_{S}/ tr E_{S} ∈𝒟(ℂ^{d}). For ℐ_{p,η,λ} and any fixed prefix-free protocol ℒ⊂(𝒰∪ℳ)^{∗}, define the worst-case pooled detecting weight
 
-```text
-W_{pool}(ε, p; η, λ, ℒ) :=_{σ∈𝒮}inf_{−(ε)S}sup_{⊆ℒ} tr(E_{S}^{(p,η,λ)}),
-tr(σE_{S}^{(p,η,λ)})<0
-W_{pool}^{best}(ε, p; η, λ) := sup W_{pool}(ε, p; η, λ, ℒ), (8.92)
-```
-
-ℒ⊂(𝒰∪ℳ)^{∗} prefix-free
+$$
+\begin{aligned}W_{\mathrm{pool}}(\varepsilon,p;\eta,\lambda,\mathcal L)&:=\inf_{\sigma\in\mathcal S_-(\varepsilon)}\ \sup_{\substack{S\subseteq\mathcal L\\\operatorname{tr}(\sigma E_S^{(p,\eta,\lambda)})<0}}\operatorname{tr}(E_S^{(p,\eta,\lambda)}),\\W_{\mathrm{pool}}^{\mathrm{best}}(\varepsilon,p;\eta,\lambda)&:=\sup_{\mathcal L\subset(\mathcal U\cup\mathcal M)^*\text{ prefix-free}}W_{\mathrm{pool}}(\varepsilon,p;\eta,\lambda,\mathcal L),\end{aligned}\tag{8.92}
+$$
 
 with sup ∅ := 0, and for any common aggregate event-weight budget W_{min} > 0, define the pooled noise-tolerance thresholds
 
@@ -129,19 +125,17 @@ sharp to constant 1:
 
 (ii) ψ-dependent active control/operation scheduling: By contrast, if the quantum operations themselves (which unitary control or measurement basis is applied at each step) may depend on [ψ] with probability 1, then rotating |ψ⟩→→|e_{1}⟩ and measuring {P_{j}} yields E = |ψ⟩⟨ψ| with tr E = 1 = Θ(1) and tr(σ_{ψ}(ε)E) = −ε, breaking O(ε^{d−1}) completely; across all single effects 0≤E ≤I_{d} detecting σ_{ψ}(ε), the exact supremum is tr E < (1+dε)/(1+ε) (approached from below by E =P + t(I_{d}−P) with P :=|ψ⟩⟨ψ| and
 
-```text
-t ↑ (ε)/(1+ε)).
-```
+$$
+t\uparrow\tfrac{\varepsilon}{1+\varepsilon}).
+$$
 
 Proof. (a) By trace preservation, ∑_{b∈ℬ}Φ_{b}^{†}(I_{d}) = I_{d}, so induction on m ≥0 yields ∑_{v∈ℬ}m Φ^{†}_{v}(I_{d}) = I_{d}. For any finite L ≥0 and each w∈ℒ_{≤L}, define the length-L descendant set D_{L}(w) := {wv: v∈ℬ^{L−|w|}}⊆ℬ^{L}. Applying Φ^{†}_{w} to ∑_{v∈ℬ}L−|w| Φ_{v}^{†}(I_{d})=I_{d} gives ∑_{z∈DL(w)}E_{z} =E_{w}. Because
 
 ℒ is prefix-free, the sets {D_{L}(w) : w∈ℒ_{≤L}} are pairwise disjoint subsets of ℬ^{L}, and since every
 
-```text
-E_{z}≥0, ∑ ∑ ∑ ∑
-0 ≤ E_{w} = E_{z} ≤ E_{z} = I_{d},
-w∈ℒ_{≤L} w∈ℒ_{≤L}z∈D_{L}(w) z∈ℬ^{L}
-```
+$$
+\begin{gathered}E_z\ge0,\\ 0\le\sum_{w\in\mathcal L_{\le L}}E_w=\sum_{w\in\mathcal L_{\le L}}\sum_{z\in D_L(w)} E_z\le\sum_{z\in\mathcal B^L}E_z=I_d,\end{gathered}
+$$
 
 with equality iff ∪_{w∈ℒ≤L}D_{L}(w) = ℬ^{L}. For countable ℒ = {w_{1}, w_{2}, . . . }, every finite partial
 
@@ -149,10 +143,9 @@ sum S_{N} := ∑^{N}_{n=1}E_{wn} has L_{N} := max_{1≤n≤N} |w_{n}| < ∞, hen
 
 (b) Write t_{w} :=tr E_{w} >0 (dropping zero-trace leaves) and f_{w}(ψ):=1 −⟨ψ|Ê_{w}|ψ⟩∈[0, 1]. As in the proof of Theorem 7.9(a),
 
-```text
-tr(σ_{ψ}(ε)E_{S}) = (1 + dε)/(d −1)∑t_{w}(f_{w}(ψ) −δ_{ε}). (8.99)
-w∈S
-```
+$$
+\operatorname{tr}(\sigma_\psi(\varepsilon)E_S)=\frac{1+d\varepsilon}{d-1}\sum_{w\in S}t_w(f_w(\psi)-\delta_\varepsilon).\tag{8.99}
+$$
 
 Hence tr(σ_{ψ}(ε)E_{S}) < 0 is equivalent to ∑_{w∈S}t_{w}(δ_{ε} −f_{w}(ψ)) > 0 (average leaf infidelity strictly below δ_{ε}).
 
@@ -162,12 +155,9 @@ Markov + Theorem 7.9 benchmark: For any α > 1, splitting S at f_{w}(ψ) < αδ_
 
 Direct positive-part convexity proof: For any α>1, set λ:= (1)/((α−1)δε) >0. Whenever S⊆ℒ detects σ_{ψ}(ε), ∑_{w∈S}t_{w}(δ_{ε} −f_{w}(ψ)) > 0, so strictly
 
-```text
-tr(E_{S}) = ∑t_{w} < ∑t_{w}[1 + λ(δ_{ε} −f_{w}(ψ))]
-w∑∈S w∈S ∑
-≤ t_{w}[1 + λ(δ_{ε} −f_{w}(ψ))]_{+} = (1)/((α −1)δ_{ε}) t_{w}[αδ_{ε} −f_{w}(ψ)]_{+}.
-w∈ℒ w∈ℒ
-```
+$$
+\begin{aligned}\operatorname{tr}(E_S)&=\sum_{w\in S}t_w<\sum_{w\in S}t_w\big[1+\lambda(\delta_\varepsilon-f_w(\psi))\big]\\ &\le\sum_{w\in\mathcal L}t_w\big[1+\lambda(\delta_\varepsilon-f_w(\psi))\big]_+=\frac1{(\alpha-1)\delta_\varepsilon}\sum_{w\in\mathcal L}t_w\big[\alpha\delta_\varepsilon-f_w(\psi)\big]_+.\end{aligned}
+$$
 
 Taking α = α_{∗} := (d)/(d−1) gives τ_{∗} := α_{∗}δ_{ε} = (dε)/(1+dε) ∈ (0, 1) for every ε > 0 and every d ≥ 2,
 
@@ -184,20 +174,15 @@ j=1^{0}
 
 Applying Tonelli’s theorem to the nonnegative series G_{∗}(ψ) and substituting (8.100) at τ = τ_{∗}= (dε)/(1+dε) yields
 
-```text
-[ ] ∑ ) ( )d ( )d−1
-𝔼_{[ψ]} G_{∗}(ψ) ≤ (d −1)/(δ_{ε}) t_{w} (τ_{∗}^{d})/(d) = (tr(E_{ℒ}))/(d) (d −1)/(δ_{ε}) (d)/(d −1)δ_{ε} = tr(E_{ℒ}) (dε)/(1 + dε) ,
-w∈ℒ
-```
+$$
+\mathbb E_{[\psi]}[G_*(\psi)]\le\frac{d-1}{\delta_\varepsilon}\left(\sum_{w\in\mathcal L}t_w\right)\frac{\tau_*^d}{d}=\frac{\operatorname{tr}(E_{\mathcal L})}{d}\frac{d-1}{\delta_\varepsilon}\left(\frac d{d-1}\delta_\varepsilon\right)^d=\operatorname{tr}(E_{\mathcal L})\left(\frac{d\varepsilon}{1+d\varepsilon}\right)^{d-1},
+$$
 
 proving (8.94). Because G_{∗}≥0, there exists [ψ_{∗}]∈ℂP^{d−1} with G_{∗}(ψ_{∗})≤𝔼[G_{∗}]≤d((dε)/(1+dε))^{d−1} (and Markov’s inequality gives µ_{Haar}({G_{∗} ≤ K 𝔼[G_{∗}]}) ≥ 1 −(1)/(K)), proving (8.95) via (i). Requiring tr(σ_{ψ}(ε) Ê_{S})≤−η_{0}ε replaces δ_{ε} by δ_{ε}(η_{0}):= ((d−1)(1−η_{0})ε)/(1+dε) (allowing non-strict ≤), proving (8.96). Finally, by (8.99) and (8.100) at τ = δ_{ε},
 
-```text
-𝔼_{[ψ]}[sup(−tr(σ_{ψ}(ε)E_{S}))] ≤ (1 + dε)/(d −1)∑t_{w} 𝔼_{[ψ]}[[δ_{ε} −f_{w}(ψ)]_{+}]
-^{S⊆ℒ} w∈ℒ
-_{ δ}d
-≤ (1 + dε)/(d −1) tr(E_{ℒ})(ε)/(d) = (tr(E_{ℒ}))/(d)ε δ_{ε}^{d−1},
-```
+$$
+\begin{aligned}\mathbb E_{[\psi]}\left[\sup_{S\subseteq\mathcal L}\big(-\operatorname{tr}(\sigma_\psi(\varepsilon)E_S)\big)\right]&\le\frac{1+d\varepsilon}{d-1}\sum_{w\in\mathcal L}t_w\,\mathbb E_{[\psi]}[[\delta_\varepsilon-f_w(\psi)]_+]\\&\le\frac{1+d\varepsilon}{d-1}\operatorname{tr}(E_{\mathcal L})\frac{\delta_\varepsilon^d}d=\frac{\operatorname{tr}(E_{\mathcal L})}d\,\varepsilon\,\delta_\varepsilon^{d-1},\end{aligned}
+$$
 
 proving (8.97).
 
@@ -248,17 +233,17 @@ Proof. Because d_{FS} is a unitarily invariant norm metric on rank-one projector
 
 (a) Set B_{1} := B_{FS}(ϕ_{0}, β^{2}r) (radius β√r in d_{FS}) and B_{2} := B_{FS}(ψ, (1−β)^{2}r) (radius (1−β)√r). For every u ∈𝒰^{n} and every [ϕ] ∈ B_{1}, if [V_{u}ϕ] ∈ B_{2}, then d_{FS}([V_{u}ϕ_{0}], [ψ]) ≤ d_{FS}([V_{u}ϕ_{0}], [V_{u}ϕ]) +d_{FS}([V_{u}ϕ], [ψ]) < β√r+ (1−β)√r = √r, so [V_{u}ϕ_{0}] ∈ B_{FS}(ψ, r). Consequently, ∫_{ℂPd−1} 1_{B1}([ϕ])1_{B2}([V_{u}ϕ]) dµ_{Haar}([ϕ])≤µ_{Haar}(B_{1}) 1_{BFS(ψ,r)}([V_{u}ϕ_{0}]). Averaging over u ∈𝒰^{n}, dividing by µ_{Haar}(B_{1}) = β^{2(d−1)}r^{d−1}, and applying Cauchy–Schwarz on L^{2}_{0}(ℂP^{ d−1}) with ‖T^{n}|_{L}2_{0}‖_{op}≤e^{−γSn} and ‖1_{B}−µ(B)‖_{2}≤√µ(B) gives
 
-```text
-(T^{n}1_{BFS(ψ,r)})([ϕ_{0}]) ≥ (⟨1_{B1}, T^{ n}1_{B2}⟩)/(µ_{Haar}(B_{1})) ≥ µ_{Haar}(B_{2}) −e^{−γSn}√(µ_{Haar}(B_{2}))/(µ_{Haar}(B_{1})),
-```
+$$
+(T^n\mathbf1_{B_{\mathrm{FS}}(\psi,r)})([\phi_0])\ge\frac{\langle\mathbf1_{B_1},T^n\mathbf1_{B_2}\rangle}{\mu_{\mathrm{Haar}}(B_1)}\ge\mu_{\mathrm{Haar}}(B_2)-e^{-\gamma_S n}\sqrt{\frac{\mu_{\mathrm{Haar}}(B_2)}{\mu_{\mathrm{Haar}}(B_1)}},
+$$
 
 which is (8.101). The symmetric upper sandwich with B_{2}^{+}:= B_{FS}(ψ, (1 + β)^{2}r) yields uniform convergence to r^{d−1} as n →∞.
 
 (b) Set B_{sm}:= B_{FS}(ψ,(1)/(64)ζ) (d_{FS}-radius (1)/(8)√ζ) and A_{in}:= {[ϕ] : (5)/(8)√ζ≤d_{FS}([ϕ], [χ]) ≤ (7)/(8)√ζ}. For every [ϕ] ∈ B_{sm} and u ∈𝒰^{n}, if [V_{u}ϕ] ∈ A_{in} then the triangle inequality forces (1)/(2)√ζ ≤ d_{FS}([V_{u}ψ], [χ]) ≤ √ζ, i.e. [V_{u}ψ] ∈ A_{tgt}(χ; ζ). Applying the exact same inner-product bound with µ_{Haar}(A_{in}) = c_{ann}(d)ζ^{d−1} and µ_{Haar}(B_{sm}) = 64^{−(d−1)}ζ^{d−1} yields
 
-```text
-(T^{n}1_{Atgt(χ;ζ)})([ψ]) ≥ c_{ann}(d)ζ^{d−1}−e^{−γSn}√c_{ann}(d) 8^{d−1},
-```
+$$
+(T^n\mathbf1_{A_{\mathrm{tgt}}(\chi;\zeta)})([\psi])\ge c_{\mathrm{ann}}(d)\zeta^{d-1}-e^{-\gamma_S n}\sqrt{c_{\mathrm{ann}}(d)}\,8^{d-1},
+$$
 
 which is ≥ (1)/(2)c_{ann}(d)ζ^{d−1} whenever (8.102) holds.
 
@@ -291,11 +276,9 @@ at η∈(0, 1): Assume 𝒰 has spectral gap γ_{S}> 0 on L^{2}_{0}(ℂP^{ d−1
 
 and accepting S(σ) := {um_{j} ∈ℒ_{ﬁrst} : tr(σÊ_{umj}) ≤−η_{0}ε} achieves simultaneously tr(σÊ_{S(σ)}) ≤−η_{0}ε and
 
-```text
-( ) ( )d−1 (_{(0,0)} )
-tr E_{S(σ)} ≥ (d)/(2) (r_{gen}(ε, η_{0}))/(4) (1 −q)^{Lball(rgen(ε,η0))} = Ω_{d,η0,q,γS} ε^{spool,ach} ,
-(8.106)
-```
+$$
+\operatorname{tr}(E_{S(\sigma)})\ge\frac d2\left(\frac{r_{\mathrm{gen}}(\varepsilon,\eta_0)}4\right)^{d-1}(1-q)^{L_{\mathrm{ball}}(r_{\mathrm{gen}}(\varepsilon,\eta_0))}=\Omega_{d,\eta_0,q,\gamma_S}\left(\varepsilon^{s^{(0,0)}_{\mathrm{pool,ach}}}\right),\tag{8.106}
+$$
 
 where s^{(0}_{pool}^{,0)}_{,ach}:= (d −1)(1 +(log(1/(1−q)))/(γ_{S})).
 
@@ -307,11 +290,7 @@ where s^{(0}_{pool}^{,0)}_{,ach}:= (d −1)(1 +(log(1/(1−q)))/(γ_{S})).
 
 and off-target eigenvalues ⟨e_{l}|E_{𝒜j,m}|e_{l}⟩≤ ρ^{−2m}z^{m} (l ≠ j). Setting s^{SPRT}_{pool,ach} :=
 
-```text
-SPRT
-```
-
-s_{pool}^{(0,0)}_{,ach}+(log(1/z))/(2 log ρ) and choosing m =⌈(log(2(d−1)/(rgenη_{0})))/(2 log ρ)⌉ yields tr(E_{S(σ)}) = Ω(ε^{spool,ach})
+s_{pool}^{(0,0)}_{,ach}+(log(1/z))/(2 log ρ) and choosing m =⌈(log(2(d−1)/(rgenη_{0})))/(2 log ρ)⌉ yields $\operatorname{tr}(E_{S(\sigma)})=\Omega\left(\varepsilon^{s^{\mathrm{SPRT}}_{\mathrm{pool,ach}}}\right)$
 
 with tr(σÊ_{S(σ)}) ≤−(η_{0})/(2)ε, strictly improving the single-word sharpening exponent (log(1/(qα)))/(2 log ρ).
 
@@ -334,14 +313,11 @@ _{w∈ℬ}T^{2}_{w∈ℬ}T
 
 (ii) Exact Ω(ε) passive achievement on the unmodified depth-T tree ℬ^{T} (d = 2): Set c:=1 −η ∈(0, 1), and on S^{2∼}=ℂP^{1} define the closed-form Sobolev H_{0}^{2}(S^{2}) upper bounds
 
-```text
-M_{2}^{∗}(η) := 1 +√ √2 c + c√(1 + c^{2})/(1 −c^{2}) ,
-M_{2}(η) := ((1 −c^{2})^{2}(1 + 3c^{2}))/(2)[(1)/((1 −c)^{5})+(1)/((1 + c)^{5})]+ 2√2 g_{max}(c)
-+(3c(1 −c^{2})^{3/2})/(2)max{(4c)/((1 −c)^{4}) , (2)/((1 −c)^{3}) ,4c + 2}, (8.109)
-√_{22}
-```
+$$
+\begin{aligned}M_2^*(\eta)&:=1+\sqrt2\,c+c\sqrt{\frac{1+c^2}{1-c^2}},\\ M_2(\eta)&:=\sqrt{\frac{(1-c^2)^2(1+3c^2)}{2}\left[\frac1{(1-c)^5}+\frac1{(1+c)^5}\right]}+2\sqrt2\,g_{\max}(c)\\&\quad+\frac{3c(1-c^2)^{3/2}}2\max\left\{\frac{4c}{(1-c)^4},\frac2{(1-c)^3},4c+2\right\},\end{aligned}\tag{8.109}
+$$
 
-where g_{max}(c) := max_{z∈[−1,1]}^{3c(1}_{2(1}^{−c2}_{−}^{)2}_{cz)}^{1}_{4}^{−z} (attained at z_{∗} =^{−1+}√_{6}^{1+48}_{c}^{c}), and let
+where $g_{\max}(c):=\max_{z\in[-1,1]}\frac{3c(1-c^2)^2\sqrt{1-z^2}}{2(1-cz)^4}$ (attained at $z_*=\frac{-1+\sqrt{1+48c^2}}{6c}$), and let
 
 ‖∆W‖_{L}2_{(S}2_{)} be the L^{2}-norm of ∆(W_{0} +W_{1}) with W_{0}(z) = ((1−c^{2})^{2})/(2(1−cz)^{3}) , W_{1}(z) = W_{0}(−z). Whenever
 
@@ -366,25 +342,17 @@ min_{l}(1−|⟨e_{l}|V_{u}ψ⟩|^{2}). Let N_{ctrl}(n_{0}−1) denote the numbe
 
 d N_{ctrl}(n_{0} −1) ̃r^{d−1}≤ (1)/(2) (giving n_{0}= (d−1)/(log Λ_{ctrl})log((λ_{eﬀ})/(ε)) −O(1)). Let
 
-```text
-∪ ∪d ( )
-Ω_{n0} := ℂP^{d−1}\ B_{FS} V_{u}̃^{∗}e_{l},r̃ ,
-```
-
-ũ_{|u}̃canon. l=1
-
-```text
-|<n_{0}
-```
+$$
+\Omega_{n_0}:=\mathbb CP^{d-1}\setminus\bigcup_{\substack{\tilde u\ \mathrm{canon.}\\|\tilde u|<n_0}}\bigcup_{l=1}^d B_{\mathrm{FS}}(V_{\tilde u}^*e_l,\tilde r),
+$$
 
 so µ_{Haar}(Ω_{n0}) ≥ 1− (1)/(2) = (1)/(2). For every [ψ] ∈ Ω_{n0}, every pure-control leaf and every leaf w = um_{j}w^{′} with |u| < n_{0} obeys f_{w}(ψ) ≥ λ_{eﬀ}r̃= τ_{∗}, whence [τ_{∗}−f_{w}(ψ)]_{+} = 0. Therefore, on Ω_{n0} the positive-part upper bound G_{∗}(ψ) of Theorem 8.27(b) reduces exclusively to the subset ℒ_{≥n0} := {w ∈ℒ : w has a prefix in 𝒰^{n0}}. Because ℒ_{≥n0} is prefix-free and every w ∈ ℒ_{≥n0} extends some u ∈𝒰^{n0}, the same descendant argument as in Theorem 8.27(a) yields ∑_{w∈ℒ≥n0}E_{w} ≤∑_{u∈𝒰}n_{0}E_{u} =(1 −q)^{n0}I_{d}, so tr(E_{ℒ≥n0})≤d(1 −q)^{n0}. Integrating G_{∗}(ψ) over
 
 Ω_{n0} (bounded above by the integral over all of ℂP^{d−1} via (8.94)) and dividing by µ_{Haar}(Ω_{n0}) ≥ (1)/(2) furnishes [ψ_{∗}] ∈Ω_{n0} with
 
-```text
-[ ] ( )d−1
-G_{∗}(ψ_{∗}) ≤ 2 𝔼_{[ψ]} G_{∗}(ψ; ℒ_{≥n0}) ≤ 2d (dε)/(1 + dε) (1 −q)^{n0},
-```
+$$
+G_*(\psi_*)\le2\,\mathbb E_{[\psi]}[G_*(\psi;\mathcal L_{\ge n_0})]\le2d\left(\frac{d\varepsilon}{1+d\varepsilon}\right)^{d-1}(1-q)^{n_0},
+$$
 
 which simplifies to (8.104)–(8.105).
 
@@ -402,11 +370,7 @@ n=L_{ball}(rgen) j=1
 
 proving (8.106). For (ii), every readout-only word w^{′} ∈𝒜_{j,m} has diagonal effect E_{w}′ =
 
-```text
-′
-```
-
-q^{|w′|} ∏_{t}^{|w}_{=1}^{|}F_{jt} independent of λ ∈ [0, 1] (Lemma 8.17(b)). On |e_{j}⟩, each outcome m_{j} multiplies the eigenvalue by qα and increments K_{j}−K_{other} by +1, while any outcome m_{l} (l ≠ j, summed over all d −1 values) multiplies by q(d −1)β=q(1 −α) and decrements by −1, and any control letter aborts. Letting z∈(0, 1) be the exact total |e_{j}⟩-weight of all paths advancing K_{j} −K_{other} from 0 to +1 without aborting, first-step decomposition gives z= qα + q(1 −α)z^{2}, whose unique root in (0, 1) is (8.107) (strictly exceeding qα since q^{2}α(1−α) > 0). By the strong Markov property (decomposition at first hitting times of +1, . . . , +m), ⟨e_{j}|E_{𝒜j,m}|e_{j}⟩= z^{m}. For every l ≠ j and every w^{′} ∈𝒜_{j,m}, K_{j}−K_{l} ≥ K_{j}−K_{other} = m, so ⟨e_{l}|E_{w}′|e_{l}⟩/⟨e_{j}|E_{w}′|e_{j}⟩ = (β/α)^{Kj−Kl}≤ρ^{−2m}; summing over w^{′}∈𝒜_{j,m} yields ⟨e_{l}|E_{𝒜j,m}|e_{l}⟩≤ρ^{−2m}z^{m}, whence every leaf in 𝒜_{j,m} has infidelity ≤(d −1)ρ^{−2m} with P_{j}. Pairing with ℒ_{ﬁrst} proves (ii).
+$q^{|w'|}\prod_{t=1}^{|w'|}F_{j_t}$ independent of λ ∈ [0, 1] (Lemma 8.17(b)). On |e_{j}⟩, each outcome m_{j} multiplies the eigenvalue by qα and increments K_{j}−K_{other} by +1, while any outcome m_{l} (l ≠ j, summed over all d −1 values) multiplies by q(d −1)β=q(1 −α) and decrements by −1, and any control letter aborts. Letting z∈(0, 1) be the exact total |e_{j}⟩-weight of all paths advancing K_{j} −K_{other} from 0 to +1 without aborting, first-step decomposition gives z= qα + q(1 −α)z^{2}, whose unique root in (0, 1) is (8.107) (strictly exceeding qα since q^{2}α(1−α) > 0). By the strong Markov property (decomposition at first hitting times of +1, . . . , +m), ⟨e_{j}|E_{𝒜j,m}|e_{j}⟩= z^{m}. For every l ≠ j and every w^{′} ∈𝒜_{j,m}, K_{j}−K_{l} ≥ K_{j}−K_{other} = m, so ⟨e_{l}|E_{w}′|e_{l}⟩/⟨e_{j}|E_{w}′|e_{j}⟩ = (β/α)^{Kj−Kl}≤ρ^{−2m}; summing over w^{′}∈𝒜_{j,m} yields ⟨e_{l}|E_{𝒜j,m}|e_{l}⟩≤ρ^{−2m}z^{m}, whence every leaf in 𝒜_{j,m} has infidelity ≤(d −1)ρ^{−2m} with P_{j}. Pairing with ℒ_{ﬁrst} proves (ii).
 
 (c) Proof of (i) (universal exterior-square purification): For any E∈Herm_{+}(ℂ^{d}), its second exterior power Λ^{2}E∈Herm_{+}(Λ^{2}ℂ^{d}) has eigenvalues√ {λ_{i}λ_{j}}_{1≤i<j≤d} and satisfies Λ^{2}(AEA^{∗})=
 
@@ -452,11 +416,11 @@ p_{j}(ϕ_{j}(z))J_{j}(z) = ((1−c^{2})^{2})/(2(1∓cz)^{3}) . Because each ϕ_{
 
 of S^{2}, the 2D Laplacian transforms conformally with zero first-order distortion (∆(f∘ϕ_{j}) = J_{j} (∆f∘ϕ_{j})) and the Dirichlet energy is conformally invariant (‖∇(f∘ϕ_{j})‖_{L}2= ‖∇f‖_{L}2).
 
-We bound ‖∆(ℳ_{Lud}f)‖_{L}2 for f ∈H_{0}^{2}(S^{2}) by expanding ∆(W_{j}(f∘ϕ_{j})) = W_{j}J_{j}(∆f∘ϕ_{j}) +
+We bound ‖∆(ℳ_{Lud}f)‖_{L}2 for f ∈H_{0}^{2}(S^{2}) by expanding
 
-```text
-2⟨∇W_{j}, ∇(f∘ϕ_{j})⟩+ (∆W_{j})(f∘ϕ_{j}):
-```
+$$
+\Delta(W_j(f\circ\phi_j))=W_jJ_j(\Delta f\circ\phi_j)+2\langle\nabla W_j,\nabla(f\circ\phi_j)\rangle+(\Delta W_j)(f\circ\phi_j)\colon
+$$
 
 • Leading term: By pointwise Cauchy–Schwarz, ||∑_{j}W_{j}J_{j}(∆f∘ϕ_{j})||^{2}≤(∑_{j}W_{j}J_{j}) ∑_{j}W_{j}J_{j}|∆f∘
 
@@ -491,25 +455,19 @@ Because every unitary V_{u} is an isometry of S^{2}, T commutes with ∆ and the
 
 1)‖_{L}2≤ (q‖∆W‖_{L2})/(1−κ), whence (8.112) certifies the uniform pointwise lower bound
 
-```text
-_{x}inf_{∈S2} ρ_{∞}(x) ≥ 1 −‖ρ_{∞}−1‖_{L}∞_{(S}2_{)} ≥ 1 −(q‖∆W‖_{L}2)/(1 −κ) = c_{0} > 0.
-```
+$$
+\inf_{x\in S^2}\rho_\infty(x)\ge1-\lVert\rho_\infty-1\rVert_{L^\infty(S^2)}\ge1-\frac{q\lVert\Delta W\rVert_{L^2}}{1-\kappa}=c_0>0.
+$$
 
 Now fix any σ ∈𝒮_{−}(ε) with ground eigenvector |ψ_{0}⟩, set r := (3)/(8)(ε)/(1+2ε), and define the smooth bump g_{r}([ϕ]) := (1 −t/r)^{2}_{+}∈H^{2}(S^{2}) in the exact infidelity coordinate t := 1 −|⟨ψ_{0}|ϕ⟩|^{2}∈[0, 1] (which is Uniform[0, 1] under µ_{Haar}). Direct integration gives 0 ≤g_{r}≤1_{BFS(ψ0,r)}, ∫_{S2} g_{r} dµ = (r)/(3), ∫_{S2} ∆g_{r} dµ = 0, and ‖∆g_{r}‖^{2}_{L2}= (4)/(r)((1)/(3)−(r)/(3)+(2)/(15)r^{2}) ≤ (4)/(3r) (verify_10 [10.2]). Since ∫(𝒫^{T1}g_{r})ρ_{∞}dµ = ∫g_{r}ρ_{∞}dµ ≥ (c_{0}r)/(3) and ∫ρ_{∞}dµ = 1, some y_{∗}∈S^{2} obeys (𝒫^{T1}g_{r})(y_{∗}) ≥ (c_{0}r)/(3). By (8.112), for every
 
-```text
-x ∈S^{2},
-(𝒫^{T1}g_{r})(x) ≥ (c_{0}r)/(3)−2‖∆(𝒫^{T1}g_{r})‖_{L}2 ≥ (c_{0}r)/(3)−(4)/(√3r)(κ^{∗})^{T1}.
-3 √
-```
+$$
+\begin{gathered}x\in S^2,\\(\mathcal P^{T_1}g_r)(x)\ge \frac{c_0r}3-2\lVert\Delta(\mathcal P^{T_1}g_r)\rVert_{L^2}\ge\frac{c_0r}3-\frac4{\sqrt{3r}}(\kappa^*)^{T_1}.\end{gathered}
+$$
 
-Choosing T_{1}:=⌈(_{2}log(1/r)+log(8 3/c_{0}))/(log(1/κ^{∗}))⌉= O(log(1/ε)) ensures (𝒫^{T1}g_{r})(x) ≥ (c_{0}r)/(6) for every x ∈S^{2}.
+Choosing $T_1:=\left\lceil\frac{\frac32\log(1/r)+\log(8\sqrt3/c_0)}{\log(1/\kappa^*)}\right\rceil=O(\log(1/\varepsilon))$ ensures (𝒫^{T1}g_{r})(x) ≥ (c_{0}r)/(6) for every x ∈S^{2}.
 
-```text
-1
-```
-
-Next set δ_{2}:= (r)/(4)ρ^{−2T1} and choose T_{2}:=⌈(_{2}log(2/δ_{2}))/(log(1/θpur))⌉=O(log(1/ε)), so by (8.108) the purified
+Next set δ_{2}:= (r)/(4)ρ^{−2T1} and choose $T_2:=\left\lceil\frac{\frac12\log(2/\delta_2)}{\log(1/\theta_{\mathrm{pur}})}\right\rceil=O(\log(1/\varepsilon))$, so by (8.108) the purified
 
 set 𝒢_{2}:={w_{2}∈ℬ^{T2} :1 −λ_{max}( Ê_{w2})≤δ_{2}} carries total trace weight ∑_{w2∈𝒢2}tr E_{w2} ≥2 −1= 1. For any w_{2} ∈𝒢_{2} (with leading eigenvector |u_{1}(w_{2})⟩) and any w_{1} ∈ℬ^{T1}, Lemma 8.22(d) bounds the spectral condition number of K_{w1}K_{w}^{∗}_{1} by ρ^{2T1}, so writing v_{1} := K_{w}^{∗}_{1}u_{1}(w_{2}) gives tr(E_{w1w2}) ≥(1 −δ_{2}) tr(E_{w2})‖v_{1}‖^{2} and
 
@@ -613,11 +571,7 @@ Lemma 8.13(b)–(c) (with τ = 1/4, denominator ≥ (29)/(50)) and Lemma 8.17(d)
 
 Given ε, λ, α_{1}, α_{2}, α_{3} obeying the corresponding dephasing budget (identical to (8.67) with
 
-```text
-3
-```
-
-γ_{ann}), set τ_{1} := min{(1)/(4)δ_{safe},α_{1}(ε)/(1+dε)}, M_{∗} := max{1, ⌈(log_{+}( _{4}δ_{safe}/τ_{1}))/(log(1/γann(ζ)))⌉}, final-cap match ζ_{end} :=
+γ_{ann}), set τ_{1} := min{(1)/(4)δ_{safe},α_{1}(ε)/(1+dε)}, $M_*:=\max\left\{1,\left\lceil\frac{\log_+(\frac34\delta_{\mathrm{safe}}/\tau_1)}{\log(1/\gamma_{\mathrm{ann}}(\zeta))}\right\rceil\right\}$, final-cap match ζ_{end} :=
 
 (1)/(2)min{(3)/(4)δ_{safe},τ_{1}γ_{ann}(ζ)^{−(M∗−1)}} (which obeys ζ_{end}≥c^{′}_{ρ}ζ by minimality of M_{∗}), L_{end}:= L_{ball}(ζ_{end}),
 
@@ -694,10 +648,9 @@ whence tr(σÊ_{uw}′)≤tr(̃σÊ_{uw}′)≤−(θ)/(2)ε for every accepte
 
 (1)/(2)(1 −η)M, Hoeffding’s inequality and a union bound over l ≠ j yield
 
-```text
-∑ c_{j}(w^{′}) = ℙ_{|ej⟩}(min(K_{j}−K_{l}) ≥m_{req}) ≥ 1 −(d −1) exp(−((1 −η)^{2}M)/(8)) ≥ (1)/(2)
-w^{′}∈𝒜_{j,M}^{l≠j}
-```
+$$
+\sum_{w'\in\mathcal A_{j,M}}c_j(w')=\mathbb P_{|e_j\rangle}\left(\min_{l\ne j}(K_j-K_l)\ge m_{\mathrm{req}}\right)\ge1-(d-1)\exp\left(-\frac{(1-\eta)^2M}{8}\right)\ge\frac12
+$$
 
 <!-- Source PDF page 113 -->
 
@@ -806,9 +759,9 @@ yields exact aggregate weight tr E_{S6} = (42,154,339,707)/(11,073,029,760,800,0
 
 Table 12: Single-word vs. pooled aggregate-weight exponents across benchmark instruments (Theorems 8.29–8.31, verify_10 [10.3]). On d=2 LPS at η=0.5, pooling drops the explicit zero-hidden-constant shared budget across the entire noisy crossover from s = 9 (s^{∗}_{ach}= 8.6542) down to s=4 (s^{∗}_{pool,ach} =3.5576). ^{∗}At d=2 LPS (η =0.9, p=0), passive coherent Lüders (λ = 0) on ℬ^{T} achieves optimal scaling order Ω(ε) (critical exponent 1, meeting W_{min} = c^{′}ε for 0 < c^{′} < (c_{0})/(16) and ε^{1+ν} for all ν > 0, without claiming unit-coefficient W_{min} = ε) via Theorem 8.29(c)(ii) (c_{0} ≥ 0.8185), strictly beating both s^{early}_{pool,low} = 1.0958 and s^{∗}_{pool,ach} =
 
-```text
+$$
 14.2007.
-```
+$$
 
 Remark 8.33 (Individual-Word Weight vs. Aggregate Event Weight vs. Statistical Sample Complexity). Theorems 8.27–8.31 keep four operational quantities sharply separated: (i) individual-word weight tr E_{w} (governed by s^{∗}_{ach}, Theorem 8.23); (ii) aggregate pooled event weight tr E_{S}= ∑_{w∈S}tr E_{w} and its maximally mixed occurrence probability tr E_{S}/d (governed universally by d((dε)/(1+dε))^{d−1} and constructively by s^{∗}_{pool,ach} and exact Ω(ε^{d−1})); (iii) unnormalized negative pairing
 

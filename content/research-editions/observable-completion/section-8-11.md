@@ -6,11 +6,9 @@ Theorems 8.36, 8.41, and 8.46 established that in every fixed finite dimension d
 
 Throughout this subsection we adopt the standard (factor-1, non-halved) diamond norm and induced trace norm for linear superoperators Φ : M_{d}(ℂ) →M_{d}(ℂ):
 
-```text
-‖Φ‖_{⋄} := sup_{k≥1} sup ‖‖(Φ ⊗id_{k})(X)‖‖_{1}, ‖Φ‖_{1→1} := sup ‖Φ(X)‖_{1} ≤‖Φ‖_{⋄},
-^{X∈M}‖^{d}X^{(ℂ}‖^{)}_{1}^{⊗}≤^{M}1^{k(ℂ)X}‖^{∈}X^{M}‖_{1}^{d}≤^{(ℂ}1^{)}
-(8.186)
-```
+$$
+\|\Phi\|_\diamond:=\sup_{k\ge1}\sup_{\substack{X\in M_d(\mathbb C)\otimes M_k(\mathbb C)\\\|X\|_1\le1}}\|(\Phi\otimes\mathrm{id}_k)(X)\|_1,\quad\|\Phi\|_{1\to1}:=\sup_{\substack{X\in M_d(\mathbb C)\\\|X\|_1\le1}}\|\Phi(X)\|_1\le\|\Phi\|_\diamond,\tag{8.186}
+$$
 
 where ‖X‖_{1} := tr√X^{∗}X is the Schatten 1-norm (trace norm) and ‖X‖_{op} is the operator
 
@@ -98,11 +96,11 @@ where 𝒟_{s}(X) := (1−s)X +s(tr X)/(d)I_{d}. Moreover, 𝒟_{s}(𝒱_{u}(H))
 
 <!-- Source PDF page 161 -->
 
-(ii) The strongly non-unital d-dimensional amplitude-damping channel ℰ_{γ}(ρ) := K_{0}ρK_{0}^{∗}+
+(ii) The strongly non-unital d-dimensional amplitude-damping channel
 
-```text
-∑^{d}_{m}^{−}_{=1}^{1} K_{m}ρK_{m}^{∗} (K_{0} := |e_{0}⟩⟨e_{0}|+√1 −γ ∑^{d}_{m}^{−}_{=1}^{1} |e_{m}⟩⟨e_{m}|, K_{m} := √γ|e_{0}⟩⟨e_{m}|, γ ∈
-```
+$$
+\mathcal E_\gamma(\rho):=K_0\rho K_0^*+\sum_{m=1}^{d-1}K_m\rho K_m^*\quad\left(K_0:=|e_0\rangle\langle e_0|+\sqrt{1-\gamma}\sum_{m=1}^{d-1}|e_m\rangle\langle e_m|,\ K_m:=\sqrt\gamma|e_0\rangle\langle e_m|,\ \gamma\in\right.
+$$
 
 [0, 1]) satisfies ‖ℰ_{γ}−id‖_{⋄}= ‖ℰ_{γ}−id‖_{1→1}= 2γ identically in every dimension d ≥2.
 
@@ -110,9 +108,9 @@ where 𝒟_{s}(X) := (1−s)X +s(tr X)/(d)I_{d}. Moreover, 𝒟_{s}(𝒱_{u}(H))
 
 Proof. (a) For H ∈ Ω^{(}_{τ}^{d}_{∗}^{)}, a ≤ τ_{∗}B < B and b_{i} ≤ B for every i = 1, . . . , d −1, so ‖H‖_{op} = max{a, b_{d−1}}≤B and −tr H =B−a≥(1 −τ_{∗})B ≥(1 −τ_{∗})‖H‖_{op}, giving κ=1 −τ_{∗} >0. Moreover, ‖H‖_{1}= a + B= (1+a/B)/(1−a/B)(B −a) ≤ (1+τ∗)/(1−τ∗)(−tr H) since t →→ (1+t)/(1−t) is strictly increasing on [0, 1), proving (8.188). Now let Z:= 𝒜(H)−𝒱(H). Because 𝒜 and 𝒱 are Hermiticity-preserving and trace-preserving, Z= Z^{∗} and tr Z= tr H−tr H= 0. Writing its Jordan decomposition Z= Z_{+}−Z_{−} (Z_{±}⪰0, Z_{+}Z_{−}= 0), tr Z_{+}−tr Z_{−}= tr Z= 0 gives tr Z_{+}= tr Z_{−}= (1)/(2)‖Z‖_{1}. Therefore
 
-```text
-‖Z‖_{op}=max{‖Z_{+}‖_{op}, ‖Z_{−}‖_{op}}≤max{tr Z_{+}, tr Z_{−}}= (1)/(2)‖Z‖_{1}≤ (1)/(2)‖𝒜 −𝒱‖_{1→1}‖H‖_{1}≤ (δ)/(2)‖H‖_{1},
-```
+$$
+\|Z\|_{\mathrm{op}}=\max\{\|Z_+\|_{\mathrm{op}},\|Z_-\|_{\mathrm{op}}\}\le\max\{\operatorname{tr}Z_+,\operatorname{tr}Z_-\}=\frac12\|Z\|_1\le\frac12\|\mathcal A-\mathcal V\|_{1\to1}\|H\|_1\le\frac\delta2\|H\|_1,
+$$
 
 yielding −(δ)/(2)‖H‖_{1}I_{d}⪯Z⪯ (δ)/(2)‖H‖_{1}I_{d} and proving (8.189).
 
@@ -209,17 +207,9 @@ Proof. (a) At each step t, trace preservation of each 𝒜^{(}_{u}^{t)} gives (�
 
 and positive 1-homogeneity of F^{[k:m]} are immediate from (cx)_{+}= cx_{+} (c ≥0). If H_{1}⪰H_{2}, then E_{w}^{[k:m]}⪰0 implies tr((H_{1}−H_{2})E_{w}^{[k:m]}) ≥0 for every w, hence (tr(H_{1}E_{w}^{[k:m]}))_{+}≥(tr(H_{2}E_{w}^{[k:m]}))_{+}; summing and dividing by d proves Loewner operator monotonicity. For (8.193), splitting z=
 
-```text
-′ ′
-```
+wv∈ℬ^{m−k+1} with w∈ℬ^{m′−k+1} and v∈ℬ^{m−m′} gives $\sum_v E_{wv}^{[k:m]}=(\Phi_w^{[k:m']})^\dagger\left(\sum_v E_v^{[m'+1:m]}\right)=$
 
-wv∈ℬ^{m−k+1} with w∈ℬ^{m′−k+1} and v∈ℬ^{m−m′} gives ∑_{v}E_{wv}^{[k:m]}= (Φ^{[}_{w}^{k:m]})^{†}(∑_{v}E_{v}^{[m+1:m]}) =
-
-```text
-′ ′ ′
-```
-
-(Φ_{w}^{[k:m]})^{†}(I_{d}) = E_{w}^{[k:m]}, so subadditivity of (·)_{+} yields ∑_{v}(tr(HE_{wv}^{[k:m]}))_{+} ≥ (tr(HE_{w}^{[k:m]}))_{+},
+$(\Phi_w^{[k:m']})^\dagger(I_d)=E_w^{[k:m']}$, so subadditivity of (·)_{+} yields $\sum_v(\operatorname{tr}(HE_{wv}^{[k:m]}))_+\ge(\operatorname{tr}(HE_w^{[k:m']}))_+$,
 
 proving (8.193). For (8.194), splitting w= bw^{′} with b ∈ℬ at step k and w^{′}∈ℬ^{T−k} gives E_{bw}^{[k:}_{′}^{T]}=
 
@@ -233,10 +223,9 @@ positive 1-homogeneity of (·)_{+} yields (8.194). (Substituting the Heisenberg 
 
 terms cancel identically in 𝒥_{𝒜}^{(t)}−𝒥_{0}, and mutual orthogonality of {|u⟩⟨u|}_{u∈𝒰} makes the trace norm additive across classical blocks: for any finite-dimensional ancilla 𝒦 and X∈M_{d}(ℂ) ⊗𝒦,
 
-```text
-‖‖‖((𝒥_{𝒜}^{(t)}−𝒥_{0}) ⊗id_{𝒦})(X)‖‖‖ = ∑p_{0}‖‖‖((𝒜^{(}_{u}^{t)}−𝒱_{u}) ⊗id_{𝒦})(X)‖‖‖ ≤ (1 −q) δ(A) ‖X‖_{1},
-^{1} u∈𝒰^{1}
-```
+$$
+\Big\|\big((\mathcal J_{\mathcal A}^{(t)}-\mathcal J_0)\otimes\mathrm{id}_{\mathcal K}\big)(X)\Big\|_1=\sum_{u\in\mathcal U}p_0\Big\|\big((\mathcal A_u^{(t)}-\mathcal V_u)\otimes\mathrm{id}_{\mathcal K}\big)(X)\Big\|_1\le(1-q)\,\delta(\mathbf A)\,\|X\|_1,
+$$
 
 so ‖𝒥_{𝒜}^{(t)} −𝒥_{0}‖_{⋄} ≤ (1−q)δ(A). Letting 𝒥̃_{𝒜}^{(t)} := 𝒥_{𝒜}^{(t)} ⊗id_{ℂ|ℬ|}t−1 (and similarly 𝒥̃_{0}^{(t)}) lift step t onto the previously accumulated outcome register (up to isometric basis identification |b_{t}⟩⊗|b_{1} · · · b_{t−1}⟩↔|b_{1} · · · b_{t}⟩), we have 𝒥_{A}^{[1:T]}=𝒥̃_{𝒜}^{(T)}∘· · · ∘𝒥̃_{𝒜}^{(1)}. Telescoping over t = 1, . . . , T and applying submultiplicativity and CPTP contractivity in diamond norm [45, 2, 74] yields ‖𝒥_{A}^{[1:T]}−𝒥_{0}^{[1:T]}‖_{⋄} ≤ ∑^{T}_{t=1}‖𝒥^{ (}_{𝒜}^{t)}−𝒥_{0}‖_{⋄} ≤ (1 −q)Tδ(A). Moreover, because every intermediate state Y = 𝒥_{0}^{[1:t−1]}(H) = ∑_{v∈ℬ}t−1 Y_{v}⊗|v⟩⟨v| is block-diagonal in the classical register
 
@@ -275,23 +264,15 @@ and constants κ^{(}_{0}^{d)}, α, c_{V} , C, A_{init}:= (αC∞τ∗)/(dc_{V}),
 
 memoryless CPTP errors: Define the explicit positive constants
 
-```text
-_{κ}^{(d)}_{(d −1)}d−1_{τ} d
-γ_{d}(τ_{∗}) := (d(1 + τ_{∗}))/(2(1 −τ_{∗})), δ_{max}^{(d)}_{,0} := (0 ∗)/(( )_{d−1}),
-(1 −q) T_{0} (1 + τ_{∗}) 1 + (d −1)τ_{∗}
-{_{2 δ}(d) }
-c_{δ,τ} := (^{c}p,τ)/(γ_{d}(τ_{∗})), ε^{rob}_{0} := min (2(d −1)τ_{∗})/(1 + (d −1)τ_{∗}),_{c}^{max}_{δ,τ}^{,0} ,
-c_{err} := (^{c}δ,τ)/(2(1 + dε^{rob})), c^{rob}_{W} := (αc_{0})/(( )_{d−1}),
-0 ( 2^{d})1 + dε^{rob}_{0}
-K_{depth}^{rob} := (8d(d −1)A_{init}w_{max} 1 + dε^{rob}_{0})/(αc_{0}), (8.197)
-```
+$$
+\begin{aligned}\gamma_d(\tau_*)&:=\frac{d(1+\tau_*)}{2(1-\tau_*)},\qquad\delta_{\max,0}^{(d)}:=\frac{\kappa_0^{(d)}(d-1)^{d-1}\tau_*^d}{(1-q)\,T_0(1+\tau_*)(1+(d-1)\tau_*)^{d-1}},\\c_{\delta,\tau}&:=\frac{c_{p,\tau}}{\gamma_d(\tau_*)},\qquad\varepsilon_0^{\mathrm{rob}}:=\min\left\{\frac{2(d-1)\tau_*}{1+(d-1)\tau_*},\ \frac{2\,\delta_{\max,0}^{(d)}}{c_{\delta,\tau}}\right\},\\ c_{\mathrm{err}}&:=\frac{c_{\delta,\tau}}{2(1+d\varepsilon_0^{\mathrm{rob}})},\qquad c_W^{\mathrm{rob}}:=\frac{\alpha c_0}{2^d(1+d\varepsilon_0^{\mathrm{rob}})^{d-1}},\\K_{\mathrm{depth}}^{\mathrm{rob}}&:=\frac{8d(d-1)A_{\mathrm{init}}w_{\max}(1+d\varepsilon_0^{\mathrm{rob}})}{\alpha c_0},\end{aligned}\tag{8.197}
+$$
 
 together with the candidate- and channel-independent tree depth
 
-```text
-T^{rob}(ε) := T_{0} + N^{rob}(ε), N^{rob}(ε) := ⌈(log K_{depth}^{rob} /ε)/(log(1/θ))( )⌉ = O_{d,q,η,𝒰}(log(1/ε)).
-(8.198)
-```
+$$
+T^{\mathrm{rob}}(\varepsilon):=T_0+N^{\mathrm{rob}}(\varepsilon),\qquad N^{\mathrm{rob}}(\varepsilon):=\left\lceil\frac{\log\big(K_{\mathrm{depth}}^{\mathrm{rob}}/\varepsilon\big)}{\log(1/\theta)}\right\rceil=O_{d,q,\eta,\mathcal U}\big(\log(1/\varepsilon)\big).\tag{8.198}
+$$
 
 Then for every 0<ε≤ε^{rob}_{0}, every predetermined sequence A=(𝒜^{(1)}, . . . , 𝒜^{(T rob(ε))}) of
 
@@ -314,11 +295,11 @@ tr(E_{S}^{A}_{(σ;A)}) ≥ c^{rob}_{W} ε^{d−1}, tr(σÊ_{S}^{A}_{(σ;A)}) �
 
 <!-- Source PDF page 165 -->
 
-(1)/(2)) of Theorem 8.46 verbatim with restricted-range error constant c̃_{err} := (^{c}δ,τ)/(2(1+dε_{0})) =
+(1)/(2)) of Theorem 8.46 verbatim with restricted-range error constant
 
-```text
-(2(1−τ∗))/(d(1+τ∗))c_{p}≥c_{err}.
-```
+$$
+\tilde c_{\mathrm{err}}:=\frac{c_{\delta,\tau}}{2(1+d\varepsilon_0)}=\frac{2(1-\tau_*)}{d(1+\tau_*)}c_p\ge c_{\mathrm{err}}.
+$$
 
 (b) Dedicated qubit (d =2) upgrade of Theorem 8.36: Under the hypotheses and constants
 
@@ -334,11 +315,7 @@ K_{depth}^{rob} := (16Ah_{max}(1 + 2ε^{rob}_{0} ))/(αc_{0}), (8.201)
 
 certifying (8.200) at d = 2 uniformly over all 0 < ε ≤ε^{rob}_{0}, all predetermined δ-admissible
 
-```text
-log(K^{rob} /ε)
-```
-
-sequences A with δ≤c_{err}ε, and all σ∈𝒮_{−}(ε) at depth T^{rob}(ε) = T_{0} + ⌈(depth)/(log(1/θ))⌉.
+sequences A with δ≤c_{err}ε, and all σ∈𝒮_{−}(ε) at depth $T^{\mathrm{rob}}(\varepsilon)=T_0+\left\lceil\frac{\log(K_{\mathrm{depth}}^{\mathrm{rob}}/\varepsilon)}{\log(1/\theta)}\right\rceil$.
 
 Proof. (a) Fix 0 < ε ≤ ε^{rob}_{0} and any predetermined sequence A = (𝒜^{(1)}, . . . , 𝒜^{(T)}) of length T := T^{rob}(ε) = T_{0}+N (N := N^{rob}(ε)) obeying δ_{1→1}(A) ≤δ≤c_{err}ε. Set s := s(δ) = (γ_{d}(τ∗)δ)/(1+γ_{d}(τ∗)δ) ∈ [0, 1) and τ(ε) := (ε)/(2(1+dε)). Note immediately from (8.197) that:
 
@@ -351,11 +328,7 @@ Step 1 (Uniform outer-region base bound across all length-T_{0} windows). Let H�
 
 A_{[k:k+T0−1]}= (𝒜^{(k)}, . . . , 𝒜^{(k+T0−1)}) (1 ≤k≤N +1), Theorem 8.46 Step 1 certifies the noiseless
 
-```text
-d−1
-```
-
-base bound F_{T}^{(0)}_{0} ( ̃H) ≥κ_{0}^{(d)}I_{Haar}( ̃H) with I_{Haar}( ̃H) ≥ ((d−1)^{d−1}τ_{∗})/(d(1+(d−1)τ∗)^{d−1}) , while Lemma 8.49(b) and
+base bound F_{T}^{(0)}_{0} ( ̃H) ≥κ_{0}^{(d)}I_{Haar}( ̃H) with $I_{\mathrm{Haar}}(\widetilde H)\ge\frac{(d-1)^{d-1}\tau_*^{d-1}}{d(1+(d-1)\tau_*)^{d-1}}$ , while Lemma 8.49(b) and
 
 δ≤δ_{max}^{(d)}_{,0} yield
 
@@ -367,18 +340,17 @@ d 1 + (d −1)τ_{∗}
 
 By positive 1-homogeneity and U_{0}(H) ≤C_{∞}I_{Haar}(H) (α = (_{κ}(_{0}d))/(2C∞)),
 
-```text
-F^{[k:k+T0−1]}(H) ≥ (1)/(2)κ^{(}_{0}^{d)}I_{Haar}(H) ≥ α U_{0}(H) ∀1 ≤k≤N+ 1, ∀H∈ℋ_{1}^{+}(d) \ Ω^{(}_{τ}^{d}_{∗}^{)}.
-(8.202)
-```
+$$
+F^{[k:k+T_0-1]}(H)\ge\frac12\kappa_0^{(d)} I_{\mathrm{Haar}}(H)\ge\alpha\,U_0(H)\qquad\forall\,1\le k\le N+1,\ \ \forall\,H\in\mathcal H_1^+(d)\setminus\Omega_{\tau_*}^{(d)}.\tag{8.202}
+$$
 
 Step 2 (Backward induction on suffix functionals G_{n} := F^{[N−n+1:T0+N]}). For each n ∈ {0, 1, . . . , N}, set k(n) := N−n + 1 ∈{1, . . . , N + 1} and G_{n}(H) := F^{[k(n):T]}(H) (so G_{0} = F^{[N+1:N+T0]} has length T_{0}, G_{N} =F^{[1:T]} =F_{T}^{A}, and G_{n+1} =ℒ^{𝒜(k(n+1))}G_{n} by (8.194)). Define
 
 on 𝒟_{∗}^{(d)}= Ω_{ρ}^{(d}_{2}^{)}_{τ∗}∪Herm_{≤0}(ℂ^{d}) the nonnegative reference sub-solution
 
-```text
-Φ_{n}(H) := [α U_{0}(H) −(C s + A_{init}θ^{n})V_{W} (H)]_{+}.
-```
+$$
+\Phi_n(H):=\big[\alpha\,U_0(H)-(C\,s+A_{\mathrm{init}}\theta^n)V_W(H)\big]_+.
+$$
 
 Note that for every n∈{0, . . . , N} and every H ∈ℋ_{1}^{+}(d) \ Ω_{τ}^{(d}_{∗}^{)}, suffix-padding depth monotonicity (8.193) (since k(n) + T_{0} −1 = T−n ≤T) together with (8.202) yields
 
@@ -392,11 +364,11 @@ We prove G_{n}(H) ≥Φ_{n}(H) on 𝒟_{∗}^{(d)} by induction on n = 0, 1, . .
 
 • Base case (n = 0): On Herm_{≤0}(ℂ^{d}), Φ_{0}= 0 ≤G_{0}. On Ω^{(}_{ρ}^{d}_{2}^{)}_{τ∗}\ Ω_{τ}^{(d}_{∗}^{)}, V_{W}(H) > 0 and (8.203)
 
-give G_{0}(H) ≥ αU_{0}(H) ≥ Φ_{0}(H). On Ω_{τ}^{(d}_{∗}^{)}, αU_{0}(H) ≤ (αC∞)/(d)a ∏ r_{i} ≤ (αC∞τ∗)/(d)B∏r_{i} ≤
+give G_{0}(H) ≥ αU_{0}(H) ≥ Φ_{0}(H). On Ω_{τ}^{(d}_{∗}^{)},
 
-```text
-A_{init}V_{W} (H),soΦ_{0}(H) = 0 ≤G_{0}(H).
-```
+$$
+\alpha U_0(H)\le\frac{\alpha C_\infty}d a\prod r_i\le\frac{\alpha C_\infty\tau_*}d B\prod r_i\le A_{\mathrm{init}}V_W(H),\ \text{so }\Phi_0(H)=0\le G_0(H).
+$$
 
 • Inductive step (n→n + 1, 0≤n≤N−1): Assume G_{n}≥Φ_{n} on 𝒟_{∗}^{(d)}, and fix H ∈𝒟_{∗}^{(d)}.
 
@@ -418,11 +390,7 @@ Step 3 (Uniform pooled weight and −(1)/(2)ε margin). For any σ∈𝒮_{−}(
 
 |ψ⟩, ε ≤ε^{rob}_{0} ≤ (2(d−1)τ∗)/(1+(d−1)τ∗) places H_{iso}(ψ, τ(ε)) := |ψ⟩⟨ψ| −(1 −τ(ε))I_{d}∈Ω^{(}_{τ}^{d}_{∗}^{)}. Since U_{0}(H_{iso}) ≥
 
-(c_{0})/(d)τ(ε)^{d}, V_{W} (H_{iso})≤(d −1)w_{max}τ(ε)^{d−1}, s≤c_{p,τ}τ(ε)= (αc_{0})/(4d(d−1)Cwmax)τ(ε), and θ^{N} ≤ (ε)/(_{K}rob) ≤
-
-```text
-depth
-```
+(c_{0})/(d)τ(ε)^{d}, V_{W} (H_{iso})≤(d −1)w_{max}τ(ε)^{d−1}, s≤c_{p,τ}τ(ε)= (αc_{0})/(4d(d−1)Cwmax)τ(ε), and $\theta^N\le\frac{\varepsilon}{K_{\mathrm{depth}}^{\mathrm{rob}}}\le$
 
 (αc_{0}τ(ε))/(4d(d−1)A_{init}w_{max}), Step 2 yields
 
@@ -436,11 +404,7 @@ since every Ê_{w}^{A} (w ∈ S(σ; A)) is a valid density matrix obeying δ( �
 
 tr(σÊ_{w}^{A}) < −m + (1 + dm)(ε)/(2(1+dε)) ≤−(1)/(2)ε on every accepted leaf, hence tr(σ ̂E_{S}^{A}_{(σ;A)}) < −(1)/(2)ε,
 
-```text
-(d) (d) (d)
-```
-
-proving (8.200). Finally, comparing (8.197) with (8.182) gives (^{δ}max,0)/(^{c}δ,τ) = (2d^{2})/((1−q)(1−τ∗))(^{p}max,0)/(cp,τ) > (^{p}max,0)/(cp,τ),
+proving (8.200). Finally, comparing (8.197) with (8.182) gives $\frac{\delta_{\max,0}^{(d)}}{c_{\delta,\tau}}=\frac{2d^2}{(1-q)(1-\tau_*)}\frac{p_{\max,0}^{(d)}}{c_{p,\tau}}>\frac{p_{\max,0}^{(d)}}{c_{p,\tau}}$,
 
 so ε^{rob}_{0} ≥ ε_{0} always; restricting to 0 < ε ≤ ε_{0} with δ ≤ c̃_{err}ε := (^{c}δ,τ)/(2(1+dε_{0}))ε = (cp)/(γ_{d}(τ∗))ε still
 
@@ -448,17 +412,9 @@ obeys δ < (c_{δ,τ}ε_{0})/(2) ≤δ_{max}^{(d)}_{,0} and s(δ)≤γ_{d}(τ_{�
 
 (b) At d = 2 under the parametrization H(⃗v, τ) = |ψ⟩⟨ψ|−(1−τ)I_{2} of Theorem 8.36 (τ ∈ [0,(1)/(2)]), ‖H(⃗v, τ)‖_{1} = 1 identically and −tr H(⃗v, τ) = 1 −2τ ≥ 1 −2τ_{∗} on [0, τ_{∗}], giving
 
-```text
-qb
-```
+γ_{2}^{qb}(τ_{∗}) = (1)/(1−2τ∗), $s:=s(\delta)=\frac{\gamma_2^{\mathrm{qb}}(\tau_*)\delta}{1+\gamma_2^{\mathrm{qb}}(\tau_*)\delta}\in[0,1)$, and 𝒜^{(}_{u}^{k)}(H(⃗v, τ)) ⪰ (1)/(1−s)𝒟_{s}(𝒱_{u}(H(⃗v, τ))) =
 
-γ_{2}^{qb}(τ_{∗}) = (1)/(1−2τ∗), s := s(δ) = (γ_{2} (τ∗)δ)/(1+γ_{2}^{qb}(τ∗)δ) ∈ [0, 1), and 𝒜^{(}_{u}^{k)}(H(⃗v, τ)) ⪰ (1)/(1−s)𝒟_{s}(𝒱_{u}(H(⃗v, τ))) =
-
-H(R_{u}^{fwd}v,(τ−s/2)/(1−s)). For any 0 < ε ≤ ε^{rob}_{0} and δ ≤ c_{err}ε = (^{c}δ,base^{ε})/(1+2ε_{0}^{rob}), (8.201) gives simultaneously δ < c_{δ,base}ε^{rob}_{0} ≤ δ_{max}^{(2,qb)}_{,0} and s ≤ γ_{2}^{qb}(τ_{∗})δ ≤ (^{c}p,base^{ε})/(1+2ε^{rob}) ≤ (^{c}p,base^{ε})/(1+2ε) = 2c_{p,base}τ(ε). On
-
-```text
-0
-```
+H(R_{u}^{fwd}v,(τ−s/2)/(1−s)). For any 0 < ε ≤ ε^{rob}_{0} and δ ≤ c_{err}ε = (^{c}δ,base^{ε})/(1+2ε_{0}^{rob}), (8.201) gives simultaneously δ < c_{δ,base}ε^{rob}_{0} ≤ δ_{max}^{(2,qb)}_{,0} and $s\le\gamma_2^{\mathrm{qb}}(\tau_*)\delta\le\frac{c_{p,\mathrm{base}}\varepsilon}{1+2\varepsilon_0^{\mathrm{rob}}}\le\frac{c_{p,\mathrm{base}}\varepsilon}{1+2\varepsilon}=2c_{p,\mathrm{base}}\tau(\varepsilon)$. On
 
 the outer region τ ∈ [τ_{∗},(1)/(2)], Lemma 8.49(b) gives |F^{ [k:k+T0−1]}(H(⃗v, τ))−F^{ (0)}_{T0} (H(⃗v, τ))| ≤
 
@@ -472,11 +428,11 @@ Remark 8.51 (Norm Convention, Subset Quantifier, and the System–Memory Boundar
 
 (i) Norm convention and operational sharpening: The error budget δ is stated in the standard non-halved Kitaev–Watrous diamond norm ‖𝒜^{(}_{u}^{t)}−𝒱_{u}‖_{⋄}≤δ (if one instead uses the half-diamond distance d_{⋄}= (1)/(2)‖·‖_{⋄}, every c_{err} halves numerically while the physical noise ceiling is identical). Moreover, every step of Theorem 8.50 actually requires only the weaker induced trace norm max_{t,u} ‖𝒜_{u}^{(t)}−𝒱_{u}‖_{1→1}≤c_{err}ε, whereas Lemma 8.49(b) simultaneously
 
-certifies the complete T-step labelled instrument in full diamond norm ‖𝒥_{A}^{[1:T]}−𝒥_{0}^{[1:T]}‖_{⋄}≤
+certifies the complete T-step labelled instrument in full diamond norm
 
-```text
-(1 −q)Tδ.
-```
+$$
+\|\mathcal J_{\mathbf A}^{[1:T]}-\mathcal J_0^{[1:T]}\|_\diamond\le(1-q)T\delta.
+$$
 
 (ii) Calibrated vs. unknown-channel (blind) accepting subsets: The depth parameters T_{0}, K_{depth}^{rob},
 
@@ -492,51 +448,51 @@ Corollary 8.52 (Zero-Hidden-Constant d = 2, 3, 4 Arbitrary-Memoryless Robustness
 
 (a) Zero-hidden-constant d=2, 3, 4 robustness certificates (uniform over fixed and predetermined time-dependent memoryless CPTP control errors with δ≤c_{err}ε):
 
-• Qubit (d = 2, 6-gate LPS, Theorem 8.50(b)): At (q = (1)/(7), η = (9)/(10), τ_{∗} = (1)/(20)), γ_{2}^{qb} ≤
+• Qubit (d = 2, 6-gate LPS, Theorem 8.50(b)): At (q = (1)/(7), η = (9)/(10), τ_{∗} = (1)/(20)),
 
-```text
-1.111112, T_{0} = 14,229, ε^{rob}_{0} = 1.7727 × 10^{−3}, c_{err} = 4.3544 × 10^{−5}, c^{rob}_{W} = 0.032612,
-```
+$$
+\gamma_2^{\mathrm{qb}}\le1.111112,\ T_0=14{,}229,\ \varepsilon_0^{\mathrm{rob}}=1.7727\times10^{-3},\ c_{\mathrm{err}}=4.3544\times10^{-5},\ c_W^{\mathrm{rob}}=0.032612,
+$$
 
 <!-- Source PDF page 168 -->
 
 and K_{depth}^{rob} =0.5809 (log(1/θ)≥4.81886 × 10^{−4}). At (q= (1)/(200), η= (1)/(2), τ_{∗}= (1)/(5)), γ_{2}^{qb}≤ 1.666667, T_{0}= 27,909, ε^{rob}_{0} = 1.7427×10^{−2}, c_{err}= 3.2285×10^{−5}, c_{W}^{rob}= 0.038019, and
 
-```text
-K_{depth}^{rob} = 2.1308(log(1/θ) ≥5.70562 × 10^{−4}).
-```
+$$
+K_{\mathrm{depth}}^{\mathrm{rob}}=2.1308\quad(\log(1/\theta)\ge5.70562\times10^{-4}).
+$$
 
-• Qutrit (d = 3, 36-gate 𝒰_{36}, Theorem 8.50(a)): At (q = (1)/(20), η = (49)/(50), τ_{∗} = (1)/(500)), γ_{3} ≤
+• Qutrit (d = 3, 36-gate 𝒰_{36}, Theorem 8.50(a)): At (q = (1)/(20), η = (49)/(50), τ_{∗} = (1)/(500)),
 
-```text
-1.506013,T_{0}= 1,457,334,ε^{rob}_{0} =1.2809 × 10^{−8},c_{err}=3.3178 × 10^{−7},c^{rob}_{W} =0.011064,
-```
+$$
+\gamma_3\le1.506013,\ T_0=1{,}457{,}334,\ \varepsilon_0^{\mathrm{rob}}=1.2809\times10^{-8},\ c_{\mathrm{err}}=3.3178\times10^{-7},\ c_W^{\mathrm{rob}}=0.011064,
+$$
 
 and K_{depth}^{rob} = 0.033657 (log(1/θ) ≥ 8.02003 × 10^{−6}). At (q = (1)/(50), η = (19)/(20), τ_{∗} = (1)/(500)),
 
-```text
-γ_{3}≤1.506013, T_{0}= 964,915, ε^{rob}_{0} = 1.3382×10^{−8}, c_{err}= 4.4077×10^{−7}, c^{rob}_{W} = 0.009473,
-```
+$$
+\gamma_3\le1.506013,\ T_0=964{,}915,\ \varepsilon_0^{\mathrm{rob}}=1.3382\times10^{-8},\ c_{\mathrm{err}}=4.4077\times10^{-7},\ c_W^{\mathrm{rob}}=0.009473,
+$$
 
 and K_{depth}^{rob} = 0.037328 (log(1/θ) ≥1.21900 × 10^{−5}).
 
-• Two-qubit (d = 4, 72-gate 𝒰^{(4)}, 0 Weyl boxes, Theorem 8.50(a)): At (q = (1)/(20), η =
+• Two-qubit (d = 4, 72-gate 𝒰^{(4)}, 0 Weyl boxes, Theorem 8.50(a)): At
 
-```text
-(999)/(1000), τ_{∗} = (1)/(5000)), γ_{4} ≤ 2.000801, T_{0} = 458,171,622, ε^{rob}_{0} = 6.3321×10^{−14}, c_{err} =
-```
+$$
+\left(q=\frac1{20},\eta=\frac{999}{1000},\tau_*=\frac1{5000}\right),\ \gamma_4\le2.000801,\ T_0=458{,}171{,}622,\ \varepsilon_0^{\mathrm{rob}}=6.3321\times10^{-14},\ c_{\mathrm{err}}=1.0289\times10^{-10}
+$$
 
-1.0289×10^{−10}, c_{W}^{rob}= 0.002054, and K_{depth}^{rob} = 0.004804 (log(1/θ) ≥4.70000×10^{−9}). At
+, c_{W}^{rob}= 0.002054, and K_{depth}^{rob} = 0.004804 (log(1/θ) ≥4.70000×10^{−9}). At
 
-```text
-(q= (1)/(50), η= (999)/(1000), τ_{∗}= (1)/(5000)),γ_{4}≤2.000801,T_{0}= 1,133,639,424,ε^{rob}_{0} = 4.6254 × 10^{−14},
-```
+$$
+\left(q=\frac1{50},\eta=\frac{999}{1000},\tau_*=\frac1{5000}\right),\ \gamma_4\le2.000801,\ T_0=1{,}133{,}639{,}424,\ \varepsilon_0^{\mathrm{rob}}=4.6254\times10^{-14},
+$$
 
 c_{err}=5.5198 × 10^{−11}, c_{W}^{rob}=0.002055, and K_{depth}^{rob} =0.004802 (log(1/θ)≥2.60000 ×
 
-```text
-10^{−9}).
-```
+$$
+10^{-9}).
+$$
 
 (b) Adversarial one-branch, full-tree heterogeneous, and large-N non-unital trajectory verification:
 

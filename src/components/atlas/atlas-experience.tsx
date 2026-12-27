@@ -10,7 +10,9 @@
  * Addresses: /atlas?focus=<entry> · ?stage=<stage> · ?mode=guided&tour=<tour>
  *            ?mode=trace&trace=<trace> · ?tab=equations|connections
  *            ?aperture=0..1 · ?view=2d (still picture) · ?quality=high|medium|low
+ *            ?lab=<exhibit>&v=1&… an exhibit laid over any of the above (src/atlas/labs.ts)
  */
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ApertureControl, ProbeControl, StageRail, TourBar, TraceBar, apertureWords, probeWords } from "@/components/atlas/atlas-dock";
 import { EntryView, StageView, TourContext, TraceChooser, TraceContext } from "@/components/atlas/atlas-panel";
@@ -19,9 +21,9 @@ import AtlasPlateLayer from "@/components/atlas/atlas-plate-layer";
 import { BoundaryControls, BoundaryPanel, HistoryControls, HistoryPanel, ViewSwitch } from "@/components/atlas/atlas-views";
 import AtlasSearch from "@/components/atlas/atlas-search";
 import AtlasStage from "@/components/atlas/atlas-stage";
+import BenchTab from "@/components/atlas/labs/bench-tab";
 import {
   DEFAULT_TOUR,
-  STILL_APERTURES,
   findRoute,
   findTour,
   partOfEntry,
@@ -30,6 +32,7 @@ import {
   routeSector,
   sectorFor,
   sectorLabels,
+  stagePart,
   viewForEntry,
   writeAddress,
   type AtlasAddress,
@@ -40,16 +43,33 @@ import { stillReasonText, type AtlasPicture, type StillReason } from "@/atlas/qu
 import { evaluateBoundary, type BoundaryState } from "@/atlas/lenses/boundary";
 import { evaluateHistory, type HistoryState } from "@/atlas/lenses/history";
 import { PlateBus } from "@/atlas/lenses/plate";
+import { labMeta, labsOfStage, openLab as freshLab, REST_LOOK, sceneOfLab, type Lab, type LabId, type LabLook } from "@/atlas/labs";
+import { GlassBus } from "@/atlas/optics/bus";
+import { REST_SCENE, STILL_APERTURES, type SceneState } from "@/atlas/optics/photos";
+import type { Vec3 } from "@/atlas/optics/views";
+import { opening } from "@/data/atlas/stage-copy";
 import { boundaryView, entryViews, historyView, type AtlasViewId } from "@/data/atlas/views";
 import { atlasNodeMap, stageMeta, stageOrder, type AtlasStage as AtlasStageId, type ObservableRoute } from "@/data/reality-atlas";
 
 const INITIAL_ADDRESS = readAddress("");
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+const LabHost = dynamic(() => import("@/components/atlas/labs/lab-host"), { ssr: false });
+
+/** Where the tab of each stage's exhibit hangs on the bench. */
+const TAB_AT: Record<Exclude<AtlasStageId, "overview">, Vec3> = {
+  source: [-3.75, 1.16, 0.5], law: [-2.25, 1.18, 0.4], aperture: [-0.55, 0.94, 0.3], field: [1.45, 1.36, 0.4], readout: [3.95, 0.86, 0],
+};
+/** The ring that hands a prepared case from the law optic to the aperture. */
+const COUPLING_RING: Vec3 = [-1.95, 1.3, 0.62];
+
+/** What a visitor returns to when an exhibit closes. */
+interface Place { element: Element | null; lab: LabId; panel: number; page: number }
+
 const MODES: Array<{ id: AtlasMode; label: string; hint: string }> = [
   { id: "explore", label: "Explore", hint: "Move freely between stages and entries" },
   { id: "guided", label: "Guided", hint: "Follow a tour, one stop at a time" },
-  { id: "trace", label: "Trace", hint: "Follow one observable back toward the source" },
+  { id: "trace", label: "Trace", hint: "Follow what an observable depends on, or test what a mark can tell you" },
 ];
 
 const PICTURE_CHOICES: Array<{ value: AtlasPicture | null; label: string; hint: string }> = [
@@ -75,6 +95,13 @@ export default function AtlasExperience() {
   /** Share of the picture's height that the controls at its foot cover (0 where they sit below it). */
   const [coveredBelow, setCoveredBelow] = useState(0);
   const [clearTop, setClearTop] = useState(0);
+  const [look, setLook] = useState<LabLook>(REST_LOOK);
+  /** A tour left for a detour, and the stop it was left at. */
+  const [paused, setPaused] = useState<{ tour: string; focus: string } | null>(null);
+  const [slots, setSlots] = useState<{ glass: HTMLElement | null; bay: HTMLElement | null; panel: HTMLElement | null }>({ glass: null, bay: null, panel: null });
+  const setGlassSlot = useCallback((glass: HTMLElement | null) => setSlots((now) => ({ ...now, glass })), []);
+  const setBaySlot = useCallback((bay: HTMLElement | null) => setSlots((now) => ({ ...now, bay })), []);
+  const setPanelSlot = useCallback((element: HTMLElement | null) => setSlots((now) => ({ ...now, panel: element })), []);
 
   const frame = useRef<HTMLElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -83,6 +110,11 @@ export default function AtlasExperience() {
   const dock = useRef<HTMLDivElement>(null);
   const topbar = useRef<HTMLDivElement>(null);
   const wantsFocus = useRef(false);
+  const labHeading = useRef<HTMLHeadingElement>(null);
+  /** The next change of address is a deliberate step, so Back returns to where the visitor was. */
+  const nextStep = useRef(false);
+  const place = useRef<Place | null>(null);
+  const glassBus = useMemo(() => new GlassBus(), []);
   const plateBus = useMemo(() => new PlateBus(), []);
   const shareTimer = useRef<number | null>(null);
 
@@ -98,7 +130,11 @@ export default function AtlasExperience() {
   useEffect(() => {
     if (!hydrated) return;
     const url = writeAddress(new URL(window.location.href), address);
-    if (url.toString() !== window.location.href) window.history.replaceState(window.history.state, "", url);
+    if (url.toString() !== window.location.href) {
+      if (nextStep.current) window.history.pushState({ ...window.history.state, atlasLab: Boolean(address.lab) }, "", url);
+      else window.history.replaceState(window.history.state, "", url);
+    }
+    nextStep.current = false;
   }, [address, hydrated]);
 
   useEffect(() => {
@@ -148,6 +184,12 @@ export default function AtlasExperience() {
   // A trace is watched from the overview, so the whole bundle of rays stays in sight.
   const onPlate = address.view !== "instrument";
   const cameraStage: AtlasStageId = onPlate ? "readout" : address.mode === "trace" ? "overview" : address.stage;
+  const { lab, aperture, probe } = address;
+  const scene: SceneState = useMemo(
+    () => (lab ? sceneOfLab(lab, look) : { ...REST_SCENE, view: onPlate ? "plate" : cameraStage, blank: onPlate, aperture, probe }),
+    [lab, look, onPlate, cameraStage, aperture, probe],
+  );
+  const labRoom = lab && slots.glass && slots.bay && slots.panel ? (slots as { glass: HTMLElement; bay: HTMLElement; panel: HTMLElement }) : null;
 
   const trace = useMemo(() => {
     if (route) return { groupId: routeSector(route), at: partOfEntry(address.focus) ?? ("readout" as const) };
@@ -163,6 +205,27 @@ export default function AtlasExperience() {
     setAddress(change);
   }, []);
 
+  // ── Exhibits: a layer over whatever is showing.
+  const showLab = useCallback((next: Lab) => setAddress((current) => ({ ...current, lab: next })), []);
+  const openLab = useCallback((id: LabId) => {
+    setPanelOpen(true);
+    if (!place.current) place.current = { element: document.activeElement, lab: id, panel: panel.current?.scrollTop ?? 0, page: window.scrollY };
+    setLook(REST_LOOK);
+    nextStep.current = true;
+    showLab(freshLab(id));
+  }, [showLab]);
+  const closeLab = useCallback(() => {
+    // An exhibit opened from here leaves by the way it came; one opened from a link has nothing behind it.
+    if ((window.history.state as { atlasLab?: boolean } | null)?.atlasLab) window.history.back();
+    else setAddress((current) => ({ ...current, lab: null }));
+  }, []);
+  const labReady = useCallback(() => {
+    // On arrival from a link nothing has been pressed yet: leave the focus at the top of the page.
+    if (place.current) labHeading.current?.focus({ preventScroll: true });
+    if (panel.current) panel.current.scrollTop = 0;
+  }, []);
+  const changeLook = useCallback((next: Partial<LabLook>) => setLook((current) => ({ ...current, ...next })), []);
+
   const goStage = useCallback((stage: AtlasStageId) => {
     update((current) => ({ ...current, mode: "explore", trace: null, stage, focus: null, tab: "overview", view: "instrument" }));
   }, [update]);
@@ -171,15 +234,24 @@ export default function AtlasExperience() {
     const target = atlasNodeMap.get(id);
     if (!target) return;
     setPanelOpen(true);
+    if (address.lab) { nextStep.current = true; place.current = null; }
+    if (address.mode === "guided" && address.focus && !findTour(address.tour).nodeIds.includes(id)) setPaused({ tour: address.tour, focus: address.focus });
     update((current) => {
       const inTour = current.mode === "guided" && findTour(current.tour).nodeIds.includes(id);
       const inTrace = current.mode === "trace" && Boolean(findRoute(current.trace)?.nodeIds.includes(id));
       const mode: AtlasMode = inTour ? "guided" : inTrace ? "trace" : "explore";
       // An entry about the readout can be read beside a plate view; any other returns to the whole instrument.
       const view: AtlasViewId = inTour ? viewForEntry(id, current).view : target.stage === "readout" && !inTrace ? current.view : "instrument";
-      return { ...current, ...(inTour ? viewForEntry(id, current) : {}), view, mode, trace: inTrace ? current.trace : null, focus: id, stage: target.stage, tab: "overview" };
+      return { ...current, ...(inTour ? viewForEntry(id, current) : {}), view, mode, trace: inTrace ? current.trace : null, focus: id, stage: target.stage, tab: "overview", lab: null };
     });
-  }, [update]);
+  }, [address.focus, address.lab, address.mode, address.tour, update]);
+
+  const resumeTour = useCallback(() => {
+    if (!paused) return;
+    setPaused(null);
+    setPanelOpen(true);
+    update((current) => ({ ...current, ...viewForEntry(paused.focus, current), mode: "guided", tour: paused.tour, trace: null, focus: paused.focus, stage: atlasNodeMap.get(paused.focus)!.stage, tab: "overview", lab: null }));
+  }, [paused, update]);
 
   const closeEntry = useCallback(() => {
     update((current) => ({ ...current, mode: "explore", trace: null, focus: null, tab: "overview" }));
@@ -188,6 +260,7 @@ export default function AtlasExperience() {
   const startTour = useCallback((id: string) => {
     const next = findTour(id);
     const first = next.nodeIds[0];
+    setPaused(null);
     setPanelOpen(true);
     update((current) => ({
       ...current, ...viewForEntry(first ?? null, current), mode: "guided", tour: next.id, trace: null, focus: first ?? null,
@@ -301,12 +374,30 @@ export default function AtlasExperience() {
     if (panel.current) panel.current.scrollTop = 0;
   }, [address.focus, address.stage, address.mode, address.trace, address.view]);
 
+  // ── When an exhibit closes, everything is where it was: page, panel and the control that opened it.
+  const labOpen = Boolean(address.lab);
+  useEffect(() => {
+    if (labOpen || !place.current) return;
+    const { element, lab: id, panel: panelTop, page } = place.current;
+    place.current = null;
+    if (panel.current) panel.current.scrollTop = panelTop;
+    window.scrollTo({ top: page, behavior: "instant" });
+    const back = element instanceof HTMLElement && element.isConnected && element !== document.body ? element : frame.current?.querySelector<HTMLElement>(`[data-open-lab="${id}"]`);
+    (back ?? heading.current)?.focus({ preventScroll: true });
+  }, [labOpen]);
+
   // ── Links in the page below the instrument open their entry up here.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-atlas-entry], a[data-atlas-stage], a[data-atlas-view]");
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-atlas-entry], a[data-atlas-stage], a[data-atlas-view], a[data-atlas-lab]");
       if (!link) return;
+      if (link.dataset.atlasLab) {
+        event.preventDefault();
+        openLab(link.dataset.atlasLab as LabId);
+        frame.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        return;
+      }
       const wantedView = link.dataset.atlasView;
       if (wantedView === "boundary" || wantedView === "history" || wantedView === "instrument") {
         event.preventDefault();
@@ -327,7 +418,7 @@ export default function AtlasExperience() {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [goStage, openEntry, reducedMotion, setView]);
+  }, [goStage, openEntry, openLab, reducedMotion, setView]);
 
   // ── Keyboard.
   useEffect(() => {
@@ -340,7 +431,12 @@ export default function AtlasExperience() {
         setSearchOpen(true);
         return;
       }
-      if (typing || searchOpen || aboutOpen || target?.closest('[role="tablist"]')) return;
+      if (event.key === "Escape" && address.lab && !searchOpen && !aboutOpen) {
+        event.preventDefault();
+        closeLab();
+        return;
+      }
+      if (typing || searchOpen || aboutOpen || address.lab || target?.closest('[role="tablist"]')) return;
       // Only while the instrument is in view; further down the page the keys belong to the page.
       const box = frame.current?.getBoundingClientRect();
       if (!box || box.bottom < 160 || box.top > window.innerHeight - 160) return;
@@ -370,7 +466,7 @@ export default function AtlasExperience() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [aboutOpen, address, closeEntry, goStage, route, searchOpen, setAperture, setBearing, setHistory, setProbe, setView, stepTour, stepTrace, update]);
+  }, [aboutOpen, address, closeEntry, closeLab, goStage, route, searchOpen, setAperture, setBearing, setHistory, setProbe, setView, stepTour, stepTrace, update]);
 
   // ── The "About this picture" dialog.
   useEffect(() => {
@@ -383,12 +479,18 @@ export default function AtlasExperience() {
   const percent = Math.round(address.aperture * 100);
   const plateSummary = address.view === "boundary" ? evaluateBoundary(address.boundary).summary : address.view === "history" ? evaluateHistory(address.history).summary : "";
   const instrumentDescription = `Shadow Theory drawn as one instrument: a source lamp, the law optics, an iris, a glass field cell and a round readout plate, in a row on a rail, with a spiral galaxy beyond the plate. Showing ${stageMeta[address.mode === "trace" ? "overview" : address.stage].title}. The iris is ${percent} percent open. ${apertureWords(address.aperture)}. Second probe: ${probeWords(address.probe)}.`;
-  const description = address.view === "boundary"
+  const description = lab
+    ? `${labMeta(lab.id).title} ${labMeta(lab.id).place}, with a spiral galaxy beyond. ${labMeta(lab.id).line}`
+    : address.view === "boundary"
     ? `The readout plate, faced, with a spiral galaxy seen through its glass. Its rim stands for boundary data and its interior for what those readings reach. ${plateSummary}`
     : address.view === "history"
       ? `The readout plate, faced, with a small history drawn on its glass: a source sounds three notes and a listener receives each a little later. ${plateSummary}`
       : instrumentDescription;
   const stillNote = picture && !picture.live && picture.tier === "still" && picture.reason && picture.reason !== "requested" ? stillReasonText[picture.reason] : null;
+  const resting = !lab && !onPlate && address.mode !== "guided" && !route;
+  const stageLab = cameraStage === "overview" ? labMeta("turn") : labsOfStage(cameraStage)[0];
+  const tabAt = TAB_AT[cameraStage === "overview" ? "readout" : cameraStage];
+  const closeLabel = tourIndex >= 0 ? `Resume stop ${tourIndex + 1}` : node ? `Back to ${node.shortLabel || node.label}` : address.mode === "trace" ? "Back to Trace" : address.stage === "overview" ? "Return to the instrument" : `Back to ${stageMeta[address.stage].label}`;
   const isStill = picture ? picture.tier === "still" : address.picture === "still";
 
   return (
@@ -398,6 +500,7 @@ export default function AtlasExperience() {
       data-panel={panelOpen ? "open" : "closed"}
       data-mode={address.mode}
       data-view={address.view}
+      data-lab={lab?.id}
       data-picture={isStill ? "still" : "live"}
       data-ready={hydrated ? "true" : undefined}
       aria-label="The Reality Atlas, interactive"
@@ -406,7 +509,7 @@ export default function AtlasExperience() {
         <div ref={topbar} className="atlas-topbar">
           <div className="atlas-heading">
             <h1 className="atlas-title">The Reality Atlas</h1>
-            <p className="atlas-subtitle">Shadow Theory as one instrument, from source to readout.</p>
+            <p className="atlas-subtitle">{opening.line}</p>
           </div>
           <div className="atlas-modes" role="group" aria-label="Mode">
             {MODES.map((mode) => (
@@ -441,12 +544,12 @@ export default function AtlasExperience() {
         </div>
 
         <AtlasStage
-          stage={cameraStage}
-          aperture={address.aperture}
+          scene={scene}
+          focusPart={lab ? null : stagePart[cameraStage]}
           onApertureChange={setAperture}
-          probe={address.probe}
-          plateView={onPlate}
           plateBus={plateBus}
+          glassBus={glassBus}
+          exhibit={Boolean(lab)}
           highlightGroup={highlightGroup}
           trace={trace}
           groups={readoutGroups}
@@ -460,17 +563,26 @@ export default function AtlasExperience() {
           clearTop={clearTop}
           description={description}
         >
-          <AtlasPlateLayer bus={plateBus} view={address.view} boundary={address.boundary} history={address.history} reducedMotion={reducedMotion} onBearing={setBearing} />
+          {resting && stageLab ? (
+            <BenchTab key={stageLab.id} covered={coveredBelow} bus={glassBus} at={tabAt} href={stageLab.id === "turn" ? "#worked-mark" : `/atlas?lab=${stageLab.id}&v=1`} lab={stageLab.id} onOpen={() => openLab(stageLab.id)} rest={cameraStage === "overview" ? [68, 62] : [44, 70]}>{stageLab.action}</BenchTab>
+          ) : null}
+          {!lab && !onPlate && node?.id === "realization-seed" && address.mode !== "trace" ? <BenchTab key="case" kind="note" covered={coveredBelow} bus={glassBus} at={COUPLING_RING} rest={[50, 40]}>Prepared case</BenchTab> : null}
+          <div ref={setGlassSlot} className="atlas-glass" />
+          <AtlasPlateLayer bus={plateBus} view={lab ? "instrument" : address.view} boundary={address.boundary} history={address.history} reducedMotion={reducedMotion} onBearing={setBearing} />
         </AtlasStage>
 
         <div ref={dock} className="atlas-dock">
-          {address.mode === "guided" ? (
+          <div ref={setBaySlot} className="atlas-bay" />
+          {paused && !lab && address.mode !== "guided" ? (
+            <button type="button" className="atlas-resume" onClick={resumeTour}>Resume stop {findTour(paused.tour).nodeIds.indexOf(paused.focus) + 1} of the tour →</button>
+          ) : null}
+          {lab ? null : address.mode === "guided" ? (
             <TourBar tour={tour} index={tourIndex} onStep={stepTour} onTour={startTour} onExit={() => setMode("explore")} />
           ) : null}
-          {route ? (
+          {route && !lab ? (
             <TraceBar route={route} index={routeIndex} onStep={stepTrace} onSelect={openEntry} onExit={chooseTrace} />
           ) : null}
-          <div className="atlas-dock-row">
+          <div className="atlas-dock-row" hidden={Boolean(lab)}>
             <div className="atlas-dock-left">
               <ViewSwitch view={address.view} onView={(view) => setView(view)} />
               <div className="atlas-dock-links">
@@ -504,8 +616,11 @@ export default function AtlasExperience() {
       </div>
 
       <aside ref={panel} id="atlas-panel" className="atlas-panel" aria-label="Reading panel" hidden={!panelOpen}>
+        <div ref={setPanelSlot} className="atlas-lab-panel" hidden={!lab} />
+        {/* The page underneath stays as it was, out of sight, so closing an exhibit returns to it exactly. */}
+        <div hidden={Boolean(lab)}>
         {address.mode === "trace" && !route ? (
-          <TraceChooser onStart={startTrace} onHover={setHoverRoute} headingRef={heading} />
+          <TraceChooser onLab={openLab} onStart={startTrace} onHover={setHoverRoute} headingRef={heading} />
         ) : node ? (
           <EntryView
             key={node.id}
@@ -516,6 +631,7 @@ export default function AtlasExperience() {
             onBack={closeEntry}
             onShare={share}
             shared={shared}
+            onLab={openLab}
             headingRef={heading}
             plate={entryViews[node.id] ? { label: entryViews[node.id].label, shown: address.view === entryViews[node.id].view, onShow: () => showEntryOnPlate(node.id) } : undefined}
             context={
@@ -539,12 +655,22 @@ export default function AtlasExperience() {
             onAboutPicture={() => setAboutOpen(true)}
             probe={address.probe}
             onProbe={setProbe}
+            onLab={openLab}
             headingRef={heading}
           />
         )}
+        </div>
       </aside>
 
-      <AtlasSearch open={searchOpen} onClose={() => setSearchOpen(false)} onSelect={openEntry} />
+      {lab && labRoom ? (
+        <LabHost
+          lab={lab} onReady={labReady} onLab={showLab} look={look} onLook={changeLook} onEntry={openEntry}
+          onClose={closeLab} closeLabel={closeLabel} onShare={share} shared={shared} reducedMotion={reducedMotion}
+          bus={glassBus} slots={labRoom} headingRef={labHeading}
+        />
+      ) : null}
+
+      <AtlasSearch open={searchOpen} onClose={() => setSearchOpen(false)} onSelect={openEntry} onLab={openLab} />
 
       <dialog
         ref={aboutDialog}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProofMap from "@/components/rh-museum/proof-map";
 import { OaRef, OpenAiCredit, OpenAiProvenance, OpenAiStatusRow, OpenAiSubnav, PaperPage } from "@/components/rh-museum/openai-frame";
 import TourStrip from "@/components/rh-museum/tour-strip";
-import { Section, Wayfinding } from "@/components/rh-museum/frame";
+import { Relief, Section, Wayfinding } from "@/components/rh-museum/frame";
 import { openAiGallery, openAiName, openAiSection, openAiStatement } from "@/config/rh-museum-openai";
 import { exhibitUrl } from "@/lib/rh-museum/exhibits";
 
@@ -27,6 +27,7 @@ export default function OpenAiProofRoute() {
       <Wayfinding current="openai-erh" />
       <header className="rhm-exhibit-head">
         <div className="rhm-wrap">
+          <Relief name="openai-erh" long />
           <p className="rhm-label">Gallery 13 · The proof route</p>
           <h1>From a zero off the line to a contradiction, in six parts</h1>
           <div style={{ marginTop: "1.4rem" }}><OpenAiStatusRow /></div>

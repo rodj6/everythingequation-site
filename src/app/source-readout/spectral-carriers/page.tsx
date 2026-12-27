@@ -1,3 +1,4 @@
+import { shadeStyle } from '@/components/face';
 import Link from 'next/link';
 import type {Metadata} from 'next';
 import {spectralEditions,spectralHub} from '@/config/paper-integrations';
@@ -23,7 +24,7 @@ export default function SpectralCarriers() {
       <div className="sr-publication-body">
         <h2>Follow the carrier from structure to dynamics.</h2>
         <p>The spectral comparisons show what the chosen readouts share. The generation results explain how distinct mechanisms can produce the observed profiles. The adaptive series shows how reciprocal memory changes response, what external power sustains, and how preparation controls switching. Each paper keeps its own hypotheses and supplies the complete mathematical argument.</p>
-        <ol className="pi-chapter-list">{series.map(p=><li key={p.id}><Link href={p.url} prefetch={false}><h3>{p.title}</h3><p>{p.description}</p><span>Read the full edition →</span></Link></li>)}</ol>
+        <ol className="pi-chapter-list">{series.map(p=><li key={p.id} style={shadeStyle(p.url)}><Link href={p.url} prefetch={false}><h3>{p.title}</h3><p>{p.description}</p><span>Read the full edition →</span></Link></li>)}</ol>
         <p><Link href="/source-readout/transport-projective">Related source–readout realization: transport and projective reduction in gravity →</Link></p>
       </div>
     </article>

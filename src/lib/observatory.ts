@@ -27,6 +27,36 @@ export function instrumentsForPaper(paper: string, chapter?: string) {
     source.paper === paper && (!chapter || chapter === source.chapter)))
 }
 
+// Editorial links for a publication. Fail closed if the guide loses its
+// originating passage or a chapter's selected experiment.
+const publicationPaths: Record<string, { origin: string; defaultExhibit: string; chapters: Record<string,string> }> = {
+  "two-geometries": {
+    origin: "section-1#sub-1.3",
+    defaultExhibit: "two-geometries",
+    chapters: {
+      "section-1": "one-reflection", "section-2": "one-reflection",
+      "section-3": "euclidean-test", "section-4": "euclidean-test",
+      "section-5": "euclidean-test", "section-6": "euclidean-test",
+      "section-9": "hidden-prime",
+    },
+  },
+}
+
+export function publicationPath(id: string, study: {instrument: string; feature: string}, chapter?: string) {
+  const path = publicationPaths[id]
+  const instrument = instruments.find(item => item.slug === study.instrument)
+  if (!path || instrument?.research?.paper !== id || instrument.research.href !== study.feature)
+    throw Error("Missing originating instrument for " + id)
+  const origin = "/research/" + id + "/" + path.origin
+  if (!instrument.sources.some(row => row.href === origin && row.page))
+    throw Error("Missing source passage for " + id)
+  const fragment = (chapter && path.chapters[chapter]) || path.defaultExhibit
+  const experiment = study.feature + "#" + fragment
+  if (!instrument.research.exhibits.some(item => item.href === experiment))
+    throw Error("Missing experiment " + experiment)
+  return { instrument, origin, experiment }
+}
+
 export function observatoryManifest() {
   const absolute = (path: string) => new URL(path, site.url).href
   return {
@@ -54,6 +84,13 @@ export function observatoryManifest() {
       scope: item.scope,
       guide: absolute("/observatory/Field_Guide.pdf#page=" + item.guidePage),
       relatedLab: item.lab && { title: item.lab.label, url: absolute(item.lab.href) },
+      research: item.research && {
+        paper: item.research.paper,
+        title: item.research.title,
+        url: absolute(item.research.href),
+        reader: absolute("/research/" + item.research.paper),
+        exhibits: item.research.exhibits.map(e => ({ label: e.label, url: absolute(e.href) })),
+      },
       sources: item.sources.map(({ label, href, paper, chapter, record, page, pdf }) => {
         return {
           label, url: absolute(href), page, paper, chapter, record,

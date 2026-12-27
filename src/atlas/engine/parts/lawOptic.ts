@@ -12,6 +12,8 @@ import { enableShadows, engravedBand, type EngravingFonts } from "./bench";
 
 export interface LawOpticPart {
   group: THREE.Group;
+  /** Draw the two glass elements out of the barrel (1) or seat them (0). */
+  setApart: (amount: number) => void;
 }
 
 const OUTER = 0.63;
@@ -56,6 +58,10 @@ export function createLawOptic(kit: MaterialKit, fonts: EngravingFonts, postTop:
   );
   group.add(band);
 
+  // Each element leaves the barrel with its own retaining ring.
+  const ahead = new THREE.Group();
+  const behind = new THREE.Group();
+  group.add(ahead, behind);
   // Retaining rings, front and back.
   for (const side of [-1, 1]) {
     const a = Math.min(side * (HALF - 0.05), side * (HALF - 0.012));
@@ -73,18 +79,34 @@ export function createLawOptic(kit: MaterialKit, fonts: EngravingFonts, postTop:
       ),
       kit.brass,
     );
-    group.add(ring);
+    (side < 0 ? ahead : behind).add(ring);
   }
 
   // The glass: a biconvex element and a thinner plano-convex one behind it.
   const front = new THREE.Mesh(turned(lensProfile(OPTICS.lensRadius, 0.05, 0.125, 0.08), 96), kit.glass);
   front.position.x = 0.045;
   front.userData.noShadow = true;
-  group.add(front);
+  behind.add(front);
   const rear = new THREE.Mesh(turned(lensProfile(OPTICS.lensRadius - 0.01, 0.04, 0.02, 0.07), 96), kit.glass);
   rear.position.x = -0.115;
   rear.userData.noShadow = true;
-  group.add(rear);
+  ahead.add(rear);
+  const rods = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    const a = Math.PI / 6 + (i * Math.PI * 2) / 3;
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 16), kit.rod);
+    rod.rotation.z = Math.PI / 2;
+    rod.position.set(0, Math.sin(a) * (BORE - 0.012), Math.cos(a) * (BORE - 0.012));
+    rods.add(rod);
+  }
+  group.add(rods);
+  const setApart = (amount: number) => {
+    ahead.position.x = -0.5 * amount;
+    behind.position.x = 0.52 * amount;
+    rods.visible = amount > 0.002;
+    rods.scale.x = 0.36 + 1.02 * amount;
+    rods.position.x = 0.01 * amount;
+  };
 
   const legend = engravedBand(OUTER + 0.001, 0.12, 0.95, 0.55, [120, 600], (ctx, w, h) => {
     // The band is narrow along the axis and long around the barrel, so the
@@ -115,5 +137,6 @@ export function createLawOptic(kit: MaterialKit, fonts: EngravingFonts, postTop:
 
   group.position.set(STATION_X.law, LEVEL.axis, 0);
   enableShadows(group);
-  return { group };
+  setApart(0);
+  return { group, setApart };
 }

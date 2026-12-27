@@ -62,6 +62,7 @@ export interface LoadedPaper {
   summary?: string;
   version?: string;
   date?: string;
+  dateKind?: 'web-edition';
   zenodoId?: string;
   doi?: string;
   /** Complete local edition and original source downloads, when supplied. */
@@ -216,7 +217,8 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
       edition.pdf !== raw.pdfUrl || (edition.tex ?? null) !== (raw.texUrl ?? null) ||
       (edition.reproducibilityZip ?? null) !== (raw.reproducibilityZipUrl ?? null) ||
       raw.webUrl !== '/research/' + slug || edition.recordUrl !== expectedRecordUrl ||
-      (edition.version ? 'Version ' + edition.version : undefined) !== raw.version)) {
+      // A catalog version such as "Edition 1.0" or "Revision 02" already names itself.
+      (edition.version ? (/^(?:Edition|Revision|Version)\b/.test(edition.version) ? edition.version : 'Version ' + edition.version) : undefined) !== raw.version)) {
       throw new Error('Reconcile papers.yaml with research-editions/catalog.json for ' + rawId);
     }
     const quantumResearch = quantumResearchPublications.find(p => p.paperSlug === slug);
@@ -348,6 +350,7 @@ async function loadPapersUncached(): Promise<LoadedPaper[]> {
       summary: rh?.description ?? readingEdition?.description ?? raw.summary,
       version: rh ? `Version ${rh.version}` : quantumResearch ? quantumResearch.version : research ? `Version ${research.version}` : publication ? (consciousness ? publication.version : `Version ${publication.version}`) : raw.version,
       date: rh?.date ?? readingEdition?.publicationDate ?? research?.date ?? publication?.published ?? raw.date ?? metadata?.published,
+      dateKind: raw.dateKind,
       webUrl: sourceReadout ? paperUrl(sourceReadout) : rh?.route ?? readingEdition?.route ?? integrated?.url ?? research?.url ?? publication?.webUrl ?? raw.webUrl,
       pdfUrl: rh?.pdfUrl ?? readingEdition?.pdfUrl ?? sourceReadout?.pdfUrl ?? integrated?.pdfUrl ?? research?.pdfUrl ?? publication?.pdfUrl ?? raw.pdfUrl,
       supplementPdfUrl: raw.supplementPdfUrl,

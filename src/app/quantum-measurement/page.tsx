@@ -1,4 +1,6 @@
 import ResearchShelf from '@/components/research-shelf';
+import { SoundingLink } from '@/components/shadow-research';
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import QuantumProgramme from "@/components/quantum-programme";
@@ -28,30 +30,27 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-static";
 
+/** The picture of a work: the still of the shadow its own page casts. */
+const shade = (work: string) => ({ "--shade": `url(/shadow/v2/still-quantum-measurement-${work}.webp)` }) as CSSProperties;
+
 function CompletionPortrait() {
   return <figure className="qm-hero-art">
-    <svg viewBox="0 0 410 400" role="img" aria-labelledby="qm-portrait-title qm-portrait-desc">
+    <div className="qm-apparatus">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/shadow/v2/prog-apparatus.webp" width={1230} height={1290} alt="" loading="lazy" decoding="async" aria-hidden="true"/>
+    <svg viewBox="0 0 410 430" role="img" aria-labelledby="qm-portrait-title qm-portrait-desc">
       <title id="qm-portrait-title">Two constitutive routes from a source to physical records</title>
       <desc id="qm-portrait-desc">A shared source/readout question branches into a cyan pilot-medium route with discrete events and a violet massive-configuration route with continuous positions. Both routes have their own material records. The connecting lines show the programme structure, not a mathematical derivation between theories.</desc>
-      <defs><radialGradient id="qm-portrait-glow"><stop stopColor="#7c8392" stopOpacity=".18"/><stop offset="1" stopColor="#7c8392" stopOpacity="0"/></radialGradient><linearGradient id="qm-cyan-trace" x2="0" y2="1"><stop stopColor="#85d1db" stopOpacity=".12"/><stop offset="1" stopColor="#85d1db"/></linearGradient></defs>
-      <circle cx="205" cy="200" r="183" fill="url(#qm-portrait-glow)"/>
-      {[82,135,182].map(r=><circle key={r} cx="205" cy="197" r={r} fill="none" stroke="#828896" strokeOpacity=".15" strokeDasharray={r===135?"2 7":undefined}/>)}
-      <path d="M25 197 H385 M205 15 V378" stroke="#828896" strokeOpacity=".12"/>
-      <text x="205" y="44" textAnchor="middle" fill="#b7bac2" fontSize="10" letterSpacing="2.3">SOURCE / READOUT</text>
-      <circle cx="205" cy="91" r="24" fill="#1c1f24" stroke="#b4b8c0" strokeOpacity=".5"/><text x="205" y="101" fill="#edeae3" textAnchor="middle" fontFamily="Georgia,serif" fontSize="31">Ψ</text>
-      <path d="M193 114 C183 154 101 127 92 183 M217 114 C229 154 309 127 318 183" fill="none" stroke="#8b919f" strokeWidth="1.2" strokeDasharray="3 5"/>
-      <text x="92" y="176" textAnchor="middle" fill="#85d1db" fontSize="9" letterSpacing="1.3">PILOT MEDIUM</text>
-      <text x="317" y="176" textAnchor="middle" fill="#c5b8ea" fontSize="9" letterSpacing="1.2">MASSIVE CONFIGURATION</text>
-      <path d="M62 252 H82 V227 H101 V206 H122 V230 H143" fill="none" stroke="#85d1db" strokeWidth="2"/>
-      {[{x:62,y:252},{x:82,y:227},{x:101,y:206},{x:122,y:230}].map(({x,y})=><circle key={x} cx={x} cy={y} r="4" fill="#85d1db"/>)}
-      <path d="M269 254 C284 256 279 201 298 205 S305 247 328 229 S348 219 358 223" fill="none" stroke="#c5b8ea" strokeWidth="2"/>
-      <circle cx="328" cy="229" r="4" fill="#c5b8ea"/>
-      <text x="101" y="286" textAnchor="middle" fill="#acb0b9" fontFamily="Georgia,serif" fontSize="15">λ = [J]₊ / w</text>
-      <text x="312" y="286" textAnchor="middle" fill="#ac9fd0" fontFamily="Georgia,serif" fontSize="15">Q̇ = j / ρ</text>
-      <path d="M102 300 V322 M313 300 V322" stroke="#7e8594" strokeDasharray="2 5"/>
-      <rect x="54" y="327" width="99" height="32" rx="4" fill="#1c1e22" stroke="#85d1db" strokeOpacity=".4"/><text x="104" y="347" textAnchor="middle" fill="#85d1db" fontSize="9" letterSpacing="1.3">ACTUAL COPIES</text>
-      <rect x="264" y="327" width="99" height="32" rx="4" fill="#25232e" stroke="#c5b8ea" strokeOpacity=".4"/><text x="314" y="347" textAnchor="middle" fill="#c5b8ea" fontSize="9" letterSpacing="1.3">FIXED ARCHIVES</text>
+      <text x="205" y="25" textAnchor="middle" className="qm-apparatus-label">SOURCE / READOUT</text>
+      <text x="205" y="104" textAnchor="middle" className="qm-apparatus-psi">Ψ</text>
+      <text x="96" y="152" textAnchor="middle" className="qm-apparatus-label is-cool">PILOT MEDIUM</text>
+      <text x="322" y="152" textAnchor="middle" className="qm-apparatus-label is-violet">MASSIVE CONFIGURATION</text>
+      <text x="100" y="333" textAnchor="middle" className="qm-apparatus-law is-cool">λ = [J]₊ / w</text>
+      <text x="310" y="333" textAnchor="middle" className="qm-apparatus-law is-violet">Q̇ = j / ρ</text>
+      <text x="100.5" y="371" textAnchor="middle" className="qm-apparatus-label is-plate is-cool">ACTUAL COPIES</text>
+      <text x="309.5" y="371" textAnchor="middle" className="qm-apparatus-label is-plate is-violet">FIXED ARCHIVES</text>
     </svg>
+    </div>
     <figcaption>Two constitutions · distinct paths · physical records</figcaption>
   </figure>;
 }
@@ -66,13 +65,14 @@ const publications = quantumPublications.map((publication, index) => ({
 export default function QuantumMeasurementPage() {
   return <div className="qm-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage",name:"Quantum Measurement and the Born Rule",description,url:`${site.url}/quantum-measurement`,author:{"@type":"Person",name:site.author.name,affiliation:{"@type":"Organization",name:site.author.affiliation}},dateModified:latestPublicationDate,hasPart:[...publications,...quantumResearchPublications].map(p=>({"@type":p.id==="monograph"?"Book":"ScholarlyArticle",name:p.title,url:`${site.url}${p.webUrl}`,identifier:p.doi,version:p.version,datePublished:p.published}))}).replace(/</g,"\\u003c")}}/>
-    <header className="qm-hero">
+    <header className="qm-hero landing-hero is-split">
       <div><p className="qm-eyebrow">Shadow Theory / Quantum foundations / October 2026</p><h1>Quantum<br/>measurement.<br/><em>From source to record.</em></h1>
         <p className="qm-hero-intro">Why the Born distribution? How does an event become a lasting record? The programme now connects equilibrium and event laws with conditional preparation, repeated position records, deterministic flows and complete source currents. Explore the constructions and read every proof online.</p>
         <div className="qm-actions"><a className="qm-button qm-button-primary" href="#retained-archives">Explore the four new papers <span aria-hidden="true">↓</span></a><a className="qm-button" href="#two-completions">Explore the mechanisms <span aria-hidden="true">↓</span></a></div>
         <p className="qm-author">Jeremy Rodgers · Independent Researcher · Updated {updatedLabel}</p>
       </div><CompletionPortrait/>
     </header>
+<SoundingLink />
 <ResearchShelf domain="Quantum Measurement" />
 
     <nav className="qm-index-bar" aria-label="Programme contents"><a href="#the-question"><span>01</span>The question</a><a href="#two-completions"><span>02</span>Two completions</a><a href="#retained-archives"><span>03</span>Four new papers</a><a href="#new-results"><span>04</span>Equilibrium and events</a><a href="#reading-paths"><span>05</span>Reading paths</a><a href="#publications"><span>06</span>Publications</a><a href="#research-status"><span>07</span>Research status</a></nav>
@@ -94,7 +94,7 @@ export default function QuantumMeasurementPage() {
     <section id="retained-archives" className="qm-section">
       <div className="qm-section-head"><div><p className="qm-eyebrow">03 / Four new research papers</p><h2>Prepare. Write. Retain.<br/>Follow the complete dynamics.</h2></div><p>The new portfolio opens the preparation and record mechanisms themselves to inspection. The source, the actual configuration law and the retained information stay in the calculation.</p></div>
       <div className="qm-archive-grid">
-        {archiveAdvances.map(result => <article key={result.id} className="qm-reading-card qm-archive-card"><p className="qm-eyebrow">{result.label}</p><h3>{result.title}</h3><p className="qm-archive-question">{result.question}</p><p>{result.body}</p><p className="qm-archive-metric">{result.metric}</p><p className="qm-archive-scope">{result.scope}</p><Link href={`/quantum-measurement/research/${result.id}`} className="qm-text-link">Read the complete article and proofs <span aria-hidden="true">↗</span></Link></article>)}
+        {archiveAdvances.map(result => <article key={result.id} className="qm-reading-card qm-archive-card qm-shaded" style={shade(`research-${result.id}`)}><p className="qm-eyebrow">{result.label}</p><h3>{result.title}</h3><p className="qm-archive-question">{result.question}</p><p>{result.body}</p><p className="qm-archive-metric">{result.metric}</p><p className="qm-archive-scope">{result.scope}</p><Link href={`/quantum-measurement/research/${result.id}`} className="qm-text-link">Read the complete article and proofs <span aria-hidden="true">↗</span></Link></article>)}
       </div>
       <aside className="qm-interface-note" aria-labelledby="qm-interface-title"><h3 id="qm-interface-title">How the four results fit</h3><p>Preparation establishes readiness under an admitted original law. Repeated recording controls a specified bank and schedule. Flow theory supplies complete histories when its analytic premises hold. Current estimates supply quantitative transport resources. Each connection requires matching the actual Hamiltonian, law, source coordinates and observables.</p><p>A restored wave factor does not create fresh actual independence. A current estimate does not become a crossing probability without a decoder. Together, the papers make these interfaces explicit and give concrete results that a complete apparatus construction can use.</p></aside>
     </section>
@@ -107,7 +107,7 @@ export default function QuantumMeasurementPage() {
           { id: "equilibrium-records", theorem: "complete-instruments-references-and-finite-histories#thm:closure", theoremLabel: "Complete finite-chain theorem", title: "Make a whole experiment autonomous", question: "Can an apparatus preserve its own earlier declarations?", body: "A semibounded model realizes each fixed finite measurement programme with a massive clock, prepared resources and Bohmian equilibrium. Absolute archive flux controls historical errors separately from the final quantum output." },
           { id: "hybrid-bell-paths", theorem: "the-complete-physical-time-bell-path-limit#thm:main", theoremLabel: "Theorem 8.1 and its path bound", title: "Recover the complete Bell path", question: "What fixes events and their timing?", body: "Calibrated carriers, independent spatial gas and finite recombination produce the complete ordinary-configuration Bell-path limit in physical time. Monomial copying cuts preserve actual earlier configurations on the clock’s first pass." },
           { id: "nonequilibrium-records", theorem: "observable-and-theorem#rad:thm:main", theoremLabel: "Theorem 19.1 and its joint record observable", title: "Faithful records beyond full equilibrium", question: "Can restricted nonequilibrium laws give calibrated histories?", body: "Two finite autonomous models prove joint earlier-label and whole-record bounds. The periodic and radial apparatuses keep their own Hamiltonians, law classes and constants, with quantitative guarantees for copying and retention." },
-        ].map(result => <article key={result.id} className="qm-reading-card"><p className="qm-eyebrow">{result.question}</p><h3>{result.title}</h3><p>{result.body}</p><Link href={`/quantum-measurement/research/${result.id}/${result.theorem}`} className="qm-text-link">{result.theoremLabel} →</Link><Link href={`/quantum-measurement/research/${result.id}`} className="qm-text-link">Read the complete paper <span aria-hidden="true">↗</span></Link></article>)}
+        ].map(result => <article key={result.id} className="qm-reading-card qm-shaded" style={shade(`research-${result.id}`)}><p className="qm-eyebrow">{result.question}</p><h3>{result.title}</h3><p>{result.body}</p><Link href={`/quantum-measurement/research/${result.id}/${result.theorem}`} className="qm-text-link">{result.theoremLabel} →</Link><Link href={`/quantum-measurement/research/${result.id}`} className="qm-text-link">Read the complete paper <span aria-hidden="true">↗</span></Link></article>)}
       </div>
       <div className="qm-comparison" role="region" aria-label="Nonequilibrium model record guarantees" tabIndex={0}><table><caption className="sr-only">Two separate effective models and their exact record bounds</caption><thead><tr><th scope="col">Finite model</th><th scope="col">Joint earlier-label and whole-record law</th><th scope="col">Actual-label copy-and-hold failure</th></tr></thead><tbody>
         <tr><th scope="row">Periodic detector</th><td>≤ 0.00443484008607784720002304</td><td>≤ 0.00232725479707784720002304</td></tr>
@@ -128,9 +128,9 @@ export default function QuantumMeasurementPage() {
     </section>
     <section id="publications" className="qm-section">
       <div className="qm-section-head"><div><p className="qm-eyebrow">06 / The publications</p><h2>The full arguments, in full view.</h2></div><p>{quantumResearchPublications.length} October research papers join the three September Version 2 publications. Every edition keeps its own statements, proofs, bibliography and publication identity.</p></div>
-      {orderedResearchPublications.map((p, index)=><article className="qm-publication" key={p.id}><span className="qm-publication-number">{String(index + 1).padStart(2, "0")}</span><div><p className="qm-eyebrow" style={{marginTop:0,marginBottom:10}}>{archivePaperIds.includes(p.id) ? `New portfolio · P${archivePaperIds.indexOf(p.id) + 1}` : "October research paper"}</p><h3><Link href={p.webUrl}>{p.title}</Link></h3><p>{p.description}</p><p>{p.author} · {p.dateLabel}</p><div className="qm-publication-links"><a href={p.doiUrl}>DOI ↗</a><a href={p.pdfUrl}>Original PDF ↓</a><a href={p.markdownUrl}>Complete Markdown ↓</a></div></div><Link className="qm-button" href={p.webUrl}>Read online <span aria-hidden="true">↗</span></Link></article>)}
+      {orderedResearchPublications.map((p, index)=><article className="qm-publication" key={p.id} style={shade(`research-${p.id}`)}><span className="qm-publication-number">{String(index + 1).padStart(2, "0")}</span><div><p className="qm-eyebrow" style={{marginTop:0,marginBottom:10}}>{archivePaperIds.includes(p.id) ? `New portfolio · P${archivePaperIds.indexOf(p.id) + 1}` : "October research paper"}</p><h3><Link href={p.webUrl}>{p.title}</Link></h3><p>{p.description}</p><p>{p.author} · {p.dateLabel}</p><div className="qm-publication-links"><a href={p.doiUrl}>DOI ↗</a><a href={p.pdfUrl}>Original PDF ↓</a><a href={p.markdownUrl}>Complete Markdown ↓</a></div></div><Link className="qm-button" href={p.webUrl}>Read online <span aria-hidden="true">↗</span></Link></article>)}
       <h3 className="mt-10 mb-4 text-xl font-medium">The September foundation, preserved in full</h3>
-      {publications.map(p=><article className="qm-publication" key={p.slug}><span className="qm-publication-number">{p.number}</span><div><p className="qm-eyebrow" style={{marginTop:0,marginBottom:10}}>{p.kind}</p><h3><Link href={`/quantum-measurement/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p><p>{p.author} · Version {p.version} · {p.dateLabel}</p><div className="qm-publication-links"><a href={`https://doi.org/${p.doi}`}>DOI ↗</a><a href={`/publications/quantum-measurement/${p.slug}.pdf`}>Download PDF ↓</a><a href={`/publications/quantum-measurement/${p.slug}.tex`}>LaTeX source ↓</a><a href={`/publications/quantum-measurement/${p.slug}.md`}>Markdown ↓</a></div></div><Link className="qm-button" href={`/quantum-measurement/${p.slug}`}>Read online <span aria-hidden="true">↗</span></Link></article>)}
+      {publications.map(p=><article className="qm-publication" key={p.slug} style={shade(p.slug)}><span className="qm-publication-number">{p.number}</span><div><p className="qm-eyebrow" style={{marginTop:0,marginBottom:10}}>{p.kind}</p><h3><Link href={`/quantum-measurement/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p><p>{p.author} · Version {p.version} · {p.dateLabel}</p><div className="qm-publication-links"><a href={`https://doi.org/${p.doi}`}>DOI ↗</a><a href={`/publications/quantum-measurement/${p.slug}.pdf`}>Download PDF ↓</a><a href={`/publications/quantum-measurement/${p.slug}.tex`}>LaTeX source ↓</a><a href={`/publications/quantum-measurement/${p.slug}.md`}>Markdown ↓</a></div></div><Link className="qm-button" href={`/quantum-measurement/${p.slug}`}>Read online <span aria-hidden="true">↗</span></Link></article>)}
     </section>
     <section id="research-status" className="qm-section qm-status"><div><p className="qm-eyebrow">07 / Research status</p><h2>What the programme<br/>now establishes.</h2><Link href="/problems/quantum-measurement" className="qm-text-link">Results, scope and the next physical steps <span aria-hidden="true">↗</span></Link></div><div><p>The four new papers establish conditional Gaussian readiness with retained archives, a joint finite repeated-record bound, complete-current flow theorems for singular models and quantitative coherent-source current estimates. Their preparation laws, retained variables, control resources and analytic domains are part of each result. Joining these interfaces into a complete material apparatus requires those premises to be supplied together.</p><p>The earlier October papers add two equilibrium-characterization theorems, consolidate both measurement constructions and prove quantitative faithful-record results for two restricted nonequilibrium classes. Control consistency and return invariance are distinct statistical premises. The record constructions keep their own guidance, interaction and preparation requirements.</p><p>The equilibrium measurement theorem achieves arbitrary positive tolerances for fixed finite programmes and horizons using finite resources. The hybrid theorem controls complete ordinary-configuration paths; the continuous record theorems control their specified symbolic records. Gaussian resources have finite moments, rather than hard spatial or energy cutoffs.</p><p>Independent specialist review and material realization remain the next tests. A smooth isolated contact module does not yet realize the complete hybrid medium. The nonequilibrium models prescribe interactions whose full sources and loading still need a compatible material construction. Their unused error margins are available for a future proof, not established hardware errors.</p><p>The September editions retain their original text and provenance. Source/readout structure supplies the programme’s conceptual setting; the physical and statistical hypotheses are stated in the papers that use them.</p></div></section>
     <section className="qm-section qm-atlas-banner"><div><p className="qm-eyebrow">The connected framework</p><h2>See where measurement sits.</h2><p>Trace source dynamics, event selection, Born statistics and physical archives in the Reality Atlas. Its connections distinguish mathematical dependencies from conceptual relationships.</p></div><Link href="/atlas?focus=measurement-programme" className="qm-button">Explore the Reality Atlas <span aria-hidden="true">↗</span></Link></section>

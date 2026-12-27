@@ -21,11 +21,14 @@ const report = {
 // The drawing probe records coordinates and labels. It is not a raster test.
 const noop = () => {};
 const drawing = {
+  moving:false, // Match the initial, resting canvas state in engine/draw.js.
   ink:'ink', ice:'ice', gold:'gold', teal:'teal', indigo:'indigo', white:'white',
   muted:'muted', rose:'rose', faint:'faint', serif:'serif', mono:'mono',
   tag:noop, note:noop, badge:noop, legend:noop, dial:noop, haze:noop, disk:noop, ring:noop, rect:noop,
   ticks:noop, stroke:noop, fill:noop, chooseA:noop, setDepth:noop, smallScreen:false,
+  tray:noop,slab:noop,tone:colour=>colour,
   ctx:{beginPath:noop,moveTo:noop,lineTo:noop,closePath:noop,bezierCurveTo:noop,
+    rect:noop,ellipse:noop,fill:noop,createRadialGradient:()=>({addColorStop:noop}),
     createLinearGradient:()=>({addColorStop:noop})},
   spectrum:Array(9).fill('axis'),
   rad:(i,n)=>2*Math.PI*i/n,
@@ -40,7 +43,14 @@ const sample = (scene, options) => api.domain(state(scene, options));
 const arrayEqual = (actual, expected) => assert.deepEqual(structuredClone(actual), expected);
 const draw = (name, scene, options, step = 0) => {
   const calls = {};
-  for (const fn of ['hit','dot','line','txt','disk','arrow','poly','tag','badge','rect']) {
+  for (const fn of ['rect','ellipse','moveTo','lineTo']) {
+    const output=calls['canvas'+fn]=[];
+    drawing.ctx[fn]=(...args)=>{
+      assert.ok(args.every(a=>typeof a==='boolean'||Number.isFinite(a)));
+      output.push(args);
+    };
+  }
+  for (const fn of ['hit','dot','line','txt','disk','arrow','poly','tag','badge','rect','tray','slab']) {
     calls[fn] = [];
     drawing[fn] = (...args) => {
       assert.ok(args.every(a => typeof a !== 'number' || Number.isFinite(a)));
@@ -55,7 +65,7 @@ function instrument(name, check, examples) {
   const counts = {};
   check((group, quantity = 1) => { counts[group] = (counts[group] || 0) + quantity; });
   report.instruments[name] = {counts, examples:examples()};
-  console.log('PASS', name, counts);
+  if(!process.argv.includes('--preview'))console.log('PASS', name, counts);
 }
 const near = (actual, expected, absolute = 1e-12) =>
   assert.ok(Math.abs(actual - expected) <= absolute, actual + ' ≠ ' + expected + ' ± ' + absolute);
@@ -291,8 +301,20 @@ instrument('Scale', count => {
     const values=support(a,b).map(p=>t*(orderAt(b,p)-orderAt(a,p))*Math.log(p)).filter(Boolean);
     values.push(t*(Math.log(a)-Math.log(b)));
     const height=Math.max(.1,...values.map(Math.abs));
-    assert.equal(picture.rect.length,values.length);
-    for(const [i,v] of values.entries()) near(picture.rect[i][3]/180,v/height);
+    // Each actual column now has two coincident fills and a separate beam.
+    // Check both ends, and recover the sign from the side of the beam.
+    assert.equal(picture.canvasrect.length,2*values.length+1);
+    assert.deepEqual(picture.canvasrect.at(-1),[62,295.5,796,9]);
+    for(const [i,v] of values.entries()){
+      const rect=picture.canvasrect[2*i];
+      assert.deepEqual(picture.canvasrect[2*i+1],rect);
+      const [x,y,w,h]=rect;
+      assert.ok(w>0 && h>=0 && x>62 && x+w<858);
+      const top=300-180*v/height;
+      near(y,Math.min(300,top));
+      near(y+h,Math.max(300,top));
+      near((y<300?1:-1)*h/180,v/height);
+    }
     count('signed place bars',values.length);
   }
 }, () => ({ratio12to30:sample(3,{a:12,b:30})}));
@@ -326,8 +348,17 @@ instrument('Flags', count => {
     count('independent bit pairs');
   }
   const tripod=draw('drawFlags',4,{flag:1});
-  assert.equal(tripod.line.length,3);
-  const lengths=tripod.line.map(([x,y,X,Y])=>Math.hypot(x-X,y-Y));
+  // The three arms each use a dark stroke under the coloured line.
+  assert.equal(tripod.line.length,6);
+  const arms=tripod.line.filter((a,i)=>i%2===1);
+  assert.equal(arms.length,3);
+  for(const [i,a] of arms.entries()){
+    assert.deepEqual(a.slice(0,4),tripod.line[2*i].slice(0,4));
+    assert.deepEqual(a.slice(0,2),[460,308]);
+    assert.equal(a[4],'teal');
+  }
+  assert.equal(new Set(arms.map(a=>a.slice(2,4).join(','))).size,3);
+  const lengths=arms.map(([x,y,X,Y])=>Math.hypot(x-X,y-Y));
   assert.ok(lengths[0]>0);near(lengths[1],lengths[0]);near(lengths[2],lengths[0]);
   count('equal tripod arms',lengths.length);
   for(const u of [-2,0,2]) {
@@ -580,7 +611,7 @@ instrument('Marks', count => {
       const picture=draw('drawMarks',7,{curve:t,a:1,b:1},1);
       const label=picture.txt.find(([text,x])=>text==='0' && (q===3?x<460:x>460));
       const identity=picture.hit[q===3?0:n];
-      near(Math.hypot(label[1]-identity[0],label[2]-identity[1]),31);
+      near(Math.hypot(label[1]-identity[0],label[2]-identity[1]),43);
       count('rotated zero labels');
     }
     // Reference signatures are the literal paired orders, never production gcd labels.
@@ -739,6 +770,7 @@ instrument('Tensors', count => {
 
 assert.equal(Object.keys(report.instruments).length,10);
 const json=JSON.stringify(report,null,2)+'\n';
+if(process.argv.includes('--preview'))process.stdout.write(json);
 if(process.argv.includes('--check')) assert.equal(readFileSync(evidence,'utf8').replaceAll('\r\n','\n'),json);
 if(process.argv.includes('--record')) writeFileSync(evidence,json);
-console.log('PASS all ten mathematical instruments');
+if(!process.argv.includes('--preview'))console.log('PASS all ten mathematical instruments');

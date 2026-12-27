@@ -32,9 +32,9 @@ export function StageRail({ stage, onStage }: { stage: AtlasStage; onStage: (sta
 // ───────────────────────────── Iris ─────────────────────────────
 
 export function apertureWords(aperture: number): string {
-  if (aperture < 0.22) return "Stopped down: every mark distinct";
-  if (aperture < 0.62) return "Partly open";
-  return "Wide open: neighbours merge";
+  if (aperture < 0.22) return "Neighbouring marks are sharp";
+  if (aperture < 0.62) return "The edges are soft";
+  return "Neighbouring spots blur together";
 }
 
 export function ApertureControl({
@@ -55,7 +55,7 @@ export function ApertureControl({
   return (
     <div className="atlas-aperture">
       <label htmlFor="atlas-aperture-input">
-        <span className="atlas-aperture-name">Iris</span>
+        <span className="atlas-aperture-name">Iris · image clarity</span>
         <span className="atlas-aperture-words">{apertureWords(aperture)}</span>
       </label>
       <div className="atlas-aperture-track">

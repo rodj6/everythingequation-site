@@ -137,6 +137,15 @@ def report():
                     numericalEvidence=evidence['instruments'][item['name']],referenceImplementation='verify-mathematics.mjs',
                     limitsAndReference='ARITHMETIC_OBSERVATORY_MATHEMATICS.md, section '+str(i+1),
                     browser=checks[i],accessibility=access[i],layoutWidths=widths,plates=[q['id'] for q in records])
+        if slug=='signs':
+            research=item['research']
+            assert research['paper']=='two-geometries' and len(research['exhibits'])==4
+            run=read('../two-geometries/signs-browser.json')
+            assert run['passed'] and not run['errors'] and run['route']==urlparse(research['url']).path
+            research.update(calculations=APP+'sign-geometry.ts',controls=APP+'sign-exhibits.tsx',
+                            tests='scripts/research/sign-exhibits.test.mjs',
+                            finiteChecks='../two-geometries/appendix.json',
+                            browser='../two-geometries/signs-browser.json',scope='../two-geometries/SIGNS.md')
     data=dict(scope='Interactive companion. Finite calculations and selected passage verification.',
               entry=ROUTE,inputs=dict(a=[1,9999],b=[1,9999],p='Prime up to 9999. Selector supplies primes through 31, factors and a carried prime. Matrix uses 2,3,5,7.',
               k='0–10 in Residues, 1–10 for local Image, 0–12 in Flags and Rotation',validation=APP+'engine/controls.js'),

@@ -39,6 +39,14 @@ export interface MaterialKit {
   blackPaint: THREE.MeshStandardMaterial;
   glass: THREE.MeshPhysicalMaterial;
   glassBlock: THREE.MeshPhysicalMaterial;
+  /** The dark glass of the reading plates: a quiet ground for drawings. */
+  slate: THREE.MeshPhysicalMaterial;
+  /** Light passes, detail does not. */
+  frosted: THREE.MeshPhysicalMaterial;
+  /** Guide rods and arms: dark ground steel. */
+  rod: THREE.MeshStandardMaterial;
+  /** The nearly invisible leaves of the plate. */
+  leaf: THREE.MeshPhysicalMaterial;
   table: THREE.MeshStandardMaterial;
   wood: THREE.MeshPhysicalMaterial;
   cable: THREE.MeshStandardMaterial;
@@ -178,7 +186,7 @@ export function createMaterials(quality: QualitySettings): MaterialKit {
   // A physically based highlight on a smooth surface can be thousands of times
   // brighter than its surroundings; one such pixel blooms into a flare. Direct
   // specular light is capped per material: low on glass, higher on metal.
-  const limitGlints = <T extends THREE.MeshPhysicalMaterial>(material: T, limit = 0.55): T => {
+  const limitGlints = <T extends THREE.MeshStandardMaterial>(material: T, limit = 0.55): T => {
     material.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <lights_fragment_end>",
@@ -192,6 +200,20 @@ export function createMaterials(quality: QualitySettings): MaterialKit {
   const glassBlock = limitGlints(new THREE.MeshPhysicalMaterial({
     ...glassBase,
     ...(quality.transmission ? { thickness: 0.8, attenuationDistance: 4.5, dispersion: 0.5, iridescence: 0.35 } : { opacity: 0.2 }),
+  }));
+
+  const slate = limitGlints(new THREE.MeshPhysicalMaterial({
+    color: 0x0a0e13, metalness: 0, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.05,
+    transparent: true, opacity: 0.86, envMapIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false,
+  }), 0.2);
+  const frosted = limitGlints(new THREE.MeshPhysicalMaterial({
+    color: 0xb9cbd0, metalness: 0, roughness: 0.85, transparent: true, opacity: 0.55, envMapIntensity: 0.7, depthWrite: false,
+  }));
+
+  const rod = limitGlints(new THREE.MeshStandardMaterial({ color: 0x4a4f56, metalness: 1, roughness: 0.38, envMapIntensity: 0.55 }), 0.35);
+  const leaf = limitGlints(new THREE.MeshPhysicalMaterial({
+    color: 0x20343a, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.05, clearcoat: 1, clearcoatRoughness: 0.03,
+    envMapIntensity: 0.7, side: THREE.DoubleSide, depthWrite: false,
   }));
 
   // The bench stands on a dark table. Its own surface is nearly black and
@@ -228,9 +250,9 @@ export function createMaterials(quality: QualitySettings): MaterialKit {
   const rubber = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.85, metalness: 0 });
 
   for (const metal of [brass, brassKnurled, steel, anodised, anodisedSatin]) limitGlints(metal, 1.55);
-  const materials = [anodised, anodisedSatin, brass, brassKnurled, steel, blade, blackPaint, glass, glassBlock, table, woodMaterial, cable, rubber];
+  const materials = [anodised, anodisedSatin, brass, brassKnurled, steel, blade, blackPaint, glass, glassBlock, slate, frosted, leaf, rod, table, woodMaterial, cable, rubber];
   return {
-    anodised, anodisedSatin, brass, brassKnurled, steel, blade, blackPaint, glass, glassBlock, table, wood: woodMaterial, cable, rubber,
+    anodised, anodisedSatin, brass, brassKnurled, steel, blade, blackPaint, glass, glassBlock, slate, frosted, leaf, rod, table, wood: woodMaterial, cable, rubber,
     dispose: () => {
       for (const m of materials) m.dispose();
       for (const t of textures) t.dispose();

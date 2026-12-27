@@ -332,9 +332,9 @@ h_{j}(D)=log|{[u]_{D}:u∈Ω_{I,j}}|, h=log|Ω_{I,j}|, b_{j}= 2/2^{j}, c_{j}(x
 
 For integral L≥2 put the lower and upper endpoints at (0,0),(0,L) and the class legs at (b_{j}e,0) for e∈E. The tensor T_{j}(s) has coefficient V_{ai} at
 
-```text
-^{(}(i,[u]_{⊥}), (a,[u]_{⊥}), ((i,[u]_{xi(e)}))_{e∈E}^{)} (a∈ρ, i∈κ, u∈Ω_{I,j})
-```
+$$
+\big((i,[u]_\perp),\ (a,[u]_\perp),\ ((i,[u]_{x_i(e)}))_{e\in E}\big)\qquad (a\in\rho,\ i\in\kappa,\ u\in\Omega_{I,j})
+$$
 
 and is zero elsewhere. Assign weight β_{i}−c_{j}(x_{i}) to the lower endpoint letter, zero to the others.
 
@@ -592,11 +592,9 @@ Since Y_{s}(−iθ) ≥S_{i}, the spaces τ_{iθ}D_{i}, 0≤i≤n, lie in B∧o^
 
 Separate the increments at successive cuts. Set
 
-```text
-_{∨}n
-C_{0}=D_{0}∨ τ_{iθ}W_{i}∨P_{(n+1)θ}, C_{i}=C_{i−1}∨τ_{iθ}D_{i}.
-i=1
-```
+$$
+C_0=D_0\vee\bigvee_{i=1}^n \tau_{i\theta}W_i\vee P_{(n+1)\theta},\qquad C_i=C_{i-1}\vee\tau_{i\theta}D_i.
+$$
 
 Earlier terms lie below D_{i−1}, and later terms below P_{(i+1)θ}. Hence C_{i−1}≤D_{i−1}∨τ_{iθ}W_{i}∨P_{(i+1)θ}. Intersect with P_{iθ}. Modularity and purity give
 

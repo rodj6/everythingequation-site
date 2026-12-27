@@ -238,11 +238,9 @@ where the supremum takes all finite tuples of generating steps, all real paramet
 
 Lemma 7.10 (Score inequalities). The score is invariant under coordinate bijections, and with the constant of Proposition 7.7 one has 0≤𝒫(S^{⊕n}) ≤nB for n∈ℕ. For generated spaces S,V,V^{′} and any tuple U of generating steps,
 
-```text
-_{(} 𝒫(S⊕V_{)})≥𝒫(S)+𝒫(V),
-𝒫 S⊕∏U_{j} ≤𝒫(S)+H(U).
-j
-```
+$$
+\begin{aligned}\mathscr P(S\oplus V)&\ge\mathscr P(S)+\mathscr P(V),\\\mathscr P\left(S\oplus\prod_j U_j\right)&\le\mathscr P(S)+H(U).\end{aligned}
+$$
 
 For a cut of S into P,K one has
 
@@ -342,9 +340,9 @@ v≤Λ(g,S)+Λ(π,gS)−µ(S)logR−s(g).
 
 Call (u,h) a step bound if u=[∏_{j}U_{j}] and h=H(U) for a tuple of generating steps. Let 𝒞 ⊆𝒦 ×ℝ consist of
 
-```text
-^{(}j(b+u)−j(a+t),γ^{)}, t∈ℬ, γ≤v−h,
-```
+$$
+\big(j(b+u)-j(a+t),\gamma\big),\qquad t\in\mathscr B,\qquad\gamma\le v-h,
+$$
 
 for such matrix and step bounds.
 
@@ -358,15 +356,15 @@ Lemma 7.14 (Addition of bounds). Matrix bounds and step bounds are closed under 
 
 (i) For any integral injection g and generated S,
 
-```text
-^{(}[S],[gS],Λ(g,S)−µ(S)logM(g)−s(g)^{)}.
-```
+$$
+\big([S],[gS],\Lambda(g,S)-\mu(S)\log M(g)-s(g)\big).
+$$
 
 (ii) For any cut of generated S in arity I⊔J,
 
-```text
-^{(}[S],[P]+[K],Λ(π,S)−(|I|+|J|)log2^{)}.
-```
+$$
+\big([S],[P]+[K],\Lambda(\pi,S)-(|I|+|J|)\log 2\big).
+$$
 
 For every c∈ℬ there is a real w with (c,c,w) a matrix bound.
 
@@ -405,9 +403,9 @@ e_{[P]}+e_{[K]}−e_{[S]} Λ(π,S)−(|I|+|J|)log2
 
 The action of G on spaces induces h[S]=[hS] and he_{a}=e_{ha}. Enlarge M_{0} to the submonoid M by adjoining
 
-```text
-^{(}±(e_{ha}−e_{a}),0^{)} (h∈G, a∈ℬ).
-```
+$$
+\big(\pm(e_{ha}-e_a),0\big)\qquad(h\in G,\ a\in\mathscr B).
+$$
 
 Lemma 7.17 (Full projection and consistency). The projection of M onto V is surjective, and (0,γ) ∈M implies γ≤0.
 

@@ -1,0 +1,122 @@
+/* ============================================================
+   THE CASING
+   What every working instrument in the arithmetic and reflective
+   sections is built from: a brass bezel, a steel ground, lit lines,
+   keys and slides. Shared by the Observatory (.ao-engine), the
+   programme's labs (.ar-lab) and the sign and reflective
+   experiments (.sg-lab). Each page's own file only arranges them.
+   ============================================================ */
+:where(.ao, .ar, .tg) {
+  --turned: conic-gradient(from 212deg at 50% 50%, #3a2713, #c4934f 5%, #ffe8ba 9%, #b07e40 16%, #57391b 26%, #8b6231 35%, #e9c485 42%, #7c5628 50%, #2e1f10 60%, #96693a 70%, #f6d59b 78%, #8d6433 86%, #3a2713);
+  --screw: radial-gradient(circle, #1a1007 0 .055rem, #f7dba6 .07rem .12rem, #7a5527 .2rem, #2a1a0b .24rem, transparent .27rem);
+  --steel: radial-gradient(120% 90% at 22% 4%, rgb(196 142 78 / .20), transparent 58%), radial-gradient(90% 80% at 92% 104%, rgb(44 112 142 / .26), transparent 62%), linear-gradient(168deg, #121a21, #090e13);
+  --key-top: linear-gradient(180deg, #26313a, #151d24 46%, #0d1318);
+  --slot-shadow: inset 0 .16rem .3rem rgb(0 0 0 / .85), inset 0 -1px 0 rgb(255 240 210 / .10);
+}
+
+/* ---------- Bezel: a drawing under glass in a turned brass frame ---------- */
+:is(.ao-stage, .ar-lab .ar-bezel, .sg-tile svg, .rm-frame svg, .rm-bars, .tg-spectrum svg) {
+  border: .62rem solid transparent;
+  border-radius: 1.05rem;
+  background:
+    var(--screw) left .23rem top .23rem / .6rem .6rem no-repeat border-box,
+    var(--screw) right .23rem top .23rem / .6rem .6rem no-repeat border-box,
+    var(--screw) left .23rem bottom .23rem / .6rem .6rem no-repeat border-box,
+    var(--screw) right .23rem bottom .23rem / .6rem .6rem no-repeat border-box,
+    var(--steel) padding-box,
+    linear-gradient(#090e13, #090e13) padding-box,
+    var(--turned) border-box;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / .8),
+    inset 0 0 0 1px rgb(0 0 0 / .85),
+    inset 0 1.1rem 2.4rem -1.2rem rgb(0 0 0 / .9),
+    1.4rem 2.6rem 3.4rem -1.4rem rgb(0 0 0 / .9),
+    -1.4rem 1.6rem 4.4rem -2rem rgb(70 150 180 / .28);
+}
+.ar-lab .ar-bezel, .sg-tile svg, .rm-frame svg, .rm-bars, .tg-spectrum svg { padding: clamp(.35rem, 1.2vw, .8rem); }
+
+/* Ink on the glass: a warm-side shadow, a cool one, and a little light of its own. */
+.lit-ink { filter: drop-shadow(2.5px 4px 1.6px rgb(0 0 0 / .72)) drop-shadow(-2px 2px 3px rgb(60 150 180 / .20)); }
+.lit-glow { filter: drop-shadow(0 0 3px currentColor); }
+:is(.ar-lab, .sg-lab, .tg-spectrum) svg :is(circle, rect, path, polygon, g) {
+  transition: cx .38s var(--ease-out), cy .38s var(--ease-out), r .3s var(--ease-out), x .42s var(--ease-out), y .42s var(--ease-out), width .42s var(--ease-out), height .42s var(--ease-out), d .42s var(--ease-out), transform .34s var(--ease-out), fill .3s, stroke .3s, fill-opacity .3s, opacity .3s;
+}
+
+/* ---------- Keys ---------- */
+:is(.ao-engine, .ar-lab, .sg-lab, .ar-cite) :is(button, select) {
+  border: 1px solid #51646c;
+  border-radius: .5rem;
+  color: hsl(var(--accent-strong));
+  background: var(--key-top);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .13), inset 0 -2px 3px rgb(0 0 0 / .5), 0 .2rem .35rem -.1rem rgb(0 0 0 / .85), 0 .55rem .9rem -.6rem rgb(0 0 0 / .9);
+  transition: transform .16s var(--ease-out), box-shadow .22s var(--ease-out), border-color .22s, color .22s, filter .22s;
+}
+:is(.ao-engine, .ar-lab, .sg-lab, .ar-cite) :is(button, select):hover:not(:disabled) {
+  color: #e2fbfd;
+  border-color: hsl(var(--brass));
+  background: var(--key-top);
+  filter: brightness(1.18);
+}
+:is(.ao-engine, .ar-lab, .sg-lab, .ar-cite) button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 .16rem .32rem rgb(0 0 0 / .8), 0 0 0 rgb(0 0 0 / 0);
+}
+/* The chosen key is down, and the lamp behind it is on. */
+:is(.ao-engine, .ar-lab, .sg-lab) button[aria-pressed="true"] {
+  color: #1c1206;
+  font-weight: 600;
+  border-color: #ffe6b4;
+  background: radial-gradient(120% 140% at 50% 0%, #fff3d6, #f3cd8b 46%, #c8935076 140%), #d9a863;
+  box-shadow: inset 0 .14rem .3rem rgb(90 52 12 / .55), inset 0 -1px 0 rgb(255 255 255 / .5), 0 0 1.3rem -.2rem rgb(244 190 110 / .6);
+}
+:is(.ao-engine, .ar-lab, .sg-lab) button[aria-pressed="true"]:hover:not(:disabled) { color: #120b03; background: radial-gradient(120% 140% at 50% 0%, #fff8e6, #f7d79b 46%, #d8a25b 140%), #d9a863; filter: none; }
+:is(.ao-engine, .ar-lab, .sg-lab) button:disabled { box-shadow: var(--slot-shadow); background: #10161b; }
+
+/* ---------- Slides: a brass knob on an engraved scale ----------
+   --at is the knob's place from 0 to 1, set where the value is set. */
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; min-width: 0; height: 2.9rem;
+  cursor: pointer; accent-color: hsl(var(--brass));
+  background: repeating-linear-gradient(90deg, rgb(230 190 126 / .62) 0 1px, transparent 1px calc((100% - 1px) / 10)) .7rem calc(100% - .28rem) / calc(100% - 1.4rem + 1px) .42rem no-repeat;
+}
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-webkit-slider-runnable-track {
+  height: .5rem; border-radius: 1rem;
+  background: linear-gradient(90deg, #8a5f2c, #ffd591) 0 0 / calc(.7rem + (100% - 1.4rem) * var(--at, 0)) 100% no-repeat, #06090c;
+  box-shadow: var(--slot-shadow), 0 0 0 1px #3d4a51;
+}
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-moz-range-track { height: .5rem; border-radius: 1rem; background: #06090c; box-shadow: var(--slot-shadow), 0 0 0 1px #3d4a51; }
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-moz-range-progress { height: .5rem; border-radius: 1rem; background: linear-gradient(90deg, #8a5f2c, #ffd591); }
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 1.4rem; height: 1.4rem; margin-top: -.45rem; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #2b1b0b 0 9%, transparent 11%), radial-gradient(circle at 34% 26%, #fffaf0, #ffe0a4 22%, #c08a47 58%, #5c3c1a);
+  box-shadow: 0 0 0 1px #1b1107, 0 .3rem .5rem rgb(0 0 0 / .8), 0 0 1rem -.1rem rgb(255 200 120 / .55);
+  transition: transform .18s var(--ease-out), box-shadow .2s;
+}
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-moz-range-thumb {
+  width: 1.4rem; height: 1.4rem; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #2b1b0b 0 9%, transparent 11%), radial-gradient(circle at 34% 26%, #fffaf0, #ffe0a4 22%, #c08a47 58%, #5c3c1a);
+  box-shadow: 0 0 0 1px #1b1107, 0 .3rem .5rem rgb(0 0 0 / .8), 0 0 1rem -.1rem rgb(255 200 120 / .55);
+}
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
+:is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.2); box-shadow: 0 0 0 1px #1b1107, 0 .45rem .8rem rgb(0 0 0 / .8), 0 0 1.8rem .1rem rgb(255 200 120 / .8); }
+@media (pointer: coarse) {
+  :is(.ao-engine, .ar-lab, .sg-lab) input[type="range"] { height: 3.2rem; }
+  :is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-webkit-slider-thumb { width: 1.8rem; height: 1.8rem; margin-top: -.65rem; }
+}
+
+/* ---------- Readings: a dark window with warm figures ---------- */
+:is(.ar-lab .ar-stats, .sg-lab .sg-stats) {
+  border: 1px solid #2c3840; border-radius: .8rem; padding: 1rem 1.2rem;
+  background: linear-gradient(180deg, #05080b, #0b1116);
+  box-shadow: inset 0 .3rem .9rem rgb(0 0 0 / .8), 0 1px 0 rgb(255 236 200 / .09);
+}
+:is(.ar-lab .ar-stats, .sg-lab .sg-stats) dd { color: #ffdc9f; text-shadow: 0 0 1.1rem rgb(255 190 100 / .38); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ao-engine, .ar-lab, .sg-lab, .ar-cite, .tg-spectrum) :is(button, select, input, svg, svg *) { transition: none !important; }
+  :is(.ao-engine, .ar-lab, .sg-lab) input[type="range"]::-webkit-slider-thumb { transition: none; }
+}
+@media (forced-colors: active) {
+  :is(.ao-engine, .ar-lab, .sg-lab) input[type="range"] { -webkit-appearance: auto; appearance: auto; }
+}

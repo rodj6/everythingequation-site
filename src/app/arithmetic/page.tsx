@@ -5,6 +5,8 @@ import katex from "katex"
 import {
  arithmeticPublication,
  arithmeticPublicationDetails,
+ observatoryResearch,
+ observatorySeries,
  arithmeticProgramme,
  paperVArchiveBanner,
  paperVCoverage,
@@ -13,6 +15,8 @@ import {
 import catalog from "@content/research-editions/catalog.json"
 import abstracts from "./abstracts.json"
 import {Dial} from "./dial"
+import AbsoluteShtukaEntrance from "@/components/absolute-shtuka-entrance"
+import {shtukaPath,shtukaSchema} from "@/lib/absolute-shtuka"
 import {
  Prime,
  Entropy,
@@ -25,13 +29,15 @@ import {
  CopyCitation,
 } from "./experiments"
 import "./arithmetic.css"
+import "./instrument.css"
 
 export const dynamic = "force-static"
 const title="The Arithmetic Behind the Shadows"
 const isPaperVComplete = paperVCoverage.uncompiledCount === 0
-const description = isPaperVComplete
+const programmeDescription = isPaperVComplete
  ? `Six-paper arithmetic geometry programme by Jeremy Rodgers: start with Flagship Paper VI (Hexagon v1, 117 pp) on integral images, prime returns and arithmetic motion, backed by complete on-site editions of Papers I–IV, eight interactive labs, and the complete ${paperVCoverage.totalCount}-unit web edition of Paper V's 3,480-page monograph alongside full PDF and source archives.`
  : `Six-paper arithmetic geometry programme by Jeremy Rodgers: start with Flagship Paper VI (Hexagon v1, 117 pp) on integral images, prime returns and arithmetic motion, backed by Papers I–IV on site, eight interactive labs, and Paper V's 3,480-page monograph (${paperVCoverage.compiledCount} of ${paperVCoverage.totalCount} reader units compiled and indexed alongside full PDF and source archives).`
+const description = programmeDescription + " Arithmetic Observatory Research begins with Two Geometries of Arithmetic Sign Classes, from the Signs instrument."
 const image={url:"/arithmetic-preview.png",width:1200,height:630,alt:"The Arithmetic Behind the Shadows. An integer branches into its residues at successive powers of two."}
 const keywords=["Arithmetic geometry","Shadow Theory","adelic tensor comparison","rational sequence fields","Gaussian filtrations","Arakelov degree","entropy bounds","measured lattices","integral images","Smith normal form","arithmetic surfaces","prime returns","marked period comparison","Reflective Mathematics"]
 export const metadata:Metadata={
@@ -55,7 +61,9 @@ const papers=ids.map(id=>{
 })
 const schema={
  "@context":"https://schema.org", ...arithmeticProgramme, description, keywords,
- hasPart:papers.map(p=>arithmeticPublication(p.id))
+ hasPart:papers.map(p=>arithmeticPublication(p.id)),
+ // An interactive exhibition about the programme. It is not one of the papers.
+ subjectOf:shtukaSchema
 }
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"]
 function formatDate(iso:string){
@@ -96,7 +104,7 @@ function Citation({p}:{p:typeof papers[number]}){
   {p.id==="common-arithmetic-integers"&&<p>{paperVArchiveBanner}</p>}
   {p.conceptDoi&&<p><a href={"https://doi.org/"+p.conceptDoi}>Concept DOI {p.conceptDoi}</a></p>}
   <div className="ar-actions">
-   <a className="ar-cta" href={"/research/"+p.id}>Read Paper {label} →</a>
+   <a className="ar-cta btn-lit" href={"/research/"+p.id}>Read Paper {label} →</a>
    <a href={"/papers/"+p.id}>Citation &amp; record</a>
    <a href={p.pdf}>View PDF</a><a href={p.pdf} download>Download PDF ↓</a>
    {details.sourceZipUrl&&<a href={details.sourceZipUrl} download>LaTeX source (ZIP) ↓</a>}
@@ -170,7 +178,7 @@ const dependencyRows=[
 export default function Arithmetic(){
  return <article className="page-bleed ar">
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replaceAll("<","\\u003c")}}/>
-  <header className="ar-hero">
+  <header className="ar-hero landing-hero">
    <div className="ar-inner">
     <div className="ar-hcopy">
      <p className="ar-tag">Shadow Theory <span> / </span> Six-paper arithmetic geometry programme</p>
@@ -178,7 +186,8 @@ export default function Arithmetic(){
      <p className="ar-deck">Start with Flagship Paper VI for the unified picture of integral images, prime returns and arithmetic motion</p>
      <p className="ar-by">Jeremy Rodgers <span>·</span> {isPaperVComplete ? `All six papers live on site (Flagship VI & Papers I–V, including Paper V ${paperVCoverage.totalCount}/${paperVCoverage.totalCount} units & full PDF)` : `Flagship VI & Papers I–IV live on site · Paper V main body (${paperVCoverage.compiledCount}/${paperVCoverage.totalCount}) & full PDF live`}</p>
      <div className="ar-actions">
-      <a className="ar-cta" href="/research/common-integral-images">Start with Paper VI →</a>
+      <a className="ar-cta btn-lit" href="/research/common-integral-images">Start with Paper VI →</a>
+      <a className="ar-cta ar-shtuka" href={shtukaPath}>The Absolute Shtuka →</a>
       <a href="#flagship-labs">Explore Lab 7 (Prime returns) ↓</a>
       <a href="#publications">All six papers</a>
       <a href="/arithmetic/observatory">Enter the Arithmetic Observatory →</a>
@@ -189,9 +198,11 @@ export default function Arithmetic(){
   </header>
   <noscript><style>{".ar .ar-control,.ar .ar-slider,.ar button{display:none}"}</style><p className="ar-prose">The figures show the initial worked examples. Enable JavaScript to change their inputs. All papers, theorem links and citations remain available below.</p></noscript>
   <nav id="arithmetic-contents" aria-label="Arithmetic sections" className="ar-index"><div className="ar-inner">
+   <a href="#absolute-shtuka">The Absolute Shtuka</a>
    <a href="#flagship">Flagship VI</a>
    <a href="#monograph-v">Monograph V</a>
    <a href="#programme">Six-paper map</a>
+   <a href="#observatory-research">Observatory research</a>
    <a href="#flagship-labs">Prime returns (Lab 7)</a>
    <a href="#one-prime">One prime</a>
    <a href="#entropy">Entropy</a>
@@ -202,6 +213,8 @@ export default function Arithmetic(){
    <a href="#publications">Publications</a>
   </div></nav>
 
+  <AbsoluteShtukaEntrance/>
+
   <section id="flagship" className="ar-flagship" aria-labelledby="flagship-heading">
    <div className="ar-inner">
     <div className="ar-flagship-card">
@@ -211,7 +224,7 @@ export default function Arithmetic(){
       <p className="ar-lead">Prime Returns, Adelic Comparison and Arithmetic Motion. One 117-page synthesis bringing together marked integral images, five-coordinate prime return rotations, exact q = 2 readout sharpness, trace-duality equivalence with effective motion, functorial genus-two marked-period comparisons and sharp obstructions.</p>
       <p>Compiled directly from the 26 LaTeX source files identical to Hexagon v1 (all 30 reader chapters, 6 dark-theme TikZ figures, 32 theorems, 18 propositions, 3 lemmas, 3 corollaries, 2 definitions, 50 proofs and 55 references).</p>
       <div className="ar-actions">
-       <a className="ar-cta" href="/research/common-integral-images">Read Paper VI on site →</a>
+       <a className="ar-cta btn-lit" href="/research/common-integral-images">Read Paper VI on site →</a>
        <a href="/papers/common-integral-images">Citation &amp; review notes</a>
        <a href="https://hexagonmath.org/2612.03641v1">Hexagon v1 ↗</a>
        <a href="/publications/research-editions/common-integral-images.pdf" download>PDF ↓</a>
@@ -233,7 +246,7 @@ export default function Arithmetic(){
      <h3 id="monograph-v-heading">Reference monograph · A Common Arithmetic Geometry over the Integers</h3>
      <p>Published 16 December 2026 on Zenodo (DOI <a href="https://doi.org/10.5281/zenodo.25282862">10.5281/zenodo.25282862</a>, Concept DOI <a href="https://doi.org/10.5281/zenodo.25282861">10.5281/zenodo.25282861</a>). {paperVArchiveBanner}</p>
      <div className="ar-actions">
-      <a className="ar-cta" href="/research/common-arithmetic-integers">Open Paper V reader →</a>
+      <a className="ar-cta btn-lit" href="/research/common-arithmetic-integers">Open Paper V reader →</a>
       <a href="/research/common-arithmetic-integers/section-3#theorem-A">Main Theorem A (§3)</a>
       <a href="/research/common-arithmetic-integers/section-38#theorem-H">Main Theorem H (§38)</a>
       <a href="/discovery?paper=common-arithmetic-integers#index">Discovery index</a>
@@ -260,25 +273,25 @@ export default function Arithmetic(){
     <p className="ar-tag">Specialized building blocks · Full on-site editions live</p>
     <h2>Papers I through IV</h2>
     <div className="ar-blocks-grid">
-     <div className="ar-block-card">
+     <div className="ar-block-card lit">
       <span className="ar-tag">Paper I · 102 pp · Zenodo</span>
       <h3><a href="/research/sequence-fields">Rational Sequence Fields</a></h3>
       <p>Two rings (A, O) in one field; curvature kernel, normalized residue trace and formal rigidity.</p>
       <a href="#geometry">Summary ↓</a>
      </div>
-     <div className="ar-block-card">
+     <div className="ar-block-card lit">
       <span className="ar-tag">Paper II · 163 pp · Zenodo</span>
       <h3><a href="/research/measured-subspaces">Measured Subspaces</a></h3>
       <p>Conventional mathematical reconstruction of the Alpöge–Anonymous–Claude Lean 4 system and nine master estimates.</p>
       <a href="#reconstruction">Summary ↓</a>
      </div>
-     <div className="ar-block-card">
+     <div className="ar-block-card lit">
       <span className="ar-tag">Paper III · 58 pp · Zenodo</span>
       <h3><a href="/research/fixed-prime">Fixed-Prime Criterion</a></h3>
       <p>Single-prime congruence criterion for global product inequalities, sharp half-entropy bound and measured lattices.</p>
       <a href="#synthesis">Summary ↓</a>
      </div>
-     <div className="ar-block-card">
+     <div className="ar-block-card lit">
       <span className="ar-tag">Paper IV · 52 pp · Zenodo</span>
       <h3><a href="/research/integral-images">Integral Images of Three Subspaces</a></h3>
       <p>Two-row local reconstruction (6 TU / 5 general slots), positional prime losses, unimodular cycles and arithmetic surfaces.</p>
@@ -323,6 +336,18 @@ export default function Arithmetic(){
   </section>
 
   <div className="ar-inner">
+   <section id="observatory-research" className="ar-chapter" aria-labelledby="observatory-research-title">
+    <div className="ar-prose">
+     <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
+     <p className="ar-tag">Research from the instruments</p>
+     <h2 id="observatory-research-title">{observatorySeries.name}</h2>
+     {observatoryResearch.map(({id,summary,observatory})=><article key={id}>
+      <h3><a href={observatory.feature}>{observatory.title}</a></h3>
+      <p>{summary}</p>
+      <p className="ar-note">From the <a href={"/arithmetic/observatory/"+observatory.instrument}>{observatory.instrument === "signs" ? "Signs" : observatory.instrument} instrument</a> · <a href={observatory.feature}>Four experiments</a> · <a href={"/research/"+id}>Complete edition</a> · <a href={"/papers/"+id}>Citation</a></p>
+     </article>)}
+    </div>
+   </section>
    <section id="flagship-labs" className="ar-chapter">
     <div className="ar-prose">
      <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
@@ -638,7 +663,7 @@ export default function Arithmetic(){
    <section id="publications" className="ar-pubs">
     <a className="ar-up" href="#arithmetic-contents">Contents ↑</a>
     <p className="ar-tag">The six-paper research library</p>
-    <h2>Research publications</h2>
+    <h2>Core research programme · Papers I–VI</h2>
     <p>Each paper has a web edition, an original PDF and a citation you can copy. Papers IV, V and VI also include the LaTeX sources and reproducibility files.</p>
     {papers.map(p=><Citation key={p.id} p={p}/>)}
     <h3>Research, attribution and specialist-review highlights</h3>

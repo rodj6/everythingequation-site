@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import {
   angular,choices,congruence,costs,fourDimMod8Table,globalTwinsM5,inspectLatticePoint,literalImageLattice,
   neighborDecodingExamples,planeTableCounts,preparations,primeFactors,primeReturnIterate,primes,
@@ -7,6 +7,8 @@ import {
   type Matrix,type PrepId,type PresetId,type ReturnMapId,type ReturnModeId,type ReturnPrime
 } from "./calculations"
 
+// Where a slide's knob stands, from 0 to 1. The stylesheet lights the track up to it.
+const at=(value:number,min:number,max:number)=>({"--at":(value-min)/(max-min)}) as CSSProperties
 const fmt=(x:number)=>String(+x.toFixed(4)).replace("-","−")
 function MatrixView({data,title}:{data:Matrix,title:string}){
  return <div className="ar-matrix"><span>{title}</span>
@@ -53,14 +55,14 @@ function Area({geometry}:{geometry:ReturnType<typeof costs>["geometry"]}){
  const a=base*scale,b=side*scale,h=height*scale,d=projection*scale
  const x=(300-a-d)/2,y=104+b/2
  return <div className="ar-area">
-  <svg viewBox="0 0 300 210" role="img" aria-label={"Row parallelogram, base "+fmt(base)+", height "+fmt(height)+", second side "+fmt(side)}>
+  <svg className="ar-bezel" viewBox="0 0 300 210" role="img" aria-label={"Row parallelogram, base "+fmt(base)+", height "+fmt(height)+", second side "+fmt(side)}>
    <defs><pattern id="ar-plane" width="15" height="15" patternUnits="userSpaceOnUse">
-     <path d="M15 0H0V15" fill="none" stroke="#28353a" strokeWidth="1"/>
+     <path d="M15 0H0V15" fill="none" stroke="#a9d3dc" strokeOpacity=".09" strokeWidth="1"/>
    </pattern></defs>
    <rect width="300" height="210" fill="url(#ar-plane)"/>
-   <g transform={"translate("+x+","+y+")"}>
+   <g className="lit-ink" transform={"translate("+x+","+y+")"}>
     <rect x="0" y={-b} width={a} height={b} stroke="#80cbcc" fill="#74c4ca" fillOpacity=".12" strokeDasharray="5 3"/>
-    <polygon key={[a,b,h,d].join(",")} points={"0,0 "+a+",0 "+(a+d)+","+(-h)+" "+d+","+(-h)} fill="#d7ad6b" fillOpacity=".32" stroke="#f2cd8f" strokeWidth="1.7"/>
+    <polygon key={[a,b,h,d].join(",")} points={"0,0 "+a+",0 "+(a+d)+","+(-h)+" "+d+","+(-h)} fill="#e9b868" fillOpacity=".42" stroke="#ffe0a6" strokeWidth="2"/>
     {Math.abs(d)>.01&&<path d={"M"+(d<0?a+d:d)+" 0v"+(-h)} stroke="white" strokeDasharray="3 3"/>}
     <circle r="3.5" fill="#f8e2c2"/>
    </g>
@@ -119,19 +121,27 @@ export function Gaussian(){
  const {rho,w,row,graph}=angular(angle)
  return <section className="ar-lab ar-split" id="gaussian" aria-label="Two Gaussian measurements">
   <div>
-   <svg role="img" viewBox="0 0 304 304" aria-label={"Angular sectors. Joint positive mass "+fmt(w)+", disagreement "+fmt(graph)}>
+   <svg className="ar-compass" role="img" viewBox="0 0 304 304" aria-label={"Angular sectors. Joint positive mass "+fmt(w)+", disagreement "+fmt(graph)}>
+    <defs>
+     <linearGradient id="ar-ring" x1=".1" y1="0" x2=".9" y2="1"><stop stopColor="#fff0cb"/><stop offset=".2" stopColor="#c99a58"/><stop offset=".42" stopColor="#5a3d1e"/><stop offset=".6" stopColor="#d9ab67"/><stop offset=".8" stopColor="#6b4a24"/><stop offset="1" stopColor="#2f2011"/></linearGradient>
+     <radialGradient id="ar-under"><stop offset=".76" stopColor="#000" stopOpacity=".8"/><stop offset="1" stopColor="#000" stopOpacity="0"/></radialGradient>
+     <radialGradient id="ar-bowl" cx=".34" cy=".28" r=".85"><stop stopColor="#fff" stopOpacity=".30"/><stop offset=".45" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".55"/></radialGradient>
+    </defs>
+    <circle cx="164" cy="172" r="172" fill="url(#ar-under)"/>
+    <circle cx="152" cy="152" r="138" fill="none" stroke="url(#ar-ring)" strokeWidth="24"/>
     <circle cx="152" cy="152" r="126" fill="#1b2e38"/>
-    <Sector from={angle-90} to={90} color="#498e90"/>
-    <Sector from={-90} to={angle-90} color="#d7ac69"/>
-    <Sector from={90} to={angle+90} color="#d7ac69"/>
-    {[42,84,126,140].map(r=><circle key={r} cx="152" cy="152" r={r} fill="none" stroke="#f6e4bf" opacity=".35"/>)}
-    {Array.from({length:72},(_,i)=><path key={i} d={"M"+ray(i*5,140)+"L"+ray(i*5,i%3?136:130)} stroke="#d3bd92"/>)}
-    {[0,angle].map((a,i)=><g key={i} transform={"rotate("+(-a)+" 152 152)"}>
+    <Sector from={angle-90} to={90} color="#3f9296"/>
+    <Sector from={-90} to={angle-90} color="#dca957"/>
+    <Sector from={90} to={angle+90} color="#dca957"/>
+    <circle cx="152" cy="152" r="126" fill="url(#ar-bowl)"/>
+    {[42,84,126,149].map(r=><circle key={r} cx="152" cy="152" r={r} fill="none" stroke="#fff3d6" opacity=".35"/>)}
+    {Array.from({length:72},(_,i)=><path key={i} d={"M"+ray(i*5,i%3?142:146)+"L"+ray(i*5,i%3?135:130)} stroke="#1c1006" strokeWidth={i%3?.9:1.6}/>)}
+    {[0,angle].map((a,i)=><g key={i} className="ar-needle" style={{transform:"rotate("+(-a)+"deg)"}}>
      <path d="M152 26V278" stroke="#fff" opacity=".65" strokeDasharray="3 3"/>
      <path d="M152 152H253" stroke="#08090b" strokeWidth="4"/><path d="M152 152H253" stroke="#fff" strokeWidth="2"/>
      <path d="M260 152L247 146V158Z" fill="#fff"/>
     </g>)}
-    <circle cx="152" cy="152" r="4" fill="white"/>
+    <circle cx="152" cy="152" r="9" fill="url(#ar-ring)" stroke="#1a0f05"/><circle cx="152" cy="152" r="2.4" fill="#1a0f05"/>
    </svg>
    <div className="ar-key"><span>Both positive</span><span>Different signs</span></div>
   </div>
@@ -139,7 +149,7 @@ export function Gaussian(){
    <h4>Two halves, many intersections</h4>
    <p>Each arrow sets a direction. Project a circular Gaussian onto both. Each reading is positive half the time. Turn the second arrow to change how often they agree.</p>
    <label className="ar-slider">Angle α <b>{angle}°</b>
-    <input type="range" min="0" max="180" step="1" value={angle} onChange={e=>set(+e.target.value)}/>
+    <input type="range" min="0" max="180" step="1" style={at(angle,0,180)} value={angle} onChange={e=>set(+e.target.value)}/>
    </label>
    <Control title="Compare joint laws" items={["Identical","Independent","Opposite"]} value={angle/90} change={i=>set(i*90)}/>
    <dl className="ar-stats" aria-live="polite">
@@ -155,16 +165,16 @@ export function Shift(){
  const {gap,pairs}=spectrum(s)
  return <section className="ar-lab ar-split" id="shift" aria-label="Translated spectra modulo 49">
   <div>
-   <svg viewBox="-12 -12 266 266" role="img" aria-label={"Pairs of squared distances. Minimum separation "+gap}>
-    {[0,60,120,180,240].map(d=><path key={d} d={"M0 "+d+"H240M"+d+" 0V240"} stroke="#385054" strokeWidth=".6"/>)}
-    {pairs.map(([x,y],i)=><circle key={i} cx={x/2.4} cy={240-y/2.4} r={i===7||i===42?5:2.35} fill={i===7?"#ffd59b":i===42?"white":"#73c6cc"}/>)}
+   <svg className="ar-bezel" viewBox="-12 -12 266 266" role="img" aria-label={"Pairs of squared distances. Minimum separation "+gap}>
+    {[0,60,120,180,240].map(d=><path key={d} d={"M0 "+d+"H240M"+d+" 0V240"} stroke="#8cc3cc" strokeOpacity=".2" strokeWidth=".6"/>)}
+    <g className="lit-ink">{pairs.map(([x,y],i)=><circle key={i} cx={x/2.4} cy={240-y/2.4} r={i===7||i===42?5.4:2.9} fill={i===7?"#ffd59b":i===42?"white":"#7ee0e6"}/>)}</g>
    </svg>
    <small>Each of the 49 residues contributes a dot. Some dots overlap at shift zero. Horizontal and vertical positions are squared distances before and after translation, from 0 to 576.</small>
   </div>
   <div>
    <h4>Resolving a sign on a cycle</h4>
    <p>7 and −7 have the same distance to zero modulo 49. Translate both by s and take a second reading. How far apart can we keep the closest pair among all 49 answers?</p>
-   <label className="ar-slider">Shift s <b>{s}</b><input type="range" min="0" max="24" value={s} onChange={e=>set(+e.target.value)}/></label>
+   <label className="ar-slider">Shift s <b>{s}</b><input type="range" min="0" max="24" style={at(s,0,24)} value={s} onChange={e=>set(+e.target.value)}/></label>
    <dl className="ar-stats" aria-live="polite">
     <Stat name="7 · gold" value={pairs[7].join(", ")}/><Stat name="−7 · white" value={pairs[42].join(", ")}/><Stat name="Smallest gap" value={gap}/>
    </dl>
@@ -227,7 +237,7 @@ export function LiteralImageLab(){
  return <section className="ar-lab" id="literal-image" aria-label="Literal integral image versus rational saturation">
   <div className="ar-tools">
    <label className="ar-slider ar-slider-compact">Index parameter m <b>{m}</b>
-    <input type="range" min="1" max="12" step="1" value={m} onChange={e=>setM(+e.target.value)}/>
+    <input type="range" min="1" max="12" step="1" style={at(m,1,12)} value={m} onChange={e=>setM(+e.target.value)}/>
    </label>
    <Control title="Observation view" items={LATTICE_MODES} value={mode} change={setMode}/>
   </div>
@@ -237,12 +247,11 @@ export function LiteralImageLab(){
      ref={lattice} viewBox="16 4 328 244"
      role="group"
      aria-label={"Quotient lattice grid on [-4, 4] by [-3, 3] for m = "+m+". "+grid.literalCount+" literal points, "+grid.saturationAdded+" added by saturation, "+grid.totalCount+" total. Use arrow keys on a selected point to move."}
-     className="ar-lattice-svg"
+     className="ar-lattice-svg ar-bezel"
     >
-     <rect x="20" y="12" width="320" height="228" rx="4" fill="#0f1418" stroke="#2a3a42"/>
-     {Array.from({length:9},(_,i)=>i-4).map(x=><line key={"gx"+x} x1={toSvgX(x)} y1="22" x2={toSvgX(x)} y2="230" stroke={x===0?"#4b616c":"#1e2b32"} strokeWidth={x===0?1.1:.7}/>)}
-     {Array.from({length:7},(_,i)=>i-3).map(y=><line key={"gy"+y} x1="36" y1={toSvgY(y)} x2="324" y2={toSvgY(y)} stroke={y===0?"#4b616c":"#1e2b32"} strokeWidth={y===0?1.1:.7}/>)}
-     {mode!==1&&diagLines.map(ln=><line key={"d"+ln.j} x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} stroke="#6bc6cc" strokeWidth="1.35" opacity={mode===0?.7:.45}/>)}
+          {Array.from({length:9},(_,i)=>i-4).map(x=><line key={"gx"+x} x1={toSvgX(x)} y1="22" x2={toSvgX(x)} y2="230" stroke={x===0?"#7f9aa6":"#2b3d46"} strokeWidth={x===0?1.1:.7}/>)}
+     {Array.from({length:7},(_,i)=>i-3).map(y=><line key={"gy"+y} x1="36" y1={toSvgY(y)} x2="324" y2={toSvgY(y)} stroke={y===0?"#7f9aa6":"#2b3d46"} strokeWidth={y===0?1.1:.7}/>)}
+     {mode!==1&&diagLines.map(ln=><line key={"d"+ln.j} x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} stroke="#7ee0e6" strokeWidth="1.8" className="lit-ink" opacity={mode===0?.85:.5}/>)}
      {grid.points.map(p=>{
       const cx=toSvgX(p.x),cy=toSvgY(p.y)
       const isSel=p.x===selected[0]&&p.y===selected[1]
@@ -276,7 +285,8 @@ export function LiteralImageLab(){
        <rect x={cx-16.5} y={cy-15.9} width="33" height="31.8" fill="transparent"/>
        <circle cx={cx} cy={cy} r="12" fill="none" className="ar-focus-ring"/>
        {isSel&&<circle cx={cx} cy={cy} r="8.8" fill="none" stroke="#6bc6cc" strokeWidth="1.8"/>}
-       <circle cx={cx} cy={cy} r={r} fill={fill} stroke={stroke} strokeWidth="1.4"/>
+       <circle cx={cx+1.6} cy={cy+2.8} r={r+.9} fill="#000" fillOpacity=".55"/>
+       <circle className="ar-pin" cx={cx} cy={cy} r={r} fill={fill} stroke={stroke} strokeWidth="1.4"/>
       </g>
      })}
      <text x="331" y="130" fill="#dfbd87" fontSize="15" fontFamily="monospace">x</text>
@@ -515,7 +525,7 @@ export function PrimeReturnLab(){
 
   {!isMod8&&<div className="ar-tools ar-return-step-row">
    <label className="ar-slider ar-slider-compact">Iterate step k <b>k = {k}</b>
-    <input type="range" min="0" max="8" step="1" value={k} onChange={e=>{setPlaying(false);setK(+e.target.value)}}/>
+    <input type="range" min="0" max="8" step="1" style={at(k,0,8)} value={k} onChange={e=>{setPlaying(false);setK(+e.target.value)}}/>
    </label>
    <fieldset className="ar-control">
     <legend>Step playback</legend>
@@ -580,8 +590,7 @@ export function PrimeReturnLab(){
 
     <div className="ar-split ar-return-visuals">
      <div>
-      <svg viewBox="0 0 340 215" role="img" aria-label={`Image length at the reduced denominator versus step k for ${RETURN_MAP_LABELS[mapIdx]}. At k = ${k}, N = ${fmt(step.npk)}, reference line = ${fmt(step.asymptotic)}, gold gap = ${fmt(step.shortfall)}.`}>
-       <rect x="30" y="14" width="292" height="176" rx="4" fill="#0f1418" stroke="#2a3a42"/>
+      <svg className="ar-bezel" viewBox="0 0 340 215" role="img" aria-label={`Image length at the reduced denominator versus step k for ${RETURN_MAP_LABELS[mapIdx]}. At k = ${k}, N = ${fmt(step.npk)}, reference line = ${fmt(step.asymptotic)}, gold gap = ${fmt(step.shortfall)}.`}>
        {[0,2,4,6,8].map(g=><g key={"g"+g}>
         <line x1="38" y1={py(g)} x2="310" y2={py(g)} stroke="#1f2c33" strokeWidth=".8"/>
         <text x="16" y={py(g)+4} fill="#9cb0ba" fontSize="10" fontFamily="monospace">{g}</text>
@@ -604,9 +613,9 @@ export function PrimeReturnLab(){
          strokeWidth={active?1:0}
         />
        })}
-       <path d={rampPath} fill="none" stroke="#6bc6cc" strokeWidth="2.2"/>
+       <path d={rampPath} className="lit-ink" fill="none" stroke="#7ee0e6" strokeWidth="2.8" strokeLinejoin="round"/>
        {series.map(pt=><g key={"pt"+pt.k}>
-        <circle cx={px(pt.k)} cy={py(pt.npk)} r={pt.k===k?5.2:2.8} fill={pt.k===k?"#dfbd87":"#6bc6cc"} stroke={pt.k===k?"#0f1418":"none"} strokeWidth="1.4"/>
+        <circle cx={px(pt.k)} cy={py(pt.npk)} r={pt.k===k?6.4:3.2} fill={pt.k===k?"#ffd793":"#7ee0e6"} stroke={pt.k===k?"#0f1418":"none"} strokeWidth="1.4"/>
         <text textAnchor="middle" x={px(pt.k)} y="201" fill={pt.k===k?"#dfbd87":"#9cb0ba"} fontSize="10" fontFamily="monospace">{pt.k}</text>
        </g>)}
        <text x="319" y="201" fill="#dfbd87" fontSize="10" fontFamily="monospace">k</text>
@@ -617,8 +626,7 @@ export function PrimeReturnLab(){
      </div>
 
      <div className="ar-diamond-panel">
-      <svg viewBox="0 0 260 215" role="img" aria-label="Denominator lattice diamond: L_1 at top, L_2 and L_3 in middle, L_6 at bottom. Intersection takes lcm(2, 3) = 6; sum takes gcd(2, 3) = 1.">
-       <rect x="8" y="2" width="244" height="206" rx="4" fill="#0f1418" stroke="#2a3a42"/>
+      <svg className="ar-bezel" viewBox="0 0 260 215" role="img" aria-label="Denominator lattice diamond: L_1 at top, L_2 and L_3 in middle, L_6 at bottom. Intersection takes lcm(2, 3) = 6; sum takes gcd(2, 3) = 1.">
        <line x1="130" y1="54" x2="72" y2="104" stroke="#6bc6cc" strokeWidth="1.6"/>
        <line x1="130" y1="54" x2="188" y2="104" stroke="#6bc6cc" strokeWidth="1.6"/>
        <line x1="72" y1="104" x2="130" y2="154" stroke="#dfbd87" strokeWidth="1.6"/>
@@ -629,7 +637,7 @@ export function PrimeReturnLab(){
         [192,104,"L₃","mod 3"],
         [130,164,"L₆","meet = lcm(2,3) = 6"],
        ] as Array<[number,number,string,string]>).map(([cx,cy,lbl,sub])=><g key={lbl}>
-        <circle cx={cx} cy={cy} r="17" fill="#152126" stroke={lbl==="L₆"||lbl==="L₁"?"#dfbd87":"#6bc6cc"} strokeWidth="1.5"/>
+        <circle className="lit-ink" cx={cx} cy={cy} r="17" fill="#101c22" stroke={lbl==="L₆"||lbl==="L₁"?"#dfbd87":"#6bc6cc"} strokeWidth="1.5"/>
         <text x={cx} y={cy+4} textAnchor="middle" fill="#f3f5f6" fontSize="12" fontFamily="monospace">{lbl}</text>
         <text x={cx} y={cy+(lbl==="L₁"?-23:32)} textAnchor="middle" fill="#a8bbc4" fontSize="9.5" fontFamily="monospace">{sub}</text>
        </g>)}
@@ -661,22 +669,21 @@ export function ReadoutLossLab(){
   <div className="ar-tools">
    <Control title="Boundary readout" items={["Unsigned ℓ¹ (α = 1)","Signed ℓ² (α = ½)"]} value={toggleIdx} change={i=>setQ(i===0?1:2)}/>
    <label className="ar-slider ar-slider-compact">Norm exponent q <b>q = {q.toFixed(1)}</b>
-    <input type="range" min="1" max="4" step="0.1" value={q} onChange={e=>setQ(+e.target.value)}/>
+    <input type="range" min="1" max="4" step="0.1" style={at(q,1,4)} value={q} onChange={e=>setQ(+e.target.value)}/>
    </label>
   </div>
 
   <div className="ar-split ar-return-visuals" aria-live="polite" aria-atomic="true">
    <div>
-    <svg viewBox="0 0 340 205" role="img" aria-label={`Proposed bound (1/q) log 4 on H_4 across q from 1 to 4. At q = ${q.toFixed(1)}, ceiling = ${fmt(model.h4Bound)}, true limit = ${fmt(model.h4LimitLoss)}, finite s = 1 loss = ${fmt(model.h4FiniteLoss)}.`}>
-     <rect x="30" y="14" width="286" height="170" rx="4" fill="#0f1418" stroke="#2a3a42"/>
+    <svg className="ar-bezel" viewBox="0 0 340 205" role="img" aria-label={`Proposed bound (1/q) log 4 on H_4 across q from 1 to 4. At q = ${q.toFixed(1)}, ceiling = ${fmt(model.h4Bound)}, true limit = ${fmt(model.h4LimitLoss)}, finite s = 1 loss = ${fmt(model.h4FiniteLoss)}.`}>
      <rect x={qToX(2)} y="14" width={qToX(4)-qToX(2)} height="164" fill="#e88d67" fillOpacity="0.09"/>
      <line x1="38" y1="178" x2="310" y2="178" stroke="#6d818b" strokeWidth="1.1"/>
      <line x1="38" y1="178" x2="38" y2="20" stroke="#6d818b" strokeWidth="1.1"/>
      <line x1={qToX(2)} y1="18" x2={qToX(2)} y2="178" stroke="#dfbd87" strokeDasharray="4 3" strokeWidth="1.3"/>
      <line x1="38" y1={yToY(model.h4LimitLoss)} x2="310" y2={yToY(model.h4LimitLoss)} stroke="#6bc6cc" strokeDasharray="4 3" strokeWidth="1.3"/>
      <line x1="38" y1={yToY(model.h4FiniteLoss)} x2="310" y2={yToY(model.h4FiniteLoss)} stroke="#e88d67" strokeDasharray="2 3" strokeWidth="1.2"/>
-     <path d={curvePts} fill="none" stroke="#dfbd87" strokeWidth="2.2"/>
-     <circle cx={qToX(q)} cy={yToY(model.h4Bound)} r="5.4" fill={model.status==="violated"?"#e88d67":model.status==="sharp"?"#6bc6cc":"#dfbd87"} stroke="#0f1418" strokeWidth="1.4"/>
+     <path d={curvePts} className="lit-ink" fill="none" stroke="#ffd793" strokeWidth="2.8"/>
+     <circle cx={qToX(q)} cy={yToY(model.h4Bound)} r="6.6" fill={model.status==="violated"?"#e88d67":model.status==="sharp"?"#6bc6cc":"#dfbd87"} stroke="#0f1418" strokeWidth="1.4"/>
      {[1,2,3,4].map(tick=><text key={tick} x={qToX(tick)-4} y="196" fill={tick===2?"#dfbd87":"#9cb0ba"} fontSize="10" fontFamily="monospace">{tick}</text>)}
      <text x={qToX(2)+5} y="30" fill="#dfbd87" fontSize="9.5" fontFamily="monospace">exact q = 2</text>
      </svg>

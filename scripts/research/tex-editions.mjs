@@ -3,30 +3,11 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import katex from 'katex'
 import {parseFragment} from 'parse5'
+import {authorMacros,commands} from './tex-commands.mjs'
 const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n')
 const save=(p,data)=>fs.writeFileSync(p,typeof data==='string'?data:JSON.stringify(data,null,2)+'\n')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const root='content/research-editions'
-function balanced(s,i) {
-  if (s[i]!=='{') throw Error(s.slice(i-20,i+30))
-  let d=1
-  for(let j=i+1;j<s.length;j++){
-    if(s[j]==='\\')j++
-    else if(s[j]==='{')d++
-    else if(s[j]==='}'&&!--d)return [s.slice(i+1,j),j+1]
-  }
-  throw Error('unclosed group '+s.slice(i,i+75))
-}
-function commands(s,re,fn){
- let o='',i=0
- for(;;){
-  re.lastIndex=i
-  const m=re.exec(s)
-  if(!m)return o+s.slice(i)
-  const [body,end]=balanced(s,re.lastIndex)
-  o+=s.slice(i,m.index)+fn(body,m); i=end
- }
-}
 const hash=s=>createHash('sha256').update(s).digest('hex')
 const errors=[]
 for(const paper of JSON.parse(read(root+'/catalog.json')).filter(p=>p.tex)){
@@ -35,8 +16,7 @@ for(const paper of JSON.parse(read(root+'/catalog.json')).filter(p=>p.tex)){
  if(hash(original)!==meta.texSha256&&hash(fs.readFileSync('public'+paper.tex))!==meta.texSha256||meta.sha256!==paper.sha256)throw Error(id+' source changed')
  fs.mkdirSync(dir,{recursive:true})
  const source=original.replace(/(?<!\\)%[^\n]*\n/g,'')
- const macros={}
- commands(source,/\\(newcommand|DeclareMathOperator)\{(\\\w+)\}(?:\[\d\])?/g,(v,m)=>macros[m[2]]=m[1]==='newcommand'?v:'\\operatorname{'+v+'}')
+ const macros=authorMacros(source)
  const body=source.slice(source.indexOf('\\begin{abstract}'),source.indexOf('\\end{document}'))
  .replace(/\\bibliographystyle\{[^}]+\}\s*\\bibliography\{[^}]+\}/,()=>meta.bibliography.slice(meta.bibliography.indexOf('\\begin{thebibliography}')))
  .replace(/\\begin\{thebibliography\}[\s\S]*?(?=\\bibitem)/,'\\section*{References}\n')

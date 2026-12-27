@@ -40,11 +40,7 @@ L =(^{ −}_{10}^{1}_{−}^{0}_{2}), PLQ = 0 and the compressed semigroup defect
 
 Proof. Direct evaluation: in (a) and (b), e^{−i(π/2)σx}= −iσ_{x} maps e_{1} to −ie_{2}, giving ‖Q(−iσ_{x})J‖_{F} =
 
-```text
-e^{−t} 0
-```
-
-1, while K commutes with P. In (c), e^{tL} = (_{10(e}−t_{−e}−2t_{)e}−2t), so J^{∗}e^{tL}J = e^{−t} obeys
+1, while K commutes with P. In (c), $e^{tL}=\begin{pmatrix}e^{-t}&0\\10(e^{-t}-e^{-2t})&e^{-2t}\end{pmatrix}$, so J^{∗}e^{tL}J = e^{−t} obeys
 
 A(2) = A(1)^{2} while Qe^{tL}J= 10(e^{−t}−e^{−2t})e_{2}.
 
@@ -52,10 +48,9 @@ A(2) = A(1)^{2} while Qe^{tL}J= 10(e^{−t}−e^{−2t})e_{2}.
 
 Proposition 4.1(b) shows that any commutator repair dividing by the simple-spectrum gap g_{min}= min_{i≠j} |λ_{i} −λ_{j}| blows up whenever K has repeated eigenvalues (as occurs in hydrogen-shell and zero-spin Kerr carriers [61]). To handle arbitrary spectra cleanly, let K=K^{∗} on ℂ^{d} have upper bound K ≤ ΛI (note: K need not even be positive semidefinite!), with distinct eigenvalues µ_{1} <· · ·<µ_{m} (1≤m≤d), spectral projections E_{1}, . . . , E_{m} (K =∑^{m}_{α=1}µ_{α}E_{α}), and distinct-eigenvalue cluster gap
 
-```text
-_{g:=}{min_{α≠β} |µ_{α} −µ_{β}| > 0 (m ≥2),
-^{cl} +∞ (m = 1).
-```
+$$
+g_{\mathrm{cl}}:=\begin{cases}\min_{\alpha\ne\beta}|\mu_\alpha-\mu_\beta|>0&(m\ge2),\\+\infty&(m=1).\end{cases}
+$$
 
 For any Hermitian C and any real function h : σ(K) → ℝ with Lipschitz constant L_{h} := max_{α≠β} |h(µ_{α})−h(µ_{β})|/|µ_{α}−µ_{β}| (L_{h} := 0 if m = 1), decompose C into three mutually Hilbert–Schmidt orthogonal Hermitian components:
 
@@ -68,17 +63,15 @@ C_{deg}:= C_{comm} −h(K), C_{⊥}:= C −C_{comm}.
 
 The canonical HS-optimal choice is h_{∗}(µ_{α}) := Tr(E_{α}C)/ Tr(E_{α}), which makes h_{∗}(K), C_{deg}, and C_{⊥} pairwise orthogonal in 𝒮_{2}(ℂ^{d}) and makes C_{deg} ≡0 whenever K has simple spectrum
 
-```text
-(m = d).
-```
+$$
+(m=d).
+$$
 
 Theorem 4.2 (Degenerate-Spectrum Three-Term and Pythagorean Transfer Bounds). Let K= K^{∗} ≤ ΛI and C = C^{∗} on ℂ^{d}, let J : ℂ^{k} → ℂ^{d} be an isometry (P = JJ^{∗}, Q = I−P), and decompose C= h(K) + C_{deg} + C_{⊥} as in (4.2). Then for all τ > 0 and t ∈ℝ:
 
-```text
-‖Qe^{−itC}J‖_{F} ≤min{{√k, (|t| L_{h} e^{Λτ})/(τ)√Tr M(τ) + |t| ‖QC√_{deg}J‖_{F}+(|t|)/(√2 g_{cl})‖[K, C}]‖_{F}}, (4.3)
-‖Qe^{−itC}J‖_{F} ≤min √k, (|t| L_{h} e^{Λτ})/(τ)√Tr M(τ) +√^{|t|} ‖C_{deg}‖^{2}_{F}+(‖[K, C]‖^{2}_{F})/(g^{2}) . (4.4)
-^{2} cl
-```
+$$
+\begin{aligned}\|Qe^{-itC}J\|_F&\le\min\left\{\sqrt k,\ \frac{|t|\,L_h\,e^{\Lambda\tau}}{\tau}\sqrt{\operatorname{Tr} M(\tau)}+|t|\,\|QC_{\mathrm{deg}}J\|_F+\frac{|t|}{\sqrt2\,g_{\mathrm{cl}}}\|[K,C]\|_F\right\},&\quad(4.3)\\ \|Qe^{-itC}J\|_F&\le\min\left\{\sqrt k,\ \frac{|t|\,L_h\,e^{\Lambda\tau}}{\tau}\sqrt{\operatorname{Tr} M(\tau)}+\frac{|t|}{\sqrt2}\sqrt{\|C_{\mathrm{deg}}\|_F^2+\frac{\|[K,C]\|_F^2}{g_{\mathrm{cl}}^2}}\right\}.&\quad(4.4)\end{aligned}
+$$
 
 In particular, when K has simple spectrum (m=d, C_{deg} =0, g_{cl} =g_{min}), both reduce to the sharpened 1/√2 commutator bound with L_{diag}= max_{i≠j} |C_{ii} −C_{jj}|/|λ_{i} −λ_{j}|.
 
@@ -126,9 +119,9 @@ the right-hand side of (4.3).
 
 Theorem 4.3 (Classification of All Asymptotic Extremizers of the 1/√2 Bound). Fix τ >0 and (K, C, P, h) as in Theorem 4.2 with QCJ≠ 0 and C_{⊥}≠ 0. Then asymptotic sharpness
 
-```text
-_{t}lim_{→0}(‖Qe^{−itC}J‖_{F})/(|t| R(K, C, P, τ, h)) = 1
-```
+$$
+\lim_{t\to0}\frac{\lVert Qe^{-itC}J\rVert_F}{|t|\,R(K,C,P,\tau,h)}=1
+$$
 
 holds if and only if all four of the following conditions hold simultaneously:
 
@@ -136,17 +129,17 @@ holds if and only if all four of the following conditions hold simultaneously:
 
 (ii) PC_{⊥}P = 0 and QC_{⊥}Q = 0 (equivalently, C_{⊥} anticommutes with the reflection S_{P} :=
 
-```text
-2P−I);
-```
+$$
+2P-I);
+$$
 
 (iii) E_{α}CE_{β}= 0 for every pair (α, β) with |µ_{α}−µ_{β}| > g_{cl} (C_{⊥} is supported strictly on minimum-gap eigenspace pairs);
 
 (iv) QC_{deg}J is a nonnegative real scalar multiple of QC_{⊥}J (which forces QC_{deg}J= 0 whenever
 
-```text
-[P, K] = 0).
-```
+$$
+[P,K]=0).
+$$
 
 Proof. Since Qe^{−itC}J = −it QCJ+ O(t^{2}) as t →0, the limit equals ‖QCJ‖_{F} /R, so sharpness holds iff every inequality in
 
@@ -173,17 +166,15 @@ Theorem 4.4 (Joint Non-Normal Leakage, Splitting Defect, and Non-Normal Gram Ide
 
 (a) Exact one-sided Duhamel and Gram identities:
 
-```text
-∫ t ∫ t
-Qe^{tG}J= e^{(t−s)QGQ}(QGJ) (J^{∗}e^{sG}J) ds, J^{∗}e^{tG}Q = (J^{∗}e^{(t−s)G}J) (J^{∗}GQ) e^{sQGQ}ds,
-^{00} (4.5)
-```
+$$
+Qe^{tG}J=\int_0^t e^{(t-s)QGQ}(QGJ)(J^*e^{sG}J)\,ds,\qquad J^*e^{tG}Q=\int_0^t(J^*e^{(t-s)G}J)(J^*GQ)e^{sQGQ}\,ds,\tag{4.5}
+$$
 
 and the compressed semigroup defect M_{G}(t) := J^{∗}e^{2tG}J−(J^{∗}e^{tG}J)^{2} obeys
 
-```text
-M_{G}(t) =(Qe^{tG∗}J)^{∗}(Qe^{tG}J),
-```
+$$
+M_G(t)=(Qe^{tG^*}J)^*(Qe^{tG}J),
+$$
 
 which vanishes identically whenever PGQ = 0 regardless of how large Qe^{tG}J is.
 
@@ -191,12 +182,9 @@ which vanishes identically whenever PGQ = 0 regardless of how large Qe^{tG}J is.
 
 and backward leakage ‖J^{∗}e^{tG}Q‖_{F} satisfy
 
-```text
-‖Qe^{tG}J‖_{F} ≤min{√k e^{−κmint},
-[√1 + L^{2}_{h}e^{Λτ}√ ]}
-t e^{−κmint}_{τ} Tr M(τ) + ‖QC_{deg}J‖_{F}+(1)/(√2 g_{cl})‖[K, C]‖_{F} ,
-(4.6)
-```
+$$
+\|Qe^{tG}J\|_F\le\min\left\{\sqrt k\,e^{-\kappa_{\min}t},\ t\,e^{-\kappa_{\min}t}\left[\frac{\sqrt{1+L_h^2}\,e^{\Lambda\tau}}{\tau}\sqrt{\operatorname{Tr}M(\tau)}+\|QC_{\mathrm{deg}}J\|_F+\frac1{\sqrt2\,g_{\mathrm{cl}}}\|[K,C]\|_F\right]\right\},\tag{4.6}
+$$
 
 where M(τ) = J^{∗}e^{−2τK}J−(J^{∗}e^{−τK}J)^{2} is the Hermitian-part Gram defect.
 
@@ -216,9 +204,9 @@ Proof. (a) Differentiating s →→e^{(t−s)QGQ}Qe^{sG}J yields
 
 Integrating from 0 to t with QJ = 0 gives the first identity in (4.5), and taking adjoints with G^{∗} in place of G gives the second. Inserting I = P + Q in J^{∗}e^{tG}e^{tG}J gives M_{G}(t) =
 
-```text
-(J^{∗}e^{tG}Q)(Qe^{tG}J) = (Qe^{tG∗}J)^{∗}(Qe^{tG}J).
-```
+$$
+(J^*e^{tG}Q)(Qe^{tG}J)=(Qe^{tG^*}J)^*(Qe^{tG}J).
+$$
 
 (b) Since K≥κ_{min}I, both G on ℂ^{d} and QGQ on ℋ_{Q} have numerical abscissa at most −κ_{min}, so ‖e^{sG}‖_{op}≤e^{−κmins} and ‖e^{(t−s)QGQ}‖_{op}≤e^{−κmin(t−s)}. Taking Frobenius norms in (4.5) yields
 
@@ -231,15 +219,11 @@ Now write G = (−K−ih(K))−iC_{deg}−iC_{⊥}. Because F := −K−ih(K) is
 
 (h(λ_{j}) −h(λ_{i}))^{2}) ≤ (1 + L_{h}^{2})|[P, K]_{ij}|^{2}. Thus ‖Q(−K−ih(K))J‖_{F} ≤ √1 + L^{2}_{h}‖QKJ‖_{F} ≤
 
-```text
-√1+L^{2}_{h}e^{Λτ}
-```
+$$
+\frac{\sqrt{1+L_h^2}e^{\Lambda\tau}}{\tau}
+$$
 
 √Tr M(τ) (valid for arbitrary sign of κ_{min} by the Mean Value Theorem proof in
-
-```text
-τ
-```
 
 Theorem 4.2). Combining with ‖QC_{⊥}J‖_{F} ≤ (1)/(√2 g_{cl})‖[K, C]‖_{F} gives (4.6). Backward leakage
 
@@ -247,11 +231,7 @@ follows identically since ‖J^{∗}GQ‖_{F} = ‖QG^{∗}J‖_{F} = ‖Q(−K 
 
 (c) Let D(t) := e^{tG}−e^{−tK}e^{−itC}. Then D^{˙} = GD+i[e^{−tK}, C]e^{−itC} with D(0) = 0, so D(t) = i∫^{ t}_{0}e^{(t−s)G}[e^{−sK}, C]e^{−isC} ds. Meanwhile, [e^{−sK}, C] = −∫^{ s}_{0}e^{−(s−u)K}[K, C]e^{−uK} du, so ‖[e^{−sK}, C]‖_{F} ≤se^{−κmins}‖[K, C]‖_{F} . Integrating over s ∈[0, t] yields (4.7).
 
-```text
-5
-```
-
-On the near-degenerate Kerr-like non-normal carrier G =(^{ −0.}_{0}^{5−i}_{−0.51−i}) (verify_02), the diagonal rate summary of [61, §10.1] predicts monotone contraction ‖e^{tGdiag}‖_{2} ≤ 1, missing a 3.6793× transient peak at t = 1.90 caused by the indefinite Hermitian part (λ_{min}(K_{H}) = −1.995<0) and large noncommutativity (‖[K_{H}, C_{H}]‖_{F} =17.6777). Across 500 random trials (250 PSD and 250 indefinite K) in verify_02, bounds (4.6) and (4.7) hold with zero violations.
+On the near-degenerate Kerr-like non-normal carrier $G=\begin{pmatrix}-0.5-i&5\\0&-0.51-i\end{pmatrix}$ (verify_02), the diagonal rate summary of [61, §10.1] predicts monotone contraction ‖e^{tGdiag}‖_{2} ≤ 1, missing a 3.6793× transient peak at t = 1.90 caused by the indefinite Hermitian part (λ_{min}(K_{H}) = −1.995<0) and large noncommutativity (‖[K_{H}, C_{H}]‖_{F} =17.6777). Across 500 random trials (250 PSD and 250 indefinite K) in verify_02, bounds (4.6) and (4.7) hold with zero violations.
 
 ## 4.5 Infinite-Dimensional Hilbert–Schmidt Extension and Fredholm Index
 
@@ -327,25 +307,23 @@ Next we prove (4.9). For any monomial f(λ) = λ^{n} (n ≥ 1), telescoping give
 
 (b) Because [P, C] ∈𝒮_{2}(ℋ), the Bochner integral [P, e^{−itC}] = i∫^{ t}_{0}e^{−i(t−s)C}[P, C]e^{−isC} ds defines a norm-continuous curve in 𝒮_{2}(ℋ) (hence in the compact operators). Therefore t →→ Pe^{−itC}P|_{ℋP} is a continuous path of Fredholm operators starting at I_{ℋP} (index 0), so ind(Pe^{−itC}P) = 0 for all t ∈ℝ. By the index formula for a unitary U with [P, U] ∈𝒮_{2}(ℋ) [5],
 
-```text
-0 = ind(Pe^{−itC}P) = Tr(P−Pe^{itC}Pe^{−itC}P) −Tr(P−Pe^{−itC}Pe^{itC}P)
-= ‖Qe^{−itC}P‖^{2}_{HS}−‖Pe^{−itC}Q‖^{2}_{HS},
-```
+$$
+\begin{aligned}0=\operatorname{ind}(Pe^{-itC}P)&=\operatorname{Tr}(P-Pe^{itC}Pe^{-itC}P)-\operatorname{Tr}(P-Pe^{-itC}Pe^{itC}P)\\&=\|Qe^{-itC}P\|_{\mathrm{HS}}^2-\|Pe^{-itC}Q\|_{\mathrm{HS}}^2,\end{aligned}
+$$
 
 yielding ‖[P, e^{−itC}]‖_{HS}=√2‖Qe^{−itC}P‖_{HS}.
 
 (c) Since [K, C] ∈𝒮_{2}(ℋ) and m_{δ} is bounded Borel with ‖m_{δ}‖_{∞}≤1/δ, C_{>δ}= m_{δ}(ad_{K})([K, C]) ∈ 𝒮_{2}(ℋ) is well defined with ‖C_{>δ}‖_{HS} ≤ δ^{−1}‖[K, C]‖_{HS}. The adjoint involution J_{∗}(X) := X^{∗} on 𝒮_{2}(ℋ) is antiunitary and obeys J_{∗}ad_{K} J_{∗} = −ad_{K}; because m_{δ} is real and odd and
 
-```text
-[K, C]^{∗}= −[K, C],
-C_{>δ}^{∗} = J_{∗}m_{δ}(ad_{K})[K, C] = m_{δ}(−ad_{K})([K, C]^{∗})= (−m_{δ}(ad_{K}))(−[K, C]) = C_{>δ},
-```
+$$
+\begin{gathered}[K,C]^*=-[K,C],\\ C_{>\delta}^*=J_*m_\delta(\operatorname{ad}_K)[K,C]=m_\delta(-\operatorname{ad}_K)([K,C]^*)=(-m_\delta(\operatorname{ad}_K))(-[K,C])=C_{>\delta},\end{gathered}
+$$
 
 so both C_{>δ} and C_{≤δ} = C −C_{>δ} are self-adjoint. Hence 2‖QC_{>δ}P‖^{2}_{HS} = ‖QC_{>δ}P‖^{2}_{HS}+ ‖PC_{>δ}Q‖^{2}_{HS}≤‖C_{>δ}‖_{HS}^{2}, giving ‖QC_{>δ}P‖_{HS}≤ (1)/(√2 δ)‖[K, C]‖_{HS}. Moreover, xm_{δ}(x) = 1_{{|x|>δ}}(x) gives [K, C_{>δ}] = ad_{K} C_{>δ}= 1_{{| adK |>δ}}([K, C]) and [K, C_{≤δ}] = 1_{{| adK |≤δ}}([K, C]). If dist(A, B) > δ, then |λ−µ| > δ on A×B, so E(A)[K, C_{≤δ}]E(B) = ℰ(A×B)1_{{| adK |≤δ}}([K, C]) = 0, i.e., K_{A}(E(A)C_{≤δ}E(B)) = (E(A)C_{≤δ}E(B))K_{B} with σ(K_{A})∩σ(K_{B}) = ∅; by Rosenblum’s theorem [12, Thm. VII.2.3], E(A)C_{≤δ}E(B) = 0, so E(A)C_{>δ}E(B) = E(A)CE(B). Conversely, if diam(A∪B) ≤ δ, then m_{δ}(λ−µ) = 0 on A×B, so E(A)C_{>δ}E(B) = 0 and
 
-```text
-E(A)C_{≤δ}E(B) = E(A)CE(B).
-```
+$$
+E(A)C_{\le\delta}E(B)=E(A)CE(B).
+$$
 
 Writing C= h(K)+∆_{≤δ}+C_{>δ} with ∆_{≤δ}= C_{≤δ}−h(K), we have [P, h(K)] ∈𝒮_{2}(ℋ) by (a)(ii) and [P, C_{>δ}] ∈𝒮_{2}(ℋ) (since C_{>δ} ∈𝒮_{2}(ℋ)), hence [P, ∆_{≤δ}] = [P, C] −[P, h(K)] −[P, C_{>δ}] ∈ 𝒮_{2}(ℋ). Combining (b), Duhamel’s inequality ‖[P, e^{−itC}]‖_{HS} ≤|t|‖[P, C]‖_{HS}, (4.10), and the triangle inequality establishes (4.12).
 

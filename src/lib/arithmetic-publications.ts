@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import catalog from "@content/research-editions/catalog.json";
 import paperVChapters from "@content/research-editions/common-arithmetic-integers/chapters.json";
 import abstracts from "@/app/arithmetic/abstracts.json";
+import reflectiveAbstracts from "@/app/reflective/abstracts.json";
 
 export interface ArithmeticPublisher {
   name: "Zenodo" | "Hexagon";
@@ -50,12 +51,54 @@ export const arithmeticProgramme = {
   url: site.url + "/arithmetic",
 };
 
+/** Instrument publications are a separate series from the six core papers. */
+export const observatoryResearch = catalog.flatMap(p =>
+  p.observatory ? [{ ...p, observatory: p.observatory }] : []
+)
+
+export const observatorySeries = {
+  "@type": "CreativeWorkSeries",
+  "@id": site.url + "/arithmetic#observatory-research",
+  name: "Arithmetic Observatory Research",
+  url: site.url + "/arithmetic#observatory-research",
+}
+
+export function observatoryPublication(slug: string) {
+  return observatoryResearch.find(entry => entry.id === slug)?.observatory
+}
+
 export const arithmeticPreview = {
   url: site.url + "/arithmetic-preview.png",
   width: 1200,
   height: 630,
   alt: arithmeticProgramme.name,
 };
+
+/** The Rodgers Programme in Reflective Mathematics is a separate series. */
+export const reflectiveProgramme = {
+  "@type": "CreativeWorkSeries",
+  "@id": site.url + "/reflective#programme",
+  name: "The Rodgers Programme in Reflective Mathematics",
+  url: site.url + "/reflective",
+};
+
+export const reflectivePreview = {
+  url: site.url + "/reflective-preview.png",
+  width: 1200,
+  height: 630,
+  alt: reflectiveProgramme.name,
+};
+
+export function isReflective(slug: string): slug is keyof typeof reflectiveAbstracts {
+  return Object.hasOwn(reflectiveAbstracts, slug);
+}
+
+/** The hub and preview image for a paper in either mathematical series. */
+export function publicationProgramme(slug: string) {
+  return isReflective(slug)
+    ? { name: reflectiveProgramme.name, href: "/reflective", preview: reflectivePreview }
+    : { name: arithmeticProgramme.name, href: "/arithmetic", preview: arithmeticPreview };
+}
 
 function resolvePublisher(entry: ArithmeticCatalogEntry): ArithmeticPublisher {
   if (entry.publisher) return entry.publisher;
@@ -193,7 +236,7 @@ export const paperVCoverage = describePaperVCoverage(paperVChapters);
 export const paperVArchiveBanner = paperVCoverage.banner;
 
 export function arithmeticPublicationDetails(slug: string): ArithmeticPublicationDetails | undefined {
-  if (!Object.hasOwn(abstracts, slug)) return;
+  if (!Object.hasOwn(abstracts, slug) && !isReflective(slug) && !observatoryPublication(slug)) return;
   const p = (catalog as ArithmeticCatalogEntry[]).find(entry => entry.id === slug);
   if (!p) throw new Error("Missing arithmetic publication data for " + slug);
   const doi = p.doi ?? null;
@@ -214,7 +257,9 @@ export function arithmeticPublicationDetails(slug: string): ArithmeticPublicatio
 
 /** The feature, article and citation record all describe the same version. */
 export function arithmeticPublication(slug: string) {
-  if (!Object.hasOwn(abstracts, slug)) return;
+  const study = observatoryPublication(slug);
+  const reflective = isReflective(slug);
+  if (!Object.hasOwn(abstracts, slug) && !reflective && !study) return;
   const p = (catalog as ArithmeticCatalogEntry[]).find(entry => entry.id === slug);
   if (!p || !p.keywords || !p.credit) {
     throw new Error("Missing arithmetic publication data for " + slug);
@@ -242,16 +287,17 @@ export function arithmeticPublication(slug: string) {
     publisher: { "@type": "Organization", name: details.publisher.name, url: details.publisher.url },
     datePublished: p.date,
     description: p.summary,
-    abstract: abstracts[slug as keyof typeof abstracts],
+    abstract: study?.abstract ?? (reflective ? reflectiveAbstracts[slug] : abstracts[slug as keyof typeof abstracts]),
     keywords: p.keywords,
     inLanguage: "en",
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
-    isPartOf: arithmeticProgramme,
+    isPartOf: study ? observatorySeries : reflective ? reflectiveProgramme : arithmeticProgramme,
+    ...(study ? {isBasedOn: site.url + '/arithmetic/observatory/' + study.instrument, subjectOf: site.url + study.feature} : {}),
     identifier: details.identifier,
     sameAs,
     url: site.url + "/papers/" + slug,
-    image: arithmeticPreview.url,
+    image: publicationProgramme(slug).preview.url,
     pageStart: 1,
     pageEnd: p.pages,
     encoding,

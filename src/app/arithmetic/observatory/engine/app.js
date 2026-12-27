@@ -35,7 +35,7 @@ function syncStep(){
  for(let id of ['play','scrub','prev','step'])$(id).disabled=n===0;
  $('speed').disabled=n===0;
  $('scrub').setAttribute('aria-valuetext',n?l+' '+step+' of '+n:'No steps for this input');
- $('play').innerHTML=playing?'Ⅱ Pause':'▶ Play';invalidate()
+ $('play').innerHTML=playing?'Ⅱ Pause':'▶ Play';morph();invalidate()
 }
 function stop(){playing=false;timer=0;syncStep()}
 function setStep(z){

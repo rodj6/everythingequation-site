@@ -127,9 +127,9 @@ E^{(j)}(q)=^{(}L∩E^{(j−1)}(min(2q,1))^{)}+^{(}L^{′}∩E^{(j−1)}(max(2q�
 
 Use the same recursion with barred tail spaces for the complement. Splitting the tail spaces over the new pair proves complementarity, nesting and the exact masses by induction. Restriction of A to this sum is the sum of the corresponding restrictions, by inclusion and equality of masses. By (10.4)–(10.5) and the exchange, the new value of w is the average of the two tail values up to a bounded error. At least one of the two tail arguments is 0 or 1, where the error in proportionality is zero. Consequently
 
-```text
-^{||}w(A_{E}(j)_{(q)})−qw(A)^{||}≤2^{−j}w(A)+K_{0} (10.6)
-```
+$$
+\left|w(A_{E^{(j)}(q)})-qw(A)\right|\le2^{-j}w(A)+K_0\tag{10.6}
+$$
 
 for one arity constant K_{0}, by summing a geometric series. The same bound holds on the complementary side with 1−q. The estimates apply even to A=W , bounding the resulting mask heights independently of j.
 

@@ -402,7 +402,10 @@ table { border-collapse: collapse; }
 .rv-menu-summary::-webkit-details-marker { display: none; }
 @media (min-width: 40em) { .rv-menu-summary { right: 1.5rem; } }
 @media (min-width: 64em) { .rv-menu-summary { right: 2rem; } }
-@media (max-width: 87.99em) { .site-header-bar { padding-right: 6.5rem; } }
+/* The script-free toggle sits beside the header bar. Reserve its full width
+   even after the shared desktop padding takes effect. */
+@media (max-width: 87.99em) { .site-header .site-header-bar { padding-right: 7.5rem; } }
+@media (min-width: 64em) and (max-width: 87.99em) { .site-header .site-header-bar { padding-right: 9.5rem; } }
 @media (min-width: 88em) { .rv-menu-details { display: none; } }
 .rv-menu-close { display: none; }
 .rv-menu-open { display: inline-flex; }

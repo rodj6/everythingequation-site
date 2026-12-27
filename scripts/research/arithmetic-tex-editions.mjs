@@ -26,14 +26,17 @@ import katex from 'katex'
 import { parseFragment } from 'parse5'
 import { chapterHtml } from './source-text.mjs'
 
-function localMiKTeX(command) {
-  const local = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local')
-  const exe = path.join(local, 'Programs', 'MiKTeX', 'miktex', 'bin', 'x64', command + '.exe')
-  return fs.existsSync(exe) ? exe : command
-}
+const DEFAULT_PDFLATEX =
+  process.env.PDFLATEX_BIN ||
+  (fs.existsSync('C:\\Users\\jerem\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.exe')
+    ? 'C:\\Users\\jerem\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.exe'
+    : 'pdflatex')
 
-const DEFAULT_PDFLATEX = process.env.PDFLATEX_BIN || localMiKTeX('pdflatex')
-const DEFAULT_DVISVGM = process.env.DVISVGM_BIN || localMiKTeX('dvisvgm')
+const DEFAULT_DVISVGM =
+  process.env.DVISVGM_BIN ||
+  (fs.existsSync('C:\\Users\\jerem\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\dvisvgm.exe')
+    ? 'C:\\Users\\jerem\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\dvisvgm.exe'
+    : 'dvisvgm')
 
 const FIGURE_CONFIG = {
   'integral-images': {
@@ -454,6 +457,19 @@ function extractMacrosAndPreamble(mainTex) {
 
   scanCommands(preamble)
   return { preamble, katexMacros, textMacros, scanCommands }
+}
+
+// Both the article and the discovery reader need the paper's own commands,
+// including local declarations in its sections. No TeX is run here.
+export function arithmeticNotation(entries, rootPrefix) {
+  const main = entries.get(rootPrefix + 'main.tex').toString('utf8').replace(/\r\n/g, '\n')
+  const notation = extractMacrosAndPreamble(main)
+  for (const [rel, buf] of entries) {
+    if (rel.startsWith(rootPrefix + 'sections/') && rel.endsWith('.tex')) {
+      notation.scanCommands(stripComments(buf.toString('utf8').replace(/\r\n/g, '\n')))
+    }
+  }
+  return notation
 }
 
 /** Compile a TikZ picture block into a dark-mode-adapted static SVG via pdflatex + dvisvgm. */
@@ -1100,7 +1116,6 @@ export function compileArithmeticTexEdition(slug, options = {}) {
     : [...entries.keys()].find(k => k.endsWith('/main.tex'))
   if (!mainKey) throw new Error(`main.tex not found in ${sourceZipPath}`)
   const rootPrefix = mainKey.slice(0, mainKey.length - 'main.tex'.length)
-  const mainTex = entries.get(mainKey).toString('utf8').replace(/\r\n/g, '\n')
 
   const auxMapDir = path.join('research-audit', slug)
   const auxMapPath = path.join(auxMapDir, 'aux-map.json')
@@ -1129,13 +1144,7 @@ export function compileArithmeticTexEdition(slug, options = {}) {
     fs.writeFileSync(auxMapPath, JSON.stringify(auxMap, null, 2) + '\n')
   }
 
-  const { preamble, katexMacros, textMacros, scanCommands } = extractMacrosAndPreamble(mainTex)
-  // Also scan section files (e.g. references.tex) for local \newcommand definitions
-  for (const [rel, buf] of entries) {
-    if (rel.startsWith(rootPrefix + 'sections/') && rel.endsWith('.tex')) {
-      scanCommands(stripComments(buf.toString('utf8').replace(/\r\n/g, '\n')))
-    }
-  }
+  const { preamble, katexMacros, textMacros } = arithmeticNotation(entries, rootPrefix)
 
   const introductions = fs.existsSync('scripts/arithmetic-introductions.json')
     ? JSON.parse(readUtf8('scripts/arithmetic-introductions.json'))[slug] || {}

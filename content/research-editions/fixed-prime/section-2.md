@@ -161,9 +161,9 @@ It suffices to test two terms A,E=Y −A, replacing the second ratio by 1+R_{H}(
 
 Proof. Denote the ratios and norms by s_{i},f_{i}, and the sum by U. In the word expansion of Y^{n}, attach to each word the products s_{w},f_{w} of the corresponding weights. Subtract the sum of the words with s_{w}≤f_{w}. Its geometric exponential relative to Y^{n} is at most ∑_{sw≤fw}s_{w} ≤ U^{n}. The remaining norm is at most ∑_{sw>fw}f_{w}≤U^{n}. Thus U<1 contradicts (i). The proposed relaxation follows by (2.1). If (i) fails there are arbitrarily large n and Y^{n}=A+E with s_{A}≤e^{−dn}, f_{E}≤e^{−an}, f_{A}≤e^{Cn}, where a,d>0 and C≥0 are fixed. Neither term is zero. Choose one allowed t with tC<(1−t)d. Even the relaxed right side is at most
 
-```text
-_{e}n(tC−(1−t)d)_{+(1+e}−dn_{)}1−t_{e}−ant_{,}
-```
+$$
+e^{n(tC-(1-t)d)}+(1+e^{-dn})^{1-t}e^{-ant},
+$$
 
 which tends to zero.
 
@@ -181,9 +181,9 @@ It suffices to test z=2 and r≤1/4.
 
 Proof. Write q=R_{H}(A)/R_{H}(Y ). If the bound fails, take ρ strictly between log(1+(1+z)q)/logz and the exponent on the right. In Y^{n}= (A+ (Y −A))^{n} subtract the words with more than ρn letters A. As in the proof of Theorem 2.2, their relative cost exponential is at most ((1+(1+z)q)z^{−ρ})^{n}. The remaining Euclidean norm is at most
 
-```text
-^{(}D^{ρ}(r+F_{∞}(A)/D)^{)n}≤(2rD^{ρ})^{n}.
-```
+$$
+\left(D^\rho(r+F_\infty(A)/D)\right)^n\le(2rD^\rho)^n.
+$$
 
 Both bases are strictly below one, contradicting (i). If (i) fails, the powers and approximations at the end of
 
@@ -205,11 +205,9 @@ Z_{0}=X^{k}, D_{0}=0, Z_{l}=D_{l}=0.
 
 For j < l set Y_{j} = Z_{j}−2Z_{j+1}, A_{j} = 2D_{j+1}−D_{j}. Then H(A_{j}) ≤ sk+O(1), F_{∞}(A_{j}) ≤ 3e^{Ck}, and F_{∞}(Y_{j}−A_{j}) ≤3e^{−ak}. If Y_{j}≠ 0 and H(A_{j}) <H(Y_{j}), put q=R_{H}(A_{j})/R_{H}(Y_{j}) <1. The error is nonzero by the strict geometric drop. For large k it is at most 1/4 and the exponent in (2.9) is at least (ak−log6)/(ak+Ck), using the bounds just obtained. Taking z=2 therefore bounds q below by a positive constant independent of j,k. Consequently H(Y_{j}) ≤sk+O(1) in every case. Telescoping gives
 
-```text
-^{⎛}∑l−1^{⎞}
-kH(X)=H^{⎝} 2^{j}Y_{j}^{⎠}≤sk+O(1)+Glogl.
-j=0
-```
+$$
+kH(X)=H\left(\sum_{j=0}^{l-1}2^jY_j\right)\le sk+O(1)+G\log l.
+$$
 
 Division by k proves the assertion. No compatibility among the chosen lifts for consecutive values of j has been assumed.
 

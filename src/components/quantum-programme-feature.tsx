@@ -8,7 +8,7 @@ const latestDateLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month
 /** A static reading map: arrows describe each construction, never a simulation. */
 export default function QuantumProgrammeFeature() {
   return (
-    <section aria-labelledby="quantum-programme-heading" className="relative overflow-hidden rounded-2xl border border-[hsl(var(--accent)/0.3)] bg-surface">
+    <section data-plate="slits" aria-labelledby="quantum-programme-heading" className="relative overflow-hidden rounded-2xl border border-[hsl(var(--accent)/0.3)] bg-surface">
       <div aria-hidden="true" className="glow-cyan pointer-events-none absolute -right-16 -top-32 h-80 w-80" />
       <div className="relative p-6 sm:p-10">
         <div className="flex flex-wrap items-center justify-between gap-3">

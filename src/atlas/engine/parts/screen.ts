@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { LEVEL, OPTICS, STATION_X } from "../config";
+import { LEAF_REST, LEAF_TRAVEL } from "../../optics/views";
 import { turned } from "../geometry";
 import type { MaterialKit } from "../materials";
 import { enableShadows, engravedPlane, type EngravingFonts } from "./bench";
@@ -15,6 +16,8 @@ export interface ScreenPart {
   group: THREE.Group;
   /** The glass plate. Its material is supplied by the readout renderer. */
   plate: THREE.Mesh;
+  /** Draw the two glass leaves forward of the plate (1) or seat them against it (0). */
+  setApart: (amount: number) => void;
 }
 
 /** Width of the brass ring around the plate, and its thickness along the axis. */
@@ -65,6 +68,36 @@ export function createScreen(kit: MaterialKit, fonts: EngravingFonts, plateMater
   plate.userData.noShadow = true;
   plate.name = "readout-plate";
   group.add(plate);
+
+  // Two thin leaves ride in front of the plate on three guide pins. In the worked
+  // example each carries one set of possible runs.
+  const leaves = (["near", "far"] as const).map((id) => {
+    const leaf = new THREE.Group();
+    const r = half - 0.03;
+    leaf.add(new THREE.Mesh(turned([{ x: -0.007, r: r - 0.014, bevel: 0.002 }, { x: -0.007, r, bevel: 0.002 }, { x: 0.007, r, bevel: 0.002 }, { x: 0.007, r: r - 0.014, bevel: 0.002 }], 160, true), kit.brass));
+    const pane = new THREE.Mesh(new THREE.CircleGeometry(r - 0.01, 96).rotateY(-Math.PI / 2), kit.leaf);
+    pane.userData.noShadow = true;
+    leaf.add(pane);
+    group.add(leaf);
+    return { id, leaf };
+  });
+  const pins = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    const a = Math.PI / 2 + ((i + 0.5) * Math.PI * 2) / 3;
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 16), kit.rod);
+    pin.rotation.z = Math.PI / 2;
+    pin.position.set(-0.5, Math.sin(a) * (half - 0.02), Math.cos(a) * (half - 0.02));
+    pins.add(pin);
+  }
+  group.add(pins);
+  const setApart = (amount: number) => {
+    for (const { id, leaf } of leaves) {
+      leaf.position.x = -THREE.MathUtils.lerp(LEAF_REST[id], LEAF_TRAVEL[id], amount);
+      leaf.visible = amount > 0.002;
+    }
+    pins.visible = amount > 0.002;
+    pins.scale.x = Math.max(0.01, (LEAF_TRAVEL.far + 0.03) * amount);
+  };
 
   // Engraved scale on the face of the ring: a full circle of degree marks, and the legend along the top arc.
   const scaleSize = outer * 2;
@@ -138,5 +171,6 @@ export function createScreen(kit: MaterialKit, fonts: EngravingFonts, plateMater
 
   group.position.set(STATION_X.screen, LEVEL.axis, 0);
   enableShadows(group);
-  return { group, plate };
+  setApart(0);
+  return { group, plate, setApart };
 }

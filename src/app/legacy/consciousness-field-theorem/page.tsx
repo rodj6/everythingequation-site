@@ -21,11 +21,11 @@ function textContent(node: ReactNode): string {
 function headingAnchor(node: ReactNode) {
   return textContent(node).toLowerCase().replace(/[–—]/g, "-").replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
 }
-function HistoricalHeading(props: ComponentProps<"h2">) {
-  return <h2 {...props} id={props.id || headingAnchor(props.children)} className="mt-10 scroll-mt-24 border-b border-edge pb-2 text-2xl font-semibold" />;
+function HistoricalHeading(props: ComponentProps<"h3">) {
+  return <h3 {...props} id={props.id || headingAnchor(props.children)} className="mt-10 scroll-mt-24 border-b border-edge pb-2 text-2xl font-semibold" />;
 }
-function HistoricalSubheading(props: ComponentProps<"h3">) {
-  return <h3 {...props} id={props.id || headingAnchor(props.children)} className="mt-8 scroll-mt-24 text-xl font-semibold" />;
+function HistoricalSubheading(props: ComponentProps<"h4">) {
+  return <h4 {...props} id={props.id || headingAnchor(props.children)} className="mt-8 scroll-mt-24 text-xl font-semibold" />;
 }
 
 export default async function ConsciousnessHistoryPage() {
@@ -37,6 +37,6 @@ export default async function ConsciousnessHistoryPage() {
       <p className="mt-3">The original notes below are preserved with their section anchors. Their fixed-point and EEG claims belong to that earlier account; they are not evidence or results of SPC-2. The current monograph reports no new neural-data validation.</p>
       <div className="mt-4 flex flex-wrap gap-4 text-glow"><Link href="/consciousness">Current consciousness programme →</Link><Link href="/papers/zenodo-19324253">Historical publication record →</Link></div>
     </aside>
-    <Content components={{ ...mdxComponents, h2: HistoricalHeading, h3: HistoricalSubheading }} />
+    <Content components={{ ...mdxComponents, h3: HistoricalHeading, h4: HistoricalSubheading }} />
   </article>;
 }

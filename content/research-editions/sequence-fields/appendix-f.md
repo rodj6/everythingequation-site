@@ -77,11 +77,9 @@ This is immediate for zero or eligible y. In the remaining cases w is finite. If
 
 The entries of S are bounded by 1 at finite places and by exp(−τH_{i}) at infinity. An order-m row after multiplication by S^{⊗m} involves r^{m} terms. Applying the determinant bound to the replacement rows and dividing by |a|^{N}_{w} gives
 
-```text
-^{⎛}r∏+1^{⎞{}_{1wfinite,}
-|detB_{i}|_{w}≤^{⎝} max(1,|t_{j}|_{w})^{Nℓ⎠}R_{iw}^{F}_{D}
-j=1^{N!rexp(−τHiD)w=∞.}
-```
+$$
+|\det B_i|_w\le\left(\prod_{j=1}^{r+1}\max(1,|t_j|_w)^{N\ell}\right)R_{iw}^F\begin{cases}1&w\text{ finite},\\N!\,r^D\exp(-\tau H_iD)&w=\infty.\end{cases}
+$$
 
 Although M and I vary with the place, the left side uses the same nonzero rational determinant everywhere.
 

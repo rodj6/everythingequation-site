@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl py-24 text-center">
+    <div className="lost mx-auto max-w-xl py-24 text-center">
       <p className="font-mono text-sm uppercase tracking-[0.2em] text-faint">404</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">
         This readout has no realization

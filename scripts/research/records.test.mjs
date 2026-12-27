@@ -2,6 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {validate} from './build.mjs'
 import {versionFields} from './editions.mjs'
+test('a display closes its own premise, leaving later cases and proof locators on the statement',()=>{
+ const clauses=text=>extract({id:'sample',domain:'Readout',status:'current',sections:[{
+  id:'s1',url:'/sample/s1',text,blocks:[{id:'theorem-1',kind:'theorem',number:'1',offset:0,text}]
+ }]}).filter(r=>['hypothesis','conclusion'].includes(r.kind)).map(r=>r.text)
+ assert.deepEqual(clauses('Theorem 1. Suppose\n\n$$\nx>0.\n$$\n\nThen the value is positive.\n\nSource: Formalism/Positive.lean:2'),
+  ['Suppose\n\n$$\nx>0.\n$$','Then the value is positive.'])
+ assert.deepEqual(clauses('Theorem 1. If x is finite, A holds unless B. In that case put\n\n$$\ny=1.\n$$\nThen C holds.'),[])
+})
 test('arithmetic equations keep aligned rows and local tags without absorbing prose list numbers',()=>{
  const rows=extract({id:'integral-images',domain:'Arithmetic',status:'current',sections:[{
   id:'section-5',url:'/research/integral-images/section-5',

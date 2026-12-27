@@ -6,12 +6,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { loadPapers } from "@/lib/registry";
 import { PaperCard } from "@/components/cards";
+import Face from "@/components/face";
 import RiemannHypothesisFeature from "@/components/riemann-hypothesis-feature";
 import NewReadingEditionFeatures from "@/components/new-reading-edition-features";
 import { ads4Edition } from "@/config/new-reading-editions";
 import { paperVCoverage } from "@/lib/arithmetic-publications";
 
 export const dynamic = "force-static";
+
+/** How many slides stand side by side on a rail: a single row where the number allows, threes otherwise. */
+const railOf = (count: number) => (count === 4 ? 4 : Math.min(3, count));
 
 export const metadata: Metadata = {
   title: "Papers",
@@ -36,7 +40,7 @@ export default async function PapersPage() {
 
   return (
     <div className="space-y-16">
-      <header className="max-w-3xl">
+      <header className="landing-hero max-w-3xl">
         <p className="section-label">Papers</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Paper index</h1>
         <p className="mt-4 text-lg leading-relaxed text-mute">
@@ -48,12 +52,21 @@ export default async function PapersPage() {
       <section aria-labelledby="edition-heading">
         <Link href="/arithmetic" className="mb-6 block text-glow hover:underline">{paperVCoverage.uncompiledCount === 0 ? "Featured programme · The Arithmetic Behind the Shadows (Complete six-paper programme: Flagship VI & Papers I–V live) →" : "Featured programme · The Arithmetic Behind the Shadows (Flagship VI & Papers I–IV live; Paper V main body & archives live) →"}</Link>
         <h2 id="edition-heading" className="text-2xl font-bold tracking-tight">Research editions</h2>
-        <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+        <div className="slide-rails mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
           {editionDomains.map(domain => (
-            <div key={domain}>
+            <div key={domain} className={`slide-rail slide-rail-${railOf(editions.filter(p => p.editionDomain === domain).length)}`}>
               <h3 className="section-label">{domain}</h3>
               {domain === "Arithmetic geometry" && (
-                <Link href="/arithmetic/observatory" className="mt-3 inline-block text-sm text-glow hover:underline">Explore examples in the Arithmetic Observatory →</Link>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-glow">
+                  <Link href="/arithmetic/observatory" className="hover:underline">Arithmetic Observatory →</Link>
+                  <a href="/arithmetic/absolute-shtuka" className="hover:underline">The Absolute Shtuka · interactive exhibition →</a>
+                  <Link href="/arithmetic/two-geometries" className="hover:underline">Research from Signs →</Link>
+                </div>
+              )}
+              {domain === "Reflective mathematics" && (
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-glow">
+                  <Link href="/reflective" className="hover:underline">Programme and experiments →</Link>
+                </div>
               )}
               <ul className="mt-3 divide-y divide-edge border-y border-edge">
                 {editions.filter(p => p.editionDomain === domain).map(p => (
@@ -61,6 +74,7 @@ export default async function PapersPage() {
                     <Link className="font-semibold leading-snug text-glow hover:text-glow-strong" href={p.webUrl!}>{p.displayTitle}</Link>
                     <p className="mt-2 text-sm leading-relaxed text-mute">{p.role}</p>
                     <Link className="mt-2 inline-block text-sm text-mute underline underline-offset-4 hover:text-fg" href={'/papers/' + p.slug}>{p.doi ? 'Publication and DOI' : 'Publication record and downloads'}</Link>
+                    <Face href={p.webUrl!} className="slide" />
                   </li>
                 ))}
                 {domain === "Arithmetic geometry" && paperVArchive && !editions.some((e) => e.slug === paperVArchive.slug) && (
@@ -68,6 +82,7 @@ export default async function PapersPage() {
                     <Link className="font-semibold leading-snug text-glow hover:text-glow-strong" href={'/research/' + paperVArchive.slug}>{paperVArchive.displayTitle}</Link>
                     <p className="mt-2 text-sm leading-relaxed text-mute">{paperVArchive.role}</p>
                     <Link className="mt-2 inline-block text-sm text-mute underline underline-offset-4 hover:text-fg" href={'/papers/' + paperVArchive.slug}>Zenodo DOI, PDF and ZIP archives</Link>
+                    <Face href={'/research/' + paperVArchive.slug} className="slide" />
                   </li>
                 )}
               </ul>
@@ -170,7 +185,7 @@ export default async function PapersPage() {
             part of the programme's publication history, but they are no longer current
             authority and their architecture is not carried forward.
           </p>
-          <ul className="mt-6 divide-y divide-edge overflow-hidden rounded-xl border border-edge">
+          <ul className="strung mt-6 divide-y divide-edge overflow-hidden rounded-xl border border-edge">
             {superseded.map((p) => (
               <li key={p.slug}>
                 <a
@@ -181,6 +196,7 @@ export default async function PapersPage() {
                   <span className="shrink-0 font-mono text-xs text-faint">
                     {p.doi ? `DOI ${p.doi}` : p.zenodoId ? `Zenodo ${p.zenodoId}` : ""}
                   </span>
+                  <Face href={`/papers/${p.slug}`} />
                 </a>
               </li>
             ))}
@@ -198,7 +214,7 @@ export default async function PapersPage() {
           development traces. Where they conflict with Papers 1–7, the canonical
           sequence controls.
         </p>
-        <ul className="mt-6 divide-y divide-edge overflow-hidden rounded-xl border border-edge">
+        <ul className="strung mt-6 divide-y divide-edge overflow-hidden rounded-xl border border-edge">
           {historical.map((p) => (
             <li key={p.slug}>
               <a
@@ -211,6 +227,7 @@ export default async function PapersPage() {
                 <span className="shrink-0 font-mono text-xs text-faint">
                   {p.doi ? `DOI ${p.doi}` : p.zenodoId ? `Zenodo ${p.zenodoId}` : ""}
                 </span>
+                <Face href={`/papers/${p.slug}`} />
               </a>
             </li>
           ))}

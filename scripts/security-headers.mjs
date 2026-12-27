@@ -19,6 +19,9 @@ export const CSP_ROUTE_RULE_BUDGET = 1900;
 // stricter per-document CSP while keeping non-CSP security headers on ^/.*$.
 const DYNAMIC_CSP_ROUTE_HANDLERS = new Map([
   ['/research/common-arithmetic-integers/[chapter]/route', '/research/common-arithmetic-integers/[^/]+'],
+  ['/research/reflective-mathematics/[chapter]/route', '/research/reflective-mathematics/[^/]+'],
+  // One self-contained exhibition. Its own policy names its scripts by hash and allows no network access.
+  ['/arithmetic/absolute-shtuka/route', '/arithmetic/absolute-shtuka'],
 ]);
 
 function fallbackCspRegex(exclusions) {
@@ -169,6 +172,34 @@ async function discoverBuild(root) {
     }
     if (hasInAppPaths || hasInAdapter) dynamicCspExclusions.push(pathPattern);
   }
+  // Immutable reader chapters have per-response policies. Next serves the
+  // .meta headers, Vercel uses initialHeaders. Exclude only the finite set
+  // of chapter paths actually built so a typo still gets the error CSP.
+  const chapterPaths = new Map();
+  const chapterPages = [];
+  for (const document of documents) {
+    const match = /^\/research\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(document.route);
+    if (!match || isError(document) || document.kind === 'static') continue;
+    const [, edition, chapter] = match;
+    if (document.kind === 'legacy') {
+      const entry = prerender.routes[document.route];
+      if (!entry || entry.initialRevalidateSeconds !== false || !entry.dataRoute?.endsWith('.rsc') ||
+          document.filename !== path.join(build, 'server/app/research', edition, chapter + '.html'))
+        throw new Error('Expected immutable App Router reader: ' + document.route);
+      document.metaPath = document.filename.replace(/\.html$/, '.meta');
+      const meta = await readOptionalJson(document.metaPath);
+      if (!meta || meta.postponed != null || (meta.status != null && meta.status !== 200) ||
+          !meta.headers || meta.headers['x-nextjs-prerender'] !== '1')
+        throw new Error('Missing or incompatible Next reader metadata: ' + document.route);
+      document.meta = meta;
+    }
+    if (!chapterPaths.has(edition)) chapterPaths.set(edition, []);
+    chapterPaths.get(edition).push(chapter);
+    chapterPages.push(document);
+  }
+  for (const [edition, chapters] of chapterPaths) {
+    dynamicCspExclusions.push('/research/' + edition + '/(?:' + chapters.sort().join('|') + ')');
+  }
   dynamicCspExclusions.sort();
   documents.sort((a, b) => a.route.localeCompare(b.route, 'en'));
   const fallbackHashes = [...new Set(documents.filter(isError).flatMap(document => document.hashes))].sort();
@@ -179,9 +210,9 @@ async function discoverBuild(root) {
   // With a dedicated fallback rule the static error URLs already receive
   // exactly their combined error policy. No per-error override is needed.
   const manifestPages = dynamicCspExclusions.length
-    ? documents.filter(document => !errorRoutes.has(document.route))
+    ? documents.filter(document => !errorRoutes.has(document.route) && !chapterPages.includes(document))
     : documents;
-  return { root, build, manifest, documents, manifestPages, dynamicCspExclusions, fallbackHashes, config, outputConfigPath };
+  return { root, build, manifest, documents, chapterPages, manifestPages, dynamicCspExclusions, fallbackHashes, config, outputConfigPath };
 }
 
 // Only share a route when the *entire* policy is identical. Keep each
@@ -354,6 +385,13 @@ export async function verifyBuiltSecurityHeaders(root = process.cwd()) {
     const rules = manifest.headers.filter(rule => rule.source === document.route && marked(rule));
     if (rules.length !== 1 || rules[0].regex !== regexForRoute(document.route) || rules[0].headers.find(header => policyKey(header.key))?.value !== contentSecurityPolicy(hashesForPolicy(document, fallbackHashes))) throw new Error(`Missing or stale built CSP for ${document.route}`);
   }
+  if (report.chapterPolicyCount !== state.chapterPages.length || report.headerRuleCount !== manifest.headers.length)
+    throw new Error('Stale chapter or header inventory');
+  for (const document of state.chapterPages) {
+    if (manifest.headers.some(rule => rule.headers.some(h => policyKey(h.key)) && new RegExp(rule.regex).test(document.route)))
+      throw new Error('Competing reader CSP for ' + document.route);
+    if (document.meta) assertExpectedPolicy(document.meta.headers, contentSecurityPolicy(document.hashes), 'reader ' + document.route);
+  }
   const generated = manifest.headers.filter(marked);
   if (generated.length !== manifestPages.length || documents.length !== report.documentCount || Boolean(config) !== report.buildOutputPatched) throw new Error('Static CSP document inventory changed after postbuild');
   if (config) {
@@ -375,7 +413,10 @@ export async function installSecurityHeaders(root = process.cwd()) {
   const existing = manifest.headers.filter(rule => !marked(rule));
   const excludedRegex = fallbackCspRegex(dynamicCspExclusions);
   const expectedSource = fallbackCspSource(dynamicCspExclusions);
-  const allowedBaselineSources = new Set(['/:path*', expectedSource]);
+  // A retained pre-migration manifest can still have only the streamed
+  // handler exclusion. Replace that exact prior fallback on installation.
+  const handlerPaths = dynamicCspExclusions.filter(pattern => [...DYNAMIC_CSP_ROUTE_HANDLERS.values()].includes(pattern));
+  const allowedBaselineSources = new Set(['/:path*', expectedSource, fallbackCspSource(handlerPaths)]);
   const nextExisting = [];
   let baselineFound = false;
   for (const rule of existing) {
@@ -427,14 +468,27 @@ export async function installSecurityHeaders(root = process.cwd()) {
     }
     verifyAdapterCoverage(config.routes, documents, fallbackHashes);
   }
+  for (const document of state.chapterPages) {
+    if (!document.meta) continue; // Adapter prerenders were verified above.
+    const { headers } = document.meta;
+    const keys = Object.keys(headers).filter(policyKey);
+    if (keys.length > 1 || (keys.length && !previouslyGeneratedPolicy(headers, headers[keys[0]])))
+      throw new Error('Unexpected Next reader CSP: ' + document.route);
+    if (keys.length && keys[0] !== 'content-security-policy') delete headers[keys[0]];
+    headers['content-security-policy'] = contentSecurityPolicy(document.hashes);
+    headers[HEADER_MARKER] = '1';
+  }
   // All discovery/mapping/policy validation happens before writing any routing input.
+  for (const document of state.chapterPages) {
+    if (document.meta) await fs.writeFile(document.metaPath, JSON.stringify(document.meta));
+  }
   await fs.writeFile(path.join(build, 'routes-manifest.json'), JSON.stringify(manifest));
   if (config) {
     await fs.writeFile(outputConfigPath, JSON.stringify(config));
     for (const document of documents.filter(document => document.kind === 'prerender')) await fs.writeFile(document.configFile, JSON.stringify(document.prerenderConfig));
   }
   const routes = documents.map(document => ({ route: document.route, kind: document.kind, scriptHashes: hashesForPolicy(document, fallbackHashes).length, documentScriptHashes: document.hashes.length, policyBytes: Buffer.byteLength(contentSecurityPolicy(hashesForPolicy(document, fallbackHashes))) }));
-  const report = { generatedAt: new Date().toISOString(), nextVersion: JSON.parse(await fs.readFile(path.join(root, 'node_modules/next/package.json'), 'utf8')).version, documentCount: documents.length, headerRuleCount: nextExisting.length, adapterRouteCount: config?.routes.length ?? null, routeRuleBudget: CSP_ROUTE_RULE_BUDGET, maximumPolicyBytes: Math.max(...routes.map(row => row.policyBytes)), buildOutputPatched: Boolean(config), htmlLayout: config ? 'vercel-build-output' : 'legacy-next', routes };
+  const report = { generatedAt: new Date().toISOString(), nextVersion: JSON.parse(await fs.readFile(path.join(root, 'node_modules/next/package.json'), 'utf8')).version, documentCount: documents.length, chapterPolicyCount: state.chapterPages.length, headerRuleCount: nextExisting.length, adapterRouteCount: config?.routes.length ?? null, routeRuleBudget: CSP_ROUTE_RULE_BUDGET, maximumPolicyBytes: Math.max(...routes.map(row => row.policyBytes)), buildOutputPatched: Boolean(config), htmlLayout: config ? 'vercel-build-output' : 'legacy-next', routes };
   if (config) {
     Object.assign(report, adapterCounts(state));
     console.log(`Vercel routes: ${report.adapterRouteCount}/${CSP_ROUTE_RULE_BUDGET}, ${report.prerenderHeaderCount} policies in initialHeaders, ${report.staticPolicyRuleCount} static HTML rules.`);

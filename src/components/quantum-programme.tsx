@@ -27,6 +27,15 @@ const paths = {
   },
 };
 
+/** A glass tube with light in it, drawn as its wall, its glow and its core. */
+function Tube({ d, color, opacity = 1 }: { d: string; color: string; opacity?: number }) {
+  return <g fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={opacity}><path d={d} stroke="#c9d6dc" strokeOpacity=".22" strokeWidth="9"/><path d={d} stroke="#0a0c10" strokeOpacity=".75" strokeWidth="7"/><path d={d} stroke={color} strokeWidth="3.4"/><path d={d} stroke="#fff" strokeOpacity=".85" strokeWidth="1.1"/></g>;
+}
+/** The brass rail everything on the bench is clamped to. */
+function Rail({ posts }: { posts: [x: number, top: number][] }) {
+  return <g>{posts.map(([x, top]) => <g key={x}><rect x={x-1.4} y={top} width="2.8" height={220-top} fill="url(#qm-post)" opacity=".5"/><rect x={x-7} y="213" width="14" height="10" rx="2" fill="url(#qm-rail)"/></g>)}<rect x="8" y="219" width="864" height="7" rx="2" fill="url(#qm-rail)"/><path d="M8 219.6 H872" stroke="#fff3d4" strokeOpacity=".7" strokeWidth=".8"/></g>;
+}
+
 function MechanismDrawing({ mode, stage }: { mode: Completion; stage: number }) {
   const color = mode === "pilot" ? "#80cfd9" : "#c5b8ea";
   return (
@@ -35,24 +44,25 @@ function MechanismDrawing({ mode, stage }: { mode: Completion; stage: number }) 
       <desc id="mechanism-desc">{mode === "pilot" ? "Illustrative positive and negative packets pass through a recombination region. A tagged carrier follows a discrete path into a material archive." : "Illustrative continuous pointer paths separate into outcome regions. A retained archive persists while the working display resets and a receiving system keeps the transferred state."} This is a schematic, with no simulated data or quantitative scale.</desc>
       <defs>
         <linearGradient id="qm-line" x1="0" x2="1"><stop stopColor={color} stopOpacity=".08"/><stop offset=".5" stopColor={color}/><stop offset="1" stopColor={color} stopOpacity=".25"/></linearGradient>
-        <pattern id="qm-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#9fa3ae" strokeOpacity=".07"/></pattern>
+        <linearGradient id="qm-rail" x2="0" y2="1"><stop stopColor="#ffe9bd"/><stop offset=".25" stopColor="#c69545"/><stop offset=".7" stopColor="#6d4a1c"/><stop offset="1" stopColor="#2a1c0b"/></linearGradient>
+        <linearGradient id="qm-post" x2="1"><stop stopColor="#5b6068"/><stop offset=".4" stopColor="#d9dde2"/><stop offset="1" stopColor="#3a3e45"/></linearGradient>
       </defs>
-      <rect width="880" height="270" fill="url(#qm-grid)"/>
+      <Rail posts={mode === "pilot" ? [[30, 133], [210, 133], [245, 181], [290, 181], [475, 121], [535, 187], [731, 91], [787, 186]] : [[38, 192], [197, 192], [225, 140], [583, 217], [700, 126], [790, 126]]}/>
       {mode === "pilot" ? <>
         <text x="45" y="37" className="qm-svg-label">SIGNED ACTION</text>
         <text x="293" y="37" className="qm-svg-label">CONTACT / RECOMBINATION</text>
         <text x="635" y="37" className="qm-svg-label">ORDINARY CONFIGURATION</text>
-        <path d="M30 133 C50 63 70 63 90 133 S130 203 150 133 S190 63 210 133" fill="none" stroke={color} strokeWidth="2"/>
+        <Tube d="M30 133 C50 63 70 63 90 133 S130 203 150 133 S190 63 210 133" color={color}/>
         <line x1="220" x2="520" y1="103" y2="103" stroke="url(#qm-line)"/>
         <line x1="220" x2="520" y1="163" y2="163" stroke="url(#qm-line)"/>
-        {[245,290,335,430,475].map((x,i)=><g key={x}><circle cx={x} cy="103" r="12" fill="#1c2124" stroke={color} opacity={stage >= 1 ? 1 : .4}/><text x={x} y="108" textAnchor="middle" fill={color} fontSize="17">+</text>{i<3 && <><circle cx={x} cy="163" r="12" fill="#282b31" stroke="#c5b8ea"/><text x={x} y="168" textAnchor="middle" fill="#c5b8ea" fontSize="17">−</text></>}</g>)}
+        {[245,290,335,430,475].map((x,i)=><g key={x}><image href="/shadow/v2/prog-bead-cool.webp" x={x-20} y="83" width="40" height="40" opacity={stage >= 1 ? 1 : .55}/><text x={x} y="109" textAnchor="middle" fill="#04161a" fontSize="19" fontWeight="700">+</text>{i<3 && <><image href="/shadow/v2/prog-bead-violet.webp" x={x-20} y="143" width="40" height="40"/><text x={x} y="169" textAnchor="middle" fill="#150a2c" fontSize="19" fontWeight="700">−</text></>}</g>)}
         <path d="M340 103 Q385 103 386 133 Q385 163 340 163" fill="none" stroke="#aaaeb8" strokeDasharray="3 5"/>
-        <rect x="370" y="117" width="32" height="32" rx="8" fill="#1d1f24" stroke="#5b606d" transform="rotate(45 386 133)"/>
+        <image href="/shadow/v2/prog-splitter.webp" x="352" y="105.5" width="68" height="55"/>
         <text x="386" y="210" textAnchor="middle" className="qm-svg-small">retained products</text>
         <line x1="386" x2="386" y1="156" y2="187" stroke="#5b606d" strokeDasharray="3 4"/>
-        <path d="M535 177 H577 V133 H625 V89 H671 H731" fill="none" stroke={color} strokeWidth="2.5" opacity={stage >= 3 ? 1 : .4}/>
-        {[535,577,625,671].map((x,i)=><circle key={x} cx={x} cy={[177,133,89,89][i]} r="5" fill={color}/>)}
-        <rect x="748" y="69" width="78" height="115" rx="7" fill="#1d1f24" stroke={color} opacity={stage === 4 ? 1 : .65}/>
+        <Tube d="M535 177 H577 V133 H625 V89 H671 H731" color={color} opacity={stage >= 3 ? 1 : .4}/>
+        {[535,577,625,671].map((x,i)=><image key={x} href="/shadow/v2/prog-bead-cool.webp" x={x-12} y={[177,133,89,89][i]-12} width="24" height="24"/>)}
+        <rect x="750" y="71" width="74" height="113" fill="#0b1017"/><image href="/shadow/v2/prog-tablet.webp" x="746" y="67" width="82" height="121" opacity={stage === 4 ? 1 : .65}/>
         <path d="M766 93 H808 M766 111 H808 M766 129 H794" stroke={color} strokeOpacity=".65"/>
         <text x="787" y="164" textAnchor="middle" fill={color} fontSize="17">A</text>
         <text x="139" y="243" textAnchor="middle" className="qm-svg-small">individual bond currents</text>
@@ -61,15 +71,15 @@ function MechanismDrawing({ mode, stage }: { mode: Completion; stage: number }) 
         <text x="43" y="37" className="qm-svg-label">PREPARED POINTER</text>
         <text x="298" y="37" className="qm-svg-label">CONTINUOUS GUIDED MOTION</text>
         <text x="661" y="37" className="qm-svg-label">RETAINED SYSTEMS</text>
-        <path d="M38 192 C65 192 74 188 89 151 C107 104 125 104 143 151 C158 188 170 192 197 192" fill={color} fillOpacity=".1" stroke={color} strokeWidth="2"/>
+        <path d="M38 192 C65 192 74 188 89 151 C107 104 125 104 143 151 C158 188 170 192 197 192" fill={color} fillOpacity=".12"/><Tube d="M38 192 C65 192 74 188 89 151 C107 104 125 104 143 151 C158 188 170 192 197 192" color={color}/>
         <path d="M225 135 C320 135 330 81 460 78 H583 M225 146 C315 146 375 146 583 146 M225 157 C320 157 330 206 460 209 H583" fill="none" stroke={color} strokeWidth="1.5" opacity=".38"/>
-        <path d="M225 140 C318 140 337 91 460 91 H583" fill="none" stroke={color} strokeWidth="3" opacity={stage >= 1 ? 1 : .4}/>
-        <circle cx={stage < 2 ? 328 : 500} cy={stage < 2 ? 117 : 91} r="6" fill={color}/>
-        <path d="M583 65 V106 M583 128 V164 M583 191 V227" stroke={color} strokeWidth="3"/>
+        <Tube d="M225 140 C318 140 337 91 460 91 H583" color={color} opacity={stage >= 1 ? 1 : .4}/>
+        <image href="/shadow/v2/prog-bead-violet.webp" x={(stage < 2 ? 328 : 500)-16} y={(stage < 2 ? 117 : 91)-16} width="32" height="32"/>
+        <g fill="url(#qm-post)"><rect x="579.5" y="62" width="7" height="44" rx="1.5"/><rect x="579.5" y="128" width="7" height="36" rx="1.5"/><rect x="579.5" y="191" width="7" height="27" rx="1.5"/></g>
         <text x="465" y="66" className="qm-svg-small">outcome region</text>
         <text x="468" y="174" className="qm-svg-small">retained null</text>
         <path d="M605 91 H650 M605 146 H630 V191 H650" fill="none" stroke="#6d7382" strokeDasharray="4 5"/>
-        {[{y:62,label:"ARCHIVE A",sub:"earlier declaration"},{y:157,label:"RESET RECEIVER",sub:"reset retained"}].map(({y,label,sub})=><g key={label}><rect x="654" y={y} width="179" height="66" rx="7" fill="#1e2025" stroke={color} opacity={stage>=3?1:.55}/><text x="674" y={y+25} fill={color} fontSize="12" letterSpacing="1.5">{label}</text><text x="674" y={y+46} className="qm-svg-small">{sub}</text></g>)}
+        {[{y:62,label:"ARCHIVE A",sub:"earlier declaration"},{y:157,label:"RESET RECEIVER",sub:"reset retained"}].map(({y,label,sub})=><g key={label}><rect x="658" y={y+4} width="171" height="58" fill="#0b1017"/><image href="/shadow/v2/prog-tablet-wide.webp" x="654" y={y} width="179" height="66" opacity={stage>=3?1:.6}/><text x="674" y={y+25} fill={color} fontSize="12" letterSpacing="1.5">{label}</text><text x="674" y={y+46} className="qm-svg-small">{sub}</text></g>)}
         <text x="115" y="243" textAnchor="middle" className="qm-svg-small">initial equilibrium</text>
         <text x="381" y="243" textAnchor="middle" className="qm-svg-small">physical time →</text>
       </>}
@@ -84,13 +94,14 @@ function MobileMechanism({ mode, stage }: { mode: Completion; stage: number }) {
     : [{ title: "COMPLETE WAVE", symbol: "Ψ", detail: "initial equilibrium" }, { title: "GUIDED MOTION", symbol: "Q̇ = j / ρ", detail: "continuous positions" }, { title: "MASSIVE POINTER", symbol: "q(t)", detail: "physical writing" }, { title: "PROTECTED ARCHIVE", symbol: "A", detail: "earlier declaration" }, { title: "CONTINUATION", symbol: "U", detail: "reset receiver retained" }];
   const positions = [[7,10],[177,10],[177,120],[7,120],[92,230]];
   return <svg className="qm-mobile-mechanism" viewBox="0 0 330 330" role="img" aria-label={`${paths[mode].name}: five schematic stages; ${nodes[stage].title.toLowerCase()} selected. Arrows follow the argument, not a simulated trajectory.`}>
+    <defs><linearGradient id="qm-rail-m" x2="1" y2="1"><stop stopColor="#ffe9bd"/><stop offset=".35" stopColor="#c69545"/><stop offset=".75" stopColor="#6d4a1c"/><stop offset="1" stopColor="#e3bb72"/></linearGradient></defs>
     <path d="M146 53 H177 M246 97 V120 M177 163 H146 M77 207 V273 H92" fill="none" stroke={color} strokeOpacity=".45" strokeDasharray="3 4"/>
     <path d="m170 49 7 4-7 4 M242 113l4 7 4-7 M153 159l-7 4 7 4 M85 269l7 4-7 4" fill="none" stroke={color} strokeOpacity=".8"/>
     {nodes.map((node,index)=>{const [x,y]=positions[index];return <g key={node.title}>
-      <rect x={x} y={y} width="139" height="87" rx="6" fill={stage===index?"#282b31":"#17191d"} stroke={color} strokeOpacity={stage===index?1:.25}/>
-      <text x={x+12} y={y+18} fill={color} fontSize="9" letterSpacing=".5" fontFamily="ui-monospace, monospace">{node.title}</text>
+      <rect x={x} y={y} width="139" height="87" rx="7" fill="#0c0e13" stroke="url(#qm-rail-m)" strokeWidth={stage===index?3.4:2} strokeOpacity={stage===index?1:.6}/><rect x={x+4} y={y+4} width="131" height="79" rx="4" fill={stage===index?"#232833":"#14171d"} stroke={color} strokeOpacity={stage===index?.8:.12}/>
+      <text x={x+12} y={y+18} fill={color} fontSize="10.4" letterSpacing=".1" fontFamily="ui-monospace, monospace">{node.title}</text>
       <text x={x+69.5} y={y+49} textAnchor="middle" fill={color} fontSize={node.symbol.length>5?19:27} fontFamily="Georgia, serif">{node.symbol}</text>
-      <text x={x+69.5} y={y+71} textAnchor="middle" fill="#b5b9c1" fontSize="9" fontFamily="ui-monospace, monospace">{node.detail}</text>
+      <text x={x+69.5} y={y+71} textAnchor="middle" fill="#c9cdd5" fontSize="9.7" fontFamily="ui-monospace, monospace">{node.detail}</text>
     </g>})}
   </svg>;
 }

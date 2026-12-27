@@ -23,7 +23,7 @@ async function readerPage(){
    if(u.origin!==base||!/^\/[a-zA-Z0-9_./-]+$/.test(u.pathname)||u.pathname.includes('..'))return route.abort()
    // The monograph is streamed by a Route Handler. Test its production
    // response on loopback even in static mode, never a guessed HTML file.
-   if(u.pathname.startsWith('/research/common-arithmetic-integers/'))return route.continue()
+   if(/^\/research\/(?:common-arithmetic-integers|reflective-mathematics)\//.test(u.pathname))return route.continue()
    const file=u.pathname.startsWith('/research/')?'.next/server/app'+u.pathname+'.html':
     u.pathname.startsWith('/_next/static/')?'.next/static/'+u.pathname.slice('/_next/static/'.length):
     'public'+u.pathname
@@ -34,7 +34,7 @@ async function readerPage(){
  page.on('response',r=>{if(r.status()>=400)errors.push([r.url(),r.status()])})
  return page
 }
-async function inspectEditions(assigned){
+async function inspectEditions(assigned,lane=0,lanes=1){
  let page
  let sinceLaunch=0
  try{
@@ -47,6 +47,7 @@ async function inspectEditions(assigned){
   const root='/research/'+p.id
   const routes=chapters.map(c=>root+'/'+c.slug)
   for(const [i,route] of routes.entries()){
+   if(i%lanes!==lane)continue
    if(isGzEdition&&chapters[i].compiled!==true)continue
    if(!page||sinceLaunch>=5){
      if(page)await page.close()
@@ -75,13 +76,28 @@ async function inspectEditions(assigned){
      blankVectors:inline.filter(s=>s.getBoundingClientRect().width&&s.getBBox().width===0).length,
      titleCount:document.querySelectorAll('h1').length,
      formulaCount:displays.length}
-    for(const d of elements('header details, details.rh-formula-transcript'))d.open=true
+    for(const d of elements('header details, details.rh-formula-transcript, .rh-formula details.rh-printed-source'))d.open=true
     return result
    })
    if(res.status()!==200||info.title!==chapters[i].title||info.titleCount!==1||info.problems||info.blankVectors)errors.push([route,'content',info.title,info.problems,info.blankVectors])
-   if(JSON.stringify(routes)!==JSON.stringify(info.contents)||info.pager[0]!== (routes[i-1]||root)||info.pager[1]!== (routes[i+1]||root))errors.push([route,'navigation',info.pager])
+   // The long monograph lists the open chapter and every other opening.
+   // It shows two ordered lists: the open chapter's units, then the overview of
+   // parts and chapters, which links the open chapter again.
+   const order=info.contents.map(r=>routes.indexOf(r))
+   const runs=1+order.filter((n,k)=>k&&n<=order[k-1]).length
+   const listed=p.id==='reflective-mathematics'
+    ?info.contents.includes(route)&&order.every(n=>n>=0)&&runs<=2
+    :JSON.stringify(routes)===JSON.stringify(info.contents)
+   if(!listed||info.pager[0]!== (routes[i-1]||root)||info.pager[1]!== (routes[i+1]||root))errors.push([route,'navigation',info.pager])
    for(const [key,tag] of [['math','math'],['tables','table'],['figures','img']]){
-    const n=(source.match(new RegExp('<'+tag+'(?:>|\\s)','g'))||[]).length
+    let n=(source.match(new RegExp('<'+tag+'(?:>|\\s)','g'))||[]).length
+    if(key==='math'){
+      // Server-side typesetting of the checked local transcriptions.
+      // Count from the source, independently of the rendered elements.
+      n+=(source.match(/data-joined-reading="/g)||[]).length
+      for(const [,tex]of source.matchAll(/<summary>Checked LaTeX<\/summary><pre [^>]+>(.*?)<\/pre>/gs))
+        n+=Math.max(1,(tex.match(/\\tag\{/g)||[]).length)
+    }
     if(n!==info[key])errors.push([route,key,'not preserved',n,info[key]])
    }
    delete info.pager
@@ -91,7 +107,7 @@ async function inspectEditions(assigned){
     await page.setViewportSize({width,height:900})
     const measures=await page.evaluate(()=>{
      const scrolls=Array.from(document.querySelectorAll('.ed-reader .edition-formula,.ed-reader .edition-table,.ed-reader .ed-table-wrap,.ed-reader .rh-formula-original,.ed-reader .rh-formula-transcript'))
-     const collisions=Array.from(document.querySelectorAll('.ed-text .katex-tag')).filter(tag=>{
+     const collisions=Array.from(document.querySelectorAll('.ed-text .katex-tag, .rh-semantic-display .katex-tag')).filter(tag=>{
       const previous=tag.previousElementSibling
       return previous && previous.getBoundingClientRect().right>tag.getBoundingClientRect().left+1
      }).length
@@ -115,11 +131,14 @@ async function inspectEditions(assigned){
 }finally{if(page)await page.close()}
 }
 try{
- const streamed=p=>p.id==='common-arithmetic-integers'
- await Promise.all([inspectEditions(cat.filter(streamed)),inspectEditions(cat.filter(p=>!streamed(p)))])
+ const streamed=p=>['common-arithmetic-integers','reflective-mathematics'].includes(p.id)
+ const lanes=Number(process.env.CHAPTER_LANES)||4
+ await Promise.all([inspectEditions(cat.filter(p=>!streamed(p))),
+  ...Array.from({length:lanes-1},(_,i)=>inspectEditions(cat.filter(streamed),i,lanes-1))])
 }finally{
  const rank=new Map(cat.map((p,i)=>[p.id,i]))
- checks.sort((a,b)=>rank.get(a.route.split('/')[2])-rank.get(b.route.split('/')[2]))
+ const order=new Map(cat.flatMap(p=>JSON.parse(fs.readFileSync('content/research-editions/'+p.id+'/chapters.json')).map((c,i)=>['/research/'+p.id+'/'+c.slug,rank.get(p.id)*1e5+i])))
+ checks.sort((a,b)=>order.get(a.route)-order.get(b.route))
  await browser.close()
  fs.writeFileSync(subset?'research-audit/pdf-browser.json':'research-audit/chapter-browser.json',JSON.stringify({javascript:false,buildFiles:process.argv.includes('--static'),checks,errors},null,2)+'\n')
  console.log(checks.length,'chapters',errors.length,'issues',errors.slice(0,5))

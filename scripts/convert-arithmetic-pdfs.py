@@ -489,6 +489,7 @@ def render(edition):
     TypeOneFonts.key=edition
     base.convert(edition)
     editorial(edition)
+    load(ROOT/'scripts/position_readings.py').apply_readings(edition)
     locate_statements(edition)
     checker.inspect(base.DEPOSITS[edition])
 if __name__=='__main__':

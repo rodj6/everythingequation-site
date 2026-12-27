@@ -1,7 +1,7 @@
 "use client";
 /** A small line chart on canvas, shared by several rooms: axes, optional log x, step series, bands and a probe. */
 import { useEffect, useRef } from "react";
-import { niceTicks, useCanvas, type Frame, type Palette } from "./canvas";
+import { drawLamp, niceTicks, strokeLight, useCanvas, type Frame, type Palette } from "./canvas";
 
 export type SeriesColour = "cyan" | "amber" | "stone" | "rose" | "paper";
 export interface Series {
@@ -86,33 +86,38 @@ export default function LineChart({ series, xRange, yRange, logX = false, label,
     for (const mark of p.marks ?? []) {
       if (mark.x < p.xRange[0] || mark.x > p.xRange[1]) continue;
       const x = Math.round(sx(mark.x)) + 0.5;
-      ctx.strokeStyle = colourOf(palette, mark.colour, 0.35);
+      const beam = ctx.createLinearGradient(x - 13, 0, x + 13, 0);
+      beam.addColorStop(0, colourOf(palette, mark.colour, 0.001)); beam.addColorStop(0.5, colourOf(palette, mark.colour, 0.16)); beam.addColorStop(1, colourOf(palette, mark.colour, 0.001));
+      ctx.fillStyle = beam; ctx.fillRect(x - 13, top, 26, plotH);
+      ctx.strokeStyle = colourOf(palette, mark.colour, 0.42);
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + plotH); ctx.stroke();
     }
     for (const s of p.series) {
-      ctx.strokeStyle = colourOf(palette, s.colour, s.alpha ?? 1);
-      ctx.lineWidth = s.width ?? 1.7;
       ctx.setLineDash(s.dash ?? []);
       ctx.lineJoin = s.step ? "miter" : "round";
-      if (s.glow) { ctx.shadowColor = colourOf(palette, s.colour, 0.7); ctx.shadowBlur = 7; }
-      ctx.beginPath();
+      const path = new Path2D();
       let started = false, lastY = 0;
       for (let i = 0; i < s.xs.length; i++) {
         const x = s.xs[i], y = s.ys[i];
         if (!Number.isFinite(y) || (p.logX && x <= 0)) { started = false; continue; }
         const X = sx(x), Y = sy(Math.max(ya - (yb - ya), Math.min(yb + (yb - ya), y)));
-        if (!started) { ctx.moveTo(X, Y); started = true; }
-        else { if (s.step) ctx.lineTo(X, lastY); ctx.lineTo(X, Y); }
+        if (!started) { path.moveTo(X, Y); started = true; }
+        else { if (s.step) path.lineTo(X, lastY); path.lineTo(X, Y); }
         lastY = Y;
       }
-      ctx.stroke();
-      ctx.shadowBlur = 0;
+      const full = s.alpha ?? 1;
+      strokeLight(ctx, path, (a) => colourOf(palette, s.colour, Math.min(0.999, a * full)), s.width ?? 1.7, s.dash ? 0.3 : s.glow ? 1 : 0.7);
     }
     ctx.setLineDash([]);
+    // Where a marked zero is, the curve passes through a small lamp on the axis.
+    if (ya < 0 && yb > 0) for (const mark of p.marks ?? []) if (mark.x >= p.xRange[0] && mark.x <= p.xRange[1]) drawLamp(ctx, sx(mark.x), sy(0), 2.6, (a) => colourOf(palette, mark.colour, Math.min(0.999, a)), 5);
     if (p.cursor !== undefined && p.cursor >= p.xRange[0] && p.cursor <= p.xRange[1]) {
       const x = Math.round(sx(p.cursor)) + 0.5;
-      ctx.strokeStyle = palette.paper; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + plotH); ctx.stroke();
+      const wall = ctx.createLinearGradient(x - 46, 0, x, 0);
+      wall.addColorStop(0, palette.alpha("amber", 0)); wall.addColorStop(1, palette.alpha("amber", 0.13));
+      ctx.fillStyle = wall; ctx.fillRect(x - 46, top, 46, plotH);
+      const cursorLine = new Path2D(); cursorLine.moveTo(x, top); cursorLine.lineTo(x, top + plotH);
+      strokeLight(ctx, cursorLine, (a) => palette.alpha("paper", a), 1.3, 0.6);
     }
     ctx.restore();
 

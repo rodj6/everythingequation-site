@@ -15,10 +15,10 @@ function drawFactors(s,d,cam,T,z){
  for(let r=h;r>=0;r--){
   const level=levels[r],len=level.length,{rad:R,y,ry}=orb(r,len);
   if(!s.metric&&(h<=9||r%2===0)){
-   haze(C,y,R*1.22,teal,r===lift?.13:.062,max(24,ry*1.35));
-   ring(C,y,R,teal,1,.3,ry);
-   ring(C,y,R*.94,teal,.55,.27,ry*.94);
-   if(h<=6){ticks(C,y,R+3,ry*(1+3/R),120,spin,muted,.53);ring(C,y,R+20,muted,.6,.32,ry*(1+20/R))}
+   haze(C,y,R*1.22,r===lift?gold:teal,r===lift?.12:.05,max(24,ry*1.35));
+   tray(C,y,R*1.07,ry*1.07,r===lift);
+   ring(C,y,R*.94,teal,.55,.22,ry*.94);
+   if(h<=6){ticks(C,y,R+3,ry*(1+3/R),120,spin,muted,.53);ring(C,y,R*1.07+13,muted,.6,.22,(R*1.07+13)*ry/R)}
    if(!smallScreen||h<7)txt(s.metric?'Ω '+r:'Ω = '+r,850,y,13,muted,mono,'right')
   }
   level.forEach(({d:v},i)=>{
@@ -37,8 +37,9 @@ function drawFactors(s,d,cam,T,z){
   const {from,to,p,r}=e,{x,y}=maps[from],{x:X,y:l}=maps[to],col=spectrum[fv.indexOf(p)],high=r<=lift;
   const tx=x+(X-x)*.1,ty=y+(l-y)*.47,ux=X+(x-X)*.1,uy=l+(y-l)*.42;
   ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(tx,ty,ux,uy,X,l);
-  if(!dense&&high)stroke(col,accent?10:4,accent?.095:.035);
-  stroke(col,accent?2.9:dense?1:1.65,high?(accent?1:dense?.35:.79):.11);
+  if(!dense&&high&&(!moving||accent)){stroke(col,accent?10:5,accent?.13:.05);stroke('#02080c',accent?5.2:3.4,.5)}
+  stroke(col,accent?3.3:dense?1:1.9,high?(accent?1:dense?.35:.86):.11);
+  if(!dense&&high&&!moving)stroke('#fffaf0',accent?1.1:.55,accent?.85:.5);
   if(high&&!dense){
     let t=mod(phase+p*.123,1),b=1-t,interp=(v,w,u,k)=>b*b*b*v+3*b*b*t*w+3*b*t*t*u+t*t*t*k;
     dot(interp(x,tx,ux,X),interp(y,ty,uy,l),accent?3.5:2,col)
@@ -88,7 +89,8 @@ function drawResidues(s,d,cam,T,z){
  for(let j=0;j<L;j++){
    let y=base-stretch*j;line(95,y,838,y,muted,.6,.24,[4,5]);
    txt(j?'mod '+pn(p,j):'mod 1',30,y,14,muted,mono,'left','1','',113);
-   if(j===0||j<=d.equal)ring(460,y,168,teal,1,.2,min(22,stretch*.38))
+   if(j===0||j<=d.equal)tray(460,y,172,min(23,stretch*.39),j===d.equal);
+   else for(const side of [-1,1])tray(coord(j,side<0)[0],y,76,min(15,stretch*.27),j===k)
  }
  for(let j=1;j<=k;j++){
   let together=j<=d.equal;
@@ -102,8 +104,8 @@ function drawResidues(s,d,cam,T,z){
      line(x,y,tip,Y,muted,.7,.21);ring(tip,Y,2,muted,1,.45)
     }
    }
-   line(x,y,X,Y,c,8,.09);line(x,y,X,Y,c,2,.95);
-   let t=mod(T*.00044,1);dot(x+(X-x)*t,y+(Y-y)*t,3,c)
+   line(x,y,X,Y,c,11,.1);line(x,y,X,Y,'#02080c',5.6,.5);line(x,y,X,Y,c,3.2,.96);
+   let t=mod(T*.00044,1);dot(x+(X-x)*t,y+(Y-y)*t,4,c)
   }
  }
  for(let j=0;j<=k;j++)for(let left of j<=d.equal?[true]:[true,false]){
@@ -150,25 +152,37 @@ function drawScale(s,d,cam,T,z){
  let t=s.scale===1?1:z,x=d.x,y=d.y,entries=[...d.terms.map(([p,k])=>[p,-k*log(p)*t]),['∞',d.rate*t]],n=entries.length;
  let maxV=max(.1,...entries.map(a=>abs(a[1]))),w=min(135,724/n);
  tag('LOG ABSOLUTE VALUES    /    j = '+z,460,54,teal,15);
- line(62,300,858,300,muted,1.3,.64);
+ haze(460,300,430,gold,.10,70);
  for(let j of [1,-1])for(let f of [.5,1]){
    let g=300-j*f*180;line(79,g,853,g,muted,.6,.28,[3,5]);txt(fmt(maxV*f*j,maxV<.2?2:1),66,g,13,muted,mono,'right')
  }
  entries.forEach(([p,k],i)=>{
   let u=460+w*(i-(n-1)/2),v=300-k/maxV*180,c=p==='∞'?white:k>0?teal:gold;
-  const grad=ctx.createLinearGradient(0,v,0,300);grad.addColorStop(0,c+'a6');grad.addColorStop(1,c+'16');
-  rect(u-w*.28,v,w*.56,300-v,grad);line(u-w*.28,v,u+w*.28,v,c,2);
+  // Each bar is a glass column lit from the left, filled from the beam to its value.
+  const half=w*.28,low=min(v,300),tall=abs(300-v),grad=ctx.createLinearGradient(u-half,0,u+half,0);
+  [[0,.34],[.16,.95],[.3,.7],[.62,.42],[.86,.62],[1,.2]].forEach(([t,a])=>grad.addColorStop(t,c+round(a*255).toString(16).padStart(2,'0')));
+  ctx.beginPath();ctx.rect(u-half,low,2*half,tall);fill(grad,.86);
+  const fall=ctx.createLinearGradient(0,v,0,300);fall.addColorStop(0,'rgba(3,9,14,0)');fall.addColorStop(1,'rgba(3,9,14,.68)');ctx.beginPath();ctx.rect(u-half,low,2*half,tall);fill(fall);
+  if(tall>1){ctx.beginPath();ctx.ellipse(u,v,half,min(7,half*.2),0,0,TAU);fill(tone(c,.28),.92);stroke(tone(c,.7),1.1,.95)}
   txt((k>0?'+':'')+fmt(k,2),u,v+(k>0?-20:20),15,c,mono,'center',1,'',w-3);
   badge(u,530,p,c,20,p==='∞',18);hit(u,530,24,'Place '+p+'\nlog |xⱼ| = '+fmt(k,6))
  });
+ {
+  // The beam: turned brass with a lit upper edge, in front of the columns it carries.
+  const bar=ctx.createLinearGradient(0,295,0,305);bar.addColorStop(0,'#fff0cb');bar.addColorStop(.2,'#d8a761');bar.addColorStop(.6,'#8a6230');bar.addColorStop(1,'#2f2011');
+  ctx.beginPath();ctx.rect(62,295.5,796,9);fill(bar);
+  for(const u of [62,858])dot(u,300,9,gold);
+  for(let i=0;i<=60;i++)line(74+i*12.88,297,74+i*12.88,i%5?299.5:302.5,'#1c1006',.8,.7)
+ }
  note('Finite places and the real place balance exactly. Bar heights are rounded.',460,600)
 }
+let relief=null;
 function drawFlags(s,d,cam,T,z){
  if(s.flag){
    const r=168,pts=seq(3,i=>at(460,308,r,rad(i,3)+cam.yaw)),names=['First bit','Second bit','XOR'];
-   poly([...pts,pts[0]],muted,1,.48);
+   haze(460,308,250,teal,.10);dial(460,308,r+46,r+46,120,cam.yaw);poly([...pts,pts[0]],muted,1,.48);
    for(let i=0;i<3;i++){
-     let [x,y]=pts[i];line(460,308,x,y,teal,2);dot(x,y,8,gold);
+     let [x,y]=pts[i];line(460,308,x,y,'#02080c',7,.5);line(460,308,x,y,teal,4);dot(x,y,11,gold);
      let f=(x-460)/r,g=(y-308)/r;
      txt(names[i],x+f*68,y+g*42,22,white,serif);
      tag('D / 2',(460+x)/2+20*g,(308+y)/2-20*f,teal)
@@ -186,18 +200,37 @@ function drawFlags(s,d,cam,T,z){
   line(...project(-bound,i,0),...project(bound,i,0),muted,.65,.4);
   line(...project(i,-bound,0),...project(i,bound,0),muted,.65,.4)
  }
- let u=s.u/sd,v=s.v/sd,tiles=[],g=41,h=bound*2/g;
- const axis=seq(g+1,i=>i*h-bound);let xx=[...axis,u].sort((a,b)=>a-b),yy=[...axis,v].sort((a,b)=>a-b);
- for(let i=0;i<xx.length-1;i++)for(let j=0;j<yy.length-1;j++){
-   let x=xx[i],y=yy[j],X=xx[i+1],Y=yy[j+1],val=f((x+X)/2,(y+Y)/2);
-   const pts=[[x,y],[X,y],[X,Y],[x,Y]].map(([t,r])=>project(t,r,f(t,r)));
-   let sel=x>=u&&y>=v;
-   tiles.push({pts,sel,z:x*sin(yaw)+y*cos(yaw),val,edge:x===u||y===v})
+ const u=s.u/sd,v=s.v/sd,cy=cos(yaw),sy=sin(yaw);
+ // The surface itself changes only with the cuts. Turning it just projects it again.
+ if(!relief||relief.u!==u||relief.v!==v||relief.bound!==bound){
+  const g=41,h=bound*2/g,axis=seq(g+1,i=>i*h-bound),xx=[...axis,u].sort((a,b)=>a-b),yy=[...axis,v].sort((a,b)=>a-b),tiles=[];
+  for(let i=0;i<xx.length-1;i++)for(let j=0;j<yy.length-1;j++){
+   const x=xx[i],y=yy[j],X=xx[i+1],Y=yy[j+1],val=f((x+X)/2,(y+Y)/2);
+   tiles.push({x,y,X,Y,a:f(x,y),b:f(X,y),c:f(X,Y),d:f(x,Y),val,sel:x>=u&&y>=v,nx:(x+X)/2*val*1.35,ny:(y+Y)/2*val*1.35,z:0})
+  }
+  relief={u,v,bound,tiles}
  }
+ const tiles=relief.tiles,paint=(h,s,l)=>'hsl('+h+' '+s+'% '+round(l*2)/2+'%)';
+ for(const t of tiles)t.z=t.x*sy+t.y*cy;
  tiles.sort((l,r)=>l.z-r.z);
- for(let {pts,sel,val,edge} of tiles){
-   let c=sel?gold:teal;poly([...pts,pts[0]],c,.8,sel?.65:.32,sel?'hsl(35 58% '+(16+43*val)+'%)':'hsl(192 52% '+(9+22*val)+'%)');
- }
+ // The lamp stands to the upper left of the reader: slopes that face it are brighter.
+ const lx=-.66*cy+.1*sy,ly=.66*sy+.1*cy,ka=72*a,kb=288*b,quad=[0,0,0,0,0,0,0,0];
+ const place=({x,y,X,Y,a:p,b:q,c:r,d:w})=>{
+  quad[0]=460+(x*cy-y*sy)*72;quad[1]=363+ka*(x*sy+y*cy)-p*kb;
+  quad[2]=460+(X*cy-y*sy)*72;quad[3]=363+ka*(X*sy+y*cy)-q*kb;
+  quad[4]=460+(X*cy-Y*sy)*72;quad[5]=363+ka*(X*sy+Y*cy)-r*kb;
+  quad[6]=460+(x*cy-Y*sy)*72;quad[7]=363+ka*(x*sy+Y*cy)-w*kb
+ };
+ // Two fills: the tile in its line colour, then its face a hair smaller.
+ const trace=k=>{
+  const mx=(quad[0]+quad[4])/2,my=(quad[1]+quad[5])/2;
+  for(let n=0;n<8;n+=2){const dx=quad[n]-mx,dy=quad[n+1]-my,z=1-(k?.42:-.35)/(sqrt(dx*dx+dy*dy)||1);if(n)ctx.lineTo(mx+dx*z,my+dy*z);else ctx.moveTo(mx+dx*z,my+dy*z)}
+ };
+ const ink=({val,sel,nx,ny},k)=>{
+  const shade=clamp((nx*lx+ny*ly+.74)/sqrt(1+nx*nx+ny*ny),0,1);
+  return k?(sel?paint(35,62,5+(16+30*val)*(.35+1.25*shade)):paint(192,50,3+(11+17*val)*(.35+1.3*shade))):sel?paint(37,62,26+34*shade*(.5+val)):paint(186,46,17+30*shade*(.45+val))
+ };
+ for(const t of tiles){place(t);for(let k=0;k<2;k++){ctx.fillStyle=ink(t,k);ctx.beginPath();trace(k);ctx.fill()}}
  for(let [isU,col] of [[true,gold],[false,white]]){
   let atU=t=>isU?[u,t]:[t,v];
   poly(seq(140,i=>{let [x,y]=atU(-bound+2*bound*i/139);return project(x,y,f(x,y))}),col,1.8,.93);

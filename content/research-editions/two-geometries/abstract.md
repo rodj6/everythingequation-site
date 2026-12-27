@@ -1,0 +1,5 @@
+Compare two congruence grids modulo $n$ in both relative orientations and retain the larger fraction $K_+$ of common points. We prove that for every real $a\ge 1$ the entrywise power $K_+^a$ is strictly positive definite on the residue classes modulo sign. Consequently $\sqrt{2-2K_+^a}$ gives a Euclidean simplex on any selection of distinct classes.
+
+On an orbit of independent local signs, the distance $-\log K_+$ has a different geometry. For $k\ge 4$ active coordinates its centred Gram matrix has at least $k-1$ positive and $\binom{k-2}{2}$ negative eigenvalues. Each bound is sharp, even for logarithms of distinct odd primes. We determine the four-coordinate spectrum. At $2310$ the same eight classes have logarithmic signature $(6,1)$ and chord signature $(7,0)$. We also classify the sign orbits on which every positive power of $K_+$ is positive definite.
+
+Each distance determines the other entry by entry. We identify the prime-power factors visible in one row of this record and give two different moduli separated by a single supplementary overlap.

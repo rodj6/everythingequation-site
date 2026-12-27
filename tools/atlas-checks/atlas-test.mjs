@@ -47,6 +47,11 @@ if (!chrome) throw new Error("Chrome not found. Set CHROME_PATH to its location.
 
 const base = process.argv[2] ?? 'http://localhost:3000';
 const live = process.argv.includes('--live');
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostname);
+const graph = await fetch(new URL('/graph.json', base)).then(r => r.json());
+const entries = graph.nodes.filter(n => n.type === 'atlas-node');
+const catalogue = entries.map(n => n.atlasId).sort();
+const proved = entries.filter(n => n.status === 'theorem').map(n => n.atlasId).sort();
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); };
 
@@ -63,6 +68,18 @@ const clickText = async (page, selector, label) => page.evaluate((s, l) => { con
 async function open(path, viewport = { width: 1440, height: 900 }) {
   const page = await browser.newPage();
   await page.setViewport(viewport);
+  if (local) {
+    // The Vercel proxy only serves this file on a hosted production build.
+    // Keep real application and other console errors visible.
+    await page.setRequestInterception(true);
+    page.on('request', request => {
+      const url = new URL(request.url());
+      if (url.origin === new URL(base).origin && url.pathname === '/_vercel/insights/script.js') {
+        return request.respond({ status: 200, contentType: 'application/javascript', body: '' });
+      }
+      return request.continue();
+    });
+  }
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
   page.on('pageerror', (e) => errors.push('PAGEERROR ' + String(e).slice(0, 200)));
@@ -81,13 +98,14 @@ try {
       document.querySelectorAll('[id]').forEach((e) => { if (seen.has(e.id)) dup.push(e.id); seen.add(e.id); });
       return { h1: document.querySelectorAll('h1').length, dup, picture: document.querySelector('.atlas-frame').dataset.picture,
         entries: document.querySelectorAll('.atlas-index a[data-atlas-entry]').length, title: document.title,
-        imgOk: (() => { const i = document.querySelector('.atlas-still img'); return i && i.complete && i.naturalWidth > 0; })() };
+        imgOk: (() => { const i = document.querySelector('.atlas-still picture img'); return i && i.complete && i.naturalWidth > 0; })() };
     });
     check('exactly one h1', info.h1 === 1, String(info.h1));
     check('no duplicate ids', info.dup.length === 0, info.dup.join(','));
     check('still picture chosen automatically without a graphics chip', info.picture === 'still');
     check('still picture loaded', info.imgOk);
-    check('index lists every entry', info.entries === 108, String(info.entries));
+    const listed = await page.$$eval('.atlas-index a[data-atlas-entry]', links => links.map(a => a.dataset.atlasEntry).sort());
+    check('index lists every entry', catalogue.length >= 108 && new Set(catalogue).size === catalogue.length && JSON.stringify(listed) === JSON.stringify(catalogue), String(info.entries));
 
     // rail
     await clickText(page, '.atlas-rail button', 'T0.5');
@@ -95,7 +113,7 @@ try {
     check('rail → stage in address', (await param(page, 'stage')) === 'aperture');
     check('panel shows the stage', (await text(page, '.atlas-view-title')) === 'Tier 0.5 · Aperture', await text(page, '.atlas-view-title'));
     check('focus moved to the panel heading', await page.evaluate(() => document.activeElement?.classList.contains('atlas-view-title')));
-    check('still picture follows the stage', await page.evaluate(() => document.querySelector('.atlas-still img').getAttribute('src').includes('aperture-38-')));
+    check('still picture follows the stage', await page.evaluate(() => document.querySelector('.atlas-still picture img').getAttribute('src').endsWith('/still-aperture-38.webp')));
 
     // entry
     await page.click('.atlas-rows .atlas-row');
@@ -179,12 +197,12 @@ try {
     await sleep(300);
     const aperture = await param(page, 'aperture');
     check('iris slider (still picture snaps to a baked setting)', aperture === '0.90', String(aperture));
-    check('still picture follows the iris', await page.evaluate(() => /-90-/.test(document.querySelector('.atlas-still img').getAttribute('src')) || !/(overview|aperture|readout)-/.test(document.querySelector('.atlas-still img').getAttribute('src'))));
+    check('still picture follows the iris', await page.evaluate(() => /-90(?:-s)?\.webp$/.test(document.querySelector('.atlas-still picture img').getAttribute('src')) || !/(overview|aperture|readout)-/.test(document.querySelector('.atlas-still picture img').getAttribute('src'))));
 
     // about dialog + picture choice
     await page.click('.atlas-about-button');
     await sleep(300);
-    check('About dialog opens, explains the parts and how literally to take them', await page.evaluate(() => document.querySelector('.atlas-about')?.open && /How literally to take it/.test(document.querySelector('.atlas-about').textContent) && document.querySelectorAll('.atlas-about .atlas-note-parts dt').length === 5));
+    check('About dialog opens, explains the parts and how literally to take them', await page.evaluate(() => document.querySelector('.atlas-about')?.open && /How literally to take it/.test(document.querySelector('.atlas-about').textContent) && document.querySelectorAll('.atlas-about .atlas-note-parts:not(.atlas-note-key) dt').length === 5 && document.querySelectorAll('.atlas-about .atlas-note-key dt').length === 5));
     check('reason for the still picture is stated', await page.evaluate(() => Boolean(document.querySelector('.atlas-picture-reason')?.textContent.length > 20)));
     await page.evaluate(() => [...document.querySelectorAll('.atlas-picture-choice label')].find((l) => l.textContent.includes('Still picture')).querySelector('input').click());
     await sleep(300);
@@ -193,10 +211,27 @@ try {
     await sleep(300);
     check('Escape closes the dialog', await page.evaluate(() => document.querySelector('.atlas-about')?.open === false));
 
-    // index link
-    await page.evaluate(() => document.querySelector('.atlas-index a[data-atlas-entry="foundation-rs2-witness"]').scrollIntoView());
-    await page.click('.atlas-index a[data-atlas-entry="foundation-rs2-witness"]');
-    await sleep(900);
+    // Aligning the link at the top can put the physical click on the sticky header.
+    // Confirm the link really owns the hit point before sending the mouse event.
+    const witnessLink = '.atlas-index a[data-atlas-entry="foundation-rs2-witness"]';
+    const topHit = await page.$eval(witnessLink, el => {
+      el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const { left, top, width, height } = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+      const anchor = hit?.closest('a');
+      return [hit?.tagName, anchor?.getAttribute('href'), Boolean(hit?.closest('.site-header'))];
+    });
+    console.log('Index link at top of viewport, hit target',topHit);
+    await page.$eval(witnessLink, el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(s => {
+      const a = document.querySelector(s);
+      if (!a) return false;
+      const r = a.getBoundingClientRect();
+      return a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }, { timeout: 15000 }, witnessLink);
+    await page.click(witnessLink);
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('focus') === 'foundation-rs2-witness'
+      && document.querySelector('.atlas-view-title')?.textContent?.trim() === 'The Randall–Sundrum physical witness', { timeout: 15000 });
     check('index link opens the entry above', (await param(page, 'focus')) === 'foundation-rs2-witness' && (await text(page, '.atlas-view-title')) === 'The Randall–Sundrum physical witness', await text(page, '.atlas-view-title'));
     await page.waitForFunction(() => document.querySelector('.atlas-frame').getBoundingClientRect().top > -40, { timeout: 5000 }).catch(() => undefined);
     check('page scrolled back to the instrument', await page.evaluate(() => document.querySelector('.atlas-frame').getBoundingClientRect().top > -40));
@@ -204,8 +239,8 @@ try {
     // status filter (CSS only)
     await page.evaluate(() => document.getElementById('atlas-filter-theorem').click());
     await sleep(200);
-    const visible = await page.evaluate(() => [...document.querySelectorAll('.atlas-index li[data-status]')].filter((li) => li.offsetParent !== null).length);
-    check('status filter shows only proved entries', visible === 15, String(visible));
+    const visible = await page.$$eval('.atlas-index li[data-status]', rows => rows.filter(li => li.offsetParent !== null).map(li => li.querySelector('[data-atlas-entry]').dataset.atlasEntry).sort());
+    check('status filter shows only proved entries', proved.length > 0 && JSON.stringify(visible) === JSON.stringify(proved), String(visible.length));
     check('no console errors', errors.length === 0, errors.join(' | '));
     await page.close();
   }
@@ -241,7 +276,16 @@ try {
       const { page, errors } = await open(path, viewport);
       const measure = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth,
-        offenders: [...document.querySelectorAll('main *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.right > innerWidth + 1 || b.left < -1) && !e.closest('.katex-display,.quantum-table-wrap'); }).slice(0, 5).map((e) => `${e.tagName}.${String(e.className).slice(0, 40)} ${Math.round(e.getBoundingClientRect().right)}`),
+        offenders: [...document.querySelectorAll('main *')].filter((e) => {
+          const b = e.getBoundingClientRect();
+          // The still fills an intentional crop. Test the visible crop window.
+          const frame = e.matches('.atlas-still img') && e.closest('.atlas-still');
+          if (frame && getComputedStyle(frame).overflowX === 'hidden') {
+            const box = frame.getBoundingClientRect();
+            return !(box.width > 0 && box.left >= -1 && box.right <= innerWidth + 1 && b.width > 0 && b.right > box.left && b.left < box.right);
+          }
+          return b.width > 0 && (b.right > innerWidth + 1 || b.left < -1) && !e.closest('.katex-display,.quantum-table-wrap');
+        }).slice(0, 5).map((e) => [e.tagName, String(e.className).slice(0, 40), Math.round(e.getBoundingClientRect().right)].join(' ')),
         smallTargets: [...document.querySelectorAll('.atlas-frame button, .atlas-frame a, .atlas-frame select, .atlas-frame input')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && e.offsetParent !== null && (b.height < 40 && b.width < 40) && getComputedStyle(e).pointerEvents !== 'none'; }).slice(0, 5).map((e) => `${e.tagName}.${String(e.className).slice(0, 30)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`),
         h1Visible: (() => { const h = document.querySelector('h1'); const b = h.getBoundingClientRect(); return b.width > 0 && b.height > 0; })(),
       }));
@@ -287,15 +331,15 @@ try {
   // ───── The second probe
   {
     const { page, errors } = await open('/atlas?view=2d');
-    const probe = () => page.evaluate(() => { const b = document.querySelector('.atlas-probe button'); return { checked: b?.getAttribute('aria-checked'), name: b ? (document.getElementById('atlas-probe-name')?.textContent + ' ' + b.textContent.trim()) : null, still: document.querySelector('.atlas-still img')?.getAttribute('src') ?? null, url: location.search }; });
+    const probe = () => page.evaluate(() => { const b = document.querySelector('.atlas-probe button'); return { checked: b?.getAttribute('aria-checked'), name: b ? (document.getElementById('atlas-probe-name')?.textContent + ' ' + b.textContent.trim()) : null, still: document.querySelector('.atlas-still picture img')?.getAttribute('src') ?? null, url: location.search }; });
     let state = await probe();
     check('second probe: switch is present and off', state.checked === 'false', JSON.stringify(state));
     check('second probe: worked example is in the panel', await page.evaluate(() => Boolean(document.querySelector('#atlas-try-heading')) && document.querySelectorAll('.atlas-try-figure svg').length === 2));
     await page.click('.atlas-probe button');
     await new Promise((r) => setTimeout(r, 400));
     state = await probe();
-    check('second probe: switch turns on, address and still picture follow', state.checked === 'true' && /probe=1/.test(state.url) && /-p-(wide|tall)\.webp$/.test(state.still ?? ''), JSON.stringify(state));
-    const loaded = await page.evaluate(() => { const i = document.querySelector('.atlas-still img'); return i ? i.decode().then(() => i.naturalWidth > 0, () => false) : false; });
+    check('second probe: switch turns on, address and still picture follow', state.checked === 'true' && /probe=1/.test(state.url) && /still-overview-probe-38(?:-s)?\.webp$/.test(state.still ?? ''), JSON.stringify(state));
+    const loaded = await page.evaluate(() => { const i = document.querySelector('.atlas-still picture img'); return i ? i.decode().then(() => i.naturalWidth > 0, () => false) : false; });
     check('second probe: its still picture loads', loaded);
     await page.keyboard.press('p');
     await new Promise((r) => setTimeout(r, 300));
@@ -310,8 +354,8 @@ try {
   }
   {
     const { page } = await open('/atlas?stage=readout&probe=1&view=2d');
-    const state = await page.evaluate(() => ({ checked: document.querySelector('.atlas-probe button')?.getAttribute('aria-checked'), still: document.querySelector('.atlas-still img')?.getAttribute('src') }));
-    check('deep link ?stage=readout&probe=1', state.checked === 'true' && /readout-38-p-/.test(state.still ?? ''), JSON.stringify(state));
+    const state = await page.evaluate(() => ({ checked: document.querySelector('.atlas-probe button')?.getAttribute('aria-checked'), still: document.querySelector('.atlas-still picture img')?.getAttribute('src') }));
+    check('deep link ?stage=readout&probe=1', state.checked === 'true' && /still-readout-probe-38(?:-s)?\.webp$/.test(state.still ?? ''), JSON.stringify(state));
     await page.close();
   }
 
@@ -326,7 +370,7 @@ try {
   });
   const viewState = (page) => page.evaluate(() => ({
     url: location.search,
-    still: document.querySelector('.atlas-still img')?.getAttribute('src') ?? '',
+    still: document.querySelector('.atlas-still picture img')?.getAttribute('src') ?? '',
     title: document.querySelector('.atlas-panel .atlas-view-title')?.textContent ?? '',
     summary: document.querySelector('.atlas-says p[aria-live]')?.textContent ?? '',
     plate: document.querySelector('.atlas-surface')?.dataset.plate,
@@ -342,7 +386,7 @@ try {
     await clickText(page, '.atlas-viewswitch button', 'Boundary');
     await sleep(900);
     s = await viewState(page);
-    check('boundary: view opens; address, plate picture and panel follow', /lens=boundary/.test(s.url) && /plate-(wide|tall)\.webp$/.test(s.still) && s.title === 'Reading the boundary' && s.plate === 'true', JSON.stringify(s));
+    check('boundary: view opens; address, plate picture and panel follow', /lens=boundary/.test(s.url) && /still-plate(?:-s)?\.webp$/.test(s.still) && s.title === 'Reading the boundary' && s.plate === 'true', JSON.stringify(s));
     check('boundary: the heading takes focus', /atlas-view-title/.test(s.focus), s.focus);
     check('boundary: the diagram is drawn on the plate', (await plateInk(page)) > 300, String(await plateInk(page)));
     check('boundary: the summary says what the default readings settle', /^130° of the rim is read, one frame, first order\. Where the readings reach: 2 constraint departures recovered\. Not settled here: 1 cross component and 1 on-shell mode\. Beyond their reach: 5 features/.test(s.summary), s.summary);
@@ -423,7 +467,11 @@ try {
     const { page } = await open('/atlas?mode=guided&tour=boundary&view=2d');
     let s = await viewState(page);
     check('tour: the gravity tour starts on the instrument', /tour=boundary/.test(s.url) && !/lens=/.test(s.url), s.url);
-    for (let i = 0; i < 4; i++) { await page.keyboard.press('ArrowRight'); await sleep(250); }
+    for (const stop of ['gravity-einstein-1916','gravity-modular-transport','gravity-transport-projective','gravity-local-horizon','gravity-boundary-balls']) {
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(expected => new URL(location.href).searchParams.get('focus') === expected, {timeout: 5000}, stop);
+      check('tour: opens ' + stop, await param(page, 'focus') === stop);
+    }
     s = await viewState(page);
     check('tour: its boundary-ball stop shows the Boundary view', /focus=gravity-boundary-balls/.test(s.url) && /lens=boundary/.test(s.url), s.url);
     await page.keyboard.press('ArrowRight');
@@ -433,9 +481,9 @@ try {
     await page.keyboard.press('ArrowRight');
     await sleep(300);
     s = await viewState(page);
-    check('tour: later stops return to the instrument', !/lens=/.test(s.url), s.url);
+    check('tour: later stops return to the instrument', /focus=observable-horizon-entropy/.test(s.url) && !/lens=/.test(s.url), s.url);
     const tours = await page.evaluate(() => [...document.querySelectorAll('.atlas-stepper-select option')].map((o) => o.value).join(' '));
-    check('tours: the six subject tours are offered', ['ground', 'spectral', 'boundary', 'measurement', 'perspective', 'time'].every((id) => tours.split(' ').includes(id)), tours);
+    check('tours: all eleven starting points are offered', ['essentials','descent','foundation','ground','spectral','boundary','source-lift','measurement','perspective','time','recent'].every((id) => tours.split(' ').includes(id)), tours);
     await page.close();
   }
   {

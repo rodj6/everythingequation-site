@@ -250,9 +250,9 @@ Proof. Split each channel in ⌊h_{g}/(2p)⌋ parallel channels. Then h_{g}/4≤
 
 Use fresh free registers at the ports. Within each fibre request equality of each old endpoint with the corresponding port register. Summing out those registers restores the original links. For the Z of Lemma 3.37, summed over fibres,
 
-```text
-∑Z≤8h_{g}Ψ̃.
-```
+$$
+\sum Z\le8h_g\tilde\Psi.
+$$
 
 Indeed the old endpoints at a vertex have at most 2p˜ incident lists, each length counted twice over vertices, so their squared counts sum to at most 4p˜Ψ̃. The port counts have square sum at most 2h_{g}Ψ̃. Use twice the sum of these bounds. Also R_{0}=O(R) in every fibre and the sum of the R_{0} is at most four times the total number of old links. Apply Lemma 3.37, identifying the translation and generator channels across fibres. Their weighted square bounds add, since the lists use disjoint sites in distinct fibres. In the error term ∑R_{0}E=O(Rσ) for locally bounded choices.
 

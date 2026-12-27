@@ -51,10 +51,9 @@ Indeed the generating series in z,w for the left side is
 
 Let C=[n]⊔[n^{′}] with its two parts called left and right. On C form the block matrix
 
-```text
-^{(} (1_{a=c}t^{2a+1})_{a,c} (t^{2a+1}H_{ad})_{a,d}^{)}
-^{K=} ((1−t^{2})H_{cb}t^{2c+1})_{b,c} (1_{b=d}t^{2b+1})_{b,d}^{.}
-```
+$$
+K=\begin{pmatrix}(\mathbf{1}_{a=c}t^{2a+1})_{a,c}&(t^{2a+1}H_{ad})_{a,d}\\((1-t^2)H_{cb}t^{2c+1})_{b,c}&(\mathbf{1}_{b=d}t^{2b+1})_{b,d}\end{pmatrix}.
+$$
 
 For a left index a set its row and column bounds both to 2a+1. For a right index b use 2b+2 and 2b, respectively. Write u_{i},v_{j} for these bounds. Each entry has degree at most u_{i}+v_{j}. Its reflection is K_{ij}^{∗}(t) =t^{ui+vj}K_{ij}(t^{−1}).
 
@@ -295,17 +294,17 @@ Here L_{0} is twice the sum of legal summands, L_{2} twice the integer error and
 
 Expand each of the M factors into the three L_{i} and put A=⌊M/100⌋+1. Choose t∈[0,1] a multiple of 2^{−A} that approximates θ modulo integers within 2^{−A}. The sum of terms having at least A occurrences of L_{2} is divisible entrywise by 2^{A}. Indeed for each fixed set of such occurrences, the other factors sum independently to L_{0}+L_{1}=D_{u}−L_{2}, which is integral. It follows that we may discard that sum after multiplying by t. Among the remaining words discard also those with at least A occurrences of L_{1}. At a fixed boundary the absolute value of a contraction is at most the product of the entrywise ℓ^{1} norms, since the summed assignments are a subset of the independent ones. The resulting error modulo integers is at most
 
-```text
-_{2}−A_{+3}M_{2}−1100uA_{2}8u(M−A)_{≤2·2}−M/100_{≤e}−2Cn_{.}
-```
+$$
+2^{-A}+3^M2^{-1100uA}2^{8u(M-A)}\le2\cdot2^{-M/100}\le e^{-2Cn}.
+$$
 
 <!-- Source PDF page 35 -->
 
 The first truncation error used that the target has entries zero or one. For the last bounds use 1100A>11M, u≥300, and M≥10^{4}Cn. Summing many words on four side wires. At each square group by the three multiplicities τ_{i} of the L_{i} in its k slots. Expand the τ_{0} occurrences of L_{0} into their J choices, and group further by the sum P of their splits p. Thus at most (k+1)^{3}(uk+1) local groups suffice. For each word realize an arbitrary exceptional tensor L_{1} or L_{2} on a three-edge path around the square, using u,2u,u bits and zero on the unused side. Indeed the two outer vertices forward their symbols to their neighbours, the next vertex sends its pair along the middle edge, and the receiving vertex evaluates the array from all four symbols. The ordinary slots use P,P,uτ_{0}−P,uτ_{0}−P bits in aggregate. For fixed multiplicities and P , these sizes are common to the whole group. There are at most (2J)^{k} words, because the positions of the ordinary slots and their complement with prescribed exceptional types can be encoded as follows. For the ordinary versus exceptional mask there are at most 2^{k} choices, and a further 2^{k−τ0}J^{τ0} choices of types and ordinary labels. Since J≥2 this gives the stated bound. Send the word tag along a spanning tree of three sides. Require equality of the incident tags and let each vertex apply the table belonging to that word. Summing the common tag produces the local group exactly. The sum of the four log-sizes in this group is at most
 
-```text
-^{(}2uk+2u(k−τ_{0})+3k^{)}log2+3klogJ.
-```
+$$
+(2uk+2u(k-\tau_0)+3k)\log 2+3k\log J.
+$$
 
 Globally, the retained words have ∑_{squares}(k−τ_{0}) ≤2M/100. Hence all these wires together have total log-size at most 2.08uMlog2, using 3/u≤0.01. Placement at fixed sites. Put each shared leg initially at its fine side midpoint (x,y). Independently round x+y and x−y by the rule t↦→⌊t+ω⌋, using one common uniform ω∈[0,1) for each transformed coordinate throughout the grid. Transform back, obtaining sites in Λ. The two endpoints of a local side wire are adjacent side midpoints, hence differ in just one transformed coordinate by 1/h. Their expected distance after rounding is 1/(√2h), since the expected absolute difference of the two rounded numbers equals their original difference in absolute value. Each boundary label can be joined to its fixed coarse end at distance at most 3, as rounding moves a point at most one and the initial discrepancy is less than two. Choose a rounding with weighted interior cost at most its expectation. For each global choice of local groups the total cost in (3.4) before the rounding allowance u|E| is bounded by
 

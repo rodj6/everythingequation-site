@@ -726,11 +726,9 @@ j<n j<n
 
 Multiply by logℓ and sum over the three disjoint prime sets. This proves (C), including a possible empty prime set for u_{v}=1. The Laurent contribution at the real place. Put Z=Z_{r}(z_{0}), t_{x}= (x^{i})_{−r≤i≤r} and V_{j}=Z∩t^{−}_{x}^{1}U_{j}. Each row of t factors as c_{j}t_{x}g_{j}, where
 
-```text
-_{cj=2}e_{c}e−1−j_{x}j−r_{,}
-( )
-g_{j}:i↦−→max(r−i,−r) withcoefficient 2^{−e}_{j}^{i} x^{−max(i−2r,0)}.
-```
+$$
+\begin{gathered}c_j=2^e c^{e-1-j}x^{j-r},\\ g_j:i\longmapsto\max(r-i,-r)\quad\text{with coefficient}\quad2^{-e}\binom{i}{j}x^{-\max(i-2r,0)}.\end{gathered}
+$$
 
 Here a column is sent to the indicated slot and a binomial coefficient with i<j is zero. The exponent in t_{x}g_{j} simplifies to r−i, so the factorization follows from x=c/a. Each entry of g_{j} is bounded by one since i<e and x≥1. Also g_{j}Γ⊂Z by the identity chart, the last slot used for i≥2r being full.
 
@@ -757,9 +755,9 @@ In detail, subtract the cost of the second projection on the kernel from χ(Z,c_
 
 Indeed the sum of χ(V_{j},t_{x}) is J_{x}+∑_{j}µ(U_{j})z¯_{0}logx by the n indices s−j. This accounts for the sign of the Laurent correction. Cancellation and constants. Subtract (D) from (C) in (B). After removing ∑_{v<3}B_{v}+J_{x}−ℰ_{0}, the remaining logarithmic contribution equals
 
-```text
-^{(}(1−W−M)W−2I^{)}L−(A_{1}W−I)log(c/b)−eWlog2.
-```
+$$
+\big((1-W-M)W-2I\big)L-(A_1W-I)\log(c/b)-eW\log 2.
+$$
 
 Here logx=logc−loga and ∑_{v<3}A_{v}−e+1=1−W−M. Since c/b≤2, A_{1}≤2r, W≤2s and I≤2s^{2}, it is bounded below by −MWL−8s^{2}L−4s(m+r) log2. Combine with (A) to cancel MWL. By Lemma 8.7 for E_{0}, whose total radius is 3r≤m,
 

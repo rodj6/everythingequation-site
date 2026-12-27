@@ -11,7 +11,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import zerosData from "@/data/rh-museum/zeros.json";
 import { evalStaircase, piSmooth, piStaircase, piWave, psiSmooth, psiStaircase, psiWave, type Staircase } from "@/lib/rh-museum/numerics";
-import { formatNumber, niceTicks, useCanvas, useReducedMotion, type Frame } from "./canvas";
+import { drawLamp, formatNumber, niceTicks, strokeLight, useCanvas, useReducedMotion, type Frame } from "./canvas";
 
 export const zetaZeros: number[] = zerosData.zeros;
 export type ChartView = "psi" | "pi";
@@ -145,26 +145,30 @@ export default function ZerosChart({ view, xMax, count, showWave = false, compac
     for (let i = 0; i < model.xs.length; i += 2) { const X = sx(model.xs[i]), Y = sy(model.smooth[i]); if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
     ctx.stroke();
     ctx.setLineDash([]);
-    // exact staircase
-    ctx.strokeStyle = palette.amber;
-    ctx.lineWidth = compact ? 1.5 : 1.8;
-    ctx.lineJoin = "miter";
-    ctx.beginPath();
+    // exact staircase: steps cut in stone, lit along their treads
     const { xs: jx, ys: jy } = model.stairs;
-    ctx.moveTo(sx(0), sy(0));
-    for (let i = 1; i < jx.length; i++) { ctx.lineTo(sx(jx[i]), sy(jy[i - 1])); ctx.lineTo(sx(jx[i]), sy(jy[i])); }
-    ctx.lineTo(sx(xMax), sy(jy[jy.length - 1]));
-    ctx.stroke();
+    const steps = new Path2D();
+    steps.moveTo(sx(0), sy(0));
+    for (let i = 1; i < jx.length; i++) { steps.lineTo(sx(jx[i]), sy(jy[i - 1])); steps.lineTo(sx(jx[i]), sy(jy[i])); }
+    steps.lineTo(sx(xMax), sy(jy[jy.length - 1]));
+    const solid = new Path2D(steps);
+    solid.lineTo(sx(xMax), sy(0)); solid.closePath();
+    const stone = ctx.createLinearGradient(0, top, 0, top + plotH);
+    stone.addColorStop(0, palette.alpha("amber", 0.3)); stone.addColorStop(0.5, palette.alpha("amber", 0.11)); stone.addColorStop(1, palette.alpha("amber", 0.02));
+    ctx.fillStyle = stone; ctx.fill(solid);
+    // each riser's face, while the steps are wide enough to see one
+    if (plotW / jx.length > 5) for (let i = 1; i < jx.length; i++) {
+      const X = sx(jx[i]), face = ctx.createLinearGradient(X, 0, X + Math.min(26, plotW / jx.length), 0);
+      face.addColorStop(0, palette.alpha("amber", 0.2)); face.addColorStop(1, palette.alpha("amber", 0));
+      ctx.fillStyle = face; ctx.fillRect(X, sy(jy[i]), 26, sy(0) - sy(jy[i]));
+    }
+    ctx.lineJoin = "miter";
+    strokeLight(ctx, steps, (a) => palette.alpha("amber", a), compact ? 1.5 : 1.8, 0.75);
     // the sum over zeros
-    ctx.strokeStyle = palette.cyan;
-    ctx.lineWidth = compact ? 1.6 : 1.9;
     ctx.lineJoin = "round";
-    ctx.shadowColor = palette.alpha("cyan", 0.7);
-    ctx.shadowBlur = 7;
-    ctx.beginPath();
-    for (let i = 0; i < model.xs.length; i++) { const X = sx(model.xs[i]), Y = sy(model.smooth[i] + model.sum[i]); if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
-    ctx.stroke();
-    ctx.shadowBlur = 0;
+    const curve = new Path2D();
+    for (let i = 0; i < model.xs.length; i++) { const X = sx(model.xs[i]), Y = sy(model.smooth[i] + model.sum[i]); if (i === 0) curve.moveTo(X, Y); else curve.lineTo(X, Y); }
+    strokeLight(ctx, curve, (a) => palette.alpha("cyan", a), compact ? 1.6 : 1.9);
     ctx.restore();
 
     // the latest wave, on its own strip
@@ -191,11 +195,9 @@ export default function ZerosChart({ view, xMax, count, showWave = false, compac
         } else {
           let peak = 1e-9;
           for (let i = 0; i < model.wave.length; i++) peak = Math.max(peak, Math.abs(model.wave[i]));
-          ctx.strokeStyle = palette.cyanPale;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          for (let i = 0; i < model.xs.length; i++) { const X = sx(model.xs[i]), Y = mid - (model.wave[i] / peak) * amp; if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
-          ctx.stroke();
+          const ripple = new Path2D();
+          for (let i = 0; i < model.xs.length; i++) { const X = sx(model.xs[i]), Y = mid - (model.wave[i] / peak) * amp; if (i === 0) ripple.moveTo(X, Y); else ripple.lineTo(X, Y); }
+          strokeLight(ctx, ripple, (a) => palette.alpha("cyan", a), 1.2, 0.8);
           ctx.fillStyle = palette.stoneDim;
           ctx.fillText(`WAVE FROM ZERO ${model.applied}, HEIGHT ${gammaLast.toFixed(6)}`, left + 4, height - waveBand + 2);
         }
@@ -213,8 +215,8 @@ export default function ZerosChart({ view, xMax, count, showWave = false, compac
       ctx.strokeStyle = palette.alpha("paper", 0.4);
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(Math.round(probe) + 0.5, top); ctx.lineTo(Math.round(probe) + 0.5, top + plotH); ctx.stroke();
-      ctx.fillStyle = palette.cyanPale; ctx.beginPath(); ctx.arc(probe, sy(approx), 3.5, 0, 7); ctx.fill();
-      ctx.fillStyle = palette.amberPale; ctx.beginPath(); ctx.arc(probe, sy(exact), 3.5, 0, 7); ctx.fill();
+      drawLamp(ctx, probe, sy(exact), 4, (a) => palette.alpha("amber", a));
+      drawLamp(ctx, probe, sy(approx), 4, (a) => palette.alpha("cyan", a));
       callbacks.current.onProbe?.({ x: model.xs[index], approx, exact });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

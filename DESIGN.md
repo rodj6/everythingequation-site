@@ -1,8 +1,10 @@
 # Design guide
 
-The visual system of everythingequation.com after the November 2026 redesign:
-what the rules are, where they are set, and how to change them without
-breaking the whole.
+The visual system of everythingequation.com: what the rules are, where they
+are set, and how to change them without breaking the whole. It was rebuilt in
+December 2026 around one idea (section 1). Section 9 explains how the moving
+parts work and how to change them. The Atlas keeps its own earlier look below
+the header, and sections 6 and 7 still describe it.
 
 To add or edit Atlas content, see [`ATLAS-UPDATING.md`](ATLAS-UPDATING.md).
 
@@ -23,13 +25,63 @@ materials from that instrument, so the two never look like different websites.
 | Light inside the glass cell | The one cool colour: anything you can act on (links, focus, active state) |
 | Engraved marks | Monospace small capitals for labels and data |
 
-Three rules follow from it:
+### One unseen object, and every page is its shadow
 
-1. **Light comes from content.** No coloured fog, glows or gradients behind
-   text. A page is dark and quiet; what is lit is what matters.
+Outside the Atlas, the site has one subject: a single object that is never
+shown. It is one long thread in a space of many dimensions. What you see is
+its shadow, falling on **the plate**, a brass-ringed disc hanging in space.
+Each section looks at the object from its own direction, so each has its own
+shadow: a brain, a labyrinth, a pair of ripples, a book. Moving to another
+section, or pointing at it in the menu, *turns* the object, and one shadow
+becomes the next. Nothing is swapped; it is the same thread throughout. This
+is the theory's own claim, that one source has many readouts, made visible.
+
+The same holds one level down. Every work on the site (a paper, a monograph, a
+research edition) has a shadow of its own, drawn from what the work is about: a
+Penrose triangle for the paper on systems that mislead, a chain for the one on
+measurement chains. The page that opens the work, every card that leads to it
+and every chapter inside it show that one shadow. Closely related papers may
+share an object and see it from another side.
+
+The shadow drawings are illustrations of that idea. They are not results, and
+no number should be read from them.
+
+| Section | Shadow |
+| --- | --- |
+| Framework | the whole star |
+| Source & Readout | a cube within a cube |
+| Quantum Measurement | two sets of ripples |
+| Consciousness | a head in profile, with a separate brain and network |
+| Arithmetic, Observatory | chords on a circle; the curve they wrap |
+| Reflective, Two Geometries | a figure and its reflection; nested distances |
+| Papers, Articles, Monograph | a sheaf of pages; a quill stroke; an open book |
+| Research Status, Research Map | a labyrinth; a branching tree |
+| About | a fingerprint |
+| Discovery | a rose curve |
+| RH Museum | its own world: carved granite, lit by your lamp |
+
+### Four kinds of page
+
+| Kind (`data-mode`) | What it is | What it looks like |
+| --- | --- | --- |
+| `landing` | A section of the site | The plate at its largest, the galaxy turning, one short statement |
+| `door` | The opening page of one work | The work's own plate beside its title; its chapters strung on one thread, a small lens for each, and a large glass that goes to the piece being pointed at |
+| `reading` | A chapter | Still stars and a small plate in the corner. The object is seen from a little further round in each chapter, and the scale on its ring is lit as far as the work has been read |
+| `none` | The homepage, the museum, the Atlas | Their own |
+
+Which page is which is decided by `stageMode()` in `src/shadow/worlds.ts`.
+
+Four rules follow:
+
+1. **There are two lights, one warm and one cool.** They give the plate its two
+   coloured shadows, and the same pair lights cards, buttons and headings. The
+   pointer carries the lamp. On a touch screen, scrolling does.
 2. **Brass marks structure, the cool colour marks action.** If it is brass you
-   read it; if it is cool you can click it. Do not swap them.
-3. **Status is said in words and shape before colour.** See section 6.
+   read it; if it is cool you can click it. The one exception is the main
+   button on a page, which is lamp-gold and always has a button's shape.
+3. **Nothing moves behind text that is being read.** Landing pages may move.
+   Reading pages keep still stars and a progress light along the header.
+4. **Status is said in words and shape before colour.** See section 6.
 
 ## 2. Tokens
 
@@ -74,8 +126,9 @@ Three families, self-hosted in `public/fonts/v1/` (SIL Open Font Licence, see
 | IBM Plex Sans | `--font-sans` (`font-sans`) | Interface, navigation, short text, tables |
 | IBM Plex Mono | `--font-mono` (`font-mono`) | Labels, data, code |
 
-- Headings (`h1` to `h4`) are serif everywhere, weight about 560, slightly
-  tightened. Section stylesheets set sizes only.
+- Headings (`h1` to `h4`) are serif everywhere. The large ones on landing pages
+  are light (weight about 420), tightly set and big; the smaller a heading is,
+  the heavier it gets, up to about 580.
 - Long-form text uses one reading voice: serif, `--reading-size`
   (17 to 19px with the window), line height 1.72, and a column of about
   43rem (75 characters). It is applied by the MDX components
@@ -83,8 +136,9 @@ Three families, self-hosted in `public/fonts/v1/` (SIL Open Font Licence, see
   (`.pi-prose`, `.quantum-publication-text`, `.c-editorial-body`, `.sr-technical`).
   Change `--reading-size` or `--reading-leading` in `:root` to adjust all of
   them at once.
-- Small labels use `.section-label`: mono, 11px, wide tracking, brass. Nothing
-  on the site is set below 11px.
+- Small labels use `.section-label`: mono, 13px on opening pages, brass.
+  Anything a reader needs (a link, a date, a note, a help line) is 14px or
+  more. Nothing on the site is set below 11px.
 - Mathematics is KaTeX and keeps its own fonts.
 
 Source Serif 4 is served as the weight-only variable font (about 50 KB a
@@ -102,15 +156,28 @@ folder (`public/fonts/v2/`) and update the `@font-face` rules and the two
   (72rem). A page that needs the whole window puts `className="page-bleed"` on
   its outermost element (the homepage and the Atlas do).
 - **Header and footer.** Both read `src/config/navigation.ts`. Each tab has a
-  `group`; the header separates groups with a hairline, the mobile menu and the
-  footer show them under headings with a one-line `description`. Add a tab by
-  adding one line there.
-- **Cards.** `.card-surface` is a flat plate with a hairline border. Use
-  `.card-surface-hover` for cards that are links. No drop shadows, no blur.
+  `group`. On a wide screen the header shows the four groups by name, with the
+  current section written under its group; each opens a drawer of its pages. The
+  full-screen menu and the footer show them under headings with a one-line
+  `description`. Add a tab by adding one line there. The drawers also open
+  without JavaScript.
+- **Cards.** `.card-surface` is a dark plate whose edge catches the light
+  nearest the pointer. Use `.card-surface-hover` for cards that are links; they
+  tilt slightly. Add `data-shade="<shadow>"` to give a card a close view of the
+  plate along its top.
+- **The lamp, everywhere.** Panels, cards, ruled lists and links that a section
+  built by hand get the same light and lean from `src/app/lamp.css`, laid over
+  their own face. A new one joins by adding its selector there and to `LIT` in
+  `src/components/shell.tsx`. Long text and anything with controls is lit but
+  does not lean.
+- **Scenes.** `data-plate="<shadow>"` on a feature section hangs the whole plate
+  at its right, turning a little as the page passes. On a phone the plate comes
+  first and the words start under it.
+- **Spreads.** On wide screens a landing-page section puts its heading on the
+  left, where it stays while the text beside it scrolls.
 - **Buttons.** One primary button per view; secondary buttons have a hairline
-  border. On the homepage and in the Atlas the primary fill is paper-white
-  (`.home-button.is-primary`, `.atlas-button.is-primary`). Older section pages
-  keep their accent-filled primary buttons.
+  border. The primary fill is lamp-gold; in the Atlas it stays paper-white
+  (`.atlas-button.is-primary`).
 - **Links in running text** are cool-coloured and underlined.
 - **Focus** is always visible: a 2px cool outline (`:focus-visible` in
   `globals.css`). Do not remove it.
@@ -127,15 +194,27 @@ folder (`public/fonts/v2/`) and update the `@font-face` rules and the two
   stops of the Atlas rail cap their type against the window width
   (`min(…rem, …vw)`) so all six always fit.
 
+- **Contents lists.** On an opening page every list of chapters, whatever its
+  markup, gets the thread and lenses from one rule in `src/app/doors.css`. A new
+  kind of list joins by adding its selector there.
+
 ## 5. Motion
 
-- Motion explains a change of state (the camera travelling to a stage, a panel
-  appearing) and then stops. Nothing loops for decoration.
-- Content never waits for scroll position. The scroll-linked reveal used before
-  the redesign was removed.
-- `prefers-reduced-motion` is honoured everywhere: CSS transitions are
-  disabled globally, and the Atlas camera moves at once, the dust stops and
-  frames are drawn only when something changes.
+- Movement belongs to the idea: the object turns, the lamp moves, the galaxy
+  drifts. Do not add movement that is none of these, and do not make every
+  block fade in.
+- Pages are joined by the plate. Pressing a link remembers where the shadow of
+  the page it opens is on the screen, and the new page's plate starts from there
+  (`src/shadow/travel.ts`). Between chapters the object turns.
+- Content never waits for scroll position or for a script. Text is readable at
+  once; pictures and live drawing arrive afterwards over a still picture.
+- Scroll-linked effects are CSS scroll timelines. They change how something
+  looks as it passes and never take over scrolling. A browser without them
+  shows the finished state.
+- Live drawing stops when it is off screen or the tab is hidden.
+- `prefers-reduced-motion` is honoured everywhere: the plate shows its still
+  picture, transitions are off, and nothing turns or drifts. In the Atlas the
+  camera moves at once and the dust stops.
 - There is no sound anywhere on the site.
 
 ## 6. The Atlas
@@ -364,7 +443,12 @@ Do
 
 Do not
 
-- add glows, gradient text, glass blur or scroll-triggered animation;
+- add a light that is neither the lamp nor its cool partner, frosted-glass
+  panels, floating dots or a fade-in on every block;
+- put a picture or movement behind running text;
+- join the Consciousness page's brain and network together: they are two
+  separate things, and the pause button stays;
+- alter a real person's face in a portrait: light and frame the space around it;
 - set text below 11px, or body text in `--faint-foreground`. The one
   exception is the Atlas's uppercase mono micro-labels (rail stops, status
   words, small captions), which are 10px so that they fit beside the text
@@ -374,3 +458,76 @@ Do not
   read as one, say what it is in "About this picture";
 - call the Atlas photorealistic or the result of a physical simulation. It is
   a hand-built illustration.
+
+## 9. How the shadows are built (for maintainers)
+
+| File | What it does |
+| --- | --- |
+| `src/shadow/worlds.ts` | Which section has which shadow, plate material and lamp position; which pages are landings; which are left alone |
+| `src/shadow/threads.ts` | The drawings: each is one unbroken line of 6,000 points |
+| `src/shadow/engine.ts` | Draws the plate, its light and the two shadows (plain WebGL, no library) |
+| `src/shadow/drawings.ts` | The drawings for single works, loaded with the engine |
+| `src/shadow/director.ts` | Owns the one live drawing and moves it between holders |
+| `src/shadow/travel.ts` | Carries a pressed shadow to the page it opens |
+| `src/shadow/minds.ts` | The brain and the network on the Consciousness page |
+| `src/components/plate.tsx`, `turning-plate.tsx`, `drift.tsx`, `shell.tsx` | The holder, the homepage list that turns the object, the pointer light, and the frame around every page |
+| `src/app/world.css` | Space, light, cards, buttons and landing heroes, for pages with class `w` |
+| `src/app/sections.css` | What is particular to each section |
+| `src/app/home.css` | The homepage |
+| `src/app/doors.css` | The opening page of each work, and its list of chapters |
+| `src/app/programmes.css` | Consciousness and Quantum Measurement below their first screen |
+| `src/app/library.css` | About, Papers, Research Map, Research Status, Monograph and Articles below their first screen |
+| `src/app/foundations.css` | Framework and Source & Readout below their first screen |
+| `src/app/discovery/discovery.css` | Discovery |
+| `src/components/face.tsx` | The small picture of the page a link opens |
+| `src/app/discovery/dial.tsx` | The brass dial on Discovery: solid threads are the recorded links between works, dashed ones the proposed leads |
+| `src/components/filament-lamp.tsx`, `handoff-wires.tsx` | The hanging lamp on About; the wires between papers on the Research Map |
+| `src/components/math-title.tsx` | Draws mathematics inside a title, only for the titles listed in it |
+| End of `src/app/globals.css` | Reading pages, header, menu and footer |
+| `src/components/rh-museum/wall.ts`, `src/app/riemann-hypothesis/rooms.css` | The museum's lit stone wall |
+
+- **To change the picture at the top of the homepage**, edit `heroPicture` near
+  the top of `src/app/page.tsx`. Update the picture's `alt` text with it.
+- **To give a new page a world**, add its address to `routes` in `worlds.ts`,
+  and to `landings` if it opens with a plate. Any page not listed uses the
+  Source & Readout shadow.
+- **Pictures are in `public/shadow/v1/`.** `still-*.webp` is the still for each
+  shadow; the live drawing lies exactly over it. Six files per material
+  (`l0` to `l3`, `cool`, `amb`) are the same plate photographed under one light
+  at a time, which is how the page can move the lamp. If you replace a picture,
+  use a new folder (`v2`), since browsers may keep the old one.
+- **To give a new work a shadow**, add its address to `works` in `worlds.ts`
+  with a drawing, a plate material and, if you like, a lamp position and an
+  angle. Reuse a drawing from another angle, or add one to `drawings.ts`. Then
+  put its still in `public/shadow/v2/` under the name `stillOf()` gives. A work
+  that is not listed borrows the shadow of its subject.
+- **`public/shadow/v2/`** holds the stills of single works, small copies for
+  lists (`lib-240-*`, `lib-520-*`), five more plate materials (enamel,
+  alabaster, lapis, verdigris, fathom) and the eight turned views of each streamed work.
+- **Sounding the Source** has a drawing (`sounding`) and a plate (`fathom`) of
+  its own. A line and its lead hang in deep water. Something is there, and it is
+  never drawn: the echoes bend around it. The plate is a sea chart in glass
+  enamel, deepest where the hollow is. Keep the two together.
+- **Turning the object by hand.** Take hold of the plate and pull. Past a
+  quarter turn it casts the next section's shadow; let go and it comes home.
+- **Titles and menus stay off the brass.** Words may cross the galaxy but not the
+  plate or its rim, at any width. After changing a title or a plate, look at
+  1440, 1024, 820 and 390 wide.
+- **Order of the stylesheets.** A page's own sheet (such as
+  `consciousness/world.css`) loads after the shared ones and wins a tie. A rule
+  in a shared sheet that must win starts with `.w.w`. The preview server can
+  load them in another order, so check the built site.
+- **The gold edge on a formula** means that more than 5 pixels of it are out of
+  sight on that side. It is two scroll animations in `globals.css`
+  (`more-left`, `more-right`), with no script. Do not light it for "any
+  overflow": rounding makes many short formulae a pixel too wide.
+- **Anything that folds** opens with the brass arrow, never the browser's own
+  triangle. **The small experiments** (`sounding.module.css`) are lit by the
+  lamp through the class `lamp-bench`, and do not lean, since they have controls.
+- **The Atlas** does not get class `w`, so none of these styles reach below its
+  header.
+- **Discovery** works from data files. Its look is in `discovery.css`; the ids
+  and `dc-*` class names are used by the checks in `scripts/research/`.
+- **The two streamed monographs** have no JavaScript. They take their look from
+  `globals.css` and `reading.css` alone, so a rule there must work without it.
+  Their object is turned by choosing one of eight stills by part of the book.

@@ -34,11 +34,16 @@ for(const [file,entry] of Object.entries(manifest.files)){
   check(bytes.length===entry.bytes&&sha(bytes)===entry.sha256,'checksum '+file)
 }
 const papers=lines('papers'),pub=new Map(papers.map(x=>[x.id,x]))
-const aggregate=['papers','corpus','structures','results','connections','discoveries','translations','source-readout']
+const aggregate=['papers','corpus','structures','results','connections','discoveries','translations','source-readout','migrations']
 const records=Object.keys(manifest.counts).filter(k=>!aggregate.includes(k)).flatMap(lines)
 const byId=new Map(records.map(r=>[r.id,r]))
+const migrations=lines('migrations')
+for(const {id,previous,current,url,originalUrl,reason} of migrations){
+  const row=byId.get(current)
+  check(id===previous&&!byId.has(id)&&row?.url===url&&id.startsWith(row?.paper+':')&&reason&&originalUrl,'invalid migration '+id)
+}
 const corpus=lines('corpus'),sections=new Set(corpus.map(x=>x.paper+':'+x.id))
-const pdfOrigins=new Set(['pdf-text','vector-transcript','pdf-transcript'])
+const pdfOrigins=new Set(['pdf-text','vector-transcript','pdf-transcript','pdf-math-transcription'])
 const pdfSections=new Set()
 const results=lines('results'),connections=lines('connections'),discoveries=lines('discoveries')
 for(const key of ['structures','translations','source-readout'])lines(key)
@@ -124,6 +129,8 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 for(const p of papers){
   const work=fragment(p.index)
   check(work.id===p.id&&work.checksum===p.checksum,'work identity '+p.id)
+  const aliasMap=Object.fromEntries(migrations.filter(m=>m.id.startsWith(p.id+':')).map(m=>[m.previous,m.current]))
+  check(same(aliasMap,work.aliases||{}),'work aliases '+p.id)
   const rs=work.parts.flatMap(fragment)
   check(rs.length===p.recordCount&&unique(rs,r=>r.id)&&rs.every(r=>r.paper===p.id&&same(r,byId.get(r.id))),'record fragments '+p.id)
   const ss=work.textParts.flatMap(t=>fragment(t.path))
@@ -135,11 +142,21 @@ const byLabel=tally(results.filter(r=>r.number),r=>[r.paper,r.kind,r.number].joi
 const repeated=new Set(Object.keys(byLabel).filter(k=>byLabel[k]>1))
 const sample=rows=>({count:rows.length,examples:rows.slice(0,4).map(r=>r.id)})
 const proofRows=records.filter(t=>t.kind==='proof')
+const cited=records.filter(r=>r.cites)
+for(const entry of cited){
+  const {id,doi,exact,localIdentifier,title}=entry.cites
+  const to=byId.get(id),meta=pub.get(to?.paper)
+  check(to?.kind==='publication'&&meta?.title===title&&to.identifier===localIdentifier&&entry.text.includes(doi)
+    &&(exact?doi===meta?.doi:localIdentifier===meta?.identifier&&doi!==meta?.doi),'citation identity '+entry.id)
+  check(connections.some(e=>e.target===id&&e.sources.includes(entry.id)&&e.type===(exact?'cites-publication':'same-title')
+    &&e.status===(exact?'source-reference':'provenance')),'missing publication edge '+entry.id)
+}
 const mentions=records.filter(t=>t.origin==='passage-match')
 const bibliography=t=>/^(?:\d+-)?(?:references|bibliography)$/i.test(t.section)||/^\[\d+\]\s/.test(t.text)
 const settled=t=>/\b(?:not the solution of an open problem|open (?:question|problem)s?\s+(?:(?:is|are|has been|was|were) )?(?:resolved|closed|settled|solved))\b/i.test(t.text)
 const report={
   revision:manifest.revision,files:Object.keys(manifest.files).length,
+  migratedIds:migrations.length,localReferences:tally(cited,r=>r.cites.exact?'doi':'sameTitle'),
   sources:tally(papers,p=>p.status),primaryDOIs:papers.filter(p=>p.doi).length,
   licenses:papers.filter(p=>p.license).length,sitePDFs:tally(papers.filter(p=>p.pdfComparison),p=>p.pdfComparison),
   corpus:corpus.length,records:records.length,results:results.length,resultScope:tally(results,r=>r.scope),
@@ -148,7 +165,7 @@ const report={
   connections:tally(connections,e=>e.status),nonCurrentConnections:tally(connections.filter(archival),e=>e.status),
   discoveries:tally(discoveries,e=>e.status),nonCurrentDiscoveries:sample(discoveries.filter(archival)),
   proofRows:proofRows.length,proofTargets:proofRows.filter(r=>r.proofTarget).length,
-  newProofsWithoutTarget:sample(proofRows.filter(r=>!r.proofTarget&&['author-tex','pdf-transcript'].includes(r.origin))),
+  newProofsWithoutTarget:sample(proofRows.filter(r=>!r.proofTarget&&['author-tex','pdf-transcript','pdf-math-transcription'].includes(r.origin))),
   headingOnly:sample(results.filter(r=>/^(?:Theorem|Proposition|Corollary|Lemma|Claim)\s+[A-Z\d.]+\.?$/i.test(r.text))),
   partialNumbers:sample(results.filter(r=>r.number&&r.title.toLowerCase().startsWith(r.kind+' '+r.number)&&/^\.\d/.test(r.title.slice(r.kind.length+1+r.number.length)))),
   repeatedLabels:repeated.size,repeatedOrigins:tally([...repeated],id=>byId.get(id)?.origin),

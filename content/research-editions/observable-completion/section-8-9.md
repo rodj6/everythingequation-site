@@ -32,9 +32,9 @@ loss O(p(a^{2}(b_{1}+b_{2}))/((a+b_{1})(a+b_{2}))) under extreme anisotropy b_{1
 
 In this subsection we overcome all three barriers and establish the sharp passive qutrit theorem at linear control noise affirmatively. The core structural discovery is that replacing the qubit scalar Lyapunov term τh(⃗v) by the exact anisotropic matrix-field integral functional
 
-```text
-V_{W} (H) := ∫_{ℂP2} 1_{{⟨ψ|H|ψ⟩>0}}tr(W([ψ]) (−H))dµ(ψ),
-```
+$$
+V_W(H):=\int_{\mathbb CP^2}\mathbf1_{\{\langle\psi|H|\psi\rangle>0\}}\operatorname{tr}\big(W([\psi])\,(-H)\big)\,d\mu(\psi),
+$$
 
 built from a smooth positive Hermitian section W([ψ]) ∈ Herm_{+}(ψ^{⊥}) of the transverse sub-bundle ψ^{⊥} ⊂ℂ^{3}, simultaneously (i) stays uniformly equivalent to the anisotropic control loss (b_{1} + b_{2})(a^{2})/((a+b_{1})(a+b_{2})) across all anisotropy ratios b_{1}/b_{2}∈(0, ∞), (ii) obeys the exact intertwining
 
@@ -62,12 +62,9 @@ T_{36L20(ℂP 2)L2→L2} ≤ λ_{S} := (15 + 4 5)/(27) ≈ 0.886825 < 1, γ_{S} 
 
 S^{5}⊂ℂ^{3}, set p_{m}:= |ψ_{m}|^{2} (m ∈{0, 1, 2}), P_{ψ}⊥:= I_{3} −|ψ⟩⟨ψ|, and define the three smooth Hermitian sections of Herm(ψ^{⊥}):
 
-```text
-(∑2 )
-S_{0}([ψ]) := P_{ψ}⊥, S_{1}([ψ]) := p^{2}_{m} P_{ψ}⊥, S_{2}([ψ]) := P_{ψ}⊥diag(p_{0}, p_{1}, p_{2})P_{ψ}⊥.
-m=0
-(8.141)
-```
+$$
+S_0([\psi]):=P_{\psi^\perp},\qquad S_1([\psi]):=\left(\sum_{m=0}^2p_m^2\right)P_{\psi^\perp},\qquad S_2([\psi]):=P_{\psi^\perp}\operatorname{diag}(p_0,p_1,p_2)P_{\psi^\perp}.\tag{8.141}
+$$
 
 Then the transverse control operator (𝒯_{vec}W)([ψ]) := (1)/(36)∑_{u∈𝒰36}V_{u}^{∗}W([V_{u}ψ])V_{u} leaves span{S_{0}, S_{1}, S_{2}} identically invariant and obeys, for every [ψ] ∈ℂP^{2},
 
@@ -121,14 +118,9 @@ independently of k≥1, establishing (8.140) (verify_12 [12.1]).
 
 w= (w_{0}, w_{1})^{⊤}∈ℂ^{2} with squared weights q_{0}= |w_{0}|^{2}, q_{1}= |w_{1}|^{2} and Bloch vector⃗b(w) (bb(w)·⃗σ= 2|w⟩⟨w| −‖w‖^{2}I_{2}, b_{z}(w)σ_{z} = 2 diag(q_{0}, q_{1}) −‖w‖^{2}I_{2}), the exact p = 5 LPS second-moment identity from Lemma 8.34(b), (1)/(6)∑_{U}(R_{U}^{⊤}_{⃗}e_{z})(R_{U}^{⊤}_{⃗}e_{z})^{⊤}= (16)/(75)I_{3} +(9)/(25⃗)e_{z⃗ez}^{⊤}, gives simultaneously:
 
-```text
-(1)/(12) ∑ (|(Uw)_{0}|^{4}+ |(Uw)_{1}|^{4}) = (1)/(2)[‖w‖^{4}+(16)/(75)‖w‖^{4} +(9)/(25)(q_{0} −q_{1})^{2}]
-U∈𝒰_{LPS}^{±}
-= (59)/(75)(q_{0}^{2}+ q_{1}^{2}) +( (64)/(75)q_{0}q_{1}, )
-(1)/(12) ∑ U^{∗}diag(|(Uw)_{0}|^{2}, |(Uw)_{1}|^{2})U = (‖w‖^{2})/(2)I_{2} +(1)/(2) (16)/(75⃗)b(w) ·⃗σ +(9)/(25)b_{z}(w)σ_{z}
-U∈𝒰_{LPS}^{±}
-= (16)/(75)|w⟩⟨w| +^{27}_{75 }diag(q_{0}, q_{1}) +(16)/(75)‖w‖^{2}I_{2}.
-```
+$$
+\begin{aligned}\frac1{12}\sum_{U\in\mathcal U_{\mathrm{LPS}}^\pm}\left(|(Uw)_0|^4+|(Uw)_1|^4\right)&=\frac12\left[\|w\|^4+\frac{16}{75}\|w\|^4+\frac9{25}(q_0-q_1)^2\right]\\ &=\frac{59}{75}(q_0^2+q_1^2)+\frac{64}{75}q_0q_1,\\ \frac1{12}\sum_{U\in\mathcal U_{\mathrm{LPS}}^\pm}U^*\operatorname{diag}\big(|(Uw)_0|^2,|(Uw)_1|^2\big)U&=\frac{\|w\|^2}2I_2+\frac12\left(\frac{16}{75}\vec b(w)\cdot\vec\sigma+\frac9{25}b_z(w)\sigma_z\right)\\ &=\frac{16}{75}|w\rangle\langle w|+\frac{27}{75}\operatorname{diag}(q_0,q_1)+\frac{16}{75}\|w\|^2 I_2.\end{aligned}
+$$
 
 Embedding into the three coordinate blocks (0, 1), (1, 2), (0, 2) (where the untouched third coordinate m contributes p^{2}_{m} to S_{1} and p_{m}|e_{m}⟩⟨e_{m}| to S_{2}) and averaging over the three pairs yields, for every ψ∈S^{5} (p_{0} + p_{1} + p_{2}= 1),
 
@@ -179,25 +171,17 @@ W_{j}([ψ]):= (β^{2})/(α)(1 −sx_{j})^{−4} (W :=∑_{j}^{2}_{=0}W_{j} =ℳ_
 
 2√2, K_{C2}:= 8, d_{1}:= \frac{1}{\sqrt{2}}, d_{2}:= 2, d_{3}:= 2√6, W_{sum}(η) := (α^{3})/(β^{2})+ 2(β^{2})/(α), and the closed-form bounds
 
-```text
-_{3ρ}2_{ sh K}
-Γ_{3} := ρ^{3}+ √_{6}^{C1}+(ρ(sh K_{C1})^{2} + ρ^{2} sh K_{C2})/(6),
-_{ρ}2
-Γ_{2} := √_{6}+(ρ sh K_{C1})/(6), Γ_{1} := (ρ)/(6), Γ_{0} := (1)/(6√6),
-D_{1}W := (4sβ^{2})/(α)ρ^{8}d_{1}, D_{2}W := (β^{2})/(α)(20s^{2}ρ^{10}d^{2}_{1}+ 4sρ^{8}d_{2}),
-D_{3}W := (β^{2})/(α)(120s^{3}ρ^{12}d^{3}_{1}+ 60s^{2}ρ^{10}d_{1}d_{2}+ 4sρ^{8}d_{3}),
-M_{3}(η) := √√W_{sum}(η) Γ_{3} + 3(3(D_{1}W)Γ_{2} + 3(D_{2}W)Γ_{1} + (D_{3}W)Γ_{0}),
-M_{3}^{∗}(η) := W_{sum}(η) Γ_{3} + 3ρ^{2}c(3d_{1}Γ_{2} + 3d_{2}Γ_{1} + d_{3}Γ_{0}). (8.144)
-```
+$$
+\begin{aligned}\Gamma_3&:=\rho^3+\frac{3\rho^2\operatorname{sh}K_{C1}}{\sqrt6}+\frac{\rho(\operatorname{sh}K_{C1})^2+\rho^2\operatorname{sh}K_{C2}}{6},\\\Gamma_2&:=\frac{\rho^2}{\sqrt6}+\frac{\rho\operatorname{sh}K_{C1}}{6},\qquad\Gamma_1:=\frac{\rho}{6},\qquad\Gamma_0:=\frac{1}{6\sqrt6},\\ D_1W&:=\frac{4s\beta^2}{\alpha}\rho^8 d_1,\qquad D_2W:=\frac{\beta^2}{\alpha}(20s^2\rho^{10}d_1^2+4s\rho^8d_2),\\ D_3W&:=\frac{\beta^2}{\alpha}(120s^3\rho^{12}d_1^3+60s^2\rho^{10}d_1d_2+4s\rho^8d_3),\\ M_3(\eta)&:=\sqrt{W_{\mathrm{sum}}(\eta)}\,\Gamma_3+3\big(3(D_1W)\Gamma_2+3(D_2W)\Gamma_1+(D_3W)\Gamma_0\big),\\ M_3^*(\eta)&:=\sqrt{W_{\mathrm{sum}}(\eta)}\,\Gamma_3+3\rho^2c(3d_1\Gamma_2+3d_2\Gamma_1+d_3\Gamma_0).\end{aligned}\tag{8.144}
+$$
 
 Then ‖(−∆_{Cas})^{3/2}(𝒫^{∗}f)‖_{L}2≤κ_{3}‖(−∆_{Cas})^{3/2}f‖_{L}2 for all f ∈H_{0}^{3}(ℂP^{ 2}) and ‖(−∆_{Cas})^{3/2}(𝒫g)‖_{L}2≤ κ_{3}^{∗}‖(−∆_{Cas})^{3/2}g‖_{L}2 for all g∈H^{3}(ℂP^{ 2}), where
 
-```text
-κ_{3} := (1 −q)λ_{S}+ qM_{3}(η), κ^{∗}_{3} := (1 −q)λ_{S}+ qM^{ ∗}_{3}(η). (8.145)
-3/2
-```
+$$
+\kappa_3:=(1-q)\lambda_S+qM_3(\eta),\qquad \kappa_3^*:=(1-q)\lambda_S+qM_3^*(\eta).\tag{8.145}
+$$
 
-Whenever κ_{3}<1, κ^{∗}_{3}<1, and c_{0}:=1 −(C_{Sob}^{(3)}q‖(−∆_{Cas}) W‖_{L2})/(1−κ_{3}) >0 (which holds for every fixed q∈(0, 1) at all sufficiently large η< 1, and for every fixed η∈(0, 1) at all sufficiently
+Whenever κ_{3}<1, κ^{∗}_{3}<1, and $c_0:=1-\frac{C_{\mathrm{Sob}}^{(3)}q\|(-\Delta_{\mathrm{Cas}})^{3/2}W\|_{L^2}}{1-\kappa_3}>0$ (which holds for every fixed q∈(0, 1) at all sufficiently large η< 1, and for every fixed η∈(0, 1) at all sufficiently
 
 <!-- Source PDF page 131 -->
 
@@ -211,9 +195,9 @@ small q>0), 𝒫^{∗} admits a unique invariant probability density ρ_{∞}∈
 
 (i) For any ray [ψ_{0}]∈ℂP^{2} and r∈(0, 1), the radial cubic bump g_{r}([ϕ]):=(1 −t/r)^{3}_{+}∈ H^{3}(ℂP^{2}) (t:=1 −|⟨ψ_{0}|ϕ⟩|^{2}) obeys ∫_{ℂP2} g_{r} dµ= (r^{2})/(10) and ‖(−∆_{Cas})^{3/2}g_{r}‖^{2}_{L2} = (576)/(5r)−
 
-```text
-(912)/(5)+(4848)/(35)r −(1362)/(35)r^{2}< (576)/(5r).
-```
+$$
+\frac{912}5+\frac{4848}{35}r-\frac{1362}{35}r^2<\frac{576}{5r}.
+$$
 
 (ii) For any Hermitian test H̃ ∈ℋ_{1}^{+}(3) normalized to eigenvalues 1, −̃b_{1}, −̃b_{2} (̃b_{1},̃b_{2}>0, ̃b_{1}+ ̃b_{2} < 1/τ_{∗}) and any shift s_{b} ∈ (0, 1), the anisotropic cubic bump g ̃_{H}([ϕ]) :=
 
@@ -221,12 +205,9 @@ small q>0), 𝒫^{∗} admits a unique invariant probability density ρ_{∞}∈
 
 anisotropy ratios ̃b_{1}/̃b_{2}∈(0, ∞):
 
-```text
-∫ √ ( )5/2
-g ̃_{H} dµ = (3(1 −s_{b})^{5})/(10)I_{Haar}( H̃), (‖(−∆_{Cas})^{3/2}g ̃_{H}‖_{L}2_{(ℂP} 2_{)})/(∫_{2} g ̃dµ) < 6 10 (2 + 1/τ_{∗})/(1 −s_{b}) ,
-ℂP^{2}_{ℂPH}
-(8.147)
-```
+$$
+\int_{\mathbb CP^2}g_{\widetilde H}\,d\mu=\frac{3(1-s_b)^5}{10}\,I_{\mathrm{Haar}}(\widetilde H),\qquad\frac{\|(-\Delta_{\mathrm{Cas}})^{3/2}g_{\widetilde H}\|_{L^2(\mathbb CP^2)}}{\int_{\mathbb CP^2}g_{\widetilde H}\,d\mu}<6\sqrt{10}\left(\frac{2+1/\tau_*}{1-s_b}\right)^{5/2},\tag{8.147}
+$$
 
 where I_{Haar}( H̃) = (1)/(3(1+̃b_{1})(1+̃b_{2})).
 
@@ -258,11 +239,7 @@ which on radial functions of t = 1−x_{0} = x_{1}+x_{2} specializes to 2t(1−t
 
 in (8.143)). By the spherical-harmonic addition theorem on ℋ_{k,k} (∑^{(}_{r}^{k}_{=1}^{+1)3}|Y_{k,r}(x)|^{2}= (k +1)^{3})
 
-```text
-(k+1)^{3}
-```
-
-and Cauchy–Schwarz, every f ∈H_{0}^{3}(ℂP^{ 2}) obeys ‖f‖^{2}_{L}∞ ≤(∑^{∞}_{k=1(2k(k+2))3})‖(−∆_{Cas})^{3/2}f‖^{2}_{L2}. The exact partial-fraction decomposition
+and Cauchy–Schwarz, every f ∈H_{0}^{3}(ℂP^{ 2}) obeys $\lVert f\rVert_{L^\infty}^2\le\left(\sum_{k=1}^{\infty}\frac{(k+1)^3}{(2k(k+2))^3}\right)\lVert(-\Delta_{\mathrm{Cas}})^{3/2}f\rVert_{L^2}^2$. The exact partial-fraction decomposition
 
 ```text
 ((k + 1)^{3})/((2k(k + 2))^{3}) = (1)/(64)((1)/(k^{3})+(1)/((k + 2)^{3}))+(3)/(128)((1)/(k^{2})−(1)/((k + 2)^{2}))
@@ -340,24 +317,17 @@ evaluated at ϕ_{j}([ψ]) (and identically for g∘ψ_{j} with C_{j}^{+} at ψ_{
 
 solely on x := x_{j}([ϕ]) ∈[0, 1], reducing to j= 0 and ϕ(x) = (√x,√1 −x, 0)^{⊤}. In the Gell-Mann basis, G^{∓}(x) := C_{0}^{∓}(C_{0}^{∓})^{⊤} decouples into five explicit blocks (with R := ρ^{2}≥1): for C_{0}^{−}, eigenvalues 1, R^{−1}(1 + x(R −1))^{2}, 1 + x(R −1), R^{−1}(1 + x(R −1)) (all in [R^{−1}, R]),
 
-```text
-− −
-```
+plus two identical 2 × 2 blocks $\begin{pmatrix}G_{33}^-&G_{35}^-\\ G_{35}^-&1\end{pmatrix}$ obeying
 
-plus two identical 2 × 2 blocks (^{ G}_{G}^{33}_{−}^{G}_{1}^{35}) obeying
-
-```text
-35
-4R(R −G^{−}_{33}) = (1 −x)(R −1)(3R + 1) ≥ 0,
-4R[(R −G^{−}_{33})(R −1) −(G^{−}_{35})^{2}] = (1 −x)(R −1)^{2}(3R + 1 −x) ≥ 0;
-```
+$$
+\begin{aligned}4R(R-G^-_{33})&=(1-x)(R-1)(3R+1)\ge0,\\4R[(R-G^-_{33})(R-1)-(G^-_{35})^2]&=(1-x)(R-1)^2(3R+1-x)\ge0;\end{aligned}
+$$
 
 for C_{0}^{+}, eigenvalues 1, R^{−1}(1 + (1 −x)(R −1))^{2}, 1 + (1 −x)(R −1), R^{−1}(1 + (1 −x)(R −1)) (all in [R^{−1}, R]), plus two identical 2 × 2 blocks obeying
 
-```text
-4R(R −G^{+}_{33}) = (R −1)((3 + x)R + 1 + 3x) ≥ 0,
-4R[(R −G^{+}_{33})(R −1) −(G^{+}_{35})^{2}] = (R −1)^{2}((3 + x)R + 1 + 2x + x^{2}) ≥ 0.
-```
+$$
+\begin{aligned}4R(R-G_{33}^+)&=(R-1)((3+x)R+1+3x)\ge0,\\ 4R\big[(R-G_{33}^+)(R-1)-(G^+_{35})^2\big]&=(R-1)^2((3+x)R+1+2x+x^2)\ge0.\end{aligned}
+$$
 
 By Sylvester’s criterion on the 2 × 2 blocks, G^{∓}(x)≤ρ^{2}I_{8} for every x∈[0, 1] and ρ≥1, proving ‖C_{j}^{∓}([ϕ])‖_{op}≤ρ everywhere on ℂP^{ 2}.
 
@@ -367,10 +337,9 @@ X_{oﬀ} ∈ 𝔰𝔲(3) has rank ≤ 2 of the form |e_{j}⟩⟨u| −|u⟩⟨e_
 
 ‖[H_{oﬀ}(X), Q]‖_{HS}≤2‖H_{oﬀ}(X)‖_{op}‖Q‖_{HS}≤√2‖Q‖_{HS}‖X‖_{HS}, giving
 
-```text
-‖𝒟_{c}C_{j}^{∓}([ϕ])‖_{op} ≤ √2 sinh ξ ‖[X_{c}, P_{ϕ}]‖_{HS},
-‖𝒟_{d}𝒟_{c}C_{j}^{∓}([ϕ])‖_{op} ≤ √2 sinh ξ ‖[X_{c}, [X_{d}, P_{ϕ}]]‖_{HS}.
-```
+$$
+\begin{aligned}\|\mathcal D_c C_j^\mp([\phi])\|_{\mathrm{op}}&\le\sqrt2\sinh\xi\,\|[X_c,P_\phi]\|_{\mathrm{HS}},\\ \|\mathcal D_d\mathcal D_c C_j^\mp([\phi])\|_{\mathrm{op}}&\le\sqrt2\sinh\xi\,\|[X_c,[X_d,P_\phi]]\|_{\mathrm{HS}}.\end{aligned}
+$$
 
 By the exact 𝔰𝔲(3) Casimir identity ∑^{8}_{c=1}[X_{c}, [X_{c}, A]] = −6(A−(tr A)/(3)I_{3}) and skew-adjointness of ad_{Xc} on (M_{3}(ℂ), ⟨·, ·⟩_{HS}), we obtain identically at every [ϕ] ∈ℂP^{2}:
 
@@ -394,13 +363,11 @@ $$
 \end{aligned}
 $$
 
-(iii) Uniform coordinate-derivative bounds on all of ℂP^{2}: By the same S(U(1) × U(2)) equivariance, evaluating at ϕ(x) = (√x,√1 −x, 0)^{⊤} yields identically on all of ℂP^{2} (x = x_{j}([ϕ]) ∈
+(iii) Uniform coordinate-derivative bounds on all of ℂP^{2}: By the same S(U(1) × U(2)) equivariance, evaluating at ϕ(x) = (√x,√1 −x, 0)^{⊤} yields identically on all of ℂP^{2} (
 
-```text
-[0, 1]):
-|⃗Dx_{j}|^{2} = 2x(1 −x) ≤ (1)/(2) = d^{2}_{1}, |⃗D^{2}x_{j}|^{2} = 4x^{2}−2x + 2 ≤ 4 = d^{2}_{2},
-|⃗D^{3}x_{j}|^{2} = −8x^{2}+ 10x + 10 ≤ (105)/(8) < 24 = d^{2}_{3}.
-```
+$$
+\begin{gathered}x=x_j([\phi])\in[0,1])\colon\\ |\vec D x_j|^2=2x(1-x)\le\frac12=d_1^2,\qquad|\vec D^2 x_j|^2=4x^2-2x+2\le4=d_2^2,\\ |\vec D^3 x_j|^2=-8x^2+10x+10\le\frac{105}8<24=d_3^2.\end{gathered}
+$$
 
 <!-- Source PDF page 134 -->
 
@@ -435,11 +402,9 @@ Specializing c_{1}= c_{2}= q_{s}/r and dividing by q_{s}^{6} immediately gives (
 
 exact quadratic bound c_{1}c_{2}(c^{2}_{1}+c^{2}_{2}) = c_{1}c_{2}[(c_{1} +c_{2})^{2} −2c_{1}c_{2}] ≤ (1)/(8)(c_{1} +c_{2})^{4} (attained at c_{1}= c_{2}) with c_{1} + c_{2}= 2 + ̃b_{1} + ̃b_{2}< 2 + 1/τ_{∗} yields
 
-```text
-_{‖(−∆Cas)}3/2_{g} ̃_{‖}2_{2} ( )5
-(∫^{H})_{2}^{L} < (2880)/(q_{s}^{5})·((c_{1} + c_{2})^{5})/(8) < 360 (2 + 1/τ_{∗})/(1 −s_{b}) ,
-_{ℂP2} g ̃_{H}dµ
-```
+$$
+\frac{\lVert(-\Delta_{\mathrm{Cas}})^{3/2}g_{\tilde H}\rVert_{L^2}^2}{\left(\int_{\mathbb CP^2}g_{\tilde H}\,d\mu\right)^2}<\frac{2880}{q_s^5}\cdot\frac{(c_1+c_2)^5}{8}<360\left(\frac{2+1/\tau_*}{1-s_b}\right)^5,
+$$
 
 whose square root is (8.147).
 
@@ -447,25 +412,13 @@ whose square root is (8.147).
 
 (d) Given σ ∈𝒮_{−}(ε) with ground eigenvector |ψ_{0}⟩, set r := (1)/(3)(ε)/(1+3ε) and apply (c)(i) to g_{r}.
 
-```text
-^{5(3)}√576/5/c_{0})
-```
-
-Since ∫(𝒫^{T1}g_{r})ρ_{∞}dµ = ∫g_{r}ρ_{∞}dµ ≥ (c_{0}r^{2})/(10), choosing T_{1} := ⌈(_{2}log(1/r)+log(40C_{Sob})/(log(1/κ^{∗}_{3}))⌉ =
+Since ∫(𝒫^{T1}g_{r})ρ_{∞}dµ = ∫g_{r}ρ_{∞}dµ ≥ (c_{0}r^{2})/(10), choosing $T_1:=\left\lceil\frac{\frac52\log(1/r)+\log(40C_{\mathrm{Sob}}^{(3)}\sqrt{576/5}/c_0)}{\log(1/\kappa_3^*)}\right\rceil=$
 
 O(log(1/ε)) gives (𝒫^{T1}g_{r})(x) ≥ (c_{0}r^{2})/(10) −2C_{Sob}^{(3)}(κ^{∗}_{3})^{T1}√(576)/(5r) ≥ (c_{0}r^{2})/(20) everywhere on ℂP^{2}. By
 
 Theorem 8.29(c)(i) at d = 3 (√d^{2}(d −1)/(2δ) = 3/√δ), setting δ_{2} := (r)/(4)ρ^{−2T1} and T_{2} :=
 
-```text
-⌈(1)/(2)log(1/δ_{2})+log 3
-```
-
-⌉= O(log(1/ε)) guarantees ∑_{w2∈𝒢2}tr E_{w2}≥3 −1 = 2 on 𝒢_{2}:= {w_{2}∈ℬ^{T2}: 1 −
-
-```text
-log(1/θpur)
-```
+$\left\lceil\frac{\frac12\log(1/\delta_2)+\log3}{\log(1/\theta_{\mathrm{pur}})}\right\rceil=O(\log(1/\varepsilon))$ guarantees ∑_{w2∈𝒢2}tr E_{w2}≥3 −1 = 2 on 𝒢_{2}:= {w_{2}∈ℬ^{T2}: 1 −
 
 λ_{max}( Ê_{w2}) ≤δ_{2}}. Accepting S(σ) := {w_{1}w_{2}∈ℬ^{T1+T2}: w_{2}∈𝒢_{2}, [̂v_{1}(w_{1}, u_{1}(w_{2}))] ∈B_{FS}(ψ_{0}, r)} guarantees every leaf obeys δ( Ê_{w}, [ψ_{0}])≤r +(δ_{2})/(1−δ_{2})ρ^{2T1} ≤ (3)/(2)r= (ε)/(2(1+3ε)) (hence tr(σ ̂E_{w})≤−(1)/(2)ε
 
@@ -486,13 +439,9 @@ w∈ℬ^{T+}
 
 the positive linear operator ℒ_{p} on nonnegative positively 1-homogeneous functionals F :
 
-```text
-Herm(ℂ^{d}) →ℝ_{≥0} by
-∑ ( ) ∑d−1 ( )
-(ℒ_{p}F)(H) := (1 −q)/(A) F^{̃Φ(}_{u}^{p)}(H) + q F F_{j}^{1/2}HF_{j}^{1/2} ,
-u∈𝒰 j=0
-^{̃Φ(}_{u}^{p)}(H) := (1 −p)V_{u}HV_{u}^{∗}+ p^{ tr}_{d}^{ H}I_{d}, (8.151)
-```
+$$
+\begin{aligned}&\mathrm{Herm}(\mathbb C^d)\to\mathbb R_{\ge0}\ \text{by}\\ (\mathcal L_p F)(H)&:=\frac{1-q}A\sum_{u\in\mathcal U} F(\tilde\Phi_u^{(p)}(H))+q\sum_{j=0}^{d-1}F(F_j^{1/2}HF_j^{1/2}),\\ \tilde\Phi_u^{(p)}(H)&:=(1-p)V_uHV_u^*+p\,\frac{\operatorname{tr}H}d I_d,\end{aligned}\tag{8.151}
+$$
 
 one has F_{T}^{(p}_{+1}^{)} = ℒ_{p}F^{ (}_{T}^{p)} identically for all T ≥ 0 (in the manuscript’s word convention
 
@@ -506,26 +455,23 @@ I_{Haar}(H) := ⟨ϕ|H|ϕ⟩_{+}dµ(ϕ) = ∏_{d−1} . (8.152)
 
 (b) Exact noiseless fixed point, matrix-field intertwining, control loss, and depolarization monotonicity (d = 3): Assume d = 3 and that (q, η) lies in the H^{3}(ℂP^{2}) Sobolev-contractive regime of Lemma 8.39(b) with c_{0}≤ρ_{∞}≤C_{∞}:= 2 −c_{0}. Set
 
-```text
-U_{0}(H) := ∫_{ℂP2}(⟨ϕ|H|ϕ⟩)_{+}ρ_{∞}([ϕ]) dµ(ϕ) (H∈Herm(ℂ^{3})).
-```
+$$
+U_0(H):=\int_{\mathbb CP^2}(\langle\phi|H|\phi\rangle)_+\rho_\infty([\phi])\,d\mu(\phi)\qquad(H\in\mathrm{Herm}(\mathbb C^3)).
+$$
 
 Then ℒ_{0}U_{0}=U_{0} identically on all of Herm(ℂ^{3}) and c_{0}I_{Haar}(H)≤U_{0}(H)≤C_{∞}I_{Haar}(H). For any continuous Hermitian matrix field W : ℂP^{2}→Herm(ℂ^{3}), define the functional
 
-```text
-V_{W} (H) := ∫_{ℂP2} 1_{{⟨ψ|H|ψ⟩>0}}tr(W([ψ]) (−H))dµ(ψ) (H∈Herm(ℂ^{3})). (8.153)
-```
+$$
+V_W(H):=\int_{\mathbb CP^2}\mathbf1_{\{\langle\psi|H|\psi\rangle>0\}}\,\operatorname{tr}\big(W([\psi])\,(-H)\big)\,d\mu(\psi)\qquad(H\in\operatorname{Herm}(\mathbb C^3)).\tag{8.153}
+$$
 
 <!-- Source PDF page 136 -->
 
 Then V_{W} obeys the exact intertwining identity (ℒ_{0}V_{W} )(H)=V_{𝒬matW} (H) for every H ∈ Herm(ℂ^{3}), where 𝒬_{mat}:= (1 −q)𝒯_{mat} + qℳ_{mat} acts on matrix fields by
 
-```text
-∑ ∑_{2} 1/2 1/2
-(𝒯_{mat}W)([ψ]) := (1)/(A) V_{u}^{∗}W([V_{u}ψ])V_{u}, (ℳ_{mat}W)([ψ]) := (F_{j} W(ϕ_{j}([ψ]))F_{j})/(det(F_{j})⟨ψ|F^{−1}|ψ⟩^{3}).
-u∈𝒰 j=0^{j}
-(8.154)
-```
+$$
+(\mathcal T_{\mathrm{mat}}W)([\psi]):=\frac1A\sum_{u\in\mathcal U}V_u^*W([V_u\psi])V_u,\qquad(\mathcal M_{\mathrm{mat}}W)([\psi]):=\sum_{j=0}^2\frac{F_j^{1/2}W(\phi_j([\psi]))F_j^{1/2}}{\det(F_j)\langle\psi|F_j^{-1}|\psi\rangle^3}.\tag{8.154}
+$$
 
 Now suppose W([ψ]) ∈ Herm_{+}(ψ^{⊥}) is a smooth positive transverse section obeying 0 < w_{min}P_{ψ}⊥ ≤ W([ψ]) ≤ w_{max}P_{ψ}⊥ everywhere on ℂP^{2}, fix τ_{∗} ∈ (0, 1), and define the anisotropic wedge and invariant domain
 
@@ -613,23 +559,13 @@ b∈ℬ^{+}
 
 against ρ_{∞}([ψ]) dµ(ψ) and applying 𝒫^{∗}ρ_{∞} = ρ_{∞} proves ℒ_{0}U_{0} = U_{0} on all of Herm(ℂ^{3}). For the intertwining identity (ℒ_{0}V_{W} )(H) = V_{𝒬matW} (H), substituting ϕ = V_{u}ψ (dµ(ϕ) = dµ(ψ)) gives V_{W} (V_{u}HV_{u}^{∗}) = V_{Vu}∗_{W(Vu·)Vu}(H), while substituting ϕ = ϕ_{j}([ψ]) = [F^{ −}_{j}^{1/2}ψ] (dµ(ϕ) =
 
-```text
-dµ(ψ)
-```
+$\frac{d\mu(\psi)}{\det(F_j)\langle\psi|F_j^{-1}|\psi\rangle^3}$ ) uses the exact indicator identity
 
-_{−1|ψ⟩3} ) uses the exact indicator identity
+$$
+\langle\phi_j(\psi)|F_j^{1/2}H F_j^{1/2}|\phi_j(\psi)\rangle=\frac{\langle\psi|H|\psi\rangle}{\langle\psi|F_j^{-1}|\psi\rangle}\quad\Longrightarrow\quad\mathbf1_{\{\langle\phi_j(\psi)|F_j^{1/2}H F_j^{1/2}|\phi_j(\psi)\rangle>0\}}=\mathbf1_{\{\langle\psi|H|\psi\rangle>0\}}
+$$
 
-```text
-det(F_{j})⟨ψ|F_{j}
-⟨ϕ_{j}(ψ)||F^{ 1}_{j}^{/2}HF_{j}^{1/2}||ϕ_{j}(ψ)⟩ = (⟨ψ|H|ψ⟩)/(⟨ψ|F^{−1}|ψ⟩) =⇒ 1_{{⟨ϕ(ψ)|F} 1/2_{HF}1/2_{|ϕ(ψ)⟩>0}} = 1_{{⟨ψ|H|ψ⟩>0}}
-j^{jjjj}
-```
-
-together with tr(W(ϕ_{j}(ψ))F_{j}^{1/2}(−H)F_{j}^{1/2}) = tr(F_{j}^{1/2}W(ϕ_{j}(ψ))F_{j}^{1/2}(−H)) to give V_{W} (F_{j}^{1/2}HF_{j}^{1/2}) = V_{Jϕj F} 1/2_{W∘ϕjF}1/2(H). Summing over controls and readouts proves ℒ_{0}V_{W} =V_{𝒬matW} identically
-
-```text
-j j
-```
+together with tr(W(ϕ_{j}(ψ))F_{j}^{1/2}(−H)F_{j}^{1/2}) = tr(F_{j}^{1/2}W(ϕ_{j}(ψ))F_{j}^{1/2}(−H)) to give V_{W} (F_{j}^{1/2}HF_{j}^{1/2}) = $V_{J_{\phi_j}F_j^{1/2}W\circ\phi_j F_j^{1/2}}(H)$. Summing over controls and readouts proves ℒ_{0}V_{W} =V_{𝒬matW} identically
 
 on all of Herm(ℂ^{3}).
 
@@ -655,9 +591,9 @@ implies ⟨ϕ|H_{u}|ϕ⟩−(tr H)/(3) ≤a+(b_{1}+b_{2}−a)/(3) ≤ (1+2τ∗)
 
 (c) By (b)(iv) and exact intertwining, (ℒ_{p}V_{W} )(H) ≤(ℒ_{0}V_{W} )(H) = V_{rP Pψ}(H)+V_{𝒬vecW} (H)+ V_{Roﬀ}(H). First, r_{P} ([ψ])=q⟨ψ|(ℳ_{mat}W)([ψ])|ψ⟩≥0 gives tr(r_{P} P_{ψ}(−H))=−r_{P} ⟨ψ|H|ψ⟩≤0 on R_{+}(H), so V_{rP Pψ}(H) ≤0. Second, on R_{+}(H), b_{1}x_{1} + b_{2}x_{2}< ax_{0}≤a yields ‖P_{ψ}⊥H|ψ⟩‖^{2}_{2}≤
 
-```text
-⟨ψ|H^{2}|ψ⟩= a^{2}x_{0} + b^{2}_{1}x_{1} + b^{2}_{2}x_{2}< a(a + b_{1} + b_{2}) ≤τ_{∗}(1 + τ_{∗})(b_{1} + b_{2})^{2},so| tr(R_{oﬀ}([ψ])(−H))| =
-```
+$$
+\langle\psi|H^2|\psi\rangle=a^2x_0+b_1^2x_1+b_2^2x_2<a(a+b_1+b_2)\le\tau_*(1+\tau_*)(b_1+b_2)^2,\ \text{so }|\operatorname{tr}(R_{\mathrm{off}}([\psi])(-H))|=
+$$
 
 2| Re⟨ξ([ψ])|H|ψ⟩| ≤ 2M_{oﬀ}√τ_{∗}(1 + τ_{∗})(b_{1} +b_{2}), giving |V_{Roﬀ}(H)| ≤ 2M_{oﬀ}√τ_{∗}(1 + τ_{∗})(b_{1} + b_{2})r_{1}r_{2}. Third, θ_{V,min}W ≤𝒬_{vec}W ≤θ_{V} W on ψ^{⊥} gives tr((𝒬_{vec}W)(H_{−}−H_{+})) ≤θ_{V} tr(W(−H))+ (θ_{V} −θ_{V,min})w_{max} tr(P_{ψ}⊥H_{+}); integrating over R_{+}(H) (using ∫_{R+}tr(P_{ψ}⊥H_{+}) dµ ≤ (2)/(3)ar_{1}r_{2}) and dividing by V_{W} (H) ≥c_{V} (b_{1} + b_{2})r_{1}r_{2} proves (8.156).
 
@@ -772,11 +708,9 @@ $$
 \end{aligned}
 $$
 
-```text
-_{tr( HE}̃ (0)_{)δ}(0)^{ (0)}
-^{w1}_{(0)}^{w2} ≥⟨v̂_{1}| ̃H|v̂_{1}⟩−(2)/((0))(ρ^{2T1})/(τ_{∗}) ≥⟨v̂_{1}|H̃|v̂_{1}⟩−(1)/(10).
-(1 −δ_{w2}) tr(E_{w2})‖v_{1}‖^{2} 1 −δ_{2}
-```
+$$
+\frac{\operatorname{tr}(\tilde H E_{w_1w_2}^{(0)})}{(1-\delta_{w_2})\,\operatorname{tr}(E_{w_2}^{(0)})\lVert v_1\rVert^2}\ge\langle\hat v_1|\tilde H|\hat v_1\rangle-\frac{\delta_2^{(0)}}{1-\delta_2^{(0)}}\frac{\rho^{2T_1^{(0)}}}{\tau_*}\ge\langle\hat v_1|\tilde H|\hat v_1\rangle-\frac1{10}.
+$$
 
 Since 0 ≤⟨v̂_{1}|( H̃−(1)/(10)I_{3})|v̂_{1}⟩≤ (9)/(10) whenever positive, y_{+}≥((10)/(9))^{2}y_{+}^{3} gives (⟨v̂_{1}|( ̃H−(1)/(10)I_{3})|v̂_{1}⟩)_{+}≥
 
@@ -800,9 +734,9 @@ F_{T}^{(p}_{0}^{)}(H) ≥ (κ_{0})/(2)I_{Haar}(H) ≥ α U_{0}(H) ∀H∈ℋ_{1}
 
 Step 2 (Monotone anisotropic matrix-field sub-solution induction on 𝒟_{∗}). For each n≥0, define on the invariant domain 𝒟_{∗}= Ω_{ρ}2_{τ∗}∪Herm_{≤0}(ℂ^{3}) the nonnegative sub-solution
 
-```text
-Φ_{n}(H) := [α U_{0}(H) −(Cp + Aθ^{n})V_{W} (H)]_{+}.
-```
+$$
+\Phi_n(H):=\left[\alpha\,U_0(H)-(Cp+A\theta^n)V_W(H)\right]_+.
+$$
 
 We prove by induction on n ≥0 that F_{T}^{(p}_{0}^{)}_{+n}(H) ≥Φ_{n}(H) for all H∈𝒟_{∗}:
 
@@ -812,9 +746,9 @@ Lemma 8.40(b)(i) guarantees V_{W} (H) > 0 strictly (since w_{min} > (2)/(3)ρ^{2
 
 yields F_{T}^{(p}_{0}^{)}(H)≥αU_{0}(H)≥[αU_{0}(H) −(Cp + A)V_{W} (H)]_{+} =Φ_{0}(H). On Ω_{τ∗}, αU_{0}(H)≤
 
-```text
-(αC∞)/(3)ar_{1}r_{2}≤ (αC∞τ∗)/(3)(b_{1} + b_{2})r_{1}r_{2}≤AV_{W} (H),soΦ_{0}(H) = 0 ≤F_{T}^{(p}_{0}^{)}(H).
-```
+$$
+\tfrac{\alpha C_\infty}3 ar_1r_2\le \tfrac{\alpha C_\infty\tau_*}3 (b_1+b_2)r_1r_2\le A V_W(H),\ \text{so }\Phi_0(H)=0\le F_{T_0}^{(p)}(H).
+$$
 
 <!-- Source PDF page 141 -->
 
@@ -834,9 +768,9 @@ F_{T}^{(p}_{0}^{)}_{+n+1}(H) = (ℒ_{p}F_{T}^{(p}_{0}^{)}_{+n})(H) ≥ α(ℒ_{p
 
 since C(1 −θ)= (α(1−q)C∞(1+2τ∗))/(3c_{V}). Since F_{T}^{(p}_{0}^{)}_{+n+1}(H)≥0, taking (·)_{+} gives F^{ (}_{T}^{p}_{0}^{)}_{+n+1}(H)≥
 
-```text
-Φ_{n+1}(H).
-```
+$$
+\Phi_{n+1}(H).
+$$
 
 Step 3 (Uniform pooled weight Ω(ε^{2}) and −(1)/(2)ε margin for all σ∈𝒮_{−}(ε)). Set τ :=τ(ε)= (ε)/(2(1+3ε)). Since ε≤ε_{0}≤ (4τ∗)/(1+2τ∗), we have τ < (2τ∗)/(1+2τ∗), so H_{iso}(ψ, τ) (a=τ, b_{1}=b_{2}=1 −τ) lies in
 
@@ -885,10 +819,9 @@ and sharp readout (η = 0) are excluded below exponent s^{early}_{pool,low} ≥ 
 
 0.950400, κ_{3}^{∗} ≤ 0.911601, and c_{0} ≥ 0.925282. Taking W = S_{0}+ (1)/(310)S_{1}+ (1)/(620)S_{2} and τ_{∗} = (1)/(500) over 1,191 Weyl boxes (max extra depth 2) certifies θ_{V} ≤ 0.9999740, θ_{V,min} ≥ 0.9999400, M_{oﬀ}≤1.5365×10^{−4}, raw θ≤0.99998780492 ≤0.99998781 < 1, and log(1/θ) ≥ 1.21900×10^{−5}. Theorem 8.41(a) certifies for every 0 < ε ≤ ε_{0} := 7.2713×10^{−10}, every 0 ≤ p ≤ 6.6380×10^{−7}ε, and every σ ∈𝒮_{−}(ε) at candidate-independent depth
 
-```text
-T(ε) = 964,915 +⌈(log(0.037328/ε))/(1.21900×10^{−5})⌉:
-tr(E_{S}^{(p,}_{(σ}^{19}_{)}^{/20,0)}) ≥ 0.009473 ε^{2}, tr(σÊ_{S}^{(p,}_{(σ}^{19}_{)}^{/20,0)}) ≤−(1)/(2)ε
-```
+$$
+\begin{gathered}T(\varepsilon)=964{,}915+\left\lceil\frac{\log(0.037328/\varepsilon)}{1.21900\times10^{-5}}\right\rceil:\\\operatorname{tr}(E_{S(\sigma)}^{(p,19/20,0)})\ge0.009473\,\varepsilon^2,\qquad\operatorname{tr}(\sigma\hat E_{S(\sigma)}^{(p,19/20,0)})\le-\tfrac12\varepsilon\end{gathered}
+$$
 
 (against passive classical-confusion / sharp-readout exclusion s^{early}_{pool,low}≥2.0113 > 2).
 

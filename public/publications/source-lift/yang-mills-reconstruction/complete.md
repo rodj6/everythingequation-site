@@ -360,11 +360,11 @@ denote the target operation, with its actual domain understood. A realized opera
 j recovers
 it when
 πout
- DZ
+(DZ
 j (z, u)
- = Dj
- πin(z), u
-.
+) = Dj
+(πin(z), u
+).
 (RF7)
 The same u, hypotheses and domain are required on both sides. Where the identity is conditional
 or approximate, retain its defect in a common comparison space instead of writing (RF7) without
@@ -575,12 +575,12 @@ dν(Ue),
 S(U) =
 X
 x,i<j
-
+[
 1 −1
 m Re tr(Ux,iUx+ei,jU−1
 x+ej,iU−1
 x,j )
-
+]
 .
 Its token insertions IN,p,v,x are continuous, gauge invariant and local on a fixed finite offset stencil
 for each token v, uniformly in N, p, x.
@@ -636,7 +636,7 @@ each fixed channel eventually satisfies
 |Ca,j,λ(x; o)| ≤rj−|a|−ε
 when |xi −o| ≤Mr and |xi −xi′| ≥ηr. For a fixed spectator word b, c > 0 and D ≥0, the same
 cluster domain and spectator separations |o −yl| ≥c, |yl −yl′| ≥c give
-
+|
 Sχ(a(x), b(y)) −
 D
 X
@@ -644,7 +644,7 @@ j=0
 X
 λ
 Ca,j,λ(x; o)Sχ(Oj,λ(o), b(y))
-
+|
 ≤rD+1−|a|−ε.
 8
 
@@ -1122,9 +1122,9 @@ Z
 U
 hZ
 GV Φ
- r, (rxUer−1
+(r, (rxUer−1
 y )e
- dν⊗V (r)
+) dν⊗V (r)
 i
 dμW (U).
 Proof. This is the change of variables Ae = rxUer−1
@@ -1457,14 +1457,14 @@ For A ∈An, set
 (inc(U, tA))e = exp(tAe)Ue,
 ∇AF(U) = d
 dtF(inc(U, tA))
-
+|
 t=0
 .
 For an ordered list l= (A1, . . . , Aq), define recursively
 ∇∅F = F,
 ∇A::lF(U) = d
 dt(∇lF)(inc(U, tA))
-
+|
 t=0
 .
 (AB3)
@@ -1509,8 +1509,8 @@ Yang–Mills: source–readout reconstruction
 J. Rodgers
 The representation used after the kinetic reset additionally has Ei(1) = 0. On a nonwrapping
 support its identity Hessian
-D2v 7→Ei(inc(1, v))
-
+D2[v 7→Ei(inc(1, v))
+]
 0[A, C]
 vanishes whenever A, C are affine link fields in the canonical lift about oi. Explicitly an affine field
 has
@@ -1651,14 +1651,14 @@ flag-reading coefficient lifted by composition with π reads the raw links inter
 and, unless it is gauge invariant, the frames on Xins.
 For the increment and the derivative define, for z = (r, A) ∈Z and B ∈An,
 incZ(z, tB) =
- r, (exp(t rxBer−1
+(r, (exp(t rxBer−1
 x )Ae)e:x→y
-,
+),
 ∇Z
 B::lΦ(z) = d
 dt(∇Z
 lΦ)(incZ(z, tB))
-
+|
 t=0,
 with ∇Z
 ∅Φ = Φ. The raw direction is the target direction conjugated into the stored frame; the
@@ -1683,11 +1683,11 @@ on the list. It is trivial for the empty list. If it holds for lon a neighbourho
 ∇Z
 B::l(F ◦π)(z) = d
 dt(∇lF)
- π(incZ(z, tB))
-
+(π(incZ(z, tB))
+)|
 0 = d
 dt(∇lF)(inc(πz, tB))
-
+|
 0 = ∇B::lF(πz).
 The increment incZ leaves the frame fixed, so the induction never leaves the fibre over the varying
 readout and the order of the list is not changed.
@@ -1850,13 +1850,13 @@ strictly positive partition function yields
 The reflection includes orientation inversions; no crossing link inside the probe is replaced.
 On an admissible rectangular tiling with v cells, define
 R(F) =
-
+|
 *Y
 c
 F (c)
 +
 β
-
+|
 1/v
 .
 The copied functions retain the prescribed translations, reflections and conjugations. For V (F•) =
@@ -1874,14 +1874,14 @@ along the coordinates already filled, so repeating in each coordinate yields a c
 assignment, without a power-of-two hypothesis. Normalize each chamber function by R(Fc) + ε.
 Every constant assignment has value at most one, hence the mixed maximum does too. Rescaling
 and ε ↓0 prove
-
+|
 *Y
 c
 F (c)
 c
 +
 β
-
+|
 ≤
 Y
 c
@@ -2489,12 +2489,12 @@ Furthermore,
 X
 l mod L
 decay2(l) ≤
-
-X
+⎡
+⎣X
 n∈Z
 (1 + |n|)−2
-
-
+⎤
+⎦
 4
 < ∞.
 Centered representatives are injective, so each one-dimensional finite sum is bounded by the full
@@ -3107,18 +3107,18 @@ X
 a
 eU†
 a eUa = j
-X
+(X
 a
 U∗
 aUa
-
+)
 p = jp,
 p
-X
+(X
 a
 eU†
 a eUa
-
+)
 j = IH.
 Thus the entire original stack source, including harmonic coordinates, is recovered. The identity
 jp acts on the retained section; it need not be the identity on unused redundant directions. Equiv-
@@ -4211,9 +4211,9 @@ X
 p
 chord(c−1 framep H−1
 p ) ≤4(2r + 1)
- edgeSum(H · U)
+[ edgeSum(H · U)
 + axialFactor(2r + 1) faceSum(U)
-.
+].
 Thus A = max(4C, 4) pays both synchronization branches, using the finite-pair cluster inequality
 and route census as its two inputs.
 The patch weight is the distribution of J independent uniform small-box rolls. Conditional
@@ -4734,9 +4734,9 @@ same guide.
 Affine accuracy bounds entry by M of rate −1/2 and bill-minus-reply by E of rate −1; sub-
 tracting the same guide leaves that affine error unchanged. The coarse maximum bounds guide by
 A fiery, so bill has size m = M + A fiery. Factoring squared norms gives
- 1
+| 1
 2∥v∥2 −1
-2∥w∥2 ≤E(2m + E)/2 =: Z
+2∥w∥2| ≤E(2m + E)/2 =: Z
 for ∥v∥≤m, ∥v −w∥≤E; Z has rate −3/2. Local branch activation puts the actual fine and
 noise holonomies in the quartic-deficit neighborhood. On this neighborhood the earlier bounds are
 chord(g)2 −J chord(g)4 ≤∥curvature(g)∥2 and 3
@@ -5574,8 +5574,8 @@ stamp =
 Z 1
 0
 Tr
- Ps(0) · · · Ps(k −1)
- ds.
+(Ps(0) · · · Ps(k −1)
+) ds.
 Continuity ensures integrability, and the fixed-order sum is finite. For the determinant arm the
 source chooses
 Ps(0) = A −I,
@@ -6329,8 +6329,8 @@ The row Short exponent at center o vanishes within 200B of seeds and otherwise i
 The diagonal term vanishes if either bond endpoint meets the 200B seed dome and otherwise equals
 1
 2
-  joint(plateblank) −joint(plate)
-
+( joint(plateblank) −joint(plate)
+)
 e.
 98
 
@@ -6808,8 +6808,8 @@ graph is determined by the recorded supports, so readout and the section recover
 connected partitions and inventory unions. Each component coefficient is a sum of products of
 these same labelled factors. The algebra-map identity therefore gives
 L
- Field(Closure(K, ψ))
- = L (Field(K)) Exp(L J).
+(Field(Closure(K, ψ))
+) = L (Field(K)) Exp(L J).
 Absolute summability permits the stated barcode grouping before or after composition. Multipli-
 cation by Exp(L (F −J)) then recovers the unchanged full polynomial.
 For the converse, the
@@ -6835,9 +6835,9 @@ Allowing incompatible remainders enlarges the nonnegative sum, so
 FD(Y ) ≤
 Y
 i∈D:Xi∩Y ̸=∅
-
+(
 1 + piFD\{i}(Xi)
-
+)
 .
 106
 
@@ -6987,11 +6987,11 @@ For the countable reduction, let fi denote the real leaf functions at one fixed 
 If IN exhausts its labels, then
 sup
 U
-
+|
 X
 i/∈IN
 rifi(U)
-
+|
 ≤
 X
 i/∈IN
@@ -7040,14 +7040,14 @@ use one exponential-series term; below one use F = 1, kj! ≥1. Multiplication o
 each internal extra support weight in K, leaving only the root factor. Thus the original exponent-a
 overlap weight is at most
 eδcB(Y )tm
-
-
+⎛
+⎝
 m
 Y
 j=0
 kj!
-
-
+⎞
+⎠
 m
 Y
 i=1
@@ -7258,8 +7258,8 @@ At each admitted input the same absolute majorants control the directed limits, 
 identities for Z and L on the full alphabet. Since the real gas is positive there, scalar functional
 composition gives
 log Z(wZ) =
- log Z(w)
- ◦π = L(w) ◦π,
+(log Z(w)
+) ◦π = L(w) ◦π,
 and composition with σ recovers the original real logarithm. If a forced set is specified, keep it and
 its incompatibility incidences in the record. Restricting the alphabet then commutes with readout,
 so the same recovery identities hold for the forced-compatible gas with its unchanged, or decreased,
@@ -7444,7 +7444,7 @@ The atom tags and incidence record recover SC, IC and the inverse component unio
 with σ recovers each coefficient. Absolute summability then transports the gas identity, including its
 attached exponential, with the same paid-envelope majorant. Apply this to both fusions, retaining
 their distinct attached sums. The recovered scalar multiplier is exactly
- eEfinaleL1eL2 ◦π = (overhead Z0) ◦π.
+(eEfinaleL1eL2) ◦π = (overhead Z0) ◦π.
 Thus the switched expression uses the same recovered Z0 as its unmarked normalization; subtracting
 log Z0 cancels that factor on its positive domain. No separate normalizing constant enters the lift.
 13.11
@@ -7621,9 +7621,9 @@ b′
 ij = εiεjbπi,πj,
 a′
 i = εi
-
+(
 aπi −1{i reversed}bπi,πi
-
+)
 .
 The subtraction records the shifted base of a reversed positive link.
 Substitution of centered-
@@ -7750,12 +7750,12 @@ the scalar payout and the distinct fault terms required for indicator changes.
 For explicit recovery of the anchor sum, let DN exhaust the labels at o and use the entrywise
 recovered matrices bΠi = Πi. The tail estimate
 t2
-
+|
 To(a, b) −
 X
 i∈DN
 Πi(a, b)
-
+|
 ≤3
 X
 i/∈DN
@@ -7938,9 +7938,9 @@ for forced labels. Put t = p. threshold, ρ = c. relaxation. Kept slots obey ∥
 two and the direct clip kink inequality give globally |J| ≤|m|2tel/ρ. Healthy-anchor proxy bill is
 1
 2 pairBill(G, p)t2, so
-|Lα,∆| ≤|m|el/ρ 
+|Lα,∆| ≤|m|el/ρ (
 2t|α + ∆| + 1
-2|∆| pairBill(G, p)t2
+2|∆| pairBill(G, p)t2)
 .
 A nonzero loan witnesses unhealthy H, retaining length and relaxation for support charging. Loans
 are linear in (α, ∆) and freshness in ∆, so parameter differences use these same estimates. Along
@@ -7989,11 +7989,11 @@ i,j
 1
 2⟨fi, fj⟩= 1
 2
-
+‖
 X
 i
 fi
-
+‖
 2
 .
 Thus live low sums are exactly the clipped direct price plus the kept shortening half-square. The
@@ -8298,15 +8298,15 @@ The Gaussian event reader uses the physical noise projection RX for the fixed lo
 with (RX)∗bγX = γX. For a finite warning family W, let EW be the event that every warning has
 a coordinate witness in its recorded radius-2B neighborhood. The local plateau implication, with
 its three separate error bills, gives
-
-
-
+⎧
+⎨
+⎩
 Y
 j∈W
 dj ̸= 0
-
-
-⊆EW ,
+⎫
+⎬
+⎭⊆EW ,
 bγX(R−1
 X EW ) = γX(EW ) ≤E|W|.
 Here the realized detectors are the original coefficient readers composed with RX, with their other
@@ -8508,12 +8508,12 @@ with the extended local row expressions and retain the admission masks at their 
 output footprints. For a chosen ground H, retain only the finite Gaussian coordinates I(H) read
 there. The submatrix CI is positive definite at an actual admissible sector and has density
 (2π)−|I|/2 exp
-
+(
 −1
 2 log det CI −1
 2zT C−1
 I z
-
+)
 dz.
 (PRI5)
 Integrate the extended product against this density and the tree-gauge measure, then take the
@@ -9030,8 +9030,8 @@ bP(bD ◦πf)(z) = P(bD)(πc(z)).
 Apply finite linearity to all tickets and then the switching recovery identity already established.
 One obtains coefficientwise
 bP Lf(Sz(Buy)) = Lc
- P(Sz(Buy))
-.
+(P(Sz(Buy))
+).
 Here Sz uses the fixed normalized marker monomials; the argument z of the realized kernel is
 a separate coarse source point. Section recovery returns the original marked identity. The fee–
 monomial product and its zero-charge branch are recovered term by term, and the sound-door
@@ -9225,9 +9225,9 @@ coefficient, without absorbing volume into a vanishing error.
 The normalized mode reader is recovered as a ratio of two exact integrals. For the realized prior
 and insertion XZ = L X,
 tw(A)
-
+|
 R [XZ]A dμZ
-
+|
 R RZ dμZ
 = tw(A)|
 R [X]A dμ|
@@ -9319,8 +9319,8 @@ the cubic and quartic path series. The plaquette has length four and locality ra
 matrix product rule costs 2n per product; inversion costs one for unitary matrices. In particular,
 writing Cn(K, C) = n!K(1 + C)n, a walk of length at most r has derivative price
 Tn(r, C) = Cn
- e∥1∥[1 + 2n(1 + r)]n, C
-.
+(e∥1∥[1 + 2n(1 + r)]n, C
+).
 The Wilson price has bound P(C) = 1+∥traceCharge∥C, where traceCharge(M) = −Re tr(M)/m.
 If o is the purchased outer-link jet bound, the fine-link bound is Cf = H + 2nH2, H = o + ∥1∥,
 144
@@ -9376,11 +9376,11 @@ its counting gap is gP = 2/N2
 P . Put en = Cn(K, 1), and, for input link jets bounded by C, set
 Sn = P (2n[2nenTn(8R, Cn(C, 1))]en) ,
 RH = min
-
+(
 1,
 gP
 2(1 + Sn)
-
+)
 .
 (AS4a)
 There are two frame factors and an intervening route of length at most 8R; their product gives
@@ -9389,14 +9389,14 @@ RH ball changes the blank Hessian by at most SnRH ≤gP /2. Its inverse there ha
 bound 2/gP . Let J = 1 + 8RC/colorScale, the path chord price, and let A = alignCost J. For the
 purchased logarithm derivative bound D, valid inside chord radius δ, the frame radius is
 ρframe = min
-
+{
 RH, frameCut
 3J
 , δ
 A,
 RH
 NP DA
-
+}
 .
 (AS4b)
 The last term puts the logarithmic coordinate of the selected minimizing frame inside the Hilbert
@@ -9535,11 +9535,11 @@ show that, if 0 < b ≤a/4, the difference from B has entries bounded by
 Cb(4/a)e−(a/2) dist(li,lj).
 Choose
 b = min
-
+{
 a/4,
 M
 2{1 + C(4/a)Kc(a/2)}
-
+}
 .
 (US4)
 147
@@ -9647,7 +9647,7 @@ Lemma 14.2 (Implicit derivative polynomial). For a branch of an implicit equatio
 bound R0, equation jet bound M and inverse linearized-equation bound C0, define
 I0 = R0,
 Ia+1 = Ia + C0M
-1 + |OrderedFinpartition(a + 1)|(1 + Ia)a+1	.
+{1 + |OrderedFinpartition(a + 1)|(1 + Ia)a+1}.
 Then Ia bounds all branch derivatives through order a.
 Proof. Differentiate the implicit equation a + 1 times.
 In the ordered-partition chain formula
@@ -9705,8 +9705,8 @@ v −H(0, 0)−1S(x, v) is a contraction with constant 1/4 of the ball ∥v∥�
 of radius RV /2. Its fixed point g(x) satisfies
 g(0) = 0,
 ∥g(x)∥≤RV /2,
- S(x, v) = 0, ∥v∥≤RV
- =⇒v = g(x),
+(S(x, v) = 0, ∥v∥≤RV
+) =⇒v = g(x),
 and g is real analytic on the retained ball.
 Proof. DYx(v) = H(0, 0)−1{H(0, 0)−H(x, v)} has norm at most J ·RV CD2 ≤1/4 by (US2), (US5)
 and (US6). Integrating the mixed Hessian in the retained variable gives ∥S(x, 0)∥≤CD∥x∥, so
@@ -9891,10 +9891,10 @@ width absorbs |x|. Summing the geometric coefficient bounds in each momentum coo
 the explicit price
 ∥G∥σ/4 ≤A 4
 σ
-
+[
 21 + σ/4
 σ/4
-v
+]v
 ,
 (ED2)
 where v is the number of momentum coordinates. Thus qiG = F −F|pi=0, including at every zero
@@ -9951,8 +9951,8 @@ Div u =
 X
 i=1
 IiDi
- combi−1 · · · comb1 u
-
+(combi−1 · · · comb1 u
+)
 for the sum of the four lifted differences constructed above, so that the telescoping identity of the
 derivation reads C Div u = u −comb4 · · · comb1 u.
 For completeness we verify the single-axis identity CIiDiu = u−combi u and the cycle property
@@ -10049,9 +10049,9 @@ For clarity the width and norm losses can also be followed without any existence
 Put slimt(a) = a/(t + 2), and, for a coordinate set of size m,
 Tm(a) = 16
 a
-2(1 + a/4)
+[2(1 + a/4)
 a/4
-m
+]m
 ,
 P(a) = T4(a/2),
 E(a) = a/16,
@@ -10331,13 +10331,13 @@ Proposition 14.10 (The moment readout and the quiet fibre). On the additive mono
 solutely summable two-curvature atom families with charged exponential bounds (disjoint union as
 addition), define for each plaquette and color type
 m(A) =
-X
+(X
 a
 qa,
 X
 a
 qaδa
-
+)
 ∈R × R4.
 Then m is additive, the quiet families m−1(0) are closed under joining, under the block transport
 A 7→A′ of (LM1)–(LM4) (indeed m(A′) = 0 for every transported two-difference family), and
@@ -10416,11 +10416,11 @@ momentum calculations below. This argument uses them before integration, so its 
 absolute.
 To integrate, split the angular cube into |k| ≤μ, μ < |k| ≤1, and its part outside the unit ball.
 The first bound in (DR2) gives
-
+|
 Z
 |k|≤μ
 fμ(k) dk
- ≤Aμ−4 π2μ4
+| ≤Aμ−4 π2μ4
 2
 = π2A
 2 .
@@ -10739,8 +10739,8 @@ Fourier evaluation of the stationary pullback gives the exact alias formula
 H(p) = L4 X
 l
 S
- (p + 2πl)/L
-[nl
+((p + 2πl)/L
+)[nl
 −(p), nl
 +(p)].
 (DP8)
@@ -11149,9 +11149,9 @@ running use it. For each stage j ≥j0 ≥4, all pre-block parameters have alrea
 derivative order, support exponent, analytic width, path bound, column bound and drift allowance
 d(j). Let
 A(j) = log
-
+(
 1 + paths(j) + width(j)−1 + columns(j) + relaxation(j) + supportExp(j)
-
+)
 .
 Choose an odd integer block length Lj ≥3, at least every previously required lower bound, such
 that
@@ -11182,11 +11182,11 @@ x−1/2 exp((log log x)2) ≤1
 The ratio (log log x)2/ log x →0 proves this. For fixed j, the required lattice-size bound at logarith-
 mic scale u has the explicit form
 Vj(u) = Sj
- 1 + c(u) + c(u + log Lj)
-qj100(c(u) + 1)
+(1 + c(u) + c(u + log Lj)
+)qj100(c(u) + 1)
 + 100
- (j + 3)Lj + 1
-,
+((j + 3)Lj + 1
+),
 c(u) =
 l
 log2( ̄β + su)
@@ -11301,8 +11301,8 @@ lower endpoint is at least ah (indeed larger), and kh + ⌊kh/2⌋≤3
 2kh < 2kh + 1 ≤ah+1.
 Theorem 14.16 (One calendar as a common witness). The tuple
 c =
- (Lj)j, protection exponents, entry thresholds,  ̄β, (Bh, Ch, ah, kh)h, E, J, (Li, τi)i, M, (Pp)p
-
+((Lj)j, protection exponents, entry thresholds,  ̄β, (Bh, Ch, ah, kh)h, E, J, (Li, τi)i, M, (Pp)p
+)
 realizes simultaneously the drift and logarithmic-cost inequalities (CAL1), the small-field threshold
 (CAL2), the entry and volume conditions (CAL4), the gentle mesh (CAL10), the central comparison
 windows (CAL5), (CAL8) and the lattice sides (CAL11). It is chosen before, and independently of,
@@ -11548,8 +11548,8 @@ write s = log x, so their large parameter is Ms = e(log s)2 = M(x) and their sma
 exponent is γs = e−Ms/2. The startup estimates established above provide its local expansion with
 packet-energy charge σ = Ms, extracted suppression charge κ0 = Ms, and remainder charge γs, at
 coupling x/2. The connected support budget for that remainder is
-e−Mse eγs−1 −1
- ≤e−Ms(e −1) ≤e−2M1/5
+e−Ms[e eγs−1 −1
+] ≤e−Ms(e −1) ≤e−2M1/5
 s
 = κ(x)2
 (CAL21)
@@ -11787,20 +11787,20 @@ It uses the entire plaquette footprint, including a wrapping plaquette.
 For each plaquette P, write uP for its holonomy, rP = chord(uP ), and kP = b| curvature(uP )|2/2.
 Define its unpaid nonnegative part by
 dP (U) =
-
-
-
-
-
-
-
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪
+⎩
 price(uP ) −clinearθrP ,
 rP > θ,
-kP if the footprint is healthy, else b price(uP )
-
+[kP if the footprint is healthy, else b price(uP )
+]
 −
-kP if its anchor is kept, else 0
-,
+[kP if its anchor is kept, else 0
+],
 rP ≤θ.
 (FST2)
 The kept predicate is the exponentially relaxed plaquette test of the clip. On a kept anchor its own
@@ -11810,8 +11810,8 @@ Let Atop(U) denote the actual principal path action, including its clipped direc
 masked quartic term. Checking separately the healthy case, the unhealthy case with rP > θ, and
 the unhealthy case with rP ≤θ, gives the pointwise identity
 price(uP ) = baseTermP (U) + maskθ,P
-bQ4(curvature(uP ))
- + b maskθ,P [R(uP )] + dP (U). (FST3)
+[bQ4(curvature(uP ))
+] + b maskθ,P [R(uP )] + dP (U). (FST3)
 The first two terms here are precisely the plaquette terms in Atop. In the healthy case substitute
 (FST1) and cancel. In the large-plaquette case both masks and the kept quadratic term vanish, and
 the clipped direct term is clinearθrP , canceled by (FST2). In the remaining case both masks vanish
@@ -11910,8 +11910,8 @@ states of Definition 14.19 below. Its discrepancy is identically zero.
 Theorem 14.18 (Exact startup density). Let Atop be the principal path action including its clipped
 direct part and masked quartic term. Pointwise, for every plaquette,
 price(uP ) = baseTermP (U) + maskθ,P
-bQ4(curvature(uP ))
-
+[bQ4(curvature(uP ))
+]
 + b maskθ,P [R(uP )] + dP (U),
 and, with ω = |Signed|−1 and i indexing oriented terms with footprint Si, anchor xi, residual Ri
 and unpaid part di,
@@ -11946,12 +11946,12 @@ A nonzero admissible collection has disjoint supports and
 inventories partitioning the flags, so its inventories are exactly the components; conversely that
 collection is admissible. The gas has one nonzero term,
 gas(U) = exp
-
+(
 −βω
 X
 i
 di(U)
-
+)
 ,
 and (FST4) with (FST6) gives the density.
 The identity is pointwise in the configuration and therefore lifts by composition with π: every
@@ -12051,8 +12051,8 @@ proving (FCA3) at every configuration, including flag boundaries. The site count
 bond count, is essential in this cancellation.
 The correction in this construction is the source Hessian projection:
 ∆(b) = Averaging. delta
- X. read(a(b))
-.
+(X. read(a(b))
+).
 (FCA10)
 Here X is the actual fixed source listing and a(b) its parameterized source. The affine-curvature
 Hessian projection, rebates, faults and low- and high-path loan identities in the coupling-reset
@@ -12362,13 +12362,13 @@ to these four items.
 States and the forward operation.
 Definition 14.19 (Represented state and its readers). A represented state at level i is
 Q =
- path tensors, clip, budget, β, v, (Ej)j, (Kj, Pj)j, address layout
-,
+(path tensors, clip, budget, β, v, (Ej)j, (Kj, Pj)j, address layout
+),
 with readers β(Q), v(Q), the layout L(Q) (address lists with supports, without coefficient functions)
 and the density
 Q. eval(U) = exp
- v|Sitei| −βApath(U) −Exp(U)
- Gas(U).
+(v|Sitei| −βApath(U) −Exp(U)
+) Gas(U).
 It is admissible if it obeys the local regularity, symmetry and absolute activity bounds of the
 nonlinear step and the retained startup and transition conditions, including β ∈Bi. A family is
 continuous if β and v are continuous, the layout is constant, and differences of activity values tend
@@ -12398,8 +12398,8 @@ Yang–Mills: source–readout reconstruction
 J. Rodgers
 where Hb(1) > 0 by positivity of the push kernel and of the retained vacuum, and
 ∆(b) = Averaging. delta
- X. read(a(b))
-
+(X. read(a(b))
+)
 is the source Hessian projection for the fixed listing X and the parametrized source a(b).
 Proof. Keep one primitive construction with its ordinal, tree choice and fixed support dictionaries;
 the output is the moment state it produces. The local integral comparison and the absolute activity
@@ -12710,7 +12710,7 @@ supports have cover number bounded by its site count. Thus multiplying any summa
 by its support exponential, even the early exponent s + 3, costs only a finite constant depending
 on that torus. Changing its derivative anchor also costs a finite constant:
 K =
- (1 + D)pk,
+((1 + D)p)k,
 (RB5)
 where D is the maximal torus separation; the direction triangle inequality gives this bound. Conse-
 quently the local source estimate supplies one summable envelope in the common anchored listing.
@@ -13437,11 +13437,11 @@ We explain how the local primitive estimates give an analytic estimate in this n
 finitely supported signed measure w = P
 j cjδtj on [−1, 1], say it has moment price r at radius
 p ≥1 if
-
+|
 X
 j
 cj(tj/p)n
-
+|
 ≤r
 for every n ≥0.
 (LCN2)
@@ -13715,9 +13715,9 @@ The remaining tree summation is positive. If vertex prices have hit allowance γ
 exponent s + δ, δ > 0, the rooted forest estimate of the connected expansion gives for the terms
 with m nonroot vertices the bound
 eδ covB(Y )
-4 ballCost(B)γ
+(4 ballCost(B)γ
 δ
-m
+)m
 .
 (ASP3)
 This estimate is proved by summing the leaf label at its first overlap with its parent: a radius-B
@@ -13864,10 +13864,10 @@ its degree-n coefficient a symmetric multilinear map: the finite difference form
 Yang–Mills: source–readout reconstruction
 J. Rodgers
 multilinear coefficient is bounded by
-
+(
 2e
 (1/4)(q/4)
-n
+)n
 C,
 C = 2d or 2fi.
 (LCN5)
@@ -13960,10 +13960,10 @@ q ≥4, so the output differences are bounded by d|t| and fi|t| for every t ̸= 
 Then on the window Ω−1/32λ ∈[17/20, 23/20], ∥A∥P ≤1/8 the maps Φi (activity) and ∆i
 (scalar) are given near each centre by convergent series of symmetric multilinear maps with
 ∥degree-n coefficient∥≤
-
+(
 2e
 (1/4)(q/4)
-n
+)n
 C,
 C = 2d or 2fi,
 extend to the completion with the same norms, and satisfy
@@ -14198,11 +14198,11 @@ merely writing down the reference line bβm =  ̄β + sτm.
 Dividing by τm > 0, and then absorbing the fixed intercept  ̄β/τm, yields
 sup
 N≥m, p
-
+|
 βN,p,m
 τm
 −s
- −→0.
+| −→0.
 (RUN5)
 220
 
@@ -14379,10 +14379,10 @@ cX(w) dw. Thus both histories can be compared on the same physical w space after
 their own retained cX and inverse T −1
 X ; the section recovers each inverse formula and its factor g−D.
 The common scalar majorant in w is unchanged. For vector-valued integrands the inequality
-
+‖
 Z
 (Fn −F) dw
- ≤
+‖ ≤
 Z
 ∥Fn −F∥dw
 223
@@ -14822,9 +14822,9 @@ and kept tests are common. Linearity makes reference-loan differences loans at s
 The all-field shape bound tends to zero uniformly, including failed-health boundaries. A common
 majorant is
 el/ρ|m|
-
+(
 2t(Bα + B∆) + 1
-2B∆pairBill t2
+2B∆pairBill t2)
 .
 Positive residual width after spending el/ρ supplies uniform tails. Faults plus loans therefore com-
 pare attached logs; rebates plus freshness compare regular resets on the original canonical enumer-
@@ -14847,7 +14847,7 @@ Z 1
 eb+s(a−b) ds,
 |ea −eb| ≤eB|a −b|.
 This estimate is uniform in the evaluated configuration. For a fixed finite product, telescoping gives
-
+|
 n
 Y
 r=1
@@ -14856,7 +14856,7 @@ n
 Y
 r=1
 br
- ≤
+| ≤
 n
 X
 k=1
@@ -15098,9 +15098,9 @@ sequence convergence.
 In their weighted row and column norms the finite suppliers give, for
 i < N ≤M,
 ∥UN,i −UM,i∥row, ∥UN,i −UM,i∥col ≤B clockk(i + 1)r
- aN
+( aN
 ai+1
-c
+)c
 ,
 c > 0.
 (SH9)
@@ -15716,8 +15716,8 @@ and these Cauchy estimates, together with fixed-level payment and measurability 
 The recovered finite-level inverse argument can be written quantitatively. If |ym|coeff≤My and
 ∥Sn −Sm∥coeff≤εn,m, the actual adjacent identity gives
 |yn −ym|coeff≤b
- |xn −xm|coeff+ εn,mMy
-.
+(|xn −xm|coeff+ εn,mMy
+).
 Readout retains Sn and the coefficient norm, so the same inequality holds for the realized coefficient
 readers and is recovered by the section. Similarly the transported capture seminorm gives
 ∥gnxn −gmxm∥≤a|xn −xm|1 + ε′
@@ -15770,12 +15770,12 @@ Thus uniform Cauchy comparison, including every fixed mask, is exactly preserved
 forward recovers each coefficient integral and its uniform-difference bound. To state the quotient
 step quantitatively, let Nn be an integrated restored coefficient and Dn ≥d∗> 0 its unmarked
 denominator. If |Nn| ≤MN, then
-
+|
 Nn
 Dn
 −Nm
 Dm
- ≤|Nn −Nm|
+| ≤|Nn −Nm|
 d∗
 + MN|Dn −Dm|
 d2∗
@@ -15810,12 +15810,12 @@ flags in another ground cannot enter a component. Plant output flags into compon
 apply its own eligibility. Local data and selected regular keys agree on its ground with union data;
 locality and disjoint-ground independence, including boundary averages, therefore give
 receiptX
-
-[
+⎛
+⎝[
 p∈A
 p
-
-= 1{compatibility,exact flag coverage}
+⎞
+⎠= 1{compatibility,exact flag coverage}
 Y
 p∈A
 aX(p).
@@ -16195,15 +16195,15 @@ the real coordinates of Jj, regarded as complex numbers. Such evaluations separa
 reduce to the finitely many variables present, and successively use the fact that a nonzero one-
 variable polynomial cannot vanish at every real number.
 Give zj,a the bidegree (j + 2, 1). Thus the bidegree of a monomial zm is
-
-X
+⎛
+⎝X
 j,a
 (j + 2)mj,a,
 X
 j,a
 mj,a
-
-= (r, f).
+⎞
+⎠= (r, f).
 (PF2)
 251
 
@@ -16356,11 +16356,11 @@ panel is B(trunkd(hj+2Jj)). Equations (PF7)–(PF8), and the chain rule through 
 give
 dq
 dhq Pi(slots of U(J, h))
-
+|
 h=0
 = dq
 dhq bi((hj+2Jj)j)
-
+|
 h=0
 ,
 0 ≤q ≤d.
@@ -16402,12 +16402,12 @@ Let
 let Td,N,p be the terminal coefficient isomorphism of the selected history. Put
 Id,N,p(v; o, U) = a−d
 N Sd
- θ−fi
+((θ−fi
 N (T −1
 d,N,pv)i
-
+)
 i; o, U
-
+)
 .
 (PF12)
 Thus calibration is applied first, threshold scaling second, and engineering normalization last. The
@@ -16533,14 +16533,14 @@ variables, multiply each by the threshold factor, and embed them in the one comm
 M(v) denote the resulting polynomial. For its actual symmetric covariance Q, Gaussian contraction
 means the finite linear operator
 WQ = exp
-
-1
+⎛
+⎝1
 2
 X
 α,β
 Qαβ∂α∂β
-
-.
+⎞
+⎠.
 (PC5)
 The exponential terminates on each polynomial. Apply WQ, substitute the linearized slot expres-
 sions in the radial-jet variables, and retain monomials of engineering weight at most d. The resulting
@@ -17088,7 +17088,7 @@ the matrix group is connected. Differentiate its adjoint action along the actual
 This gives
 d
 dt Adexp(tx) y
-
+|
 0
 = [x, y].
 (FC1)
@@ -17809,13 +17809,13 @@ clearing at order zero gives this conclusion immediately.
 Here is the exact finite expansion needed; it includes terms more singular than the pole being
 extracted. For integers r, M, write
 tr
-
-F(tx) −
+⎛
+⎝F(tx) −
 X
 j<M
 Wj(tx)
-
-−→K(x)
+⎞
+⎠−→K(x)
 (x ̸= 0),
 (HC2)
 where each Wj is a cleared homogeneous term of degree j, and K is a harmonic pole of degree r. If
@@ -17986,12 +17986,12 @@ Detection is the statement that the free readout is faithful on the
 physical label space when the exterior probes are restricted to a fixed finite degree. The quantifier
 order is the content: one degree bound d serves all weights.
 Lemma 16.6 (Finite peeling). Suppose
-tr
+tr(
 F(tx) −
 X
 j<M
 Wj(tx)
-
+)
 −→K(x)
 (x ̸= 0),
 with Wj cleared homogeneous of degree j and K a harmonic pole of degree r ≥2. If F(tx) = 0 for
@@ -18650,19 +18650,19 @@ Pa
 X
 B⊊A
 FB⟨HA\B⟩,
-
+|
 * Y
 a∈A
 Pa
 +
 −FA
- ≤
-
-X
+| ≤
+⎛
+⎝X
 B⊊A
 |FB|
-
-gapk,
+⎞
+⎠gapk,
 with the source’s replicated-root control of each reader understood. The lifted integral is identical
 by normalized measure pushforward. In particular, coefficient recovery retains the pair cumulant
 at this placement.
@@ -18800,8 +18800,8 @@ The empty multiindex contributes |p0|2; mixed orders and degrees remain in this 
 Finally the detector reader is
 DZ
 x,y(ζ) =
- Bx,y(pEζ, bi)
-m
+(Bx,y(pEζ, bi)
+)m
 i=0,
 DZ
 x,yjE = Dx,y.
@@ -18933,10 +18933,10 @@ All rows use the same Lkn,N,p at these indices. Realization and normalized measu
 exactly the same trial matrix:
 MZ
 n,N,p = Mn,N,p,
-MZ
+|MZ
 n,N,p;rν −Mref
 n,N,p;rν
- ≤ε(kn).
+| ≤ε(kn).
 Here the reference entry and corrected comparison are those at the prescribed lattice marks; their
 physical configuration limit is retained. This equality preserves the source’s uniform volume bound
 while allowing the representations and readouts to depend on N, p.
@@ -19017,12 +19017,12 @@ n,A dν.
 Here π∗ν = μ is the fixed-level probability Haar prior, before multiplication by the restored density.
 The actual captured coefficients, forced flags and measurable masks are the same in both integrands.
 Thus |an,A −al,A| ≤∥Tn,A −Tl,A∥∞; no continuity of a mask is needed. If |al,A| ≤CA, then
-
+|
 an,A
 Zn
 −al,A
 Zl
- ≤δ−1|an,A −al,A| + CAδ−2|Zn −Zl|.
+| ≤δ−1|an,A −al,A| + CAδ−2|Zn −Zl|.
 Both terms tend to zero by the retained uniform coefficient construction. The cancelled vacuum
 scalar is identical in numerator and denominator at every finite cutoff, so this recovered quotient
 is the original common-normalization mode integral on this fixed level and period.
@@ -19190,11 +19190,11 @@ l and the same positioned lattice insertion IN, coefficientwise pullback therefo
 The normalized Wilson reader, including all retained corrections, gives the same correlation FN,l
 on the two carriers at every finite mesh. It consequently preserves both the uniform fixed-volume
 bounds and the physical lattice Taylor inequality
-FN,l(Y ) −FN,l(X) −
+|FN,l(Y ) −FN,l(X) −
 X
 a
 (Ya −Xa)FN,a::l(X)
- ≤B|Y −X|2.
+| ≤B|Y −X|2.
 Here X, Y are physical mesh positions in the retained compact thickening; B and the eventual mesh
 threshold may depend on that compact and word. For the long quotient QN(q) at the source’s
 addressed point, the same reader yields
@@ -20681,9 +20681,9 @@ X,u is therefore the same holomorphic
 scalar slice with the same radius r, independently of X. Its tested reader obeys
 ΨZ
 v (y; φ) = Ψv(y; φ),
-∂eafZ
+|∂eafZ
 v,u(X)φ(X)
- ≤(C/r)|φ(X)|.
+| ≤(C/r)|φ(X)|.
 This integrable majorant preserves differentiation under the integral. The whole-space integration-
 by-parts reader is explicitly
 d
@@ -20847,7 +20847,7 @@ at E = 0. Mixed readings are obtained by polarization and obey the weighted Cauc
 inequality
 |⟨B, f(P)A⟩| ≤1
 2
-
+(
 t
 Z
 X dνB
@@ -20855,7 +20855,7 @@ i + t−1
 Z
 Z dνA
 i
-
+)
 if |f|2 ≤XZ,
 t > 0.
 (RT2)
@@ -20867,10 +20867,10 @@ All transverse moments needed below are finite after positive time damping. To p
 take the characteristic function of the finite damped measure and apply k pairs of forward and
 backward differences in a transverse direction j. Its integral multiplier, up to the cancelling sign of
 the difference pair, is
-
+|
 eihpj −1
 h
-
+|
 2k
 .
 The fundamental theorem of calculus bounds the difference expression by the corresponding 2k-th
@@ -21526,7 +21526,7 @@ i
 maps under the linear part of Qw to w times its rotation field, including w = 0 without division.
 Chain rule, (BC1) and compact integration by parts give
 0 =
-Z 
+Z [
 Fv(ζ(iw, X), x)
 X
 i
@@ -21535,7 +21535,7 @@ i
 X
 i
 Fv[i←Kavi](ζ(iw, X), x)φ
-
+]
 dX.
 (BC2)
 Folded strict heights make the compactly supported product smooth; zero divergence makes its
@@ -21630,7 +21630,7 @@ Compact-set derivative continuity as A, b vary and higher weighted seminorm tail
 strong Schwartz continuity. Boost inverse placement differentiates pointwise as
 d
 ds(gs · φ)
-
+|
 s=0
 = −Ba,0φ.
 (BC5)
@@ -21882,8 +21882,8 @@ v (g) = c
 Wv(g). The damping margin and (TL2) therefore give in each Schwartz seminorm si,j
 the recovered second-order remainder
 si,j
- λZ+H −λZ −i⟨H, ·⟩λZ
- ≤Ci,j,Z∥H∥2
+(λZ+H −λZ −i⟨H, ·⟩λZ
+) ≤Ci,j,Z∥H∥2
 for sufficiently small H in the same open tube. This is a family of seminorm bounds, rather than
 one norm on the test space. Continuous distribution reading recovers the derivative
 dFZ
@@ -21994,11 +21994,11 @@ W = SeY.
 (LG1)
 Strict gaps remain strict in a neighborhood of b = 0. At the flat gap,
 sin b V + (cos b −1)W = sin b
-
+(
 V −
 sin b
 1 + cos bW
-
+)
 .
 The parenthesis remains strictly timelike near (0, Z0); for small b > 0 its addition to a closed-cone
 Y enters the open cone.
@@ -22324,10 +22324,10 @@ coordinate projections. Mutually spacelike supports of the selected factors ther
 condition. Permuting them exchanges precisely those factors. Inserting arbitrary spectator words
 on both sides gives
 W
- a (v, φi)(w, φj) b
- = W
- a (w, φj)(v, φi) b
-.
+(a (v, φi)(w, φj) b
+) = W
+(a (w, φj)(v, φi) b
+).
 (LC2)
 There is no restriction on spectator supports. The lifted source retains the full joint distribution
 and the path of both germs; readout first takes the specified partial boundary and then the zero-
@@ -22396,11 +22396,11 @@ Thus the Hermitian kernel K(b, c) = W(b∗c) is positive, since
 X
 α,β
 zαzβK(bα, bβ) =
-
+‖
 X
 α
 zαηbα
-
+‖
 2
 ≥0.
 The empty expectation is one. Take finite formal sums of smeared words, with this form linear in
@@ -22431,7 +22431,7 @@ uct tests in Schwartz topology. Finite sums of word vectors give the general ass
 boundedness is asserted.
 LC2 paired against all word probes gives
 [Φ(x, φ), Φ(y, ψ)]
-
+|
 D = 0
 for mutually spacelike test supports.
 If all Φ(x, φ) vanish on D, pair the zero insertion with
@@ -22455,12 +22455,12 @@ bounded section unitary:
 ηZ
 b = lim
 t↓0 VHηb(t) = VHηb,
-
+‖
 X
 b
 cbηZ
 b
-
+‖
 2
 = K
  X
@@ -22694,11 +22694,11 @@ R eitω(q)dμ(q) and |h(z)| ≤C. For real b and ε > 0, integrate h(z)e−ibz�
 rectangles between heights 0, s. The vertical sides vanish as their real coordinates tend to infinity,
 with Gaussian bound proportional to e−εT 2. The horizontal Gaussian majorants are integrable, and
 Cauchy’s theorem gives
-
+|
 Z
 R
 h(t)e−ibt−εt2dt
- ≤C
+| ≤C
 q
 π/ε ebs+εs2.
 (PA1)
@@ -23216,9 +23216,9 @@ i
 !2
 ,
 0 ≤(q + 1)
- R2
+(R2
 k + q(a + εk)
-.
+).
 (RS1)
 The second inequality follows after bounding diagonals and paired off-diagonals and taking limits
 in that order. At each q finitely many eventual pair tails can be intersected. If a + εk < 0, large q
@@ -23306,8 +23306,8 @@ and compose with compression.
 This yields a single bounded linear functional φ on chamber
 operators with
 S useAt T(X; v) = φ
- place(D, τsw(X; v))
-.
+(place(D, τsw(X; v))
+).
 (HW1)
 No positivity or multiplicativity is required of this extension outside A. One common s, D contains
 a finite configuration and any compact insertion set with strict time margins, persisting on a neigh-
@@ -23412,11 +23412,11 @@ the squared norm difference proves strong continuity of ζf; compact support giv
 integrability. Fubini gives
 ZZ
 Ksmear(f, g; X, Y ) dX dY =
-Z
+⟨Z
 ζf(X)dX,
 Z
 ζg(Y )dY
-
+⟩
 .
 Every finite smeared positivity sum is thus a squared norm. This constructs joint-test positivity
 directly from the point kernel, without assuming a full hierarchy in order to prove one of its clauses.
@@ -23467,14 +23467,14 @@ i,j
 cicj
 ZZ
 Ksmear(fi, fj; X, Y ) dX dY =
-
+‖
 X
 i
 ci
 Z
 ζZ
 fi(X) dX
-
+‖
 2
 ≥0.
 The signed coordinate permutation recovers this same construction at each axis, preserving both
@@ -23585,12 +23585,12 @@ A−1 =
 X
 n=0
 En,
-A−1 −
+‖A−1 −
 r
 X
 n=0
 En
-
+‖
 1→1
 ≤(1/4)r+1
 1 −1/4 .
@@ -23710,8 +23710,8 @@ K ≥1. For costs r, t ≥0,
 r ≤K| core y|1 + et.
 Consequently
 Y ≤K
- |u|1 + e(Y + t)
-,
+(|u|1 + e(Y + t)
+),
 r ≤KY + et.
 (AP7)
 For column allowance Ci ≥1 put ai = 32(1 + Ci)2. Room and bank choices imply
@@ -23741,8 +23741,8 @@ For costs ci and residual coefficients vi on [l, k], iterate AP9:
 ai|vi|1 ≤ci,
 gainChart(k, i)ci ≤ck,
 gainChart(k, i) = exp
-(scale(k) −scale(i))/8
-.
+[(scale(k) −scale(i))/8
+].
 (AP10)
 The recursion is gainChart(k, i) = gainChart(k, i + 1)L1/8
 i
@@ -23836,7 +23836,7 @@ M ≥0,
 Yang–Mills: source–readout reconstruction
 J. Rodgers
 For every fixed truncation D and slack ε > 0, the expansion has, for all sufficiently small r > 0,
-
+|
 Ss(a(x)b(y)) −
 D
 X
@@ -23844,7 +23844,7 @@ j=0
 X
 α∈Cj
 Cj,α(x, a; o)Ss(ej,α(o)b(y))
-
+|
 ≤rD+1−∆−ε.
 (OE1)
 The threshold is before every allowed x, o, y, s, where s is the unselected hierarchy or any character.
@@ -24040,8 +24040,8 @@ number of summands. Consequently the exact homogeneous map and finite remainder 
 For the correction at degree j ≤D, the explicit exponent comparison in the retained geometric
 regime is
 ξ −
- (|d| −D −1)a + jb + |e|c
- = (D + 1 −j)b ≥0,
+((|d| −D −1)a + jb + |e|c
+) = (D + 1 −j)b ≥0,
 ξ = |d|a −(D + 1)(a −b) + |e|c.
 The source algebra remainder is RZ
 D = α(RD), and thus
@@ -24217,10 +24217,10 @@ xT
 Columns, chart factors and copy controls have rate zero; adjacent m, m + 1 have the same mesh
 exponent. Thus the cost rate is τ −qa and output quota is 2eT . Choose
 zT = exp
-
+(
 [(q + 1
 16)(a −b) −τ]T
-
+)
 ,
 AT = 2 stakes /zT .
 The stock-opening level has exponent b and stakes have upper rate zero, giving the OE6 error rate.
@@ -24268,10 +24268,10 @@ are part of this same record on that filter; their recovery does not select a re
 choosing an exterior word.
 At each common finite lattice configuration, pullback preserves the exact register identity:
 L
- (registerx −O(Q, 0)) registery
- = L
- registerx⊔y −O(Q, 0) registery
-.
+((registerx −O(Q, 0)) registery
+) = L
+(registerx⊔y −O(Q, 0) registery
+).
 The normalized integral and paid insertion readers therefore recover the same correlated discrepancy.
 Passing along F and then through the fixed screened-position approximations preserves the chosen
 Q. The resulting algebra element is recovered isometrically by α, so taking all character readings
@@ -24438,11 +24438,11 @@ J. Rodgers
 The compensation inequality underlying the sweep can be written without any scale shorthand.
 For original arity H, remaining groups s, 0 < α ≤1 and w > 0, define the exact compensation
 K(i, j, s) =
-aj
+(aj
 ai
-4H α
+)4H (α
 8
-H(H−s)
+)H(H−s)
 w.
 (OE8)
 The invariant is K(i, j, s) ≤Qs
@@ -24637,19 +24637,19 @@ exceed their chamber scales.
 At the 2h occurrences use adjoints on alternating even positions
 and unchanged fields on odd positions. Adjoints preserve allowances. The mixed nested-chamber
 chessboard inequality bounds the integral by
-
-
+⎡
+⎣
  Y
 i∈I
 Bi
-! 
-Y
+! ⎛
+⎝Y
 j∈J
 Dj
-
-
-
-
+⎞
+⎠
+⎤
+⎦
 2h
 .
 378
@@ -24740,15 +24740,15 @@ Configuration pullback commutes with every finite product and conjugation, and n
 recovery gives
 ⟨L E2h(Z)⟩Z = ⟨E2h(Z)⟩,
 |⟨E2h(Z)⟩| ≤
-
-Y
+⎛
+⎝Y
 i∈I
 Bi
 Y
 j∈J
 Dj
-
-
+⎞
+⎠
 2h
 .
 The source root reader keeps the two chamber scales separately: first the finer copied-product
@@ -25151,13 +25151,13 @@ term by term under the same correlation reader. In particular a leaf retains its
 coefficient one, and a parent uses exactly the same intermediate channel indices. For a strict child
 exponent gap a −k > 0, one explicit allowed auxiliary choice is any integer
 H ≥max
-
+{
 Hprevious, 0,
-Ω+ Wb −ρ
+⌊Ω+ Wb −ρ
 a −k
-
+⌋
 + 1
-
+}
 .
 It recovers the required strict error rate and is chosen after the preceding finite alternatives and
 exterior costs. Equal-gap children keep their comparable families and require no such division.
@@ -25275,10 +25275,10 @@ R |u|dμ ≤B, take an almost everywhere
 measurable admissible plot map at one fixed radius array. Smooth coefficients on the common open
 domain, zero extended outside, are measurable. If |g| ≤C where u ̸= 0, then
 |ug| ≤C|u|,
-
+|
 Z
 ug dμ
- ≤BC.
+| ≤BC.
 (NE7)
 Apply to the direct coefficient and its direct-minus-iterated difference with NE2’s two bounds. Both
 are integrable, hence so is the iterated coefficient, and subtraction proves the weighted NE2. No
@@ -25347,13 +25347,13 @@ u(i)CZ(jz(i)) dμ(i) =
 Z
 K
 u(i)C(z(i)) dμ(i),
-
+|
 Z
 K
 u(Cdir
 m −Cit
 m) dμ
- ≤BTm,ε
+| ≤BTm,ε
 X
 v̸=root
 qDv+1
@@ -25371,8 +25371,8 @@ Dv
 X
 j=0
 ιj hj
- (xw)w child of v; (ιwew)w child of v
-,
+((xw)w child of v; (ιwew)w child of v
+),
 el= the actual leaf label.
 The lifted recursion uses hZ
 j = jjhj(p ·) and the same inclusions, so induction gives peZ
@@ -25872,14 +25872,14 @@ j̸=i
 2−njγ,
 r = 2−γ ∈(0, 1).
 CE11 and the isometry give the quantitative common tail estimate
-F Z
+‖F Z
 v −
 N−1
 X
 n=0
 F Z
 v,n
-
+‖
 L1
 ≤Kv
 rN
@@ -26040,26 +26040,26 @@ Taylor instruction. This proves the inductive step, including the empty correcti
 also recovers the minus sign and normal jet order Lg −1 −h separately for every component.
 For separated partitions Q, R, let T ⪯Q mean that T refines Q. On their common test support
 the exact masked-score identity is
-
-Y
+⎛
+⎝Y
 i∈Q
 Si
-
-[f] =
-
-
-
-
+⎞
+⎠[f] =
+⎛
+⎜
+⎜
+⎝
 X
 T⪯Q
 T⪯R
 Y
 j∈T
 Cj
-
-
-
-[f] =
+⎞
+⎟
+⎟
+⎠[f] =
  Y
 i∈R
 Si
@@ -26078,12 +26078,12 @@ i di)|g| gives explicitly
 X
 j
 Aj∥θjf∥CN ≤
-
-X
+⎛
+⎝X
 j
 AjCK,j
-
-∥f∥CN .
+⎞
+⎠∥f∥CN .
 The first inequality uses linearity of the single root prescription; the overlap identity identifies each
 chart computation with it. Consequently, defining the horizontal root integrand by the lifted score,
 397
@@ -26225,10 +26225,10 @@ Multilinearity extends the score from these basis inputs, retaining each actual 
 in CE16. Higher ambient horizons change none of these parts, so this linear extension is well defined.
 For positive requested bounds fn choose
 gn = min
-
+(
 fn, 2−n, clearance(n)
 2(n + 1)
-
+)
 ,
 t0 = g0,
 tn+1 = min(tn/8, gn+1).
@@ -26435,15 +26435,15 @@ On distinct configurations the recovered field expression is
 k
 Y
 i=1
-
-
+⎛
+⎝
 di
 X
 ai=0
 insertai(M(di)
 ai fi)
-
-=
+⎞
+⎠=
 k
 Y
 i=1
@@ -26481,8 +26481,8 @@ the same rate without interchanging nonuniform limits; this proves the detector-
 projection gain underlying (UC1) can now be made precise.
 For the prescribed finite projection the exact gain rule is
 Funds(s, c; e) =⇒Funds
- u, c −(w + 1)(s −u); e −Π≤we
-,
+(u, c −(w + 1)(s −u); e −Π≤we
+),
 u ≤s.
 (UC3)
 For centered sums all weights through w cancel and every remaining d ≥w + 1 obeys c −ds ≤
@@ -26686,10 +26686,10 @@ For completeness expand the finitely many pulled-back labels in fixed free bases
 the finite product of their coordinates and Wk,A for the corresponding mean basis moment at scaled
 positions; let c0,A, W0,A denote their limits. For every fixed position multi-index α and compact
 distinct set K, the exact finite expansion gives
-∂α X
+‖∂α X
 A
 (ck,AWk,A −c0,AW0,A)
-
+‖
 K
 ≤
 X
@@ -26726,8 +26726,8 @@ j
 (vj)ajwi,a1,...,ani,
 and the finite real polynomial map is
 CQ(w, b) = Λ
- Re Di(w; Mbvi1, . . . , Mbvini)
-
+(Re Di(w; Mbvi1, . . . , Mbvini)
+)
 i.
 (PT3)
 For the free integrated array w0
@@ -26801,14 +26801,14 @@ Q, 0).
 Here the free calibration coordinates b ∈Bd are kept unchanged; the interacting frame carries the
 horizontal lift. The real derivative in a direction  ̇b is explicitly
 ∂bCQ(w, 0)[ ̇b] = Λ
-
-Re
+⎛
+⎝Re
 ni
 X
 j=1
 Di(w; vi1, . . . ,  ̇bvij, . . . , vini)
-
-
+⎞
+⎠
 i
 .
 Thus PT5 is recovered by the same finite multilinear expansion and profile integral. Replacing a
@@ -26841,12 +26841,12 @@ k,dQd, with
 X
 l=0
 (−bk)l,
-(I + bk)−1 −
+‖(I + bk)−1 −
 m
 X
 l=0
 (−bk)l
- ≤∥bk∥m+1
+‖ ≤∥bk∥m+1
 1 −∥bk∥.
 The finite filtration, unit, conjugation and signed symmetry laws are retained by this inverse and
 the correction. At horizon four all included degree-zero through degree-three fields are fixed exactly,
@@ -26892,7 +26892,7 @@ CQ(w0
 Q, 0), whence
 dj
 dtj HQ(cQ,p,m(t))
-
+|
 t=0 =
 (
 CQ(w0
@@ -27008,10 +27008,10 @@ unit and tends to zero, with eventual exact unit identifications. Ward normaliza
 κ0 = −1. The same factor (c/ξk)−1 normalizes the preliminary angular-generator limit, giving
 the final rotation limit. For compact separated profiles no contact extension is used: if fk →f0
 uniformly on support and δ = ε/(1 + ∥ψ∥1), eventually
-
+|
 Z
 ψ(fk −f0)
- ≤∥ψ∥1 sup
+| ≤∥ψ∥1 sup
 supp ψ
 |fk −f0| ≤∥ψ∥1δ < ε.
 The lifted calibration source retains finite formal curves separately from actual hierarchy arrays.
@@ -27047,9 +27047,9 @@ k,4Q4 makes this identical for lifted tensors. Since c/ξk →κ0 ̸= 0, it reco
 PT13 and the same normalization of the angular generator. Write T −center(T) = λ1 componen-
 twise, with fixed λ. Exact unit identification gives
 (UZ
-k,4)−1 r4
+k,4)−1(r4
 kJ4(T −center(T))
- = r4
+) = r4
 kλ10 −→0.
 Thus horizontal recovery retains the Ward-normalized sign κ0 = −1 and the full physical tensor,
 including the vanishing center correction. For each separated compact profile the finite moment
@@ -27239,18 +27239,18 @@ For an insertion polynomial Qi and a fixed physical coordinate vector zi = (kT
 h,xi,aZ)a, the
 private integral has the exact finite polynomial form
 EYiQi(zi + iYi) =
-
-exp
-
-−1
+⎡
+⎣exp
+⎛
+⎝−1
 2
 X
 a,b
 Sh(a, b)∂a∂b
-
-Qi
-
-(zi).
+⎞
+⎠Qi
+⎤
+⎦(zi).
 The exponential terminates on each polynomial. This follows by finite Taylor expansion and Gaus-
 sian moments, or by comparing polynomial coefficients of the Gaussian generating function. Inde-
 pendence of the marks gives, conditional on the same physical Z,
@@ -27277,14 +27277,14 @@ For occurrence indices α ∈A, set G(t) = E exp(P
 α∈A tαXα). Its Gaussian coefficient identity
 is
 G(t) = exp
-
-1
+⎛
+⎝1
 2
 X
 α,β∈A
 tαCh(α, β)tβ
-
-.
+⎞
+⎠.
 Only its finite derivatives at zero are used.
 The identity ∂tαG = P
 β Ch(α, β)tβG, followed by
@@ -27394,11 +27394,11 @@ the same output for each signed record. In particular
 s,t |Oh;s,t −Hh;s,t| −→0.
 The subtraction is inside each summand before this limit. For separated slots no private subtraction
 occurs; if K is their common free pairing, the corresponding estimate is
-
+|
 |S|−2 X
 s,t
 Oh;s,t −K
-
+|
 ≤max
 s,t |Oh;s,t −K| −→0.
 416
@@ -27555,10 +27555,10 @@ j C/(2js) ≤2C/s, supplying the continuum
 estimates in PT27. For diverging physical separation take F = A = 0. Summation by parts gives
 | annulush,s,D(x)| ≤CD
 s
-
+(
 2π
 ∥h lift(x)∥
-|D|+3
+)|D|+3
 ,
 which vanishes for fixed s. Low-frequency and tail bounds remain valid once distance is at least
 one. PT27 proves the far-image limit.
@@ -27570,8 +27570,8 @@ Em;s,q =
 q−1
 X
 j=0
-Am(2j+1s) −Am(2js) −A(2j+1s) + A(2js)
- −→0.
+[Am(2j+1s) −Am(2js) −A(2j+1s) + A(2js)
+] −→0.
 An empty sum at q = 0 is zero. The full recovered difference satisfies
 Fm −F = [Fm −Am(S)] + Em;s,q + [Am(s) −A(s)] + [A(S) −F],
 and therefore, eventually for the fixed cutoffs,
@@ -27593,7 +27593,7 @@ continuum witness is introduced. The limiting inverse transform uses the stated 
 tion and the actual function G(z) = (4π2∥z∥2)−1. For z ̸= 0, the heat correction retains the exact
 scaling
 ∂D
- G(z)e−π2v2∥z∥2 = v|D|+2[∂D(Ge−π2∥·∥2)](vz).
+(G(z)e−π2v2∥z∥2) = v|D|+2[∂D(Ge−π2∥·∥2)](vz).
 419
 
 
@@ -27653,19 +27653,19 @@ agrees on both lifts and the annular cutoffvanishes on both if ηv ≤1/2. For t
 complement at t ≥1/2 use uniform derivatives on the rescaled Fourier box; all N4 representatives
 contribute but N ≤4π/T, giving the same CT v−4 bound. Thus
 |χeν(x) −1|v
-
+|
 X
 p
 χp(x)f(p)
- ≤CD,vT v−4.
+| ≤CD,vT v−4.
 Choose a coordinate at least half the physical norm; the centered-lift circle chord inequality gives
 |χeν(x) −1| ≥∥h lift(x)∥/(Nh). With v = |D| + 3, physical normalization and Ts = 2π/(Nh) give
 | annulush,s,D(x)| ≤CD,v
 (2π)4s
-
+(
 2π
 ∥h lift(x)∥
-v
+)v
 .
 (PT30)
 420
@@ -27699,8 +27699,8 @@ as
 Z
 [0,1]v ∂v
 νF
- q −T(t1 + · · · + tv)eν
- dt1 · · · dtv.
+(q −T(t1 + · · · + tv)eν
+) dt1 · · · dtv.
 The prescribed support and derivative bounds thus give CT v per representative, and counting the
 enlarged support gives CT v−4. The recorded boundary and high-frequency alternatives supply the
 same bound for the periodic symbol when a representative changes.
@@ -27719,9 +27719,9 @@ normalization yield
 = (2π)v−4s|D|+2−vρ−v =
 1
 (2π)4s
-2π
+(2π
 ρ
-v
+)v
 ,
 v = |D| + 3.
 This recovers PT30 including its powers and physical normalization. The final complement retains
@@ -27761,10 +27761,10 @@ heat factor are ai/2 times Gaussian derivatives. For ∥y∥≤1, √a ≤2 give
 a coordinate of x at least half its norm and integrate by parts j times; compact support removes
 boundary terms, and the derivative L1 bound gives
 ∥x∥j
-
+|
 Z
 e2πik·xHD,a(k)dk
- ≤CD,j
+| ≤CD,j
 (a ≥0).
 Rescaling k = (s/(2π))q contributes s|D|+2; choosing j = |D| + 3 leaves s−1. The rescaled heat
 parameter is nonnegative, so this proves the annular estimate uniformly during heat removal and its
@@ -28308,9 +28308,9 @@ products. The at most N + 1 choices at each step and the bound B fit the display
 Combining this bound with (IG9), and then comparing the free-key polynomials under the two
 Gaussian data, gives total error at most
 CB,N
-nξ(B0 + ξ)n + Bn
+[nξ(B0 + ξ)n + Bn
 0 E
-.
+].
 (IG10)
 The common covariance estimates and small-mean estimates in the Gaussian comparison chapter
 give precisely these bounds on the pulled-back data, uniformly over the allowed small middle-stop
@@ -29189,12 +29189,12 @@ a two-point expectation. The paid product construction and weighted mesh interpo
 each finite family of exterior tests annihilating every D-field,
 sup
 y∈{rm/4<|y|<2rm}
-
+|
 X
 ν
 cνrh
 m⟨Jab(y)B(0) Oν⟩
- −→0.
+| −→0.
 (SC8)
 The schedule uses rm > 0 tending to zero and a finer mesh level j(m) with sj(m)/sm →t > 1. The
 product price chooses t = 1 + 1/[64(d + 12)], so (d + 12)(1 −t) = −1/64 > −1/32; its exponential
@@ -29226,9 +29226,9 @@ The d and 4 are the field weights, the h is the shell rescaling, and the additio
 of four-dimensional placement bounds. The adjacent insertion remainder starting at level k obeys
 the explicit induction bound
 mk,i ≤b
- ai
+( ai
 ak
-D+1 fi
+)D+1 fi
 fk
 ,
 (SC8b)
@@ -29398,9 +29398,9 @@ Euclidean trace T = P3
 μ=0 Tμμ. Put Θ = T −⟨T⟩1. On the common field domain,
 ⟨Ω, Θ(f)Ω⟩= 0,
 Θ(f) = T(f) −⟨T⟩
-Z
+(Z
 f
-
+)
 I.
 (TR1)
 446
@@ -29465,14 +29465,14 @@ scalar vacuum readings give
 Unit removal through the same strict-time continuation, smearing and tempered boundary gives,
 on this actual domain,
 1Z(f)V ψ =
-Z
+(Z
 f
-
+)
 V ψ,
 ΘZ(f) = T Z(f) −⟨T⟩
-Z
+(Z
 f
-
+)
 IZ.
 Here T Z(f) denotes the reconstructed field of the lifted label. These identities recover TR1, its
 zero vacuum expectation, Hermiticity and scalar covariance. They assert operator equality on the
@@ -29704,13 +29704,13 @@ i,j
 i
 R2
 ai
-! 
-X
+! ⎛
+⎝X
 j
 R2
 bj
-
-−2
+⎞
+⎠−2
  X
 i
 RaiRbi
@@ -29804,10 +29804,10 @@ Thus the damping reader and all selected scaling parameters recover exactly. For
 sufficiently large ρ,
 Z(ρ)
 Z(ρ/s) = s−8
-
+(
 log ρ
 log ρ −log s
-2
+)2
 −→s−8.
 Combining with TR2 gives TR6 with no change of positive-distance quantifiers.
 The Lorentz
@@ -29822,11 +29822,11 @@ Z 1
 0
 (u2 −2u4 + u6) du = 4πp7
 0
-1
+(1
 3 −2
 5 + 1
 7
-
+)
 = 32π
 105 p7
 0.
@@ -29836,10 +29836,10 @@ tification retains the positive Laplace continuity theorem proved next.
 For the uniform TR8 bound, the exact scale inequality is
 Z(ρ)
 R8Z(ρR) =
-
+(
 log ρ
 log ρ + log R
-2
+)2
 ≤1
 (R ≥1, ρ > 1).
 Consequently the same large-ρ threshold from TR2 controls all R ≥1. To make the Schwartz tail
@@ -29934,18 +29934,18 @@ compactification. Their total masses are eventually bounded by some M, and the l
 bounded by M as well, increasing M if necessary. The functions sv and constants retain their exact
 multiplication and separating properties after readout. If h is continuous there and a finite linear
 combination a of this algebra satisfies ∥h −a∥∞≤δ, then
-
+|
 Z
 h dλi −
 Z
 h dλ
- ≤2Mδ +
-
+| ≤2Mδ +
+|
 Z
 a dλi −
 Z
 a dλ
- .
+| .
 The last term tends to zero by the finite collection of Laplace readings at u and u+v. First choosing
 a and then the measure index proves convergence for h. For a compact continuous ambient test
 take h = eu·pf|C, extended by zero at infinity; its damped readout is exactly the original f integral.
@@ -29956,20 +29956,20 @@ Finally set q = 2k+1A. Outside radius R ≥1 the Schwartz bound gives
 |f −χRf| ≤B
 R(1 + ∥p∥)−k−1,
 so TR11 supplies each tail bound Bq/R. In particular
-
+|
 Z
 f dμi −
 Z
 f dν
- ≤2Bq
+| ≤2Bq
 R
 +
-
+|
 Z
 χRf dμi −
 Z
 χRf dν
- .
+| .
 Choose R before the index. All weights, cutoffs and constants are unchanged scalar readouts, so this
 also recovers the lifted Schwartz limit TR9. The argument retains positive measures, the common
 polynomial budget and the full future damping family throughout.
@@ -30026,9 +30026,9 @@ R3 aα(p)e−sωmα(p)dp.
 Polar coordinates give each factor as
 1
 2
-Z
+(Z
 S2 P(θ)dθ
- Z ∞
+) Z ∞
 0
 rj+2(m2 + r2)(k−1)/2e−s
 √
@@ -30582,9 +30582,9 @@ i
 |q|2 Y
 i
 (1 + |ki|)−2ddλn
-!1/2 Z
+!1/2 (Z
 (1 + |k|)−4dλ(k)
-n/2
+)n/2
 < ∞.
 This same majorant controls the test products after the prescribed finite Schwartz seminorms are
 taken. The normalized shrinking trace bump and its Fourier transform are retained exactly, with
@@ -30663,8 +30663,8 @@ For the real polynomial PK(z) =
 QK−1
 a=0 (z −2a−1), iteration gives
 Tb[PK(Di)q](f) = Tb[q]
- PK(2−3−bC2)f
-.
+(PK(2−3−bC2)f
+).
 The scalar jet eigenvalue on order j is 2j−b. For b = 0 its root index is j + 1, and for b = 1 it
 is j. With K = L0 + L1 + 2 all required indices lie in 0, . . . , K −1. Thus the finite jet reader
 vanishes for both data of r = PK(Di)q. The horizontal copy retains these exact finite polynomials
@@ -30797,12 +30797,12 @@ n!B(g1, . . . , gn) =
 X
 S⊂{1,...,n}
 (−1)n−|S|b
-
-X
+⎛
+⎝X
 j∈S
 gj
-
-.
+⎞
+⎠.
 Each real sum has the same remote support condition; the empty sum is zero for n > 0. Hence the
 diagonal equality recovers every mixed real list. Real/imaginary decomposition then transports the
 complex identity with conjugated tests on its conjugate side, as specified in the source.
@@ -30912,14 +30912,14 @@ i eb(yi)⟩χZ = ⟨Uiea(xi)Uieb(yi)⟩χ = Fi,ab.
 All rounding addresses, magnifications and the continuous profile norm are retained. Their com-
 parison error therefore still tends to zero on the separated moving plots. For vi →v and wi →w
 in this finite space, the recovered moment error has the explicit bound
-
+|
 X
 a,b
 (vi)a(wi)bFi,ab −
 X
 a,b
 vawbF0,ab
-
+|
 ≤
 X
 a,b
@@ -30954,9 +30954,9 @@ J. Rodgers
 The exact unit identification and unchanged zero Ward charge therefore recover the selected-vacuum
 trace from the convenient centered tensor. No extra unit term survives the scaling readout.
 Finally, bilinearity gives the exact normalization cancellation
- li
+( li
 Bi
-2
+)2
 ⟨(Bir4
 i Θ)(rix)(Bir4
 i Θ)(riy)⟩= l2
@@ -31394,8 +31394,8 @@ Its norm is at most
 ∥Qi∥≤∥A∥∥V −1
 i
 ∥
- ∥Lui∥∥eisiwi∥+ |eiL(wi)|
- −→0.
+(∥Lui∥∥eisiwi∥+ |eiL(wi)|
+) −→0.
 Thus both weighted near-kernel payments in TR50 are retained. Transported norms and maps
 give the same estimate, so li = Lui recovers TR47 without assuming prior uniform convergence on
 the near-kernel direction. In this application its exact right inverse uses the same retained scale
@@ -31497,10 +31497,10 @@ bound is
 X
 i∈I
 es0 cover(Qi)
-
+|
 teasi
 h
- gi ≤σx.
+| gi ≤σx.
 (LCE3)
 Here s0 is the fixed support weight of the local budget, distinct from the chart radius s. Multiplying
 each summand by its projection price at most r+v and using the triangle inequality gives coefficient
@@ -31733,8 +31733,8 @@ J. Rodgers
 ρ with the degree-five isomorphism gives L, including the correction-column readings zero and −4.
 For real regular local vector V , its degree-five card reader obeys
 M
- θ−2(altoD Va)a
- = 1
+(θ−2(altoD Va)a
+) = 1
 12 Re Holt(V ).
 (TR53)
 The actual positive threshold cancels through altoD V = θ2 DCard V exactly. The card contraction
@@ -31746,9 +31746,9 @@ The regular split y + D = K and additivity of cards prove exactness. The central
 contraction by local cancellation. The B contraction differs from midPay /12 by at most calorie /12.
 The four other terms W, altoD D, E, F, after θ−2, each have coefficient norm at most Wave(−1).
 Thus
-M(θ−2V ) −midPay
+|M(θ−2V ) −midPay
 12
- ≤4∥M∥Wave(−1) + calorie
+| ≤4∥M∥Wave(−1) + calorie
 12
 .
 (TR55)
@@ -31838,14 +31838,14 @@ local second-derivative correction vanish: choose small fixed μ first for its C
 volume for the comparison error. Uniform analytic jets identify the local difference quotient with
 the second derivative. Therefore
 midPayi = Re
-
-cresti −1
+⎛
+⎝cresti −1
 2
 X
 d,a
 floftd,a,i
-
-−→−12g.
+⎞
+⎠−→−12g.
 (TR59)
 The crest has the Xi limit and every correction vanishes.
 For a finite gauge-invariant loop roster its periodization is
@@ -32098,8 +32098,8 @@ its gauge comparison contraction. Both have the preceding bounds; their matrix t
 the actual finite matrices with the Fourier inverse matrices. Linearity and the triangle inequality
 therefore prove, with constants fixed before the positive lower mass cutoffis requested,
 ∃Cd,a,b ≥0 ∀δ > 0 ∀(μn)n,
-δ ≤μn ≤1 ∀n
- =⇒|Kd,a,b,n(μn)| ≤Cd,a,bμ−1
+[δ ≤μn ≤1 ∀n
+] =⇒|Kd,a,b,n(μn)| ≤Cd,a,bμ−1
 n
 eventually. (LR3)
 The eventual threshold may depend on δ and the moving mass family. Once δ is fixed, h ≤δ ≤μn
@@ -32148,11 +32148,11 @@ coefficient and definition’s factor two give precisely TR64. Uniform symbol es
 (TR65)
 with common A, D ≥0 for 0 < μ ≤1 and
 PG(k) = 4Cadj
-
+(
 k2
 1/r6 −4k2
 1k2
-0/r8 −r−4
+0/r8 −r−4)
 .
 (TR66)
 The distinct axes are the external direction and polarization.
@@ -32238,17 +32238,17 @@ linear readouts of the angular integral. Consequently the pole factor is exactly
 24 −1 = −11
 12,
 c4 4Cadj
-
+(
 −11
 12
-
+)
 2π2 = −11Cadj
 24π2
 = −g.
 This recovers TR68 with its original logarithm, sign and color normalization.
 More explicitly, define the remainder reader by the same three measurable regions:
 α(μ) + g log(1/μ) = c4 Re
- Z
+[ Z
 r≤μ
 Fμ +
 Z
@@ -32258,7 +32258,7 @@ Aμ
 Z
 B∩{r>1}
 Fμ
-
+]
 .
 Boundary choices have zero Lebesgue measure. The first integral is bounded by Aπ2/2 and the last
 by A vol(B). The middle absolute integral is bounded exactly by 2Dπ2(1−μ)+Dπ2(1−μ2) ≤3Dπ2.
@@ -32633,7 +32633,7 @@ flux are zero before limits. Hence both conservation and Ward identities recover
 use of contact values at coincident positions. The free derivative is
 d
 dt(cGt−8)
-
+|
 t=1 = −8cG = B0 ̸= 0.
 The same compact separated jet convergence gives TR78. In particular Rs is eventually nonzero
 and the exact Ward identity yields
@@ -33073,13 +33073,13 @@ marker plus centered normalization. Surgery error divided by its small normaliza
 e−prism. Outside, use the sum of uniform film bounds with the same fourth-power allowance. No
 continuity of the hard healthy indicator is asserted. For each fixed degree-four free spectator, the
 coefficient-limit bound is
-S
-
+|S
+(
 xi; a5
 i project(Xki −βkiZki), U(4)
 i
 w
- ≤Tau(ji, −100).
+)| ≤Tau(ji, −100).
 (TS5)
 The lifted sensor source retains the two actual films, their common chart/coupling, exact equation
 difference and paid local/global errors. TS2 is its coordinate reader and TS3–TS4 preserve both
@@ -33149,9 +33149,9 @@ recovers the original bound for every fixed degree-four spectator. The first ins
 recovery is exactly
 U(5)
 i
-  bβp
+( bβp
 kisi(vki)
- = bβp
+) = bβp
 kib5
 i a5
 i project(Xki −βkiZki),
@@ -33486,10 +33486,10 @@ The normalization and support costs in the rooted estimate can be read directly 
 X
 e,c,i
 |wi|/h ≤cardB(x)
-X
+(X
 i<m
 |wi|
-
+)
 /h ≤x2
 eventually at each fixed m. The active-link count and fixed node sum have rate zero, while h−1
 has rate 1/2 + 1/24, strictly below two. Each lens is supported in the window of radius 2{(l +
@@ -33605,20 +33605,20 @@ CZ
 N,L for its lift. At each finite mesh and suitable period they have the same readout. The retained
 fixed-period Cauchy bounds and smearing maps give
 R
-
+(
 lim
 N→∞CZ
 N,L
-
+)
 = lim
 N→∞CN,L,
 R
-
+(
 lim
 j→∞lim
 N→∞CZ
 N,Lj
-
+)
 = lim
 j→∞lim
 N→∞CN,Lj.
@@ -35461,10 +35461,10 @@ Ug
 ,
 S
 m+
-T
+(T
 g −H
 U
-
+)
 = S(TU −Hg)
 m+Ug
 = m−S(FT −aH)
@@ -35656,3 +35656,989 @@ Mechanics. Lecture Notes in Physics 159, Springer, 1982.
 Millennium Prize Problems, Clay Mathematics Institute and American Mathematical Society, 2006,
 129–152. https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf.
 527
+
+## Mathematical transcriptions by source page
+
+The original linear extraction above records PDF reading order. The following passages restore two-dimensional notation in TeX. A formula can span several source images.
+
+### Page 7
+
+denote the target operation, with its actual domain understood. A realized operation $D_j^{\mathcal Z}$ recovers it when $$\pi_{\mathrm{out}}(D_j^{\mathcal Z}(z,u))=D_j(\pi_{\mathrm{in}}(z),u).\tag{RF7}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p007-000028.svg)
+
+### Page 11
+
+$$S(U)=\sum_{x,i<j}\left[1-\frac1m\operatorname{Re}\operatorname{tr}(U_{x,i}U_{x+e_i,j}U^{-1}_{x+e_j,i}U^{-1}_{x,j})\right].$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p011-000072.svg)
+
+when $|x_i-o|\le Mr$ and $|x_i-x_{i'}|\ge\eta r$. For a fixed spectator word $b$, $c>0$ and $D\ge0$, the same cluster domain and spectator separations $|o-y_l|\ge c$, $|y_l-y_{l'}|\ge c$ give $$\left|S^\chi(a(x),b(y))-\sum_{j=0}^D\sum_\lambda C_{a,j,\lambda}(x;o)S^\chi(O_{j,\lambda}(o),b(y))\right|\le r^{D+1-|a|-\varepsilon}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p011-000077.svg)
+
+### Page 19
+
+Corollary 8.4 (The fibre law). Under the law $\widetilde\mu$ of Theorem 7.2 the frame $r$ and the readout $\pi(r,A)$ are independent, $r$ has law $\nu^{\otimes V}$ and $\pi(r,A)$ has law $\mu_W$. For bounded measurable $\Phi$ on $\mathcal Z$, $$\int\Phi\,d\widetilde\mu=\int_{\mathcal U}\left[\int_{G^V}\Phi(r,(r_x U_e r_y^{-1})_e)\,d\nu^{\otimes V}(r)\right]d\mu_W(U).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p019-000228.svg)
+
+### Page 23
+
+$$(\operatorname{inc}(U,tA))_e=\exp(tA_e)U_e,\qquad \nabla_A F(U)=\left.\frac{d}{dt} F(\operatorname{inc}(U,tA))\right|_{t=0}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p023-000296.svg)
+
+$$\nabla_\varnothing F=F,\qquad \nabla_{A::\ell}F(U)=\left.\frac{d}{dt}(\nabla_\ell F)(\operatorname{inc}(U,tA))\right|_{t=0}.\tag{AB3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p023-000298.svg)
+
+### Page 24
+
+The representation used after the kinetic reset additionally has $E_i(1)=0$. On a nonwrapping support its identity Hessian $$D^2[v\mapsto E_i(\operatorname{inc}(1,v))]_0[A,C]$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p024-000325.svg)
+
+### Page 26
+
+$$\operatorname{inc}_Z(z,tB)=(r,\ (\exp(t\,r_x B_e r_x^{-1})A_e)_{e:x\to y}),\qquad\nabla^Z_{B::\ell}\Phi(z)=\left.\frac d{dt}(\nabla_\ell^Z\Phi)(\operatorname{inc}_Z(z,tB))\right|_{t=0},$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p026-000368.svg)
+
+$$\nabla^Z_{B::\ell}(F\circ\pi)(z)=\left.\frac d{dt}(\nabla_\ell F)(\pi(\operatorname{inc}_Z(z,tB)))\right|_0=\left.\frac d{dt}(\nabla_\ell F)(\operatorname{inc}(\pi z,tB))\right|_0=\nabla_{B::\ell}F(\pi z).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p026-000374.svg)
+
+### Page 29
+
+$$\mathcal{R}(F)=\left|\left\langle\prod_c F^{(c)}\right\rangle_\beta\right|^{1/v}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p029-000430.svg)
+
+where each assignment folds the corresponding half into the other. In a finite alphabet the maximum exists. Both folded values are at most that maximum; if it is positive the inequality forces both to equal it, and if zero equality is immediate. Thus maximizing assignments remain maximizing under both folds. Starting with a one-cell-wide identical strip, successive boundary folds extend it to a half-period and then the full coordinate. A fold in another coordinate preserves equality along the coordinates already filled, so repeating in each coordinate yields a constant maximizing assignment, without a power-of-two hypothesis. Normalize each chamber function by $\mathcal R(F_c)+\epsilon$. Every constant assignment has value at most one, hence the mixed maximum does too. Rescaling and $\epsilon\downarrow0$ prove $$\left|\left\langle\prod_c F_c^{(c)}\right\rangle_\beta\right|\le\prod_c\mathcal R(F_c).\tag{RP5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p029-017212.svg)
+
+### Page 39
+
+Furthermore, $$\sum_{l\bmod L}\operatorname{decay}_2(l)\le\left[\sum_{n\in\mathbb Z}(1+|n|)^{-2}\right]^4<\infty.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p039-000737.svg)
+
+### Page 48
+
+$$\sum_a\widetilde U_a^\dagger\widetilde U_a=j\left(\sum_a U_a^*U_a\right)p=jp,\qquad p\left(\sum_a\widetilde U_a^\dagger\widetilde U_a\right)j=I_H.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p048-000965.svg)
+
+### Page 66
+
+$$\sum_p\operatorname{chord}(c^{-1}\mathrm{frame}_p\,H_p^{-1})\le4(2r+1)[\operatorname{edgeSum}(H\cdot U)+\operatorname{axialFactor}(2r+1)\operatorname{faceSum}(U)].$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p066-001493.svg)
+
+### Page 75
+
+The guide cross term and square complete both bill squares, bill being entry minus guide. Thus workF is direct times flaw plus those two half-squares. Without a retention premise, workI is penalty times $\operatorname{flaw}(VQ^{-1})$ plus its single bill half-square, with actual $Q=\operatorname{prediction}(U,k)$ and the same guide. Affine accuracy bounds entry by $M$ of rate $-1/2$ and bill-minus-reply by $E$ of rate $-1$; subtracting the same guide leaves that affine error unchanged. The coarse maximum bounds guide by $A\,\mathrm{fiery}$, so bill has size $m=M+A\,\mathrm{fiery}$. Factoring squared norms gives $$\left|\tfrac12\|v\|^2-\tfrac12\|w\|^2\right|\le E(2m+E)/2=:Z$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p075-001867.svg)
+
+### Page 88
+
+$$\sum_{k\text{-hop itineraries}}\mathrm{stamp}=\int_0^1\operatorname{Tr}(P_s(0)\cdots P_s(k-1))\,ds.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p088-002405.svg)
+
+### Page 101
+
+$$\tfrac12(\operatorname{joint}(\mathrm{plate}_{\mathrm{blank}})-\operatorname{joint}(\mathrm{plate}))_e.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p101-002875.svg)
+
+### Page 109
+
+$$\mathscr L(\operatorname{Field}(\operatorname{Closure}(K,\psi)))=\mathscr L(\operatorname{Field}(K))\ \operatorname{Exp}(\mathscr L J).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p109-003114.svg)
+
+$$F_D(Y)\le\prod_{i\in D:X_i\cap Y\ne\varnothing}\left(1+p_i F_{D\setminus\{i\}}(X_i)\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p109-003123.svg)
+
+### Page 111
+
+$$\sup_U\left|\sum_{i\notin I_N}r_i f_i(U)\right|\le\sum_{i\notin I_N}|r_i|b_i\longrightarrow0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p111-003147.svg)
+
+### Page 112
+
+$$e^{\delta c_B(Y)}t^m\left(\prod_{j=0}^m k_j!\right)\prod_{i=1}^m K(S_{p(i)},i).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p112-003172.svg)
+
+### Page 115
+
+At each admitted input the same absolute majorants control the directed limits, yielding these identities for $Z$ and $L$ on the full alphabet. Since the real gas is positive there, scalar functional composition gives $$\log Z(w^Z)=(\log Z(w))\circ\pi=L(w)\circ\pi,$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p115-003259.svg)
+
+### Page 118
+
+$$\left(e^{E_{\mathrm{final}}}e^{L_1}e^{L_2}\right)\circ\pi=(\mathrm{overhead}\ Z_0)\circ\pi.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p118-003302.svg)
+
+### Page 121
+
+$$b'_{ij}=\varepsilon_i\varepsilon_j b_{\pi i,\pi j},\qquad a'_i=\varepsilon_i\left(a_{\pi i}-\mathbf{1}_{\{i\text{ reversed}\}}b_{\pi i,\pi i}\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p121-003359.svg)
+
+### Page 123
+
+$$t^2\left|T_o(a,b)-\sum_{i\in D_N}\Pi_i(a,b)\right|\le3\sum_{\substack{i\notin D_N\\\operatorname{anchor}(i)=o}}c_i\longrightarrow0$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p123-003399.svg)
+
+### Page 126
+
+$$|L_{\alpha,\Delta}|\le|m|e^{l/\rho}\left(2t|\alpha+\Delta|+\tfrac12|\Delta|\operatorname{pairBill}(G,p)t^2\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p126-003464.svg)
+
+### Page 127
+
+Keep all ordered low pair labels. For $f_i=c_i s_i(U)$ with $\sum_i\|f_i\|<\infty$, absolute domination by $\tfrac12(\sum_i\|f_i\|)^2$ and continuity give
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p127-003473.svg)
+
+$$\sum_{i,j}\tfrac12\langle f_i,f_j\rangle=\tfrac12\left\|\sum_i f_i\right\|^2.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p127-003474.svg)
+
+### Page 131
+
+The Gaussian event reader uses the physical noise projection $R_X$ for the fixed local data $X$, with $(R_X)_*\widehat\gamma_X=\gamma_X$. For a finite warning family $W$, let $E_W$ be the event that every warning has a coordinate witness in its recorded radius-$2B$ neighborhood. The local plateau implication, with its three separate error bills, gives
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p131-018097.svg)
+
+$$\left\{\prod_{j\in W}d_j\ne0\right\}\subseteq E_W,\qquad\widehat\gamma_X(R_X^{-1}E_W)=\gamma_X(E_W)\le E^{|W|}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p131-003590.svg)
+
+### Page 134
+
+$$(2\pi)^{-|I|/2}\exp\left(-\tfrac12\log\det C_I-\tfrac12 z^T C_I^{-1}z\right)\,dz.\tag{PRI5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p134-003656.svg)
+
+### Page 142
+
+$$\widehat{\mathcal P}\,\mathscr L_f(\mathcal S_z(\mathrm{Buy}))=\mathscr L_c(\mathcal P(\mathcal S_z(\mathrm{Buy}))).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p142-003766.svg)
+
+### Page 146
+
+$$t_w(A)\frac{\left|\int[X^Z]_A\,d\mu_Z\right|}{\int R^Z\,d\mu_Z}=t_w(A)\frac{\left|\int[X]_A\,d\mu\right|}{Z_R}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p146-003888.svg)
+
+### Page 147
+
+$$\mathcal{T}_n(r,C)=\mathcal{C}_n(e\|1\|[1+2^n(1+r)]^n,C).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p147-003911.svg)
+
+### Page 148
+
+$$S_n=\mathcal{P}\left(2^n[2^n e_n\mathcal{T}_n(8R,\mathcal{C}_n(C,1))]e_n\right),\quad R_H=\min\left(1,\frac{g_P}{2(1+S_n)}\right).\tag{AS4a}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p148-003924.svg)
+
+$$\rho_{\mathrm{frame}}=\min\left\{R_H,\frac{\mathrm{frameCut}}{3J},\frac{\delta}{A},\frac{R_H}{N_P D A}\right\}.\tag{AS4b}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p148-003934.svg)
+
+### Page 150
+
+Choose $$b=\min\left\{a/4,\frac{M}{2\{1+C(4/a)Kc(a/2)\}}\right\}.\tag{US4}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p150-003976.svg)
+
+### Page 152
+
+$$I_0=R_0,\qquad I_{a+1}=I_a+C_0 M\{1+|\operatorname{OrderedFinpartition}(a+1)|(1+I_a)^{a+1}\}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p152-004034.svg)
+
+### Page 153
+
+$$g(0)=0,\qquad\|g(x)\|\le R_V/2,\qquad(S(x,v)=0,\ \|v\|\le R_V)\implies v=g(x),$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p153-004061.svg)
+
+### Page 156
+
+$$\|G\|_{\sigma/4}\le A\frac{4}{\sigma}\left[2\frac{1+\sigma/4}{\sigma/4}\right]^v,\tag{ED2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p156-004105.svg)
+
+### Page 157
+
+$$\operatorname{Div}u=\sum_{i=1}^4 I_i D_i(\operatorname{comb}_{i-1}\cdots\operatorname{comb}_1 u)$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p157-004132.svg)
+
+### Page 158
+
+$$T_m(a)=\frac{16}{a}\left[\frac{2(1+a/4)}{a/4}\right]^m,\quad P(a)=T_4(a/2),\quad E(a)=a/16,\quad B_r(a)=\left(\frac{4}{r+1}\right)4(e^a+1).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p158-004177.svg)
+
+### Page 162
+
+$$\mathsf m(\mathcal A)=\left(\sum_a q_a,\ \sum_a q_a\delta_a\right)\in\mathbb R\times\mathbb R^4.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p162-004251.svg)
+
+### Page 163
+
+To integrate, split the angular cube into $|k|\le\mu$, $\mu<|k|\le1$, and its part outside the unit ball. The first bound in (DR2) gives $$\left|\int_{|k|\le\mu}f_\mu(k)\,dk\right|\le A\mu^{-4}\frac{\pi^2\mu^4}{2}=\frac{\pi^2 A}{2}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p163-018214.svg)
+
+### Page 168
+
+$$H(p)=L^4\sum_\ell S((p+2\pi\ell)/L)[n_-^\ell(p),n_+^\ell(p)].\tag{DP8}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p168-004403.svg)
+
+### Page 175
+
+$$A(j)=\log\left(1+\operatorname{paths}(j)+\operatorname{width}(j)^{-1}+\operatorname{columns}(j)+\operatorname{relaxation}(j)+\operatorname{supportExp}(j)\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p175-004549.svg)
+
+$$\begin{aligned}\mathcal V_j(u)&=S_j(1+c(u)+c(u+\log\mathcal L_j))^{q_j}100(c(u)+1)\\&\quad+100((j+3)\mathcal L_j+1),\\c(u)&=\left\lceil\log^2(\bar\beta+su)\right\rceil.\end{aligned}\tag{CAL3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p175-004573.svg)
+
+### Page 177
+
+$$\mathfrak c=((\mathscr L_j)_j,\ \text{protection exponents},\ \text{entry thresholds},\ \bar\beta,\ (B_h,C_h,a_h,k_h)_h,\ E,\ J,\ (L_i,\tau_i)_i,\ M,\ (P_p)_p)$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p177-004650.svg)
+
+### Page 181
+
+$$e^{-M_s}[e^{e^{\gamma_s}-1}-1]\le e^{-M_s}(e-1)\le e^{-2 M_s^{1/5}}=\kappa(x)^2\tag{CAL21}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p181-004716.svg)
+
+### Page 185
+
+$$d_P(U)=\begin{cases}\operatorname{price}(u_P)-c_{\mathrm{linear}}\theta r_P,&r_P>\theta,\\{}[k_P\text{ if the footprint is healthy, else }b\operatorname{price}(u_P)]\\\quad-[k_P\text{ if its anchor is kept, else }0],&r_P\le\theta.\end{cases}\tag{FST2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p185-004794.svg)
+
+$$\operatorname{price}(u_P)=\operatorname{baseTerm}_P(U)+\operatorname{mask}_{\theta,P}[bQ_4(\operatorname{curvature}(u_P))]+b\operatorname{mask}_{\theta,P}[\mathcal R(u_P)]+d_P(U).\tag{FST3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p185-004807.svg)
+
+### Page 187
+
+$$\operatorname{price}(u_P)=\operatorname{baseTerm}_P(U)+\operatorname{mask}_{\theta,P}[bQ_4(\operatorname{curvature}(u_P))]+b\operatorname{mask}_{\theta,P}[\mathcal R(u_P)]+d_P(U),$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p187-004841.svg)
+
+$$\operatorname{gas}(U)=\exp\left(-\beta\omega\sum_i d_i(U)\right),$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p187-004859.svg)
+
+### Page 189
+
+$$\Delta(b)=\mathrm{Averaging}.\operatorname{delta}(X.\operatorname{read}(a(b))).\tag{FCA10}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p189-004893.svg)
+
+### Page 194
+
+$$Q=(\text{path tensors},\ \text{clip},\ \text{budget},\ \beta,\ v,\ (E_j)_j,\ (K_j,P_j)_j,\ \text{address layout}),$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p194-005026.svg)
+
+with readers $\beta(Q)$, $v(Q)$, the layout $\mathcal L(Q)$ (address lists with supports, without coefficient functions) and the density $$Q.\operatorname{eval}(U)=\exp(v|\mathrm{Site}_i|-\beta\mathcal A_{\mathrm{path}}(U)-\operatorname{Exp}(U))\operatorname{Gas}(U).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p194-005027.svg)
+
+### Page 195
+
+$$\Delta(b)=\mathrm{Averaging}.\operatorname{delta}(X.\operatorname{read}(a(b)))$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p195-005037.svg)
+
+### Page 200
+
+$$K=\left((1+D)^p\right)^k,\tag{RB5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p200-005196.svg)
+
+### Page 212
+
+We explain how the local primitive estimates give an analytic estimate in this norm. For a finitely supported signed measure $w=\sum_j c_j\delta_{t_j}$ on $[-1,1]$, say it has moment price $r$ at radius $p\ge1$ if $$\left|\sum_j c_j(t_j/p)^n\right|\le r\qquad\text{for every }n\ge0.\tag{LCN2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p212-018390.svg)
+
+### Page 216
+
+$$e^{\delta\operatorname{cov}_B(Y)}\left(\frac{4\operatorname{ballCost}(B)\gamma}{\delta}\right)^m.\tag{ASP3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p216-005628.svg)
+
+### Page 219
+
+multilinear coefficient is bounded by $$\left(\frac{2e}{(1/4)(q/4)}\right)^n C,\qquad C=2d\text{ or }2f_i.\tag{LCN5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p219-005701.svg)
+
+### Page 220
+
+$$\|\text{degree-}n\ \text{coefficient}\|\le\left(\frac{2e}{(1/4)(q/4)}\right)^n C,\qquad C=2d\text{ or }2f_i,$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p220-005740.svg)
+
+### Page 223
+
+$$\sup_{N\ge m,\ p}\left|\frac{\beta_{N,p,m}}{\tau_m}-s\right|\longrightarrow0.\tag{RUN5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p223-005807.svg)
+
+### Page 226
+
+If $R_X$ is the realized Gaussian reader, then composition of pushforwards gives $(T_X R_X)_*\widehat\nu_X=c_X(w)\,dw$. Thus both histories can be compared on the same physical $w$ space after readout, with their own retained $c_X$ and inverse $T_X^{-1}$; the section recovers each inverse formula and its factor $g^{-D}$. The common scalar majorant in $w$ is unchanged. For vector-valued integrands the inequality $$\left\|\int(F_n-F)\,dw\right\|\le\int\|F_n-F\|\,dw$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p226-005865.svg)
+
+### Page 233
+
+The direct mark is fixed. This follows from the literal loan definition: its live pair term is proportional to the mark, its proxy is independent of the numerical path coefficients, and its home and kept tests are common. Linearity makes reference-loan differences loans at scalar differences. The all-field shape bound tends to zero uniformly, including failed-health boundaries. A common majorant is $$e^{l/\rho}|m|\left(2t(B_\alpha+B_\Delta)+\tfrac12 B_\Delta\,\mathrm{pairBill}\ t^2\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p233-005979.svg)
+
+This estimate is uniform in the evaluated configuration. For a fixed finite product, telescoping gives $$\left|\prod_{r=1}^n a_r-\prod_{r=1}^n b_r\right|\le\sum_{k=1}^n|a_k-b_k|\prod_{r<k}|a_r|\prod_{r>k}|b_r|.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p233-012129.svg)
+
+### Page 237
+
+$$\|U_{N,i}-U_{M,i}\|_{\mathrm{row}},\ \|U_{N,i}-U_{M,i}\|_{\mathrm{col}}\le B\operatorname{clock}_k(i+1)^r\left(\frac{a_N}{a_{i+1}}\right)^c,\qquad c>0.\tag{SH9}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p237-006044.svg)
+
+### Page 247
+
+$$|y_n-y_m|_{\mathrm{coeff}}\le b(|x_n-x_m|_{\mathrm{coeff}}+\varepsilon_{n,m}M_y).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p247-006170.svg)
+
+### Page 248
+
+Thus uniform Cauchy comparison, including every fixed mask, is exactly preserved. Prior pushforward recovers each coefficient integral and its uniform-difference bound. To state the quotient step quantitatively, let $N_n$ be an integrated restored coefficient and $D_n\ge d_*>0$ its unmarked denominator. If $|N_n|\le M_N$, then $$\left|\frac{N_n}{D_n}-\frac{N_m}{D_m}\right|\le\frac{|N_n-N_m|}{d_*}+\frac{M_N|D_n-D_m|}{d_*^2}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p248-006181.svg)
+
+$$\operatorname{receipt}_X\left(\bigcup_{p\in A}p\right)=\mathbf{1}_{\{\text{compatibility,exact flag coverage}\}}\prod_{p\in A}a_X(p).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p248-006188.svg)
+
+### Page 254
+
+$$\left(\sum_{j,a}(j+2)m_{j,a},\ \sum_{j,a}m_{j,a}\right)=(r,f).\tag{PF2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p254-006309.svg)
+
+### Page 257
+
+It follows from homogeneity in (PF4) and uniqueness of the edge equation. Along this curve the slot panel is $B(\operatorname{trunk}_d(h^{j+2}J_j))$. Equations (PF7)–(PF8), and the chain rule through order $d$, therefore give $$\left.\frac{d^q}{dh^q}P_i(\text{slots of }U(J,h))\right|_{h=0}=\left.\frac{d^q}{dh^q}b_i((h^{j+2}J_j)_j)\right|_{h=0},\quad0\le q\le d.\tag{PF10}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p257-006338.svg)
+
+$$I_{d,N,p}(v;o,U)=a_N^{-d}S_d\left((\theta_N^{-f_i}(\mathcal T^{-1}_{d,N,p}v)_i)_i;o,U\right).\tag{PF12}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p257-006354.svg)
+
+### Page 259
+
+$$\mathcal W_Q=\exp\left(\frac12\sum_{\alpha,\beta}Q_{\alpha\beta}\partial_\alpha\partial_\beta\right).\tag{PC5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p259-006390.svg)
+
+### Page 267
+
+The low-degree classification uses simplicity of the actual color Lie algebra, without assuming that the matrix group is connected. Differentiate its adjoint action along the actual exponential curves. This gives $$\left.\frac{d}{dt}\operatorname{Ad}_{\exp(tx)}y\right|_0=[x,y].\tag{FC1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p267-006564.svg)
+
+### Page 278
+
+$$t^r\left(F(tx)-\sum_{j<M}W_j(tx)\right)\longrightarrow K(x)\quad(x\ne0),\tag{HC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p278-006866.svg)
+
+### Page 281
+
+$$t^r\left(F(tx)-\sum_{j<M}W_j(tx)\right)\longrightarrow K(x)\quad(x\ne0),$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p281-006968.svg)
+
+### Page 291
+
+$$\left\langle\prod_{a\in A}P_a\right\rangle-F_A=\sum_{B\subsetneq A}F_B\langle H_{A\setminus B}\rangle,\qquad\left|\left\langle\prod_{a\in A}P_a\right\rangle-F_A\right|\le\left(\sum_{B\subsetneq A}|F_B|\right)\mathrm{gap}_k,$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p291-007185.svg)
+
+### Page 293
+
+$$\mathcal D_{x,y}^Z(\zeta)=(B_{x,y}(p_E\zeta,b_i))_{i=0}^m,\qquad\mathcal D_{x,y}^Z j_E=\mathcal D_{x,y}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p293-007237.svg)
+
+### Page 295
+
+$$M^Z_{n,N,p}=M_{n,N,p},\qquad\left|M^Z_{n,N,p;r\nu}-M^{\mathrm{ref}}_{n,N,p;r\nu}\right|\le\varepsilon(k_n).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p295-007296.svg)
+
+### Page 296
+
+Here $\pi_*\nu=\mu$ is the fixed-level probability Haar prior, before multiplication by the restored density. The actual captured coefficients, forced flags and measurable masks are the same in both integrands. Thus $|a_{n,A}-a_{l,A}|\le\|T_{n,A}-T_{l,A}\|_\infty$; no continuity of a mask is needed. If $|a_{l,A}|\le C_A$, then $$\left|\frac{a_{n,A}}{Z_n}-\frac{a_{l,A}}{Z_l}\right|\le\delta^{-1}|a_{n,A}-a_{l,A}|+C_A\delta^{-2}|Z_n-Z_l|.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p296-007315.svg)
+
+### Page 299
+
+The normalized Wilson reader, including all retained corrections, gives the same correlation $F_{N,l}$ on the two carriers at every finite mesh. It consequently preserves both the uniform fixed-volume bounds and the physical lattice Taylor inequality $$\left|F_{N,l}(Y)-F_{N,l}(X)-\sum_a(Y_a-X_a)F_{N,a::l}(X)\right|\le B|Y-X|^2.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p299-007360.svg)
+
+### Page 323
+
+$$\Psi_v^Z(y;\varphi)=\Psi_v(y;\varphi),\qquad\left|\partial_{e_a}f_{v,u}^Z(X)\varphi(X)\right|\le(C/r)|\varphi(X)|.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p323-007923.svg)
+
+### Page 325
+
+$$|\langle B,f(P)A\rangle|\le\frac12\left(t\int X\,d\nu_i^B+t^{-1}\int Z\,d\nu_i^A\right)\quad\text{if }|f|^2\le XZ,\quad t>0.\tag{RT2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p325-007954.svg)
+
+All transverse moments needed below are finite after positive time damping. To prove this, take the characteristic function of the finite damped measure and apply $k$ pairs of forward and backward differences in a transverse direction $j$. Its integral multiplier, up to the cancelling sign of the difference pair, is $$\left|\frac{e^{ihp_j}-1}{h}\right|^{2k}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p325-018772.svg)
+
+### Page 335
+
+$$0=\int\left[\begin{aligned}&F_v(\zeta(iw,X),x)\sum_i\{x_{i,a}\partial_{t_i}+iw\zeta_i(iw,X)\partial_{x_{i,a}}\}\varphi\\&\quad-iw\sum_i F_{v[i\leftarrow K_a v_i]}(\zeta(iw,X),x)\varphi\end{aligned}\right]dX.\tag{BC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p335-008241.svg)
+
+### Page 336
+
+$$\left.\frac{d}{ds}(g_s\cdot\varphi)\right|_{s=0}=-\mathcal B_{a,0}\varphi.\tag{BC5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p336-008267.svg)
+
+### Page 340
+
+$$s_{i,j}(\lambda_{Z+H}-\lambda_Z-i\langle H,\cdot\rangle\lambda_Z)\le C_{i,j,Z}\|H\|^2$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p340-008345.svg)
+
+### Page 342
+
+$$\sin b\,V+(\cos b-1)W=\sin b\left(V-\frac{\sin b}{1+\cos b}W\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p342-008402.svg)
+
+### Page 347
+
+For a product test, its closed support lies in the inverse image of each factor support under the coordinate projections. Mutually spacelike supports of the selected factors therefore meet the LC1 condition. Permuting them exchanges precisely those factors. Inserting arbitrary spectator words on both sides gives $$W\left(a\,(v,\varphi_i)(w,\varphi_j)\,b\right)=W\left(a\,(w,\varphi_j)(v,\varphi_i)\,b\right).\tag{LC2}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p347-008513.svg)
+
+### Page 348
+
+$$\sum_{\alpha,\beta}\overline{z_\alpha}z_\beta K(b_\alpha,b_\beta)=\left\|\sum_\alpha z_\alpha\eta_{b_\alpha}\right\|^2\ge0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p348-008533.svg)
+
+### Page 349
+
+$$[\Phi(x,\varphi),\Phi(y,\psi)]|_{\mathcal D}=0$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p349-008550.svg)
+
+$$\eta_b^Z=\lim_{t\downarrow0}V_H\eta_b(t)=V_H\eta_b,\qquad\left\|\sum_b c_b\eta_b^Z\right\|^2=K\left(\sum_b c_b b,\sum_b c_b b\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p349-008553.svg)
+
+### Page 353
+
+Retain also the source’s explicit support proof. Suppose a finite positive measure $\mu$, continuous real $\omega$ and bounded function $h$, continuous on the closed upper half-plane and holomorphic inside, satisfy $h(t)=\int e^{it\omega(q)}d\mu(q)$ and $|h(z)|\le C$. For real $b$ and $\epsilon>0$, integrate $h(z)e^{-ibz-\epsilon z^2}$ around rectangles between heights $0,s$. The vertical sides vanish as their real coordinates tend to infinity, with Gaussian bound proportional to $e^{-\epsilon T^2}$. The horizontal Gaussian majorants are integrable, and Cauchy’s theorem gives $$\left|\int_{\mathbb R}h(t)e^{-ibt-\epsilon t^2}\,dt\right|\le C\sqrt{\pi/\epsilon}\,e^{bs+\epsilon s^2}.\tag{PA1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p353-018815.svg)
+
+### Page 361
+
+$$0\le\mathbb E\left(\sum_{i=0}^q f_i^{(k)}\right)^2,\qquad0\le(q+1)(R_k^2+q(a+\epsilon_k)).\tag{RS1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p361-008828.svg)
+
+### Page 362
+
+Fix $T=S_\chi$. Extend $\chi$ only as a bounded complex-linear functional to all ground-space operators and compose with compression. This yields a single bounded linear functional $\phi$ on chamber operators with $$S\ \mathrm{useAt}\ T(X;v)=\phi(\operatorname{place}(D,\tau_s w(X;v))).\tag{HW1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p362-008860.svg)
+
+### Page 364
+
+$$\iint K_{\mathrm{smear}}(f,g;X,Y)\,dX\,dY=\left\langle\int\zeta_f(X)\,dX,\int\zeta_g(Y)\,dY\right\rangle.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p364-008885.svg)
+
+$$\sum_{i,j}\overline{c_i}c_j\iint K_{\mathrm{smear}}(f_i,f_j;X,Y)\,dX\,dY=\left\|\sum_i c_i\int\zeta_{f_i}^Z(X)\,dX\right\|^2\ge0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p364-008907.svg)
+
+### Page 366
+
+$$A^{-1}=\sum_{n=0}^\infty E^n,\qquad\left\|A^{-1}-\sum_{n=0}^r E^n\right\|_{1\to1}\le\frac{(1/4)^{r+1}}{1-1/4}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p366-008936.svg)
+
+### Page 368
+
+Consequently $$Y\le K(|u|_1+e(Y+t)),\qquad r\le KY+et.\tag{AP7}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p368-008978.svg)
+
+$$a_i|v_i|_1\le c_i,\qquad\operatorname{gainChart}(k,i)c_i\le c_k,\qquad\operatorname{gainChart}(k,i)=\exp[(\operatorname{scale}(k)-\operatorname{scale}(i))/8].\tag{AP10}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p368-008998.svg)
+
+### Page 370
+
+For every fixed truncation $D$ and slack $\epsilon>0$, the expansion has, for all sufficiently small $r>0$, $$\left|S_s(a(x)b(y))-\sum_{j=0}^D\sum_{\alpha\in C_j} C_{j,\alpha}(x,a;o)S_s(e_{j,\alpha}(o)b(y))\right|\le r^{D+1-\Delta-\epsilon}.\tag{OE1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p370-009022.svg)
+
+### Page 372
+
+$$\xi-((|d|-D-1)a+jb+|e|c)=(D+1-j)b\ge0,\qquad\xi=|d|a-(D+1)(a-b)+|e|c.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p372-009090.svg)
+
+### Page 375
+
+$$z_T=\exp\left([(q+\tfrac1{16})(a-b)-\tau]T\right),\qquad A_T=2\,\mathrm{stakes}/z_T.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p375-009191.svg)
+
+### Page 376
+
+$$\mathscr L((\mathrm{register}_x-O(Q,0))\mathrm{register}_y)=\mathscr L(\mathrm{register}_{x\sqcup y}-O(Q,0)\,\mathrm{register}_y).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p376-009204.svg)
+
+### Page 379
+
+$$\mathcal K(i,j,s)=\left(\frac{a_j}{a_i}\right)^{4H}\left(\frac{\alpha}{8}\right)^{H(H-s)}w.\tag{OE8}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p379-009257.svg)
+
+### Page 381
+
+The seating lemma gives the required interior margins in translated reflection chambers. Replica itineraries preserve those margins; within a replica original spacing persists and between replicas distances diverge. At sufficiently large displacement and then fine regulator all lattice separations exceed their chamber scales. At the $2h$ occurrences use adjoints on alternating even positions and unchanged fields on odd positions. Adjoints preserve allowances. The mixed nested-chamber chessboard inequality bounds the integral by
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p381-017376.svg)
+
+$$\left[\left(\prod_{i\in I}B_i\right)\left(\prod_{j\in J}D_j\right)\right]^{2h}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p381-017377.svg)
+
+### Page 383
+
+$$\langle\mathscr L\mathcal E_{2h}(Z)\rangle_Z=\langle\mathcal E_{2h}(Z)\rangle,\qquad|\langle\mathcal E_{2h}(Z)\rangle|\le\left(\prod_{i\in I}B_i\prod_{j\in J}D_j\right)^{2h}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p383-009320.svg)
+
+### Page 388
+
+$$H\ge\max\left\{H_{\mathrm{previous}},0,\left\lfloor\frac{\Omega+Wb-\rho}{a-k}\right\rfloor+1\right\}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p388-009389.svg)
+
+### Page 390
+
+$$|ug|\le C|u|,\qquad\left|\int ug\,d\mu\right|\le BC.\tag{NE7}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p390-009446.svg)
+
+### Page 391
+
+hypotheses of the preceding rate proof, including vertices with $a_v=0$. With $\Delta_v=a_v-a_{\operatorname{parent}(v)}$, the preceding finite-tree argument retains $\epsilon\sum_v\Delta_v>0$. Selecting a violation before compact extraction retains that very position, exterior and viewer record; its refined eventual bound contradicts the selected violation. This is the recovery of the common threshold, including all-viewer quantifiers and arbitrarily small positive ratios. Write $C_m^{\mathrm{dir}}$ and $C_m^{\mathrm{it}}$ for the direct and iterated readers. Their lifted versions satisfy $C^Z=C\circ p$ and $C^Z\circ j=C$. For any measurable plot $z(i)$ the exact identities $$\int_K u(i)C^Z(jz(i))\,d\mu(i)=\int_K u(i)C(z(i))\,d\mu(i),\quad\left|\int_K u(C_m^{\mathrm{dir}}-C_m^{\mathrm{it}})\,d\mu\right|\le B\mathcal T_{m,\epsilon}\sum_{v\ne\mathrm{root}}q_v^{D_v+1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p391-018932.svg)
+
+$$e_v=\sum_{j=0}^{D_v}\iota_j\,h_j((x_w)_{w\text{ child of }v};(\iota_w e_w)_{w\text{ child of }v}),\qquad e_\ell=\text{the actual leaf label}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p391-009467.svg)
+
+### Page 397
+
+Use CE11 directly for a specified shell; sum the finite choices for CE8. If all choices of the election occur, the exact root formula is $$\int F=\sum_v\sum_{n=0}^\infty\int F_{v,n}.\tag{CE13}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p397-009575.svg)
+
+### Page 398
+
+$$\left\|F_v^Z-\sum_{n=0}^{N-1}F_{v,n}^Z\right\|_{L^1}\le K_v\frac{r^N}{1-r},\qquad Q_X\int F_v^Z=\sum_{n\ge0}\int F_{v,n},$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p398-009589.svg)
+
+### Page 400
+
+$$\left(\prod_{i\in Q}\mathcal S_i\right)[f]=\left(\sum_{\substack{T\preceq Q\\ T\preceq R}}\prod_{j\in T}C_j\right)[f]=\left(\prod_{i\in R}\mathcal S_i\right)[f].$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p400-009622.svg)
+
+$$\|K_s(f)\|_{L^1}\le\sum_j A_j\|\theta_j f\|_{C^N}\le\left(\sum_j A_j C_{K,j}\right)\|f\|_{C^N}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p400-009624.svg)
+
+### Page 403
+
+$$g_n=\min\left(f_n,\,2^{-n},\,\frac{\operatorname{clearance}(n)}{2(n+1)}\right),\quad t_0=g_0,\quad t_{n+1}=\min(t_n/8,g_{n+1}).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p403-009659.svg)
+
+### Page 406
+
+$$\prod_{i=1}^k\left(\sum_{a_i=0}^{d_i}\operatorname{insert}_{a_i}(M_{a_i}^{(d_i)}f_i)\right)=\prod_{i=1}^k\operatorname{insert}_{d_i}(f_i).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p406-009753.svg)
+
+$$\operatorname{Funds}(s,c;e)\implies\operatorname{Funds}(u,c-(w+1)(s-u);e-\Pi_{\le w}e),\quad u\le s.\tag{UC3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p406-009783.svg)
+
+### Page 410
+
+For completeness expand the finitely many pulled-back labels in fixed free bases. Write $c_{k,A}$ for the finite product of their coordinates and $W_{k,A}$ for the corresponding mean basis moment at scaled positions; let $c_{0,A},W_{0,A}$ denote their limits. For every fixed position multi-index $\alpha$ and compact distinct set $K$, the exact finite expansion gives
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p410-018979.svg)
+
+$$\begin{aligned}&\left\|\partial^\alpha\sum_A(c_{k,A}W_{k,A}-c_{0,A}W_{0,A})\right\|_K\\&\le\sum_A|c_{k,A}|\|\partial^\alpha(W_{k,A}-W_{0,A})\|_K\\&\quad+\sum_A|c_{k,A}-c_{0,A}|\|\partial^\alpha W_{0,A}\|_K\longrightarrow0.\end{aligned}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p410-009864.svg)
+
+$$\mathcal C_Q(w,b)=\Lambda(\operatorname{Re}D_i(w;M_b v_{i1},\ldots,M_b v_{in_i}))_i.\tag{PT3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p410-009873.svg)
+
+### Page 411
+
+$$\partial_b\mathcal C_Q(w,0)[\dot b]=\Lambda\left(\operatorname{Re}\sum_{j=1}^{n_i}D_i(w;v_{i1},\ldots,\dot b v_{ij},\ldots,v_{in_i})\right)_i.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p411-009887.svg)
+
+### Page 412
+
+$$(I+b_k)^{-1}=\sum_{\ell=0}^\infty(-b_k)^\ell,\qquad\left\|(I+b_k)^{-1}-\sum_{\ell=0}^m(-b_k)^\ell\right\|\le\frac{\|b_k\|^{m+1}}{1-\|b_k\|}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p412-009897.svg)
+
+$$\left.\frac{d^j}{dt^j}H_Q(c_{Q,p,m}(t))\right|_{t=0}=\begin{cases}\mathcal C_Q(w_Q^0,0),&j=0,\\0,&j>0.\end{cases}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p412-009906.svg)
+
+### Page 414
+
+The difference from $T$ is a fixed unit tensor whose inverse-scaled contribution is $r_k^4$ times that unit and tends to zero, with eventual exact unit identifications. Ward normalization above gives $\kappa_0=-1$. The same factor $(c/\xi_k)^{-1}$ normalizes the preliminary angular-generator limit, giving the final rotation limit. For compact separated profiles no contact extension is used: if $f_k\to f_0$ uniformly on support and $\delta=\varepsilon/(1+\|\psi\|_1)$, eventually $$\left|\int\psi(f_k-f_0)\right|\le\|\psi\|_1\sup_{\operatorname{supp}\psi}|f_k-f_0|\le\|\psi\|_1\delta<\varepsilon.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p414-009948.svg)
+
+### Page 415
+
+$$(U_{k,4}^Z)^{-1}\left(r_k^4J_4(T-\operatorname{center}(T))\right)=r_k^4\lambda\mathbf 1^0\longrightarrow0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p415-009955.svg)
+
+### Page 417
+
+$$\mathbb E_{Y_i} Q_i(z_i+\mathrm{i}Y_i)=\left[\exp\left(-\tfrac12\sum_{a,b} S_h(a,b)\partial_a\partial_b\right)Q_i\right](z_i).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p417-010000.svg)
+
+### Page 418
+
+Polynomial integrability justifies each finite expansion and this product-law integration, even for a degenerate mark law. For occurrence indices $\alpha\in A$, set $G(t)=\mathbb E\exp(\sum_{\alpha\in A}t_\alpha X_\alpha)$. Its Gaussian coefficient identity is
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p418-010003.svg)
+
+$$G(t)=\exp\left(\frac12\sum_{\alpha,\beta\in A}t_\alpha C_h(\alpha,\beta)t_\beta\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p418-010004.svg)
+
+### Page 419
+
+The subtraction is inside each summand before this limit. For separated slots no private subtraction occurs; if $K$ is their common free pairing, the corresponding estimate is $$\left||S|^{-2}\sum_{s,t}O_{h;s,t}-K\right|\le\max_{s,t}|O_{h;s,t}-K|\longrightarrow0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p419-010034.svg)
+
+### Page 422
+
+$$|\operatorname{annulus}_{h,s,D}(x)|\le\frac{C_D}{s}\left(\frac{2\pi}{\|h\operatorname{lift}(x)\|}\right)^{|D|+3},$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p422-010107.svg)
+
+$$E_{m;s,q}=\sum_{j=0}^{q-1}[A_m(2^{j+1}s)-A_m(2^j s)-A(2^{j+1}s)+A(2^j s)]\longrightarrow0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p422-010112.svg)
+
+For each fixed cutoff they follow from the same reporting schedule; no cutoff-dependent change of continuum witness is introduced. The limiting inverse transform uses the stated character convention and the actual function $G(z)=(4\pi^2\|z\|^2)^{-1}$. For $z\ne0$, the heat correction retains the exact scaling $$\partial_D(G(z)e^{-\pi^2 v^2\|z\|^2})=v^{|D|+2}[\partial_D(Ge^{-\pi^2\|\cdot\|^2})](vz).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p422-010121.svg)
+
+### Page 423
+
+$$|\chi_{e_\nu}(x)-1|^v\left|\sum_p\chi_p(x)f(p)\right|\le C_{D,v}T^{v-4}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p423-010140.svg)
+
+$$|\operatorname{annulus}_{h,s,D}(x)|\le\frac{C_{D,v}}{(2\pi)^4s}\left(\frac{2\pi}{\|h\operatorname{lift}(x)\|}\right)^v.\tag{PT30}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p423-010145.svg)
+
+### Page 424
+
+The retained induction constant $432$ and symbol constant $(\pi/2)^2$ therefore recover PT28 with its original prefactor. No oscillatory cancellation or positive separation is required for this reader, so its bound still applies at coincidence. For a smooth normalized annular symbol $F$, the finite-difference estimate can be written exactly as $$\Delta^v_{-Te_\nu}F(q)=(-T)^v\int_{[0,1]^v}\partial_\nu^v F(q-T(t_1+\cdots+t_v)e_\nu)\,dt_1\cdots dt_v.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p424-010155.svg)
+
+$$(Nh)^{-4}s^{|D|-2}T^{v-4}(Nh/\rho)^v=(2\pi)^{v-4}s^{|D|+2-v}\rho^{-v}=\frac1{(2\pi)^4s}\left(\frac{2\pi}{\rho}\right)^v,\qquad v=|D|+3.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p424-010159.svg)
+
+### Page 425
+
+$$\|x\|^j\left|\int e^{2\pi i k\cdot x}H_{D,a}(k)\,dk\right|\le C_{D,j}\quad(a\ge0).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p425-010164.svg)
+
+### Page 433
+
+$$C_{B,N}\left[n\xi(B_0+\xi)^n+B_0^n E\right].\tag{IG10}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p433-010388.svg)
+
+### Page 446
+
+$$\sup_{y\in\{r_m/4<|y|<2r_m\}}\left|\sum_\nu c_\nu r_m^h\langle J_{ab}(y)B(0)\,\mathcal O_\nu\rangle\right|\longrightarrow0.\tag{SC8}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p446-010607.svg)
+
+### Page 447
+
+$$m_{k,i}\le b\left(\frac{a_i}{a_k}\right)^{D+1}\frac{f_i}{f_k},\tag{SC8b}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p447-010620.svg)
+
+### Page 449
+
+$$\langle\Omega,\Theta(f)\Omega\rangle=0,\qquad\Theta(f)=T(f)-\langle T\rangle\left(\int f\right)I.\tag{TR1}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p449-010648.svg)
+
+### Page 450
+
+$$1^Z(f)V\psi=\left(\int f\right)V\psi,\qquad\Theta^Z(f)=T^Z(f)-\langle T\rangle\left(\int f\right)I^Z.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p450-010668.svg)
+
+### Page 454
+
+$$\sum_{i,j}(R_{ai}R_{bj}-R_{aj}R_{bi})^2=2\left(\sum_i R_{ai}^2\right)\left(\sum_j R_{bj}^2\right)-2\left(\sum_i R_{ai}R_{bi}\right)^2=2-2\delta_{ab}^2.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p454-010762.svg)
+
+### Page 455
+
+Thus the damping reader and all selected scaling parameters recover exactly. For fixed $s>0$ and sufficiently large $\rho$, $$\frac{Z(\rho)}{Z(\rho/s)}=s^{-8}\left(\frac{\log\rho}{\log\rho-\log s}\right)^2\longrightarrow s^{-8}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p455-010779.svg)
+
+$$4\pi p_0^7\int_0^1(u^2-2u^4+u^6)\,du=4\pi p_0^7\left(\frac13-\frac25+\frac17\right)=\frac{32\pi}{105}p_0^7.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p455-010781.svg)
+
+$$\frac{Z(\rho)}{R^8 Z(\rho R)}=\left(\frac{\log\rho}{\log\rho+\log R}\right)^2\le1\quad(R\ge1,\ \rho>1).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p455-010784.svg)
+
+### Page 457
+
+This recovers TR11 and its temperate bound with the original constant. For the Laplace continuity step fix $u\in C^\circ$ and write $\lambda_i=s_u\mu_i$, $\lambda=s_u\nu$ on the one-point compactification. Their total masses are eventually bounded by some $M$, and the limit mass is bounded by $M$ as well, increasing $M$ if necessary. The functions $s_v$ and constants retain their exact multiplication and separating properties after readout. If $h$ is continuous there and a finite linear combination $a$ of this algebra satisfies $\|h-a\|_\infty\le\delta$, then $$\left|\int h\,d\lambda_i-\int h\,d\lambda\right|\le2M\delta+\left|\int a\,d\lambda_i-\int a\,d\lambda\right|.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p457-010805.svg)
+
+so TR11 supplies each tail bound $Bq/R$. In particular $$\left|\int f\,d\mu_i-\int f\,d\nu\right|\le\frac{2Bq}{R}+\left|\int\chi_R f\,d\mu_i-\int\chi_R f\,d\nu\right|.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p457-010815.svg)
+
+### Page 458
+
+$$\tfrac12\left(\int_{\mathbb S^2}P(\theta)\,d\theta\right)\int_0^\infty r^{j+2}(m^2+r^2)^{(k-1)/2}e^{-s\sqrt{m^2+r^2}}\,dr.\tag{TR16}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p458-010825.svg)
+
+### Page 466
+
+$$\le\left(\int|q|^2\prod_i(1+|k_i|)^{-2d}d\lambda^n\right)^{1/2}\left(\int(1+|k|)^{-4}d\lambda(k)\right)^{n/2}<\infty.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p466-010977.svg)
+
+### Page 467
+
+$$T_b[P_K(D_i)q](f)=T_b[q](P_K(2^{-3-b}C_2)f).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p467-010990.svg)
+
+### Page 468
+
+Cauchy–Schwarz gives integrability. Orthogonal sector decomposition gives the convergent expansion $$\langle x,\mathcal E(h)\rangle=e^{-\|z_h\|^2/2}\sum_{n\ge0}\frac{i^n}{\sqrt{n!}}L_x(h,\ldots,h).\tag{TR37}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p468-010994.svg)
+
+### Page 469
+
+$$n!B(g_1,\ldots,g_n)=\sum_{S\subset\{1,\ldots,n\}}(-1)^{n-|S|}b\left(\sum_{j\in S}g_j\right).$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p469-011015.svg)
+
+Each real sum has the same remote support condition; the empty sum is zero for $n>0$. Hence the diagonal equality recovers every mixed real list. Real/imaginary decomposition then transports the complex identity with conjugated tests on its conjugate side, as specified in the source. For fixed momentum and all other labels, projector removal is the finite sum identity $$\sum_a\overline{x_a}\sum_b\Pi_{ab}(k)v_b=\sum_b\overline{(\Pi(k)x)_b}v_b=\sum_b\overline{x_b}v_b.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p469-011016.svg)
+
+### Page 470
+
+All rounding addresses, magnifications and the continuous profile norm are retained. Their comparison error therefore still tends to zero on the separated moving plots. For $v_i\to v$ and $w_i\to w$ in this finite space, the recovered moment error has the explicit bound
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p470-017427.svg)
+
+$$\begin{aligned}&\left|\sum_{a,b}(v_i)_a(w_i)_b F_{i,ab}-\sum_{a,b}v_a w_b F_{0,ab}\right|\\&\le\sum_{a,b}|(v_i)_a(w_i)_b|\,|F_{i,ab}-F_{0,ab}|\\&\quad+\sum_{a,b}|(v_i)_a(w_i)_b-v_a w_b|\,|F_{0,ab}|\longrightarrow0.\end{aligned}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p470-017428.svg)
+
+### Page 471
+
+$$\left(\frac{\ell_i}{B_i}\right)^2\langle(B_i r_i^4\Theta)(r_i x)(B_i r_i^4\Theta)(r_i y)\rangle=\ell_i^2 r_i^8\langle\Theta(r_i x)\Theta(r_i y)\rangle.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p471-011040.svg)
+
+### Page 477
+
+Its norm is at most $$\|Q_i\|\le\|A\|\|V_i^{-1}\|(\|\mathcal L u_i\|\|e_i s_i w_i\|+|e_i\mathcal L(w_i)|)\longrightarrow0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p477-011165.svg)
+
+### Page 478
+
+For the secondary surgery terms indexed by a finite set $I$, let $Q_i$ be their supports and $g_i$ their derivative envelopes before multiplying by the difference coefficient. The actual summable tail bound is $$\sum_{i\in I}e^{s_0\operatorname{cover}(Q_i)}\left|\frac{\mathrm{teas}_i}{h}\right|g_i\le\sigma_x.\tag{LCE3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p478-019285.svg)
+
+### Page 482
+
+$$\mathcal M(\theta^{-2}(\operatorname{altoD} V_a)_a)=\tfrac1{12}\operatorname{Re}\operatorname{Holt}(V).\tag{TR53}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p482-011294.svg)
+
+The regular split $y+D=K$ and additivity of cards prove exactness. The central $K$ has zero Holt contraction by local cancellation. The $B$ contraction differs from $\mathrm{midPay}/12$ by at most $\mathrm{calorie}/12$. The four other terms $W,\operatorname{altoD}D,E,F$, after $\theta^{-2}$, each have coefficient norm at most $\operatorname{Wave}(-1)$. Thus $$\left|\mathcal M(\theta^{-2}V)-\frac{\mathrm{midPay}}{12}\right|\le4\|\mathcal M\|\operatorname{Wave}(-1)+\frac{\mathrm{calorie}}{12}.\tag{TR55}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p482-011298.svg)
+
+### Page 483
+
+$$\mathrm{midPay}_i=\operatorname{Re}\left(\mathrm{crest}_i-\tfrac12\sum_{d,a}\mathrm{floft}_{d,a,i}\right)\longrightarrow-12g.\tag{TR59}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p483-011348.svg)
+
+### Page 487
+
+$$\exists C_{d,a,b}\ge0\quad\forall\delta>0\ \forall(\mu_n)_n,\quad[\delta\le\mu_n\le1\ \forall n]\implies|\mathcal K_{d,a,b,n}(\mu_n)|\le C_{d,a,b}\mu_n^{-1}\quad\text{eventually}.\tag{LR3}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p487-011439.svg)
+
+### Page 488
+
+with common $A,D\ge0$ for $0<\mu\le1$ and $$P_G(k)=4C_{\mathrm{adj}}\left(k_1^2/r^6-4k_1^2 k_0^2/r^8-r^{-4}\right).\tag{TR66}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p488-011451.svg)
+
+### Page 489
+
+$$\tfrac14-\tfrac4{24}-1=-\tfrac{11}{12},\qquad c_4\,4C_{\mathrm{adj}}\left(-\tfrac{11}{12}\right)2\pi^2=-\frac{11C_{\mathrm{adj}}}{24\pi^2}=-g.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p489-011474.svg)
+
+$$\alpha(\mu)+g\log(1/\mu)=c_4\operatorname{Re}\left[\int_{r\le\mu}F_\mu+\int_{\mathcal A_\mu}(F_\mu-P_G)+\int_{\mathcal B\cap\{r>1\}}F_\mu\right].$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p489-011475.svg)
+
+### Page 495
+
+$$\left.\frac{d}{dt}(c_G t^{-8})\right|_{t=1}=-8c_G=B_0\ne0.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p495-011634.svg)
+
+### Page 500
+
+To detect TS4, retain local coefficient families for $X_k-\beta_k Z_k$ in the same region, with window $\mathrm{Sliver}=\max(\mathrm{canvasR}+8,\mathrm{townD}+1)$. It contains both surgery and divergence film towers and is subpower; site count and total uniform allowance are eventually at most clock to the fourth power, fitting the common chamber. On the healthy region the exact film difference is the surgery marker plus centered normalization. Surgery error divided by its small normalization is at most $e^{-\mathrm{prism}}$. Outside, use the sum of uniform film bounds with the same fourth-power allowance. No continuity of the hard healthy indicator is asserted. For each fixed degree-four free spectator, the coefficient-limit bound is $$\left|S\left(x_i;\,a_i^5\operatorname{project}(X_{k_i}-\beta_{k_i}Z_{k_i}),U_i^{(4)}w\right)\right|\le\operatorname{Tau}(j_i,-100).\tag{TS5}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p500-019420.svg)
+
+### Page 501
+
+at physical scale $a_i b_i$, by chart linearity, exact coupling cancellation and degree-five scaling. Thus each tested response is bounded by $\widehat\beta_{k_i}^p\operatorname{tiltCap}(j_i)^5\operatorname{Tau}(j_i,-100)\to0$: clock and tilt have rate zero and Tau has strictly negative rate. The real invariant-vector detector from these degree-four tests and the same frame comparison recovers vector convergence, proving TS4 on the exact combination. This is (TS4); the estimate is proved on the exact degree-five near-kernel combination rather than inferred from its unweighted limit. At summit $k=k(i)$, $x=\widehat\beta_k$, fixed surgery order $m$, write the finite marker $$M_m(U)=\sum_{\alpha\in\mathcal A_{m,x}}\frac{w_{m,\alpha}}{\rho(x)}L_\alpha(U).\tag{TS6}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p501-011729.svg)
+
+The fixed lattice placements, near point, origin and eventual nonwrapping volume tail remain unchanged. Their normalized Haar/Wilson readout therefore gives the same lattice two-point moments and the same common coefficient/correlation refinement. Thus the horizontal TS5 reading recovers the original bound for every fixed degree-four spectator. The first insertion’s coordinate recovery is exactly $$U_i^{(5)}(\widehat\beta_{k_i}^p s_i(v_{k_i}))=\widehat\beta_{k_i}^p b_i^5 a_i^5\operatorname{project}(X_{k_i}-\beta_{k_i}Z_{k_i}),$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p501-019423.svg)
+
+### Page 506
+
+For a reversed link use the equivalent reversed multiplication in (TS10). The current is gauge covariant at the source, so the covariance of $J$ and $\nu$ is exactly the one required there. The step $h=\theta x^{-1/24}$, with its fixed node multiples, eventually satisfies the stronger chart condition $64D\le\theta$; thus it also satisfies the $8D\le\theta$ flag condition of (TS10). Let $\mathscr L_{e,t_i h}(U)$ be this lens with the finite stock exponent, and sum over the active links, color basis indices and nodes: $$\mathfrak M(U)=\frac1h\sum_{e,c}\sum_{i<m}w_i\,\mathscr L_{e,t_i h}(U).\tag{TS11}$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p506-011860.svg)
+
+up to the explicitly retained finite-shelf approximation, uniformly at most $e^{-\operatorname{prism}(x)}$ after division by $h$. The shelves are exhausted only after choosing this error allowance, so division by $h$ is paid in their selection. The normalization and support costs in the routed estimate can be read directly from (TS11): $$\sum_{e,c,i}|w_i|/h\le\operatorname{card}_B(x)\left(\sum_{i<m}|w_i|\right)/h\le x^2$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p506-011863.svg)
+
+### Page 508
+
+$$\mathcal R\left(\lim_{N\to\infty} C_{N,L}^Z\right)=\lim_{N\to\infty}C_{N,L},\qquad \mathcal R\left(\lim_{j\to\infty}\lim_{N\to\infty} C^Z_{N,L_j}\right)=\lim_{j\to\infty}\lim_{N\to\infty} C_{N,L_j}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p508-011880.svg)
+
+### Page 527
+
+$$E_0-r_0=\frac{m_-S(FT-aH)}{Ug},\qquad\frac S{m_+}\left(\frac Tg-\frac HU\right)=\frac{S(TU-Hg)}{m_+ Ug}=\frac{m_-S(FT-aH)}{Ug}.$$
+
+[Vector source](/publications/source-lift/yang-mills-reconstruction/math/p527-012091.svg)

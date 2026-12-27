@@ -415,7 +415,7 @@
       549.5487670898438,
       561.165771484375
     ],
-    "text": "The product of the two setting histograms is sufficient for this likelihood task: under the declared\nconditional product law, all permutations with the same histogram have identical likelihood ratios.\nThe complete ordered physical archive is retained; the decoder’s sufficient statistic does not erase\nor return it to the source. For fixed setting counts, there are only\n\u0000nX+2\n2\n\u0001\u0000nY +2\n2\n\u0001 histograms. Their\nrational probabilities can already be computed in polynomial time here; the ETH algorithm is not\nneeded or claimed to speed this simple special case.\nWrite the four likelihoods at record o as PX+(o), PX−(o), PY +(o), PY −(o). For any α ∈[0, 1], every\ndecoder has worst-case error at least"
+    "text": "The product of the two setting histograms is sufficient for this likelihood task: under the declared\nconditional product law, all permutations with the same histogram have identical likelihood ratios.\nThe complete ordered physical archive is retained; the decoder’s sufficient statistic does not erase\nor return it to the source. For fixed setting counts, there are only\n(nX+2\n2\n)(nY +2\n2\n) histograms. Their\nrational probabilities can already be computed in polynomial time here; the ETH algorithm is not\nneeded or claimed to speed this simple special case.\nWrite the four likelihoods at record o as PX+(o), PX−(o), PY +(o), PY −(o). For any α ∈[0, 1], every\ndecoder has worst-case error at least"
   },
   {
     "page": 4,
@@ -800,7 +800,7 @@
       547.75146484375,
       530.3588256835938
     ],
-    "text": "Homogeneity permits division by the integer gcd of a weight vector, giving an exact rational memoized\ncomputation. Every action is included at each node. Selecting a minimizing action and then a\nterminal Bayes decision attains the lower bound. The preceding symmetry promotes the root value\nVB(1, 1, 1, 1)/4 to minimax equality over all randomized, nonanticipating protocols using this menu.\nFor nonadaptive protocols, conditional product likelihoods imply that an action sequence’s Bayes\nrisk depends only on its four action counts. Enumerate all\n\u0000B+3\n3\n\u0001 count allocations and all ternary\nhistograms within each setting. At a histogram the multiplicity-weighted contribution is the minimum of\nits two target likelihood sums, divided by four. This is an integer sum over 125B, with exact multinomial\nmultiplicities. A mixture of schedules has average Bayes risk at least the smallest component risk. Root\nsymmetrization of a minimizing schedule gives the matching minimax upper bound, so this comparator\nincludes every randomized nonadaptive schedule and terminal decision rule in the same menu."
+    "text": "Homogeneity permits division by the integer gcd of a weight vector, giving an exact rational memoized\ncomputation. Every action is included at each node. Selecting a minimizing action and then a\nterminal Bayes decision attains the lower bound. The preceding symmetry promotes the root value\nVB(1, 1, 1, 1)/4 to minimax equality over all randomized, nonanticipating protocols using this menu.\nFor nonadaptive protocols, conditional product likelihoods imply that an action sequence’s Bayes\nrisk depends only on its four action counts. Enumerate all\n(B+3\n3\n) count allocations and all ternary\nhistograms within each setting. At a histogram the multiplicity-weighted contribution is the minimum of\nits two target likelihood sums, divided by four. This is an integer sum over 125B, with exact multinomial\nmultiplicities. A mixture of schedules has average Bayes risk at least the smallest component risk. Root\nsymmetrization of a minimizing schedule gives the matching minimax upper bound, so this comparator\nincludes every randomized nonadaptive schedule and terminal decision rule in the same menu."
   },
   {
     "page": 7,
@@ -1295,7 +1295,7 @@
       342.2265319824219,
       515.72021484375
     ],
-    "text": "0 ≤Vt(w) −Lt(w) ≤t\n\u0012 4"
+    "text": "0 ≤Vt(w) −Lt(w) ≤t\n( 4"
   },
   {
     "page": 10,
@@ -1328,7 +1328,7 @@
       394.6317138671875,
       514.726318359375
     ],
-    "text": "\u0013\n."
+    "text": ")\n."
   },
   {
     "page": 10,
@@ -1405,7 +1405,7 @@
       549.5551147460938,
       310.3567810058594
     ],
-    "text": "They are deliberately coarse and do not improve the existing small-horizon closed forms. Replays\nat (4, 8) and (8, 8) verify the same algorithm under coarser interpolation; exact results are supplied.\nThere are\n\u0000M+3\n3\n\u0001 belief points, 4N actions and three outcomes; a straightforward backup has O(tNM3)\nrational operations and O(NM3) cached interpolation storage. Each child needs at most four vertices.\nBit complexity is additional and depends on the exact rational directions and horizon.\nTo force the conservative allowance below 10−4 at thirteen trials, one sufficient choice is M >\n1,040,000 together with a correspondingly large angular resolution. A full uniform grid is therefore\nimpractical as an immediate endpoint solver. Targeted refinements, stronger continuation bounds or a\ndifferent structure could improve it, but were not established here. We record this limit rather than\npropose an enormous unperformed run. The branch’s current threshold statement remains [13, 14] for\neach class."
+    "text": "They are deliberately coarse and do not improve the existing small-horizon closed forms. Replays\nat (4, 8) and (8, 8) verify the same algorithm under coarser interpolation; exact results are supplied.\nThere are\n(M+3\n3\n) belief points, 4N actions and three outcomes; a straightforward backup has O(tNM3)\nrational operations and O(NM3) cached interpolation storage. Each child needs at most four vertices.\nBit complexity is additional and depends on the exact rational directions and horizon.\nTo force the conservative allowance below 10−4 at thirteen trials, one sufficient choice is M >\n1,040,000 together with a correspondingly large angular resolution. A full uniform grid is therefore\nimpractical as an immediate endpoint solver. Targeted refinements, stronger continuation bounds or a\ndifferent structure could improve it, but were not established here. We record this limit rather than\npropose an enormous unperformed run. The branch’s current threshold statement remains [13, 14] for\neach class."
   },
   {
     "page": 11,
@@ -1504,7 +1504,7 @@
       547.2676391601562,
       132.351806640625
     ],
-    "text": "Theorem 4.1 (Exact frozen-policy nuisance polynomial). For every such B-trial reader, each label risk\nis a rational polynomial qh(e, u, w) of total degree at most B. Its coefficients are computed bottom-up\nby the same three-child recurrence as the risk itself, with polynomial rather than scalar arithmetic. The\nnumber of possible monomials per label and node is at most\n\u0000B+3\n3\n\u0001. For gain floor ah > 0, the exact\nphysical parameter domain is"
+    "text": "Theorem 4.1 (Exact frozen-policy nuisance polynomial). For every such B-trial reader, each label risk\nis a rational polynomial qh(e, u, w) of total degree at most B. Its coefficients are computed bottom-up\nby the same three-child recurrence as the risk itself, with polynomial rather than scalar arithmetic. The\nnumber of possible monomials per label and node is at most\n(B+3\n3\n). For gain floor ah > 0, the exact\nphysical parameter domain is"
   },
   {
     "page": 12,
@@ -1625,7 +1625,7 @@
       348.16790771484375,
       494.23291015625
     ],
-    "text": "\u0000ki\nβi\n\u0001"
+    "text": "(ki\nβi\n)"
   },
   {
     "page": 12,
@@ -1636,7 +1636,7 @@
       352.39971923828125,
       512.7098999023438
     ],
-    "text": "\u0000di\nβi\n\u0001."
+    "text": "(di\nβi\n)."
   },
   {
     "page": 12,
@@ -1900,7 +1900,7 @@
       391.5624694824219,
       246.979248046875
     ],
-    "text": "econt\nB\n≤egrid\nB\n≤econt\nB\n+ ϵB,\nϵB = 1 −\n\u0012\n1 −ηv"
+    "text": "econt\nB\n≤egrid\nB\n≤econt\nB\n+ ϵB,\nϵB = 1 −\n(\n1 −ηv"
   },
   {
     "page": 14,
@@ -1922,7 +1922,7 @@
       446.29290771484375,
       244.19790649414062
     ],
-    "text": "\u0013B\n≤Bηv"
+    "text": ")B\n≤Bηv"
   },
   {
     "page": 14,
@@ -2615,7 +2615,7 @@
       488.6968078613281,
       274.4249572753906
     ],
-    "text": "Pr\n\u0012\nmax\nh {| bAh −Ah|, | bBh −Bh|} > u or |bη −η| > w\n\u0013\n≤8e−Mu2/2 + 2e−8Mw2."
+    "text": "Pr\n(\nmax\nh {| bAh −Ah|, | bBh −Bh|} > u or |bη −η| > w\n)\n≤8e−Mu2/2 + 2e−8Mw2."
   },
   {
     "page": 19,
@@ -2637,7 +2637,7 @@
       333.6583251953125,
       381.8327941894531
     ],
-    "text": "M =\n\u0018\nmax\n\u001a2(k + 4)"
+    "text": "M =\n⌈\nmax\n{2(k + 4)"
   },
   {
     "page": 19,
@@ -2670,7 +2670,7 @@
       380.18316650390625,
       374.491943359375
     ],
-    "text": "\u001b\u0019"
+    "text": "}⌉"
   },
   {
     "page": 19,

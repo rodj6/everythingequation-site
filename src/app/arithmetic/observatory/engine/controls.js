@@ -58,6 +58,7 @@ function start(record,params=new URLSearchParams()) {
  else if(!Object.keys(overrides).length)setStep(record.step)
  Object.assign(cam,record.view,readNumbers(params,cameraLimits))
  clock=record.clock
+ view.settled=false
  $('pan').setAttribute('aria-pressed','false')
  $('speed').value='1'
  invalidate()
@@ -98,10 +99,20 @@ function invalidate(){
  wake()
 }
 function halt(){cancelAnimationFrame(frame);frame=0;now=0}
+// What eases between one setting and the next: the view, the lamp and the picture itself.
+// The measurement on the sheet is always the exact one for the current settings.
+const sheet=document.createElement('canvas'),earlier=document.createElement('canvas'),blend=document.createElement('canvas')
+const light={x:-.1,y:.05,power:0},aim={x:rest.x,y:rest.y}
+const view={...defaults(),settled:false}
+let fade=1,morphing=false,shown=step,soft=false,beat=false
+function morph(){if(!reduce.matches&&sheet.width&&light.power>.2)morphing=true}
+function copy(from,to){
+ if(to.width!==from.width||to.height!==from.height){to.width=from.width;to.height=from.height}
+ const g=to.getContext('2d');g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(from,0,0);return g
+}
 function animate(t){
  frame=0
- const elapsed=now?min(t-now,100):0
- if(now && elapsed<32&&!dirty){wake();return}
+ const elapsed=now?min(t-now,100):16
  now=t
  if(playing){
   timer+=elapsed*Number($('speed').value)
@@ -112,15 +123,62 @@ function animate(t){
   }
   if(!reduce.matches&&(scene===0||scene===1&&!S.res)){clock+=elapsed;dirty=true}
  }
- if(dirty&&canvas.clientWidth&&canvas.clientHeight){
-  render(canvas,canvas.clientWidth,canvas.clientHeight,min(2.2,devicePixelRatio),S,D,cam,clock,step)
+ if(!canvas.clientWidth||!canvas.clientHeight){now=0;return}
+ const still=reduce.matches,near=(a,b,e)=>abs(a-b)<e,glide=ms=>still?1:1-exp(-elapsed/ms)
+ let turning=false
+ for(const key of ['yaw','pitch','zoom','panX','panY']){
+  if(view[key]===cam[key])continue
+  view[key]=!view.settled||near(view[key],cam[key],.0006)?cam[key]:view[key]+(cam[key]-view[key])*glide(drag?38:130)
+  turning=true
+ }
+ view.settled=true
+ // Only the edge pairs of Signs are drawn a fraction at a time.
+ const goal=step
+ if(shown!==goal){shown=scene!==8||near(shown,goal,.004)?goal:shown+(goal-shown)*glide(210);dirty=true}
+ // A moving view is drawn at standard resolution, and sharpened the moment it rests.
+ const quick=turning||!!drag,painting=dirty||turning||soft&&!quick,ratio=min(quick?1.25:2.2,devicePixelRatio)
+ soft=quick
+ if(painting){
+  if(morphing&&sheet.width){copy(fade<1?blend:sheet,earlier);fade=0;morphing=false}
+  moving=quick
+  cam.scale=paintScene(sheet,canvas.clientWidth,canvas.clientHeight,ratio,S,D,view,clock,shown)
   dirty=false
+  // Light each slide's track as far as its knob.
+  for(const e of root.querySelectorAll('input[type=range]'))e.style.setProperty('--at',(e.value-e.min)/(e.max-e.min||1))
   updateLegend()
   syncInspector()
  }
- if(playing)wake()
+ const fading=fade<1
+ if(fading){
+  fade=still||earlier.width!==sheet.width||earlier.height!==sheet.height?1:min(1,fade+elapsed/320)
+  if(fade<1){
+   const g=copy(earlier,blend),m=fade*fade*(3-2*fade)
+   g.globalCompositeOperation='copy';g.globalAlpha=1-m;g.drawImage(earlier,0,0)
+   g.globalCompositeOperation='lighter';g.globalAlpha=m;g.drawImage(sheet,0,0)
+   g.globalAlpha=1
+  }
+ }
+ const picture=fade<1?blend:sheet
+ // The soft shadows need only every second frame of a moving view.
+ beat=quick&&!beat
+ if((painting||fading)&&(!quick||beat))castScene(picture)
+ let lit=false
+ for(const [key,to,ms] of [['x',aim.x,190],['y',aim.y,190],['power',1,340]]){
+  if(light[key]===to)continue
+  light[key]=near(light[key],to,.0015)?to:light[key]+(to-light[key])*glide(ms);lit=true
+ }
+ if(painting||fading||lit)lightScene(canvas,ratio,picture,light,light.power)
+ if(playing||turning||fading||lit||soft||shown!==goal||dirty)wake()
  else now=0
 }
+// The pointer carries the lamp. It goes back to its hook when the pointer leaves.
+canvas.addEventListener('pointermove',e=>{
+ if(reduce.matches)return
+ const box=canvas.getBoundingClientRect()
+ aim.x=clamp((e.clientX-box.left)/box.width,0,1);aim.y=clamp((e.clientY-box.top)/box.height,0,1);wake()
+},options)
+canvas.addEventListener('pointerleave',()=>{aim.x=rest.x;aim.y=rest.y;wake()},options)
+document.fonts?.ready.then(()=>{if(!disposed)invalidate()})
 // Mirror the drawing in text. Large point sets are searched on demand instead
 // of creating a keyboard stop or DOM element per lattice point.
 let cursor=0
@@ -172,6 +230,7 @@ function dispose(){
  hits=[]
  ctx=null
  canvas.width=canvas.height=0
+ for(const e of [sheet,earlier,blend,cast.warm,cast.cool,cast.glow,bench])if(e)e.width=e.height=0
  root.querySelector('.ao-workspace').hidden=true
  delete root.dataset.ready
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DoiNote, Honesty, Section, Wayfinding } from "@/components/rh-museum/frame";
+import { DoiNote, Honesty, Relief, Section, Wayfinding } from "@/components/rh-museum/frame";
 import { axiomGallery } from "@/config/rh-museum-axiom";
 import { openAiGallery } from "@/config/rh-museum-openai";
 import { rhMuseum } from "@/config/rh-museum";
@@ -25,6 +25,7 @@ export default function Coverage() {
     <>
       <Wayfinding />
       <header className="rhm-wrap rhm-exhibit-head">
+        <Relief name="reader" />
         <p className="rhm-label">Index · Version {paper.version}, the Axiom Math preprint and OpenAI&rsquo;s paper</p>
         <h1>Source-to-museum index</h1>
         <p className="rhm-lede">Nothing of the mathematics is left behind a download. This page lists every chapter of the written account with the reader page that carries it in full, and every section of Axiom Math&rsquo;s preprint with the place in the gallery that presents it. The counts are made from the LaTeX source and from the web edition separately, and compared.</p>

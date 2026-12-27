@@ -1,5 +1,9 @@
 # EverythingEquation research integration
 
+## 19 December 2026 · Observatory research
+
+[Two Geometries of Arithmetic Sign Classes](two-geometries/INTEGRATION.md) adds a paper arising from Signs alongside the six-paper core. See [edition evidence](two-geometries/EDITION.md), [exhibits and finite checks](two-geometries/SIGNS.md), [comparison decisions](two-geometries/discovery.md) and [older source regressions](two-geometries/source-regression.md). Earlier dated measurements remain historical.
+
 Offline work only. Preserve local changes and all historical versions. No commit, deployment or external manuscript processing. The publication catalogue lists the authorised editions. Only registered public material may enter research exports.
 
 ## Baseline

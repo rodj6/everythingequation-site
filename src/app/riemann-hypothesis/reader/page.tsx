@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DoiNote, ExhibitFooter, StatusRow, Wayfinding } from "@/components/rh-museum/frame";
+import { DoiNote, ExhibitFooter, Relief, StatusRow, Wayfinding } from "@/components/rh-museum/frame";
 import ReaderSearch from "@/components/rh-museum/reader-search";
 import { paperIdentityLine, rhMuseum } from "@/config/rh-museum";
 import { exhibitBySlug, exhibitUrl } from "@/lib/rh-museum/exhibits";
@@ -34,7 +34,8 @@ export default async function ReaderIndex() {
   return (
     <>
       <Wayfinding current={slug} />
-      <div className="rhm-wrap" style={{ paddingBlock: "clamp(2rem, 1.4rem + 3vw, 3.75rem) 1rem" }}>
+      <div className="rhm-wrap rhm-reader-hall" style={{ paddingBlock: "clamp(2rem, 1.4rem + 3vw, 3.75rem) 1rem" }}>
+        <Relief name={slug} />
         <p className="rhm-label">Room {exhibit.room} · The reader · Version {paper.version}</p>
         <h1 style={{ fontSize: "clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem)", lineHeight: 1.08, margin: "0.6rem 0 0", maxWidth: "24ch" }}>{paper.title}</h1>
         <p className="rhm-lede" style={{ fontSize: "1.1rem", marginTop: "0.9rem" }}>A written account by {paper.author} of the proof found by {rhMuseum.credits.proof}. It follows the route of the shorter formal proof of {rhMuseum.credits.shorterProof}.</p>

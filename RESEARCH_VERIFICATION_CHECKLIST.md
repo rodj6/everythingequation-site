@@ -36,6 +36,21 @@ For changes affecting the arithmetic instruments or their sources, follow the [O
 
 Run `node research-audit/arithmetic-observatory/verify-mathematics.mjs --check`. On the local production build run `node research-audit/arithmetic-observatory/connections.mjs http://127.0.0.1:3218`, `node research-audit/arithmetic-observatory/discovery-browser.mjs` and the five modes of `research-audit/arithmetic-observatory/browser.mjs` described in the guide. Review the results and actual screenshots. Verify the public manifest, every instrument, every saved example, the film and gallery, exact passage backlinks, reduced motion and static reading with JavaScript unavailable. Test invalid inputs and a shared camera view. Do not include instruments in publication or theorem totals.
 
+## Observatory publication checks
+
+For the Signs publication run the following checks in addition to the six core, instruments and discovery checks. See the [audit and review sequence](research-audit/two-geometries/INTEGRATION.md) for the source scope and setup. Compare every change in the manuscript against the authoritative PDF. Investigate numerical discrepancies before refreshing references or ledgers.
+
+```sh
+node scripts/research/two-geometries.mjs
+python -B -X utf8 research-audit/two-geometries/compare.py
+python -B -X utf8 research-audit/two-geometries/appendix.py
+node --test scripts/research/two-geometries.test.mjs scripts/research/sign-exhibits.test.mjs
+```
+
+After the ordinary production build, use the existing Playwright settings and server on port 3218. Run `node research-audit/two-geometries/verify.mjs` and `node research-audit/two-geometries/signs-browser.mjs`. Inspect the images and check the paper’s passage anchors, input examples, cross-domain trails and signed coordinates. Verify the adapter output separately using [the security guide](SECURITY_HEADERS.md).
+
 ## Cross-domain release checks
+
+For the [five integrated editions](research-audit/shadow-release/README.md) check the independent source ledgers and run `python -B research-audit/shadow-release/reader-routes.py` after export. With the production server running on port 3218, repeat with `--served` and run `node research-audit/shadow-release/reader-journey.mjs`. Confirm that a proof in another chapter leads back to its statement. Test a discussion heading and an earlier source as well. Inspect the physical pages behind any changed notation or claim.
 
 Follow the [cross-domain checklist](research-audit/cross-domain-discovery/MAINTENANCE.md). Inspect research-audit/structural-review.json and every proposal added or lost. After update run npm run research:validate and npm run research:verify. Confirm the second update and clean output match. Run trail-check.mjs and served.mjs under research-audit/cross-domain-discovery, test the UI and repeat PDF checks for changed evidence. Verify an exact query in both directions, a closed decision, a negative example and a large-work text part. Confirm instruments do not inflate research counts.

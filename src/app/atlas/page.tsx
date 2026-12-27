@@ -5,6 +5,7 @@ import AtlasExperience from "@/components/atlas/atlas-experience";
 import AtlasIndex from "@/components/atlas/atlas-index";
 import AtlasPictureNote from "@/components/atlas/atlas-picture-note";
 import AtlasViewSections from "@/components/atlas/atlas-view-sections";
+import AtlasWorkedMark from "@/components/atlas/atlas-worked-mark";
 import { StatusLegend } from "@/components/atlas/atlas-status";
 import { atlasStats } from "@/data/reality-atlas";
 import { site } from "@/config/site";
@@ -82,6 +83,8 @@ export default function AtlasPage() {
       <AtlasExperience />
 
       <div className="atlas-below">
+        <AtlasWorkedMark />
+
         <section className="atlas-reading-note" aria-labelledby="atlas-reading-heading">
           <div>
             <p className="section-label">Reading the instrument</p>

@@ -145,9 +145,9 @@ which directly establishes (3). Moreover, for m ≠ 0, using ∫ (dσ)/(2π)e^{i
 
 with α̃_{−}^{a}_{m} cancelling identically. Hence L^{(2)}_{m} −[L_{m}^{(0)}, iG_{ξ}] reduces to the pure metric term (1)/(2)W^{ ′}_{m} := −(1)/(2)∫ (dσ)/(2π)e^{imσ}:h^{′}_{bc}J_{+}^{b}J_{−}^{c}:_{W} (h_{bc}^{′} := h_{bc} + ∂_{b}ξ_{c} + ∂_{c}ξ_{b}) whenever polynomial ξ_{a}(X) solves the pair of equations
 
-```text
-𝒪ξ_{a}= 2A_{a} + δs_{a}, s · ξ −(1)/(2)∂· ξ= −(ϕ̂ + δs_{a}X^{a}). (A.6)
-```
+$$
+\mathcal O\xi_a=2A_a+\delta s_a,\qquad s\cdot\xi-\frac12\partial\cdot\xi=-(\hat\phi+\delta s_a X^a).\tag{A.6}
+$$
 
 In the boosted frame where s^{̂1} = √2 Q_{eﬀ} > 0 and s^{a} = 0 (a ≠ ̂1), 𝒪 = s^{̂1}∂_{̂1}− (1)/(2)□ is surjective on polynomials via the terminating iteration (s^{̂1}∂_{̂1})^{−1} ∑_{r≥0}((1)/(2)□(s^{̂1}∂̂_{1})^{−1})^{r}, giving a polynomial solution ξ_{a}^{(0)} of the first equation. Its residual in the second equation, B:= (s · ξ^{(0)}−(1)/(2)∂· ξ^{(0)}) +ϕ̂ + δs · X, satisfies
 
@@ -171,9 +171,9 @@ r=0|α|≤2^{ℝ3}
 
 On {k_{̂1}≥0}, the null denominator z(k) := k_{u}+iQ_{eﬀ}/√α^{′} satisfies |z(k)| ≥k_{u}≥ω_{1}(k)/√2 uniformly, giving the uniform derivative bounds |k_{i}/z(k)|≤√2, |∂_{kj}(k_{i}/z)|≲ω_{1}^{−1}, |∂_{kj}∂_{kl}(k_{i}/z)|≲ω_{1}^{−2}, and |∂_{k̂1}(k_{i}/z)|≲
 
-```text
-ω_{1}^{−1}.
-```
+$$
+\omega_1^{-1}.
+$$
 
 Lemma A.4 (Family B domain audit, weak Virasoro extension, and 𝒲_{3}^{+} continuity). Let ψ̃_{B}(k) = ψ̃_{1}^{comp}(k_{̂1}) ψ̃_{⊥}^{comp}(|k_{⊥}|) be any Family B packet (5.7)–(5.8) with ∆_{1}<k̄_{̂1} −1/√3α^{′}. Then:
 
@@ -194,9 +194,9 @@ test-vector domain 𝒟_{test} as all finite-level positive-frequency states bui
 
 (and identically for the cross-chirality bracket), in which every slot is bounded continuously on 𝒲_{3}^{+}×𝒲_{3}^{+} and therefore extends uniquely to all Φ, Ψ∈𝒟_{test}. Simultaneously, inside the combined commutator [L^{(0)}_{0} , L^{(2)}_{n}^{,B}], the fourth-order principal symbols of L^{(0)}_{0} L^{(2)}_{n}^{,B} and L^{(2)}_{n}^{,B}L^{(0)}_{0} cancel identically (verified symbolically in verify_01), leaving a differential operator of order ≤3 that maps Ψ_{0}[𝒲_{3}^{+}] directly into
 
-```text
-L^{2}(ℝ^{3}).
-```
+$$
+L^2(\mathbb R^3).
+$$
 
 (3) Explicit radial s-wave smooth mollification and Cauchy-data continuity. Let ρ_{δ}(q_{⊥})=δ^{−2}ρ(q_{⊥}/δ)∈
 

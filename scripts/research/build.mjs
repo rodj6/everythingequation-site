@@ -11,6 +11,7 @@ import {discover,taxonomy} from './discovery.mjs'
 import {publishTrails,relationParts} from './trails.mjs'
 import {guides} from '../../src/app/arithmetic/observatory/guide.ts'
 import {applyDecisions} from './decisions.mjs'
+import {readingIndex} from './reading-index.mjs'
 const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r\n','\n')
 const json=f=>JSON.parse(read(f))
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
@@ -43,6 +44,7 @@ export function validate(papers,records,edges){
   ensure(papersById.has(r.paper)&&r.text&&r.title&&r.url&&r.kind&&r.id.startsWith(r.paper+':'),'Invalid mathematical record '+r.id)
   ensure(r.structures.every(t=>Object.hasOwn(taxonomy,t)),'Unregistered structure '+r.id)
   if(r.parent)ensure(index.has(r.parent),'Orphaned annotation '+r.id)
+  if(r.cites)ensure(index.get(r.cites.id)?.identifier===r.cites.localIdentifier,'Unresolved bibliography '+r.id)
  }
  for(const e of edges){
   ensure(e.id&&e.type&&e.sources?.length&&e.target&&e.reason&&e.status&&e.evidence?.length,'Missing evidence '+e.id)
@@ -84,12 +86,13 @@ function generate(mode){
  const definitions=fs.existsSync('content/research-editions/annotations.json')?json('content/research-editions/annotations.json'):{}
  const papers=[...editions(),...sources()]
  const warning='PDF transcription. Verify fractions, indices, accents and layout in the typeset source before using this passage.'
- const pdfOrigins=new Set(['pdf-transcript','pdf-text','vector-transcript'])
+ const pdfOrigins=new Set(['pdf-transcript','pdf-text','vector-transcript','pdf-math-transcription'])
  for(const paper of papers){
   if(pdfOrigins.has(paper.extraction))paper.transcriptionWarning=warning
   for(const s of paper.sections)if(pdfOrigins.has(s.extraction||paper.extraction))s.transcriptionWarning=warning
  }
- const signature=digest(['records','discovery','sources','editions','source-text','decisions','build','comparisons','trails'].map(name=>read('scripts/research/'+name+'.mjs')))
+ const signature=digest(['records','discovery','sources','editions','source-text','decisions','build','comparisons','trails','transcript-evidence','argument-guide','reading-index','edition-links','edition-passages','reference-locations'].map(name=>read('scripts/research/'+name+'.mjs'))
+   .concat(['bibliography','argument-locations','experiments','reference-locations'].map(name=>read('content/research-editions/'+name+'.json'))))
  let hits=0
  const records=[],coverage=[],fingerprints={},seen=new Set()
  for(const p of papers){
@@ -119,6 +122,19 @@ function generate(mode){
  if(fs.existsSync(approvedFile))edges.push(...json(approvedFile))
  validate(papers,records,edges)
  const recordMap=new Map(records.map(r=>[r.id,r]))
+ const migrations=json('content/research-editions/record-aliases.json')
+ unique(migrations.map(m=>m.previous),'retired record')
+ const byWork={}
+ for(const {previous,current,originalUrl,reason} of migrations){
+   const live=recordMap.get(current)
+   ensure(!recordMap.has(previous)&&live&&previous.startsWith(live.paper+':')&&reason&&
+     // A duplicate in an archived PDF can point to the identical #page=N
+     // URL as the retained source. Other moves must stay inside this work.
+      (originalUrl===live.url||originalUrl.startsWith(worksById.get(live.paper).url+'/')||
+       (originalUrl===worksById.get(live.paper).url&&live.url.startsWith(originalUrl+'#'))),'Invalid legacy locator '+previous)
+   const aliases=byWork[live.paper]??={}
+   aliases[previous]=current
+ }
  for(const e of [...candidates,...retired]){
    for(const pin of e.evidence)if(pin.pdfSha256){
      const paper=worksById.get(pin.paper)
@@ -158,10 +174,10 @@ function generate(mode){
  }
  const locations=new Map(),works=[],chapters=[],facets={},byPaper=Object.groupBy(records,r=>r.paper)
  for(const p of papers){
-  const {sections,dependencies,...meta}=p
+  const {sections,dependencies,mathMacros,...meta}=p
   const all=byPaper[p.id]||[],local=relevant.get(p.id)||[]
   const parts=[],textParts=[]
-  const sectionRows=sections.map(({blocks,anchors,labelLocations,...s})=>({...s,paper:p.id,version:p.version,doi:p.doi}))
+  const sectionRows=sections.map(({blocks,anchors,labelLocations,evidence,grids,...s})=>({...s,paper:p.id,version:p.version,doi:p.doi}))
   for(const [i,chunk] of partitions(sectionRows).entries()){
    const path=output('text/'+p.id+'/'+i+'.json',chunk)
    textParts.push({path,sections:chunk.map(c=>c.id)})
@@ -172,8 +188,8 @@ function generate(mode){
    const path=output('records/'+p.id+'/'+i+'.json',chunk)
    parts.push(path)
    for(const row of chunk){
-    const {id,kind,title,section,structures,status,url,page}=row
-    summaries.push({id,kind,title,section,structures,status,url,page,part:i})
+    const {id,kind,title,section,structures,status,url,page,pageSource}=row
+    summaries.push({id,kind,title,section,structures,status,url,page,pageSource,part:i})
     for(const tag of structures){
       const index=facets[tag]??={}
       const entry=index[p.id]??={}
@@ -187,10 +203,14 @@ function generate(mode){
   const textIndex=new Map(textParts.flatMap(t=>t.sections.map(s=>[s,t.path])))
   for(const r of summaries)locations.set(r.id,{record:parts[r.part],text:textIndex.get(r.section),relations:r.relations.map(i=>relations[i])})
   const info={...meta,recordCount:all.length,checksum:fingerprints[p.id],chapterCount:sections.length,linkCount:local.length,candidates:local.filter(r=>r.id.startsWith('discovery-')&&r.status==='proposed').length,structures:[...new Set(all.flatMap(r=>r.structures))],kinds:[...new Set(all.map(r=>r.kind))],index:prefix+'work/'+p.id+'.json'}
+  const reading=readingIndex(p,all,local)
+  if(reading)info.readingIndex=output('reading/'+p.id+'.json',reading)
   works.push(info)
-  output('work/'+p.id+'.json',{...info,parts,textParts,relations,records:summaries,chapters:sectionRows.map(({title,url,id,page})=>({title,url,id,page}))})
+  // Macro names can have different meanings in different works. Ship
+  // definitions with the selected work, outside the global catalogue.
+  output('work/'+p.id+'.json',{...info,parts,textParts,relations,mathMacros,aliases:byWork[p.id],records:summaries,chapters:sectionRows.map(({title,url,id,page})=>({title,url,id,page}))})
   const cov=coverage.find(c=>c.id===p.id)
-  const evidenceFile=p.extraction==='pdf-transcript'?audit+p.id+'/source-map.json':audit+'editorial-audit-'+p.id+'.json'
+  const evidenceFile=p.extraction==='pdf-math-transcription'?audit+p.id+'/pdf-comparison.json':p.extraction==='pdf-transcript'?audit+p.id+'/source-map.json':audit+'editorial-audit-'+p.id+'.json'
   if(fs.existsSync(evidenceFile)){
     const auditData=json(evidenceFile)
     ensure((auditData.pdfSHA256||auditData.sha256)===p.sha256&&!auditData.issues?.length&&auditData.chapters.length===sections.length,'Stale or incomplete reading audit '+p.id)
@@ -211,7 +231,7 @@ function generate(mode){
         if(evidence.markdownSHA256)ensure(digest(read(stem+'.md'))===evidence.markdownSHA256,'Review changed chapter text '+chapter.url)
       }
     }
-    cov.independentReview=(p.extraction==='pdf-transcript'?'PDF page, glyph, transcript and anchor comparison. Positional notation remains provisional. ':'Author TeX and rendered source comparison. ')+'See '+evidenceFile+'. Mathematical validity outside this check.'
+    cov.independentReview=(p.extraction==='pdf-math-transcription'?'Website PDF transcription and chapter digest comparison. No independent mathematical review. ':p.extraction==='pdf-transcript'?'PDF page, glyph, transcript and anchor comparison. Positional notation remains provisional. ':'Author TeX and rendered source comparison. ')+'See '+evidenceFile+'. Mathematical validity outside this check.'
   }
   cov.sourceAvailability=p.coverageNote?'Partial indexed public text':'Indexed public text'
   if(p.coverageNote){
@@ -219,11 +239,13 @@ function generate(mode){
     cov.compiledChapters=p.compiledChapterCount
     cov.totalChapters=p.totalChapterCount
   }
-  cov.publicationDate=p.publicationDate||p.date||null
+  cov.publicationDate=p.publicationDate||(p.dateKind==='web-edition'?null:p.date)||null
+  if(p.dateKind==='web-edition')cov.webEditionDate=p.date
   cov.provenanceWarning=p.pdfComparison?.startsWith('Site edition')?p.pdfComparison:undefined
   Object.assign(cov,{recordIndex:info.index,relations:local.length,candidates:info.candidates,comparison:p.status==='current'?'Considered for matching':'Archive, excluded from active matching'})
  }
  dataset('papers',works)
+ dataset('migrations',migrations.map(m=>({id:m.previous,...m,url:recordMap.get(m.current).url})))
  dataset('corpus',chapters)
  dataset('structures',Object.entries(taxonomy).map(([id,description])=>({id,description,index:output('structure/'+id+'.json',facets[id]||{})})))
  for(const [kind,rows] of groups(records,r=>r.kind))dataset(lists[kind]||kind+'s',rows)
@@ -240,7 +262,9 @@ function generate(mode){
  const gate=audit+'research-lock.json'
  const old=fs.existsSync(gate)?json(gate):null
  if(mode!=='update')ensure(same(old,lock),'Research inputs changed. Review sources, then run npm run research:update and npm run research:verify.')
- const manifest={format:'EverythingEquation research graph',schema:1,revision:digest(lock),latestPublication:works.map(p=>p.date).filter(Boolean).sort().at(-1),guide:'/llms-full.txt',trails,illustrations:prefix+'illustrations.json',scope:'Machine extraction, not formal verification. Consult the cited edition. Exclude proposed links from established premises.',counts,files}
+ const latestPublication=works.filter(p=>p.dateKind!=='web-edition').map(p=>p.date).filter(Boolean).sort().at(-1)
+ const latestWebEdition=works.filter(p=>p.dateKind==='web-edition').map(p=>p.date).filter(Boolean).sort().at(-1)
+ const manifest={format:'EverythingEquation research graph',schema:1,revision:digest(lock),latestPublication,latestWebEdition,guide:'/llms-full.txt',trails,illustrations:prefix+'illustrations.json',scope:'Machine extraction, not formal verification. Consult the cited edition. Exclude proposed links from established premises.',counts,files}
  const final=js(manifest)
  // Only retire previously generated resources with the original checksum.
  // An unexpected file under the export directory always requires inspection.

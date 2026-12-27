@@ -147,11 +147,7 @@ For the longitudinal term, set A:=M_{0}^{2}+ s≥M^{ 2}_{0} and rescale h_{s}(u)
 
 • By fourth-order Taylor remainder, |(1)/(2)(h_{s}(̄k̂_{1}+δ)+h_{s}(̄k̂_{1}−δ))−h_{s}(̄k̂_{1})−(1)/(2)h^{′′}_{s}(̄k̂_{1})δ^{2}| ≤(9ω0)/(24M_{0}^{5})δ^{4}=(63√33)/(10648)α^{′2}δ^{4}.
 
-```text
-̄2 2
-```
-
-Finally, at s = 0, (1)/(2)h^{′′}_{0}(̄k̂_{1})⟨δ^{2}⟩=(3k_{̂1}−ω_{0})/(4ω_{0}^{4})σ_{1}^{2}= −(9)/(9604)α^{′}σ_{1}^{2}, while (∂)/(∂s)h^{′′}_{s}(̄k̂_{1}) =(3ω0)/(2)(ω_{0}^{2}−5̄k_{̂1}^{2}+s)(ω_{0}^{2}+s)^{−7/2} achieves its global maximum modulus on s≥0 at s=0 with value (7533)/(235298)α^{′2} (verify_02 Check [4]). Multiplying by (1)/(2)⟨δ^{2}⟩s =(1)/(4)σ_{1}^{2}s gives the cross term (7533)/(941192)α^{′2}σ_{1}^{2}σ_{⊥}^{2}, proving (6.10)–(6.12).
+Finally, at s = 0, $\tfrac12 h_0''(\bar k_{\hat1})\langle\delta^2\rangle=\frac{3\bar k_{\hat1}^2-\omega_0^2}{4\omega_0^4}\sigma_1^2=-\frac9{9604}\alpha'\sigma_1^2$, while (∂)/(∂s)h^{′′}_{s}(̄k̂_{1}) =(3ω0)/(2)(ω_{0}^{2}−5̄k_{̂1}^{2}+s)(ω_{0}^{2}+s)^{−7/2} achieves its global maximum modulus on s≥0 at s=0 with value (7533)/(235298)α^{′2} (verify_02 Check [4]). Multiplying by (1)/(2)⟨δ^{2}⟩s =(1)/(4)σ_{1}^{2}s gives the cross term (7533)/(941192)α^{′2}σ_{1}^{2}σ_{⊥}^{2}, proving (6.10)–(6.12).
 
 ## 6.4 Main Theorem: cutoff-independent first-variation gravitational Faraday correspondence
 
@@ -181,11 +177,9 @@ the detector, ∆τ_{0}, and Λ ≥ 2 fixed, the exact first derivatives at ε^{
 
 clock slices – exist rigorously on L^{2}(ℝ^{3}) ⊗P_{Λ}ℱ_{mat} ⊗ℱ_{gh}, satisfy ℛ^{Q,}_{1}^{(Λ)}(0) = ℛ^{E,}_{1}^{(Λ)}(0; c_{E}) = 0 on the initial slice, and on the final slice t_{1}= α^{′}ω_{0}∆τ_{0} yield
 
-```text
-ℛ^{Q,}_{1}^{(Λ)}(t_{1}) := (∂)/(∂(ε^{2}))|||| ℛ^{Q,}_{UR}^{(Λ)}(ε^{2}; t_{1}) = 8∆τ_{0}∫ d^{3}k | ̃ψ(k)|^{2}(ω_{0})/(ω_{1}(k)), (6.13)
-||||ε^{2}=0 ℝ^{3}
-ℛ^{E,}_{1}^{(Λ)}(∆τ_{0}; c_{E}) := (∂)/(∂(ε^{2}))_{ε2=0}ℛ^{E,}_{UR}^{(Λ)}(ε^{2}; ∆τ_{0}; c_{E}) = 8∆τ_{0},
-```
+$$
+\begin{aligned}\mathcal R_1^{Q,(\Lambda)}(t_1)&:=\left.\frac{\partial}{\partial(\varepsilon^2)}\right|_{\varepsilon^2=0}\mathcal R_{U_R}^{Q,(\Lambda)}(\varepsilon^2;t_1)=8\Delta\tau_0\int_{\mathbb R^3}d^3k\,|\tilde\psi(\mathbf k)|^2\frac{\omega_0}{\omega_1(\mathbf k)},\\ \mathcal R_1^{E,(\Lambda)}(\Delta\tau_0;c_E)&:=\left.\frac{\partial}{\partial(\varepsilon^2)}\right|_{\varepsilon^2=0}\mathcal R_{U_R}^{E,(\Lambda)}(\varepsilon^2;\Delta\tau_0;c_E)=8\Delta\tau_0,\end{aligned}\tag{6.13}
+$$
 
 identically for both the orbital-inclusive detector (5.12) and the canonical Klein–Gordon packet-selective detector (5.17), and for all five orderings c_{E} ∈{−(1)/(3), 0, +(1)/(6), +(2)/(3), −(2)/(3)}. Outgoing d-wave (m_{orb}=±2) and radial-breathing leakage drop out of (6.13) identically.
 
@@ -209,9 +203,9 @@ Moreover, ℛ^{Q}_{1}[ ̃ψ](t_{1}) is strictly invariant under all admissible o
 
 the narrow-packet limit after Λ →∞ yields exact first-order gravitational Faraday correspondence between Scheme C and reduced Einstein quantization for both packet families, both detectors, and all five Einstein zero-mode orderings:
 
-```text
-_{σ1,σ}lim_{⊥→0+} ℛ^{Q}_{1}[ ̃ψ](t_{1}) = +8∆τ_{0} = ℛ^{E}_{1}[ ̃ψ_{⊥}](∆τ_{0}; c_{E}), (6.16)
-```
+$$
+\lim_{\sigma_1,\sigma_\perp\to0^+}\mathcal{R}_1^Q[\tilde{\psi}](t_1)=+8\Delta\tau_0=\mathcal{R}_1^E[\tilde{\psi}_\perp](\Delta\tau_0;c_E),\tag{6.16}
+$$
 
 with the global non-asymptotic finite-width bounds valid for every finite (σ_{1}, σ_{⊥})∈(0, ∞)^{2} (subject to ∆_{1}<k̄_{̂1} −1/√3α^{′} for Family B):
 
@@ -254,17 +248,17 @@ where 𝒪_{0}= D_{+}(1_{orb} ⊗U_{R}^{(0)})R_{+}. By Proposition 5(3), the non
 
 • An initial-slice (t-independent) piece from ∂_{t}(t) = 1:
 
-```text
-∫_{ℝ3} d^{3}k(|ψ̃(k)|^{2})/(2α^{′}ω_{1}(k)^{2})⟨χ_{in}|{U_{R}^{(0)},K_{B}^{iso}(k_{r}) + K_{aniso}(k_{r}, φ)}|χ_{in}⟩.
-```
+$$
+\int_{\mathbb R^3}d^3k\,\frac{|\tilde\psi(\mathbf k)|^2}{2\alpha'\omega_1(\mathbf k)^2}\langle\chi_{\mathrm{in}}|\{U_R^{(0)},K_B^{\mathrm{iso}}(k_r)+K_{\mathrm{aniso}}(k_r,\varphi)\}|\chi_{\mathrm{in}}\rangle.
+$$
 
 Pointwise in k, ⟨χ_{in}|{U_{R}^{(0)}, K_{B}^{iso}}|χ_{in}⟩ = 0 (since {U_{R}^{(0)},Ŝ_{R}} = 0 and ⟨U_{R}^{(0)}⟩_{0} = 0), whereas ⟨χ_{in}|{U_{R}^{(0)}, K_{aniso}(k_{r}, φ)}|χ_{in}⟩ = (2)/(3)α^{′}k_{r}^{2}sin(2φ) ≠ 0 pointwise and vanishes only upon azimuthal integration ∫^{ 2}_{0}^{π}sin(2φ) dφ = 0. In particular, ℛ^{Q,}_{1,incl}^{(Λ)}(0) = 0.
 
 • The t_{1}-linear Faraday piece from ∂_{t}(e^{−iω1t}) = −iω_{1}e^{−iω1t}:
 
-```text
-ℛ^{Q,}_{1,incl}^{(Λ)}(t_{1}) = i∫_{ℝ3} d^{3}k(t_{1})/(α^{′}ω_{1}(k))| ̃ψ(k)|^{2} ⟨χ_{in}|[K_{B}^{iso}(k_{r}) + K_{aniso}(k_{r}, φ),U^{ (0)}_{R} ]|χ_{in}⟩.
-```
+$$
+\mathcal R_{1,\mathrm{incl}}^{Q,(\Lambda)}(t_1)=i\int_{\mathbb R^3}d^3k\,\frac{t_1}{\alpha'\omega_1(\mathbf k)}|\tilde\psi(\mathbf k)|^2\langle\chi_{\mathrm{in}}|[K_B^{\mathrm{iso}}(k_r)+K_{\mathrm{aniso}}(k_r,\varphi),U_R^{(0)}]|\chi_{\mathrm{in}}\rangle.
+$$
 
 Pointwise in k, L_{+×}ψ̃= 0, [I_{4}, U_{R}^{(0)}] = 0 eliminates both −(1)/(3)I_{4} and the radial-breathing term −(2)/(3)α^{′}k_{r}^{2}I_{4}, and i⟨χ_{in}|[K_{aniso}, U_{R}^{(0)}]|χ_{in}⟩ = 0 (since [Q_{R}, U_{R}] = −2iŜ_{R} and ⟨Ŝ_{R}⟩_{0} = 0; on a general polarization with ⟨Ŝ_{R}⟩_{0} ≠ 0, this piece equals (2)/(3)α^{′}k_{r}^{2}cos(2φ)⟨Ŝ_{R}⟩_{0} and vanishes only after azimuthal integration). Only −4Ŝ_{R}Ŝ_{L} survives, giving i[−4Ŝ_{R}Ŝ_{L}, U_{R}^{(0)}]=+8Q_{R} ̂S_{L} and ⟨χ_{in}|8Q_{R} ̂S_{L}|χ_{in}⟩=+8. Substituting t_{1}/(α^{′}ω_{1}(k)) = ∆τ_{0} ω_{0}/ω_{1}(k) yields the Scheme C half of (6.13).
 
@@ -298,9 +292,9 @@ while ∂_{t}Φ̂^{(2)}_{b,sec}(t_{1}; t_{1}) = −(i)/(α^{′}ω1(k^{′}))D_{
 
 Notice the exact distinction between pointwise and integrated cancellations in ̃c^{(2)}_{sel}(t_{1}): the K_{aniso}(k_{r}^{′}, φ^{′}) terms in the integrand are nonzero pointwise in k^{′} (for example, the t_{1}-independent anticommutator evaluates pointwise to ⟨χ_{in}|{U_{R}^{(0)}, K_{aniso}}|χ_{in}⟩= (2)/(3)α^{′}k_{r}^{′2}sin(2φ^{′})≠0) and vanish only after azimuthal integration ∫^{ 2}_{0}^{π}e^{±2iφ′}dφ^{′}=0 inside the nonlocal kernel (5.14). After azimuthal integration, the slice-derivative term +(1)/(2)M_{G}|χ_{in}⟩ cancels identically against the orthonormalization term −(1)/(2)M_{G}|χ_{in}⟩, leaving
 
-```text
-̃c^{(2)}_{sel}(t_{1}) =∫_{ℝ3} d^{3}k^{′} | ̃ψ(k^{′})|^{2}((1)/(2α^{′}ω_{1}(k^{′})^{2})−(it_{1})/(α^{′}ω_{1}(k^{′})))K_{B}^{iso}(k_{r}^{′})|χ_{in}⟩. (6.21)
-```
+$$
+\widetilde{\mathbf c}_{\mathrm{sel}}^{(2)}(t_1)=\int_{\mathbb R^3}d^3k'\,|\tilde\psi(\mathbf k')|^2\left(\frac1{2\alpha'\omega_1(\mathbf k')^2}-\frac{it_1}{\alpha'\omega_1(\mathbf k')}\right)K_B^{\mathrm{iso}}(k_r')|\chi_{\mathrm{in}}\rangle.\tag{6.21}
+$$
 
 (iii) Pairing evaluation and why both detectors agree identically: Substituting c^{(0)}_{sel} =|χ_{in}⟩ and (6.21) into
 

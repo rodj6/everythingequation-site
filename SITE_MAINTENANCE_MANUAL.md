@@ -165,6 +165,16 @@ The [Observatory](src/app/arithmetic/observatory/page.tsx) is an interactive com
 
 When the source papers change, verify chapter fragments, physical PDF pages, record IDs and the reverse links in the programme, library, Atlas and Discovery. Keep editorial links separate from the evidence-backed mathematical relationships. Follow the [release checks](RESEARCH_VERIFICATION_CHECKLIST.md#arithmetic-observatory).
 
+### The Absolute Shtuka
+
+`/arithmetic/absolute-shtuka` is a finished, self-contained exhibition. Its mathematics is protected by its author's own inventory of 182 files.
+
+- **The exhibition:** `content/exhibitions/absolute-shtuka/index.html` is served byte for byte by [its route](src/app/arithmetic/absolute-shtuka/route.ts). Never edit it, the entrance fragment beside it, or `edition.json`.
+- **To change its appearance:** edit only `presentation/exhibit.css`, `instrument.js` or `entrance.css` in the exhibition package. Rebuild and check it there with the package's own `tools/build.py`, `tools/protect.py` and `tools/browser.cjs`. Then run `node scripts/absolute-shtuka.mjs adopt <package> <untouched original>`. It refuses a package whose mathematics, data or builder differs from the original.
+- **The text edition:** `/arithmetic/absolute-shtuka/mathematics` (18 pages) reads every word out of the verified file. So do the manifest, `llms.txt`, the sitemap and the graph entries. There is no second copy to maintain.
+- **Pictures:** `public/absolute-shtuka/` holds the chamber, the doors, the object and the sharing picture. They are decoration, never evidence.
+- **Checks:** `node scripts/absolute-shtuka.mjs check` and `node --test scripts/absolute-shtuka.test.mjs`.
+
 ## 5b. The monograph web edition (/monograph)
 
 The Version 1.0 TOE monograph ("A Source-to-Readout Architecture for a Theory

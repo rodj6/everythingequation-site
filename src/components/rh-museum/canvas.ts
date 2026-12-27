@@ -38,6 +38,32 @@ export interface Frame {
 }
 
 /**
+ * Draw a path as a line of light: a wide faint halo, a closer one, the line itself and a white-hot core.
+ * The light adds to whatever is under it. Only the look changes; the path is the caller's.
+ */
+export function strokeLight(ctx: CanvasRenderingContext2D, path: Path2D, colour: (alpha: number) => string, width: number, strength = 1) {
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (const [w, a] of [[width * 9, 0.05], [width * 5, 0.09], [width * 2.6, 0.2]]) { ctx.lineWidth = w; ctx.strokeStyle = colour(a * strength); ctx.stroke(path); }
+  ctx.globalCompositeOperation = "source-over";
+  ctx.lineWidth = width; ctx.strokeStyle = colour(1); ctx.stroke(path);
+  ctx.globalCompositeOperation = "lighter";
+  ctx.lineWidth = Math.max(0.6, width * 0.38); ctx.strokeStyle = `rgb(255 255 255 / ${0.44 * strength})`; ctx.stroke(path);
+  ctx.restore();
+}
+
+/** A small lamp: a halo, a coloured body and a white point. */
+export function drawLamp(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, colour: (alpha: number) => string, reach = 5) {
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  const halo = ctx.createRadialGradient(x, y, 0, x, y, radius * reach);
+  halo.addColorStop(0, colour(0.75)); halo.addColorStop(0.25, colour(0.24)); halo.addColorStop(1, colour(0));
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, radius * reach, 0, 7); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = colour(1); ctx.beginPath(); ctx.arc(x, y, radius, 0, 7); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, radius * 0.48, 0, 7); ctx.fill();
+}
+
+/**
  * A canvas that keeps itself sharp and redraws when its box changes.
  * `draw` is called with CSS-pixel dimensions; call the returned `redraw` after changing whatever `draw` reads.
  */

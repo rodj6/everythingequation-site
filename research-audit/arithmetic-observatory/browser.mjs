@@ -52,7 +52,12 @@ async function ready(slug){
  await loc('[data-ready=yes] #scene').waitFor()
  await page.evaluate(()=>document.fonts.ready)
  await loc('#scene').scrollIntoViewIfNeeded()
- await page.waitForFunction(()=>document.querySelector('#scene').width>300)
+ // A 320 px viewport legitimately has a drawing surface below 300 px.
+ // Require an actual drawing at the correct backing resolution on both axes.
+ await page.waitForFunction(()=>{
+  const c=document.querySelector('#scene'),ratio=Math.min(2.2,devicePixelRatio)
+  return c.clientWidth>0&&c.clientHeight>0&&Math.abs(c.width-c.clientWidth*ratio)<=1&&Math.abs(c.height-c.clientHeight*ratio)<=1
+ })
  assert.deepEqual(await page.evaluate(()=>window.violations),[],slug+' CSP')
  assert.equal(await loc('link[rel=canonical]').evaluate(a=>new URL(a.href).pathname),prefix+'/'+slug)
  assert.equal(await loc('.ao-equation math').count(),1,slug+' MathML')
@@ -285,13 +290,19 @@ async function journey(){
  note('film',movie)
  await click('#plates details summary')
  assert.equal(await loc('.ao-prints figure').count(),21)
- const failed=await page.evaluate(async()=>Promise.all([...document.querySelectorAll('.ao img')].map(async im=>{
-  im.scrollIntoView({behavior:'instant',block:'center'})
-  await im.decode()
-  return im.naturalWidth>0
- })))
- assert(failed.every(Boolean))
- note('illustrations',failed.length)
+ // Lazy images need a turn in the viewport. Scrolling the entire gallery
+ // synchronously leaves only its final row eligible to load.
+ const illustrations=await loc('.ao img').all()
+ for(const im of illustrations){
+  await im.scrollIntoViewIfNeeded()
+  await im.evaluate(img=>Promise.race([
+   img.decode(),
+   new Promise((_,reject)=>setTimeout(()=>reject(Error('Cannot decode '+img.src)),10000))
+  ]))
+  assert(await im.evaluate(img=>img.complete&&img.naturalWidth>0))
+ }
+ assert(illustrations.length>=21)
+ note('illustrations',illustrations.length)
  await visit('residues')
  await loc('#scrub').press('ArrowLeft')
  assert.equal((await state()).step,4)
