@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/config/site";
 import FilamentLamp from "@/components/filament-lamp";
+import PortraitHologram from "@/components/portrait-hologram";
 
 export const dynamic = "force-static";
 
@@ -53,7 +54,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="author-heading">
+      <section aria-labelledby="author-heading" className="has-portrait">
         <h2 id="author-heading" className="text-2xl font-bold tracking-tight">
           The author
         </h2>
@@ -74,6 +75,7 @@ export default function AboutPage() {
             <Link href="/research-map" className="text-glow hover:text-glow-strong">research map</Link>.
           </p>
         </div>
+        <PortraitHologram />
       </section>
 
       <section aria-labelledby="measurement-publications-heading">

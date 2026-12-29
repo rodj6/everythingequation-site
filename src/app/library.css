@@ -73,6 +73,31 @@
   .lamp::before { content: ""; position: absolute; z-index: 1; top: 0; left: 50%; width: 5.4rem; height: 1.1rem; margin-left: -2.7rem; border-radius: 0.2rem 0.2rem 2.6rem 2.6rem / 0.2rem 0.2rem 0.9rem 0.9rem; background: linear-gradient(90deg, hsl(33 46% 20%), hsl(42 74% 74%) 30%, hsl(36 50% 46%) 56%, hsl(30 52% 13%)); }
 }
 
+/* The author's portrait, an old green hologram: beside the text on wide
+   screens, under the heading on narrow ones. src/shadow/portrait.ts lifts the
+   lamp out of its way (--lamp-y, --lamp-o) and says how brightly it is lit
+   (--lit) and which way it is turned (--turn). */
+.portrait { position: relative; width: min(100%, 34rem); aspect-ratio: 1; margin: 0.5rem auto 1.5rem; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.portrait:active { cursor: grabbing; }
+.has-portrait { z-index: 1; }
+.about-page > .lamp { pointer-events: none; }
+.portrait::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, hsl(112 90% 45% / 0.17), hsl(120 90% 40% / 0.06) 62%, transparent); opacity: var(--lit, 0); translate: calc(var(--turn, 0) * -9%) 0; }
+.portrait :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portrait > canvas { opacity: 0; transition: opacity 0.5s ease; }
+.portrait.is-live > canvas { opacity: 1; }
+.portrait.is-live img { opacity: 0; }
+@media (max-width: 63.99em) {
+  .w[data-world="about"] .about-page > section.has-portrait { display: flex; flex-direction: column; }
+  .has-portrait > .portrait { order: 1; width: min(112%, 34rem); margin-inline: max(-6%, calc(50% - 17rem)); }
+  .has-portrait > div:not(.portrait) { order: 2; }
+}
+@media (min-width: 64em) {
+  .w[data-world="about"] .about-page > section.has-portrait { position: relative; min-height: min(48rem, 100svh - var(--header-height)); }
+  .portrait { --side: clamp(0rem, 50vw - 36rem, 2.1rem); position: absolute; margin: 0; top: 50%; left: calc(-4.5rem - 39.04% - var(--side)); width: min(119%, 5.4rem + 44vw, 100svh - var(--header-height) - 1rem); translate: -50% -50%; }
+  .lamp-hang { translate: 0 var(--lamp-y, 0px); opacity: var(--lamp-o, 1); }
+}
+@media print { .portrait > canvas { display: none; } .portrait.is-live img { opacity: 1; } }
+
 /* ============================================================
    Papers: the editions on their rail
    ============================================================ */

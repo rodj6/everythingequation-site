@@ -482,6 +482,7 @@ Do not
 | `src/components/face.tsx` | The small picture of the page a link opens |
 | `src/app/discovery/dial.tsx` | The brass dial on Discovery: solid threads are the recorded links between works, dashed ones the proposed leads |
 | `src/components/filament-lamp.tsx`, `handoff-wires.tsx` | The hanging lamp on About; the wires between papers on the Research Map |
+| `src/components/portrait-hologram.tsx`, `src/shadow/portrait.ts`, `hologram.ts` | The author's portrait on About: the holder, how it behaves on the page, and the drawing |
 | `src/components/math-title.tsx` | Draws mathematics inside a title, only for the titles listed in it |
 | End of `src/app/globals.css` | Reading pages, header, menu and footer |
 | `src/components/rh-museum/wall.ts`, `src/app/riemann-hypothesis/rooms.css` | The museum's lit stone wall |
@@ -508,6 +509,15 @@ Do not
   its own. A line and its lead hang in deep water. Something is there, and it is
   never drawn: the echoes bend around it. The plate is a sea chart in glass
   enamel, deepest where the hollow is. Keep the two together.
+- **The portrait on About** is an old green reflection hologram in one of the
+  site's brass instruments: a measured head, with every hair drawn, that turns
+  toward the visitor. It is a likeness of a real person: change its light or
+  its setting, never the face. Its data is in `public/shadow/portrait-1/`, made
+  outside this repository in `Portrait Hologram` (`src/go.sh`, `still.cjs`,
+  then `pack.py` and `pack.cjs`). It is fetched only when a reader comes near.
+  If you replace a file, use a new folder (`portrait-2`) and change its name in
+  `hologram.ts` and `portrait-hologram.tsx`. The photograph it was measured
+  from is private and does not belong in the site.
 - **Turning the object by hand.** Take hold of the plate and pull. Past a
   quarter turn it casts the next section's shadow; let go and it comes home.
 - **Titles and menus stay off the brass.** Words may cross the galaxy but not the
